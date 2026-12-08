@@ -1,9 +1,0 @@
-{
-  "2a3450c87f10501d3356608018011e13f414c8e4230081b4e4adb211c07d1370": {
-    "content": "```json\n{\n  \"access_pattern\": \"Recent Job Events by Technician\",\n  \"event\": \"event\",\n  \"event_document\": \"event_document\",\n  \"event_shape\": \"event_shape\",\n  \"field\": \"field\",\n  \"field_technician_app\": \"field_technician_app\",\n  \"hard_requirement\": \"hard_requirement\",\n  \"heterogeneous_semi_structured_payload\": \"heterogeneous_semi_structured_payload\",\n  \"index\": \"index\",\n  \"indexing\": \"indexing\",\n  \"job_event\": \"job_event\",\n  \"job_event_store\": \"Job Event Store\",\n  \"job_events_collection\": \"Job Events Collection\",\n  \"relational_schema\": \"relational_schema\",\n  \"retention_policy\": \"Ninety-Day Job Event Retention Policy\",\n  \"single_job_events_collection\": \"Job Events Collection\",\n  \"status_change_event\": \"status_change_event\",\n  \"technician_device\": \"technician_device\",\n  \"technician_id_field\": \"Technician ID Field\",\n  \"thing\": \"thing\"\n}\n```",
-    "tokens_in": 1138,
-    "tokens_out": 1240,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  }
-}

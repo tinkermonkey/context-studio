@@ -1,0 +1,386 @@
+- type: delete
+  elementId: application.applicationprocess.open-individual-extraction
+  layerName: application
+  before:
+    id: 943a26be-45d6-473f-a986-cc6e068a9fc3
+    path: application.applicationprocess.open-individual-extraction
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Open Individual Extraction
+    description: spaCy-driven open individual extraction (open_v1) without a fixed catalog.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/individual_extraction/open_orchestrator.py
+          symbol: OpenIndividualExtractionOrchestrator
+    metadata:
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  timestamp: 2026-12-07T22:44:15.080Z
+  sequenceNumber: 0
+
+- type: relationship-delete
+  elementId: application.applicationprocess.open-individual-extraction::realizes::application.applicationservice.source-extraction-service
+  layerName: application
+  before:
+    source: application.applicationprocess.open-individual-extraction
+    target: application.applicationservice.source-extraction-service
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-07T22:44:15.082Z
+  sequenceNumber: 1
+
+- type: relationship-delete
+  elementId: application.applicationprocess.open-individual-extraction::realizes::application.applicationservice.pipeline-selection-service
+  layerName: application
+  before:
+    source: application.applicationprocess.open-individual-extraction
+    target: application.applicationservice.pipeline-selection-service
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-07T22:44:15.084Z
+  sequenceNumber: 2
+
+- type: relationship-delete
+  elementId: application.applicationprocess.open-individual-extraction::realizes::business.businessprocess.extract-a-source-into-a-dataset
+  layerName: application
+  before:
+    source: application.applicationprocess.open-individual-extraction
+    target: business.businessprocess.extract-a-source-into-a-dataset
+    predicate: realizes
+    layer: application
+    targetLayer: business
+  timestamp: 2026-12-07T22:44:15.086Z
+  sequenceNumber: 3
+
+- type: relationship-delete
+  elementId: application.applicationservice.llmprovider::serves::application.applicationprocess.open-individual-extraction
+  layerName: application
+  before:
+    source: application.applicationservice.llmprovider
+    target: application.applicationprocess.open-individual-extraction
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-07T22:44:15.087Z
+  sequenceNumber: 4
+
+- type: relationship-delete
+  elementId: application.applicationservice.pipeline-run-status-writer::serves::application.applicationprocess.open-individual-extraction
+  layerName: application
+  before:
+    source: application.applicationservice.pipeline-run-status-writer
+    target: application.applicationprocess.open-individual-extraction
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-07T22:44:15.089Z
+  sequenceNumber: 5
+
+- type: relationship-delete
+  elementId: application.applicationservice.ontology-repository::serves::application.applicationprocess.open-individual-extraction
+  layerName: application
+  before:
+    source: application.applicationservice.ontology-repository
+    target: application.applicationprocess.open-individual-extraction
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-07T22:44:15.091Z
+  sequenceNumber: 6
+
+- type: relationship-delete
+  elementId: application.applicationservice.embedding-service::serves::application.applicationprocess.open-individual-extraction
+  layerName: application
+  before:
+    source: application.applicationservice.embedding-service
+    target: application.applicationprocess.open-individual-extraction
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-07T22:44:15.093Z
+  sequenceNumber: 7
+
+- type: relationship-delete
+  elementId: application.applicationservice.schema-vector-index::serves::application.applicationprocess.open-individual-extraction
+  layerName: application
+  before:
+    source: application.applicationservice.schema-vector-index
+    target: application.applicationprocess.open-individual-extraction
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-07T22:44:15.096Z
+  sequenceNumber: 8
+
+- type: relationship-delete
+  elementId: application.applicationservice.nlpprocessor::serves::application.applicationprocess.open-individual-extraction
+  layerName: application
+  before:
+    source: application.applicationservice.nlpprocessor
+    target: application.applicationprocess.open-individual-extraction
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-07T22:44:15.098Z
+  sequenceNumber: 9
+
+- type: delete
+  elementId: application.applicationprocess.open-schema-extraction
+  layerName: application
+  before:
+    id: 5521f7df-bf7d-4920-80c4-93334e64f8ce
+    path: application.applicationprocess.open-schema-extraction
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Open Schema Extraction
+    description: spaCy-driven open schema extraction (open_v1).
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/schema_extraction/open_orchestrator.py
+          symbol: OpenSchemaExtractionOrchestrator
+    metadata:
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  timestamp: 2026-12-07T22:44:15.103Z
+  sequenceNumber: 10
+
+- type: relationship-delete
+  elementId: application.applicationprocess.open-schema-extraction::realizes::application.applicationservice.source-extraction-service
+  layerName: application
+  before:
+    source: application.applicationprocess.open-schema-extraction
+    target: application.applicationservice.source-extraction-service
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-07T22:44:15.106Z
+  sequenceNumber: 11
+
+- type: relationship-delete
+  elementId: application.applicationprocess.open-schema-extraction::realizes::application.applicationservice.pipeline-selection-service
+  layerName: application
+  before:
+    source: application.applicationprocess.open-schema-extraction
+    target: application.applicationservice.pipeline-selection-service
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-07T22:44:15.109Z
+  sequenceNumber: 12
+
+- type: relationship-delete
+  elementId: application.applicationprocess.open-schema-extraction::realizes::business.businessprocess.extract-a-source-into-a-dataset
+  layerName: application
+  before:
+    source: application.applicationprocess.open-schema-extraction
+    target: business.businessprocess.extract-a-source-into-a-dataset
+    predicate: realizes
+    layer: application
+    targetLayer: business
+  timestamp: 2026-12-07T22:44:15.113Z
+  sequenceNumber: 13
+
+- type: relationship-delete
+  elementId: application.applicationservice.llmprovider::serves::application.applicationprocess.open-schema-extraction
+  layerName: application
+  before:
+    source: application.applicationservice.llmprovider
+    target: application.applicationprocess.open-schema-extraction
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-07T22:44:15.117Z
+  sequenceNumber: 14
+
+- type: relationship-delete
+  elementId: application.applicationservice.pipeline-run-status-writer::serves::application.applicationprocess.open-schema-extraction
+  layerName: application
+  before:
+    source: application.applicationservice.pipeline-run-status-writer
+    target: application.applicationprocess.open-schema-extraction
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-07T22:44:15.120Z
+  sequenceNumber: 15
+
+- type: relationship-delete
+  elementId: application.applicationservice.embedding-service::serves::application.applicationprocess.open-schema-extraction
+  layerName: application
+  before:
+    source: application.applicationservice.embedding-service
+    target: application.applicationprocess.open-schema-extraction
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-07T22:44:15.123Z
+  sequenceNumber: 16
+
+- type: relationship-delete
+  elementId: application.applicationservice.nlpprocessor::serves::application.applicationprocess.open-schema-extraction
+  layerName: application
+  before:
+    source: application.applicationservice.nlpprocessor
+    target: application.applicationprocess.open-schema-extraction
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-07T22:44:15.126Z
+  sequenceNumber: 17
+
+- type: relationship-delete
+  elementId: application.applicationservice.clustering-port::serves::application.applicationprocess.open-schema-extraction
+  layerName: application
+  before:
+    source: application.applicationservice.clustering-port
+    target: application.applicationprocess.open-schema-extraction
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-07T22:44:15.129Z
+  sequenceNumber: 18
+
+- type: relationship-delete
+  elementId: application.applicationservice.reference-source::serves::application.applicationprocess.open-schema-extraction
+  layerName: application
+  before:
+    source: application.applicationservice.reference-source
+    target: application.applicationprocess.open-schema-extraction
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-07T22:44:15.133Z
+  sequenceNumber: 19
+
+- type: delete
+  elementId: application.applicationcomponent.sklearn-clusterer
+  layerName: application
+  before:
+    id: 263301c8-d9d4-4ddb-b374-de432126a4c9
+    path: application.applicationcomponent.sklearn-clusterer
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Sklearn Clusterer
+    description: ClusteringPort adapter backed by scikit-learn, used to group candidate concepts.
+    attributes:
+      type: service-component
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/clustering/sklearn_clusterer.py
+          symbol: SklearnClusterer
+    metadata:
+      created_at: 2026-11-19T14:51:53.023Z
+      updated_at: 2026-11-19T14:51:53.023Z
+      version: 1
+  timestamp: 2026-12-07T22:44:15.143Z
+  sequenceNumber: 20
+
+- type: relationship-delete
+  elementId: application.applicationcomponent.sklearn-clusterer::realizes::application.applicationservice.extraction-service
+  layerName: application
+  before:
+    source: application.applicationcomponent.sklearn-clusterer
+    target: application.applicationservice.extraction-service
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-07T22:44:15.147Z
+  sequenceNumber: 21
+
+- type: relationship-delete
+  elementId: technology.systemsoftware.scikit-learn::serves::application.applicationcomponent.sklearn-clusterer
+  layerName: technology
+  before:
+    source: technology.systemsoftware.scikit-learn
+    target: application.applicationcomponent.sklearn-clusterer
+    predicate: serves
+    layer: technology
+    targetLayer: application
+  timestamp: 2026-12-07T22:44:15.152Z
+  sequenceNumber: 22
+
+- type: relationship-delete
+  elementId: application.applicationcomponent.sklearn-clusterer::realizes::application.applicationservice.clustering-port
+  layerName: application
+  before:
+    source: application.applicationcomponent.sklearn-clusterer
+    target: application.applicationservice.clustering-port
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-07T22:44:15.156Z
+  sequenceNumber: 23
+
+- type: delete
+  elementId: application.applicationservice.clustering-port
+  layerName: application
+  before:
+    id: b45ad8a0-bf79-4bb9-9e53-dce00aa3c488
+    path: application.applicationservice.clustering-port
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: ClusteringPort
+    description: "Hexagonal port: clusters embedding vectors."
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/extraction/ports.py
+          symbol: ClusteringPort
+    metadata:
+      created_at: 2026-11-19T16:26:38.991Z
+      updated_at: 2026-11-19T16:26:38.991Z
+      version: 1
+  timestamp: 2026-12-07T22:44:15.167Z
+  sequenceNumber: 24
+
+- type: relationship-delete
+  elementId: application.applicationservice.clustering-port::serves::application.applicationcomponent.sqlite-schema-vector-index
+  layerName: application
+  before:
+    source: application.applicationservice.clustering-port
+    target: application.applicationcomponent.sqlite-schema-vector-index
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-07T22:44:15.172Z
+  sequenceNumber: 25
+
+- type: update
+  elementId: apm.span.nlp-process-span
+  layerName: apm
+  before:
+    id: 52cdd5f6-7ade-4548-b83c-7b17f014d410
+    path: apm.span.nlp-process-span
+    spec_node_id: apm.span
+    type: span
+    layer_id: apm
+    name: NLP Process Span
+    description: Span around spaCy processing (nlp.process, nlp.process_open).
+    attributes: &a1
+      traceId: ""
+      spanId: ""
+      traceState: ""
+      parentSpanId: ""
+      spanKind: INTERNAL
+      startTimeUnixNano: "0"
+      endTimeUnixNano: "0"
+      droppedAttributesCount: 0
+      droppedEventsCount: "0"
+      droppedLinksCount: "0"
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/nlp/spacy_processor.py
+          symbol: SpacyNLPProcessor
+    metadata: &a3
+      created_at: 2026-11-19T15:03:42.144Z
+      updated_at: 2026-11-19T15:03:42.144Z
+      version: 1
+  after:
+    id: 52cdd5f6-7ade-4548-b83c-7b17f014d410
+    path: apm.span.nlp-process-span
+    spec_node_id: apm.span
+    type: span
+    layer_id: apm
+    name: NLP Process Span
+    description: Span around spaCy processing (nlp.process).
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-07T22:44:15.955Z
+  sequenceNumber: 26
+

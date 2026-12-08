@@ -61,7 +61,7 @@ Each layer is independently managed but interconnected, allowing elements in hig
 | Business    | 43       | [02-business-layer-report.md](./reports/02-business-layer-report.md)       |
 | Product     | 127      | [03-product-layer-report.md](./reports/03-product-layer-report.md)         |
 | Security    | 32       | [04-security-layer-report.md](./reports/04-security-layer-report.md)       |
-| Application | 237      | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
+| Application | 233      | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
 | Technology  | 58       | [06-technology-layer-report.md](./reports/06-technology-layer-report.md)   |
 | API         | 532      | [07-api-layer-report.md](./reports/07-api-layer-report.md)                 |
 | Data Model  | 71       | [08-data-model-layer-report.md](./reports/08-data-model-layer-report.md)   |

@@ -1366,25 +1366,6 @@ application.applicationcomponent.plain-text-reader:
     created_at: 2026-11-19T14:51:53.023Z
     updated_at: 2026-11-19T14:51:53.023Z
     version: 1
-application.applicationcomponent.sklearn-clusterer:
-  id: 263301c8-d9d4-4ddb-b374-de432126a4c9
-  path: application.applicationcomponent.sklearn-clusterer
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Sklearn Clusterer
-  description: ClusteringPort adapter backed by scikit-learn, used to group candidate concepts.
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/clustering/sklearn_clusterer.py
-        symbol: SklearnClusterer
-  metadata:
-    created_at: 2026-11-19T14:51:53.023Z
-    updated_at: 2026-11-19T14:51:53.023Z
-    version: 1
 application.applicationcomponent.request-guard:
   id: 2294f8b2-f479-4608-a254-301489c6bacd
   path: application.applicationcomponent.request-guard

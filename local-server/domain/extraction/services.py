@@ -220,7 +220,6 @@ class ExtractionService:
         extraction_run_repo: ExtractionRunRepository,
         similarity_threshold: float = 0.85,
         schema_index: SchemaVectorIndex | None = None,
-        extraction_mode: str = "llm_two_pass",
         individual_index: IndividualVectorIndex | None = None,
         individual_recognizer: "IndividualRecognizer | None" = None,
         recog_threshold: float = 0.90,
@@ -245,15 +244,8 @@ class ExtractionService:
                 Defaults to 0.85. Entities with normalized label similarity >= this value
                 are considered duplicates.
             schema_index: Optional vector index over ontology class/predicate
-                titles + definitions. Used by the ``llm_two_pass`` extraction
-                mode (to retrieve semantically relevant classes for pass-1 grounding
-                via ``_relevant_class_catalog``) and required by the ``nlp_grounded``
-                mode (to retrieve candidate classes for extracted noun chunks).
-            extraction_mode: Which triple-extraction pipeline ``extract_triples``
-                runs — ``"llm_two_pass"`` (the LLM identifies+types then relates)
-                or ``"nlp_grounded"`` (spaCy extracts noun chunks, the vector
-                index retrieves candidate classes, and the LLM only confirms the
-                best fit — see issue #1141). Defaults to ``"llm_two_pass"``.
+                titles + definitions, used to retrieve semantically relevant
+                classes for pass-1 grounding (``_relevant_class_catalog``).
             individual_recognizer: Optional port for resolving extracted individual
                 mentions to existing graph nodes. When provided, enables the
                 preview_recognition() method for recognition preview queries.
@@ -274,7 +266,6 @@ class ExtractionService:
         self._extraction_run_repo = extraction_run_repo
         self._similarity_threshold = similarity_threshold
         self._schema_index = schema_index
-        self._extraction_mode = extraction_mode
         # Recognition (issue #1142). When individual_index is None, recognition is
         # a no-op and behavior is unchanged. The thresholds are precision-first —
         # a false merge corrupts the graph, a missed merge is a recoverable
@@ -610,33 +601,18 @@ class ExtractionService:
             # Two-pass extraction (karpathy_loop_design.md §7): pass 1 grounds
             # individuals to ontology classes, pass 2 derives relationships from
             # the closed set of predicates the ontology permits between those
-            # classes. The nlp_grounded mode (issue #1141) replaces pass 1's
-            # LLM typing with spaCy noun-chunk extraction + vector retrieval +
-            # LLM confirmation, then reuses the same relationship derivation.
-            if self._extraction_mode == "nlp_grounded":
-                extracted_triples, extraction_warnings = self._extract_triples_nlp_grounded(
-                    text,
-                    ontology,
-                    ontology_id,
-                    model,
-                    temperature,
-                    spent,
-                    prompts,
-                    dataset_id,
-                    max_tokens,
-                )
-            else:
-                extracted_triples, extraction_warnings = self._extract_triples_two_pass(
-                    text,
-                    ontology,
-                    ontology_id,
-                    model,
-                    temperature,
-                    spent,
-                    prompts,
-                    dataset_id,
-                    max_tokens,
-                )
+            # classes.
+            extracted_triples, extraction_warnings = self._extract_triples_two_pass(
+                text,
+                ontology,
+                ontology_id,
+                model,
+                temperature,
+                spent,
+                prompts,
+                dataset_id,
+                max_tokens,
+            )
             triples_extracted = len(extracted_triples)
             triples_committed = triples_extracted
             warnings.extend(extraction_warnings)
@@ -1677,307 +1653,6 @@ class ExtractionService:
             },
             "confidence": originating_triple.get("confidence"),
             "provenance": originating_triple.get("provenance"),
-        }
-
-    def _extract_triples_nlp_grounded(
-        self,
-        text: str,
-        ontology,
-        ontology_id: str,
-        model: str,
-        temperature: float,
-        spent: _TokenTally,
-        prompts: Mapping[str, StagePrompt] | None = None,
-        dataset_id: str | None = None,
-        max_tokens: int = _MAX_OUTPUT_TOKENS,
-    ) -> tuple[list[dict], list[str]]:
-        """
-        NLP-grounded extraction: spaCy leading edge + retrieval + LLM confirmation (#1141).
-
-        Phase 1 (typing) replaces the LLM identification pass: spaCy extracts
-        noun chunks, the vector index retrieves candidate classes for each, and
-        the LLM only *confirms* the best-fitting class (or none) in the chunk's
-        sentence context (`_type_individuals_nlp_grounded`). The label comes from
-        the text and the type from the matched ontology node, so nothing is
-        LLM-generated. The relationship pass (`_derive_relationships`) is reused
-        unchanged for now.
-
-        NOT the baseline (`extract_triples` defaults to ``llm_two_pass``).
-        Retained as a pipeline component. A de-risking smoke (issue #1141) found
-        retrieval-for-typing regresses on this ontology: the DR classes' generic
-        ArchiMate definitions do not embed near specific instance names (e.g.
-        "Nextflow" -> application.applicationcomponent ranks ~32/186), so the
-        right class is routinely outside any usable top-K and the LLM-confirm step
-        cannot recover it — whereas the LLM's world knowledge types it correctly.
-        Vector retrieval is the right tool for RECOGNITION (matching an extracted
-        individual to an EXISTING specific individual — a specific-to-specific
-        match) rather than typing (specific instance -> generic class). See
-        `_recognize_individuals` (#1137).
-
-        Args:
-            spent: Counts the tokens of every LLM response received
-
-        Returns:
-            Tuple of (combined typing + relationship triples, warnings).
-        """
-        individual_triples, typing_tokens, nlp_typing_warnings = (
-            self._type_individuals_nlp_grounded(text, ontology, ontology_id, model, temperature)
-        )
-        spent.total += typing_tokens
-        individual_triples = self._canonicalize_triples_against_ontology(
-            individual_triples, ontology
-        )
-        individuals = self._identified_individuals(individual_triples)
-        relationship_triples, rel_warnings = self._derive_relationships(
-            text, ontology, individuals, ontology_id, model, temperature, spent, prompts, max_tokens
-        )
-        all_relationship_triples, typing_warnings = self._type_concept_objects(
-            relationship_triples, individual_triples, ontology
-        )
-        combined = self._post_process_triples(
-            individual_triples + all_relationship_triples, ontology, dataset_id
-        )
-        all_warnings = nlp_typing_warnings + typing_warnings + rel_warnings
-        return combined, all_warnings
-
-    def _type_individuals_nlp_grounded(
-        self, text: str, ontology, ontology_id: str, model: str, temperature: float
-    ) -> tuple[list[dict], int, list[str]]:
-        """
-        Phase-1 typing via spaCy noun chunks + vector retrieval + LLM confirmation (#1141).
-
-        For each noun chunk spaCy finds (headed by a NOUN/PROPN, non-stopword),
-        the chunk plus its sentence is embedded and the vector index retrieves the
-        top-K candidate ontology classes; the LLM then confirms which candidate
-        the chunk instantiates in that sentence, or none. A confirmed chunk
-        becomes an ``is_a`` typing triple whose subject label is the chunk text
-        and whose object is the matched class's external id — the label comes from
-        the text and the type from the ontology, so nothing is LLM-generated.
-        Requires a schema index; without one this mode can't retrieve and yields
-        no typing.
-
-        Returns (triples, tokens_used, warnings).
-        """
-        warnings: list[str] = []
-
-        if self._schema_index is None:
-            warning_msg = (
-                "nlp_grounded typing requested but schema_index is None; "
-                "no typing triples will be produced"
-            )
-            _logger.warning(warning_msg)
-            warnings.append(warning_msg)
-            return [], 0, warnings
-
-        taxonomy_id = getattr(ontology, "id", None)
-        if not taxonomy_id:
-            warning_msg = (
-                "Cannot type individuals via NLP-grounded typing: "
-                "ontology.id is falsy (None or empty). "
-                "No typing triples will be produced. Verify that the ontology "
-                "object has a valid id attribute."
-            )
-            _logger.error(warning_msg)
-            warnings.append(warning_msg)
-            return [], 0, warnings
-
-        result = self._nlp.process_open(text)
-        tokens = list(result.tokens)
-        sentences = self._sentence_texts(text, tokens)
-
-        triples: list[dict] = []
-        tokens_used = 0
-        seen: set[str] = set()
-        chunks_with_results = 0
-        chunks_with_llm_errors = 0
-
-        for chunk in result.noun_chunks:
-            root = tokens[chunk.root_index] if 0 <= chunk.root_index < len(tokens) else None
-            if root is None or root.pos not in ("NOUN", "PROPN") or root.is_stop:
-                continue
-            label = chunk.text.strip()
-            if not label or label.lower() in seen:
-                continue
-
-            sentence = sentences.get(chunk.sentence_index, "")
-            query = f"{label}. {sentence}".strip() if sentence else label
-            embedding = self._embedding_service.embed(query)
-            matches = self._schema_index.search(
-                embedding,
-                kinds=["class"],
-                top_k=_NLP_TYPING_TOP_K,
-                threshold=_NLP_TYPING_THRESHOLD,
-                taxonomy_id=taxonomy_id,
-            )
-            if not matches:
-                continue
-
-            chunks_with_results += 1
-            chosen, call_tokens, had_llm_error = self._confirm_class_for_chunk(
-                label, sentence, matches, model, temperature
-            )
-            tokens_used += call_tokens
-            if had_llm_error:
-                chunks_with_llm_errors += 1
-            if chosen is None:
-                continue
-            seen.add(label.lower())
-            triples.append(self._make_typing_triple(label, chosen, chunk))
-
-        if chunks_with_llm_errors > 0:
-            error_rate = (
-                (chunks_with_llm_errors / chunks_with_results * 100)
-                if chunks_with_results > 0
-                else 0
-            )
-            if chunks_with_llm_errors == chunks_with_results:
-                warning_msg = (
-                    f"NLP-grounded typing FAILED: all {chunks_with_results} chunks "
-                    "with search results failed with LLM errors (100% failure rate). "
-                    "This indicates a systemic LLM provider issue. "
-                    "Check availability, rate limits, authentication, and network "
-                    "connectivity. No typing triples will be produced."
-                )
-                _logger.error(warning_msg)
-            else:
-                warning_msg = (
-                    f"NLP-grounded typing DEGRADED: {chunks_with_llm_errors} of "
-                    f"{chunks_with_results} chunks with search results encountered "
-                    f"LLM errors ({error_rate:.1f}% failure rate). "
-                    "Typing quality is significantly degraded. "
-                    "Check LLM availability, rate limits, authentication, and "
-                    "network connectivity."
-                )
-                _logger.error(warning_msg)
-            warnings.append(warning_msg)
-
-        return triples, tokens_used, warnings
-
-    @staticmethod
-    def _sentence_texts(text: str, tokens: list) -> dict[int, str]:
-        """Reconstruct each sentence's text (by ``sentence_index``) from token char spans."""
-        bounds: dict[int, tuple[int, int]] = {}
-        for tok in tokens:
-            start, end = bounds.get(tok.sentence_index, (tok.start, tok.end))
-            bounds[tok.sentence_index] = (min(start, tok.start), max(end, tok.end))
-        return {idx: text[start:end] for idx, (start, end) in bounds.items()}
-
-    def _confirm_class_for_chunk(
-        self, label: str, sentence: str, matches, model: str, temperature: float
-    ) -> tuple[Any | None, int, bool]:
-        """
-        Ask the LLM which retrieved candidate class the noun chunk instantiates.
-
-        The LLM's only job is disambiguation-in-context: it picks the best-fitting
-        candidate (by its exact ontology reference) or "none" — it never invents a
-        class. Returns ``(chosen SchemaMatch | None, tokens_used, had_llm_error)``.
-        had_llm_error indicates whether an LLM provider error occurred, or the
-        response named no class at all (which is not the answer "none").
-        """
-        candidates: list[tuple[str, Any]] = []
-        lines: list[str] = []
-        for match in matches:
-            ref = match.external_id or match.identifier or match.label
-            if not ref:
-                continue
-            cls = self._ontology_repo.get_class(match.entity_id)
-            definition = (getattr(cls, "description", None) or "").strip() if cls else ""
-            title = match.label or ref
-            candidates.append((ref, match))
-            lines.append(f"- {ref} ({title})" + (f": {definition}" if definition else ""))
-        if not candidates:
-            return None, 0, False
-
-        system_prompt = (
-            "You are a knowledge-graph typing assistant. Given a phrase from a "
-            "text, its sentence, and a list of candidate ontology classes, decide "
-            "which single class the phrase is an INSTANCE of in that sentence. "
-            'Choose the exact reference of the best-fitting candidate, or "none" '
-            "if the phrase is not an instance of any of them. Do not invent "
-            'classes. Respond with only JSON: {"class": "<exact reference or none>"}.'
-        )
-        user_prompt = (
-            f'Phrase: "{label}"\n'
-            f'Sentence: "{sentence}"\n\n'
-            "Candidate classes (reference (title): definition):\n" + "\n".join(lines)
-        )
-
-        try:
-            response = self._llm.complete(
-                system_prompt=system_prompt,
-                user_prompt=user_prompt,
-                model=model,
-                temperature=temperature,
-                max_tokens=200,
-                response_format="json",
-            )
-            tokens = response.tokens_in + response.tokens_out
-
-            choice = ""
-            payload = re.search(r"\{.*\}", response.content or "", re.S)
-            if payload:
-                try:
-                    choice = str(json.loads(payload.group(0)).get("class", "")).strip()
-                except (ValueError, TypeError) as exc:
-                    _logger.error(
-                        "Failed to parse LLM JSON response for chunk '%s' "
-                        "in nlp_grounded typing: %s. Response content: %s",
-                        label,
-                        exc,
-                        response.content[:500] if response.content else "empty",
-                    )
-                    choice = ""
-            if not choice:
-                # No class was answered (an empty answer, or one cut short while the
-                # model was still thinking): that is not "none of the candidates"
-                _logger.error(
-                    "NLP-grounded typing for chunk '%s' got no class answer " "(finish_reason=%s)",
-                    label,
-                    response.finish_reason,
-                )
-                return None, tokens, True
-            if choice.lower() == "none":
-                return None, tokens, False
-            choice_lower = choice.lower()
-            for ref, match in candidates:
-                if ref.lower() == choice_lower or (match.label or "").lower() == choice_lower:
-                    return match, tokens, False
-            return None, tokens, False
-        except Exception as exc:
-            error_type = type(exc).__name__
-            _logger.error(
-                "LLM provider error during NLP-grounded typing for chunk '%s': %s: %s. "
-                "Check LLM availability, rate limits, authentication, and network connectivity.",
-                label,
-                error_type,
-                exc,
-                exc_info=True,
-            )
-            return None, 0, True
-
-    @staticmethod
-    def _make_typing_triple(label: str, match, chunk) -> dict:
-        """Build an ``is_a`` typing triple from a confirmed class match and its noun chunk.
-
-        Constructs provenance as a SourceSpan from spaCy chunk's exact positions
-        (no resolution cascade needed since this path is exact by construction).
-        """
-        class_ref = match.external_id or match.identifier or match.label
-        return {
-            "subject": {
-                "kind": "individual",
-                "id": None,
-                "label": label,
-                "class_id": match.entity_id,
-            },
-            "predicate": {"property_definition_id": None, "label": "is_a"},
-            "object": {"kind": "class", "id": match.entity_id, "label": class_ref},
-            "confidence": round(float(getattr(match, "score", 0.0) or 0.0), 2),
-            "provenance": SourceSpan(
-                quote=chunk.text,
-                start=chunk.start,
-                end=chunk.end,
-            ),
         }
 
     def _recognize_individuals(

@@ -46,7 +46,6 @@ from adapters.chat.run_tools import build_run_tools
 from adapters.chat.source_tools import build_source_tools
 from adapters.chat.taxonomy_tools import build_taxonomy_lookup_tools
 from adapters.chat.tools import ToolBase, build_chat_tools
-from adapters.clustering.sklearn_clusterer import SklearnClusterer
 
 # Import admin adapters and services
 from adapters.config.json_store import JSONFileConfigStore
@@ -351,10 +350,6 @@ async def lifespan(app: FastAPI):
         threading.Thread(
             target=embedding_service.warm_up, name="embedding-warm-up", daemon=True
         ).start()
-
-        # Clustering adapter (open-extraction schema distillation)
-        clusterer = SklearnClusterer()
-        logger.info("SklearnClusterer created")
 
         # LLM provider router
         llm_router = LLMProviderRouter(anthropic_api_key=settings.llm.anthropic_api_key)
@@ -917,8 +912,6 @@ async def lifespan(app: FastAPI):
         app.state.load_demo_dataset = load_demo_dataset
         app.state.db_manager = db_manager
         app.state.reference_sources = reference_sources
-        # ConceptNet source for open-extraction enrichment.
-        app.state.conceptnet_source = conceptnet_source
         app.state.ontology_repo = ontology_repo
         app.state.change_repo = change_repo
         app.state.interchange_repo = interchange_repo
@@ -949,13 +942,7 @@ async def lifespan(app: FastAPI):
         app.state.extraction_repo = extraction_repo
 
         # Store adapters needed for health checks
-        app.state.nlp_processor = nlp_processor
         app.state.llm_router = llm_router
-
-        # Ports for the open extraction pipelines (open_v1 implementations)
-        app.state.embedding_service = embedding_service
-        app.state.clusterer = clusterer
-        app.state.schema_vector_index = schema_vector_index
 
         # Background pipeline runs (#1409): workers execute pending runs off the
         # request; runs left RUNNING by a previous process become INTERRUPTED

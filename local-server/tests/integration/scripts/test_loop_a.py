@@ -1,5 +1,5 @@
 """
-Tests for the closed-loop optimizer logic (Phase 6).
+Tests for Loop A, the coordinate ascent the variant tournament tunes with.
 
 Exercises coordinate_ascent with a synthetic (model-free) evaluator so the
 regression gate, acceptance logic, and telemetry emission are validated
@@ -14,7 +14,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent))
 
-from scripts.quality_loop import coordinate_ascent
+from scripts.loop_a import coordinate_ascent
 from tests.integration.pipelines._harness.report import MetricsEmitter, read_scoreboard
 
 

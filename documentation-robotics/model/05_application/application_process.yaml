@@ -102,23 +102,6 @@ application.applicationprocess.single-call-individual-extraction:
     created_at: 2026-11-19T14:52:22.373Z
     updated_at: 2026-11-19T14:52:22.373Z
     version: 1
-application.applicationprocess.open-individual-extraction:
-  id: 943a26be-45d6-473f-a986-cc6e068a9fc3
-  path: application.applicationprocess.open-individual-extraction
-  spec_node_id: application.applicationprocess
-  type: applicationprocess
-  layer_id: application
-  name: Open Individual Extraction
-  description: spaCy-driven open individual extraction (open_v1) without a fixed catalog.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/individual_extraction/open_orchestrator.py
-        symbol: OpenIndividualExtractionOrchestrator
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
 application.applicationprocess.schema-extraction-pipeline:
   id: f861ba0b-001e-4b23-80a6-842b68a695b5
   path: application.applicationprocess.schema-extraction-pipeline
@@ -132,23 +115,6 @@ application.applicationprocess.schema-extraction-pipeline:
     locations:
       - file: local-server/domain/pipelines/schema_extraction/orchestrator.py
         symbol: SchemaExtractionOrchestrator
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
-application.applicationprocess.open-schema-extraction:
-  id: 5521f7df-bf7d-4920-80c4-93334e64f8ce
-  path: application.applicationprocess.open-schema-extraction
-  spec_node_id: application.applicationprocess
-  type: applicationprocess
-  layer_id: application
-  name: Open Schema Extraction
-  description: spaCy-driven open schema extraction (open_v1).
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/schema_extraction/open_orchestrator.py
-        symbol: OpenSchemaExtractionOrchestrator
   metadata:
     created_at: 2026-11-19T14:52:22.373Z
     updated_at: 2026-11-19T14:52:22.373Z

@@ -1,9 +1,0 @@
-{
-  "b1dd0cc7e3f72f2f578991ef66dcade6e1abf75be36b099238a4c49188d36b53": {
-    "content": "{\"Consistency models\": {\"label\": \"ConsistencyModel\", \"definition\": \"A specification of the guarantees a distributed system provides about the visibility and ordering of reads and writes across replicas. Models trade off safety against performance and availability.\"}, \"Distributed systems\": {\"label\": \"DistributedSystem\", \"definition\": \"A collection of independent computing nodes that communicate over a network and coordinate to act as a single system. They must cope with latency, failures, and asynchrony.\"}, \"Consensus algorithms\": {\"label\": \"ConsensusAlgorithm\", \"definition\": \"Protocols that enable a set of distributed nodes to agree on a single value or state despite failures and message delays. Raft is one example.\"}, \"Replication\": {\"label\": \"Replication\", \"definition\": \"The practice of maintaining copies of the same data on multiple nodes to improve availability and fault tolerance.\"}, \"Partitioning\": {\"label\": \"Partitioning\", \"definition\": \"The division of a dataset into subsets that are distributed across nodes so that storage and load are spread out.\"}, \"challenges\": {\"label\": \"DistributedChallenge\", \"definition\": \"Difficulties inherent to distributed systems, such as network latency, node failures, and asynchrony, that designs must address.\"}, \"network latency\": {\"label\": \"NetworkLatency\", \"definition\": \"The delay between sending a message and its receipt across a network, which affects coordination and response time in distributed systems.\"}, \"Raft\": {\"label\": \"RaftConsensus\", \"definition\": \"A consensus algorithm that ensures nodes agree on a replicated state by electing a leader and replicating a log of operations.\"}}",
-    "tokens_in": 372,
-    "tokens_out": 529,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  }
-}

@@ -37,7 +37,7 @@ from adapters.persistence.sqlite.schema_vector_index import SqliteSchemaVectorIn
 _EMBEDDING_DIMENSION = 384  # all-MiniLM-L12-v2's real output dimension
 _QUERIES_PER_SCALE = 50
 
-# Ceiling on mean per-query latency for open_v1's default kinds_to_search=
+# Ceiling on mean per-query latency for a class-only kinds_to_search=
 # ['class'] search (186 rows at DR scale): a Loop A dev-set eval issuing a
 # few hundred such lookups should stay within "seconds/eval". See the
 # conclusion printed by test_search_latency_at_placeholder_and_dr_scale for
@@ -117,7 +117,7 @@ def test_search_latency_at_placeholder_and_dr_scale():
     Before/after measurement: 3-class placeholder vs ~1,750-row DR-spec scale.
 
     Prints mean/median latency for both a `kinds=["class"]` search (186 rows
-    at DR scale — the default `kinds_to_search` in open_v1's config) and a
+    at DR scale) and a
     `kinds=["class", "property_definition"]` search (the full ~1,750 rows).
     """
     placeholder_index = _build_index(num_classes=3, num_properties=0)
@@ -151,13 +151,13 @@ def test_search_latency_at_placeholder_and_dr_scale():
     full_scan_eval_seconds = dr_full_scan_mean * estimated_lookups_per_eval
     print(
         f"\nEstimated added per-eval cost at ~{estimated_lookups_per_eval} grounding lookups:\n"
-        f"  kinds_to_search=['class'] (open_v1's default):            "
+        f"  kinds_to_search=['class']:                                "
         f"{default_kind_eval_seconds:.2f}s\n"
         f"  kinds_to_search=['class', 'property_definition']:         "
         f"{full_scan_eval_seconds:.2f}s"
     )
     print(
-        "\nConclusion: under open_v1's default kinds_to_search=['class'], per-eval grounding "
+        "\nConclusion: under kinds_to_search=['class'], per-eval grounding "
         "overhead grows from effectively free (~0.5ms class-count query) to low single-digit "
         "seconds at DR-ontology scale (186 classes) — Loop A's 'seconds/eval' cost assumption "
         "(documentation/karpathy_loop_design.md §4.1) still holds, with materially less headroom "
