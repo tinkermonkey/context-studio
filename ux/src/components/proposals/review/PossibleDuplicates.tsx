@@ -37,9 +37,13 @@ interface PossibleDuplicatesProps {
  * existing one".
  */
 export function PossibleDuplicates({ operation, onUse, busy = false }: PossibleDuplicatesProps) {
-  const flags = operation.possible_duplicates ?? [];
-  if (flags.length === 0) return null;
   const failedOnTitle = operation.status === "failed";
+  // Awaiting, the card's near-match choice already offers what extraction found:
+  // the callout adds only what has landed since. A failed create shows them all.
+  const flags = (operation.possible_duplicates ?? []).filter(
+    (flag) => failedOnTitle || !flag.offered,
+  );
+  if (flags.length === 0) return null;
   return (
     <FormCallout variant="warn" icon="alert" data-testid="review-possible-duplicates">
       <strong>Possible duplicate</strong>

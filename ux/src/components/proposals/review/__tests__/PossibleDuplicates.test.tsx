@@ -69,6 +69,23 @@ describe("PossibleDuplicates", () => {
     );
   });
 
+  it("leaves out a match the card already offers while it awaits a decision", () => {
+    const { rerender } = render(
+      <PossibleDuplicates operation={create([flag({ offered: true })])} onUse={vi.fn()} />,
+    );
+    expect(screen.queryByTestId("review-possible-duplicates")).not.toBeInTheDocument();
+
+    rerender(
+      <PossibleDuplicates
+        operation={create([flag({ offered: true, matched_by: "title" })], "failed")}
+        onUse={vi.fn()}
+      />,
+    );
+    expect(screen.getByTestId("review-use-possible-duplicate-ind-1")).toHaveTextContent(
+      "Use the existing one",
+    );
+  });
+
   it("applies the create as that individual when Use this one is pressed", async () => {
     const onUse = vi.fn();
     render(<PossibleDuplicates operation={create([flag()])} onUse={onUse} />);
