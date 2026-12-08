@@ -38,6 +38,7 @@ from adapters.pipelines.run_executor import BackgroundRunExecutor
 from adapters.sources.file_store import LocalSourceFileStore
 from adapters.sources.readers import source_readers
 from adapters.web.sources_routes import router
+from domain.extraction.attribute_values import AttributeValuesResult
 from domain.extraction.entities import FoundIndividual, Mention
 from domain.extraction.services import ExtractionService
 from domain.extraction.sources import SourceService
@@ -718,6 +719,10 @@ class HeldTypingExtraction:
         assert self.release.wait(10), "the test never let the typing go on"
         class_ref = "house_appliance" if mention.name == "WRF555SDFZ" else "Business"
         return self._result(class_ref=class_ref, confidence=0.9)
+
+    def fill_attributes(self, targets, ontology_id, model, temperature, **_):
+        """No class of the fake ontology has attributes."""
+        return AttributeValuesResult()
 
     def relate(
         self,

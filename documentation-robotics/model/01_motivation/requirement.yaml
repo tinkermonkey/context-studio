@@ -1130,3 +1130,18 @@ motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each:
     created_at: 2026-12-05T13:26:42.725Z
     updated_at: 2026-12-05T13:26:42.725Z
     version: 1
+motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states:
+  id: f843ef78-b3d7-47ee-bda0-c3935cf29fe3
+  path: motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Extraction Sets Only the Attribute Values the Text States
+  description: After typing, extraction reads a class's attributes (identifier, datatype, allowed values, description) against the individual's passage and sets only the values the text states, leaving the rest unset. A value that is not an attribute of the individual's classes, or does not fit the attribute's datatype or allowed values, is never proposed.
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-08T21:16:47.369Z
+    updated_at: 2026-12-08T21:16:47.369Z
+    version: 1

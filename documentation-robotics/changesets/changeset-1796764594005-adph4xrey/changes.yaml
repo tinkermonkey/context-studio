@@ -1,0 +1,267 @@
+- type: add
+  elementId: motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
+  layerName: motivation
+  after:
+    id: f843ef78-b3d7-47ee-bda0-c3935cf29fe3
+    path: motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Extraction Sets Only the Attribute Values the Text States
+    description: After typing, extraction reads a class's attributes (identifier, datatype, allowed values, description) against the individual's passage and sets only the values the text states, leaving the rest unset. A value that is not an attribute of the individual's classes, or does not fit the attribute's datatype or allowed values, is never proposed.
+    attributes:
+      requirementType: functional
+      priority: high
+    metadata:
+      created_at: 2026-12-08T21:16:47.369Z
+      updated_at: 2026-12-08T21:16:47.369Z
+      version: 1
+  timestamp: 2026-12-08T21:16:47.411Z
+  sequenceNumber: 0
+#
+- type: add
+  elementId: application.applicationfunction.attribute-value-filling
+  layerName: application
+  after:
+    id: 664846c7-714c-4633-b544-58dd4f840731
+    path: application.applicationfunction.attribute-value-filling
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Attribute Value Filling
+    description: The fill_attributes stage (domain/extraction/attribute_values.py fill_attribute_values; ExtractionService.fill_attributes), called by FindThenTypeOrchestrator (so by SingleCallOrchestrator too) after the relationships are read and the triples merged. Each typed individual whose class has attributes (its own, then its parents') is given with its passage to one LLM call per 20 individuals, against the attributes of their classes; the answer's values are checked as a proposal checks a create and kept on the typing triple as attribute_values. plan_individual_operations puts those that fit the individual's classes on its create as data_properties. A batch that could not be read leaves its individuals without values and a warning says so; it never fails the run.
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/extraction/attribute_values.py
+          symbol: fill_attribute_values
+    metadata:
+      created_at: 2026-12-08T21:16:47.372Z
+      updated_at: 2026-12-08T21:16:47.372Z
+      version: 1
+  timestamp: 2026-12-08T21:16:47.411Z
+  sequenceNumber: 1
+#
+- type: add
+  elementId: product.feature.extraction-fills-class-attributes
+  layerName: product
+  after:
+    id: a61b021a-dd15-4e29-a2bc-fe6d20d4bab0
+    path: product.feature.extraction-fills-class-attributes
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Extraction Fills Class Attributes
+    description: The extraction proposal's individuals carry the attribute values the source states (a requirement's obligation or priority, for example) as data_properties on their create operations, so a reviewer starts from them instead of setting every value by hand. Off per configuration with fill_attributes.enabled false; a configuration may name another model for it.
+    attributes:
+      priority: high
+      status: developing
+      size: m
+    metadata:
+      created_at: 2026-12-08T21:16:52.416Z
+      updated_at: 2026-12-08T21:16:52.416Z
+      version: 1
+  timestamp: 2026-12-08T21:16:52.426Z
+  sequenceNumber: 2
+#
+- type: add
+  elementId: testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values
+  layerName: testing
+  after:
+    id: 3065088b-3863-438f-9f9a-9de021542f15
+    path: testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Extraction proposes only the stated attribute values
+    description: "Unit (test_attribute_values.py, TestAttributeValues in test_single_call_orchestrator.py, test_source_proposals.py): the call lists each class's attributes and each individual's passage; a value that does not fit or is not an attribute is left out and counted; a failed batch leaves its individuals without values; a stage that raises never fails the run; the configuration may name the model or turn the stage off; the proposal's create carries data_properties."
+    attributes:
+      status: implemented
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/unit/domain/extraction/test_attribute_values.py
+          symbol: TestAttributeValues
+        - file: local-server/tests/unit/domain/extraction/test_attribute_values.py
+          symbol: TestTheCall
+    metadata:
+      created_at: 2026-12-08T21:16:52.416Z
+      updated_at: 2026-12-08T21:16:52.416Z
+      version: 1
+  timestamp: 2026-12-08T21:16:52.426Z
+  sequenceNumber: 3
+#
+- type: relationship-add
+  elementId: product.feature.extraction-fills-class-attributes::realizes::product.softwarecapability.source-extraction
+  layerName: product
+  after:
+    source: product.feature.extraction-fills-class-attributes
+    target: product.softwarecapability.source-extraction
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-08T21:17:01.741Z
+  sequenceNumber: 4
+#
+- type: relationship-add
+  elementId: product.feature.extraction-fills-class-attributes::satisfies::motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
+  layerName: product
+  after:
+    source: product.feature.extraction-fills-class-attributes
+    target: motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-08T21:17:01.741Z
+  sequenceNumber: 5
+#
+- type: relationship-add
+  elementId: product.feature.extraction-fills-class-attributes::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.extraction-fills-class-attributes
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-08T21:17:01.741Z
+  sequenceNumber: 6
+#
+- type: relationship-add
+  elementId: product.feature.extraction-fills-class-attributes::delivers::motivation.value.reviewer-time-goes-to-judgment-calls
+  layerName: product
+  after:
+    source: product.feature.extraction-fills-class-attributes
+    target: motivation.value.reviewer-time-goes-to-judgment-calls
+    predicate: delivers
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-08T21:17:01.741Z
+  sequenceNumber: 7
+#
+- type: relationship-add
+  elementId: motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states::realizes::motivation.outcome.extraction-proposals-worth-a-reviewers-time
+  layerName: motivation
+  after:
+    source: motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
+    target: motivation.outcome.extraction-proposals-worth-a-reviewers-time
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-08T21:17:01.741Z
+  sequenceNumber: 8
+#
+- type: relationship-add
+  elementId: application.applicationfunction.attribute-value-filling::realizes::application.applicationservice.extraction-service
+  layerName: application
+  after:
+    source: application.applicationfunction.attribute-value-filling
+    target: application.applicationservice.extraction-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-08T21:17:01.741Z
+  sequenceNumber: 9
+#
+- type: relationship-add
+  elementId: application.applicationfunction.attribute-value-filling::realizes::application.applicationservice.source-extraction-service
+  layerName: application
+  after:
+    source: application.applicationfunction.attribute-value-filling
+    target: application.applicationservice.source-extraction-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-08T21:17:01.741Z
+  sequenceNumber: 10
+#
+- type: relationship-add
+  elementId: application.applicationfunction.attribute-value-filling::accesses::data-model.objectschema.attribute-definition-entity
+  layerName: application
+  after:
+    source: application.applicationfunction.attribute-value-filling
+    target: data-model.objectschema.attribute-definition-entity
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-08T21:17:01.741Z
+  sequenceNumber: 11
+#
+- type: relationship-add
+  elementId: application.applicationprocess.single-call-individual-extraction::depends-on::application.applicationfunction.attribute-value-filling
+  layerName: application
+  after:
+    source: application.applicationprocess.single-call-individual-extraction
+    target: application.applicationfunction.attribute-value-filling
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-08T21:17:01.741Z
+  sequenceNumber: 12
+#
+- type: relationship-add
+  elementId: application.applicationprocess.find-then-type-individual-extraction::depends-on::application.applicationfunction.attribute-value-filling
+  layerName: application
+  after:
+    source: application.applicationprocess.find-then-type-individual-extraction
+    target: application.applicationfunction.attribute-value-filling
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-08T21:17:01.741Z
+  sequenceNumber: 13
+#
+- type: relationship-add
+  elementId: application.applicationservice.source-extraction-service::realizes::product.feature.extraction-fills-class-attributes
+  layerName: application
+  after:
+    source: application.applicationservice.source-extraction-service
+    target: product.feature.extraction-fills-class-attributes
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-08T21:17:01.741Z
+  sequenceNumber: 14
+#
+- type: relationship-add
+  elementId: application.applicationservice.llmprovider::serves::application.applicationfunction.attribute-value-filling
+  layerName: application
+  after:
+    source: application.applicationservice.llmprovider
+    target: application.applicationfunction.attribute-value-filling
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-08T21:17:01.741Z
+  sequenceNumber: 15
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values::tests::application.applicationfunction.attribute-value-filling
+  layerName: testing
+  after:
+    source: testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values
+    target: application.applicationfunction.attribute-value-filling
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-08T21:17:01.741Z
+  sequenceNumber: 16
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values::satisfies::motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
+  layerName: testing
+  after:
+    source: testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values
+    target: motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
+    predicate: satisfies
+    layer: testing
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-08T21:17:01.741Z
+  sequenceNumber: 17
+#

@@ -327,6 +327,33 @@ def parse_typing(content: str, class_refs: Any) -> tuple[str | None, float]:
     return (None if key == NONE_ANSWER else class_refs[key]), max(0.0, min(1.0, confidence))
 
 
+def passage_of(triple: dict[str, Any], text: str) -> str:
+    """
+    The text a typed individual was found in, as the litmus tests read it: its
+    passages' quotes (as a reviewer's example snippet is made), leaving out a
+    quote that is only its name (a chunk that names it); without another, the
+    text around its first placed passage, or around its name.
+    """
+    name = str((triple.get("subject") or {}).get("label") or "").strip()
+    quotes = [
+        passage["quote"].strip()
+        for passage in triple.get("passages") or []
+        if isinstance(passage, dict)
+        and isinstance(passage.get("quote"), str)
+        and passage["quote"].strip()
+        and passage["quote"].strip().lower() != name.lower()
+    ]
+    if quotes:
+        return "\n…\n".join(dict.fromkeys(quotes))
+    if not name:
+        return ""
+    provenance = triple.get("provenance") or {}
+    start, end = provenance.get("start"), provenance.get("end")
+    placed = isinstance(start, int) and isinstance(end, int)
+    mention = Mention(name, "thing", None, start if placed else None, end if placed else None)
+    return mention_context(text, mention).strip()
+
+
 def _json_object(content: str) -> dict[str, Any]:
     """The JSON object in a response, which may wrap it in prose or a code fence."""
     match = re.search(r"\{.*\}", content or "", re.DOTALL)

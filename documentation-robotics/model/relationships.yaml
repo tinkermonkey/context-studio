@@ -6952,6 +6952,22 @@
   layer: application
   targetLayer: motivation
   category: structural
+- source: application.applicationfunction.attribute-value-filling
+  target: data-model.objectschema.attribute-definition-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.attribute-value-filling
+  target: application.applicationservice.extraction-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.attribute-value-filling
+  target: application.applicationservice.source-extraction-service
+  predicate: realizes
+  layer: application
+  category: structural
 - source: application.applicationfunction.boilerplate-section-skip
   target: application.applicationservice.source-extraction-service
   predicate: realizes
@@ -7485,6 +7501,11 @@
   targetLayer: business
   category: structural
 - source: application.applicationprocess.find-then-type-individual-extraction
+  target: application.applicationfunction.attribute-value-filling
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationprocess.find-then-type-individual-extraction
   target: application.applicationservice.pipeline-selection-service
   predicate: realizes
   layer: application
@@ -7670,6 +7691,11 @@
 - source: application.applicationprocess.schema-relationship-reflection-pipeline
   target: application.applicationservice.pipeline-selection-service
   predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationprocess.single-call-individual-extraction
+  target: application.applicationfunction.attribute-value-filling
+  predicate: depends-on
   layer: application
   category: structural
 - source: application.applicationprocess.single-call-individual-extraction
@@ -8647,6 +8673,11 @@
   layer: application
   category: structural
 - source: application.applicationservice.llmprovider
+  target: application.applicationfunction.attribute-value-filling
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.llmprovider
   target: application.applicationfunction.individual-pre-review
   predicate: serves
   layer: application
@@ -9518,6 +9549,12 @@
   predicate: realizes
   layer: application
   targetLayer: business
+  category: structural
+- source: application.applicationservice.source-extraction-service
+  target: product.feature.extraction-fills-class-attributes
+  predicate: realizes
+  layer: application
+  targetLayer: product
   category: structural
 - source: application.applicationservice.source-extraction-service
   target: product.feature.extraction-pre-review
@@ -12081,6 +12118,11 @@
   predicate: realizes
   layer: motivation
   category: structural
+- source: motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
+  target: motivation.outcome.extraction-proposals-worth-a-reviewers-time
+  predicate: realizes
+  layer: motivation
+  category: structural
 - source: motivation.requirement.focus-by-folding-panes-to-rails
   target: motivation.goal.one-review-surface
   predicate: realizes
@@ -12951,6 +12993,28 @@
   category: structural
 - source: product.feature.export-bundle
   target: product.persona.client-maintainer
+  predicate: serves
+  layer: product
+  category: structural
+- source: product.feature.extraction-fills-class-attributes
+  target: motivation.value.reviewer-time-goes-to-judgment-calls
+  predicate: delivers
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.feature.extraction-fills-class-attributes
+  target: product.softwarecapability.source-extraction
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.extraction-fills-class-attributes
+  target: motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.feature.extraction-fills-class-attributes
+  target: product.persona.ontology-curator
   predicate: serves
   layer: product
   category: structural
@@ -15791,6 +15855,18 @@
   predicate: tests
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values
+  target: motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values
+  target: application.applicationfunction.attribute-value-filling
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.fix-a-failed-apply-from-the-results
   target: product.feature.apply-failures-point-to-the-fix

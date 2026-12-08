@@ -30,14 +30,13 @@ from __future__ import annotations
 import copy
 import json
 import logging
-import re
 import threading
 from contextlib import ExitStack, nullcontext
 from dataclasses import dataclass, replace
 from dataclasses import field as dataclass_field
 from dataclasses import fields as dataclass_fields
 from dataclasses import replace as replace_fields
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any, Callable, Collection, Iterable, Mapping, Sequence
 from uuid import uuid4
 
@@ -55,6 +54,7 @@ from domain.mapping.fixes import Replacement, SuggestedFix, suggest_fixes
 from domain.mapping.in_use import FixElsewhere, MappingUse, refusal as mapping_refusal
 from domain.mapping.rules import check_params, check_settings
 from domain.mapping.value_objects import Curation, EntityKind, RuleReference
+from domain.ontology.attribute_values import attribute_value_problem, attributes_of_classes
 from domain.ontology.datasets import resolve_dataset_id
 from domain.ontology.entities import (
     PREDICATE_CHARACTERISTICS,
@@ -331,18 +331,6 @@ _PROVENANCE_KINDS = frozenset({K.INDIVIDUAL, K.RELATIONSHIP, K.CLASS})
 # An alternative's keys; similarity is optional.
 _ALTERNATIVE_KEYS = frozenset({"kind", "entity_id", "similarity"})
 _JSON_VALUE_TYPES = (str, int, float, bool, list, dict, type(None))
-# The JSON type a value of each attribute datatype must have.
-_DATATYPE_TYPES: dict[DataType, tuple[type, ...]] = {
-    DataType.STRING: (str,),
-    DataType.INTEGER: (int,),
-    DataType.NUMBER: (int, float),
-    DataType.DATE: (str,),
-    DataType.BOOLEAN: (bool,),
-    DataType.ARRAY: (list,),
-    DataType.OBJECT: (dict,),
-}
-# How a date value is written (ISO 8601 calendar date).
-_ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 # The type hint a stored value carries, as the domain's examples write it
 # (xsd for scalars; rdf:JSON, RDF 1.1's JSON literal, for arrays and objects).
 _DATATYPE_HINTS: dict[DataType, str] = {
@@ -875,41 +863,6 @@ def _is_existing(alternative: Mapping[str, Any]) -> bool:
 def _data_values(snapshot_values: Any) -> dict[str, Any]:
     """An individual's snapshot data_properties as identifier -> value."""
     return {item["property_identifier"]: item["value"] for item in snapshot_values or []}
-
-
-def _is_iso_date(value: str) -> bool:
-    """Whether value is a calendar date written YYYY-MM-DD."""
-    if not _ISO_DATE.fullmatch(value):
-        return False
-    try:
-        date.fromisoformat(value)
-    except ValueError:
-        return False
-    return True
-
-
-def _value_problem(attribute: AttributeDefinition, value: Any) -> str | None:
-    """Why a (non-None) value doesn't fit an attribute's datatype or allowed values."""
-    datatype = DataType(attribute.datatype)
-    wrong_type = not isinstance(value, _DATATYPE_TYPES[datatype]) or (
-        datatype in (DataType.INTEGER, DataType.NUMBER) and isinstance(value, bool)
-    )
-    if wrong_type:
-        return f"is {datatype.value}, so {value!r} doesn't fit"
-    if datatype is DataType.DATE and not _is_iso_date(value):
-        return f"is a date (YYYY-MM-DD), so {value!r} doesn't fit"
-    allowed = attribute.allowed_values
-    if allowed and not isinstance(value, dict):
-        # Allowed values are text: a number or boolean matches its JSON text ("3", "true").
-        items = value if isinstance(value, list) else [value]
-        unknown = [
-            item
-            for item in items
-            if (item if isinstance(item, str) else json.dumps(item)) not in allowed
-        ]
-        if unknown:
-            return f"allows only {allowed}, not {unknown}"
-    return None
 
 
 def _has_field_type(name: str, value: Any) -> bool:
@@ -1935,22 +1888,12 @@ class ProposalService:
 
     def _attributes_of(self, class_ids: Iterable[Any]) -> dict[str, AttributeDefinition]:
         """
-        The attributes an individual of these classes has: each class's own,
-        then its parent's and so on up; the first class (in order) to define
-        an identifier wins. "$ref" classes are skipped.
+        The attributes an individual of these classes has (attributes_of_classes);
+        "$ref" classes are skipped.
         """
-        found: dict[str, AttributeDefinition] = {}
-        for class_id in class_ids:
-            current, seen = class_id, set()
-            while isinstance(current, str) and not _is_ref(current) and current not in seen:
-                seen.add(current)
-                for attribute in self._repo.list_attribute_definitions(
-                    class_id=current, limit=None
-                ):
-                    found.setdefault(attribute.identifier, attribute)
-                cls = self._repo.get_class(current)
-                current = cls.parent_class_id if cls is not None else None
-        return found
+        return attributes_of_classes(
+            self._repo, [c for c in class_ids if isinstance(c, str) and not _is_ref(c)]
+        )
 
     @staticmethod
     def _check_data(
@@ -1982,7 +1925,7 @@ class ProposalService:
                 )
             if value is None:
                 continue
-            problem = _value_problem(attribute, value)
+            problem = attribute_value_problem(attribute, value)
             if problem:
                 raise ValueError(f"data_properties '{key}' {problem}")
 
