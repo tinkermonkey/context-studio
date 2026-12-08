@@ -422,7 +422,9 @@ async def plan_document(
     orchestrator = target.orchestrator(
         llm_provider=provider,
         extraction_service=service,
-        config=dict(target.config),
+        # The benchmark scores individuals and relationships; its gold records no
+        # attribute values and its recordings hold no fill_attributes call
+        config={**target.config, "fill_attributes": {"enabled": False}},
         **(orchestrator_services or {}),
     )
     state = IndividualExtractionState(

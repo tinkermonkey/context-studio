@@ -36,6 +36,10 @@ the triple's passages and confidence. A relationship that already exists,
 whose end or type can't be resolved, or whose ends don't fit the type's domain
 and range (`domain_range_mismatch`, inheritance-aware: #1574), is skipped.
 
+A create also carries the attribute values its classes' attributes take that its
+typing triples record as `attribute_values` (the fill_attributes stage, #2071),
+as `data_properties`; a value that does not fit an attribute of its classes is left out.
+
 Literal (data property) triples are not proposed: extraction emits none, and
 applying a run supports none.
 """
@@ -49,6 +53,7 @@ from typing import Any
 from domain.extraction.triples import class_reference_aliases, is_typing_triple
 from domain.litmus.advice import EVIDENCE_KEY as LITMUS_KEY
 from domain.litmus.advice import evidence_item as litmus_evidence
+from domain.ontology.attribute_values import attributes_of_classes, fitting_values
 from domain.ontology.entities import Class
 from domain.ontology.ports import OntologyRepository
 from domain.ontology.relationship_fit import RelationshipFit
@@ -86,6 +91,8 @@ class _Individual:
     evidence: list[dict[str, Any]] = field(default_factory=list)
     confidences: list[Any] = field(default_factory=list)
     alternatives: list[dict[str, Any]] = field(default_factory=list)
+    # The attribute values its text states (the fill_attributes stage), by identifier
+    values: dict[str, Any] = field(default_factory=dict)
     existing_id: str | None = None
 
 
@@ -161,6 +168,8 @@ def plan_individual_operations(
         if advice is not None and not any(LITMUS_KEY in e for e in individual.evidence):
             individual.evidence.append(advice)
         individual.confidences.append(triple.get("confidence"))
+        for identifier, value in (triple.get("attribute_values") or {}).items():
+            individual.values.setdefault(identifier, value)
         individual.alternatives = _with_alternatives(
             individual.alternatives, triple.get("near_matches"), repo, dataset_id
         )
@@ -192,6 +201,14 @@ def plan_individual_operations(
             ],
         )
         title = keys.preferred_label(individual.labels)
+        fields: dict[str, Any] = {"title": title, "class_ids": individual.class_ids}
+        # Only values that fit an attribute of the classes it is created in: a create
+        # with one that does not is refused whole
+        values, _ = fitting_values(
+            attributes_of_classes(repo, individual.class_ids), individual.values
+        )
+        if values:
+            fields["data_properties"] = values
         ref = f"i{len(plan.operations) + 1}"
         resolved[key] = f"${ref}"
         planned[f"${ref}"] = individual.class_ids
@@ -202,7 +219,7 @@ def plan_individual_operations(
                     op=OperationType.CREATE,
                     kind=OperationKind.INDIVIDUAL,
                     ref=ref,
-                    fields={"title": title, "class_ids": individual.class_ids},
+                    fields=fields,
                     evidence=individual.evidence,
                     probability=best_probability(*individual.confidences),
                     alternatives=individual.alternatives,
@@ -383,6 +400,8 @@ def _fold_head_words(
         target = individuals[heads[0]]
         target.evidence = merged_evidence(target.evidence, individual.evidence)
         target.confidences += individual.confidences
+        for identifier, value in individual.values.items():
+            target.values.setdefault(identifier, value)
         target.alternatives = _merged_alternatives(target.alternatives, individual.alternatives)
         folded[short] = heads[0]
     return folded

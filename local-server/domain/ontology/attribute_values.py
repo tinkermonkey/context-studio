@@ -1,14 +1,114 @@
 """
 An attribute's stored values follow its rename (#1893): they are kept on
-individuals and relationships under the attribute's identifier.
+individuals and relationships under the attribute's identifier. Also the
+attributes an individual of some classes has, and whether a value fits one.
 """
 
 from __future__ import annotations
 
+import json
+import re
+from collections.abc import Iterable, Mapping
 from dataclasses import replace
+from datetime import date
+from typing import Any
 
 from .entities import AttributeDefinition
+from .value_objects import DataType
 from .ports import OntologyRepository
+
+# The JSON type a value of each attribute datatype must have.
+_DATATYPE_TYPES: dict[DataType, tuple[type, ...]] = {
+    DataType.STRING: (str,),
+    DataType.INTEGER: (int,),
+    DataType.NUMBER: (int, float),
+    DataType.DATE: (str,),
+    DataType.BOOLEAN: (bool,),
+    DataType.ARRAY: (list,),
+    DataType.OBJECT: (dict,),
+}
+# How a date value is written (ISO 8601 calendar date).
+_ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def attributes_of_classes(
+    repository: OntologyRepository, class_ids: Iterable[str]
+) -> dict[str, AttributeDefinition]:
+    """
+    The attributes an individual of these classes has, by identifier: each
+    class's own, then its parent's and so on up; the first class (in order) to
+    define an identifier wins.
+    """
+    found: dict[str, AttributeDefinition] = {}
+    for class_id in class_ids:
+        current: str | None = class_id
+        seen: set[str] = set()
+        while current and current not in seen:
+            seen.add(current)
+            for attribute in repository.list_attribute_definitions(class_id=current, limit=None):
+                found.setdefault(attribute.identifier, attribute)
+            cls = repository.get_class(current)
+            current = cls.parent_class_id if cls is not None else None
+    return found
+
+
+def attribute_value_problem(attribute: AttributeDefinition, value: Any) -> str | None:
+    """Why a (non-None) value doesn't fit an attribute's datatype or allowed values."""
+    datatype = DataType(attribute.datatype)
+    wrong_type = not isinstance(value, _DATATYPE_TYPES[datatype]) or (
+        datatype in (DataType.INTEGER, DataType.NUMBER) and isinstance(value, bool)
+    )
+    if wrong_type:
+        return f"is {datatype.value}, so {value!r} doesn't fit"
+    if datatype is DataType.DATE and not _is_iso_date(value):
+        return f"is a date (YYYY-MM-DD), so {value!r} doesn't fit"
+    allowed = attribute.allowed_values
+    if allowed and not isinstance(value, dict):
+        # Allowed values are text: a number or boolean matches its JSON text ("3", "true").
+        items = value if isinstance(value, list) else [value]
+        unknown = [
+            item
+            for item in items
+            if (item if isinstance(item, str) else json.dumps(item)) not in allowed
+        ]
+        if unknown:
+            return f"allows only {allowed}, not {unknown}"
+    return None
+
+
+def fitting_values(
+    attributes: Mapping[str, AttributeDefinition], values: Mapping[str, Any]
+) -> tuple[dict[str, Any], list[str]]:
+    """
+    The values that are for one of the attributes and fit it, and a note for
+    each that is not or does not. A null value is dropped without a note.
+    """
+    kept: dict[str, Any] = {}
+    problems: list[str] = []
+    for identifier, value in values.items():
+        if value is None:
+            continue
+        attribute = attributes.get(identifier)
+        if attribute is None:
+            problems.append(f"'{identifier}' is not an attribute of the individual's classes")
+            continue
+        problem = attribute_value_problem(attribute, value)
+        if problem:
+            problems.append(f"'{identifier}' {problem}")
+            continue
+        kept[identifier] = value
+    return kept, problems
+
+
+def _is_iso_date(value: str) -> bool:
+    """Whether value is a calendar date written YYYY-MM-DD."""
+    if not _ISO_DATE.fullmatch(value):
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
 
 
 def move_attribute_values(

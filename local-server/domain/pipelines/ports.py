@@ -31,6 +31,7 @@ if TYPE_CHECKING:
         TypingPrompt,
         TypingResult,
     )
+    from domain.extraction.attribute_values import AttributeTarget, AttributeValuesResult
     from domain.extraction.pre_review import PreReviewResult
 
 # ============================================================================
@@ -277,6 +278,22 @@ class ExtractionPort(Protocol):
         class catalog (the pre_review stage): split one that names several
         things, retype one whose class is not the best fit. A failure_reason
         on the result means nothing was reviewed.
+        """
+        ...
+
+    def fill_attributes(
+        self,
+        targets: "Sequence[AttributeTarget]",
+        ontology_id: str,
+        model: str,
+        temperature: float,
+        max_tokens: int | None = None,
+        effort: str | None = None,
+    ) -> "AttributeValuesResult":
+        """
+        Set the attribute values the passages of typed individuals state (the
+        fill_attributes stage). A batch that could not be read leaves its
+        individuals without values and a warning on the result says so.
         """
         ...
 
