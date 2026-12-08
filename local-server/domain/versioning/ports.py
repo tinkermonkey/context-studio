@@ -6,7 +6,13 @@ from datetime import datetime
 from typing import Any, Mapping, Optional, Protocol, Sequence
 
 from domain.versioning.approval_policy import ApprovalPolicy
-from domain.versioning.claims import Claim, ClaimFilter, ClaimTriage, ClaimVerdict
+from domain.versioning.claims import (
+    Claim,
+    ClaimFilter,
+    ClaimTriage,
+    ClaimVerdict,
+    RetiredClaims,
+)
 from domain.versioning.entities import ChangeEvent
 from domain.versioning.gold import DecisionFilter, ProposalDecision
 from domain.versioning.proposals import (
@@ -273,17 +279,26 @@ class ClaimRepository(Protocol):
 
     def upsert(self, claims: Sequence[Claim]) -> list[Claim]:
         """
-        Add claims, or replace the ones whose (taxonomy_id, key) already exists.
-
-        A replaced claim keeps its id and created_at, and keeps its triage and
-        verdict only if its text is unchanged. Returns the stored claims, in order.
+        Add claims, or replace the current ones whose (taxonomy_id, key) already
+        exists. A replaced claim keeps its id and created_at. When its text
+        changes, one never triaged or judged is rewritten in place; one that was
+        is superseded (kept, pointing at the new claim's run) and the new text
+        is a new claim under the same key. A note's text and source are stored
+        once, with the note. Returns the stored claims, in order.
         """
         ...
 
-    def delete_for_note(
-        self, taxonomy_id: str, note_ref: str, keep_keys: Sequence[str] = ()
-    ) -> int:
-        """Delete a note's claims, except those with keep_keys; returns how many."""
+    def retire_for_note(
+        self,
+        taxonomy_id: str,
+        note_ref: str,
+        keep_keys: Sequence[str] = (),
+        superseded_by: Optional[str] = None,
+    ) -> RetiredClaims:
+        """
+        Retire a note's current claims except those with keep_keys: supersede
+        the ones triaged, judged or resolved by a proposal, delete the rest.
+        """
         ...
 
     def get(self, claim_id: str) -> Optional[Claim]:
@@ -304,8 +319,12 @@ class ClaimRepository(Protocol):
         """Set a claim's triage, replacing any earlier one."""
         ...
 
-    def set_verdict(self, claim_id: str, verdict: Optional[ClaimVerdict]) -> None:
-        """Set or clear a claim's verdict."""
+    def set_verdict(self, claim_id: str, verdict: ClaimVerdict) -> None:
+        """Set a claim's verdict, adding it to the claim's verdict history."""
+        ...
+
+    def clear_verdict(self, claim_id: str, cleared_by: str) -> None:
+        """Clear a claim's verdict, adding the clearing to the claim's verdict history."""
         ...
 
 

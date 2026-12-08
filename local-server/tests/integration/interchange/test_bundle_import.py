@@ -268,6 +268,21 @@ def test_route_dry_run_then_apply_then_nothing_to_do(client, repo):
     assert again.json()["proposal"] is None and again.json()["operation_count"] == 0
 
 
+def test_route_summary_leaves_the_proposal_out(client):
+    house = house_with_kits()
+    full = client.post("/api/v1/interchange/bundles", params={"dry_run": True}, json=house).json()
+
+    response = client.post(
+        "/api/v1/interchange/bundles", params={"dry_run": True, "summary": True}, json=house
+    )
+
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["proposal"] is None
+    assert body["operation_count"] == full["operation_count"] > 100
+    assert body["counts"] == full["counts"]
+
+
 def test_route_refuses_a_bad_bundle_with_422(client):
     bad = copy.deepcopy(house_with_kits())
     bad["relationships"][-1]["attributes"] = {"brand": "Acme"}

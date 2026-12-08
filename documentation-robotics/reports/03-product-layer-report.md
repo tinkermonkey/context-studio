@@ -18,8 +18,8 @@ Product features, capabilities, personas, and milestones.
 | ------------------------- | ----- |
 | Elements                  | 127   |
 | Intra-Layer Relationships | 214   |
-| Inter-Layer Relationships | 503   |
-| Inbound Relationships     | 393   |
+| Inter-Layer Relationships | 502   |
+| Inbound Relationships     | 392   |
 | Outbound Relationships    | 110   |
 
 **Cross-Layer References**:
@@ -403,7 +403,6 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.chat-tool`                                            | `product.softwarecapability.agent-access-over-mcp`                                           | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.claim-repository`                                     | `product.softwarecapability.claims-triage`                                                   | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.advocate-concerns-become-claims`                                            | `product`    | `realizes`   | many-to-many | medium   |
-| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.advocate-hit-rate`                                                          | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.claim-history`                                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.claims-from-conversations`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.import-claims-file`                                                         | `product`    | `realizes`   | many-to-many | medium   |
@@ -705,14 +704,14 @@ flowchart TB
 
 **Type**: `feature`
 
-#2024: notes_to_claims reads an advocate's oppose and concern opinions as notes (note ref opinion:&lt;opinion id&gt;, text the rationale, affected entities the cited ids plus the operation's target, proposed change the suggested change); support and no view are skipped. The claims carry note source agent naming the advocate and persona version. An amended operation leaves its claims in place. advocate_review can end with the split and a triage when asked.
+#2024: notes_to_claims reads an advocate's oppose and concern opinions as notes (note ref opinion:&lt;opinion id&gt;, text the rationale, subject the operation's target, the cited ids and the target shown to the splitter and the claim's affected entities when it names none, the suggested change shown as what to propose); support and no view are skipped. The claims carry note source agent naming the advocate and persona version (stored on the note, with the advocate id and version derived from the opinion), and a proposal's claims include them. An amended operation leaves its claims in place. advocate_review can end with the split and a triage when asked (claims: split or triage, over the API, the chat and MCP). Over MCP a client's own observations are agent claims too (submit_claims with note_source agent and note_agent).
 
 #### Attributes
 
-| Name     | Value   |
-| -------- | ------- |
-| priority | high    |
-| status   | planned |
+| Name     | Value     |
+| -------- | --------- |
+| priority | high      |
+| status   | delivered |
 
 #### Relationships
 
@@ -732,14 +731,14 @@ flowchart TB
 
 **Type**: `feature`
 
-#2025: per advocate and per persona version, of its judged claims how many were real defects, works as designed, judgment calls or out of scope, with the number of judged claims behind it; shown on the Advocates page and in list_advocates.
+#2025: each advocate shows its hit rate (real defects over the claims from its opinions that a person judged), overall and per persona version, with the judged claims behind it by verdict; on the Advocates page (table column and inspector) and in list_advocates and the advocates API.
 
 #### Attributes
 
-| Name     | Value   |
-| -------- | ------- |
-| priority | medium  |
-| status   | planned |
+| Name     | Value     |
+| -------- | --------- |
+| priority | medium    |
+| status   | delivered |
 
 #### Relationships
 
@@ -748,7 +747,6 @@ flowchart TB
 | inter-layer | `api.operation.get-advocate`                                                | `exposes`       | inbound   |
 | inter-layer | `api.operation.list-advocates`                                              | `exposes`       | inbound   |
 | inter-layer | `application.applicationservice.advocate-service`                           | `realizes`      | inbound   |
-| inter-layer | `application.applicationservice.claim-service`                              | `realizes`      | inbound   |
 | inter-layer | `motivation.requirement.agent-claims-stay-apart-from-peoples`               | `satisfies`     | outbound  |
 | inter-layer | `testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims` | `tests`         | inbound   |
 | inter-layer | `ux.view.advocates-view`                                                    | `realizes`      | inbound   |
@@ -1021,10 +1019,10 @@ Compare the mirrored dr_spec taxonomy with the DR spec on disk and propose the d
 
 #### Attributes
 
-| Name     | Value   |
-| -------- | ------- |
-| priority | high    |
-| status   | planned |
+| Name     | Value     |
+| -------- | --------- |
+| priority | high      |
+| status   | delivered |
 
 #### Relationships
 
@@ -1827,10 +1825,10 @@ Proposal list with the needs-decision banner, status filters (reversed included)
 
 #### Attributes
 
-| Name     | Value   |
-| -------- | ------- |
-| priority | high    |
-| status   | planned |
+| Name     | Value     |
+| -------- | --------- |
+| priority | high      |
+| status   | delivered |
 
 #### Relationships
 
@@ -1852,14 +1850,14 @@ Proposal list with the needs-decision banner, status filters (reversed included)
 
 **Type**: `feature`
 
-#2022: a proposal's operation names the claims it resolves (REST create and amend, MCP propose_changes); once that operation applies, each claim reads resolved with the proposal and operation named. Rejected or withdrawn, the claims stay open.
+#2022: a proposal's operation names the claims it resolves (resolves_claim_ids: REST create and amend, MCP propose_changes); once that operation applies, each claim reads resolved with the operation and its proposal named (resolved_by_operation_id, resolved_by_proposal_id, derived on read from the applied operation, not stored on the claim). Rejected, withdrawn or reverted, the claims stay or return to open. list_claims and the Claims page show the state (open, resolved, not a defect) and filter by it.
 
 #### Attributes
 
-| Name     | Value   |
-| -------- | ------- |
-| priority | high    |
-| status   | planned |
+| Name     | Value     |
+| -------- | --------- |
+| priority | high      |
+| status   | delivered |
 
 #### Relationships
 
@@ -3140,7 +3138,7 @@ Context Studio's claims are used in its own review loop: proposal review and adv
 - After a proposal is decided, its reasons are claims with triage; claims from Austin's own reasons wait for a one-click agree (#2023)
 - An advocate review's oppose and concern opinions become triaged claims with source agent naming the advocate version (#2024)
 - An advocate with judged claims shows its hit rate per version in the app and over MCP (#2025) |
-| status        | planned                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 #### Relationships
 
@@ -4288,4 +4286,4 @@ extraction_benchmark.py check --spurious proposes, in the document's gold-check 
 
 ---
 
-Generated: 2026-12-07T21:59:59.651Z | Model Version: 0.1.0
+Generated: 2026-12-08T12:45:47.544Z | Model Version: 0.1.0

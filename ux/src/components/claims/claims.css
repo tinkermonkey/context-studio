@@ -19,6 +19,41 @@
     width: 240px;
   }
 
+  .claims-filters__proposal {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .claim-agree {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .claim-history {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .claim-history__row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .claim-history__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
   .claims-count {
     font-family: var(--font-mono);
     font-size: 12px;

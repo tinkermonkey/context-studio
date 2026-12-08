@@ -876,7 +876,12 @@ data-store.collection.claim-notes:
   type: collection
   layer_id: data-store
   name: claim_notes
-  description: "#2028: each note claims were split from, once (local.db): taxonomy_id, ref (unique within the taxonomy), source, agent, subject_id, text, proposal_id; rows go with their taxonomy. claims.note_id references it in place of each claim's copy of note_text (Alembic migration moves existing note texts here)."
+  description: 'claim_notes: one row per note a claim comes from, so a note''s text is stored once and not per claim. Columns: id, taxonomy_id, ref (unique per taxonomy), source (maintainer, reviewer or agent), agent (#2024, nullable: who wrote an agent''s note, "<advocate name> v<persona version>" or a client''s name; added by migration 9a823d633fc7, null on every earlier note), text, created_at, updated_at. claims.note_id points at it (ON DELETE CASCADE). The proposal, decider and advocate version of an op:, decision: or opinion: note stay derived from its ref.'
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/persistence/sqlite/models.py
+        symbol: ClaimNoteRecord
   metadata:
     created_at: 2026-12-05T13:11:08.311Z
     updated_at: 2026-12-05T13:11:08.311Z
@@ -889,6 +894,11 @@ data-store.collection.claim-verdicts:
   layer_id: data-store
   name: claim_verdicts
   description: "#2028: every verdict given on a claim, oldest first (local.db): claim_id, validity (null for a clear), category, severity, fix_scope, rationale, adjudicated_by, adjudicated_at; rows go with their claim. The claims row keeps the latest verdict for filtering."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/persistence/sqlite/models.py
+        symbol: ClaimVerdictRecord
   metadata:
     created_at: 2026-12-05T13:11:08.311Z
     updated_at: 2026-12-05T13:11:08.311Z

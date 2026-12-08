@@ -1,0 +1,9 @@
+id: changeset-1796688785311-rlw93b1ex
+name: 2023-review-splits-reasons-into-claims-as-built
+description: "As built for #2023: claims filter by proposal, agree-with-claim records verdict as written, triage scope proposal_id, tool descriptions say to split after decisions."
+created: 2026-12-08T00:13:05.327Z
+status: committed
+baseSnapshot: v2:sha256:580f37e025c94e314a9e840a5cb7e51872a72e183499d150a3fb8d947fa4a1b7
+origin:
+  kind: plan
+purpose: plan

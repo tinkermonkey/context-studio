@@ -382,13 +382,14 @@ Array schema for the external_references list on the Class entity — holds enri
 
 **Type**: `objectschema`
 
-#2025: \{advocate_id, advocate_version (None for the advocate's total), judged, by validity: real_defect, works_as_designed, judgment_call, out_of_scope\} from the verdicts on its claims.
+#2025: HitRate, a frozen dataclass of judged-claim counts by verdict validity (real_defect, works_as_designed, judgment_call, out_of_scope); judged is their sum and rate is real_defect / judged, None until one is judged. Given per advocate version, summed for the advocate.
 
 #### Attributes
 
-| Name | Value  |
-| ---- | ------ |
-| type | object |
+| Name       | Value                                                                                                                                            |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| properties | `{"real_defect":{"type":"integer"},"works_as_designed":{"type":"integer"},"judgment_call":{"type":"integer"},"out_of_scope":{"type":"integer"}}` |
+| type       | object                                                                                                                                           |
 
 #### Relationships
 
@@ -602,7 +603,7 @@ Domain entity: one chat message (role and content blocks: text, tool use, tool r
 
 **Type**: `objectschema`
 
-Domain entity: a claim about a taxonomy (from notes or a client), with its triage and verdict. #2028: it points at its note (Claim Note) instead of copying the note's text, keeps its verdict history (Claim Verdict), and records supersession (superseded_by, superseded_at); its state (open, triaged, judged, resolved, not a defect, superseded) is derived. #2022: resolved_by_operation_id. #2024: note source agent, naming the agent.
+Domain entity: a claim about a taxonomy (from notes or a client), with its triage and verdict. #2028: it points at its note (Claim Note) through the claims table's note_id instead of copying the note's text, keeps its verdict_history (Claim Verdict) and records supersession (superseded_at, superseded_by: the run of the re-split, if a run did it). Only superseded is stored: its state (open, triaged, judged, resolved, not_a_defect, superseded) is derived on read, in that priority (superseded, resolved, a verdict's validity, triage, open). #2022: resolved_by_operation_id. #2024: note_source may be agent, with note_agent naming the agent (a Claim names one for an agent's note and none otherwise); and, derived on read from an opinion: note ref like note_proposal_id is from an op: or decision: ref, note_advocate_id and note_advocate_version name the advocate and persona version whose opinion it is, so a claim's advocate version is one lookup away (#2025 counts judged claims per version from them). ClaimFilter takes note_sources, so measures include or exclude the agents' claims (HUMAN_SOURCES is what triage is scored against).
 
 #### Attributes
 
@@ -627,7 +628,7 @@ Domain entity: a claim about a taxonomy (from notes or a client), with its triag
 
 **Type**: `objectschema`
 
-#2028: a note stored once per taxonomy and ref, read by every claim split from it: ref (op:&lt;id&gt;, decision:&lt;id&gt;, opinion:&lt;id&gt;, conversation:&lt;client&gt;:&lt;date&gt; or a client's own), source (maintainer, reviewer or agent), agent (for source agent: the advocate id and persona version, or a client name such as claude-code), subject, text and the proposal it came from, if any.
+#2028, #2024: a note stored once per taxonomy and ref (claim_notes), read by every claim split from it: ref (op:&lt;id&gt;, decision:&lt;id&gt;, opinion:&lt;id&gt;, conversation:&lt;client&gt;:&lt;date&gt; or a client's own), source (maintainer, reviewer or agent), agent (#2024: who wrote an agent's note, required of it and of no other: "&lt;advocate name&gt; v&lt;persona version&gt;" for an advocate's opinion, a client's name such as Claude Code otherwise) and text. The proposal a note came from, who decided it and, for an opinion: note, the advocate and persona version are derived from its ref (op:, decision: or opinion:), not stored; the agent is stored because a client's agent is named nowhere else. A claim points at its note through note_id and reads the note's text, source and agent.
 
 #### Attributes
 
@@ -652,7 +653,7 @@ Domain entity: a claim about a taxonomy (from notes or a client), with its triag
 
 **Type**: `objectschema`
 
-ClaimVerdict: a person's judgment of a claim (validity, category, severity, fix scope, rationale, adjudicated_by, adjudicated_at). #2028: a claim keeps every verdict it was given; the latest is its verdict and the earlier ones its history, a cleared verdict recorded as cleared by whom and when.
+ClaimVerdict: a person's judgment of a claim (validity, category, severity, fix scope, rationale, adjudicated_by, adjudicated_at). #2028: a claim keeps every verdict it was given as ClaimVerdictEntry lines in claim_verdicts, oldest first: the latest is its verdict, the earlier ones its verdict_history, and a cleared verdict is an entry with no validity, adjudicated_by the person who cleared it and when. Saying the same judgment again is a no-op.
 
 #### Attributes
 
@@ -1907,4 +1908,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-12-07T20:19:03.587Z | Model Version: 0.1.0
+Generated: 2026-12-08T02:40:50.259Z | Model Version: 0.1.0

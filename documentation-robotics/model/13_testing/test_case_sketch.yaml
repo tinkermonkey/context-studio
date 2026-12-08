@@ -981,8 +981,12 @@ testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim:
   name: SME judgment over MCP lands on the existing claim
   description: "#2021 over MCP: submit_claims records an SME's stated problem (source reviewer, ref conversation:claude-code:<date>); list_claims finds it; judge_claim records their verdict with their name on that claim; judge_claim without adjudicated_by is refused."
   attributes:
-    status: draft
-    implementationFormat: automated
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/mcp/test_mcp_claim_tools.py
+        symbol: test_an_smes_stated_problem_becomes_a_claim_and_their_judgment_a_verdict
   metadata:
     created_at: 2026-12-05T13:11:08.313Z
     updated_at: 2026-12-05T13:11:08.313Z
@@ -998,6 +1002,11 @@ testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names:
   attributes:
     status: draft
     implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/integration/versioning/test_proposals_resolve_claims.py
+      - file: local-server/tests/integration/mcp/test_mcp_claim_tools.py
   metadata:
     created_at: 2026-12-05T13:11:08.313Z
     updated_at: 2026-12-05T13:11:08.313Z
@@ -1026,8 +1035,13 @@ testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims:
   name: A decided proposal's reasons become triaged claims
   description: "#2023 over MCP with a decided proposal: notes_to_claims with scope proposal_id then claim_triage stores triaged claims from its op notes and decision reasons; a claim from the reviewer's own reason has no verdict until agree is called."
   attributes:
-    status: draft
+    status: implemented
     implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/mcp/test_mcp_review_claims.py
+        symbol: test_a_decided_proposals_reasons_become_triaged_claims
   metadata:
     created_at: 2026-12-05T13:11:08.313Z
     updated_at: 2026-12-05T13:11:08.313Z
@@ -1039,9 +1053,9 @@ testing.testcasesketch.advocate-concerns-split-into-agent-claims:
   type: testcasesketch
   layer_id: testing
   name: Advocate concerns split into agent claims
-  description: "#2024: an advocate review with oppose, concern and support opinions; the split makes claims only from oppose and concern, with source agent naming the advocate and version, affected ids the cited ids plus the target; amending the operation leaves the claims in place."
+  description: "#2024: an advocate review with oppose, concern and support opinions; the split makes claims only from oppose and concern, with source agent naming the advocate and version, affected ids the cited ids plus the target when the splitter names none; the triage runs after it; amending the operation leaves the claims in place. Built in tests/integration/pipelines/test_advocate_concerns_become_claims.py, tests/unit/domain/pipelines/test_notes_to_claims.py (TestAdvocateConcerns) and tests/integration/mcp/test_mcp_claim_tools.py."
   attributes:
-    status: draft
+    status: automated
     implementationFormat: automated
   metadata:
     created_at: 2026-12-05T13:11:08.314Z
@@ -1054,10 +1068,15 @@ testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims:
   type: testcasesketch
   layer_id: testing
   name: Hit rate counts an advocate version's judged claims
-  description: "#2025: two persona versions with judged claims; list_advocates and the advocate read give each version's counts by validity and the number judged; unjudged claims don't count."
+  description: "#2025: an advocate's agent claims judged under two persona versions: counts by validity and the judged number per version and overall; a re-judged claim counts once, a cleared verdict and unjudged claims don't count."
   attributes:
-    status: draft
+    status: automated
     implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/pipelines/test_advocate_concerns_become_claims.py
+        symbol: test_hit_rate_counts_an_advocate_versions_judged_claims_by_current_verdict
   metadata:
     created_at: 2026-12-05T13:11:08.314Z
     updated_at: 2026-12-05T13:11:08.314Z

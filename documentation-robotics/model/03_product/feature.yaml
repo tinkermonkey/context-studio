@@ -804,7 +804,7 @@ product.feature.claims-from-conversations:
   name: Claims from conversations
   description: "#2021: when a subject-matter expert works through a taxonomy with Claude Code or another MCP client, a problem or intent they state becomes a claim (submit_claims, note source reviewer, note ref conversation:<client>:<date>, note text their words) and their judgment a verdict (judge_claim, adjudicated_by their name). The agent checks list_claims on the entity first so a judgment lands on the existing claim. The MCP server's instructions say when to record; the practice's rules (tinkermonkey/claude-plugins) say the same for Claude Code sessions."
   attributes:
-    status: planned
+    status: delivered
     priority: high
   metadata:
     created_at: 2026-12-05T13:11:13.829Z
@@ -817,9 +817,9 @@ product.feature.proposals-resolve-claims:
   type: feature
   layer_id: product
   name: Proposals resolve claims
-  description: "#2022: a proposal's operation names the claims it resolves (REST create and amend, MCP propose_changes); once that operation applies, each claim reads resolved with the proposal and operation named. Rejected or withdrawn, the claims stay open."
+  description: "#2022: a proposal's operation names the claims it resolves (resolves_claim_ids: REST create and amend, MCP propose_changes); once that operation applies, each claim reads resolved with the operation and its proposal named (resolved_by_operation_id, resolved_by_proposal_id, derived on read from the applied operation, not stored on the claim). Rejected, withdrawn or reverted, the claims stay or return to open. list_claims and the Claims page show the state (open, resolved, not a defect) and filter by it."
   attributes:
-    status: planned
+    status: delivered
     priority: high
   metadata:
     created_at: 2026-12-05T13:11:13.829Z
@@ -849,7 +849,7 @@ product.feature.proposal-review-splits-its-reasons-into-claims:
   name: Proposal review splits its reasons into claims
   description: "#2023: once a proposal's operations are decided, an agent runs notes_to_claims with scope proposal_id (proposers' op:<operation id> notes and decision:<decision id> reasons, and advocates' opinions) and then claim_triage on the claims it stored, over MCP (so it works for a mirrored taxonomy such as dr_spec); the proposal tools' descriptions and the practice's proposal review (practice:pr-review, /review-and-merge) say to. Claims split from Austin's own decision reasons wait for his verdict, with a one-click agree on the Claims page; the Claims page filters by the proposal a claim's note came from."
   attributes:
-    status: planned
+    status: delivered
     priority: high
   metadata:
     created_at: 2026-12-05T13:11:13.829Z
@@ -862,9 +862,9 @@ product.feature.advocate-concerns-become-claims:
   type: feature
   layer_id: product
   name: Advocate concerns become claims
-  description: "#2024: notes_to_claims reads an advocate's oppose and concern opinions as notes (note ref opinion:<opinion id>, text the rationale, affected entities the cited ids plus the operation's target, proposed change the suggested change); support and no view are skipped. The claims carry note source agent naming the advocate and persona version. An amended operation leaves its claims in place. advocate_review can end with the split and a triage when asked."
+  description: "#2024: notes_to_claims reads an advocate's oppose and concern opinions as notes (note ref opinion:<opinion id>, text the rationale, subject the operation's target, the cited ids and the target shown to the splitter and the claim's affected entities when it names none, the suggested change shown as what to propose); support and no view are skipped. The claims carry note source agent naming the advocate and persona version (stored on the note, with the advocate id and version derived from the opinion), and a proposal's claims include them. An amended operation leaves its claims in place. advocate_review can end with the split and a triage when asked (claims: split or triage, over the API, the chat and MCP). Over MCP a client's own observations are agent claims too (submit_claims with note_source agent and note_agent)."
   attributes:
-    status: planned
+    status: delivered
     priority: high
   metadata:
     created_at: 2026-12-05T13:11:13.830Z
@@ -877,10 +877,15 @@ product.feature.advocate-hit-rate:
   type: feature
   layer_id: product
   name: Advocate hit rate
-  description: "#2025: per advocate and per persona version, of its judged claims how many were real defects, works as designed, judgment calls or out of scope, with the number of judged claims behind it; shown on the Advocates page and in list_advocates."
+  description: "#2025: each advocate shows its hit rate (real defects over the claims from its opinions that a person judged), overall and per persona version, with the judged claims behind it by verdict; on the Advocates page (table column and inspector) and in list_advocates and the advocates API."
   attributes:
-    status: planned
+    status: delivered
     priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/advocates/AdvocateInspector.tsx
+        symbol: AdvocateInspector
   metadata:
     created_at: 2026-12-05T13:11:13.830Z
     updated_at: 2026-12-05T13:11:13.830Z

@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 233   |
-| Intra-Layer Relationships | 512   |
-| Inter-Layer Relationships | 625   |
-| Inbound Relationships     | 299   |
-| Outbound Relationships    | 326   |
+| Elements                  | 237   |
+| Intra-Layer Relationships | 531   |
+| Inter-Layer Relationships | 627   |
+| Inbound Relationships     | 300   |
+| Outbound Relationships    | 327   |
 
 **Cross-Layer References**:
 
@@ -93,7 +93,7 @@ Application components, services, and interactions.
 | `application.applicationcomponent.skos-interchange-adapter`                 | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.source-chat-tools`                        | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.spa-cy-nlp-processor`                     | `applicationcomponent`     | 3             |
-| `application.applicationcomponent.sqlite-advocate-repository`               | `applicationcomponent`     | 1             |
+| `application.applicationcomponent.sqlite-advocate-repository`               | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.sqlite-approval-policy-repository`        | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.sqlite-batch-repository`                  | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.sqlite-change-proposal-repository`        | `applicationcomponent`     | 2             |
@@ -200,7 +200,7 @@ Application components, services, and interactions.
 | `application.applicationservice.chat-settings`                              | `applicationservice`       | 2             |
 | `application.applicationservice.chat-tool`                                  | `applicationservice`       | 12            |
 | `application.applicationservice.claim-repository`                           | `applicationservice`       | 2             |
-| `application.applicationservice.claim-service`                              | `applicationservice`       | 14            |
+| `application.applicationservice.claim-service`                              | `applicationservice`       | 13            |
 | `application.applicationservice.claim-triage-categories`                    | `applicationservice`       | 3             |
 | `application.applicationservice.configuration-store`                        | `applicationservice`       | 3             |
 | `application.applicationservice.conversation-repository`                    | `applicationservice`       | 2             |
@@ -725,7 +725,6 @@ flowchart TB
 | `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.claim-service`                                        | `data-model.objectschema.claim-verdict`                                                      | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.claim-service`                                        | `business.businessservice.proposal-adjudication-service`                                     | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.claim-service`                                        | `product.feature.advocate-concerns-become-claims`                                            | `product`     | `realizes`   | many-to-many | medium   |
-| `application.applicationservice.realizes.product.feature`              | `application.applicationservice.claim-service`                                        | `product.feature.advocate-hit-rate`                                                          | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.claim-service`                                        | `product.feature.claim-history`                                                              | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.claim-service`                                        | `product.feature.claims-from-conversations`                                                  | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.claim-service`                                        | `product.feature.import-claims-file`                                                         | `product`     | `realizes`   | many-to-many | medium   |
@@ -964,7 +963,7 @@ Composition root collaboration: app.py wires domain services to infrastructure a
 
 **Type**: `applicationcomponent`
 
-adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel, each with its persona, its stated bar when it has one, and (#2025) its hit rate per persona version from judged claims with the number judged), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; allowed on a mirrored taxonomy, since it changes nothing) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app.
+adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel, each with its persona, its stated bar when it has one, and (#2025) its hit rate per persona version from judged claims with the number judged), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; claims split or triage (#2024) ends the run with the opinions as claims; allowed on a mirrored taxonomy, since it changes nothing, though a claims step on one needs the client's own MCP call) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app.
 
 #### Attributes
 
@@ -1190,7 +1189,7 @@ Records domain events to the change audit trail — subscribes to domain events 
 
 **Type**: `applicationcomponent`
 
-Chat/MCP tools on a taxonomy's claims: submit_claims (note source maintainer, reviewer or agent; agent names the agent, #2024), list_claims (filtered by state and by proposal, #2022, #2023, #2028), and judge_claim (#2021): sets or clears a claim's verdict through ClaimService.set_verdict with adjudicated_by required, the person who judged it by name; its description says a verdict is a judgment a person gave, never the agent's own.
+Chat/MCP tools on a taxonomy's claims: submit_claims (note source maintainer, reviewer or agent; an agent's note names the agent in note_agent, such as the client's name, and no other does, #2024; the MCP instructions tell a client to record its own observations that way), list_claims (filtered by state, by proposal (#2022, #2023, #2028; #2024 includes its advocates' opinions) and by note_source (#2024); a claim split from an advocate's opinion carries note_advocate_id and note_advocate_version), and judge_claim (#2021): sets or clears a claim's verdict through ClaimService.set_verdict with adjudicated_by required, the person who judged it by name; its description says a verdict is a judgment a person gave, never the agent's own.
 
 #### Attributes
 
@@ -2405,11 +2404,12 @@ Stores advocates, their kept persona versions, taxonomy panels and opinions in l
 
 #### Relationships
 
-| Type        | Related Element                                   | Predicate  | Direction |
-| ----------- | ------------------------------------------------- | ---------- | --------- |
-| inter-layer | `data-model.objectschema.advocate`                | `accesses` | outbound  |
-| inter-layer | `data-model.objectschema.advocate-opinion`        | `accesses` | outbound  |
-| intra-layer | `application.applicationservice.advocate-service` | `realizes` | outbound  |
+| Type        | Related Element                                     | Predicate     | Direction |
+| ----------- | --------------------------------------------------- | ------------- | --------- |
+| inter-layer | `data-model.objectschema.advocate`                  | `accesses`    | outbound  |
+| inter-layer | `data-model.objectschema.advocate-opinion`          | `accesses`    | outbound  |
+| intra-layer | `application.applicationfunction.advocate-hit-rate` | `assigned-to` | outbound  |
+| intra-layer | `application.applicationservice.advocate-service`   | `realizes`    | outbound  |
 
 ### SQLite Approval Policy Repository {#sqlite-approval-policy-repository}
 
@@ -3080,7 +3080,7 @@ Domain event fired when a remote sync push or pull operation completes
 
 **Type**: `applicationfunction`
 
-#2025: counts an advocate's judged claims (note source agent, naming the advocate) by verdict validity, per advocate and per persona version, with the number judged; read by list_advocates, the advocates API and the Advocates page.
+#2025: AdvocateService.hit_rates reads SQLiteAdvocateRepository.hit_rates, one grouped query that counts each judged claim once by its current verdict's validity (agent notes "opinion:&lt;id&gt;", superseded claims left out) per advocate and persona version. The hit rate is real_defect / judged; list_advocates and the advocates API carry it overall and per version, with the judged count.
 
 #### Relationships
 
@@ -3091,8 +3091,8 @@ Domain event fired when a remote sync push or pull operation completes
 | inter-layer | `motivation.requirement.agent-claims-stay-apart-from-peoples`               | `satisfies`   | outbound  |
 | inter-layer | `testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims` | `tests`       | inbound   |
 | intra-layer | `application.applicationcomponent.advocate-chat-tools`                      | `assigned-to` | inbound   |
+| intra-layer | `application.applicationcomponent.sqlite-advocate-repository`               | `assigned-to` | inbound   |
 | intra-layer | `application.applicationservice.advocate-service`                           | `realizes`    | outbound  |
-| intra-layer | `application.applicationservice.claim-service`                              | `serves`      | inbound   |
 
 ### Advocate lookup tools {#advocate-lookup-tools}
 
@@ -3907,7 +3907,7 @@ HTTP REST interface exposed by FastAPI, providing all routes for ontology manage
 
 **Type**: `applicationprocess`
 
-The advocate_review pipeline type (domain/pipelines/advocate_review/): input \{proposal_id, advocate_ids?, seqs?, taxonomy_id?, split_claims?\}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Its persona is the system prompt (system_prompt(): name, constituent, perspective, and its stated bar for oppose and concern only when it has one, so a persona with no bar is prompted exactly as before) and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata. When asked (#2024), it ends by splitting the run's oppose and concern opinions into claims and triaging them.
+The advocate_review pipeline type (domain/pipelines/advocate_review/): input \{proposal_id, advocate_ids?, seqs?, taxonomy_id?, claims?\}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Its persona is the system prompt (system_prompt(): name, constituent, perspective, and its stated bar for oppose and concern only when it has one, so a persona with no bar is prompted exactly as before) and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata. When asked (#2024: claims split, or triage) it ends by taking the opinions into claims through the ClaimStep port (the orchestrator factory runs notes_to_claims on the proposal, then for triage claim_triage on its untriaged claims, each with its pipeline's default configuration under the run's id, as steps of the run): a step that fails is a warning and the recorded opinions stand; each step's result is in the run's output under claims; without the port, or for another value, the run is refused.
 
 #### Relationships
 
@@ -4113,7 +4113,7 @@ A pipeline that does nothing, registered for exercising the run lifecycle.
 
 **Type**: `applicationprocess`
 
-Splits notes into claims against the taxonomy and stores them. Entity names resolve through claim ref resolution; category hints come from the run's configuration, whose default is the neutral category set. Scope proposal_id reads a proposal's op:&lt;operation id&gt; notes, decision:&lt;decision id&gt; reasons and (#2024) its advocates' oppose and concern opinions as opinion:&lt;opinion id&gt; notes (source agent, naming the advocate and persona version; affected ids the cited ids plus the operation's target; proposed change the suggested change). Each note is stored once (#2028). A re-split supersedes the claims it no longer produces instead of deleting them (#2028).
+Splits notes into claims against the taxonomy and stores them. Entity names resolve through claim ref resolution; category hints come from the run's configuration, whose default is the neutral category set. Scope proposal_id reads a proposal's op:&lt;operation id&gt; notes, decision:&lt;decision id&gt; reasons and (#2024) its advocates' oppose and concern opinions as opinion:&lt;opinion id&gt; notes (support and no view are skipped; stale ones stay, so amending an operation leaves its claims in place): source agent, naming "&lt;advocate name&gt; v&lt;persona version&gt;"; the note text the rationale, its subject the operation's target (the taxonomy for an opinion on the whole proposal); the splitter is shown the entities cited and the operation's target, and the suggested change, and a claim it names no entity for is about the cited ones. A client's note (scope notes) may be an agent's too, with the agent named. Each note is stored once (#2028). A re-split supersedes the claims it no longer produces instead of deleting them (#2028).
 
 #### Relationships
 
@@ -4713,7 +4713,7 @@ Hexagonal port: a taxonomy's claims.
 
 **Type**: `applicationservice`
 
-A taxonomy's claims: submit by key, triage, verdicts, export. Each claim reads a state derived from its record: open (untriaged), triaged, judged, resolved (an operation naming it applied), not a defect (judged works as designed, judgment call or out of scope) or superseded; lists filter by state (default: still needing attention) and by the proposal a claim's note came from (#2022, #2023, #2028). A changed or cleared verdict keeps the earlier one in the claim's verdict history (#2028); a re-split supersedes the claims it no longer produces instead of deleting them, deleting only those never triaged or judged (#2028). A note's text is stored once (#2028). Marks claims resolved when the operation naming them applies (#2022), records a person's agree on a claim from their own decision reason (#2023), and gives advocate hit rates from judged claims (#2025).
+A taxonomy's claims: submit by key (a changed text on a triaged or judged claim supersedes it and starts a new claim; a line with superseded_at is restored as superseded), retire_note_claims (a re-split supersedes the claims it dropped that were triaged, judged, ever judged or resolved, and deletes the rest), triage, set_verdict and clear_verdict (each keeps the earlier verdict in the claim's history; the same answer again is a no-op), agree_with_reason (#2023, #2058: a person's verdict on a claim split from their own decision reason, following the claim's triage: validity, category, severity and fix scope, with the reason as rationale; refused for an untriaged claim), and list/count by state (states None means every state but superseded). Claims read with their state, the proposal their note came from (note_proposal_id) and who decided (note_decided_by).
 
 #### Attributes
 
@@ -4735,7 +4735,6 @@ A taxonomy's claims: submit by key, triage, verdicts, export. Each claim reads a
 | inter-layer | `data-model.objectschema.claim-verdict`                             | `accesses`   | outbound  |
 | inter-layer | `business.businessservice.proposal-adjudication-service`            | `realizes`   | outbound  |
 | inter-layer | `product.feature.advocate-concerns-become-claims`                   | `realizes`   | outbound  |
-| inter-layer | `product.feature.advocate-hit-rate`                                 | `realizes`   | outbound  |
 | inter-layer | `product.feature.claim-history`                                     | `realizes`   | outbound  |
 | inter-layer | `product.feature.claims-from-conversations`                         | `realizes`   | outbound  |
 | inter-layer | `product.feature.import-claims-file`                                | `realizes`   | outbound  |
@@ -4753,7 +4752,6 @@ A taxonomy's claims: submit by key, triage, verdicts, export. Each claim reads a
 | intra-layer | `application.applicationcomponent.claim-chat-tools`                 | `serves`     | outbound  |
 | intra-layer | `application.applicationcomponent.claims-file-importer`             | `serves`     | outbound  |
 | intra-layer | `application.applicationcomponent.dr-claims-importer`               | `serves`     | outbound  |
-| intra-layer | `application.applicationfunction.advocate-hit-rate`                 | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.advocate-review-pipeline`           | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.claim-triage-pipeline`              | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`           | `serves`     | outbound  |
@@ -6675,4 +6673,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-07T22:44:23.689Z | Model Version: 0.1.0
+Generated: 2026-12-08T03:02:02.201Z | Model Version: 0.1.0

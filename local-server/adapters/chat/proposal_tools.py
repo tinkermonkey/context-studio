@@ -332,6 +332,15 @@ OPERATION_SCHEMA: dict[str, Any] = {
                 " (0 included), pipelines' operations too; a person decides it"
             ),
         },
+        "resolves_claim_ids": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": (
+                "Ids of the taxonomy's claims (list_claims) this change resolves: once it"
+                " applies they read resolved, with this proposal named. While it is pending,"
+                " rejected or withdrawn they stay open"
+            ),
+        },
         "replacement": {
             "type": "string",
             "description": (
@@ -349,6 +358,20 @@ OPERATION_SCHEMA: dict[str, Any] = {
 }
 # The keys an operation takes; anything else is refused, never dropped (#1962).
 OPERATION_KEYS = frozenset(OPERATION_SCHEMA["properties"])
+
+
+# What to do once a proposal's operations are decided (#2023); the server's
+# instructions and get_proposal say it the same way
+SPLIT_REASONS_STEP = (
+    " Once its operations are decided, split its reasons into claims: run_refinement with"
+    ' pipeline "notes_to_claims" and scope {"proposal_id": <this id>} (it reads the'
+    " operations' notes, the reviewers' reasons and the advocates' concerns), follow it with"
+    " get_run, then"
+    ' run_refinement with pipeline "claim_triage" and scope {"proposal_id": <this id>,'
+    ' "untriaged": true}; list_claims with proposal_id then lists them with their triage.'
+    " A claim split from a person's own decision reason waits for their verdict on the"
+    " Claims page: never record one for them."
+)
 
 
 class _ProposalTool(ToolBase):
@@ -753,6 +776,7 @@ def _merged(item: dict[str, Any], operation: Any) -> dict[str, Any]:
         "probability": operation.probability,
         "replacement": operation.proposed_replacement_id,
         "alternatives": operation.alternatives,
+        "resolves_claim_ids": operation.resolves_claim_ids,
     }
     merged = {**kept, **item}
     if isinstance(item.get("fields"), dict):
@@ -874,6 +898,7 @@ def _drafts(raw: Sequence[Any]) -> tuple[list[OperationDraft], list[OperationErr
                 probability=item.get("probability"),
                 replacement=item.get("replacement"),
                 alternatives=item.get("alternatives") or [],
+                resolves_claim_ids=item.get("resolves_claim_ids") or [],
             )
         )
     return drafts, errors
@@ -1112,6 +1137,7 @@ class GetProposalTool(_ProposalTool):
         " When advocates gave opinions, an operation has panel, one line on each"
         " advocate's latest opinion (e.g. 2 support, 1 concern (1 stale)), and the"
         " proposal has panel for opinions on it as a whole; get_opinions has them in full."
+        + SPLIT_REASONS_STEP
     )
     input_schema = {
         "type": "object",

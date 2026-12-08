@@ -38,6 +38,7 @@ from adapters.web.schemas.advocates import (
     ProposalOpinionsResponse,
 )
 from adapters.web.schemas.pipelines import PipelineRunResponse
+from domain.advocacy.entities import Advocate
 from domain.advocacy.exceptions import (
     AdvocacyError,
     AdvocateEditConflictError,
@@ -88,6 +89,12 @@ def _http_error(exc: Exception) -> HTTPException:
     return HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
 
 
+def _responses(service: AdvocateService, advocates: list[Advocate]) -> list[AdvocateResponse]:
+    """The advocates with their hit rates, which one query reads for all of them."""
+    hit_rates = service.hit_rates()
+    return [AdvocateResponse.from_domain(a, hit_rates.get(a.id)) for a in advocates]
+
+
 # ------------------------------------------------------------------ advocates
 
 
@@ -98,7 +105,7 @@ async def list_advocates(
 ) -> AdvocateListResponse:
     """The workspace's advocates, by name."""
     advocates = await run_sync_in_executor(service.list_advocates, include_retired)
-    items = [AdvocateResponse.from_domain(a) for a in advocates]
+    items = await run_sync_in_executor(_responses, service, advocates)
     return AdvocateListResponse(items=items, total=len(items))
 
 
@@ -124,7 +131,7 @@ async def create_advocate(
         )
     except Exception as exc:
         raise _http_error(exc) from exc
-    return AdvocateResponse.from_domain(advocate)
+    return (await run_sync_in_executor(_responses, service, [advocate]))[0]
 
 
 @router.get(
@@ -137,7 +144,7 @@ async def get_advocate(
     advocate = await run_sync_in_executor(service.get, advocate_id)
     if advocate is None:
         raise _http_error(AdvocateNotFoundError(advocate_id))
-    return AdvocateResponse.from_domain(advocate)
+    return (await run_sync_in_executor(_responses, service, [advocate]))[0]
 
 
 @router.patch(
@@ -172,7 +179,7 @@ async def update_advocate(
         )
     except Exception as exc:
         raise _http_error(exc) from exc
-    return AdvocateResponse.from_domain(advocate)
+    return (await run_sync_in_executor(_responses, service, [advocate]))[0]
 
 
 @router.delete(
@@ -189,7 +196,7 @@ async def retire_advocate(
         advocate = await run_sync_in_executor(service.retire, advocate_id)
     except Exception as exc:
         raise _http_error(exc) from exc
-    return AdvocateResponse.from_domain(advocate)
+    return (await run_sync_in_executor(_responses, service, [advocate]))[0]
 
 
 # --------------------------------------------------------------------- panels
@@ -209,7 +216,7 @@ async def get_panel(
     except Exception as exc:
         raise _http_error(exc) from exc
     return PanelResponse(
-        taxonomy_id=taxonomy_id, advocates=[AdvocateResponse.from_domain(a) for a in panel]
+        taxonomy_id=taxonomy_id, advocates=await run_sync_in_executor(_responses, service, panel)
     )
 
 
@@ -238,7 +245,7 @@ async def set_panel(
     except Exception as exc:
         raise _http_error(exc) from exc
     return PanelResponse(
-        taxonomy_id=taxonomy_id, advocates=[AdvocateResponse.from_domain(a) for a in panel]
+        taxonomy_id=taxonomy_id, advocates=await run_sync_in_executor(_responses, service, panel)
     )
 
 
@@ -306,6 +313,8 @@ async def ask_advocates(
         input_data["advocate_ids"] = list(dict.fromkeys(asked.advocate_ids))
     if asked.seqs is not None:
         input_data["seqs"] = list(dict.fromkeys(asked.seqs))
+    if asked.claims is not None:
+        input_data["claims"] = asked.claims
     try:
         run = await run_sync_in_executor(
             executor.submit, PipelineType.ADVOCATE_REVIEW, None, None, input_data

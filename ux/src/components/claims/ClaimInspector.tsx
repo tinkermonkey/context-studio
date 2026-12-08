@@ -1,11 +1,14 @@
 import { useMemo } from "react";
 import { Button, Chip, Icon, InspectorPanel, KVGrid, ProgressBar } from "@tinkermonkey/heimdall-ui";
-import type { Claim, ClaimTriage } from "@/api/services/claims";
+import type { Claim, ClaimTriage, ClaimVerdictEntry } from "@/api/services/claims";
 import { EntityLink } from "@/components/entity/EntityLink";
+import { ProposalLink } from "@/components/proposals/ProposalLink";
 import { formatDate } from "@/utils/dateFormatting";
 import {
   FIX_SCOPE_LABELS,
   SEVERITY_LABELS,
+  STATE_LABELS,
+  STATE_VARIANT,
   VALIDITY_LABELS,
   VALIDITY_VARIANT,
   formatProbability,
@@ -13,6 +16,7 @@ import {
   isValidity,
   rankedProbabilities,
 } from "./claimModel";
+import { AgreeWithReason } from "./AgreeWithReason";
 import { ClaimVerdictForm } from "./ClaimVerdictForm";
 import { useClaimEntities, type ClaimEntity } from "./useClaimEntities";
 import "./claims.css";
@@ -47,6 +51,26 @@ function EntityRef({ id, entity, testId }: { id: string; entity?: ClaimEntity; t
     <span className="claim-entity" data-testid={testId}>
       {content}
     </span>
+  );
+}
+
+/** One line of a claim's verdict history: what was judged (or cleared), by whom, when. */
+function VerdictHistoryRow({ entry }: { entry: ClaimVerdictEntry }) {
+  const validity = entry.validity;
+  return (
+    <li className="claim-history__row" data-testid="claim-verdict-history-row">
+      <div className="claim-history__head">
+        {validity && isValidity(validity) ? (
+          <Chip variant={VALIDITY_VARIANT[validity]}>{VALIDITY_LABELS[validity]}</Chip>
+        ) : (
+          <Chip form="inferred">cleared</Chip>
+        )}
+        <span className="claim-ref">
+          {entry.adjudicated_by} · {formatDate(entry.adjudicated_at)}
+        </span>
+      </div>
+      {entry.rationale && <p className="claim-note">{entry.rationale}</p>}
+    </li>
   );
 }
 
@@ -148,6 +172,8 @@ interface ClaimInspectorProps {
   claim: Claim;
   /** The claim's taxonomy, so a claim naming it links to its page. */
   taxonomy?: { id: string; label: string };
+  /** Show only the claims split from this proposal's notes. */
+  onShowProposal?: (proposalId: string) => void;
   onClose: () => void;
 }
 
@@ -155,7 +181,7 @@ interface ClaimInspectorProps {
  * The selected claim: its text, the note it came from, the entities it names,
  * the decision model's triage, and the verdict form.
  */
-export function ClaimInspector({ claim, taxonomy, onClose }: ClaimInspectorProps) {
+export function ClaimInspector({ claim, taxonomy, onShowProposal, onClose }: ClaimInspectorProps) {
   const affected = useMemo(() => claim.affected_ids ?? [], [claim.affected_ids]);
   const ids = useMemo(
     () => [...new Set([claim.subject_id, ...affected].filter((id): id is string => !!id))],
@@ -195,11 +221,45 @@ export function ClaimInspector({ claim, taxonomy, onClose }: ClaimInspectorProps
               </p>
             )}
             <div className="claim-chips">
-              <Chip variant={claim.note_source === "maintainer" ? "violet" : "cyan"}>
-                {claim.note_source}
+              <Chip variant={STATE_VARIANT[claim.state]} data-testid="claim-state">
+                {STATE_LABELS[claim.state]}
+              </Chip>
+              <Chip
+                variant={
+                  claim.note_source === "maintainer"
+                    ? "violet"
+                    : claim.note_source === "agent"
+                      ? "amber"
+                      : "cyan"
+                }
+                data-testid="claim-note-source"
+              >
+                {claim.note_source === "agent" && claim.note_agent
+                  ? `agent: ${claim.note_agent}`
+                  : claim.note_source}
               </Chip>
               {claim.category_hint && <Chip form="inferred">{claim.category_hint}</Chip>}
             </div>
+            {claim.superseded_at && (
+              <p className="claim-note" data-testid="claim-superseded">
+                <span className="claim-label">Superseded</span> {formatDate(claim.superseded_at)}: a
+                split of its note no longer produced it
+                {claim.superseded_by ? ` (run ${claim.superseded_by.slice(0, 8)})` : ""}. Its triage
+                and verdicts are kept.
+              </p>
+            )}
+            {claim.resolved_by_proposal_id && (
+              <p className="claim-note" data-testid="claim-resolved-by">
+                <span className="claim-label">Resolved by</span>{" "}
+                <ProposalLink
+                  proposalId={claim.resolved_by_proposal_id}
+                  operationId={claim.resolved_by_operation_id ?? undefined}
+                  data-testid="claim-resolved-by-link"
+                >
+                  its proposal
+                </ProposalLink>
+              </p>
+            )}
           </div>
         </InspectorPanel.Section>
 
@@ -209,6 +269,30 @@ export function ClaimInspector({ claim, taxonomy, onClose }: ClaimInspectorProps
             <p className="claim-note" data-testid="claim-note">
               {claim.note_text || "No note text recorded."}
             </p>
+            {claim.note_proposal_id && (
+              <p className="claim-note" data-testid="claim-note-proposal">
+                <span className="claim-label">From proposal</span>{" "}
+                <ProposalLink
+                  proposalId={claim.note_proposal_id}
+                  data-testid="claim-note-proposal-link"
+                >
+                  open it
+                </ProposalLink>
+                {onShowProposal && (
+                  <>
+                    {" · "}
+                    <button
+                      type="button"
+                      className="entity-link"
+                      onClick={() => onShowProposal(claim.note_proposal_id!)}
+                      data-testid="claim-note-proposal-filter"
+                    >
+                      its claims
+                    </button>
+                  </>
+                )}
+              </p>
+            )}
           </div>
         </InspectorPanel.Section>
 
@@ -266,8 +350,21 @@ export function ClaimInspector({ claim, taxonomy, onClose }: ClaimInspectorProps
         </InspectorPanel.Section>
 
         <InspectorPanel.Section title="Verdict">
-          <ClaimVerdictForm key={claim.id} claim={claim} />
+          <div className="claim-stack">
+            <AgreeWithReason claim={claim} />
+            <ClaimVerdictForm key={claim.id} claim={claim} />
+          </div>
         </InspectorPanel.Section>
+
+        {(claim.verdict_history?.length ?? 0) > 0 && (
+          <InspectorPanel.Section title="Verdict history" count={claim.verdict_history?.length}>
+            <ol className="claim-history" data-testid="claim-verdict-history">
+              {[...(claim.verdict_history ?? [])].reverse().map((entry, n) => (
+                <VerdictHistoryRow key={`${entry.adjudicated_at}-${n}`} entry={entry} />
+              ))}
+            </ol>
+          </InspectorPanel.Section>
+        )}
       </InspectorPanel>
     </div>
   );

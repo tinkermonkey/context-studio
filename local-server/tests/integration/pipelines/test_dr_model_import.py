@@ -24,6 +24,7 @@ from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
 from adapters.persistence.sqlite.connection import create_local_db_engine, create_session_factory
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
+from scripts.dr_bootstrap_loader import iter_elements
 from scripts.dr_model_loader import ModelImportSummary, import_dr_model
 from scripts.dr_ontology_loader import DR_SOURCE, import_dr_ontology
 from scripts.import_dr_model import DEFAULT_VIEWER_DIR, build_import_service
@@ -37,18 +38,8 @@ MODEL_DIR = DEFAULT_VIEWER_DIR / "documentation-robotics" / "model"
 
 
 def _model_layer_counts() -> dict[str, int]:
-    """
-    Element count per layer, counted in the layer's files (the folder its
-    manifest.yaml entry names); the manifest no longer carries counts.
-    """
-    manifest = yaml.safe_load((MODEL_DIR / "manifest.yaml").read_text())
-    return {
-        layer: sum(
-            len(yaml.safe_load(path.read_text()) or {})
-            for path in (DEFAULT_VIEWER_DIR / spec["path"]).glob("*.yaml")
-        )
-        for layer, spec in manifest["layers"].items()
-    }
+    """Element count per layer, counted from the layer files (the manifest keeps no counts)."""
+    return dict(Counter(element["layer_id"] for element in iter_elements(DEFAULT_VIEWER_DIR)))
 
 
 def _model_relationship_count() -> int:
@@ -114,7 +105,7 @@ class TestDrModelImportAgainstModelSpec:
         assert totals["relationships_created"] == EXPECTED_RELATIONSHIPS
         assert totals["individuals_skipped"] == totals["relationships_skipped"] == 0
 
-    def test_per_layer_counts_match_the_model_manifest(self, imported):
+    def test_per_layer_counts_match_the_model_files(self, imported):
         created = {
             layer: counts.individuals_created for layer, counts in imported["first"].layers.items()
         }

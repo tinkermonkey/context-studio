@@ -68,7 +68,7 @@ async function openSelect() {
 }
 
 async function pick(groupName: string, label: RegExp) {
-  const group = screen.getByRole("group", { name: groupName });
+  const group = screen.getByRole("radiogroup", { name: groupName });
   await userEvent.click(within(group).getByRole("radio", { name: label }));
 }
 
@@ -77,7 +77,7 @@ const byOp = (label: RegExp) => pick("Show operations by op", label);
 const byScope = (label: RegExp) => pick("Show operations by scope", label);
 
 function options(groupName: string): string[] {
-  const group = screen.getByRole("group", { name: groupName });
+  const group = screen.getByRole("radiogroup", { name: groupName });
   return within(group)
     .getAllByRole("radio")
     .map((r) => r.textContent ?? "");
@@ -326,7 +326,7 @@ describe("op and scope filters", () => {
 
     await user.click(screen.getByTestId("proposal-pill-to-decide"));
     expect(shownIds()).toEqual(["op-rename", "op-delete", "op-class"]);
-    const anyOp = within(screen.getByRole("group", { name: "Show operations by op" })).getByRole(
+    const anyOp = within(screen.getByRole("radiogroup", { name: "Show operations by op" })).getByRole(
       "radio",
       { name: "Any op" },
     );

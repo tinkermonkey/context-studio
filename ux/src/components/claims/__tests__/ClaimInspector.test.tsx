@@ -3,7 +3,13 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { setupServer } from "msw/node";
 import { render } from "@/test/test-utils";
-import { claimHandlers, claimOne, claimTwo } from "@/test/claimFixtures";
+import {
+  claimFromMyReason,
+  claimHandlers,
+  claimOne,
+  claimSuperseded,
+  claimTwo,
+} from "@/test/claimFixtures";
 import { ClaimInspector } from "../ClaimInspector";
 
 // The real components, for their ARIA (radio groups, listbox selects, labelled fields).
@@ -21,13 +27,14 @@ vi.mock("@tanstack/react-router", async () => {
   return { ...actual, useNavigate: () => navigate };
 });
 
-const { handlers, requests } = claimHandlers();
+const { handlers, requests } = claimHandlers([claimOne, claimTwo, claimFromMyReason]);
 const server = setupServer(...handlers);
 
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
 afterEach(() => {
   server.resetHandlers();
   requests.verdicts.length = 0;
+  requests.agreed.length = 0;
   requests.schemes.length = 0;
   navigate.mockReset();
   toast.mockReset();
@@ -37,6 +44,32 @@ afterAll(() => server.close());
 const taxonomy = { id: "tax-1", label: "dr_spec" };
 
 describe("ClaimInspector", () => {
+  it("shows an open claim's state, and for a resolved one the proposal that resolved it", () => {
+    const { rerender } = render(
+      <ClaimInspector claim={claimOne} taxonomy={taxonomy} onClose={vi.fn()} />,
+    );
+    expect(screen.getByTestId("claim-state")).toHaveTextContent("triaged");
+    expect(screen.queryByTestId("claim-resolved-by")).not.toBeInTheDocument();
+
+    rerender(
+      <ClaimInspector
+        claim={{
+          ...claimOne,
+          state: "resolved",
+          resolved_by_proposal_id: "prop-9",
+          resolved_by_operation_id: "op-3",
+        }}
+        taxonomy={taxonomy}
+        onClose={vi.fn()}
+      />,
+    );
+    expect(screen.getByTestId("claim-state")).toHaveTextContent("resolved");
+    expect(screen.getByTestId("claim-resolved-by-link")).toHaveAttribute(
+      "href",
+      "/app/proposals/prop-9?selected=op-3",
+    );
+  });
+
   it("shows the claim, its source note and the entities it names", async () => {
     const onClose = vi.fn();
     const user = userEvent.setup();
@@ -174,6 +207,153 @@ describe("ClaimVerdictForm", () => {
       },
     });
     await waitFor(() => expect(toast).toHaveBeenCalledWith("success", "Verdict saved"));
+  });
+
+  it("offers one click to agree with a claim split from your own reason, and nowhere else", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <ClaimInspector claim={claimOne} taxonomy={taxonomy} onClose={vi.fn()} />,
+    );
+    // A claim from someone else's note: no agree, and no verdict is recorded for the person
+    expect(screen.queryByTestId("claim-agree")).not.toBeInTheDocument();
+
+    rerender(<ClaimInspector claim={claimFromMyReason} taxonomy={taxonomy} onClose={vi.fn()} />);
+    // Once the page reloads the claim with its verdict the offer is gone
+    const agree = screen.getByTestId("claim-agree-button");
+    expect(agree).toHaveTextContent("Agree: real defect");
+    expect(agree).toBeEnabled();
+    expect(requests.agreed).toEqual([]);
+    await user.click(agree);
+
+    await waitFor(() => expect(requests.agreed).toEqual(["claim-3"]));
+    await waitFor(() => expect(toast).toHaveBeenCalledWith("success", "Verdict recorded"));
+    expect(requests.verdicts).toEqual([]);
+
+    rerender(
+      <ClaimInspector
+        claim={{
+          ...claimFromMyReason,
+          verdict: {
+            validity: "real_defect",
+            rationale: "",
+            adjudicated_by: "user",
+            adjudicated_at: "2026-11-09T12:00:00Z",
+          },
+        }}
+        taxonomy={taxonomy}
+        onClose={vi.fn()}
+      />,
+    );
+    expect(screen.queryByTestId("claim-agree")).not.toBeInTheDocument();
+  });
+
+  it("names the triage's validity on the agree button, and disables it for an untriaged claim", () => {
+    const { rerender } = render(
+      <ClaimInspector
+        claim={{
+          ...claimFromMyReason,
+          triage: { ...claimFromMyReason.triage!, validity: "works_as_designed" },
+        }}
+        taxonomy={taxonomy}
+        onClose={vi.fn()}
+      />,
+    );
+    expect(screen.getByTestId("claim-agree-button")).toHaveTextContent(
+      "Agree: works as designed",
+    );
+    expect(screen.getByTestId("claim-agree-button")).toBeEnabled();
+
+    rerender(
+      <ClaimInspector
+        claim={{ ...claimFromMyReason, triage: null, state: "open" }}
+        taxonomy={taxonomy}
+        onClose={vi.fn()}
+      />,
+    );
+    expect(screen.getByTestId("claim-agree-button")).toBeDisabled();
+    expect(screen.getByTestId("claim-agree")).toHaveTextContent("Triage it first");
+  });
+
+  it("names the proposal a claim's note came from and filters to its claims", async () => {
+    const user = userEvent.setup();
+    const onShowProposal = vi.fn();
+    render(
+      <ClaimInspector
+        claim={claimFromMyReason}
+        taxonomy={taxonomy}
+        onShowProposal={onShowProposal}
+        onClose={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByTestId("claim-note-proposal-link")).toHaveAttribute(
+      "href",
+      "/app/proposals/prop-9",
+    );
+    await user.click(screen.getByTestId("claim-note-proposal-filter"));
+    expect(onShowProposal).toHaveBeenCalledWith("prop-9");
+  });
+
+  it("lists the earlier verdicts, newest first, and what cleared one", () => {
+    const { rerender } = render(
+      <ClaimInspector claim={claimOne} taxonomy={taxonomy} onClose={vi.fn()} />,
+    );
+    expect(screen.queryByTestId("claim-verdict-history")).not.toBeInTheDocument();
+
+    rerender(<ClaimInspector claim={claimTwo} taxonomy={taxonomy} onClose={vi.fn()} />);
+    const rows = within(screen.getByTestId("claim-verdict-history")).getAllByTestId(
+      "claim-verdict-history-row",
+    );
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveTextContent("works as designed");
+    expect(rows[0]).toHaveTextContent("dr-bench-gold");
+    expect(rows[1]).toHaveTextContent("real defect");
+    expect(rows[1]).toHaveTextContent("They look the same.");
+
+    rerender(
+      <ClaimInspector
+        claim={{
+          ...claimTwo,
+          verdict: null,
+          verdict_history: [
+            ...(claimTwo.verdict_history ?? []),
+            {
+              validity: null,
+              rationale: "",
+              adjudicated_by: "user",
+              adjudicated_at: "2026-11-09T12:00:00Z",
+            },
+          ],
+        }}
+        taxonomy={taxonomy}
+        onClose={vi.fn()}
+      />,
+    );
+    const history = screen.getAllByTestId("claim-verdict-history-row");
+    expect(history[0]).toHaveTextContent("cleared");
+    expect(history[0]).toHaveTextContent("user");
+  });
+
+  it("says when a split of its note dropped a claim, which keeps its answers", () => {
+    render(<ClaimInspector claim={claimSuperseded} taxonomy={taxonomy} onClose={vi.fn()} />);
+
+    expect(screen.getByTestId("claim-state")).toHaveTextContent("superseded");
+    expect(screen.getByTestId("claim-state")).toHaveClass("chip--neutral");
+    expect(screen.getByTestId("claim-superseded")).toHaveTextContent("run 11111111");
+    expect(screen.getByTestId("claim-verdict-recorded")).toHaveTextContent("works as designed");
+  });
+
+  it("names the agent that wrote an agent's note, which stays apart from a person's", () => {
+    const concern = {
+      ...claimOne,
+      note_source: "agent" as const,
+      note_agent: "Newcomer v2",
+      note_ref: "opinion:o-1",
+    };
+    render(<ClaimInspector claim={concern} taxonomy={taxonomy} onClose={vi.fn()} />);
+
+    expect(screen.getByTestId("claim-note-source")).toHaveTextContent("agent: Newcomer v2");
+    expect(screen.getByTestId("claim-inspector")).toHaveTextContent("agent note");
   });
 
   it("starts from the recorded verdict and can clear it", async () => {

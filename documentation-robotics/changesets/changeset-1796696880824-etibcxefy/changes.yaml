@@ -1,0 +1,225 @@
+- type: relationship-delete
+  elementId: application.applicationservice.claim-service::serves::application.applicationfunction.advocate-hit-rate
+  layerName: application
+  before:
+    source: application.applicationservice.claim-service
+    target: application.applicationfunction.advocate-hit-rate
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-08T02:28:04.993Z
+  sequenceNumber: 0
+
+- type: relationship-delete
+  elementId: application.applicationservice.claim-service::realizes::product.feature.advocate-hit-rate
+  layerName: application
+  before:
+    source: application.applicationservice.claim-service
+    target: product.feature.advocate-hit-rate
+    predicate: realizes
+    layer: application
+    targetLayer: product
+  timestamp: 2026-12-08T02:28:04.993Z
+  sequenceNumber: 1
+
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-advocate-repository::assigned-to::application.applicationfunction.advocate-hit-rate
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-advocate-repository
+    target: application.applicationfunction.advocate-hit-rate
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-08T02:28:05.628Z
+  sequenceNumber: 2
+
+- type: update
+  elementId: application.applicationfunction.advocate-hit-rate
+  layerName: application
+  before:
+    id: 0481a519-4ada-429f-86df-ff8d5204c4c5
+    path: application.applicationfunction.advocate-hit-rate
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Advocate Hit Rate
+    description: "#2025: counts an advocate's judged claims (note source agent, naming the advocate) by verdict validity, per advocate and per persona version, with the number judged; read by list_advocates, the advocates API and the Advocates page."
+    metadata: &a1
+      created_at: 2026-12-05T13:11:08.311Z
+      updated_at: 2026-12-05T13:11:08.311Z
+      version: 1
+  after:
+    id: 0481a519-4ada-429f-86df-ff8d5204c4c5
+    path: application.applicationfunction.advocate-hit-rate
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Advocate Hit Rate
+    description: '#2025: AdvocateService.hit_rates reads SQLiteAdvocateRepository.hit_rates, one grouped query that counts each judged claim once by its current verdict''s validity (agent notes "opinion:<id>", superseded claims left out) per advocate and persona version. The hit rate is real_defect / judged; list_advocates and the advocates API carry it overall and per version, with the judged count.'
+    metadata: *a1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/advocate_repo.py
+          symbol: SQLiteAdvocateRepository.hit_rates
+  timestamp: 2026-12-08T02:28:09.257Z
+  sequenceNumber: 3
+
+- type: update
+  elementId: data-model.objectschema.advocate-hit-rate
+  layerName: data-model
+  before:
+    id: 1e2ffb59-09e1-46d2-96ad-c8bb6de55835
+    path: data-model.objectschema.advocate-hit-rate
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Advocate Hit Rate
+    description: "#2025: {advocate_id, advocate_version (None for the advocate's total), judged, by validity: real_defect, works_as_designed, judgment_call, out_of_scope} from the verdicts on its claims."
+    attributes:
+      type: object
+    metadata: &a1
+      created_at: 2026-12-05T13:11:08.311Z
+      updated_at: 2026-12-05T13:11:08.311Z
+      version: 1
+  after:
+    id: 1e2ffb59-09e1-46d2-96ad-c8bb6de55835
+    path: data-model.objectschema.advocate-hit-rate
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Advocate Hit Rate
+    description: "#2025: HitRate, a frozen dataclass of judged-claim counts by verdict validity (real_defect, works_as_designed, judgment_call, out_of_scope); judged is their sum and rate is real_defect / judged, None until one is judged. Given per advocate version, summed for the advocate."
+    attributes:
+      type: object
+      properties:
+        real_defect:
+          type: integer
+        works_as_designed:
+          type: integer
+        judgment_call:
+          type: integer
+        out_of_scope:
+          type: integer
+    metadata: *a1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/advocacy/entities.py
+          symbol: HitRate
+  timestamp: 2026-12-08T02:28:11.624Z
+  sequenceNumber: 4
+
+- type: update
+  elementId: ux.dataconfig.use-advocate-hit-rates
+  layerName: ux
+  before:
+    id: 5de7285a-2c5a-4488-8260-5f961ffe3bee
+    path: ux.dataconfig.use-advocate-hit-rates
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useAdvocateHitRates
+    description: "#2025: an advocate's hit rate per persona version, from the advocate read."
+    attributes:
+      source: api
+      target: advocate.hit_rate
+    metadata: &a1
+      created_at: 2026-12-05T13:11:08.313Z
+      updated_at: 2026-12-05T13:11:08.313Z
+      version: 1
+  after:
+    id: 5de7285a-2c5a-4488-8260-5f961ffe3bee
+    path: ux.dataconfig.use-advocate-hit-rates
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useAdvocateHitRates
+    description: "#2025: an advocate's hit rate over all versions and per persona version, read with the advocate (hit_rate, version_hit_rates) by useAdvocates."
+    attributes:
+      source: api
+      target: advocate.hit_rate, advocate.version_hit_rates
+    metadata: *a1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/api/hooks/advocates.ts
+          symbol: useAdvocates
+  timestamp: 2026-12-08T02:28:13.495Z
+  sequenceNumber: 5
+
+- type: update
+  elementId: testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims
+  layerName: testing
+  before:
+    id: 6b4a6844-3686-4cea-9b80-5833c2a60d38
+    path: testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Hit rate counts an advocate version's judged claims
+    description: "#2025: two persona versions with judged claims; list_advocates and the advocate read give each version's counts by validity and the number judged; unjudged claims don't count."
+    attributes:
+      status: draft
+      implementationFormat: automated
+    metadata: &a1
+      created_at: 2026-12-05T13:11:08.314Z
+      updated_at: 2026-12-05T13:11:08.314Z
+  after:
+    id: 6b4a6844-3686-4cea-9b80-5833c2a60d38
+    path: testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Hit rate counts an advocate version's judged claims
+    description: "#2025: an advocate's agent claims judged under two persona versions: counts by validity and the judged number per version and overall; a re-judged claim counts once, a cleared verdict and unjudged claims don't count."
+    attributes:
+      status: automated
+      implementationFormat: automated
+    metadata: *a1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/integration/pipelines/test_advocate_concerns_become_claims.py
+          symbol: test_hit_rate_counts_an_advocate_versions_judged_claims_by_current_verdict
+  timestamp: 2026-12-08T02:28:17.497Z
+  sequenceNumber: 6
+
+- type: update
+  elementId: product.feature.advocate-hit-rate
+  layerName: product
+  before:
+    id: 2a5cc531-a3ca-4ca3-82ae-58865a8f94cf
+    path: product.feature.advocate-hit-rate
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Advocate hit rate
+    description: "#2025: per advocate and per persona version, of its judged claims how many were real defects, works as designed, judgment calls or out of scope, with the number of judged claims behind it; shown on the Advocates page and in list_advocates."
+    attributes:
+      status: planned
+      priority: medium
+    metadata: &a1
+      created_at: 2026-12-05T13:11:13.830Z
+      updated_at: 2026-12-05T13:11:13.830Z
+      version: 1
+  after:
+    id: 2a5cc531-a3ca-4ca3-82ae-58865a8f94cf
+    path: product.feature.advocate-hit-rate
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Advocate hit rate
+    description: "#2025: each advocate shows its hit rate (real defects over the claims from its opinions that a person judged), overall and per persona version, with the judged claims behind it by verdict; on the Advocates page (table column and inspector) and in list_advocates and the advocates API."
+    attributes:
+      status: delivered
+      priority: medium
+    metadata: *a1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/advocates/AdvocateInspector.tsx
+          symbol: AdvocateInspector
+  timestamp: 2026-12-08T02:28:20.738Z
+  sequenceNumber: 7
+

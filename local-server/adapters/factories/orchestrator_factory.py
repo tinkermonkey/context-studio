@@ -5,6 +5,7 @@ This module provides factory functions that instantiate orchestrators
 and pipeline states based on pipeline type and available services.
 """
 
+from collections.abc import Mapping
 from hashlib import sha256
 from typing import Any, Callable, Type
 
@@ -16,6 +17,7 @@ from adapters.interchange.dr_relationships import (
 from domain.pipelines.advocate_review.orchestrator import (
     AdvocateReviewOrchestrator,
     AdvocateReviewState,
+    ClaimStep,
 )
 from domain.pipelines.litmus_drafting.orchestrator import (
     LitmusDraftingOrchestrator,
@@ -274,6 +276,9 @@ def _build_notes_to_claims(
         ontology_repo=ontology_repo,
         claim_service=claim_service,
         proposal_service=services.get("proposal_service"),
+        # A proposal's scope reads its advocates' concerns too
+        opinion_service=services.get("opinion_service"),
+        advocate_service=services.get("advocate_service"),
         config=services.get("refinement_config", {}),
         run_id=services.get("run_id"),
         status_writer=services.get("status_writer"),
@@ -293,6 +298,7 @@ def _build_advocate_review(
             " required for AdvocateReviewOrchestrator"
         )
     claim_service = services.get("claim_service")
+    claim_steps = services.get("claim_steps")
     return AdvocateReviewOrchestrator(
         llm_provider=llm_provider,
         ontology_repo=ontology_repo,
@@ -307,10 +313,41 @@ def _build_advocate_review(
         # Advocates look the taxonomy up through the chat model's tool calling (#1782)
         chat_model=services.get("chat_model"),
         lookup_tools=services.get("advocate_lookup_tools"),
+        # A run may end by taking the opinions into claims (#2024)
+        claim_step=claim_steps(llm_provider) if claim_steps else None,
         config=services.get("refinement_config", {}),
         run_id=services.get("run_id"),
         status_writer=services.get("status_writer"),
     )
+
+
+def _claim_steps(app_state: Any) -> Callable[[LLMProvider], ClaimStep] | None:
+    """
+    LLM provider -> what runs a claims pipeline (notes_to_claims, claim_triage)
+    as a step of another run: with the pipeline's default implementation and
+    configuration, under the run's id, in the run's own process. None without
+    the app's registries.
+    """
+    implementations = getattr(app_state, "implementation_registry", None)
+    configurations = getattr(app_state, "config_registry", None)
+    if implementations is None or configurations is None:
+        return None
+    resolver = PipelineResolver(implementations, configurations)
+
+    def steps(llm_provider: LLMProvider) -> ClaimStep:
+        async def step(
+            pipeline_type: PipelineType, input_data: Mapping[str, Any], run_id: str
+        ) -> Mapping[str, Any]:
+            selection = resolver.resolve(pipeline_type, None, None)
+            services = build_orchestrator_services(app_state, selection.config, run_id, None)
+            orchestrator, state = create_selected_run(
+                selection, llm_provider, services, run_id, dict(input_data)
+            )
+            return (await orchestrator.execute(state)).result or {}
+
+        return step
+
+    return steps
 
 
 def _advocate_parameters(app_state: Any) -> Callable[[str], dict[str, Any]] | None:
@@ -441,6 +478,7 @@ def build_orchestrator_services(
         "litmus_service": getattr(app_state, "litmus_service", None),
         "litmus_measurement": getattr(app_state, "litmus_measurement", None),
         "advocate_parameters": _advocate_parameters(app_state),
+        "claim_steps": _claim_steps(app_state),
         "chat_model": getattr(app_state, "chat_model", None),
         "advocate_lookup_tools": getattr(app_state, "advocate_lookup_tools", None),
         "extraction_repo": getattr(app_state, "extraction_repo", None),

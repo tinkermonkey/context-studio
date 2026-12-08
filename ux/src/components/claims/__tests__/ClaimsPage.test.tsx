@@ -97,6 +97,21 @@ describe("ClaimsPage", () => {
     expect(params.get("offset")).toBe("0");
   });
 
+  it("filters by the proposal a claim's note came from, and clears the filter", async () => {
+    const user = userEvent.setup();
+    const onSearchChange = renderPage({ taxonomy: "tax-1", proposal: "prop-9-abcdef" });
+
+    await screen.findByTestId("claim-row-claim-1");
+    expect(requests.lists.at(-1)!.get("proposal_id")).toBe("prop-9-abcdef");
+    expect(screen.getByTestId("claims-proposal-link")).toHaveAttribute(
+      "href",
+      "/app/proposals/prop-9-abcdef",
+    );
+
+    await user.click(screen.getByTestId("claims-proposal-filter-clear"));
+    expect(onSearchChange).toHaveBeenLastCalledWith({ taxonomy: "tax-1" });
+  });
+
   it("filters by triage and verdict with labelled radio groups", async () => {
     const user = userEvent.setup();
     const onSearchChange = renderPage({ taxonomy: "tax-1" });
@@ -110,6 +125,46 @@ describe("ClaimsPage", () => {
     const verdict = screen.getByRole("radiogroup", { name: "Verdict" });
     await user.click(within(verdict).getByRole("radio", { name: "With verdict" }));
     expect(onSearchChange).toHaveBeenLastCalledWith({ taxonomy: "tax-1", verdict: "with" });
+  });
+
+  it("lists the claims needing attention by default and offers each state and all", async () => {
+    const user = userEvent.setup();
+    const onSearchChange = renderPage({ taxonomy: "tax-1" });
+
+    await screen.findByTestId("claim-row-claim-1");
+    const trigger = screen.getByTestId("claims-state-filter");
+    expect(trigger).toHaveTextContent("Needs attention");
+    expect(requests.lists.at(-1)!.has("state")).toBe(false);
+
+    await user.click(trigger);
+    for (const name of [/^Needs attention/, /^open/, /^judged/, /^superseded/, /^All/]) {
+      expect(screen.getAllByRole("radio", { name }).length).toBeGreaterThan(0);
+    }
+    await user.click(screen.getByRole("radio", { name: /^superseded/ }));
+    expect(onSearchChange).toHaveBeenLastCalledWith({ taxonomy: "tax-1", state: "superseded" });
+  });
+
+  it("drops the state from the URL when the default is chosen again", async () => {
+    const user = userEvent.setup();
+    const onSearchChange = renderPage({ taxonomy: "tax-1", state: "all" });
+
+    await screen.findByTestId("claim-row-claim-1");
+    expect(screen.getByTestId("claims-state-filter")).toHaveTextContent("All");
+    expect(requests.lists.at(-1)!.get("state")).toBe("all");
+
+    await user.click(screen.getByTestId("claims-state-filter"));
+    await user.click(screen.getByRole("radio", { name: /^Needs attention/ }));
+    expect(onSearchChange).toHaveBeenLastCalledWith({ taxonomy: "tax-1" });
+  });
+
+  it("shows each claim's state and sends the URL's state filter to the claims API", async () => {
+    renderPage({ taxonomy: "tax-1", state: "resolved" });
+
+    await screen.findByTestId("claim-row-claim-1");
+    expect(screen.getByTestId("claim-state-cell-claim-1")).toHaveTextContent("triaged");
+    expect(screen.getByTestId("claim-state-cell-claim-1")).toHaveClass("chip--cyan");
+    expect(screen.getByTestId("claim-state-cell-claim-2")).toHaveTextContent("not a defect");
+    expect(requests.lists.at(-1)!.get("state")).toBe("resolved");
   });
 
   it("selects a claim on row click", async () => {

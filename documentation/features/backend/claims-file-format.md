@@ -96,13 +96,42 @@ python scripts/import_claims.py path/to/claims.jsonl
 The script prints how many claims it stored, how many names matched no
 entity (and which), and how many verdicts it recorded. Re-importing a file
 replaces its claims by key. A replaced claim keeps its triage and verdict
-only if its text is unchanged. A line's verdict is recorded on the claim,
-except over a verdict someone else gave, such as a person's in the app.
+only if its text is unchanged; if its text changed and it had been triaged or
+judged, it stays as a superseded claim and the new text is a new claim under
+the same key. A line's verdict is recorded on the claim, except over a verdict
+someone else gave, such as a person's in the app. A note's text is stored once,
+however many lines carry it.
+
+## What a claim keeps
+
+A claim reads one of six states: `open` (untriaged), `triaged`, `judged` (a
+person's verdict: a real defect), `resolved` (an applied proposal operation
+names it), `not_a_defect` (a person judged it works as designed, a judgment
+call or out of scope) or `superseded` (a later split of its note no longer
+produced it). Only `superseded` is stored. The claims list routes
+(`GET /api/taxonomies/{id}/claims`) and the MCP `list_claims` tool show the
+claims still needing attention (open, triaged and judged) unless `state`
+asks for one state or `all`.
+
+A claim never loses a judgment. Changing or clearing a verdict keeps the earlier
+one in the claim's verdict history (who, when, what; a clearing is a line with
+no validity). A forced re-split deletes only the claims it dropped that were
+never triaged, judged or resolved; the others stay, superseded, pointing at the
+run of the re-split. Triage keeps only its latest answer.
 
 The claims API exports a taxonomy's claims as JSONL too
 (`GET /api/taxonomies/{id}/claims/export`), one stored claim per line with
-its ids, triage and verdict. That export is a record of the workspace, not a
-claims file.
+its ids, state, triage, verdict, verdict history and supersession. It carries
+every claim, superseded ones included, unless `state` says otherwise, so a
+taxonomy's claims travel and back up as one file. That export is a record of
+the workspace, not a claims file. It submits back as it is
+(`POST /api/taxonomies/{id}/claims` with `{"claims": [...]}`): a line with
+`superseded_at` is restored as a superseded claim with its verdict and verdict
+history, a claim new to the workspace keeps the history it carries, and a claim
+already there is left as it is, so submitting an export again changes nothing.
+Triage and resolution belong to the workspace and do not travel, and a line's
+entity ids are the source workspace's: a subject id this taxonomy lacks is
+refused, and an affected id it lacks moves to the claim's unresolved refs.
 
 ## Categories
 

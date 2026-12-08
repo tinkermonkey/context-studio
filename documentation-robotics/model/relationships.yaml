@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-07T22:44:23.628Z
+# Last updated: 2026-12-08T02:40:50.187Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -21142,11 +21142,6 @@
   predicate: serves
   layer: application
   category: structural
-- source: application.applicationservice.claim-service
-  target: application.applicationfunction.advocate-hit-rate
-  predicate: serves
-  layer: application
-  category: structural
 - source: application.applicationfunction.advocate-hit-rate
   target: data-model.objectschema.advocate-hit-rate
   predicate: accesses
@@ -21241,11 +21236,6 @@
 - source: data-store.collection.claims
   target: data-store.collection.proposal-operations
   predicate: references
-  layer: data-store
-  category: structural
-- source: data-store.collection.claims
-  target: data-store.field.resolved-by-operation-id
-  predicate: composes
   layer: data-store
   category: structural
 - source: data-store.collection.claims
@@ -21613,12 +21603,6 @@
   layer: application
   targetLayer: product
   category: structural
-- source: application.applicationservice.claim-service
-  target: product.feature.advocate-hit-rate
-  predicate: realizes
-  layer: application
-  targetLayer: product
-  category: structural
 - source: application.applicationservice.advocate-service
   target: product.feature.advocate-hit-rate
   predicate: realizes
@@ -21804,4 +21788,14 @@
   target: testing.testcasesketch.gold-marking-writes-one-apply-per-row
   predicate: composes
   layer: testing
+  category: structural
+- source: data-store.collection.claim-notes
+  target: data-store.field.claim-notes-agent
+  predicate: composes
+  layer: data-store
+  category: structural
+- source: application.applicationcomponent.sqlite-advocate-repository
+  target: application.applicationfunction.advocate-hit-rate
+  predicate: assigned-to
+  layer: application
   category: structural

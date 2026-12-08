@@ -45,7 +45,14 @@ from domain.ontology.ports import OntologyRepository
 from domain.pipelines.claim_triage import ClaimTriageOrchestrator, ClaimTriageState
 from domain.pipelines.claim_triage.configurations.default import get_default_config
 from domain.pipelines.entities import PipelineType
-from domain.versioning.claims import Claim, ClaimFilter, ClaimService, TriageScore, score_triage
+from domain.versioning.claims import (
+    HUMAN_SOURCES,
+    Claim,
+    ClaimFilter,
+    ClaimService,
+    TriageScore,
+    score_triage,
+)
 
 BENCH_RUN_ID = "bench"
 DR_CATEGORIES_FILE = (
@@ -88,7 +95,10 @@ def run_bench(
             definitions pending per subject
         config: Overrides of the pipeline's default configuration
     """
-    judged = claims.list_claims(ClaimFilter(taxonomy_id=taxonomy_id, has_verdict=True))
+    # Gold is people's judgments of people's notes: an agent's claims are scored apart
+    judged = claims.list_claims(
+        ClaimFilter(taxonomy_id=taxonomy_id, has_verdict=True, note_sources=HUMAN_SOURCES)
+    )
     if decision_models is None or not judged:
         return BenchResult(score_triage(judged), judged, len(judged))
     orchestrator = ClaimTriageOrchestrator(
@@ -108,7 +118,9 @@ def run_bench(
     result = asyncio.run(orchestrator.execute(state)).result
     triaged_now = [
         c
-        for c in claims.list_claims(ClaimFilter(taxonomy_id=taxonomy_id, has_verdict=True))
+        for c in claims.list_claims(
+            ClaimFilter(taxonomy_id=taxonomy_id, has_verdict=True, note_sources=HUMAN_SOURCES)
+        )
         if c.triage is not None and c.triage.triaged_at >= started
     ]
     return BenchResult(

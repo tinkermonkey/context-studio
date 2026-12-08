@@ -3404,6 +3404,11 @@ ux.dataconfig.use-agree-with-claim:
   attributes:
     source: api
     target: claim
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/claims/useClaimMutations.ts
+        symbol: useAgreeWithClaim
   accepted_gaps:
     - direction: incoming
       predicate: binds-to
@@ -3423,10 +3428,15 @@ ux.dataconfig.use-advocate-hit-rates:
   type: dataconfig
   layer_id: ux
   name: useAdvocateHitRates
-  description: "#2025: an advocate's hit rate per persona version, from the advocate read."
+  description: "#2025: an advocate's hit rate over all versions and per persona version, read with the advocate (hit_rate, version_hit_rates) by useAdvocates."
   attributes:
     source: api
-    target: advocate.hit_rate
+    target: advocate.hit_rate, advocate.version_hit_rates
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/advocates.ts
+        symbol: useAdvocates
   metadata:
     created_at: 2026-12-05T13:11:08.313Z
     updated_at: 2026-12-05T13:11:08.313Z

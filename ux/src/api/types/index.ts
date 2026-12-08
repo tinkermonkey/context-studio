@@ -4463,15 +4463,17 @@ export interface paths {
     };
     /**
      * List Claims
-     * @description The taxonomy's claims, oldest first.
+     * @description The taxonomy's claims still needing attention (open, triaged and judged), oldest
+     *     first; pass state for one state, or all.
      */
     get: operations["list_claims_api_taxonomies__taxonomy_id__claims_get"];
     put?: never;
     /**
      * Submit Claims
      * @description Add claims, or replace those whose key the taxonomy already has. A replaced
-     *     claim keeps its triage and verdict only if its text is unchanged. Affected
-     *     ids that match no entity move to unresolved_refs.
+     *     claim keeps its triage and verdict only if its text is unchanged; if it changed,
+     *     a claim that was triaged or judged is kept as superseded and the new text is a
+     *     new claim. Affected ids that match no entity move to unresolved_refs.
      */
     post: operations["submit_claims_api_taxonomies__taxonomy_id__claims_post"];
     delete?: never;
@@ -4489,7 +4491,9 @@ export interface paths {
     };
     /**
      * Export Claims
-     * @description The taxonomy's claims as JSONL: the list route's claims and filters, all of them.
+     * @description The taxonomy's claims as JSONL, with the list route's filters but every claim unless
+     *     state says otherwise, superseded ones included. Each line carries the claim's state,
+     *     its verdict history, what superseded it and the operation that resolved it.
      */
     get: operations["export_claims_api_taxonomies__taxonomy_id__claims_export_get"];
     put?: never;
@@ -4552,16 +4556,40 @@ export interface paths {
     get?: never;
     /**
      * Set Claim Verdict
-     * @description Record a person's verdict on a claim, replacing any earlier one: benchmark gold.
-     *     A verdict given through the API is a person's (adjudicated_by "user").
+     * @description Record a person's verdict on a claim: benchmark gold. It replaces any earlier
+     *     one, which stays in the claim's verdict history. A verdict given through the API
+     *     is a person's (adjudicated_by "user").
      */
     put: operations["set_claim_verdict_api_claims__claim_id__verdict_put"];
     post?: never;
     /**
      * Clear Claim Verdict
-     * @description Clear a claim's verdict.
+     * @description Clear a claim's verdict. It stays in the claim's history, with who cleared it.
      */
     delete: operations["clear_claim_verdict_api_claims__claim_id__verdict_delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/claims/{claim_id}/agree": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Agree With Claim
+     * @description Agree with a claim split from your own decision reason, as written: records
+     *     your verdict as the claim's triage read it (its validity, category, severity
+     *     and fix scope, the reason as the rationale), replacing any earlier one.
+     *     Refused for a claim from any other note, and for one not yet triaged.
+     */
+    post: operations["agree_with_claim_api_claims__claim_id__agree_post"];
+    delete?: never;
     options?: never;
     head?: never;
     patch?: never;
@@ -5246,6 +5274,13 @@ export interface components {
        * Format: date-time
        */
       updated_at: string;
+      /** @description Of the claims its oppose and concern opinions became that a person has judged, the share that were real defects, over all its versions */
+      hit_rate: components["schemas"]["HitRateResponse"];
+      /**
+       * Version Hit Rates
+       * @description The same per persona version, oldest first; versions with no judged claim are left out
+       */
+      version_hit_rates: components["schemas"]["VersionHitRateResponse"][];
     };
     /**
      * AdvocateUpdateRequest
@@ -5563,6 +5598,11 @@ export interface components {
       advocate_ids?: string[] | null;
       /** Seqs */
       seqs?: number[] | null;
+      /**
+       * Claims
+       * @description End the run by taking the opinions into claims: split runs notes_to_claims on the proposal (each oppose and concern opinion becomes claims of an agent's note), triage also runs claim_triage on its untriaged claims. A step that fails is a warning and the opinions stand
+       */
+      claims?: ("split" | "triage") | null;
     };
     /**
      * AttributeDefinitionCreateRequest
@@ -5964,7 +6004,7 @@ export interface components {
        * @description The entities the plan deletes, described
        */
       deletes?: string[];
-      /** @description The proposal (not stored on a dry run); None when the workspace already matches the bundle, or on a dry run that would create the taxonomy */
+      /** @description The proposal (not stored on a dry run); None when the workspace already matches the bundle, on a dry run that would create the taxonomy, or when `summary=true` asked for the counts alone */
       proposal?: components["schemas"]["ChangeProposalResponse"] | null;
     };
     /**
@@ -6561,8 +6601,13 @@ export interface components {
        * @description The note it came from
        */
       note_ref: string;
-      /** @description maintainer or reviewer */
+      /** @description maintainer, reviewer or agent */
       note_source: components["schemas"]["NoteSource"];
+      /**
+       * Note Agent
+       * @description The agent that wrote the note (an advocate and its persona version, or a client such as Claude Code); required when note_source is agent, and only then
+       */
+      note_agent?: string | null;
       /**
        * Note Text
        * @description The note's full text
@@ -6584,6 +6629,23 @@ export interface components {
       unresolved_refs?: string[];
       /** Proposed Change */
       proposed_change?: string | null;
+      /**
+       * Superseded At
+       * @description When a re-split of the claim's note dropped it; null while current. A claim that carries it is stored as superseded, with its verdict and history
+       */
+      superseded_at?: string | null;
+      /**
+       * Superseded By
+       * @description The run of that re-split, if a run did it
+       */
+      superseded_by?: string | null;
+      /** @description Kept only on a claim stored new (its first verdict) */
+      verdict?: components["schemas"]["ClaimVerdictSchema"] | null;
+      /**
+       * Verdict History
+       * @description Every verdict given on the claim and every clearing of one, oldest first; kept only on a claim stored new
+       */
+      verdict_history?: components["schemas"]["ClaimVerdictEntrySchema"][];
     };
     /**
      * ClaimResponse
@@ -6605,8 +6667,13 @@ export interface components {
        * @description The note it came from
        */
       note_ref: string;
-      /** @description maintainer or reviewer */
+      /** @description maintainer, reviewer or agent */
       note_source: components["schemas"]["NoteSource"];
+      /**
+       * Note Agent
+       * @description The agent that wrote the note (an advocate and its persona version, or a client such as Claude Code); required when note_source is agent, and only then
+       */
+      note_agent?: string | null;
       /**
        * Note Text
        * @description The note's full text
@@ -6628,14 +6695,61 @@ export interface components {
       unresolved_refs?: string[];
       /** Proposed Change */
       proposed_change?: string | null;
+      /**
+       * Superseded At
+       * @description When a re-split of the claim's note dropped it; null while current
+       */
+      superseded_at?: string | null;
+      /**
+       * Superseded By
+       * @description The run of that re-split, if a run did it
+       */
+      superseded_by?: string | null;
+      verdict?: components["schemas"]["ClaimVerdictSchema"] | null;
+      /**
+       * Verdict History
+       * @description Every verdict given on the claim and every clearing of one, oldest first
+       */
+      verdict_history?: components["schemas"]["ClaimVerdictEntrySchema"][];
       /** Id */
       id: string;
       /** Taxonomy Id */
       taxonomy_id: string;
       /** Source Run Id */
       source_run_id?: string | null;
+      /** @description superseded once a re-split of its note no longer produced it, else resolved once an applied proposal operation names it, else not_a_defect or judged once a person judged it (not a real defect, or a real one), else triaged once a decision model answered about it, else open */
+      state: components["schemas"]["ClaimState"];
+      /**
+       * Resolved By Operation Id
+       * @description The applied operation that resolved it; null while none has
+       */
+      resolved_by_operation_id?: string | null;
+      /**
+       * Resolved By Proposal Id
+       * @description The proposal of that operation
+       */
+      resolved_by_proposal_id?: string | null;
+      /**
+       * Note Proposal Id
+       * @description The proposal the claim's note came from (an operation's note or a decision's reason); null for a client's note
+       */
+      note_proposal_id?: string | null;
+      /**
+       * Note Decided By
+       * @description Who made the decision whose reason the claim was split from ("user" when a person did, so they may agree with it); null for any other note
+       */
+      note_decided_by?: string | null;
+      /**
+       * Note Advocate Id
+       * @description The advocate whose opinion the claim's note is; null for any other note
+       */
+      note_advocate_id?: string | null;
+      /**
+       * Note Advocate Version
+       * @description The persona version of that advocate the opinion was given under
+       */
+      note_advocate_version?: number | null;
       triage?: components["schemas"]["ClaimTriageSchema"] | null;
-      verdict?: components["schemas"]["ClaimVerdictSchema"] | null;
       /**
        * Created At
        * Format: date-time
@@ -6647,6 +6761,38 @@ export interface components {
        */
       updated_at: string;
     };
+    /**
+     * ClaimState
+     * @description Where a claim stands, from the first matching line:
+     *
+     *     - `superseded`: a re-split of its note no longer produced it (stored)
+     *     - `resolved`: an applied proposal operation names it (a rejected, withdrawn
+     *       or reverted one leaves it standing)
+     *     - `not_a_defect`: a person judged it something other than a real defect
+     *     - `judged`: a person judged it a real defect
+     *     - `triaged`: a decision model answered about it
+     *     - `open`: none of the above
+     *
+     *     Only superseded is stored; the rest are derived when a claim is read.
+     * @enum {string}
+     */
+    ClaimState: "open" | "triaged" | "judged" | "resolved" | "not_a_defect" | "superseded";
+    /**
+     * ClaimStateFilter
+     * @description Which claims a list shows: the claims in one state, those still needing
+     *     attention (open, triaged and judged: the default of the Claims page and the
+     *     list routes), or all of them, superseded ones included.
+     * @enum {string}
+     */
+    ClaimStateFilter:
+      | "needs_attention"
+      | "all"
+      | "open"
+      | "triaged"
+      | "judged"
+      | "resolved"
+      | "not_a_defect"
+      | "superseded";
     /**
      * ClaimTriageSchema
      * @description A decision model's answers about a claim.
@@ -6693,6 +6839,35 @@ export interface components {
        * Format: date-time
        */
       triaged_at: string;
+    };
+    /**
+     * ClaimVerdictEntrySchema
+     * @description One line of a claim's verdict history: a verdict a person gave, or their clearing of one.
+     */
+    ClaimVerdictEntrySchema: {
+      /** @description What the person judged; null when they cleared the verdict */
+      validity?: components["schemas"]["Validity"] | null;
+      /**
+       * Adjudicated By
+       * @description Who gave or cleared the verdict
+       */
+      adjudicated_by: string;
+      /**
+       * Adjudicated At
+       * Format: date-time
+       */
+      adjudicated_at: string;
+      /**
+       * Rationale
+       * @default
+       */
+      rationale: string;
+      /** Category */
+      category?: string | null;
+      /** Severity */
+      severity?: number | null;
+      /** Fix Scope */
+      fix_scope?: number | null;
     };
     /**
      * ClaimVerdictRequest
@@ -8660,6 +8835,30 @@ export interface components {
       detail?: components["schemas"]["ValidationError"][];
     };
     /**
+     * HitRateResponse
+     * @description How an advocate's judged claims came out (see domain.advocacy.entities.HitRate).
+     */
+    HitRateResponse: {
+      /**
+       * Judged
+       * @description Judged claims behind the rate, by current verdict
+       */
+      judged: number;
+      /** Real Defect */
+      real_defect: number;
+      /** Works As Designed */
+      works_as_designed: number;
+      /** Judgment Call */
+      judgment_call: number;
+      /** Out Of Scope */
+      out_of_scope: number;
+      /**
+       * Rate
+       * @description real_defect / judged, 0 to 1; null until a claim is judged
+       */
+      rate?: number | null;
+    };
+    /**
      * ImplementationResponse
      * @description Response containing implementation metadata.
      */
@@ -10346,10 +10545,12 @@ export interface components {
     };
     /**
      * NoteSource
-     * @description Whose note a claim came from.
+     * @description Whose note a claim came from: a maintainer's or a reviewer's (people), or an
+     *     agent's (an advocate's concern or a client's own observation), kept apart
+     *     from the people's in gold and measures.
      * @enum {string}
      */
-    NoteSource: "maintainer" | "reviewer";
+    NoteSource: "maintainer" | "reviewer" | "agent";
     /**
      * OperationCountResponse
      * @description How many of a proposal's operations share one op, kind, status and scope.
@@ -11601,6 +11802,11 @@ export interface components {
        * @description A property (relationship type) or class delete only: what replaces it, by id, identifier or "$<ref>" of an earlier create of the same kind. A relationship type's domain and range are compared with the deleted type's (see replacement_check); a class's replacement tells a mirroring client what to migrate its elements to
        */
       replacement?: string | null;
+      /**
+       * Resolves Claim Ids
+       * @description Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were. Each must be a claim of the proposal's taxonomy
+       */
+      resolves_claim_ids?: string[];
     };
     /**
      * ProposedOperationResponse
@@ -11741,6 +11947,11 @@ export interface components {
       amendments?: {
         [key: string]: unknown;
       }[];
+      /**
+       * Resolves Claim Ids
+       * @description Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were
+       */
+      resolves_claim_ids?: string[];
       /**
        * Text Edits
        * @description An update only: the anchored edits it was proposed with, by field (description, vision or standard_reference). fields holds the text they make and base the text they were applied to; applying it applies them again to the text as it is then, and it is stale only when an anchor no longer matches. Empty otherwise
@@ -14201,6 +14412,32 @@ export interface components {
      * @enum {string}
      */
     Verdict: "keep" | "a_class" | "b_class" | "not_element";
+    /**
+     * VersionHitRateResponse
+     * @description The hit rate of one persona version.
+     */
+    VersionHitRateResponse: {
+      /**
+       * Judged
+       * @description Judged claims behind the rate, by current verdict
+       */
+      judged: number;
+      /** Real Defect */
+      real_defect: number;
+      /** Works As Designed */
+      works_as_designed: number;
+      /** Judgment Call */
+      judgment_call: number;
+      /** Out Of Scope */
+      out_of_scope: number;
+      /**
+       * Rate
+       * @description real_defect / judged, 0 to 1; null until a claim is judged
+       */
+      rate?: number | null;
+      /** Version */
+      version: number;
+    };
     /**
      * VersioningChangeEventResponse
      * @description Response representing a versioning change event
@@ -20031,6 +20268,12 @@ export interface operations {
         has_verdict?: boolean | null;
         /** @description Only claims triaged as this */
         validity?: components["schemas"]["Validity"] | null;
+        /** @description Only claims split from a note of this proposal: its operations' notes, its decisions' reasons and its advocates' opinions */
+        proposal_id?: string | null;
+        /** @description Only claims from notes of this source (maintainer, reviewer, agent) */
+        note_source?: components["schemas"]["NoteSource"] | null;
+        /** @description Which claims: those in one state (open, triaged, judged, resolved, not_a_defect, superseded), needs_attention (open, triaged and judged) or all (superseded ones included) */
+        state?: components["schemas"]["ClaimStateFilter"];
       };
       header?: never;
       path: {
@@ -20120,6 +20363,12 @@ export interface operations {
         has_verdict?: boolean | null;
         /** @description Only claims triaged as this */
         validity?: components["schemas"]["Validity"] | null;
+        /** @description Only claims split from a note of this proposal: its operations' notes, its decisions' reasons and its advocates' opinions */
+        proposal_id?: string | null;
+        /** @description Only claims from notes of this source (maintainer, reviewer, agent) */
+        note_source?: components["schemas"]["NoteSource"] | null;
+        /** @description Which claims: those in one state (open, triaged, judged, resolved, not_a_defect, superseded), needs_attention (open, triaged and judged) or all (superseded ones included) */
+        state?: components["schemas"]["ClaimStateFilter"];
       };
       header?: never;
       path: {
@@ -20129,7 +20378,7 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
-      /** @description Every matching claim, one ClaimResponse JSON object per line */
+      /** @description Every matching claim (all states unless state is given), one ClaimResponse JSON object per line */
       200: {
         headers: {
           [name: string]: unknown;
@@ -20309,6 +20558,42 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["HTTPValidationError"];
         };
+      };
+    };
+  };
+  agree_with_claim_api_claims__claim_id__agree_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        claim_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ClaimResponse"];
+        };
+      };
+      /** @description Taxonomy or claim not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The claim is not from your own decision reason, or is not triaged */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
@@ -20669,6 +20954,8 @@ export interface operations {
         apply?: boolean;
         /** @description Plan and validate only; store nothing */
         dry_run?: boolean;
+        /** @description Answer with the counts, operation count and deletes only, leaving the proposal (every operation) out */
+        summary?: boolean;
         /** @description The file the bundle came from, for the rationale */
         file_name?: string | null;
         /** @description The dataset (identifier or id) to import the data into; defaults to the one the bundle's `dataset` names, else the taxonomy's only dataset */

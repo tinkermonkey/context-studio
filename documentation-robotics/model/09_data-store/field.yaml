@@ -78,20 +78,6 @@ data-store.field.text-edits:
     created_at: 2026-11-25T02:12:36.073Z
     updated_at: 2026-11-25T02:12:36.073Z
     version: 1
-data-store.field.resolved-by-operation-id:
-  id: 30a2a076-073c-47d6-a3e1-7ba81ba9599f
-  path: data-store.field.resolved-by-operation-id
-  spec_node_id: data-store.field
-  type: field
-  layer_id: data-store
-  name: resolved_by_operation_id
-  description: "claims.resolved_by_operation_id (#2022): the proposal operation that resolved the claim when it applied; NULL while open. The proposal is read through the operation."
-  attributes:
-    dataType: string
-  metadata:
-    created_at: 2026-12-05T13:11:08.311Z
-    updated_at: 2026-12-05T13:11:08.311Z
-    version: 1
 data-store.field.superseded-by:
   id: ad186e66-c5d0-4fcc-8d09-d758f8f901e4
   path: data-store.field.superseded-by
@@ -127,10 +113,34 @@ data-store.field.resolves-claim-ids:
   type: field
   layer_id: data-store
   name: resolves_claim_ids
-  description: "proposal_operations.resolves_claim_ids (#2022): JSON list of the claim ids the operation resolves, as the proposer named them; checked to be claims of the proposal's taxonomy."
+  description: "proposal_operations.resolves_claim_ids (#2022): JSON list of the claim ids the operation resolves, as the proposer named them (duplicates dropped); each checked to be a claim of the proposal's taxonomy on propose and amend. A claim reads resolved while an applied operation of a proposal that is not reverted, withdrawn or reversed names it: the claim keeps no copy, so a rejected, withdrawn or reverted operation leaves it open."
   attributes:
     dataType: array
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/persistence/sqlite/models.py
+        symbol: ProposalOperation
   metadata:
     created_at: 2026-12-05T13:11:08.312Z
     updated_at: 2026-12-05T13:11:08.312Z
+    version: 1
+data-store.field.claim-notes-agent:
+  id: 75d673e0-0729-4509-963b-d4993faa116b
+  path: data-store.field.claim-notes-agent
+  spec_node_id: data-store.field
+  type: field
+  layer_id: data-store
+  name: claim_notes.agent
+  description: 'claim_notes.agent (#2024): who wrote an agent''s note (source agent): "<advocate name> v<persona version>" for an advocate''s opinion, a client''s name such as Claude Code otherwise; null for a maintainer''s or reviewer''s note and on every note written before migration 9a823d633fc7.'
+  attributes:
+    dataType: string
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/persistence/sqlite/models.py
+        symbol: ClaimNoteRecord
+  metadata:
+    created_at: 2026-12-08T01:58:41.646Z
+    updated_at: 2026-12-08T01:58:41.646Z
     version: 1

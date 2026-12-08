@@ -1870,6 +1870,9 @@ class ProposalOperation(Base):
             {kind: "existing", entity_id, similarity}; [] otherwise
         added_by_reviewer: Added by the proposal's reviewer (an element the
             extraction missed), not proposed
+        resolves_claim_ids: JSON list of the ids of the claims the operation
+            resolves once it applies (#2022); a claim reads resolved while an
+            applied operation names it
         split_from: Made by a reviewer's split (#1679): a part's, the individual
             create it was split from; a carried relationship's, the relationship
             create it copies; null otherwise
@@ -1930,6 +1933,13 @@ class ProposalOperation(Base):
         server_default="{}",
         doc="An update's anchored edits by field ({field: [edit, ...]}); fields holds the"
         " text they resolved to (#1630)",
+    )
+    resolves_claim_ids: Mapped[Any] = mapped_column(
+        JSON,
+        nullable=False,
+        default=list,
+        server_default="[]",
+        doc="Ids of the claims the operation resolves once it applies (#2022)",
     )
     split_from: Mapped[str | None] = mapped_column(String(36), nullable=True)
 
@@ -2103,6 +2113,49 @@ class EntitySourceRecord(Base):
         return f"<EntitySourceRecord(entity={self.entity_id}, source={self.source_id})>"
 
 
+# A claim is current until a re-split supersedes it
+_CURRENT_CLAIM = text("superseded_at IS NULL")
+
+
+class ClaimNoteRecord(Base):
+    """
+    A note claims were split from, stored once (#2028): each claim split from it
+    reads the note's text and source from here.
+
+    Attributes:
+        id: UUID as string, primary key
+        taxonomy_id: The taxonomy it is about (deleted with it)
+        ref: The note's reference ("op:<id>", "decision:<id>" or a client's own),
+            unique within the taxonomy
+        source: A maintainer's, a reviewer's or an agent's note
+        agent: The agent that wrote an agent's note (an advocate and its persona
+            version, or a client such as "Claude Code"); null for the others
+        text: The note's full text, if known
+        created_at, updated_at: Timestamps (UTC)
+    """
+
+    __tablename__ = "claim_notes"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    taxonomy_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("ontology_entities.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    ref: Mapped[str] = mapped_column(String(255), nullable=False)
+    source: Mapped[str] = mapped_column(String(20), nullable=False)
+    agent: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False)
+
+    __table_args__ = (UniqueConstraint("taxonomy_id", "ref", name="uq_claim_note_taxonomy_ref"),)
+
+    def __repr__(self) -> str:
+        return f"<ClaimNoteRecord(taxonomy={self.taxonomy_id}, ref={self.ref})>"
+
+
 class ClaimRecord(Base):
     """
     One atomic claim about a taxonomy, split from a reviewer's or maintainer's note.
@@ -2110,8 +2163,10 @@ class ClaimRecord(Base):
     Attributes:
         id: UUID as string, primary key
         taxonomy_id: The taxonomy it is about (deleted with it)
-        key: Unique within the taxonomy: "<note_ref>#<n>"
-        note_ref, note_source, note_text: The note it came from
+        key: "<note_ref>#<n>"; unique among the taxonomy's current claims (a
+            superseded claim keeps its key, and a new claim may take it)
+        note_id: The note it came from (claim_notes), which holds the note's
+            ref, source and text
         subject_id: The entity the note was about, if any
         text: The claim
         category_hint: The splitter's category guess
@@ -2120,7 +2175,10 @@ class ClaimRecord(Base):
         proposed_change: The change the note suggests, if any
         source_run_id: The run that split it, if any
         triage: JSON of the decision model's answers (ClaimTriage), or null
-        verdict: JSON of a person's verdict (ClaimVerdict), or null
+        verdict: JSON of a person's latest verdict (ClaimVerdict), or null; every
+            verdict given is also in claim_verdicts
+        superseded_at: When a re-split of its note no longer produced it, or null
+        superseded_by: The run of that re-split, if a run did it
         created_at, updated_at: Timestamps (UTC)
     """
 
@@ -2134,9 +2192,12 @@ class ClaimRecord(Base):
         index=True,
     )
     key: Mapped[str] = mapped_column(String(255), nullable=False)
-    note_ref: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
-    note_source: Mapped[str] = mapped_column(String(20), nullable=False)
-    note_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    note_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("claim_notes.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
     subject_id: Mapped[str | None] = mapped_column(String(36), nullable=True, index=True)
     text: Mapped[str] = mapped_column(Text, nullable=False)
     category_hint: Mapped[str | None] = mapped_column(String(100), nullable=True)
@@ -2147,13 +2208,58 @@ class ClaimRecord(Base):
     # none_as_null: an untriaged claim stores SQL NULL, not JSON 'null', so it filters
     triage: Mapped[Any | None] = mapped_column(JSON(none_as_null=True), nullable=True)
     verdict: Mapped[Any | None] = mapped_column(JSON(none_as_null=True), nullable=True)
+    superseded_at: Mapped[datetime | None] = mapped_column(UtcDateTime(), nullable=True)
+    superseded_by: Mapped[str | None] = mapped_column(String(36), nullable=True)
     created_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False)
 
-    __table_args__ = (UniqueConstraint("taxonomy_id", "key", name="uq_claim_taxonomy_key"),)
+    __table_args__ = (
+        Index(
+            "uq_claim_taxonomy_key",
+            "taxonomy_id",
+            "key",
+            unique=True,
+            sqlite_where=_CURRENT_CLAIM,
+        ),
+    )
 
     def __repr__(self) -> str:
         return f"<ClaimRecord(taxonomy={self.taxonomy_id}, key={self.key})>"
+
+
+class ClaimVerdictRecord(Base):
+    """
+    One line of a claim's verdict history (#2028): a verdict a person gave, or
+    (validity null) a person clearing the verdict before it. Rows go with their
+    claim; the claim keeps the latest verdict for filtering.
+
+    Attributes:
+        id: Sequence number, primary key (oldest first)
+        claim_id: The claim (deleted with it)
+        validity, category, severity, fix_scope, rationale: As in ClaimVerdict
+        adjudicated_by: Who gave or cleared the verdict
+        adjudicated_at: When (UTC)
+    """
+
+    __tablename__ = "claim_verdicts"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    claim_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("claims.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    validity: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    category: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    severity: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    fix_scope: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    rationale: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    adjudicated_by: Mapped[str] = mapped_column(String(255), nullable=False)
+    adjudicated_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False)
+
+    def __repr__(self) -> str:
+        return f"<ClaimVerdictRecord(claim={self.claim_id}, validity={self.validity})>"
 
 
 class SourceRecord(Base):

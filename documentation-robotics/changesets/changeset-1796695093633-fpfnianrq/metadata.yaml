@@ -1,0 +1,10 @@
+id: changeset-1796695093633-fpfnianrq
+name: 2024-advocate-concerns-become-claims
+description: "#2024: advocates' oppose and concern opinions become agent claims; the agent is named on the note; advocate_review can end with split and triage."
+created: 2026-12-08T01:58:13.646Z
+modified: 2026-12-08T02:01:09.899Z
+status: committed
+baseSnapshot: v2:sha256:46271a694e551af5a8c350a2924ef21881bf6f0f64d12fdf42415599162b38f9
+origin:
+  kind: plan
+purpose: plan

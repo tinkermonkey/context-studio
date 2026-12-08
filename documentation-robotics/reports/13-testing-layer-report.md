@@ -576,10 +576,10 @@ Expected outcome for invalid inputs: missing required fields, duplicate titles, 
 
 #### Attributes
 
-| Name                 | Value     |
-| -------------------- | --------- |
-| implementationFormat | automated |
-| status               | draft     |
+| Name                 | Value       |
+| -------------------- | ----------- |
+| implementationFormat | automated   |
+| status               | implemented |
 
 #### Relationships
 
@@ -730,14 +730,14 @@ Route and service tests: another class gives an example to each test between the
 
 **Type**: `testcasesketch`
 
-#2024: an advocate review with oppose, concern and support opinions; the split makes claims only from oppose and concern, with source agent naming the advocate and version, affected ids the cited ids plus the target; amending the operation leaves the claims in place.
+#2024: an advocate review with oppose, concern and support opinions; the split makes claims only from oppose and concern, with source agent naming the advocate and version, affected ids the cited ids plus the target when the splitter names none; the triage runs after it; amending the operation leaves the claims in place. Built in tests/integration/pipelines/test_advocate_concerns_become_claims.py, tests/unit/domain/pipelines/test_notes_to_claims.py (TestAdvocateConcerns) and tests/integration/mcp/test_mcp_claim_tools.py.
 
 #### Attributes
 
 | Name                 | Value     |
 | -------------------- | --------- |
 | implementationFormat | automated |
-| status               | draft     |
+| status               | automated |
 
 #### Relationships
 
@@ -1189,14 +1189,14 @@ The Gold page tells a check of the spurious candidates from the gold check of th
 
 **Type**: `testcasesketch`
 
-#2025: two persona versions with judged claims; list_advocates and the advocate read give each version's counts by validity and the number judged; unjudged claims don't count.
+#2025: an advocate's agent claims judged under two persona versions: counts by validity and the judged number per version and overall; a re-judged claim counts once, a cleared verdict and unjudged claims don't count.
 
 #### Attributes
 
 | Name                 | Value     |
 | -------------------- | --------- |
 | implementationFormat | automated |
-| status               | draft     |
+| status               | automated |
 
 #### Relationships
 
@@ -1658,10 +1658,9 @@ ProposalIdResolver.test.tsx: /app/proposals/&lt;short id&gt; redirects to the on
 
 #### Attributes
 
-| Name                 | Value     |
-| -------------------- | --------- |
-| implementationFormat | automated |
-| status               | draft     |
+| Name   | Value       |
+| ------ | ----------- |
+| status | implemented |
 
 #### Relationships
 
@@ -2783,4 +2782,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-07T22:00:45.749Z | Model Version: 0.1.0
+Generated: 2026-12-08T02:40:50.259Z | Model Version: 0.1.0

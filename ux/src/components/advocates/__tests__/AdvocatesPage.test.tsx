@@ -154,6 +154,64 @@ describe("AdvocatesPage", () => {
     expect(within(bar).getByText("is-a").tagName).toBe("STRONG");
   });
 
+  it("shows an advocate's hit rate in the table and per persona version in the inspector", async () => {
+    const judged = {
+      ...ontologist,
+      version: 2,
+      hit_rate: {
+        judged: 3,
+        real_defect: 2,
+        works_as_designed: 1,
+        judgment_call: 0,
+        out_of_scope: 0,
+        rate: 2 / 3,
+      },
+      version_hit_rates: [
+        {
+          version: 1,
+          judged: 2,
+          real_defect: 1,
+          works_as_designed: 1,
+          judgment_call: 0,
+          out_of_scope: 0,
+          rate: 0.5,
+        },
+        {
+          version: 2,
+          judged: 1,
+          real_defect: 1,
+          works_as_designed: 0,
+          judgment_call: 0,
+          out_of_scope: 0,
+          rate: 1,
+        },
+      ],
+    };
+    serve([judged]);
+    render(<AdvocatesPage selectedId="adv-1" onSelectedIdChange={vi.fn()} />);
+
+    expect(await screen.findByTestId("advocate-hit-rate-cell-adv-1")).toHaveTextContent("67% · 3");
+    expect(screen.getByTestId("advocate-hit-rate-overall")).toHaveTextContent(
+      "67% · 3 judged (2 real defect · 1 works as designed)",
+    );
+    expect(screen.getByTestId("advocate-hit-rate-version-1")).toHaveTextContent(
+      "50% · 2 judged (1 real defect · 1 works as designed)",
+    );
+    expect(screen.getByTestId("advocate-hit-rate-version-2")).toHaveTextContent(
+      "100% · 1 judged (1 real defect)",
+    );
+    expect(screen.queryByTestId("advocate-hit-rates-empty")).not.toBeInTheDocument();
+  });
+
+  it("says there is no hit rate while no claim from the advocate is judged", async () => {
+    serve([ontologist]);
+    render(<AdvocatesPage selectedId="adv-1" onSelectedIdChange={vi.fn()} />);
+
+    expect(await screen.findByTestId("advocate-hit-rates-empty")).toBeInTheDocument();
+    expect(screen.getByTestId("advocate-hit-rate-cell-adv-1")).toHaveTextContent("—");
+    expect(screen.queryByTestId("advocate-hit-rates")).not.toBeInTheDocument();
+  });
+
   it("says when an advocate sits on no panel", async () => {
     serve([ontologist], { "tax-dr": [], "tax-life": [] });
     render(<AdvocatesPage selectedId="adv-1" onSelectedIdChange={vi.fn()} />);

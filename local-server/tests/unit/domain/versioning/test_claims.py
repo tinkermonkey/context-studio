@@ -14,6 +14,8 @@ from domain.versioning.claims import (
     Claim,
     ClaimFilter,
     ClaimService,
+    ClaimState,
+    ClaimStateFilter,
     ClaimTriage,
     ClaimVerdict,
     NoteSource,
@@ -70,6 +72,14 @@ class TestEntities:
             ClaimTriage(validity="real_defect", model="m", **{field_name: 4})
         with pytest.raises(ValueError, match=field_name):
             ClaimVerdict(validity="real_defect", adjudicated_by="user", **{field_name: -1})
+
+    def test_an_agents_note_names_the_agent_and_no_other_note_does(self):
+        agent = claim(note_source="agent", note_agent="  Newcomer v2 ")
+        assert (agent.note_source, agent.note_agent) == (NoteSource.AGENT, "Newcomer v2")
+        with pytest.raises(ValueError, match="names the agent"):
+            claim(note_source="agent")
+        with pytest.raises(ValueError, match="only an agent's note"):
+            claim(note_source="reviewer", note_agent="Claude Code")
 
     def test_a_verdict_names_who_gave_it(self):
         with pytest.raises(ValueError, match="adjudicated_by"):
@@ -143,14 +153,62 @@ class TestSubmit:
         assert again.id == first.id
         assert service.count_claims(ClaimFilter(taxonomy_id="t")) == 1
 
-    def test_deleting_a_notes_claims_keeps_the_keys_asked_for(self, service):
+    def test_retiring_a_notes_claims_keeps_the_keys_asked_for(self, service):
         service.submit("t", [claim("n#1"), claim("n#2"), claim("m#1", note_ref="m")])
 
-        assert service.delete_note_claims("t", "n", keep_keys=["n#1"]) == 1
+        retired = service.retire_note_claims("t", "n", keep_keys=["n#1"])
+
+        assert (retired.deleted, retired.superseded) == (1, 0)
         keys = [c.key for c in service.list_claims(ClaimFilter(taxonomy_id="t"))]
         assert sorted(keys) == ["m#1", "n#1"]
         with pytest.raises(EntityNotFoundError):
-            service.delete_note_claims("nope", "n")
+            service.retire_note_claims("nope", "n")
+
+    def test_retiring_supersedes_the_claims_that_were_triaged_or_judged(self, service):
+        service.submit("t", [claim("n#1"), claim("n#2"), claim("n#3")])
+        by_key = {c.key: c for c in service.list_claims(ClaimFilter(taxonomy_id="t"))}
+        service.save_triage(by_key["n#2"].id, ClaimTriage(validity="real_defect", model="m"))
+        service.set_verdict(
+            by_key["n#3"].id, ClaimVerdict(validity="real_defect", adjudicated_by="ada")
+        )
+
+        retired = service.retire_note_claims("t", "n", keep_keys=["n#1"], superseded_by="run-2")
+
+        assert (retired.deleted, retired.superseded) == (0, 2)
+        everything = ClaimFilter(taxonomy_id="t", states=ClaimStateFilter.ALL.states())
+        superseded = {c.key: c for c in service.list_claims(everything) if c.superseded_at}
+        assert sorted(superseded) == ["n#2", "n#3"]
+        assert superseded["n#3"].state is ClaimState.SUPERSEDED
+        assert superseded["n#3"].superseded_by == "run-2"
+        assert superseded["n#3"].verdict.adjudicated_by == "ada"
+        # Listed only when asked for
+        assert [c.key for c in service.list_claims(ClaimFilter(taxonomy_id="t"))] == ["n#1"]
+
+    def test_new_text_for_an_answered_claim_supersedes_it_and_keeps_the_key(self, service):
+        first = service.submit("t", [claim()])[0]
+        service.save_triage(first.id, ClaimTriage(validity="real_defect", model="m"))
+
+        again = service.submit("t", [claim(text="Name must be required", source_run_id="run-2")])[0]
+
+        assert again.id != first.id and again.triage is None
+        old = service.get(first.id)
+        assert old.state is ClaimState.SUPERSEDED and old.superseded_by == "run-2"
+        assert old.triage is not None
+        assert [c.id for c in service.list_claims(ClaimFilter(taxonomy_id="t"))] == [again.id]
+
+    def test_new_text_for_an_untouched_claim_rewrites_it(self, service):
+        first = service.submit("t", [claim()])[0]
+
+        again = service.submit("t", [claim(text="Name must be required")])[0]
+
+        assert again.id == first.id and again.text == "Name must be required"
+
+    def test_a_note_is_stored_once_for_all_its_claims(self, service):
+        service.submit("t", [claim("n#1", note_text="old"), claim("n#2", note_text="old")])
+        service.submit("t", [claim("n#1", note_text="new", text="Name should be required")])
+
+        texts = {c.key: c.note_text for c in service.list_claims(ClaimFilter(taxonomy_id="t"))}
+        assert texts == {"n#1": "new", "n#2": "new"}
 
     def test_in_taxonomy_names_the_ids_a_claim_may_name(self, service):
         assert service.in_taxonomy("t", {"t", "c1", "a1", "p1", "elsewhere"}) == {
@@ -162,22 +220,87 @@ class TestSubmit:
 
 
 class TestTriageAndVerdict:
-    def test_triage_then_verdict_then_clear(self, service):
+    def test_a_claim_moves_from_open_to_triaged_to_judged(self, service):
         stored = service.submit("t", [claim()])[0]
+        assert stored.state is ClaimState.OPEN
 
         triaged = service.save_triage(stored.id, ClaimTriage(validity="real_defect", model="m"))
         assert triaged.triage.validity is Validity.REAL_DEFECT
+        assert triaged.state is ClaimState.TRIAGED
+        real = service.set_verdict(
+            stored.id, ClaimVerdict(validity="real_defect", adjudicated_by="user")
+        )
+        assert real.state is ClaimState.JUDGED
         judged = service.set_verdict(
             stored.id, ClaimVerdict(validity="judgment_call", adjudicated_by="user")
         )
         assert judged.verdict.validity is Validity.JUDGMENT_CALL
-        assert service.set_verdict(stored.id, None).verdict is None
+        assert judged.state is ClaimState.NOT_A_DEFECT
+        cleared = service.clear_verdict(stored.id, "user")
+        assert cleared.verdict is None and cleared.state is ClaimState.TRIAGED
+
+    def test_changing_and_clearing_a_verdict_keeps_the_earlier_ones(self, service):
+        stored = service.submit("t", [claim()])[0]
+        service.set_verdict(
+            stored.id, ClaimVerdict(validity="real_defect", adjudicated_by="ada", rationale="r1")
+        )
+        service.set_verdict(
+            stored.id, ClaimVerdict(validity="works_as_designed", adjudicated_by="bo")
+        )
+        cleared = service.clear_verdict(stored.id, "cy")
+
+        history = [(e.validity, e.adjudicated_by) for e in cleared.verdict_history]
+        assert history == [
+            (Validity.REAL_DEFECT, "ada"),
+            (Validity.WORKS_AS_DESIGNED, "bo"),
+            (None, "cy"),
+        ]
+        assert cleared.verdict_history[0].rationale == "r1"
+
+    def test_the_same_person_giving_the_same_answer_adds_nothing(self, service):
+        stored = service.submit("t", [claim()])[0]
+        verdict = ClaimVerdict(validity="real_defect", adjudicated_by="ada", rationale="r")
+        service.set_verdict(stored.id, verdict)
+        again = service.set_verdict(
+            stored.id, ClaimVerdict(validity="real_defect", adjudicated_by="ada", rationale="r")
+        )
+
+        assert len(again.verdict_history) == 1
+        assert service.clear_verdict(stored.id, "ada").verdict is None
+        assert len(service.clear_verdict(stored.id, "ada").verdict_history) == 2
+
+    def test_clearing_needs_a_name(self, service):
+        stored = service.submit("t", [claim()])[0]
+        with pytest.raises(ValueError, match="cleared_by"):
+            service.clear_verdict(stored.id, " ")
+
+    def test_states_filter_the_list(self, service):
+        service.submit("t", [claim("n#1"), claim("n#2"), claim("n#3"), claim("n#4")])
+        by_key = {c.key: c for c in service.list_claims(ClaimFilter(taxonomy_id="t"))}
+        service.save_triage(by_key["n#2"].id, ClaimTriage(validity="real_defect", model="m"))
+        service.set_verdict(
+            by_key["n#3"].id, ClaimVerdict(validity="real_defect", adjudicated_by="u")
+        )
+        service.set_verdict(
+            by_key["n#4"].id, ClaimVerdict(validity="out_of_scope", adjudicated_by="u")
+        )
+
+        def keys(name):
+            filters = ClaimFilter(taxonomy_id="t", states=ClaimStateFilter(name).states())
+            return sorted(c.key for c in service.list_claims(filters))
+
+        assert keys("open") == ["n#1"]
+        assert keys("triaged") == ["n#2"]
+        assert keys("judged") == ["n#3"]
+        assert keys("not_a_defect") == ["n#4"]
+        assert keys("needs_attention") == ["n#1", "n#2", "n#3"]
+        assert keys("all") == ["n#1", "n#2", "n#3", "n#4"]
 
     def test_unknown_claim_is_refused(self, service):
         with pytest.raises(EntityNotFoundError):
             service.save_triage("nope", ClaimTriage(validity="real_defect", model="m"))
         with pytest.raises(EntityNotFoundError):
-            service.set_verdict("nope", None)
+            service.clear_verdict("nope", "user")
         with pytest.raises(EntityNotFoundError):
             service.get("nope")
 

@@ -1453,7 +1453,7 @@ Add a source: a multipart file (PDF, Markdown, HTML or plain text), or JSON URL/
 
 **Type**: `operation`
 
-#2023: POST /api/claims/\{claim_id\}/agree records the person's verdict on a claim split from their own decision reason as written (validity real defect unless the reason said otherwise, rationale the reason, adjudicated_by the person); refused for a claim from any other note. Built in #2023; the exact verdict an agree records is settled in that build.
+#2023, #2058: POST /api/claims/\{claim_id\}/agree records the person's verdict on a claim split from their own decision reason (note_decided_by user), following the claim's triage: its validity, category, severity and fix scope, with the reason's text as rationale and adjudicated_by user; 422 for a claim from any other note and for an untriaged claim (triage it first), 404 for none.
 
 #### Attributes
 
@@ -1600,7 +1600,7 @@ Apply the chosen operations in seq order under the proposal's run.
 
 **Type**: `operation`
 
-POST /api/proposals/\{proposal_id\}/opinions/runs: start an advocate_review run in the background on a proposal (202, the pending run) for its taxonomy's panel or named advocate_ids, about its pending operations or named seqs. Refused before a run starts with 404 for no such proposal and 422 when there is nobody to ask (an empty panel, an unknown or retired advocate); 503 when background runs are off.
+POST /api/proposals/\{proposal_id\}/opinions/runs: start an advocate_review run in the background on a proposal (202, the pending run) for its taxonomy's panel or named advocate_ids, about its pending operations or named seqs; claims (split or triage, #2024) ends the run by taking the oppose and concern opinions into claims. Refused before a run starts with 404 for no such proposal and 422 when there is nobody to ask (an empty panel, an unknown or retired advocate) or claims is another value; 503 when background runs are off.
 
 #### Attributes
 
@@ -2670,7 +2670,7 @@ Export one taxonomy as a Context Studio bundle (v3), with the mappings it owns.
 
 **Type**: `operation`
 
-The taxonomy's claims as JSONL, each with its state, verdict history, supersession and resolving operation (#2028), so a taxonomy's claims travel and back up as one file.
+The taxonomy's claims as JSONL, one ClaimResponse per line, each with its state, verdict history, supersession and resolving operation (#2028). The list route's filters apply, but state defaults to all (superseded claims included), so a taxonomy's claims travel and back up as one file. Submitting the lines back (POST /api/taxonomies/\{id\}/claims) restores superseded claims with their verdicts and history, keeps the history of a claim new to the workspace, and leaves claims already there unchanged.
 
 #### Attributes
 
@@ -4812,7 +4812,7 @@ GET /api/v1/admin/tasks — list all background tasks with status
 
 **Type**: `operation`
 
-The taxonomy's claims, oldest first. Filters by state (open, triaged, judged, resolved, not a defect, superseded; default those still needing attention, #2028) and by the proposal a claim's note came from (#2023); each claim carries its state.
+The taxonomy's claims, oldest first. Filters include proposal_id (#2023: claims split from a proposal's operation notes and decision reasons; #2024: and its advocates' opinions), note_source (#2024: maintainer, reviewer or agent, so measures include or exclude the agents' claims) and, since #2028, state: needs_attention (the default when state is omitted: open, triaged and judged), all, or one of open, triaged, judged, resolved, not_a_defect, superseded. Pass state=all for the view before #2028. A claim carries note_agent, and for an advocate's opinion note_advocate_id and note_advocate_version.
 
 #### Attributes
 
@@ -6369,7 +6369,7 @@ Start (or resume) a from-scratch review of a source in a dataset; answers with t
 
 **Type**: `operation`
 
-Add claims, or replace those whose key the taxonomy already has.
+Add claims, or replace those whose key the taxonomy already has. A line that carries superseded_at (an export read back in) is stored as a superseded claim with its verdict and verdict_history, and does not count toward repeated keys (#2028); a claim new to the workspace keeps the verdict_history it carries.
 
 #### Attributes
 
@@ -12016,4 +12016,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-07T22:00:45.749Z | Model Version: 0.1.0
+Generated: 2026-12-08T03:02:02.201Z | Model Version: 0.1.0

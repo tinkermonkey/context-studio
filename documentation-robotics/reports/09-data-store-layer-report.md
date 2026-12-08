@@ -46,10 +46,10 @@ Databases, data stores, and persistence mechanisms.
 | `data-store.collection.change-events`                            | `collection`      | 2             |
 | `data-store.collection.chat-conversations`                       | `collection`      | 2             |
 | `data-store.collection.chat-messages`                            | `collection`      | 3             |
-| `data-store.collection.claim-notes`                              | `collection`      | 3             |
+| `data-store.collection.claim-notes`                              | `collection`      | 4             |
 | `data-store.collection.claim-triage-runs`                        | `collection`      | 2             |
 | `data-store.collection.claim-verdicts`                           | `collection`      | 2             |
-| `data-store.collection.claims`                                   | `collection`      | 9             |
+| `data-store.collection.claims`                                   | `collection`      | 8             |
 | `data-store.collection.datasets`                                 | `collection`      | 5             |
 | `data-store.collection.entity-sources`                           | `collection`      | 2             |
 | `data-store.collection.extraction-results-table`                 | `collection`      | 1             |
@@ -90,8 +90,8 @@ Databases, data stores, and persistence mechanisms.
 | `data-store.database.referencedb`                                | `database`        | 2             |
 | `data-store.field.amended-at`                                    | `field`           | 1             |
 | `data-store.field.amendments`                                    | `field`           | 1             |
+| `data-store.field.claim-notes-agent`                             | `field`           | 1             |
 | `data-store.field.note-id`                                       | `field`           | 1             |
-| `data-store.field.resolved-by-operation-id`                      | `field`           | 1             |
 | `data-store.field.resolves-claim-ids`                            | `field`           | 1             |
 | `data-store.field.review-only`                                   | `field`           | 1             |
 | `data-store.field.superseded-by`                                 | `field`           | 1             |
@@ -547,7 +547,7 @@ Chat messages with their content blocks (operations.db).
 
 **Type**: `collection`
 
-#2028: each note claims were split from, once (local.db): taxonomy_id, ref (unique within the taxonomy), source, agent, subject_id, text, proposal_id; rows go with their taxonomy. claims.note_id references it in place of each claim's copy of note_text (Alembic migration moves existing note texts here).
+claim_notes: one row per note a claim comes from, so a note's text is stored once and not per claim. Columns: id, taxonomy_id, ref (unique per taxonomy), source (maintainer, reviewer or agent), agent (#2024, nullable: who wrote an agent's note, "&lt;advocate name&gt; v&lt;persona version&gt;" or a client's name; added by migration 9a823d633fc7, null on every earlier note), text, created_at, updated_at. claims.note_id points at it (ON DELETE CASCADE). The proposal, decider and advocate version of an op:, decision: or opinion: note stay derived from its ref.
 
 #### Relationships
 
@@ -556,6 +556,7 @@ Chat messages with their content blocks (operations.db).
 | inter-layer | `application.applicationcomponent.sqlite-claim-repository` | `accesses`   | inbound   |
 | inter-layer | `data-model.objectschema.claim-note`                       | `maps-to`    | inbound   |
 | inter-layer | `business.businessobject.claim`                            | `realizes`   | outbound  |
+| intra-layer | `data-store.field.claim-notes-agent`                       | `composes`   | outbound  |
 | intra-layer | `data-store.collection.ontology-entities`                  | `references` | outbound  |
 | intra-layer | `data-store.collection.claims`                             | `references` | inbound   |
 | intra-layer | `data-store.database.localdb`                              | `composes`   | inbound   |
@@ -624,7 +625,6 @@ A taxonomy's claims, with triage answers and the latest verdict (local.db). #202
 | inter-layer | `business.businessobject.claim`                            | `realizes`   | outbound  |
 | intra-layer | `data-store.collection.claim-verdicts`                     | `references` | inbound   |
 | intra-layer | `data-store.field.note-id`                                 | `composes`   | outbound  |
-| intra-layer | `data-store.field.resolved-by-operation-id`                | `composes`   | outbound  |
 | intra-layer | `data-store.field.superseded-by`                           | `composes`   | outbound  |
 | intra-layer | `data-store.validationrule.uq-claim-taxonomy-key`          | `composes`   | outbound  |
 | intra-layer | `data-store.collection.claim-notes`                        | `references` | outbound  |
@@ -1584,6 +1584,26 @@ proposal_operations.amendments: the operation's earlier versions, oldest first, 
 | ----------- | ------------------------------------------- | ---------- | --------- |
 | intra-layer | `data-store.collection.proposal-operations` | `composes` | inbound   |
 
+### claim_notes.agent {#claim-notes-agent}
+
+**ID**: `data-store.field.claim-notes-agent`
+
+**Type**: `field`
+
+claim_notes.agent (#2024): who wrote an agent's note (source agent): "&lt;advocate name&gt; v&lt;persona version&gt;" for an advocate's opinion, a client's name such as Claude Code otherwise; null for a maintainer's or reviewer's note and on every note written before migration 9a823d633fc7.
+
+#### Attributes
+
+| Name     | Value  |
+| -------- | ------ |
+| dataType | string |
+
+#### Relationships
+
+| Type        | Related Element                     | Predicate  | Direction |
+| ----------- | ----------------------------------- | ---------- | --------- |
+| intra-layer | `data-store.collection.claim-notes` | `composes` | inbound   |
+
 ### note_id {#note-id}
 
 **ID**: `data-store.field.note-id`
@@ -1604,33 +1624,13 @@ claims.note_id (#2028): the claim's note in claim_notes, replacing the per-claim
 | ----------- | ------------------------------ | ---------- | --------- |
 | intra-layer | `data-store.collection.claims` | `composes` | inbound   |
 
-### resolved_by_operation_id {#resolved-by-operation-id}
-
-**ID**: `data-store.field.resolved-by-operation-id`
-
-**Type**: `field`
-
-claims.resolved_by_operation_id (#2022): the proposal operation that resolved the claim when it applied; NULL while open. The proposal is read through the operation.
-
-#### Attributes
-
-| Name     | Value  |
-| -------- | ------ |
-| dataType | string |
-
-#### Relationships
-
-| Type        | Related Element                | Predicate  | Direction |
-| ----------- | ------------------------------ | ---------- | --------- |
-| intra-layer | `data-store.collection.claims` | `composes` | inbound   |
-
 ### resolves_claim_ids {#resolves-claim-ids}
 
 **ID**: `data-store.field.resolves-claim-ids`
 
 **Type**: `field`
 
-proposal_operations.resolves_claim_ids (#2022): JSON list of the claim ids the operation resolves, as the proposer named them; checked to be claims of the proposal's taxonomy.
+proposal_operations.resolves_claim_ids (#2022): JSON list of the claim ids the operation resolves, as the proposer named them (duplicates dropped); each checked to be a claim of the proposal's taxonomy on propose and amend. A claim reads resolved while an applied operation of a proposal that is not reverted, withdrawn or reversed names it: the claim keeps no copy, so a rejected, withdrawn or reverted operation leaves it open.
 
 #### Attributes
 
@@ -1981,7 +1981,7 @@ At most one relationship per (source, target, property definition) triple.
 
 **Type**: `validationrule`
 
-A claim's key is unique within its taxonomy (resubmitting a claim updates it).
+A current claim's key is unique within its taxonomy (resubmitting a claim updates it): a partial unique index on (taxonomy_id, key) where superseded_at is null, so superseded claims may repeat a key (#2028).
 
 #### Attributes
 
@@ -2041,4 +2041,4 @@ A proposal's operations have distinct sequence numbers.
 
 ---
 
-Generated: 2026-12-07T20:19:03.587Z | Model Version: 0.1.0
+Generated: 2026-12-08T02:01:09.909Z | Model Version: 0.1.0

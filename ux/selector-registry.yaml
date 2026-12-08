@@ -764,6 +764,9 @@ selectors:
   - selector: advocate-row-*
     component: components/advocates/AdvocatesPage.tsx
     description: An advocate's name cell in its table row; click opens it in the inspector
+  - selector: advocate-hit-rate-cell-*
+    component: components/advocates/AdvocatesPage.tsx
+    description: An advocate's hit rate in its table row (real defects over judged claims, and how many are judged); a dash while none is judged
   - selector: advocate-inspector
     component: components/advocates/AdvocateInspector.tsx
     description: Inspector for the selected advocate beside the table
@@ -846,6 +849,18 @@ selectors:
   - selector: advocate-panels-empty
     component: components/advocates/AdvocateInspector.tsx
     description: Note that the advocate sits on no taxonomy's panel
+  - selector: advocate-hit-rates
+    component: components/advocates/AdvocateInspector.tsx
+    description: The advocate's hit rate over all its versions and per persona version; only when a claim from its opinions is judged
+  - selector: advocate-hit-rates-empty
+    component: components/advocates/AdvocateInspector.tsx
+    description: Note that no claim from the advocate's opinions has been judged yet, so there is no hit rate
+  - selector: advocate-hit-rate-overall
+    component: components/advocates/AdvocateInspector.tsx
+    description: The advocate's hit rate over all its versions, with the judged claims behind it by verdict
+  - selector: advocate-hit-rate-version-*
+    component: components/advocates/AdvocateInspector.tsx
+    description: One persona version's hit rate (the number is the version), with the judged claims behind it by verdict
   - selector: advocate-perspective
     component: components/advocates/AdvocateInspector.tsx
     description: The advocate's perspective, rendered as markdown
@@ -2979,12 +2994,60 @@ selectors:
   - selector: claims-validity-filter
     component: src/components/claims/ClaimsPage.tsx
     description: "Triage validity FilterDropdown trigger (any, or one validity the triage chose)"
+  - selector: claims-state-filter
+    component: src/components/claims/ClaimsPage.tsx
+    description: "State FilterDropdown trigger: needs attention (the default, absent from the URL), each state, or all"
+  - selector: claim-state-cell-*
+    component: src/components/claims/ClaimsPage.tsx
+    description: "A claim row's state chip: open, triaged, judged, resolved, not a defect or superseded"
+  - selector: claim-state
+    component: src/components/claims/ClaimInspector.tsx
+    description: "The selected claim's state chip"
+  - selector: claim-superseded
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Line saying when a re-split of the claim's note dropped it, and the run; only on a superseded claim"
+  - selector: claim-verdict-history
+    component: src/components/claims/ClaimInspector.tsx
+    description: "List of the verdicts given on the claim and the clearings of them, newest first; only once there is one"
+  - selector: claim-verdict-history-row
+    component: src/components/claims/ClaimInspector.tsx
+    description: "One verdict (or clearing) in the claim's history: validity chip, who, when, rationale"
+  - selector: claim-resolved-by
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Line naming the proposal that resolved the claim; only on a resolved claim"
+  - selector: claim-resolved-by-link
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Link to the resolving proposal's review page, on the resolving operation"
   - selector: claims-triage-filter
     component: src/components/claims/ClaimsPage.tsx
     description: 'Triage SegmentedControl (radiogroup "Triage"): all, triaged, untriaged'
   - selector: claims-verdict-filter
     component: src/components/claims/ClaimsPage.tsx
     description: 'Verdict SegmentedControl (radiogroup "Verdict"): all, with verdict, no verdict'
+  - selector: claims-proposal-filter
+    component: src/components/claims/ClaimsPage.tsx
+    description: "Chip naming the proposal the list is limited to (claims split from its operation notes and decision reasons); only while the URL names one"
+  - selector: claims-proposal-link
+    component: src/components/claims/ClaimsPage.tsx
+    description: "Link from the proposal filter to the proposal's review page"
+  - selector: claims-proposal-filter-clear
+    component: src/components/claims/ClaimsPage.tsx
+    description: "Clears the proposal filter (Any proposal)"
+  - selector: claim-note-proposal
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Line naming the proposal the claim's note came from; only for a claim split from an operation's note or a decision's reason"
+  - selector: claim-note-proposal-link
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Link to that proposal's review page"
+  - selector: claim-note-proposal-filter
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Limits the list to that proposal's claims"
+  - selector: claim-agree
+    component: src/components/claims/AgreeWithReason.tsx
+    description: "Offer to agree with a claim split from your own decision reason; absent for any other claim and once it has a verdict"
+  - selector: claim-agree-button
+    component: src/components/claims/AgreeWithReason.tsx
+    description: "One click: records the reason as written as your verdict (a real defect, the reason as the rationale)"
   - selector: claims-subject-filter
     component: src/components/claims/ClaimsPage.tsx
     description: "Subject class picker (EntitySearchPicker); only claims about the picked class"
@@ -4801,3 +4864,7 @@ selectors:
   - selector: "value-baseline"
     component: "src/components/proposals/value/ReviewValuePage.tsx"
     description: "The baseline chip on the from-scratch reviews' row (#1974)"
+
+  - selector: "claim-note-source"
+    component: "src/components/claims/ClaimInspector.tsx"
+    description: "The claim's note source chip; an agent note shows the agent's name (#2024)"

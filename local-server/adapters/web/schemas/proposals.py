@@ -119,6 +119,10 @@ class ProposedOperationRequest(BaseModel):
         "type's domain and range are compared with the deleted type's (see replacement_check); "
         "a class's replacement tells a mirroring client what to migrate its elements to",
     )
+    resolves_claim_ids: list[str] = Field(
+        default_factory=list,
+        description="Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were. Each must be a claim of the proposal's taxonomy",
+    )
 
 
 class ChangeProposalLandedRequest(BaseModel):
@@ -949,6 +953,10 @@ class ProposedOperationResponse(BaseModel):
         default_factory=list,
         description="Its earlier versions, oldest first, each {fields, base, rationale, "
         "probability, evidence, amended_at}: what each amendment replaced",
+    )
+    resolves_claim_ids: list[str] = Field(
+        default_factory=list,
+        description="Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were",
     )
     text_edits: dict[str, list[dict[str, str]]] = Field(
         default_factory=dict,

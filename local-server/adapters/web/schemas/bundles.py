@@ -36,6 +36,7 @@ class BundleImportResponse(BaseModel):
         default=None,
         description=(
             "The proposal (not stored on a dry run); None when the workspace already matches"
-            " the bundle, or on a dry run that would create the taxonomy"
+            " the bundle, on a dry run that would create the taxonomy, or when `summary=true`"
+            " asked for the counts alone"
         ),
     )

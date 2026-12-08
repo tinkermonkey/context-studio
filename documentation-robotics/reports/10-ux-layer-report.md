@@ -830,7 +830,7 @@ flowchart TB
 
 **Type**: `actioncomponent`
 
-#2023: on a claim split from the person's own decision reason, one click records their verdict as written; no verdict is recorded without it.
+#2023, #2058: on a claim split from the person's own decision reason, one click records the claim's triage as their verdict, with their reason as rationale; the button names the validity it records (e.g. 'Agree: works as designed'), is disabled with a note to triage first when the claim is untriaged, and no verdict is recorded without the click.
 
 #### Attributes
 
@@ -1259,14 +1259,14 @@ POST /api/sources. Refreshes sources and datasets after it: the first source of 
 
 **Type**: `dataconfig`
 
-#2025: an advocate's hit rate per persona version, from the advocate read.
+#2025: an advocate's hit rate over all versions and per persona version, read with the advocate (hit_rate, version_hit_rates) by useAdvocates.
 
 #### Attributes
 
-| Name   | Value             |
-| ------ | ----------------- |
-| source | api               |
-| target | advocate.hit_rate |
+| Name   | Value                                         |
+| ------ | --------------------------------------------- |
+| source | api                                           |
+| target | advocate.hit_rate, advocate.version_hit_rates |
 
 #### Relationships
 
@@ -5583,7 +5583,7 @@ Chat with the workspace assistant: streamed turns, tool calls and page context.
 
 **Type**: `subview`
 
-Inspector for one claim: state, triage answers, verdict form and verdict history, the proposal that resolved it or the split that superseded it (#2022, #2028), and Agree for a claim from the person's own decision reason (#2023). The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list.
+Inspector for one claim: state, triage answers, verdict form and verdict history (every earlier verdict and clearing: who, when, what), the proposal that resolved it (#2022) or the re-split that superseded it (claim-superseded line, #2028), and Agree for a claim from the person's own decision reason (#2023). The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list.
 
 #### Relationships
 
@@ -6482,7 +6482,7 @@ Confirm a delete that cascades to dependent entities.
 
 **Type**: `view`
 
-A taxonomy's claims with triage and verdicts, filtered by state (default those still needing attention) and by proposal (?proposal), each row with its state (#2022, #2023, #2028).
+A taxonomy's claims with triage and verdicts, filtered by state (a radio dropdown: needs attention is the default and is left out of the URL; all and each of the six states are the others) and by proposal (?proposal), each row with its state (#2022, #2023, #2028).
 
 #### Attributes
 
@@ -8074,4 +8074,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-07T22:04:35.798Z | Model Version: 0.1.0
+Generated: 2026-12-08T03:02:02.201Z | Model Version: 0.1.0

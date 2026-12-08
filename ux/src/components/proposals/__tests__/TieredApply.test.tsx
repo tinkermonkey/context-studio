@@ -117,7 +117,7 @@ describe("Group by change kind", () => {
   it("switches to the flat sequence table and back", async () => {
     renderPage();
     await list();
-    const group = screen.getByRole("group", { name: "Group operations by" });
+    const group = screen.getByRole("radiogroup", { name: "Group operations by" });
 
     await userEvent.click(within(group).getByText("Sequence"));
     expect(screen.queryByTestId("review-group-conflicts")).not.toBeInTheDocument();
@@ -459,7 +459,7 @@ describe("Conflicts: dependents, bulk and a kept operation", () => {
     await userEvent.click(screen.getByTestId("review-bulk-select"));
 
     await userEvent.click(
-      within(screen.getByRole("group", { name: "Group operations by" })).getByText("Sequence"),
+      within(screen.getByRole("radiogroup", { name: "Group operations by" })).getByText("Sequence"),
     );
     expect(screen.getByTestId("operation-check-m-rename")).toBeInTheDocument();
     expect(screen.queryByTestId("operation-check-m-linked")).not.toBeInTheDocument();

@@ -232,6 +232,7 @@ def test_propose_schema_defines_every_operation_field():
         "alternatives",
         "probability",
         "replacement",
+        "resolves_claim_ids",
     }
     assert OPERATION_SCHEMA["required"] == ["seq", "op", "kind"]
     assert OPERATION_SCHEMA["properties"]["op"]["enum"] == [t.value for t in OperationType]
