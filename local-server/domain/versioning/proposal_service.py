@@ -2698,12 +2698,13 @@ class ProposalService:
                 return earlier[0], f"{target} is also changed by seq {earlier[0]}"
             deleted[target] = operation.seq
             return None
-        for name in operation.fields:
+        for name in operation.fields if operation.op is not OperationType.MERGE else ():
             if (target, name) in touched:
                 seq = touched[(target, name)]
                 return seq, f"seq {seq} already changes {name} of {target}"
-        for name in operation.fields:
-            touched[(target, name)] = operation.seq
+        if operation.op is not OperationType.MERGE:  # merges into one survivor don't collide
+            for name in operation.fields:
+                touched[(target, name)] = operation.seq
         return None
 
     # -------------------------------------------------------------------- apply
@@ -4321,7 +4322,10 @@ class ProposalService:
         if operation.kind is K.INDIVIDUAL and operation.op is OperationType.UPDATE:
             # An update of an individual merged since it was proposed lands on its survivor
             # (not stored: the operation keeps the target it was proposed with).
-            operation.target_id = self._survivor(operation.target_id)
+            survivor_id = self._survivor(operation.target_id)
+            if survivor_id != operation.target_id:
+                operation.target_id = survivor_id
+                self._rebase_on(operation)
 
         def run() -> str:
             fields = {
@@ -4568,6 +4572,23 @@ class ProposalService:
             seq = f" (seq {source.seq})" if source is not None else ""
             raise _ApplyFailed(UNRESOLVED_REF, f"{value}{seq} is {state}, not applied")
         return source.result_entity_id
+
+    def _rebase_on(self, operation: ProposedOperation) -> None:
+        """
+        Read an update's base again from its (new) target: the values it touches
+        as they are now, so a redirect to a survivor is not stale for being a
+        different individual than the one the base was read from.
+        """
+        target = self._load(operation.kind, operation.target_id)
+        if target is None:
+            return
+        snapshot = entity_snapshot(target)
+        operation.base = {name: snapshot.get(name) for name in operation.fields}
+        if DATA_FIELD in operation.fields:
+            current = _data_values(snapshot.get(DATA_FIELD))
+            operation.base[DATA_FIELD] = {
+                key: current.get(key) for key in operation.fields[DATA_FIELD]
+            }
 
     def _survivor(self, entity_id: Any) -> Any:
         """
