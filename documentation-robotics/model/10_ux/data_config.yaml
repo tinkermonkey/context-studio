@@ -3404,6 +3404,11 @@ ux.dataconfig.use-agree-with-claim:
   attributes:
     source: api
     target: claim
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/claims/useClaimMutations.ts
+        symbol: useAgreeWithClaim
   accepted_gaps:
     - direction: incoming
       predicate: binds-to

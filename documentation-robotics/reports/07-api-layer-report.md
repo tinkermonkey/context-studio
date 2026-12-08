@@ -1453,7 +1453,7 @@ Add a source: a multipart file (PDF, Markdown, HTML or plain text), or JSON URL/
 
 **Type**: `operation`
 
-#2023: POST /api/claims/\{claim_id\}/agree records the person's verdict on a claim split from their own decision reason as written (validity real defect unless the reason said otherwise, rationale the reason, adjudicated_by the person); refused for a claim from any other note. Built in #2023; the exact verdict an agree records is settled in that build.
+#2023: POST /api/claims/\{claim_id\}/agree records the person's verdict on a claim split from their own decision reason (note_decided_by user), as written: validity real_defect, rationale the reason's text, adjudicated_by user; 422 for a claim from any other note, 404 for none.
 
 #### Attributes
 
@@ -4812,7 +4812,7 @@ GET /api/v1/admin/tasks — list all background tasks with status
 
 **Type**: `operation`
 
-The taxonomy's claims, oldest first. Filters by state (open, triaged, judged, resolved, not a defect, superseded; default those still needing attention, #2028) and by the proposal a claim's note came from (#2023); each claim carries its state.
+The taxonomy's claims, oldest first; filters include proposal_id (#2023: claims split from a proposal's operation notes and decision reasons).
 
 #### Attributes
 
@@ -12016,4 +12016,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-07T22:00:45.749Z | Model Version: 0.1.0
+Generated: 2026-12-08T00:13:21.223Z | Model Version: 0.1.0

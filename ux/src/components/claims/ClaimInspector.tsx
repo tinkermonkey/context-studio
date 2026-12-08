@@ -16,6 +16,7 @@ import {
   isValidity,
   rankedProbabilities,
 } from "./claimModel";
+import { AgreeWithReason } from "./AgreeWithReason";
 import { ClaimVerdictForm } from "./ClaimVerdictForm";
 import { useClaimEntities, type ClaimEntity } from "./useClaimEntities";
 import "./claims.css";
@@ -151,6 +152,8 @@ interface ClaimInspectorProps {
   claim: Claim;
   /** The claim's taxonomy, so a claim naming it links to its page. */
   taxonomy?: { id: string; label: string };
+  /** Show only the claims split from this proposal's notes. */
+  onShowProposal?: (proposalId: string) => void;
   onClose: () => void;
 }
 
@@ -158,7 +161,7 @@ interface ClaimInspectorProps {
  * The selected claim: its text, the note it came from, the entities it names,
  * the decision model's triage, and the verdict form.
  */
-export function ClaimInspector({ claim, taxonomy, onClose }: ClaimInspectorProps) {
+export function ClaimInspector({ claim, taxonomy, onShowProposal, onClose }: ClaimInspectorProps) {
   const affected = useMemo(() => claim.affected_ids ?? [], [claim.affected_ids]);
   const ids = useMemo(
     () => [...new Set([claim.subject_id, ...affected].filter((id): id is string => !!id))],
@@ -227,6 +230,30 @@ export function ClaimInspector({ claim, taxonomy, onClose }: ClaimInspectorProps
             <p className="claim-note" data-testid="claim-note">
               {claim.note_text || "No note text recorded."}
             </p>
+            {claim.note_proposal_id && (
+              <p className="claim-note" data-testid="claim-note-proposal">
+                <span className="claim-label">From proposal</span>{" "}
+                <ProposalLink
+                  proposalId={claim.note_proposal_id}
+                  data-testid="claim-note-proposal-link"
+                >
+                  open it
+                </ProposalLink>
+                {onShowProposal && (
+                  <>
+                    {" · "}
+                    <button
+                      type="button"
+                      className="entity-link"
+                      onClick={() => onShowProposal(claim.note_proposal_id!)}
+                      data-testid="claim-note-proposal-filter"
+                    >
+                      its claims
+                    </button>
+                  </>
+                )}
+              </p>
+            )}
           </div>
         </InspectorPanel.Section>
 
@@ -284,7 +311,10 @@ export function ClaimInspector({ claim, taxonomy, onClose }: ClaimInspectorProps
         </InspectorPanel.Section>
 
         <InspectorPanel.Section title="Verdict">
-          <ClaimVerdictForm key={claim.id} claim={claim} />
+          <div className="claim-stack">
+            <AgreeWithReason claim={claim} />
+            <ClaimVerdictForm key={claim.id} claim={claim} />
+          </div>
         </InspectorPanel.Section>
       </InspectorPanel>
     </div>

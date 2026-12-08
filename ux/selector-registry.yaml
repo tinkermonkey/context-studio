@@ -3000,6 +3000,30 @@ selectors:
   - selector: claims-verdict-filter
     component: src/components/claims/ClaimsPage.tsx
     description: 'Verdict SegmentedControl (radiogroup "Verdict"): all, with verdict, no verdict'
+  - selector: claims-proposal-filter
+    component: src/components/claims/ClaimsPage.tsx
+    description: "Chip naming the proposal the list is limited to (claims split from its operation notes and decision reasons); only while the URL names one"
+  - selector: claims-proposal-link
+    component: src/components/claims/ClaimsPage.tsx
+    description: "Link from the proposal filter to the proposal's review page"
+  - selector: claims-proposal-filter-clear
+    component: src/components/claims/ClaimsPage.tsx
+    description: "Clears the proposal filter (Any proposal)"
+  - selector: claim-note-proposal
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Line naming the proposal the claim's note came from; only for a claim split from an operation's note or a decision's reason"
+  - selector: claim-note-proposal-link
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Link to that proposal's review page"
+  - selector: claim-note-proposal-filter
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Limits the list to that proposal's claims"
+  - selector: claim-agree
+    component: src/components/claims/AgreeWithReason.tsx
+    description: "Offer to agree with a claim split from your own decision reason; absent for any other claim and once it has a verdict"
+  - selector: claim-agree-button
+    component: src/components/claims/AgreeWithReason.tsx
+    description: "One click: records the reason as written as your verdict (a real defect, the reason as the rationale)"
   - selector: claims-subject-filter
     component: src/components/claims/ClaimsPage.tsx
     description: "Subject class picker (EntitySearchPicker); only claims about the picked class"

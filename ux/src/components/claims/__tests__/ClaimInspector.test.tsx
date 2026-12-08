@@ -3,7 +3,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { setupServer } from "msw/node";
 import { render } from "@/test/test-utils";
-import { claimHandlers, claimOne, claimTwo } from "@/test/claimFixtures";
+import { claimFromMyReason, claimHandlers, claimOne, claimTwo } from "@/test/claimFixtures";
 import { ClaimInspector } from "../ClaimInspector";
 
 // The real components, for their ARIA (radio groups, listbox selects, labelled fields).
@@ -21,13 +21,14 @@ vi.mock("@tanstack/react-router", async () => {
   return { ...actual, useNavigate: () => navigate };
 });
 
-const { handlers, requests } = claimHandlers();
+const { handlers, requests } = claimHandlers([claimOne, claimTwo, claimFromMyReason]);
 const server = setupServer(...handlers);
 
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
 afterEach(() => {
   server.resetHandlers();
   requests.verdicts.length = 0;
+  requests.agreed.length = 0;
   requests.schemes.length = 0;
   navigate.mockReset();
   toast.mockReset();
@@ -200,6 +201,63 @@ describe("ClaimVerdictForm", () => {
       },
     });
     await waitFor(() => expect(toast).toHaveBeenCalledWith("success", "Verdict saved"));
+  });
+
+  it("offers one click to agree with a claim split from your own reason, and nowhere else", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <ClaimInspector claim={claimOne} taxonomy={taxonomy} onClose={vi.fn()} />,
+    );
+    // A claim from someone else's note: no agree, and no verdict is recorded for the person
+    expect(screen.queryByTestId("claim-agree")).not.toBeInTheDocument();
+
+    rerender(<ClaimInspector claim={claimFromMyReason} taxonomy={taxonomy} onClose={vi.fn()} />);
+    // Once the page reloads the claim with its verdict the offer is gone
+    const agree = screen.getByTestId("claim-agree-button");
+    expect(agree).toHaveTextContent("Agree with my reason");
+    expect(requests.agreed).toEqual([]);
+    await user.click(agree);
+
+    await waitFor(() => expect(requests.agreed).toEqual(["claim-3"]));
+    await waitFor(() => expect(toast).toHaveBeenCalledWith("success", "Verdict recorded"));
+    expect(requests.verdicts).toEqual([]);
+
+    rerender(
+      <ClaimInspector
+        claim={{
+          ...claimFromMyReason,
+          verdict: {
+            validity: "real_defect",
+            rationale: "",
+            adjudicated_by: "user",
+            adjudicated_at: "2026-11-09T12:00:00Z",
+          },
+        }}
+        taxonomy={taxonomy}
+        onClose={vi.fn()}
+      />,
+    );
+    expect(screen.queryByTestId("claim-agree")).not.toBeInTheDocument();
+  });
+
+  it("names the proposal a claim's note came from and filters to its claims", async () => {
+    const user = userEvent.setup();
+    const onShowProposal = vi.fn();
+    render(
+      <ClaimInspector
+        claim={claimFromMyReason}
+        taxonomy={taxonomy}
+        onShowProposal={onShowProposal}
+        onClose={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByTestId("claim-note-proposal-link")).toHaveAttribute(
+      "href",
+      "/app/proposals/prop-9",
+    );
+    await user.click(screen.getByTestId("claim-note-proposal-filter"));
+    expect(onShowProposal).toHaveBeenCalledWith("prop-9");
   });
 
   it("starts from the recorded verdict and can clear it", async () => {

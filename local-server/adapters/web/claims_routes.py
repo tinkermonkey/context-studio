@@ -9,6 +9,7 @@ verdict. Claims change nothing in the taxonomy.
 - GET    /api/claims/{claim_id}                        One claim
 - GET    /api/claims/{claim_id}/categories             The categories its verdict may take
 - PUT    /api/claims/{claim_id}/verdict                Record a person's verdict
+- POST   /api/claims/{claim_id}/agree                  Agree with a claim split from your own reason
 - DELETE /api/claims/{claim_id}/verdict                Clear it
 """
 
@@ -57,6 +58,11 @@ def _claim_filter(
     triaged: Optional[bool] = Query(None, description="Only triaged (true) or untriaged (false)"),
     has_verdict: Optional[bool] = Query(None, description="Only with (true) or without a verdict"),
     validity: Optional[Validity] = Query(None, description="Only claims triaged as this"),
+    proposal_id: Optional[str] = Query(
+        None,
+        description="Only claims split from a note of this proposal: its operations' notes "
+        "and its decisions' reasons",
+    ),
     state: Optional[ClaimState] = Query(
         None,
         description="Only open claims, resolved ones (an applied proposal operation names "
@@ -72,6 +78,7 @@ def _claim_filter(
         has_verdict=has_verdict,
         validity=validity,
         state=state,
+        proposal_id=proposal_id,
     )
 
 
@@ -210,6 +217,29 @@ async def set_claim_verdict(
         claim = await run_sync_in_executor(
             service.set_verdict, claim_id, request.to_domain(DECIDED_BY_USER)
         )
+        return ClaimResponse.from_domain(claim)
+    except Exception as exc:
+        raise _http_error(exc) from exc
+
+
+@router.post(
+    "/claims/{claim_id}/agree",
+    response_model=ClaimResponse,
+    responses={
+        **_NOT_FOUND,
+        422: {"description": "The claim is not from your own decision reason"},
+    },
+)
+async def agree_with_claim(
+    claim_id: str, service: ClaimService = Depends(get_claim_service)
+) -> ClaimResponse:
+    """
+    Agree with a claim split from your own decision reason, as written: records
+    your verdict (a real defect, the reason as the rationale), replacing any
+    earlier one. Refused for a claim from any other note.
+    """
+    try:
+        claim = await run_sync_in_executor(service.agree_with_reason, claim_id, DECIDED_BY_USER)
         return ClaimResponse.from_domain(claim)
     except Exception as exc:
         raise _http_error(exc) from exc

@@ -27,6 +27,7 @@ export const Route = createFileRoute("/app/claims")({
       search.triage === "triaged" || search.triage === "untriaged" ? search.triage : undefined,
     verdict: search.verdict === "with" || search.verdict === "without" ? search.verdict : undefined,
     state: isClaimState(search.state) ? search.state : undefined,
+    proposal: text(search.proposal),
     selected: text(search.selected),
   }),
 });

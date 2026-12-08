@@ -1035,8 +1035,13 @@ testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims:
   name: A decided proposal's reasons become triaged claims
   description: "#2023 over MCP with a decided proposal: notes_to_claims with scope proposal_id then claim_triage stores triaged claims from its op notes and decision reasons; a claim from the reviewer's own reason has no verdict until agree is called."
   attributes:
-    status: draft
+    status: implemented
     implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/mcp/test_mcp_review_claims.py
+        symbol: test_a_decided_proposals_reasons_become_triaged_claims
   metadata:
     created_at: 2026-12-05T13:11:08.313Z
     updated_at: 2026-12-05T13:11:08.313Z

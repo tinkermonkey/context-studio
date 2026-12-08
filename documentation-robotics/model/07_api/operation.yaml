@@ -3539,7 +3539,7 @@ api.operation.list-claims:
   type: operation
   layer_id: api
   name: List Claims
-  description: "The taxonomy's claims, oldest first. Filters by state (open, triaged, judged, resolved, not a defect, superseded; default those still needing attention, #2028) and by the proposal a claim's note came from (#2023); each claim carries its state."
+  description: "The taxonomy's claims, oldest first; filters include proposal_id (#2023: claims split from a proposal's operation notes and decision reasons)."
   attributes:
     operationId: list_claims_api_taxonomies__taxonomy_id__claims_get
     summary: List Claims
@@ -4672,11 +4672,16 @@ api.operation.agree-with-claim:
   type: operation
   layer_id: api
   name: Agree With Claim
-  description: "#2023: POST /api/claims/{claim_id}/agree records the person's verdict on a claim split from their own decision reason as written (validity real defect unless the reason said otherwise, rationale the reason, adjudicated_by the person); refused for a claim from any other note. Built in #2023; the exact verdict an agree records is settled in that build."
+  description: "#2023: POST /api/claims/{claim_id}/agree records the person's verdict on a claim split from their own decision reason (note_decided_by user), as written: validity real_defect, rationale the reason's text, adjudicated_by user; 422 for a claim from any other note, 404 for none."
   attributes:
     operationId: agree_with_claim
     summary: Agree with a claim split from your own reason
     tags: claims
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/claims_routes.py
+        symbol: agree_with_claim
   metadata:
     created_at: 2026-12-05T13:11:08.312Z
     updated_at: 2026-12-05T13:11:08.312Z

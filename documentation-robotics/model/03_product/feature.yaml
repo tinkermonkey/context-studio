@@ -849,7 +849,7 @@ product.feature.proposal-review-splits-its-reasons-into-claims:
   name: Proposal review splits its reasons into claims
   description: "#2023: once a proposal's operations are decided, an agent runs notes_to_claims with scope proposal_id (proposers' op:<operation id> notes and decision:<decision id> reasons, and advocates' opinions) and then claim_triage on the claims it stored, over MCP (so it works for a mirrored taxonomy such as dr_spec); the proposal tools' descriptions and the practice's proposal review (practice:pr-review, /review-and-merge) say to. Claims split from Austin's own decision reasons wait for his verdict, with a one-click agree on the Claims page; the Claims page filters by the proposal a claim's note came from."
   attributes:
-    status: planned
+    status: delivered
     priority: high
   metadata:
     created_at: 2026-12-05T13:11:13.829Z

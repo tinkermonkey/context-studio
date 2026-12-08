@@ -13,6 +13,7 @@ import { SMALL_SET_LIMIT, LIST_PAGE_SIZES } from "@/api/config";
 import { useClaim, useClaims, useExportClaims } from "@/api/hooks/claims";
 import { useTaxonomies } from "@/api/hooks/ontology/useTaxonomies";
 import type { Claim } from "@/api/services/claims";
+import { ProposalLink } from "@/components/proposals/ProposalLink";
 import { ListPager } from "@/components/crud/ListPager";
 import { EntitySearchPicker } from "@/components/pipeline/EntitySearchPicker";
 import { SchemaPageLayout } from "@/components/schema/SchemaPageLayout";
@@ -351,6 +352,24 @@ export function ClaimsPage({ search, onSearchChange }: ClaimsPageProps) {
             aria-label="Verdict"
             data-testid="claims-verdict-filter"
           />
+          {search.proposal && (
+            <div className="claims-filters__proposal" data-testid="claims-proposal-filter">
+              <Chip variant="cyan">
+                Proposal{" "}
+                <ProposalLink proposalId={search.proposal} data-testid="claims-proposal-link">
+                  {search.proposal.slice(0, 8)}
+                </ProposalLink>
+              </Chip>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => update({ proposal: undefined, selected: undefined })}
+                data-testid="claims-proposal-filter-clear"
+              >
+                <Icon name="x" size={12} /> Any proposal
+              </Button>
+            </div>
+          )}
           <div className="claims-filters__subject">
             <EntitySearchPicker
               entityType="Class"
@@ -384,6 +403,7 @@ export function ClaimsPage({ search, onSearchChange }: ClaimsPageProps) {
               key={claim.id}
               claim={selectedClaim?.id === claim.id ? selectedClaim : claim}
               taxonomy={taxonomyRef}
+              onShowProposal={(proposal) => update({ proposal, selected: undefined })}
               onClose={() => update({ selected: undefined })}
             />
           )}

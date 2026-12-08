@@ -4787,7 +4787,7 @@ Hexagonal port: a taxonomy's claims.
 
 **Type**: `applicationservice`
 
-A taxonomy's claims: submit by key, triage, verdicts, export. Each claim reads a state derived from its record: open (untriaged), triaged, judged, resolved (an operation naming it applied), not a defect (judged works as designed, judgment call or out of scope) or superseded; lists filter by state (default: still needing attention) and by the proposal a claim's note came from (#2022, #2023, #2028). A changed or cleared verdict keeps the earlier one in the claim's verdict history (#2028); a re-split supersedes the claims it no longer produces instead of deleting them, deleting only those never triaged or judged (#2028). A note's text is stored once (#2028). Marks claims resolved when the operation naming them applies (#2022), records a person's agree on a claim from their own decision reason (#2023), and gives advocate hit rates from judged claims (#2025).
+A taxonomy's claims: submit by key, triage, verdicts, export, agree_with_reason (#2023: a person's verdict on a claim split from their own decision reason, as written). Claims read with the proposal their note came from (note_proposal_id) and who decided (note_decided_by).
 
 #### Attributes
 
@@ -6787,4 +6787,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-07T21:59:59.651Z | Model Version: 0.1.0
+Generated: 2026-12-08T00:13:21.223Z | Model Version: 0.1.0

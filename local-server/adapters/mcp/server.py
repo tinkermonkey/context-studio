@@ -33,6 +33,7 @@ from starlette.datastructures import Headers
 from starlette.responses import JSONResponse
 from starlette.types import Receive, Scope, Send
 
+from adapters.chat.proposal_tools import SPLIT_REASONS_STEP
 from adapters.interchange.sssom import SssomExporter
 from adapters.mcp.links import EntityLinks
 from config import ConfigurationManager
@@ -90,7 +91,7 @@ PROPOSE_INSTRUCTIONS = (
     " Follow proposals with get_proposal and list_proposals; share the review link."
     " get_proposal gives one line per operation on what the advocates think;"
     " ask_advocates asks them about a proposal (follow the run with get_run): weigh"
-    " their opinions before amending it."
+    " their opinions before amending it." + SPLIT_REASONS_STEP
 )
 CLAIM_INSTRUCTIONS = (
     " Record what people say about a taxonomy as claims, so it outlives the"

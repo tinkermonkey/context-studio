@@ -168,6 +168,11 @@ ux.actioncomponent.agree-with-my-reason:
   description: "#2023: on a claim split from the person's own decision reason, one click records their verdict as written; no verdict is recorded without it."
   attributes:
     type: button
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/claims/AgreeWithReason.tsx
+        symbol: AgreeWithReason
   metadata:
     created_at: 2026-12-05T13:11:08.312Z
     updated_at: 2026-12-05T13:11:08.312Z

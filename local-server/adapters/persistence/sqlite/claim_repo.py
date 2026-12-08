@@ -6,10 +6,15 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from typing import Any, Optional, Sequence
 
-from sqlalchemy import and_, exists, func, not_, select, true
+from sqlalchemy import and_, exists, func, literal, not_, or_, select, true
 from sqlalchemy.orm import Query, Session
 
-from adapters.persistence.sqlite.models import ChangeProposalRun, ClaimRecord, ProposalOperation
+from adapters.persistence.sqlite.models import (
+    ChangeProposalRun,
+    ClaimRecord,
+    ProposalDecisionRecord,
+    ProposalOperation,
+)
 from adapters.persistence.sqlite.transaction import SessionFactory
 from domain.versioning.claims import (
     Claim,
@@ -94,7 +99,58 @@ def _resolvers(session: Session, claim_ids: Sequence[str]) -> dict[str, tuple[st
     return found
 
 
-def _to_domain(row: ClaimRecord, resolver: Optional[tuple[str, str]] = None) -> Claim:
+OPERATION_NOTE_PREFIX = "op:"
+DECISION_NOTE_PREFIX = "decision:"
+
+
+def _note_origins(
+    session: Session, note_refs: Sequence[str]
+) -> dict[str, tuple[str, Optional[str]]]:
+    """
+    Note ref -> (proposal id, who decided) for the notes that came from a
+    proposal: an operation's maintainer note ("op:<operation id>", no decider)
+    or a decision's reason ("decision:<decision id>").
+    """
+    origins: dict[str, tuple[str, Optional[str]]] = {}
+    operations = {
+        r[len(OPERATION_NOTE_PREFIX) :]: r for r in note_refs if r.startswith(OPERATION_NOTE_PREFIX)
+    }
+    if operations:
+        for operation_id, proposal_id in session.execute(
+            select(ProposalOperation.id, ProposalOperation.proposal_id).where(
+                ProposalOperation.id.in_(list(operations))
+            )
+        ):
+            origins[operations[str(operation_id)]] = (str(proposal_id), None)
+    decisions = {
+        r[len(DECISION_NOTE_PREFIX) :]: r for r in note_refs if r.startswith(DECISION_NOTE_PREFIX)
+    }
+    if decisions:
+        for decision_id, proposal_id, decided_by in session.execute(
+            select(
+                ProposalDecisionRecord.id,
+                ProposalDecisionRecord.proposal_id,
+                ProposalDecisionRecord.decided_by,
+            ).where(ProposalDecisionRecord.id.in_(list(decisions)))
+        ):
+            origins[decisions[str(decision_id)]] = (str(proposal_id), str(decided_by))
+    return origins
+
+
+def _read(session: Session, rows: Sequence[ClaimRecord]) -> list[Claim]:
+    """The claims of these rows, with what is derived when a claim is read."""
+    resolvers = _resolvers(session, [str(row.id) for row in rows])
+    origins = _note_origins(session, [str(row.note_ref) for row in rows])
+    return [
+        _to_domain(row, resolvers.get(str(row.id)), origins.get(str(row.note_ref))) for row in rows
+    ]
+
+
+def _to_domain(
+    row: ClaimRecord,
+    resolver: Optional[tuple[str, str]] = None,
+    origin: Optional[tuple[str, Optional[str]]] = None,
+) -> Claim:
     return Claim(
         id=str(row.id),
         taxonomy_id=str(row.taxonomy_id),
@@ -113,6 +169,8 @@ def _to_domain(row: ClaimRecord, resolver: Optional[tuple[str, str]] = None) -> 
         verdict=verdict_from_json(row.verdict) if row.verdict else None,
         resolved_by_operation_id=resolver[0] if resolver else None,
         resolved_by_proposal_id=resolver[1] if resolver else None,
+        note_proposal_id=origin[0] if origin else None,
+        note_decided_by=origin[1] if origin else None,
         created_at=_utc(row.created_at),
         updated_at=_utc(row.updated_at),
     )
@@ -175,8 +233,7 @@ class SQLiteClaimRepository:
             rows = {
                 str(r.id): r for r in session.query(ClaimRecord).filter(ClaimRecord.id.in_(ids))
             }
-            resolvers = _resolvers(session, ids)
-            return [_to_domain(rows[i], resolvers.get(i)) for i in ids]
+            return _read(session, [rows[i] for i in ids])
 
     def delete_for_note(
         self, taxonomy_id: str, note_ref: str, keep_keys: Sequence[str] = ()
@@ -196,7 +253,7 @@ class SQLiteClaimRepository:
             row = session.get(ClaimRecord, str(claim_id))
             if row is None:
                 return None
-            return _to_domain(row, _resolvers(session, [str(row.id)]).get(str(row.id)))
+            return _read(session, [row])[0]
 
     def list_claims(
         self, filters: ClaimFilter, limit: Optional[int] = None, offset: int = 0
@@ -209,9 +266,7 @@ class SQLiteClaimRepository:
                 query = query.offset(offset)
             if limit is not None:
                 query = query.limit(limit)
-            rows = list(query)
-            resolvers = _resolvers(session, [str(row.id) for row in rows])
-            return [_to_domain(row, resolvers.get(str(row.id))) for row in rows]
+            return _read(session, list(query))
 
     def count_claims(self, filters: ClaimFilter) -> int:
         with self._session_factory() as session:
@@ -242,6 +297,22 @@ class SQLiteClaimRepository:
             query = query.filter(ClaimRecord.subject_id == str(filters.subject_id))
         if filters.note_ref is not None:
             query = query.filter(ClaimRecord.note_ref == filters.note_ref)
+        if filters.proposal_id is not None:
+            proposal_id = str(filters.proposal_id)
+            query = query.filter(
+                or_(
+                    ClaimRecord.note_ref.in_(
+                        select(literal(OPERATION_NOTE_PREFIX) + ProposalOperation.id).where(
+                            ProposalOperation.proposal_id == proposal_id
+                        )
+                    ),
+                    ClaimRecord.note_ref.in_(
+                        select(literal(DECISION_NOTE_PREFIX) + ProposalDecisionRecord.id).where(
+                            ProposalDecisionRecord.proposal_id == proposal_id
+                        )
+                    ),
+                )
+            )
         if filters.keys is not None:
             query = query.filter(ClaimRecord.key.in_(filters.keys))
         if filters.triaged is not None:

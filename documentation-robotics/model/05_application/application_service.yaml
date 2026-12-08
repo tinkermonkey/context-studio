@@ -197,7 +197,7 @@ application.applicationservice.claim-service:
   type: applicationservice
   layer_id: application
   name: Claim Service
-  description: "A taxonomy's claims: submit by key, triage, verdicts, export. Each claim reads a state derived from its record: open (untriaged), triaged, judged, resolved (an operation naming it applied), not a defect (judged works as designed, judgment call or out of scope) or superseded; lists filter by state (default: still needing attention) and by the proposal a claim's note came from (#2022, #2023, #2028). A changed or cleared verdict keeps the earlier one in the claim's verdict history (#2028); a re-split supersedes the claims it no longer produces instead of deleting them, deleting only those never triaged or judged (#2028). A note's text is stored once (#2028). Marks claims resolved when the operation naming them applies (#2022), records a person's agree on a claim from their own decision reason (#2023), and gives advocate hit rates from judged claims (#2025)."
+  description: "A taxonomy's claims: submit by key, triage, verdicts, export, agree_with_reason (#2023: a person's verdict on a claim split from their own decision reason, as written). Claims read with the proposal their note came from (note_proposal_id) and who decided (note_decided_by)."
   attributes:
     serviceType: synchronous
   source_reference:

@@ -97,6 +97,21 @@ describe("ClaimsPage", () => {
     expect(params.get("offset")).toBe("0");
   });
 
+  it("filters by the proposal a claim's note came from, and clears the filter", async () => {
+    const user = userEvent.setup();
+    const onSearchChange = renderPage({ taxonomy: "tax-1", proposal: "prop-9-abcdef" });
+
+    await screen.findByTestId("claim-row-claim-1");
+    expect(requests.lists.at(-1)!.get("proposal_id")).toBe("prop-9-abcdef");
+    expect(screen.getByTestId("claims-proposal-link")).toHaveAttribute(
+      "href",
+      "/app/proposals/prop-9-abcdef",
+    );
+
+    await user.click(screen.getByTestId("claims-proposal-filter-clear"));
+    expect(onSearchChange).toHaveBeenLastCalledWith({ taxonomy: "tax-1" });
+  });
+
   it("filters by triage and verdict with labelled radio groups", async () => {
     const user = userEvent.setup();
     const onSearchChange = renderPage({ taxonomy: "tax-1" });

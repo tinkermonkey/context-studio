@@ -19,6 +19,19 @@
     width: 240px;
   }
 
+  .claims-filters__proposal {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .claim-agree {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
   .claims-count {
     font-family: var(--font-mono);
     font-size: 12px;
