@@ -52,6 +52,7 @@ from adapters.clustering.sklearn_clusterer import SklearnClusterer
 from adapters.config.json_store import JSONFileConfigStore
 from adapters.decision.registry import build_decision_models
 from adapters.demo import CanonDemoDatasetLoader
+from adapters.embedding.caching_embedding_service import CachingEmbeddingService
 from adapters.embedding.fake_embedding_service import FakeEmbeddingService
 from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
 from adapters.events.change_recorder import ChangeEventRecorder
@@ -646,7 +647,7 @@ async def lifespan(app: FastAPI):
             duplicates=IndividualDuplicateFinder(
                 cast(OntologyRepository, ontology_repo),
                 individual_index=individual_vector_index,
-                embedding_service=embedding_service,
+                embedding_service=CachingEmbeddingService(embedding_service),
                 threshold=settings.recognition.individual_match_threshold,
                 changes=change_repo,
             ),

@@ -1181,7 +1181,6 @@ class ChangeProposalResponse(BaseModel):
         links: Collection[ProposalLinkResponse] = (),
         mapping_uses: Optional[dict[str, list[MappingUse]]] = None,
         possible_duplicates: Optional[dict[str, list[PossibleDuplicate]]] = None,
-        duplicate_proposal_titles: Optional[dict[str, str]] = None,
     ) -> "ChangeProposalResponse":
         """
         Build the response, flagging the operations in stale_ids, with their blockers.
@@ -1196,7 +1195,6 @@ class ChangeProposalResponse(BaseModel):
             domain_range_mismatches: See ProposalService.domain_range_mismatches
             mapping_uses: See ProposalService.mapping_uses
             possible_duplicates: See ProposalService.possible_duplicates
-            duplicate_proposal_titles: The title of each proposal they name
         """
         blockers = blockers or {}
         checks = replacement_checks or {}
@@ -1241,13 +1239,9 @@ class ChangeProposalResponse(BaseModel):
                     found, proposal.taxonomy_id
                 )
         flags = possible_duplicates or {}
-        flagged_by = duplicate_proposal_titles or {}
         for operation in response.operations:
             operation.possible_duplicates = [
-                PossibleDuplicateResponse.model_validate(d).model_copy(
-                    update={"proposal_title": flagged_by.get(d.proposal_id or "")}
-                )
-                for d in flags.get(operation.id, [])
+                PossibleDuplicateResponse.model_validate(d) for d in flags.get(operation.id, [])
             ]
         titles = alternative_titles or {}
         for operation in response.operations:

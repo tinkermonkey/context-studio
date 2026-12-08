@@ -64,9 +64,6 @@ def proposal_response(
     """
     blockers, usage = service.in_use(proposal, with_usage=with_usage)
     duplicates = service.possible_duplicates(proposal) if with_usage else None
-    origins = list(
-        {d.proposal_id for flags in (duplicates or {}).values() for d in flags if d.proposal_id}
-    )
     return ChangeProposalResponse.from_domain(
         proposal,
         service.stale_operation_ids(proposal),
@@ -80,9 +77,6 @@ def proposal_response(
         links=proposal_links(service, proposal.id),
         mapping_uses=service.mapping_uses(proposal) if with_usage else None,
         possible_duplicates=duplicates,
-        duplicate_proposal_titles={
-            i: p.title for i, p in service.get_many(origins, with_operations=False).items()
-        },
     )
 
 

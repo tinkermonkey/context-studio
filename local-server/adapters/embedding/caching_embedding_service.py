@@ -63,7 +63,8 @@ class CachingEmbeddingService:
 
     def embed_batch(self, texts: list[str]) -> list[list[float]]:
         """
-        Embed multiple texts in batch, delegating straight to the wrapped service.
+        Embed multiple texts, serving cached ones and embedding only the rest
+        in one batch of the wrapped service (their vectors are cached too).
 
         Args:
             texts: List of texts to embed.
@@ -71,7 +72,10 @@ class CachingEmbeddingService:
         Returns:
             List of embeddings, each as a list of floats.
         """
-        return self._wrapped.embed_batch(texts)
+        missing = list(dict.fromkeys(t for t in texts if t not in self._cache))
+        if missing:
+            self._cache.update(zip(missing, self._wrapped.embed_batch(missing)))
+        return [self._cache[t] for t in texts]
 
     def similarity(self, embedding_a: list[float], embedding_b: list[float]) -> float:
         """

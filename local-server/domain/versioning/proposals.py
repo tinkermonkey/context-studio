@@ -235,7 +235,8 @@ class PossibleDuplicate:
             came into the dataset, or was first matched, since
         created_at: When the individual was created
         proposal_id: The proposal whose apply created it, when the change history
-            records one
+            records one and that still exists
+        proposal_title: That proposal's title
     """
 
     individual_id: str
@@ -248,6 +249,7 @@ class PossibleDuplicate:
     offered: bool
     created_at: datetime | None = None
     proposal_id: str | None = None
+    proposal_title: str | None = None
 
 
 class RejectionReason(str, Enum):

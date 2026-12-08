@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Mapping, Sequence
-from datetime import datetime
 
 from domain.ontology.entities import Individual
 from domain.ontology.ports import (
@@ -23,7 +22,6 @@ from domain.pipelines.individual_extraction.labels import LabelKeys
 from domain.pipelines.individual_extraction.source_operations import ExistingKeys
 from domain.versioning.ports import ChangeRepository
 from domain.versioning.proposals import DuplicateMatch, PossibleDuplicate
-from domain.versioning.value_objects import ChangeOperation
 
 _logger = logging.getLogger(__name__)
 
@@ -70,9 +68,8 @@ class IndividualDuplicateFinder:
         keys = ExistingKeys(self._repo, dataset_id)
         similar = self._similar(dataset_id, creates)
 
-        found: dict[str, list[PossibleDuplicate]] = {}
-        origins: dict[str, tuple[datetime | None, str | None]] = {}
-        for create_id, (title, class_ids, offered) in creates.items():
+        all_matches: dict[str, dict[str, tuple[DuplicateMatch, float | None]]] = {}
+        for create_id, (title, class_ids, _) in creates.items():
             matches: dict[str, tuple[DuplicateMatch, float | None]] = {}
             for same_title in by_title.get(title.casefold(), []):
                 matches[same_title.id] = (DuplicateMatch.TITLE, None)
@@ -82,27 +79,37 @@ class IndividualDuplicateFinder:
                 matches.setdefault(individual_id, (DuplicateMatch.KEY, None))
             for individual_id, closeness in similar.get(create_id, []):
                 matches.setdefault(individual_id, (DuplicateMatch.SIMILARITY, closeness))
+            if matches:
+                all_matches[create_id] = matches
+
+        runs = self._creation_runs(list({i for m in all_matches.values() for i in m}))
+        class_titles: dict[str, str | None] = {}
+        found: dict[str, list[PossibleDuplicate]] = {}
+        for create_id, matches in all_matches.items():
+            _, class_ids, offered = creates[create_id]
             flags = []
             for individual_id, (how, score) in matches.items():
                 individual = individuals.get(individual_id)
                 if individual is None:
                     continue
-                if individual_id not in origins:
-                    origins[individual_id] = self._origin(individual)
-                created_at, proposal_id = origins[individual_id]
-                classes = [self._repo.get_class(c) for c in individual.class_ids]
+                for class_id in individual.class_ids:
+                    if class_id not in class_titles:
+                        cls = self._repo.get_class(class_id)
+                        class_titles[class_id] = cls.title if cls is not None else None
                 flags.append(
                     PossibleDuplicate(
                         individual_id=individual.id,
                         title=individual.title,
                         class_ids=tuple(individual.class_ids),
-                        class_titles=tuple(c.title for c in classes if c is not None),
+                        class_titles=tuple(
+                            t for c in individual.class_ids if (t := class_titles[c]) is not None
+                        ),
                         matched_by=how,
                         similarity=round(score, 4) if score is not None else None,
                         same_class=bool(set(individual.class_ids) & set(class_ids)),
                         offered=individual_id in offered,
-                        created_at=created_at,
-                        proposal_id=proposal_id,
+                        created_at=individual.created_at,
+                        proposal_id=runs.get(individual_id),
                     )
                 )
             if flags:
@@ -141,20 +148,15 @@ class IndividualDuplicateFinder:
             _logger.warning("Similarity search for possible duplicates failed", exc_info=True)
             return {}
 
-    def _origin(self, individual: Individual) -> tuple[datetime | None, str | None]:
-        """When the individual was created and the batch run (a proposal's id) that created it."""
-        if self._changes is None:
-            return individual.created_at, None
+    def _creation_runs(self, individual_ids: Sequence[str]) -> dict[str, str | None]:
+        """The batch run (a proposal's id) that created each individual, in one read."""
+        if self._changes is None or not individual_ids:
+            return {}
         try:
-            events = self._changes.get_changes(entity_id=individual.id, limit=None).events
+            return self._changes.creation_runs(list(individual_ids))
         except Exception:  # noqa: BLE001 - reading a proposal never fails on a hint
-            _logger.warning("Change history of %s unreadable", individual.id, exc_info=True)
-            return individual.created_at, None
-        created = [e for e in events if e.operation is ChangeOperation.CREATE]
-        if not created:
-            return individual.created_at, None
-        first = min(created, key=lambda e: e.timestamp)
-        return individual.created_at or first.timestamp, first.batch_run_id
+            _logger.warning("Change history of possible duplicates unreadable", exc_info=True)
+            return {}
 
 
 _STRENGTH = {DuplicateMatch.TITLE: 0, DuplicateMatch.KEY: 1, DuplicateMatch.SIMILARITY: 2}

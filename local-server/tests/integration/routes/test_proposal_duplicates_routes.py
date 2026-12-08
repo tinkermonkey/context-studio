@@ -108,6 +108,26 @@ class TestReading:
         assert item["operations"][0]["possible_duplicates"] == []
 
 
+class TestHintsNeverFailAReadOrApply:
+    def test_a_get_still_answers_when_the_finder_raises(self, client, graph):
+        proposal = propose(client, graph, create_individual(graph, "Den"))
+
+        def broken(dataset_id, creates):
+            raise RuntimeError("index offline")
+
+        client.app.state.proposal_service._duplicates.find = broken
+
+        response = client.get(f"/api/proposals/{proposal['id']}")
+
+        assert response.status_code == 200
+        assert response.json()["operations"][0]["possible_duplicates"] == []
+
+    def test_the_change_history_names_the_proposal_in_one_read(self, ontology, graph):
+        runs = ontology.change_repo.creation_runs([graph["den"], "no-such-id"])
+
+        assert list(runs) == [graph["den"]]
+
+
 class TestApplying:
     def test_a_create_nobody_matched_still_applies_and_lists_what_it_may_duplicate(
         self, client, graph
