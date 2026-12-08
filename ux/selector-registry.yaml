@@ -4576,6 +4576,33 @@ selectors:
   - selector: review-why-close
     component: src/components/proposals/review/CaptureWhy.tsx
     description: "Done: closes the block"
+  - selector: review-another-title
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: "OR ANOTHER TITLE: the block that accepts an element awaiting its decision with a corrected title (#2069)"
+  - selector: review-title-open
+    component: src/components/proposals/review/AcceptWithTitle.tsx
+    description: '"Accept with another title" (key T): opens the title form'
+  - selector: review-title-form
+    component: src/components/proposals/review/AcceptWithTitle.tsx
+    description: The corrected-title form (aria-label "Accept with another title"); Enter sends it, Escape closes it
+  - selector: review-title-input
+    component: src/components/proposals/review/AcceptWithTitle.tsx
+    description: The title field, filled with the title as it stands
+  - selector: review-title-class
+    component: src/components/proposals/review/AcceptWithTitle.tsx
+    description: Optional class to give it with the new title; "Keep its class" sends no class edit
+  - selector: review-title-submit
+    component: src/components/proposals/review/AcceptWithTitle.tsx
+    description: '"Accept with this title": applies with edits {title, class_ids?}; disabled until the title differs'
+  - selector: review-title-cancel
+    component: src/components/proposals/review/AcceptWithTitle.tsx
+    description: Cancel - closes the title form
+  - selector: review-decided-title
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: The title an element was applied with, in the decision line, when it differs from the proposed one
+  - selector: review-decided-proposed-title
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: The title that was proposed, beside review-decided-title
   - selector: review-split
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "OR SPLIT IT: the block that splits an element awaiting its decision into parts (#1679); only where the proposal takes additions"

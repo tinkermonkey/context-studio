@@ -209,6 +209,7 @@ export function ProposalDetailPage({
   const [chosenGroupBy, setGroupBy] = useState<ListGroupBy>();
   // Bumped by X: the inspector opens its reason step.
   const [rejectPrompt, setRejectPrompt] = useState(0);
+  const [titlePrompt, setTitlePrompt] = useState(0);
   // Reflection answers the reviewer picked over the plan's, by operation.
   const [picksByOperation, setPicksByOperation] = useState<Record<string, Picks>>({});
   // Focus mode (#1978): the source, list and inspector cover the whole window;
@@ -654,6 +655,7 @@ export function ProposalDetailPage({
       confirmRevert ||
       !!marking,
     onReasons: () => setRejectPrompt((n) => n + 1),
+    onTitle: () => setTitlePrompt((n) => n + 1),
     acceptsByKey: (operation) =>
       !isBlocked(operation) && Object.keys(picksByOperation[operation.id] ?? {}).length === 0,
   });
@@ -1330,6 +1332,7 @@ export function ProposalDetailPage({
               {...(marking ? { busy: true } : {})}
               reverted={reverted}
               rejectPrompt={rejectPrompt}
+              titlePrompt={titlePrompt}
               onShowPassage={
                 sourcePane.shown
                   ? (quote) => {
