@@ -125,19 +125,44 @@ describe("ClaimsPage", () => {
     const verdict = screen.getByRole("radiogroup", { name: "Verdict" });
     await user.click(within(verdict).getByRole("radio", { name: "With verdict" }));
     expect(onSearchChange).toHaveBeenLastCalledWith({ taxonomy: "tax-1", verdict: "with" });
+  });
 
-    const state = screen.getByRole("radiogroup", { name: "State" });
-    expect(state).toHaveAttribute("data-testid", "claims-state-filter");
-    await user.click(within(state).getByRole("radio", { name: "resolved" }));
-    expect(onSearchChange).toHaveBeenLastCalledWith({ taxonomy: "tax-1", state: "resolved" });
+  it("lists the claims needing attention by default and offers each state and all", async () => {
+    const user = userEvent.setup();
+    const onSearchChange = renderPage({ taxonomy: "tax-1" });
+
+    await screen.findByTestId("claim-row-claim-1");
+    const trigger = screen.getByTestId("claims-state-filter");
+    expect(trigger).toHaveTextContent("Needs attention");
+    expect(requests.lists.at(-1)!.has("state")).toBe(false);
+
+    await user.click(trigger);
+    for (const name of [/^Needs attention/, /^open/, /^judged/, /^superseded/, /^All/]) {
+      expect(screen.getAllByRole("radio", { name }).length).toBeGreaterThan(0);
+    }
+    await user.click(screen.getByRole("radio", { name: /^superseded/ }));
+    expect(onSearchChange).toHaveBeenLastCalledWith({ taxonomy: "tax-1", state: "superseded" });
+  });
+
+  it("drops the state from the URL when the default is chosen again", async () => {
+    const user = userEvent.setup();
+    const onSearchChange = renderPage({ taxonomy: "tax-1", state: "all" });
+
+    await screen.findByTestId("claim-row-claim-1");
+    expect(screen.getByTestId("claims-state-filter")).toHaveTextContent("All");
+    expect(requests.lists.at(-1)!.get("state")).toBe("all");
+
+    await user.click(screen.getByTestId("claims-state-filter"));
+    await user.click(screen.getByRole("radio", { name: /^Needs attention/ }));
+    expect(onSearchChange).toHaveBeenLastCalledWith({ taxonomy: "tax-1" });
   });
 
   it("shows each claim's state and sends the URL's state filter to the claims API", async () => {
     renderPage({ taxonomy: "tax-1", state: "resolved" });
 
     await screen.findByTestId("claim-row-claim-1");
-    expect(screen.getByTestId("claim-state-cell-claim-1")).toHaveTextContent("open");
-    expect(screen.getByTestId("claim-state-cell-claim-1")).toHaveClass("chip--amber");
+    expect(screen.getByTestId("claim-state-cell-claim-1")).toHaveTextContent("triaged");
+    expect(screen.getByTestId("claim-state-cell-claim-1")).toHaveClass("chip--cyan");
     expect(screen.getByTestId("claim-state-cell-claim-2")).toHaveTextContent("not a defect");
     expect(requests.lists.at(-1)!.get("state")).toBe("resolved");
   });

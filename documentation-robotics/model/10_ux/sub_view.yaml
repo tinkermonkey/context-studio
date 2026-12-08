@@ -24,7 +24,7 @@ ux.subview.claim-inspector:
   type: subview
   layer_id: ux
   name: Claim Inspector
-  description: "Inspector for one claim: state, triage answers, verdict form and verdict history, the proposal that resolved it or the split that superseded it (#2022, #2028), and Agree for a claim from the person's own decision reason (#2023). The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list."
+  description: "Inspector for one claim: state, triage answers, verdict form and verdict history (every earlier verdict and clearing: who, when, what), the proposal that resolved it (#2022) or the re-split that superseded it (claim-superseded line, #2028), and Agree for a claim from the person's own decision reason (#2023). The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list."
   source_reference:
     provenance: extracted
     locations:

@@ -4787,7 +4787,7 @@ Hexagonal port: a taxonomy's claims.
 
 **Type**: `applicationservice`
 
-A taxonomy's claims: submit by key, triage, verdicts, export, agree_with_reason (#2023: a person's verdict on a claim split from their own decision reason, as written). Claims read with the proposal their note came from (note_proposal_id) and who decided (note_decided_by).
+A taxonomy's claims: submit by key (a changed text on a triaged or judged claim supersedes it and starts a new claim; a line with superseded_at is restored as superseded), retire_note_claims (a re-split supersedes the claims it dropped that were triaged, judged, ever judged or resolved, and deletes the rest), triage, set_verdict and clear_verdict (each keeps the earlier verdict in the claim's history; the same answer again is a no-op), agree_with_reason (#2023: a person's verdict on a claim split from their own decision reason, as written), and list/count by state (states None means every state but superseded). Claims read with their state, the proposal their note came from (note_proposal_id) and who decided (note_decided_by).
 
 #### Attributes
 
@@ -6787,4 +6787,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-08T00:13:21.223Z | Model Version: 0.1.0
+Generated: 2026-12-08T01:12:38.502Z | Model Version: 0.1.0

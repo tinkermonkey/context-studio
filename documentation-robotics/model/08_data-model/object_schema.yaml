@@ -708,7 +708,7 @@ data-model.objectschema.claim-entity:
   type: objectschema
   layer_id: data-model
   name: Claim Entity
-  description: "Domain entity: a claim about a taxonomy (from notes or a client), with its triage and verdict. #2028: it points at its note (Claim Note) instead of copying the note's text, keeps its verdict history (Claim Verdict), and records supersession (superseded_by, superseded_at); its state (open, triaged, judged, resolved, not a defect, superseded) is derived. #2022: resolved_by_operation_id. #2024: note source agent, naming the agent."
+  description: "Domain entity: a claim about a taxonomy (from notes or a client), with its triage and verdict. #2028: it points at its note (Claim Note) through the claims table's note_id instead of copying the note's text, keeps its verdict_history (Claim Verdict) and records supersession (superseded_at, superseded_by: the run of the re-split, if a run did it). Only superseded is stored: its state (open, triaged, judged, resolved, not_a_defect, superseded) is derived on read, in that priority (superseded, resolved, a verdict's validity, triage, open). #2022: resolved_by_operation_id. #2024: note source agent, naming the agent (not built yet)."
   attributes:
     type: object
   source_reference:
@@ -1333,9 +1333,14 @@ data-model.objectschema.claim-note:
   type: objectschema
   layer_id: data-model
   name: Claim Note
-  description: "#2028: a note stored once per taxonomy and ref, read by every claim split from it: ref (op:<id>, decision:<id>, opinion:<id>, conversation:<client>:<date> or a client's own), source (maintainer, reviewer or agent), agent (for source agent: the advocate id and persona version, or a client name such as claude-code), subject, text and the proposal it came from, if any."
+  description: "#2028: a note stored once per taxonomy and ref (claim_notes), read by every claim split from it: ref (op:<id>, decision:<id>, opinion:<id>, conversation:<client>:<date> or a client's own; the proposal a note came from and who decided stay derived from an op: or decision: ref, not stored), source (maintainer or reviewer; an agent source and its name are #2024's, not built yet) and text. A claim points at its note through note_id and reads the note's text and source."
   attributes:
     type: object
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/persistence/sqlite/models.py
+        symbol: ClaimNoteRecord
   metadata:
     created_at: 2026-12-05T13:11:08.311Z
     updated_at: 2026-12-05T13:11:08.311Z
@@ -1347,9 +1352,14 @@ data-model.objectschema.claim-verdict:
   type: objectschema
   layer_id: data-model
   name: Claim Verdict
-  description: "ClaimVerdict: a person's judgment of a claim (validity, category, severity, fix scope, rationale, adjudicated_by, adjudicated_at). #2028: a claim keeps every verdict it was given; the latest is its verdict and the earlier ones its history, a cleared verdict recorded as cleared by whom and when."
+  description: "ClaimVerdict: a person's judgment of a claim (validity, category, severity, fix scope, rationale, adjudicated_by, adjudicated_at). #2028: a claim keeps every verdict it was given as ClaimVerdictEntry lines in claim_verdicts, oldest first: the latest is its verdict, the earlier ones its verdict_history, and a cleared verdict is an entry with no validity, adjudicated_by the person who cleared it and when. Saying the same judgment again is a no-op."
   attributes:
     type: object
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/claims.py
+        symbol: ClaimVerdict
   metadata:
     created_at: 2026-12-05T13:11:08.311Z
     updated_at: 2026-12-05T13:11:08.311Z

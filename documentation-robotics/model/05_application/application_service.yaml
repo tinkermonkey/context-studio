@@ -197,7 +197,7 @@ application.applicationservice.claim-service:
   type: applicationservice
   layer_id: application
   name: Claim Service
-  description: "A taxonomy's claims: submit by key, triage, verdicts, export, agree_with_reason (#2023: a person's verdict on a claim split from their own decision reason, as written). Claims read with the proposal their note came from (note_proposal_id) and who decided (note_decided_by)."
+  description: "A taxonomy's claims: submit by key (a changed text on a triaged or judged claim supersedes it and starts a new claim; a line with superseded_at is restored as superseded), retire_note_claims (a re-split supersedes the claims it dropped that were triaged, judged, ever judged or resolved, and deletes the rest), triage, set_verdict and clear_verdict (each keeps the earlier verdict in the claim's history; the same answer again is a no-op), agree_with_reason (#2023: a person's verdict on a claim split from their own decision reason, as written), and list/count by state (states None means every state but superseded). Claims read with their state, the proposal their note came from (note_proposal_id) and who decided (note_decided_by)."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -207,6 +207,8 @@ application.applicationservice.claim-service:
         symbol: ClaimService
       - file: local-server/domain/versioning/claims.py
         symbol: ClaimState
+      - file: local-server/domain/versioning/claims.py
+        symbol: ClaimStateFilter
   metadata:
     created_at: 2026-11-19T14:52:22.372Z
     updated_at: 2026-11-19T14:52:22.372Z

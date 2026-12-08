@@ -21,9 +21,11 @@ import { ErrorBanner } from "@/components/ui/ErrorBanner";
 import { useToasts } from "@/components/ui/Toast";
 import { downloadText } from "@/lib/download";
 import {
-  CLAIM_STATES,
+  DEFAULT_STATE_FILTER,
   FIX_SCOPE_LABELS,
   SEVERITY_LABELS,
+  STATE_FILTERS,
+  STATE_FILTER_LABELS,
   STATE_LABELS,
   STATE_VARIANT,
   VALIDITIES,
@@ -32,7 +34,7 @@ import {
   apiFilters,
   formatProbability,
   formatScore,
-  isClaimState,
+  isStateFilter,
   isValidity,
   triageConfidence,
   type ClaimsSearch,
@@ -45,11 +47,6 @@ import "./claims.css";
 
 const ALL = "all";
 const DEFAULT_PAGE_SIZE: number = LIST_PAGE_SIZES[0];
-
-const STATE_OPTIONS = [
-  { value: ALL, label: "All" },
-  ...CLAIM_STATES.map((state) => ({ value: state, label: STATE_LABELS[state] })),
-];
 
 const TRIAGE_OPTIONS = [
   { value: ALL, label: "All" },
@@ -241,6 +238,7 @@ export function ClaimsPage({ search, onSearchChange }: ClaimsPageProps) {
   const exportClaims = useExportClaims();
   const handleExport = () => {
     if (!taxonomyId) return;
+    // A backup: every state unless one is chosen, superseded claims and verdict history included
     exportClaims.mutate(
       { taxonomyId, filters },
       {
@@ -324,14 +322,39 @@ export function ClaimsPage({ search, onSearchChange }: ClaimsPageProps) {
             </FilterDropdown.Panel>
           </FilterDropdown>
 
-          <SegmentedControl
-            value={search.state ?? ALL}
-            onChange={(value) => update({ state: isClaimState(value) ? value : undefined })}
-            options={STATE_OPTIONS}
-            disabled={!taxonomyId}
-            aria-label="State"
-            data-testid="claims-state-filter"
-          />
+          <FilterDropdown
+            mode="radio"
+            value={[search.state ?? DEFAULT_STATE_FILTER]}
+            onChange={(values) =>
+              update({
+                state:
+                  isStateFilter(values[0]) && values[0] !== DEFAULT_STATE_FILTER
+                    ? values[0]
+                    : undefined,
+              })
+            }
+          >
+            <FilterDropdown.Trigger
+              label="State"
+              summary={STATE_FILTER_LABELS[search.state ?? DEFAULT_STATE_FILTER]}
+              disabled={!taxonomyId}
+              data-testid="claims-state-filter"
+            />
+            <FilterDropdown.Panel>
+              <FilterDropdown.Section>
+                {STATE_FILTERS.map((state) => (
+                  <FilterDropdown.Radio
+                    key={state}
+                    value={state}
+                    label={STATE_FILTER_LABELS[state]}
+                    description={
+                      state === DEFAULT_STATE_FILTER ? "Open, triaged and judged" : undefined
+                    }
+                  />
+                ))}
+              </FilterDropdown.Section>
+            </FilterDropdown.Panel>
+          </FilterDropdown>
           <SegmentedControl
             value={search.triage ?? ALL}
             onChange={(value) =>

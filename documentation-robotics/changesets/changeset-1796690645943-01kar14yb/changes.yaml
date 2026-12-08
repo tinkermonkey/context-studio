@@ -1,0 +1,64 @@
+- type: update
+  elementId: data-store.collection.claim-notes
+  layerName: data-store
+  before:
+    id: acf74101-7445-428e-a3aa-45c6a8452db1
+    path: data-store.collection.claim-notes
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: claim_notes
+    description: "#2028: each note claims were split from, once (local.db): taxonomy_id, ref (unique within the taxonomy), source, agent, subject_id, text, proposal_id; rows go with their taxonomy. claims.note_id references it in place of each claim's copy of note_text (Alembic migration moves existing note texts here)."
+    metadata: &a1
+      created_at: 2026-12-05T13:11:08.311Z
+      updated_at: 2026-12-05T13:11:08.311Z
+      version: 1
+  after:
+    id: acf74101-7445-428e-a3aa-45c6a8452db1
+    path: data-store.collection.claim-notes
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: claim_notes
+    description: "claim_notes: one row per note a claim comes from, so a note's text is stored once and not per claim. Columns: id, taxonomy_id, ref (unique per taxonomy), source (maintainer or reviewer), text, created_at, updated_at. claims.note_id points at it (ON DELETE CASCADE). The proposal and decider of an op:/decision: note stay derived from its ref."
+    metadata: *a1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: ClaimNoteRecord
+  timestamp: 2026-12-08T00:45:02.742Z
+  sequenceNumber: 0
+
+- type: update
+  elementId: data-store.collection.claim-verdicts
+  layerName: data-store
+  before:
+    id: 81bf6eb5-31fc-4a2a-ab04-8e6ecebe0d8e
+    path: data-store.collection.claim-verdicts
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: claim_verdicts
+    description: "#2028: every verdict given on a claim, oldest first (local.db): claim_id, validity (null for a clear), category, severity, fix_scope, rationale, adjudicated_by, adjudicated_at; rows go with their claim. The claims row keeps the latest verdict for filtering."
+    metadata: &a1
+      created_at: 2026-12-05T13:11:08.311Z
+      updated_at: 2026-12-05T13:11:08.311Z
+      version: 1
+  after:
+    id: 81bf6eb5-31fc-4a2a-ab04-8e6ecebe0d8e
+    path: data-store.collection.claim-verdicts
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: claim_verdicts
+    description: "#2028: every verdict given on a claim, oldest first (local.db): claim_id, validity (null for a clear), category, severity, fix_scope, rationale, adjudicated_by, adjudicated_at; rows go with their claim. The claims row keeps the latest verdict for filtering."
+    metadata: *a1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: ClaimVerdictRecord
+  timestamp: 2026-12-08T00:45:02.746Z
+  sequenceNumber: 1
+

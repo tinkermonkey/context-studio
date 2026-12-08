@@ -224,7 +224,9 @@ async def test_an_smes_stated_problem_becomes_a_claim_and_their_judgment_a_verdi
         assert verdict["validity"] == "works_as_designed"
 
         _, text = await call(
-            client, "list_claims", {"taxonomy_id": TAXONOMY_ID, "has_verdict": True}
+            client,
+            "list_claims",
+            {"taxonomy_id": TAXONOMY_ID, "has_verdict": True, "state": "all"},
         )
         assert json.loads(text.split(SPLIT)[0])["total"] == 1
 
@@ -234,7 +236,13 @@ async def test_an_smes_stated_problem_becomes_a_claim_and_their_judgment_a_verdi
             {"claim_id": claim["id"], "adjudicated_by": "Dana Reyes", "clear": True},
         )
         assert result["isError"] is False
-        assert "verdict" not in json.loads(text.split(SPLIT)[0])
+        cleared = json.loads(text.split(SPLIT)[0])
+        assert "verdict" not in cleared
+        # The cleared verdict stays, and so does who cleared it
+        assert [(e.get("validity"), e["adjudicated_by"]) for e in cleared["verdict_history"]] == [
+            ("works_as_designed", "Dana Reyes"),
+            (None, "Dana Reyes"),
+        ]
 
 
 async def test_judge_claim_refuses_a_verdict_without_a_person(dr_workspace, claim_tools):
@@ -262,3 +270,44 @@ async def test_judge_claim_refuses_a_verdict_without_a_person(dr_workspace, clai
             assert message in text
         _, text = await call(client, "list_claims", {"taxonomy_id": TAXONOMY_ID})
         assert "verdict" not in json.loads(text.split(SPLIT)[0])["claims"][0]
+
+
+async def test_list_claims_defaults_to_those_needing_attention_and_filters_by_state(
+    dr_workspace, claim_tools
+):
+    def claim(n, text=None):
+        return {
+            "key": f"n#{n}",
+            "text": text or f"claim {n}",
+            "note_ref": "n",
+            "note_source": "reviewer",
+        }
+
+    async with mcp_client(dr_workspace, write_tools=claim_tools) as client:
+        _, text = await call(
+            client,
+            "submit_claims",
+            {"taxonomy_id": TAXONOMY_ID, "claims": [claim(1), claim(2), claim(3)]},
+        )
+        ids = {c["key"]: c["id"] for c in json.loads(text.split(SPLIT)[0])["claims"]}
+        for key, validity in (("n#2", "real_defect"), ("n#3", "out_of_scope")):
+            await call(
+                client,
+                "judge_claim",
+                {"claim_id": ids[key], "adjudicated_by": "Dana", "validity": validity},
+            )
+        # Reworded: the judged claim is kept as superseded, the new text is a new claim
+        await call(
+            client,
+            "submit_claims",
+            {"taxonomy_id": TAXONOMY_ID, "claims": [claim(2, "claim two, reworded")]},
+        )
+
+        async def listed(**arguments):
+            _, text = await call(client, "list_claims", {"taxonomy_id": TAXONOMY_ID, **arguments})
+            return [(c["key"], c["state"]) for c in json.loads(text.split(SPLIT)[0])["claims"]]
+
+        assert await listed() == [("n#1", "open"), ("n#2", "open")]
+        assert await listed(state="superseded") == [("n#2", "superseded")]
+        assert await listed(state="not_a_defect") == [("n#3", "not_a_defect")]
+        assert len(await listed(state="all")) == 4

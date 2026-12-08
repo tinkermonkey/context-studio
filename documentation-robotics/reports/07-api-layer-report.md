@@ -2670,7 +2670,7 @@ Export one taxonomy as a Context Studio bundle (v3), with the mappings it owns.
 
 **Type**: `operation`
 
-The taxonomy's claims as JSONL, each with its state, verdict history, supersession and resolving operation (#2028), so a taxonomy's claims travel and back up as one file.
+The taxonomy's claims as JSONL, one ClaimResponse per line, each with its state, verdict history, supersession and resolving operation (#2028). The list route's filters apply, but state defaults to all (superseded claims included), so a taxonomy's claims travel and back up as one file. Submitting the lines back (POST /api/taxonomies/\{id\}/claims) restores superseded claims with their verdicts and history, keeps the history of a claim new to the workspace, and leaves claims already there unchanged.
 
 #### Attributes
 
@@ -4812,7 +4812,7 @@ GET /api/v1/admin/tasks — list all background tasks with status
 
 **Type**: `operation`
 
-The taxonomy's claims, oldest first; filters include proposal_id (#2023: claims split from a proposal's operation notes and decision reasons).
+The taxonomy's claims, oldest first. Filters include proposal_id (#2023: claims split from a proposal's operation notes and decision reasons) and, since #2028, state: needs_attention (the default when state is omitted: open, triaged and judged), all, or one of open, triaged, judged, resolved, not_a_defect, superseded. Pass state=all for the view before #2028.
 
 #### Attributes
 
@@ -6369,7 +6369,7 @@ Start (or resume) a from-scratch review of a source in a dataset; answers with t
 
 **Type**: `operation`
 
-Add claims, or replace those whose key the taxonomy already has.
+Add claims, or replace those whose key the taxonomy already has. A line that carries superseded_at (an export read back in) is stored as a superseded claim with its verdict and verdict_history, and does not count toward repeated keys (#2028); a claim new to the workspace keeps the verdict_history it carries.
 
 #### Attributes
 
@@ -12016,4 +12016,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-08T00:13:21.223Z | Model Version: 0.1.0
+Generated: 2026-12-08T01:12:38.502Z | Model Version: 0.1.0

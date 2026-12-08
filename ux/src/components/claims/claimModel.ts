@@ -1,4 +1,10 @@
-import type { Claim, ClaimFilters, ClaimState, Validity } from "@/api/services/claims";
+import type {
+  Claim,
+  ClaimFilters,
+  ClaimState,
+  ClaimStateFilter,
+  Validity,
+} from "@/api/services/claims";
 
 export const VALIDITIES: Validity[] = [
   "real_defect",
@@ -22,23 +28,52 @@ export const VALIDITY_VARIANT: Record<Validity, "rose" | "emerald" | "amber" | "
   out_of_scope: "neutral",
 };
 
-export const CLAIM_STATES: ClaimState[] = ["open", "resolved", "not_a_defect"];
+export const CLAIM_STATES: ClaimState[] = [
+  "open",
+  "triaged",
+  "judged",
+  "resolved",
+  "not_a_defect",
+  "superseded",
+];
 
 export const STATE_LABELS: Record<ClaimState, string> = {
   open: "open",
+  triaged: "triaged",
+  judged: "judged",
   resolved: "resolved",
   not_a_defect: "not a defect",
+  superseded: "superseded",
 };
 
-/** Open claims need work; resolved ones are done; not-a-defect ones need none. */
-export const STATE_VARIANT: Record<ClaimState, "amber" | "emerald" | "neutral"> = {
-  open: "amber",
-  resolved: "emerald",
-  not_a_defect: "neutral",
+/**
+ * Open, triaged and judged claims still need someone; resolved ones are done; not-a-defect
+ * and superseded ones need none.
+ */
+export const STATE_VARIANT: Record<ClaimState, "amber" | "cyan" | "rose" | "emerald" | "neutral"> =
+  {
+    open: "amber",
+    triaged: "cyan",
+    judged: "rose",
+    resolved: "emerald",
+    not_a_defect: "neutral",
+    superseded: "neutral",
+  };
+
+/** What the list shows by default: the claims still needing attention. */
+export const DEFAULT_STATE_FILTER: ClaimStateFilter = "needs_attention";
+
+/** The list's state choices: the default first, then each state, then every claim. */
+export const STATE_FILTERS: ClaimStateFilter[] = [DEFAULT_STATE_FILTER, ...CLAIM_STATES, "all"];
+
+export const STATE_FILTER_LABELS: Record<ClaimStateFilter, string> = {
+  ...STATE_LABELS,
+  needs_attention: "Needs attention",
+  all: "All",
 };
 
-export function isClaimState(value: unknown): value is ClaimState {
-  return CLAIM_STATES.includes(value as ClaimState);
+export function isStateFilter(value: unknown): value is ClaimStateFilter {
+  return STATE_FILTERS.includes(value as ClaimStateFilter);
 }
 
 /** Severity 0 to 3. */
@@ -97,7 +132,8 @@ export interface ClaimsSearch {
   validity?: Validity;
   triage?: TriageFilter;
   verdict?: VerdictFilter;
-  state?: ClaimState;
+  /** Absent: the claims needing attention. */
+  state?: ClaimStateFilter;
   /** Only claims split from this proposal's notes and decision reasons. */
   proposal?: string;
   /** The selected claim's id. */
@@ -106,6 +142,7 @@ export interface ClaimsSearch {
 
 /** The URL's filters as the claims API's filters. */
 export function apiFilters(search: ClaimsSearch): ClaimFilters {
+  // The state is sent as chosen; the list route defaults to the claims needing attention
   return {
     subject_id: search.subject,
     validity: search.validity,

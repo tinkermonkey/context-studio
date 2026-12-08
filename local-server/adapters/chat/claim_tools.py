@@ -22,7 +22,7 @@ from adapters.chat.tools import (
 from adapters.web.schemas.claims import ClaimInput, ClaimResponse, ClaimVerdictRequest
 from domain.chat.value_objects import ToolOutcome
 from domain.ontology.exceptions import EntityNotFoundError
-from domain.versioning.claims import ClaimFilter, ClaimService, ClaimState, Validity
+from domain.versioning.claims import ClaimFilter, ClaimService, ClaimStateFilter, Validity
 
 _CLAIM_SCHEMA = {
     "type": "object",
@@ -57,7 +57,9 @@ class SubmitClaimsTool(ToolBase):
     description = (
         "Submit atomic claims split from maintainer or reviewer notes on a taxonomy, so"
         " they can be triaged and judged. A claim whose key the taxonomy already has is"
-        " replaced (its triage and verdict survive only if its text is unchanged)."
+        " replaced (its triage and verdict survive only if its text is unchanged; if it"
+        " changed, a claim that was triaged or judged is kept as superseded and the new"
+        " text is a new claim)."
         " affected_ids that match no entity move to unresolved_refs. Claims change"
         " nothing in the taxonomy: propose changes with propose_changes."
     )
@@ -113,11 +115,15 @@ class ListClaimsTool(ToolBase):
     description = (
         "List a taxonomy's claims, oldest first, with each one's triage (a decision"
         " model's validity, category, severity and fix scope) and verdict (a person's"
-        " judgment) when it has them, and its state: open, resolved (an applied proposal"
-        " operation named it in resolves_claim_ids; resolved_by_proposal_id says which)"
-        " or not_a_defect (a person judged it something other than a real defect)."
-        " Filter by subject_id, note_ref, proposal_id (claims split from a proposal's"
-        " notes and decision reasons), triaged, has_verdict, validity or state."
+        " judgment, with verdict_history of the earlier ones) when it has them, and its"
+        " state: open (untriaged), triaged, judged (a person's verdict: a real defect),"
+        " resolved (an applied proposal operation named it in resolves_claim_ids;"
+        " resolved_by_proposal_id says which), not_a_defect (a person judged it something"
+        " other than a real defect) or superseded (a re-split of its note no longer produced"
+        " it). By default only the claims still needing attention are listed (open, triaged"
+        " and judged); pass state for one state, or all. Filter by subject_id, note_ref,"
+        " proposal_id (claims split from a proposal's notes and decision reasons), triaged,"
+        " has_verdict or validity."
     )
     input_schema = {
         "type": "object",
@@ -129,7 +135,11 @@ class ListClaimsTool(ToolBase):
             "triaged": {"type": "boolean"},
             "has_verdict": {"type": "boolean"},
             "validity": {"type": "string", "enum": [v.value for v in Validity]},
-            "state": {"type": "string", "enum": [s.value for s in ClaimState]},
+            "state": {
+                "type": "string",
+                "enum": [s.value for s in ClaimStateFilter],
+                "default": ClaimStateFilter.NEEDS_ATTENTION.value,
+            },
             "limit": {"type": "integer", "minimum": 1, "maximum": 500, "default": 50},
             "offset": {"type": "integer", "minimum": 0, "default": 0},
         },
@@ -141,7 +151,7 @@ class ListClaimsTool(ToolBase):
 
     def run(self, args: dict[str, Any]) -> ToolOutcome:
         validity = optional_str(args, "validity")
-        state = optional_str(args, "state")
+        state = optional_str(args, "state") or ClaimStateFilter.NEEDS_ATTENTION.value
         for name in ("triaged", "has_verdict"):
             if args.get(name) is not None and not isinstance(args[name], bool):
                 raise ToolArgumentError(f"'{name}' must be true or false")
@@ -154,7 +164,7 @@ class ListClaimsTool(ToolBase):
                 triaged=args.get("triaged"),
                 has_verdict=args.get("has_verdict"),
                 validity=Validity(validity) if validity else None,
-                state=ClaimState(state) if state else None,
+                states=ClaimStateFilter(state).states(),
             )
         except ValueError as exc:
             raise ToolArgumentError(str(exc)) from None
@@ -182,8 +192,10 @@ class JudgeClaimTool(ToolBase):
         " model's there. Use it when the person says whether a claim is a real"
         " defect, works as designed (validity works_as_designed), a judgment call or"
         " out of scope. Look the claim up with list_claims first, so the verdict lands"
-        " on the existing claim. A verdict replaces any earlier one; set clear to true"
-        " to remove it. Your own observations are not verdicts."
+        " on the existing claim. A verdict replaces any earlier one, which stays in the"
+        " claim's verdict_history; set clear to true to remove it (adjudicated_by then names"
+        " who cleared it, and the cleared verdict stays in the history too). Your own"
+        " observations are not verdicts."
     )
     input_schema = {
         "type": "object",
@@ -213,13 +225,14 @@ class JudgeClaimTool(ToolBase):
         if not isinstance(clear, bool):
             raise ToolArgumentError("'clear' must be true or false")
         try:
-            verdict = None
-            if not clear:
+            if clear:
+                claim = self._service.clear_verdict(claim_id, person)
+            else:
                 fields = {k: v for k, v in args.items() if k in ClaimVerdictRequest.model_fields}
                 if "validity" not in fields:
                     raise ToolArgumentError("'validity' is required unless 'clear' is true")
                 verdict = ClaimVerdictRequest.model_validate(fields).to_domain(person)
-            claim = self._service.set_verdict(claim_id, verdict)
+                claim = self._service.set_verdict(claim_id, verdict)
         except ValidationError as exc:
             raise ToolArgumentError(str(exc)) from None
         except EntityNotFoundError as exc:

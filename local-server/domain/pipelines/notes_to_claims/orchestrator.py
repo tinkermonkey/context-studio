@@ -10,10 +10,12 @@ makes no proposal.
 Like split-notes.ts, a note that was split already is skipped unless the scope
 says `force: true`: a note whose claims were split from the same text, or any
 of whose claims has a verdict (verdicts are benchmark gold, e.g. DR's imported
-bench gold, which a new wording would clear). A forced re-split submits the new
-split first, so a claim whose key and text are unchanged keeps its triage and
-verdict, and only then deletes that note's claims whose keys the new split no
-longer produced. A note whose split fails keeps its claims.
+bench gold, which a new wording would supersede). A forced re-split submits the
+new split first, so a claim whose key and text are unchanged keeps its triage and
+verdict, and only then retires that note's claims whose keys the new split no
+longer produced: a claim never triaged or judged is deleted, one that was is
+kept as superseded, pointing at the re-split's run. A note whose split fails
+keeps its claims.
 """
 
 from __future__ import annotations
@@ -64,6 +66,7 @@ class _Split:
 
     claims: list[Claim]
     removed: int
+    superseded: int
     response: LLMResponse
 
 
@@ -181,7 +184,10 @@ class NotesToClaimsOrchestrator(PipelineOrchestrator):
             # Split already (same text, or a claim with a verdict); force re-splits them
             "skipped": len(written) - total,
             "claims": len(claims),
+            # Claims a re-split no longer produced: deleted if never triaged or judged,
+            # else kept as superseded
             "claims_removed": sum(s.removed for s in splits),
+            "claims_superseded": sum(s.superseded for s in splits),
             "unresolved_refs": sum(len(c.unresolved_refs) for c in claims),
             "errors": [f"{ref}: {error}" for ref, error in failed][:MAX_REPORTED_ERRORS],
             "error_count": len(failed),
@@ -199,8 +205,8 @@ class NotesToClaimsOrchestrator(PipelineOrchestrator):
 
     def _split_already(self, taxonomy_id: str, note: Note) -> bool:
         """
-        Whether the note has claims split from this same text, or claims of
-        which one has a verdict (a re-split could reword it and clear it).
+        Whether the note has current claims split from this same text, or claims
+        of which one has a verdict (a re-split could reword it and supersede it).
         """
         stored = self._claims.list_claims(ClaimFilter(taxonomy_id=taxonomy_id, note_ref=note.ref))
         return any(c.note_text == note.text or c.verdict is not None for c in stored)
@@ -270,12 +276,14 @@ class NotesToClaimsOrchestrator(PipelineOrchestrator):
                 )
             )
         # Upsert first, so unchanged claims keep their triage and verdict; then
-        # drop only the keys this split no longer produced
+        # retire only the keys this split no longer produced
         stored = self._claims.submit(taxonomy.id, claims) if claims else []
-        removed = self._claims.delete_note_claims(
-            taxonomy.id, note.ref, keep_keys=[c.key for c in claims]
+        retired = self._claims.retire_note_claims(
+            taxonomy.id, note.ref, keep_keys=[c.key for c in claims], superseded_by=run_id
         )
-        return _Split(claims=stored, removed=removed, response=response)
+        return _Split(
+            claims=stored, removed=retired.deleted, superseded=retired.superseded, response=response
+        )
 
     def _notes(self, taxonomy_id: str, scope: Any) -> list[Note]:
         """

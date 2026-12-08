@@ -3,7 +3,13 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { setupServer } from "msw/node";
 import { render } from "@/test/test-utils";
-import { claimFromMyReason, claimHandlers, claimOne, claimTwo } from "@/test/claimFixtures";
+import {
+  claimFromMyReason,
+  claimHandlers,
+  claimOne,
+  claimSuperseded,
+  claimTwo,
+} from "@/test/claimFixtures";
 import { ClaimInspector } from "../ClaimInspector";
 
 // The real components, for their ARIA (radio groups, listbox selects, labelled fields).
@@ -42,7 +48,7 @@ describe("ClaimInspector", () => {
     const { rerender } = render(
       <ClaimInspector claim={claimOne} taxonomy={taxonomy} onClose={vi.fn()} />,
     );
-    expect(screen.getByTestId("claim-state")).toHaveTextContent("open");
+    expect(screen.getByTestId("claim-state")).toHaveTextContent("triaged");
     expect(screen.queryByTestId("claim-resolved-by")).not.toBeInTheDocument();
 
     rerender(
@@ -258,6 +264,55 @@ describe("ClaimVerdictForm", () => {
     );
     await user.click(screen.getByTestId("claim-note-proposal-filter"));
     expect(onShowProposal).toHaveBeenCalledWith("prop-9");
+  });
+
+  it("lists the earlier verdicts, newest first, and what cleared one", () => {
+    const { rerender } = render(
+      <ClaimInspector claim={claimOne} taxonomy={taxonomy} onClose={vi.fn()} />,
+    );
+    expect(screen.queryByTestId("claim-verdict-history")).not.toBeInTheDocument();
+
+    rerender(<ClaimInspector claim={claimTwo} taxonomy={taxonomy} onClose={vi.fn()} />);
+    const rows = within(screen.getByTestId("claim-verdict-history")).getAllByTestId(
+      "claim-verdict-history-row",
+    );
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveTextContent("works as designed");
+    expect(rows[0]).toHaveTextContent("dr-bench-gold");
+    expect(rows[1]).toHaveTextContent("real defect");
+    expect(rows[1]).toHaveTextContent("They look the same.");
+
+    rerender(
+      <ClaimInspector
+        claim={{
+          ...claimTwo,
+          verdict: null,
+          verdict_history: [
+            ...(claimTwo.verdict_history ?? []),
+            {
+              validity: null,
+              rationale: "",
+              adjudicated_by: "user",
+              adjudicated_at: "2026-11-09T12:00:00Z",
+            },
+          ],
+        }}
+        taxonomy={taxonomy}
+        onClose={vi.fn()}
+      />,
+    );
+    const history = screen.getAllByTestId("claim-verdict-history-row");
+    expect(history[0]).toHaveTextContent("cleared");
+    expect(history[0]).toHaveTextContent("user");
+  });
+
+  it("says when a split of its note dropped a claim, which keeps its answers", () => {
+    render(<ClaimInspector claim={claimSuperseded} taxonomy={taxonomy} onClose={vi.fn()} />);
+
+    expect(screen.getByTestId("claim-state")).toHaveTextContent("superseded");
+    expect(screen.getByTestId("claim-state")).toHaveClass("chip--neutral");
+    expect(screen.getByTestId("claim-superseded")).toHaveTextContent("run 11111111");
+    expect(screen.getByTestId("claim-verdict-recorded")).toHaveTextContent("works as designed");
   });
 
   it("starts from the recorded verdict and can clear it", async () => {

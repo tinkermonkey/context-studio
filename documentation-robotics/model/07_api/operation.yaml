@@ -3539,7 +3539,7 @@ api.operation.list-claims:
   type: operation
   layer_id: api
   name: List Claims
-  description: "The taxonomy's claims, oldest first; filters include proposal_id (#2023: claims split from a proposal's operation notes and decision reasons)."
+  description: "The taxonomy's claims, oldest first. Filters include proposal_id (#2023: claims split from a proposal's operation notes and decision reasons) and, since #2028, state: needs_attention (the default when state is omitted: open, triaged and judged), all, or one of open, triaged, judged, resolved, not_a_defect, superseded. Pass state=all for the view before #2028."
   attributes:
     operationId: list_claims_api_taxonomies__taxonomy_id__claims_get
     summary: List Claims
@@ -3562,7 +3562,7 @@ api.operation.submit-claims:
   type: operation
   layer_id: api
   name: Submit Claims
-  description: Add claims, or replace those whose key the taxonomy already has.
+  description: Add claims, or replace those whose key the taxonomy already has. A line that carries superseded_at (an export read back in) is stored as a superseded claim with its verdict and verdict_history, and does not count toward repeated keys (#2028); a claim new to the workspace keeps the verdict_history it carries.
   attributes:
     operationId: submit_claims_api_taxonomies__taxonomy_id__claims_post
     summary: Submit Claims
@@ -3585,7 +3585,7 @@ api.operation.export-claims:
   type: operation
   layer_id: api
   name: Export Claims
-  description: The taxonomy's claims as JSONL, each with its state, verdict history, supersession and resolving operation (#2028), so a taxonomy's claims travel and back up as one file.
+  description: The taxonomy's claims as JSONL, one ClaimResponse per line, each with its state, verdict history, supersession and resolving operation (#2028). The list route's filters apply, but state defaults to all (superseded claims included), so a taxonomy's claims travel and back up as one file. Submitting the lines back (POST /api/taxonomies/{id}/claims) restores superseded claims with their verdicts and history, keeps the history of a claim new to the workspace, and leaves claims already there unchanged.
   attributes:
     operationId: export_claims_api_taxonomies__taxonomy_id__claims_export_get
     summary: Export Claims
