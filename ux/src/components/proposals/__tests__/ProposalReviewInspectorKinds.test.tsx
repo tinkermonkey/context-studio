@@ -396,7 +396,7 @@ describe("a merge in the review inspector", () => {
     const merged = screen.getByTestId("review-merge-merged");
     expect(merged).toHaveTextContent("Router A, Router B");
     expect(screen.getByTestId("review-merge")).toHaveTextContent(
-      "relationships, sources and external references move to the survivor",
+      "relationships, sources, external references and attribute values move to the survivor",
     );
     expect(screen.getByTestId("review-why-rationale")).toHaveTextContent(
       "The same router under three names.",

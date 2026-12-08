@@ -372,9 +372,9 @@ function MergeChange({
         into it, then deletes {merged.length === 1 ? "it" : "them"}
       </p>
       <span className="review-block__subtitle">
-        Their relationships, sources and external references move to the survivor (identical
-        relationships fold into its own), and their titles stay as its alternative labels. Reverting
-        restores them.
+        Their relationships, sources, external references and attribute values move to the survivor
+        (identical relationships fold into its own; its own values win), it takes a description it
+        lacks, and their titles stay as its alternative labels. Reverting restores them.
       </span>
     </div>
   );

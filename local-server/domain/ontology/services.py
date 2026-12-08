@@ -10,6 +10,7 @@ for event distribution.
 from __future__ import annotations
 
 import logging
+from collections.abc import Iterable
 from contextlib import nullcontext
 from dataclasses import replace
 from datetime import datetime, timezone
@@ -3692,7 +3693,10 @@ class OntologyService:
           type and target) is deleted, the survivor's kept;
         - one that would then run from the survivor to itself is deleted;
         - the survivor gains each merged title and alternative label (its own
-          title and repeats left out) and each external reference it lacks;
+          title and repeats left out, compared ignoring case and surrounding
+          space; the first spelling is kept), each external reference it lacks,
+          each attribute value it lacks that its classes allow (its own value
+          wins a conflict) and, if it has no description, the first merged one;
         - the merged individuals are deleted.
 
         Nothing changes unless every moved relationship fits its type's domain and range.
@@ -3783,10 +3787,16 @@ class OntologyService:
                 target_id=survivor.id if relationship.target_id in gone else None,
             )
         labels = list(survivor.alternative_labels)
+        known = {survivor.title.strip().casefold(), *(label.strip().casefold() for label in labels)}
         references = list(survivor.external_references)
+        allowed = self._attribute_identifiers(survivor.class_ids)
+        values = list(survivor.data_properties)
+        held = {value.property_identifier for value in values if value.value is not None}
+        description = survivor.description
         for individual in merged:
             for label in [individual.title, *individual.alternative_labels]:
-                if label != survivor.title and label not in labels:
+                if label.strip().casefold() not in known:
+                    known.add(label.strip().casefold())
                     labels.append(label)
             for reference in individual.external_references:
                 if all(
@@ -3794,9 +3804,24 @@ class OntologyService:
                     for r in references
                 ):
                     references.append(reference)
+            for value in individual.data_properties:
+                if (
+                    value.value is not None
+                    and value.property_identifier in allowed
+                    and value.property_identifier not in held
+                ):
+                    values = [
+                        v for v in values if v.property_identifier != value.property_identifier
+                    ]
+                    values.append(value)
+                    held.add(value.property_identifier)
+            if not (description or "").strip() and (individual.description or "").strip():
+                description = individual.description
         self.update_individual(
             survivor.id,
+            description=description if description != survivor.description else None,
             external_references=references,
+            data_properties=values,
             alternative_labels=labels,
         )
         for individual in merged:
@@ -3809,6 +3834,24 @@ class OntologyService:
             dropped=tuple(dropped),
             alternative_labels=tuple(labels[len(survivor.alternative_labels) :]),
         )
+
+    def _attribute_identifiers(self, class_ids: Iterable[str]) -> set[str]:
+        """The identifiers of the attributes an individual of these classes may have (inherited ones too)."""
+        found: set[str] = set()
+        for class_id in class_ids:
+            current: str | None = class_id
+            seen: set[str] = set()
+            while current and current not in seen:
+                seen.add(current)
+                found.update(
+                    attribute.identifier
+                    for attribute in self._repository.list_attribute_definitions(
+                        class_id=current, limit=None
+                    )
+                )
+                parent = self._repository.get_class(current)
+                current = parent.parent_class_id if parent is not None else None
+        return found
 
     def delete_individual(self, individual_id: str) -> None:
         """
