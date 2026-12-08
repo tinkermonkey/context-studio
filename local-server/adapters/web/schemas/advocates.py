@@ -7,7 +7,7 @@ from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field
 
-from domain.advocacy.entities import Advocate
+from domain.advocacy.entities import Advocate, HitRate
 from domain.advocacy.opinions import AssessedOpinion, Stance, StaleReason
 
 
@@ -61,6 +61,36 @@ class AdvocateUpdateRequest(BaseModel):
         return "stated_bar" in self.model_fields_set and self.stated_bar is None
 
 
+class HitRateResponse(BaseModel):
+    """How an advocate's judged claims came out (see domain.advocacy.entities.HitRate)."""
+
+    judged: int = Field(..., description="Judged claims behind the rate, by current verdict")
+    real_defect: int
+    works_as_designed: int
+    judgment_call: int
+    out_of_scope: int
+    rate: Optional[float] = Field(
+        default=None, description="real_defect / judged, 0 to 1; null until a claim is judged"
+    )
+
+    @classmethod
+    def from_domain(cls, hit_rate: HitRate) -> "HitRateResponse":
+        return cls(
+            judged=hit_rate.judged,
+            real_defect=hit_rate.real_defect,
+            works_as_designed=hit_rate.works_as_designed,
+            judgment_call=hit_rate.judgment_call,
+            out_of_scope=hit_rate.out_of_scope,
+            rate=hit_rate.rate,
+        )
+
+
+class VersionHitRateResponse(HitRateResponse):
+    """The hit rate of one persona version."""
+
+    version: int
+
+
 class AdvocateResponse(BaseModel):
     """An advocate, with the version and digest of its persona."""
 
@@ -78,9 +108,28 @@ class AdvocateResponse(BaseModel):
     retired_at: Optional[datetime] = None
     created_at: datetime
     updated_at: datetime
+    hit_rate: HitRateResponse = Field(
+        ...,
+        description=(
+            "Of the claims its oppose and concern opinions became that a person has judged,"
+            " the share that were real defects, over all its versions"
+        ),
+    )
+    version_hit_rates: list[VersionHitRateResponse] = Field(
+        ...,
+        description=(
+            "The same per persona version, oldest first; versions with no judged claim are"
+            " left out"
+        ),
+    )
 
     @classmethod
-    def from_domain(cls, advocate: Advocate) -> "AdvocateResponse":
+    def from_domain(
+        cls, advocate: Advocate, hit_rates: Optional[dict[int, HitRate]] = None
+    ) -> "AdvocateResponse":
+        """The advocate with its hit rates (its judged claims by persona version)."""
+        by_version = hit_rates or {}
+        overall = sum(by_version.values(), HitRate())
         return cls(
             id=advocate.id,
             name=advocate.name,
@@ -94,6 +143,11 @@ class AdvocateResponse(BaseModel):
             retired_at=advocate.retired_at,
             created_at=advocate.created_at,
             updated_at=advocate.updated_at,
+            hit_rate=HitRateResponse.from_domain(overall),
+            version_hit_rates=[
+                VersionHitRateResponse(**HitRateResponse.from_domain(rate).model_dump(), version=v)
+                for v, rate in sorted(by_version.items())
+            ],
         )
 
 
