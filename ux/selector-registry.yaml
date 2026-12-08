@@ -2981,13 +2981,22 @@ selectors:
     description: "Triage validity FilterDropdown trigger (any, or one validity the triage chose)"
   - selector: claims-state-filter
     component: src/components/claims/ClaimsPage.tsx
-    description: 'State SegmentedControl (radiogroup "State"): all, open, resolved, not a defect'
+    description: "State FilterDropdown trigger: needs attention (the default, absent from the URL), each state, or all"
   - selector: claim-state-cell-*
     component: src/components/claims/ClaimsPage.tsx
-    description: "A claim row's state chip: open, resolved or not a defect"
+    description: "A claim row's state chip: open, triaged, judged, resolved, not a defect or superseded"
   - selector: claim-state
     component: src/components/claims/ClaimInspector.tsx
     description: "The selected claim's state chip"
+  - selector: claim-superseded
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Line saying when a re-split of the claim's note dropped it, and the run; only on a superseded claim"
+  - selector: claim-verdict-history
+    component: src/components/claims/ClaimInspector.tsx
+    description: "List of the verdicts given on the claim and the clearings of them, newest first; only once there is one"
+  - selector: claim-verdict-history-row
+    component: src/components/claims/ClaimInspector.tsx
+    description: "One verdict (or clearing) in the claim's history: validity chip, who, when, rationale"
   - selector: claim-resolved-by
     component: src/components/claims/ClaimInspector.tsx
     description: "Line naming the proposal that resolved the claim; only on a resolved claim"

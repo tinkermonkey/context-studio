@@ -546,7 +546,7 @@ Chat messages with their content blocks (operations.db).
 
 **Type**: `collection`
 
-#2028: each note claims were split from, once (local.db): taxonomy_id, ref (unique within the taxonomy), source, agent, subject_id, text, proposal_id; rows go with their taxonomy. claims.note_id references it in place of each claim's copy of note_text (Alembic migration moves existing note texts here).
+claim_notes: one row per note a claim comes from, so a note's text is stored once and not per claim. Columns: id, taxonomy_id, ref (unique per taxonomy), source (maintainer or reviewer), text, created_at, updated_at. claims.note_id points at it (ON DELETE CASCADE). The proposal and decider of an op:/decision: note stay derived from its ref.
 
 #### Relationships
 
@@ -2019,4 +2019,4 @@ A proposal's operations have distinct sequence numbers.
 
 ---
 
-Generated: 2026-12-07T23:46:24.172Z | Model Version: 0.1.0
+Generated: 2026-12-08T00:45:08.875Z | Model Version: 0.1.0

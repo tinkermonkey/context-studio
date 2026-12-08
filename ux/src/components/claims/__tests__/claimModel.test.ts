@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { claimOne, claimTwo } from "@/test/claimFixtures";
-import { categoryOptions } from "../claimModel";
+import {
+  CLAIM_STATES,
+  DEFAULT_STATE_FILTER,
+  STATE_FILTERS,
+  apiFilters,
+  categoryOptions,
+  isStateFilter,
+} from "../claimModel";
 
 describe("categoryOptions", () => {
   it("offers the categories the claim's triage was configured with, in their order", () => {
@@ -19,5 +26,20 @@ describe("categoryOptions", () => {
     expect(categoryOptions({ ...claimTwo, verdict: null, category_hint: "naming" }, [])).toEqual([
       "naming",
     ]);
+  });
+});
+
+describe("the state filter", () => {
+  it("offers the default first and every claim last", () => {
+    expect(STATE_FILTERS[0]).toBe(DEFAULT_STATE_FILTER);
+    expect(STATE_FILTERS.at(-1)).toBe("all");
+    expect(STATE_FILTERS).toHaveLength(CLAIM_STATES.length + 2);
+  });
+
+  it("is sent as chosen, and left out when none is", () => {
+    expect(apiFilters({ taxonomy: "t" }).state).toBeUndefined();
+    expect(apiFilters({ taxonomy: "t", state: "superseded" }).state).toBe("superseded");
+    expect(isStateFilter("needs_attention")).toBe(true);
+    expect(isStateFilter("nope")).toBe(false);
   });
 });

@@ -27,7 +27,7 @@ export const claimOne: Claim = {
   affected_ids: ["cls-actor", "attr-name", "prop-serves"],
   unresolved_refs: ["business.businessactor.nickname"],
   proposed_change: null,
-  state: "open",
+  state: "triaged",
   triage: {
     validity: "real_defect",
     validity_probabilities: {
@@ -74,6 +74,23 @@ export const claimTwo: Claim = {
     adjudicated_by: "dr-bench-gold",
     adjudicated_at: "2026-11-02T10:00:00Z",
   },
+  verdict_history: [
+    {
+      validity: "real_defect",
+      rationale: "They look the same.",
+      adjudicated_by: "dr-bench-gold",
+      adjudicated_at: "2026-11-01T12:00:00Z",
+    },
+    {
+      validity: "works_as_designed",
+      category: "relationship_redundant",
+      severity: 0,
+      fix_scope: 0,
+      rationale: "They differ by direction.",
+      adjudicated_by: "dr-bench-gold",
+      adjudicated_at: "2026-11-02T10:00:00Z",
+    },
+  ],
   created_at: "2026-11-02T10:00:00Z",
   updated_at: "2026-11-02T10:00:00Z",
 };
@@ -91,6 +108,20 @@ export const claimFromMyReason: Claim = {
   note_text: "Business services are not renamed this way.",
   note_proposal_id: "prop-9",
   note_decided_by: "user",
+};
+
+/**
+ * A claim a re-split of its note dropped: it was judged, so it stays, superseded, with
+ * its verdict and the history of it.
+ */
+export const claimSuperseded: Claim = {
+  ...claimTwo,
+  id: "claim-4",
+  key: "note-8#2",
+  text: "An older wording of the second point.",
+  state: "superseded",
+  superseded_at: "2026-11-10T09:00:00Z",
+  superseded_by: "11111111-2222-3333-4444-555555555555",
 };
 
 /**

@@ -7,10 +7,17 @@ export type Claim = components["schemas"]["ClaimResponse"];
 export type ClaimTriage = components["schemas"]["ClaimTriageSchema"];
 /** A recorded verdict: benchmark gold. */
 export type ClaimVerdict = components["schemas"]["ClaimVerdictSchema"];
+/** One line of a claim's verdict history: a verdict given, or (no validity) its clearing. */
+export type ClaimVerdictEntry = components["schemas"]["ClaimVerdictEntrySchema"];
 export type ClaimVerdictRequest = components["schemas"]["ClaimVerdictRequest"];
 export type Validity = components["schemas"]["Validity"];
-/** Where a claim stands: open, resolved by an applied proposal operation, or judged not a defect. */
+/**
+ * Where a claim stands: open (untriaged), triaged, judged (a real defect), resolved by an
+ * applied proposal operation, judged not a defect, or superseded by a re-split of its note.
+ */
 export type ClaimState = components["schemas"]["ClaimState"];
+/** Which claims a list shows: one state, those needing attention (the default), or all. */
+export type ClaimStateFilter = components["schemas"]["ClaimStateFilter"];
 type ClaimList = components["schemas"]["ListResponse_ClaimResponse_"];
 /** The categories a claim's verdict may take: those its triage was configured with. */
 export type ClaimCategories = components["schemas"]["ClaimCategoriesResponse"];
@@ -27,8 +34,11 @@ export interface ClaimFilters {
   has_verdict?: boolean;
   /** Only claims triaged as this. */
   validity?: Validity;
-  /** Only claims in this state. */
-  state?: ClaimState;
+  /**
+   * Which claims. The list defaults to those needing attention (open, triaged and judged);
+   * the export defaults to all, superseded ones included.
+   */
+  state?: ClaimStateFilter;
   /** Only claims split from this proposal's operation notes and decision reasons. */
   proposal_id?: string;
 }
@@ -39,7 +49,7 @@ export interface ClaimListParams extends ClaimFilters {
 }
 
 class ClaimsService extends BaseService {
-  /** A taxonomy's claims, oldest first. */
+  /** A taxonomy's claims needing attention (unless a state is given), oldest first. */
   async listClaims(taxonomyId: string, params?: ClaimListParams): Promise<ClaimList> {
     return this.get<ClaimList>(
       `/api/taxonomies/${taxonomyId}/claims`,
@@ -47,7 +57,10 @@ class ClaimsService extends BaseService {
     );
   }
 
-  /** Every matching claim as JSONL text, one ClaimResponse per line. */
+  /**
+   * Every matching claim as JSONL text, one ClaimResponse per line: all states unless one
+   * is given, with each claim's verdict history and supersession.
+   */
   async exportClaims(taxonomyId: string, filters?: ClaimFilters): Promise<string> {
     return this.get<string>(
       `/api/taxonomies/${taxonomyId}/claims/export`,
@@ -68,7 +81,7 @@ class ClaimsService extends BaseService {
     return this.get<ClaimCategories>(`/api/claims/${id}/categories`);
   }
 
-  /** Record a person's verdict, replacing any earlier one. */
+  /** Record a person's verdict. An earlier one stays in the claim's verdict history. */
   async setVerdict(id: string, data: ClaimVerdictRequest): Promise<Claim> {
     return this.put<Claim>(`/api/claims/${id}/verdict`, data);
   }
@@ -81,6 +94,7 @@ class ClaimsService extends BaseService {
     return this.post<Claim>(`/api/claims/${id}/agree`);
   }
 
+  /** Clear the verdict; it stays in the claim's verdict history. */
   async clearVerdict(id: string): Promise<Claim> {
     return this.delete<Claim>(`/api/claims/${id}/verdict`);
   }
