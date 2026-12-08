@@ -222,6 +222,16 @@ build_main_venv() {
   fi
 }
 
+# True when the main checkout's node_modules is a finished install: npm writes
+# .package-lock.json last, and a half-finished install leaves empty package
+# folders (or empty scope folders) behind.
+main_node_modules_intact() {
+  local main_nm="$1" empty
+  [[ -f "$main_nm/.package-lock.json" ]] || return 1
+  empty="$(find "$main_nm" -mindepth 1 -maxdepth 2 -type d -empty -not -name ".*" 2>/dev/null | head -1)"
+  [[ -z "$empty" ]]
+}
+
 setup_links() {
   echo "==> Linking dependencies from the main checkout ($MAIN)"
   mkdir -p "$STATE_DIR"
@@ -258,7 +268,7 @@ setup_links() {
     echo "    ux/node_modules: skipped (--backend-only)"
   elif [[ -e "$nm" || -L "$nm" ]]; then
     echo "    ux/node_modules: already present, kept$(is_recorded ux/node_modules && echo " (linked by an earlier run)")"
-  elif [[ -d "$main_nm" ]] && cmp -s "$UX_DIR/package-lock.json" "$MAIN/ux/package-lock.json"; then
+  elif [[ -d "$main_nm" ]] && cmp -s "$UX_DIR/package-lock.json" "$MAIN/ux/package-lock.json" && main_node_modules_intact "$main_nm"; then
     mkdir "$nm"
     record_link ux/node_modules
     for entry in "$main_nm"/* "$main_nm/.bin"; do
@@ -266,7 +276,7 @@ setup_links() {
     done
     echo "    ux/node_modules -> main checkout (per package)"
   else
-    echo "    ux/node_modules: package-lock.json differs from the main checkout (or it has none), running npm ci"
+    echo "    ux/node_modules: the main checkout has no complete install of this package-lock.json (missing, different, or half-installed), running npm ci here"
     require_free_disk "$UX_DIR" "$MIN_FREE_GB_NODE"
     record_link ux/node_modules
     (cd "$UX_DIR" && npm ci --no-audit --no-fund --loglevel=error)
