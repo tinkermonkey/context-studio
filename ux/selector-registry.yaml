@@ -764,6 +764,9 @@ selectors:
   - selector: advocate-row-*
     component: components/advocates/AdvocatesPage.tsx
     description: An advocate's name cell in its table row; click opens it in the inspector
+  - selector: advocate-hit-rate-cell-*
+    component: components/advocates/AdvocatesPage.tsx
+    description: An advocate's hit rate in its table row (real defects over judged claims, and how many are judged); a dash while none is judged
   - selector: advocate-inspector
     component: components/advocates/AdvocateInspector.tsx
     description: Inspector for the selected advocate beside the table
@@ -846,6 +849,18 @@ selectors:
   - selector: advocate-panels-empty
     component: components/advocates/AdvocateInspector.tsx
     description: Note that the advocate sits on no taxonomy's panel
+  - selector: advocate-hit-rates
+    component: components/advocates/AdvocateInspector.tsx
+    description: The advocate's hit rate over all its versions and per persona version; only when a claim from its opinions is judged
+  - selector: advocate-hit-rates-empty
+    component: components/advocates/AdvocateInspector.tsx
+    description: Note that no claim from the advocate's opinions has been judged yet, so there is no hit rate
+  - selector: advocate-hit-rate-overall
+    component: components/advocates/AdvocateInspector.tsx
+    description: The advocate's hit rate over all its versions, with the judged claims behind it by verdict
+  - selector: advocate-hit-rate-version-*
+    component: components/advocates/AdvocateInspector.tsx
+    description: One persona version's hit rate (the number is the version), with the judged claims behind it by verdict
   - selector: advocate-perspective
     component: components/advocates/AdvocateInspector.tsx
     description: The advocate's perspective, rendered as markdown

@@ -1189,14 +1189,14 @@ The Gold page tells a check of the spurious candidates from the gold check of th
 
 **Type**: `testcasesketch`
 
-#2025: two persona versions with judged claims; list_advocates and the advocate read give each version's counts by validity and the number judged; unjudged claims don't count.
+#2025: an advocate's agent claims judged under two persona versions: counts by validity and the judged number per version and overall; a re-judged claim counts once, a cleared verdict and unjudged claims don't count.
 
 #### Attributes
 
 | Name                 | Value     |
 | -------------------- | --------- |
 | implementationFormat | automated |
-| status               | draft     |
+| status               | automated |
 
 #### Relationships
 
@@ -2782,4 +2782,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-08T02:01:09.909Z | Model Version: 0.1.0
+Generated: 2026-12-08T02:40:50.259Z | Model Version: 0.1.0

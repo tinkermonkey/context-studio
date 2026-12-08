@@ -17,6 +17,7 @@ export const advocatesCopy = {
     constituent: "Speaks for",
     panels: "Panels",
     version: "Ver",
+    hitRate: "Hit rate",
     retired: "retired",
     noPanels: "—",
   },
@@ -40,10 +41,27 @@ export const advocatesCopy = {
     perspective: "Perspective",
     statedBar: "Stated bar",
     panels: "Panels",
+    hitRate: "Hit rate",
     noPanels: "On no taxonomy's panel. Seat it from a taxonomy's page.",
     configurationDefault: "the advocate review default",
     retiredTitle: "Retired",
     retiredNote: "Retired: on no panel and can't be edited. Its opinions are kept.",
+  },
+  hitRate: {
+    none: "—",
+    judgedCount: (judged: number) => `${judged} judged`,
+    allVersions: "all versions",
+    version: (version: number) => `v${version}`,
+    empty:
+      "No claim from its opinions has been judged yet. The hit rate is the share of judged claims that were real defects.",
+    explanation:
+      "Of the claims its oppose and concern opinions became that a person has judged: the share that were real defects.",
+    validities: [
+      { key: "real_defect", label: "real defect" },
+      { key: "works_as_designed", label: "works as designed" },
+      { key: "judgment_call", label: "judgment call" },
+      { key: "out_of_scope", label: "out of scope" },
+    ] as const,
   },
   form: {
     createTitle: "New advocate",

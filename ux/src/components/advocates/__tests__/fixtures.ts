@@ -15,6 +15,15 @@ export function createAdvocate(overrides: Partial<Advocate> = {}): Advocate {
     retired_at: null,
     created_at: "2026-12-01T10:00:00Z",
     updated_at: "2026-12-01T10:00:00Z",
+    hit_rate: {
+      judged: 0,
+      real_defect: 0,
+      works_as_designed: 0,
+      judgment_call: 0,
+      out_of_scope: 0,
+      rate: null,
+    },
+    version_hit_rates: [],
     ...overrides,
   };
 }

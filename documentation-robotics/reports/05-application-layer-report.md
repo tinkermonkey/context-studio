@@ -18,9 +18,9 @@ Application components, services, and interactions.
 | ------------------------- | ----- |
 | Elements                  | 237   |
 | Intra-Layer Relationships | 531   |
-| Inter-Layer Relationships | 628   |
+| Inter-Layer Relationships | 627   |
 | Inbound Relationships     | 300   |
-| Outbound Relationships    | 328   |
+| Outbound Relationships    | 327   |
 
 **Cross-Layer References**:
 
@@ -94,7 +94,7 @@ Application components, services, and interactions.
 | `application.applicationcomponent.skos-interchange-adapter`                 | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.source-chat-tools`                        | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.spa-cy-nlp-processor`                     | `applicationcomponent`     | 3             |
-| `application.applicationcomponent.sqlite-advocate-repository`               | `applicationcomponent`     | 1             |
+| `application.applicationcomponent.sqlite-advocate-repository`               | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.sqlite-approval-policy-repository`        | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.sqlite-batch-repository`                  | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.sqlite-change-proposal-repository`        | `applicationcomponent`     | 2             |
@@ -203,7 +203,7 @@ Application components, services, and interactions.
 | `application.applicationservice.chat-settings`                              | `applicationservice`       | 2             |
 | `application.applicationservice.chat-tool`                                  | `applicationservice`       | 12            |
 | `application.applicationservice.claim-repository`                           | `applicationservice`       | 2             |
-| `application.applicationservice.claim-service`                              | `applicationservice`       | 14            |
+| `application.applicationservice.claim-service`                              | `applicationservice`       | 13            |
 | `application.applicationservice.claim-triage-categories`                    | `applicationservice`       | 3             |
 | `application.applicationservice.clustering-port`                            | `applicationservice`       | 3             |
 | `application.applicationservice.configuration-store`                        | `applicationservice`       | 3             |
@@ -731,7 +731,6 @@ flowchart TB
 | `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.claim-service`                                        | `data-model.objectschema.claim-verdict`                                                      | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.claim-service`                                        | `business.businessservice.proposal-adjudication-service`                                     | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.claim-service`                                        | `product.feature.advocate-concerns-become-claims`                                            | `product`     | `realizes`   | many-to-many | medium   |
-| `application.applicationservice.realizes.product.feature`              | `application.applicationservice.claim-service`                                        | `product.feature.advocate-hit-rate`                                                          | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.claim-service`                                        | `product.feature.claim-history`                                                              | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.claim-service`                                        | `product.feature.claims-from-conversations`                                                  | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.claim-service`                                        | `product.feature.import-claims-file`                                                         | `product`     | `realizes`   | many-to-many | medium   |
@@ -2434,11 +2433,12 @@ Stores advocates, their kept persona versions, taxonomy panels and opinions in l
 
 #### Relationships
 
-| Type        | Related Element                                   | Predicate  | Direction |
-| ----------- | ------------------------------------------------- | ---------- | --------- |
-| inter-layer | `data-model.objectschema.advocate`                | `accesses` | outbound  |
-| inter-layer | `data-model.objectschema.advocate-opinion`        | `accesses` | outbound  |
-| intra-layer | `application.applicationservice.advocate-service` | `realizes` | outbound  |
+| Type        | Related Element                                     | Predicate     | Direction |
+| ----------- | --------------------------------------------------- | ------------- | --------- |
+| inter-layer | `data-model.objectschema.advocate`                  | `accesses`    | outbound  |
+| inter-layer | `data-model.objectschema.advocate-opinion`          | `accesses`    | outbound  |
+| intra-layer | `application.applicationfunction.advocate-hit-rate` | `assigned-to` | outbound  |
+| intra-layer | `application.applicationservice.advocate-service`   | `realizes`    | outbound  |
 
 ### SQLite Approval Policy Repository {#sqlite-approval-policy-repository}
 
@@ -3110,7 +3110,7 @@ Domain event fired when a remote sync push or pull operation completes
 
 **Type**: `applicationfunction`
 
-#2025: counts an advocate's judged claims (note source agent, naming the advocate) by verdict validity, per advocate and per persona version, with the number judged; read by list_advocates, the advocates API and the Advocates page.
+#2025: AdvocateService.hit_rates reads SQLiteAdvocateRepository.hit_rates, one grouped query that counts each judged claim once by its current verdict's validity (agent notes "opinion:&lt;id&gt;", superseded claims left out) per advocate and persona version. The hit rate is real_defect / judged; list_advocates and the advocates API carry it overall and per version, with the judged count.
 
 #### Relationships
 
@@ -3121,8 +3121,8 @@ Domain event fired when a remote sync push or pull operation completes
 | inter-layer | `motivation.requirement.agent-claims-stay-apart-from-peoples`               | `satisfies`   | outbound  |
 | inter-layer | `testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims` | `tests`       | inbound   |
 | intra-layer | `application.applicationcomponent.advocate-chat-tools`                      | `assigned-to` | inbound   |
+| intra-layer | `application.applicationcomponent.sqlite-advocate-repository`               | `assigned-to` | inbound   |
 | intra-layer | `application.applicationservice.advocate-service`                           | `realizes`    | outbound  |
-| intra-layer | `application.applicationservice.claim-service`                              | `serves`      | inbound   |
 
 ### Advocate lookup tools {#advocate-lookup-tools}
 
@@ -4809,7 +4809,6 @@ A taxonomy's claims: submit by key (a changed text on a triaged or judged claim 
 | inter-layer | `data-model.objectschema.claim-verdict`                             | `accesses`   | outbound  |
 | inter-layer | `business.businessservice.proposal-adjudication-service`            | `realizes`   | outbound  |
 | inter-layer | `product.feature.advocate-concerns-become-claims`                   | `realizes`   | outbound  |
-| inter-layer | `product.feature.advocate-hit-rate`                                 | `realizes`   | outbound  |
 | inter-layer | `product.feature.claim-history`                                     | `realizes`   | outbound  |
 | inter-layer | `product.feature.claims-from-conversations`                         | `realizes`   | outbound  |
 | inter-layer | `product.feature.import-claims-file`                                | `realizes`   | outbound  |
@@ -4827,7 +4826,6 @@ A taxonomy's claims: submit by key (a changed text on a triaged or judged claim 
 | intra-layer | `application.applicationcomponent.claim-chat-tools`                 | `serves`     | outbound  |
 | intra-layer | `application.applicationcomponent.claims-file-importer`             | `serves`     | outbound  |
 | intra-layer | `application.applicationcomponent.dr-claims-importer`               | `serves`     | outbound  |
-| intra-layer | `application.applicationfunction.advocate-hit-rate`                 | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.advocate-review-pipeline`           | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.claim-triage-pipeline`              | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`           | `serves`     | outbound  |
@@ -6787,4 +6785,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-08T02:01:09.909Z | Model Version: 0.1.0
+Generated: 2026-12-08T02:40:50.259Z | Model Version: 0.1.0

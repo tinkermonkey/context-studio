@@ -5273,6 +5273,13 @@ export interface components {
        * Format: date-time
        */
       updated_at: string;
+      /** @description Of the claims its oppose and concern opinions became that a person has judged, the share that were real defects, over all its versions */
+      hit_rate: components["schemas"]["HitRateResponse"];
+      /**
+       * Version Hit Rates
+       * @description The same per persona version, oldest first; versions with no judged claim are left out
+       */
+      version_hit_rates: components["schemas"]["VersionHitRateResponse"][];
     };
     /**
      * AdvocateUpdateRequest
@@ -8825,6 +8832,30 @@ export interface components {
     HTTPValidationError: {
       /** Detail */
       detail?: components["schemas"]["ValidationError"][];
+    };
+    /**
+     * HitRateResponse
+     * @description How an advocate's judged claims came out (see domain.advocacy.entities.HitRate).
+     */
+    HitRateResponse: {
+      /**
+       * Judged
+       * @description Judged claims behind the rate, by current verdict
+       */
+      judged: number;
+      /** Real Defect */
+      real_defect: number;
+      /** Works As Designed */
+      works_as_designed: number;
+      /** Judgment Call */
+      judgment_call: number;
+      /** Out Of Scope */
+      out_of_scope: number;
+      /**
+       * Rate
+       * @description real_defect / judged, 0 to 1; null until a claim is judged
+       */
+      rate?: number | null;
     };
     /**
      * ImplementationResponse
@@ -14380,6 +14411,32 @@ export interface components {
      * @enum {string}
      */
     Verdict: "keep" | "a_class" | "b_class" | "not_element";
+    /**
+     * VersionHitRateResponse
+     * @description The hit rate of one persona version.
+     */
+    VersionHitRateResponse: {
+      /**
+       * Judged
+       * @description Judged claims behind the rate, by current verdict
+       */
+      judged: number;
+      /** Real Defect */
+      real_defect: number;
+      /** Works As Designed */
+      works_as_designed: number;
+      /** Judgment Call */
+      judgment_call: number;
+      /** Out Of Scope */
+      out_of_scope: number;
+      /**
+       * Rate
+       * @description real_defect / judged, 0 to 1; null until a claim is judged
+       */
+      rate?: number | null;
+      /** Version */
+      version: number;
+    };
     /**
      * VersioningChangeEventResponse
      * @description Response representing a versioning change event

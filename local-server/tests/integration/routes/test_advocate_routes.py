@@ -12,7 +12,10 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
+from adapters.persistence.sqlite.transaction import SharedSessionFactory
 from adapters.web.advocate_routes import router
+from domain.versioning.claims import Claim, ClaimVerdict, NoteSource, Validity
 from domain.advocacy.opinions import StaleReason
 from domain.pipelines.entities import AdvocateReviewRun, PipelineType
 from tests.integration.test_advocate_opinions import (  # noqa: F401 - fixtures
@@ -114,6 +117,48 @@ def test_an_edit_bumps_the_version_and_only_changes_what_is_sent(client, world):
     assert cleared.json()["configuration_ref"] is None
     assert cleared.json()["version"] == 3
     assert [v.version for v in world.advocate_repo.list_versions(advocate_id)] == [1, 2, 3]
+
+
+def test_an_advocate_shows_its_hit_rate_per_persona_version(client, world):
+    claims = SQLiteClaimRepository(SharedSessionFactory(world.session_factory))
+    proposal = world.propose()
+    url = f"/api/advocates/{world.ontologist.id}"
+
+    nothing = client.get(url).json()
+    assert nothing["hit_rate"]["judged"] == 0 and nothing["hit_rate"]["rate"] is None
+    assert nothing["version_hit_rates"] == []
+
+    for seq, validity in ((1, Validity.REAL_DEFECT), (2, Validity.JUDGMENT_CALL)):
+        opinion = world.give(proposal, seq=seq, stance="oppose")
+        claim = Claim(
+            taxonomy_id=world.taxonomy.id,
+            key=f"opinion:{opinion.id}#1",
+            text="A concern.",
+            note_ref=f"opinion:{opinion.id}",
+            note_source=NoteSource.AGENT,
+            note_agent="Senior Ontologist v1",
+        )
+        claims.upsert([claim])
+        claims.set_verdict(claim.id, ClaimVerdict(validity=validity, adjudicated_by="user"))
+
+    judged = client.get(url).json()
+    assert judged["hit_rate"] == {
+        "judged": 2,
+        "real_defect": 1,
+        "works_as_designed": 0,
+        "judgment_call": 1,
+        "out_of_scope": 0,
+        "rate": 0.5,
+    }
+    assert [(v["version"], v["judged"], v["rate"]) for v in judged["version_hit_rates"]] == [
+        (1, 2, 0.5)
+    ]
+    # The list, the panel and an edit carry it too; the edit's new version has none yet
+    listed = {a["id"]: a for a in client.get("/api/advocates").json()["items"]}
+    assert listed[world.ontologist.id]["hit_rate"] == judged["hit_rate"]
+    edited = client.patch(url, json={"perspective": "Cares about names."}).json()
+    assert edited["version"] == 2 and edited["hit_rate"] == judged["hit_rate"]
+    assert [v["version"] for v in edited["version_hit_rates"]] == [1]
 
 
 def test_a_stated_bar_is_given_edited_and_cleared(client, world):

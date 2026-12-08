@@ -41,19 +41,21 @@ from adapters.persistence.sqlite.advocate_repo import (
     SQLiteAdvocateRepository,
 )
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
+from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
 from adapters.persistence.sqlite.connection import create_local_db_engine
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
 from adapters.persistence.sqlite.transaction import SharedSessionFactory, SqliteTransactionScope
 from domain.advocacy.opinions import AdvocateOpinion, AssessedOpinion, OpinionService
-from domain.advocacy.opinions import StaleReason
+from domain.advocacy.opinions import StaleReason, Stance
 from domain.advocacy.services import AdvocateService
 from domain.chat.services import SYSTEM_PROMPT
 from domain.interchange.bundle import BundleExporter
 from domain.ontology.services import OntologyService
 from domain.pipelines.entities import AdvocateReviewRun, PipelineRunStatus, PipelineType
 from domain.pipelines.requested_via import RequestedVia
+from domain.versioning.claims import Claim, ClaimVerdict, NoteSource, Validity
 from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import OperationDraft, ProposalSource
 from domain.versioning.proposals import OperationKind as K
@@ -113,6 +115,7 @@ class World:
             RevertService(change_repo=changes, ontology_repo=repo, transaction_scope=scope),
             transaction_scope=scope,
         )
+        self.claims = SQLiteClaimRepository(shared)
         advocate_repo = SQLiteAdvocateRepository(shared)
         self.advocates = AdvocateService(advocate_repo, repo, scope)
         self.opinions = OpinionService(
@@ -154,6 +157,20 @@ class World:
         return self.opinions.record(
             self.proposal.id, advocate.id, "run-1", stance, "Because.", seq=seq
         )
+
+    def judge(self, opinion, validity):
+        """A claim split from the advocate's opinion, which a person judges."""
+        advocate = self.advocates.get(opinion.advocate_id)
+        claim = Claim(
+            taxonomy_id=self.taxonomy.id,
+            key=f"opinion:{opinion.id}#1",
+            text="A concern.",
+            note_ref=f"opinion:{opinion.id}",
+            note_source=NoteSource.AGENT,
+            note_agent=f"{advocate.name} v{opinion.advocate_version}",
+        )
+        self.claims.upsert([claim])
+        self.claims.set_verdict(claim.id, ClaimVerdict(validity=validity, adjudicated_by="user"))
 
     def tools(self, requested_via=RequestedVia.MCP):
         tools = [
@@ -203,6 +220,35 @@ async def test_list_advocates_shows_a_stated_bar_only_when_set(world):
     by_name = {a["name"]: a for a in payload["advocates"]}
     assert by_name["Newcomer"]["stated_bar"] == "Oppose an undefined term."
     assert "stated_bar" not in by_name["Senior Ontologist"]
+
+
+async def test_list_advocates_gives_each_advocates_hit_rate_per_persona_version(world):
+    payload, _ = await call(world, "list_advocates")
+    nothing = {a["name"]: a for a in payload["advocates"]}["Senior Ontologist"]
+    assert nothing["hit_rate"] == {
+        "judged": 0,
+        "real_defect": 0,
+        "works_as_designed": 0,
+        "judgment_call": 0,
+        "out_of_scope": 0,
+        "rate": None,
+    }
+    assert "version_hit_rates" not in nothing
+
+    world.judge(world.give(world.ontologist, Stance.OPPOSE, seq=1), Validity.REAL_DEFECT)
+    world.judge(world.give(world.ontologist, Stance.CONCERN, seq=2), Validity.WORKS_AS_DESIGNED)
+    world.advocates.update(world.ontologist.id, perspective="Cares about definitions.")
+    world.judge(world.give(world.ontologist, Stance.OPPOSE, seq=1), Validity.REAL_DEFECT)
+
+    payload, _ = await call(world, "list_advocates")
+    ontologist = {a["name"]: a for a in payload["advocates"]}["Senior Ontologist"]
+    assert ontologist["hit_rate"]["judged"] == 3
+    assert ontologist["hit_rate"]["real_defect"] == 2
+    assert ontologist["hit_rate"]["rate"] == pytest.approx(2 / 3)
+    first, second = ontologist["version_hit_rates"]
+    assert (first["version"], first["judged"], first["rate"]) == (1, 2, 0.5)
+    assert (second["version"], second["judged"], second["rate"]) == (2, 1, 1.0)
+    assert second["works_as_designed"] == 0
 
 
 async def test_list_advocates_gives_a_taxonomys_panel(world):

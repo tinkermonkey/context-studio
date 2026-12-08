@@ -1068,10 +1068,15 @@ testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims:
   type: testcasesketch
   layer_id: testing
   name: Hit rate counts an advocate version's judged claims
-  description: "#2025: two persona versions with judged claims; list_advocates and the advocate read give each version's counts by validity and the number judged; unjudged claims don't count."
+  description: "#2025: an advocate's agent claims judged under two persona versions: counts by validity and the judged number per version and overall; a re-judged claim counts once, a cleared verdict and unjudged claims don't count."
   attributes:
-    status: draft
+    status: automated
     implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/pipelines/test_advocate_concerns_become_claims.py
+        symbol: test_hit_rate_counts_an_advocate_versions_judged_claims_by_current_verdict
   metadata:
     created_at: 2026-12-05T13:11:08.314Z
     updated_at: 2026-12-05T13:11:08.314Z

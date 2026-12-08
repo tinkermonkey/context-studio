@@ -1371,9 +1371,23 @@ data-model.objectschema.advocate-hit-rate:
   type: objectschema
   layer_id: data-model
   name: Advocate Hit Rate
-  description: "#2025: {advocate_id, advocate_version (None for the advocate's total), judged, by validity: real_defect, works_as_designed, judgment_call, out_of_scope} from the verdicts on its claims."
+  description: "#2025: HitRate, a frozen dataclass of judged-claim counts by verdict validity (real_defect, works_as_designed, judgment_call, out_of_scope); judged is their sum and rate is real_defect / judged, None until one is judged. Given per advocate version, summed for the advocate."
   attributes:
     type: object
+    properties:
+      real_defect:
+        type: integer
+      works_as_designed:
+        type: integer
+      judgment_call:
+        type: integer
+      out_of_scope:
+        type: integer
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/advocacy/entities.py
+        symbol: HitRate
   metadata:
     created_at: 2026-12-05T13:11:08.311Z
     updated_at: 2026-12-05T13:11:08.311Z

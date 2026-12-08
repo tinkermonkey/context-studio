@@ -1259,14 +1259,14 @@ POST /api/sources. Refreshes sources and datasets after it: the first source of 
 
 **Type**: `dataconfig`
 
-#2025: an advocate's hit rate per persona version, from the advocate read.
+#2025: an advocate's hit rate over all versions and per persona version, read with the advocate (hit_rate, version_hit_rates) by useAdvocates.
 
 #### Attributes
 
-| Name   | Value             |
-| ------ | ----------------- |
-| source | api               |
-| target | advocate.hit_rate |
+| Name   | Value                                         |
+| ------ | --------------------------------------------- |
+| source | api                                           |
+| target | advocate.hit_rate, advocate.version_hit_rates |
 
 #### Relationships
 
@@ -8074,4 +8074,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-08T01:12:38.502Z | Model Version: 0.1.0
+Generated: 2026-12-08T02:40:50.259Z | Model Version: 0.1.0

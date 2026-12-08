@@ -11881,6 +11881,18 @@
             "type": "string",
             "format": "date-time",
             "title": "Updated At"
+          },
+          "hit_rate": {
+            "$ref": "#/components/schemas/HitRateResponse",
+            "description": "Of the claims its oppose and concern opinions became that a person has judged, the share that were real defects, over all its versions"
+          },
+          "version_hit_rates": {
+            "items": {
+              "$ref": "#/components/schemas/VersionHitRateResponse"
+            },
+            "type": "array",
+            "title": "Version Hit Rates",
+            "description": "The same per persona version, oldest first; versions with no judged claim are left out"
           }
         },
         "type": "object",
@@ -11893,7 +11905,9 @@
           "digest",
           "retired",
           "created_at",
-          "updated_at"
+          "updated_at",
+          "hit_rate",
+          "version_hit_rates"
         ],
         "title": "AdvocateResponse",
         "description": "An advocate, with the version and digest of its persona."
@@ -18228,6 +18242,53 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "HitRateResponse": {
+        "properties": {
+          "judged": {
+            "type": "integer",
+            "title": "Judged",
+            "description": "Judged claims behind the rate, by current verdict"
+          },
+          "real_defect": {
+            "type": "integer",
+            "title": "Real Defect"
+          },
+          "works_as_designed": {
+            "type": "integer",
+            "title": "Works As Designed"
+          },
+          "judgment_call": {
+            "type": "integer",
+            "title": "Judgment Call"
+          },
+          "out_of_scope": {
+            "type": "integer",
+            "title": "Out Of Scope"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate",
+            "description": "real_defect / judged, 0 to 1; null until a claim is judged"
+          }
+        },
+        "type": "object",
+        "required": [
+          "judged",
+          "real_defect",
+          "works_as_designed",
+          "judgment_call",
+          "out_of_scope"
+        ],
+        "title": "HitRateResponse",
+        "description": "How an advocate's judged claims came out (see domain.advocacy.entities.HitRate)."
       },
       "ImplementationResponse": {
         "properties": {
@@ -28095,6 +28156,58 @@
         ],
         "title": "Verdict",
         "description": "A reviewer's decision on a pair: keep it (the copies agree, or the only\none is right), take A's class or B's, or neither is an element."
+      },
+      "VersionHitRateResponse": {
+        "properties": {
+          "judged": {
+            "type": "integer",
+            "title": "Judged",
+            "description": "Judged claims behind the rate, by current verdict"
+          },
+          "real_defect": {
+            "type": "integer",
+            "title": "Real Defect"
+          },
+          "works_as_designed": {
+            "type": "integer",
+            "title": "Works As Designed"
+          },
+          "judgment_call": {
+            "type": "integer",
+            "title": "Judgment Call"
+          },
+          "out_of_scope": {
+            "type": "integer",
+            "title": "Out Of Scope"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate",
+            "description": "real_defect / judged, 0 to 1; null until a claim is judged"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "judged",
+          "real_defect",
+          "works_as_designed",
+          "judgment_call",
+          "out_of_scope",
+          "version"
+        ],
+        "title": "VersionHitRateResponse",
+        "description": "The hit rate of one persona version."
       },
       "VersioningChangeEventResponse": {
         "properties": {

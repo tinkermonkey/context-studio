@@ -877,10 +877,15 @@ product.feature.advocate-hit-rate:
   type: feature
   layer_id: product
   name: Advocate hit rate
-  description: "#2025: per advocate and per persona version, of its judged claims how many were real defects, works as designed, judgment calls or out of scope, with the number of judged claims behind it; shown on the Advocates page and in list_advocates."
+  description: "#2025: each advocate shows its hit rate (real defects over the claims from its opinions that a person judged), overall and per persona version, with the judged claims behind it by verdict; on the Advocates page (table column and inspector) and in list_advocates and the advocates API."
   attributes:
-    status: planned
+    status: delivered
     priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/advocates/AdvocateInspector.tsx
+        symbol: AdvocateInspector
   metadata:
     created_at: 2026-12-05T13:11:13.830Z
     updated_at: 2026-12-05T13:11:13.830Z

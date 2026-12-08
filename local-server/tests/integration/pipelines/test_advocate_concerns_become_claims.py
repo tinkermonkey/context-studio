@@ -29,7 +29,13 @@ from domain.pipelines.registry import (
     PipelineConfigurationRegistry,
     PipelineImplementationRegistry,
 )
-from domain.versioning.claims import ClaimFilter, ClaimState, NoteSource, Validity
+from domain.versioning.claims import (
+    ClaimFilter,
+    ClaimState,
+    ClaimVerdict,
+    NoteSource,
+    Validity,
+)
 from domain.versioning.proposals import OperationDraft
 from domain.versioning.proposals import OperationKind as K
 from domain.versioning.proposals import OperationType as T
@@ -263,3 +269,35 @@ def test_a_run_that_cannot_take_opinions_into_claims_is_refused(world):
     with pytest.raises(PipelineInputError, match="claims must be split or triage"):
         state.input_data["claims"] = "all"
         asyncio.run(world.orchestrator(PersonaLLM({})).execute(state))
+
+
+def test_hit_rate_counts_an_advocate_versions_judged_claims_by_current_verdict(world):
+    ask(world, ClaimsLLM({"Senior Ontologist": ANSWER}), claims="split")
+    claims = sorted(agent_claims(world), key=lambda c: c.key)
+    assert len(claims) == 4
+    assert world.advocates.hit_rates() == {}  # nothing judged: no rate to show
+
+    def judge(claim, validity):
+        world.claims.set_verdict(claim.id, ClaimVerdict(validity=validity, adjudicated_by="user"))
+
+    judge(claims[0], Validity.WORKS_AS_DESIGNED)
+    judge(claims[1], Validity.REAL_DEFECT)
+    judge(claims[2], Validity.JUDGMENT_CALL)
+    # The fourth stays unjudged; the first is judged again and counts once, as its latest
+    judge(claims[0], Validity.REAL_DEFECT)
+
+    rates = world.advocates.hit_rates()
+    assert set(rates) == {world.ontologist.id}
+    version_one = rates[world.ontologist.id][1]
+    assert (version_one.real_defect, version_one.judgment_call, version_one.judged) == (2, 1, 3)
+    assert version_one.works_as_designed == version_one.out_of_scope == 0
+    assert version_one.rate == pytest.approx(2 / 3)
+
+    # A cleared verdict is no longer judged
+    world.claims.clear_verdict(claims[2].id, "user")
+    cleared = world.advocates.hit_rates()[world.ontologist.id][1]
+    assert (cleared.judged, cleared.judgment_call) == (2, 0)
+
+    # A new persona version starts with none; the old version keeps its claims
+    world.advocates.update(world.ontologist.id, perspective="Cares about definitions.")
+    assert set(world.advocates.hit_rates()[world.ontologist.id]) == {1}
