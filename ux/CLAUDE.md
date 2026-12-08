@@ -49,6 +49,7 @@ Claude Code loads this file when you work in `ux/`. The repo-wide rules are in t
 
 - Write clean, readable, and maintainable code
 - When API signatures change, run `npm run generate-types` to regenerate API types, then update hooks and services
+- `src/routeTree.gen.ts` is generated: never edit it by hand. The Vite plugin rewrites it on `npm run dev` and `npm run build`; after adding, renaming or removing a file in `src/routes/`, run `npm run generate-routes` to rewrite it without a build. `@tanstack/router-cli` is pinned to the release that uses the same `@tanstack/router-generator` as `@tanstack/router-plugin`, so both write the same file; move them together
 - **UX design reference**: `ux/design/Context Studio.html` is the authoritative prototype — open in a browser and compare before implementing any page. The source is in `ux/design/cs/pages.jsx` (pages) and `ux/design/cs/app.jsx` (shell). Every JSX tag maps 1:1 to a `@tinkermonkey/heimdall-ui` import. Run `/context-studio-ux` for the full guide.
 
 ## CSS Architecture
