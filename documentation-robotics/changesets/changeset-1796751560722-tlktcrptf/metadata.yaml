@@ -1,0 +1,9 @@
+id: changeset-1796751560722-tlktcrptf
+name: possible-duplicate-flags
+description: "#2067: a pending individual create is flagged with what it may duplicate in its dataset as it is now (title, key, similarity), with where the match came from; the reviewer can use the existing one. Flags only, never decides."
+created: 2026-12-08T17:39:20.743Z
+status: committed
+baseSnapshot: v2:sha256:535c97d0b8852f90bb335e6802ba2137f7f652e103fedaa814ef3eeddf1f7c66
+origin:
+  kind: cli
+purpose: plan

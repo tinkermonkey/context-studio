@@ -271,3 +271,25 @@ ux.actioncomponent.accept-with-another-title:
     created_at: 2026-12-08T17:02:06.286Z
     updated_at: 2026-12-08T17:02:06.286Z
     version: 1
+ux.actioncomponent.use-possible-duplicate:
+  id: 5e5ec0e7-6056-4e69-994a-b460b3a01b47
+  path: ux.actioncomponent.use-possible-duplicate
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Use Possible Duplicate
+  description: "Possible duplicate callout in the review inspector, on an individual create awaiting a decision: each match found since the proposal was made, why it matched and the proposal that landed it, with Use this one, which applies the create as that individual through chosen_alternatives so its relationships follow it. A create that failed on an exact title clash offers the clashing one as Use the existing one (#2067)."
+  attributes:
+    type: button
+    label: Use this one
+    style: secondary
+    channel: web
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/PossibleDuplicates.tsx
+        symbol: PossibleDuplicates
+  metadata:
+    created_at: 2026-12-08T17:39:22.005Z
+    updated_at: 2026-12-08T17:39:22.005Z
+    version: 1
