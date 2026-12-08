@@ -18,10 +18,13 @@ reading and writing files is left to the scripts.
                       "external_references": [...]}],
       "classes": [{"identifier", "previous_identifiers": [...], "scheme", "parent",
                    "title", "description",
+                   "standard_reference", "evidence_signals": [...],
+                   "distinguish_from": [{"class", "when"}],
                    "derived", "constraints": {}, "external_references": [...],
                    "attributes": [{"identifier", "previous_identifiers": [...],
                                    "title", "datatype", "description",
-                                   "required", "allowed_values", "default"}]}],
+                                   "required", "allowed_values", "default",
+                                   "schema": {}}]}],
       "properties": [{"identifier", "previous_identifiers": [...], "title",
                       "description", "predicate",
                       "domain", "range", "derived",
@@ -107,6 +110,19 @@ identifiers match more than one entity or the same one, refuse the bundle; an
 old name the workspace no longer has may be reused by another entry. Context Studio doesn't keep previous
 identifiers, so an export lists none, and it names no revision. Bundles without
 them (v0 to v2) plan as before.
+
+A class's operational definition (#2030), optional keys of version 3 and not a
+new version: `standard_reference` (text, the standard the class follows),
+`evidence_signals` (a list of text, observable signals of an instance) and
+`distinguish_from` ([{"class": identifier, "when": text}], when to use another
+class of the taxonomy instead, named by identifier like every other bundle
+reference, a class this bundle creates included). An attribute (a class's or
+an edge attribute) may carry `schema`, an object holding the JSON Schema its
+datatype cannot (items, minimum, format), kept as metadata in the source's
+reference on the attribute and never checked. An entry with the key sets the
+field exactly (null, an empty list or object clears it); one without leaves it
+as it is, so a bundle from a client that does not know them changes none. An
+export lists each only when it is set.
 
 Mappings. A mapping belongs to its source taxonomy, so it travels in that
 taxonomy's bundle (a schema-only export carries it; so does a dataset's). It
@@ -253,6 +269,7 @@ from domain.ontology.ports import OntologyRepository
 from domain.ontology.value_objects import (
     ExternalReference,
     SourceRevision,
+    normalize_evidence_signals,
     validate_predicate_identifier,
 )
 from domain.versioning.proposals import OperationDraft, OperationKind, OperationType
@@ -726,6 +743,8 @@ class _Planner:
             "class",
             lambda prev: self._class_named(taxonomy_id, prev) if taxonomy_id else None,
         )
+        # distinguish_from names other classes, so it is planned once every class has an id
+        later: list[tuple[Class | None, dict[str, Any], str, bool]] = []
         for spec in _parents_first(specs):
             identifier = spec["identifier"]
             where = f"Class {identifier!r}"
@@ -760,11 +779,14 @@ class _Planner:
                             self._reference(identifier, spec.get("constraints")).to_dict(),
                             *(r.to_dict() for r in _listed(spec, self._source, where)),
                         ],
+                        **_definition_fields(spec, where),
                     },
                 )
                 if derived:
                     self._derived_ids.add(ids[identifier])
                 counts.record("created")
+                if spec.get("distinguish_from"):
+                    later.append((None, spec, ids[identifier], True))
                 self._plan_attributes(identifier, ids[identifier], {}, spec.get("attributes", []))
                 continue
             references = (
@@ -779,10 +801,16 @@ class _Planner:
             derived = _derived(spec, self._own_metadata(references), existing, where)
             if derived:
                 self._derived_ids.add(existing.id)
-            counts.record(
-                self._plan_class_update(existing, spec, scheme_id, parent_id, references, derived)
+            outcome = self._plan_class_update(
+                existing, spec, scheme_id, parent_id, references, derived
             )
             ids[identifier] = existing.id
+            if "distinguish_from" in spec:
+                later.append((existing, spec, existing.id, outcome == "unchanged"))
+                if outcome == "unchanged":
+                    outcome = ""  # counted below, once distinguish_from is compared
+            if outcome:
+                counts.record(outcome)
             current = {
                 a.identifier: a
                 for a in self._repo.list_attribute_definitions(class_id=existing.id, limit=None)
@@ -790,7 +818,47 @@ class _Planner:
             self._plan_attributes(
                 identifier, existing.id, current, spec.get("attributes", []), existing
             )
+        for existing, spec, class_id, uncounted in later:
+            self._plan_distinguish_from(existing, spec, class_id, ids, taxonomy_id, uncounted)
         return ids
+
+    def _plan_distinguish_from(
+        self,
+        existing: Class | None,
+        spec: dict[str, Any],
+        class_id: str,
+        ids: dict[str, str],
+        taxonomy_id: str | None,
+        uncounted: bool,
+    ) -> None:
+        """
+        A class's `distinguish_from` ([{"class": identifier, "when"}]), each class
+        resolved to its id, or "$ref" when the bundle creates it. A class this
+        bundle creates gets it in an update of the create (a proposal lets that
+        update set only this field, so two new classes can name each other).
+        """
+        where = f"Class {spec['identifier']!r}"
+        wanted = _distinguish_from(spec, where)
+        entries = []
+        for entry in wanted:
+            name = entry["class"]
+            if name == spec["identifier"]:
+                raise BundleError(f"{where} can't distinguish itself from itself")
+            if name in ids:
+                other = ids[name]
+            else:
+                found = self._class_named(taxonomy_id, name) if taxonomy_id else None
+                if found is None:
+                    raise BundleError(f"{where} distinguish_from names unknown class {name!r}")
+                other = found.id
+            entries.append({"class_id": other, "when": entry["when"]})
+        if existing is not None:
+            changed = entries != existing.distinguish_from
+            if uncounted:
+                self.plan.kind("class").record("updated" if changed else "unchanged")
+            if not changed:
+                return
+        self._update(K.CLASS, class_id, {"distinguish_from": entries})
 
     def _plan_class_update(
         self,
@@ -807,6 +875,7 @@ class _Planner:
                 "title": (existing.title, spec["title"]),
                 "description": (_text(existing.description), _text(spec.get("description"))),
                 "derived": (existing.derived, derived),
+                **_definition_changes(existing, spec, f"Class {spec['identifier']!r}"),
             }
         )
         if existing.external_references != references:
@@ -877,11 +946,20 @@ class _Planner:
             if not self._v1 and "default" not in spec:
                 # v0 has no `default`: a default set in Context Studio is kept.
                 del wanted["default_value"]
+            where = f"Attribute {class_key}/{spec['identifier']}"
             if existing is None:
+                references = self._schema_references(
+                    [], f"{class_key}.{spec['identifier']}", spec, where
+                )
                 self._create(
                     K.ATTRIBUTE,
                     _ref("attribute", f"{class_key}/{spec['identifier']}"),
-                    {owner_field: class_id, "identifier": spec["identifier"], **wanted},
+                    {
+                        owner_field: class_id,
+                        "identifier": spec["identifier"],
+                        **wanted,
+                        "external_references": [r.to_dict() for r in references] or None,
+                    },
                 )
                 counts.record("created")
                 continue
@@ -900,6 +978,11 @@ class _Planner:
                 # Same value, however the stored text spells it ("1.50", 1.5).
                 wanted["default_value"] = existing.default_value
             changed = {name: value for name, value in wanted.items() if have[name] != value}
+            references = self._schema_references(
+                list(existing.external_references), f"{class_key}.{spec['identifier']}", spec, where
+            )
+            if references != existing.external_references:
+                changed["external_references"] = [r.to_dict() for r in references]
             if "identifier" in changed and edge:
                 self._edge_renames.setdefault(class_id, {})[existing.identifier] = spec[
                     "identifier"
@@ -919,6 +1002,29 @@ class _Planner:
             elif changed:
                 self._update(K.ATTRIBUTE, existing.id, changed)
             counts.record("updated" if changed else "unchanged")
+
+    def _schema_references(
+        self, references: list[ExternalReference], key: str, spec: dict[str, Any], where: str
+    ) -> list[ExternalReference]:
+        """
+        The attribute's references with its `schema` (the JSON Schema a datatype
+        can't hold: items, minimum, format) set in this source's reference
+        metadata; an entry without the key keeps what the attribute has, and a
+        null or empty schema clears it.
+        """
+        if "schema" not in spec:
+            return references
+        schema = spec["schema"]
+        if schema is not None and not isinstance(schema, dict):
+            raise BundleError(f"{where}: schema must be an object or null")
+        metadata = {k: v for k, v in self._own_metadata(references).items() if k != "schema"}
+        if schema:
+            metadata["schema"] = schema
+        own = next((r for r in references if r.source == self._source), None)
+        if own is None:
+            return [*references, self._reference(key, metadata)] if metadata else references
+        wanted = self._reference(own.identifier, metadata)
+        return [wanted if r is own else r for r in references]
 
     def _widens(self, name: str, existing: AttributeDefinition, changed: dict[str, Any]) -> bool:
         """
@@ -1630,6 +1736,69 @@ def _revision(bundle: dict[str, Any]) -> SourceRevision | None:
         raise BundleError(f"revision: {exc}") from None
 
 
+def _evidence_signals(spec: dict[str, Any], where: str) -> list[str]:
+    try:
+        return normalize_evidence_signals(spec["evidence_signals"])
+    except ValueError as error:
+        raise BundleError(f"{where}: {error}") from error
+
+
+def _standard_reference(spec: dict[str, Any], where: str) -> str:
+    value = spec["standard_reference"]
+    if value is not None and not isinstance(value, str):
+        raise BundleError(f"{where}: standard_reference must be text or null")
+    return _text(value).strip()
+
+
+def _distinguish_from(spec: dict[str, Any], where: str) -> list[dict[str, str]]:
+    """A class's `distinguish_from` entries, [{"class": identifier, "when"}], checked."""
+    entries = spec["distinguish_from"]
+    if not isinstance(entries, list):
+        raise BundleError(f"{where}: distinguish_from must be a list of {{class, when}}")
+    checked: list[dict[str, str]] = []
+    for entry in entries:
+        if not isinstance(entry, dict) or set(entry) - {"class", "when"}:
+            raise BundleError(f"{where}: each distinguish_from entry is {{class, when}}")
+        name, when = entry.get("class"), entry.get("when")
+        if not isinstance(name, str) or not name.strip():
+            raise BundleError(f"{where}: a distinguish_from entry needs a class")
+        if not isinstance(when, str) or not when.strip():
+            raise BundleError(f"{where}: the distinguish_from entry for {name!r} needs a when")
+        if any(c["class"] == name.strip() for c in checked):
+            raise BundleError(f"{where}: distinguish_from names {name!r} twice")
+        checked.append({"class": name.strip(), "when": when.strip()})
+    return checked
+
+
+def _definition_fields(spec: dict[str, Any], where: str) -> dict[str, Any]:
+    """
+    The class operational definition a bundle class carries, other than
+    distinguish_from (planned once every class has an id): `evidence_signals`
+    and `standard_reference`, each only when the entry has the key.
+    """
+    fields: dict[str, Any] = {}
+    if "evidence_signals" in spec:
+        fields["evidence_signals"] = _evidence_signals(spec, where) or None
+    if "standard_reference" in spec:
+        fields["standard_reference"] = _standard_reference(spec, where) or None
+    return fields
+
+
+def _definition_changes(
+    existing: Class, spec: dict[str, Any], where: str
+) -> dict[str, tuple[Any, Any]]:
+    """(have, want) pairs for the definition fields the entry has."""
+    pairs: dict[str, tuple[Any, Any]] = {}
+    if "evidence_signals" in spec:
+        pairs["evidence_signals"] = (existing.evidence_signals, _evidence_signals(spec, where))
+    if "standard_reference" in spec:
+        pairs["standard_reference"] = (
+            _text(existing.standard_reference),
+            _standard_reference(spec, where),
+        )
+    return pairs
+
+
 def _changed(pairs: dict[str, tuple[Any, Any]]) -> dict[str, Any]:
     """The fields whose (have, want) differ, with the wanted value ("" becomes None: clear it)."""
     return {
@@ -1803,12 +1972,23 @@ class BundleExporter:
         }
         if cls.parent_class_id:
             spec["parent"] = class_keys[cls.parent_class_id]
+        if cls.standard_reference:
+            spec["standard_reference"] = cls.standard_reference
+        if cls.evidence_signals:
+            spec["evidence_signals"] = list(cls.evidence_signals)
+        distinguish = [
+            {"class": class_keys[e["class_id"]], "when": e["when"]}
+            for e in cls.distinguish_from
+            if e["class_id"] in class_keys
+        ]
+        if distinguish:
+            spec["distinguish_from"] = distinguish
         _add_other_references(spec, cls, source)
         attributes = _attribute_order(
             self._repo.list_attribute_definitions(class_id=cls.id, limit=None)
         )
         if attributes:
-            spec["attributes"] = [_attribute(a) for a in attributes]
+            spec["attributes"] = [_attribute(a, source) for a in attributes]
         return spec
 
     def _properties(self, source: str, class_keys: dict[str, str]) -> list[PropertyDefinition]:
@@ -1928,7 +2108,7 @@ def _metadata(entity: Any, source: str) -> dict[str, Any]:
     return dict(reference.metadata) if reference and reference.metadata else {}
 
 
-def _attribute(attribute: AttributeDefinition) -> dict[str, Any]:
+def _attribute(attribute: AttributeDefinition, source: str) -> dict[str, Any]:
     spec: dict[str, Any] = {
         "identifier": attribute.identifier,
         "title": attribute.title,
@@ -1942,6 +2122,9 @@ def _attribute(attribute: AttributeDefinition) -> dict[str, Any]:
     if attribute.default_value is not None:
         # Typed JSON (a number, true or false) where the stored text reads as one.
         spec["default"] = edge_default(attribute)
+    schema = _metadata(attribute, source).get("schema")
+    if schema:
+        spec["schema"] = schema
     return spec
 
 
@@ -2032,7 +2215,7 @@ def _property(
         "constraints": _constraints(prop, source),
     }
     if edge_attributes:
-        spec["attributes"] = [_attribute(a) for a in _attribute_order(edge_attributes)]
+        spec["attributes"] = [_attribute(a, source) for a in _attribute_order(edge_attributes)]
     return _add_other_references(spec, prop, source)
 
 
