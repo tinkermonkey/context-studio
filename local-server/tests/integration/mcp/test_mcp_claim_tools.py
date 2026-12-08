@@ -65,6 +65,45 @@ async def test_a_client_submits_claims_and_lists_them(dr_workspace, claim_tools)
         assert payload["claims"][0]["note_source"] == "maintainer"
 
 
+async def test_an_agent_submits_its_own_observation_apart_from_peoples(dr_workspace, claim_tools):
+    async with mcp_client(dr_workspace, write_tools=claim_tools) as client:
+        init = await result_of(client, "initialize", INITIALIZE)
+        assert "note_source agent and note_agent your client's name" in init["instructions"]
+
+        def claim(key, **fields):
+            return {"key": key, "text": "operation overlaps endpoint", "note_ref": "n", **fields}
+
+        for claims, message in (
+            ([claim("n#1", note_source="agent")], "names the agent"),
+            ([claim("n#1", note_source="reviewer", note_agent="Claude Code")], "only an agent's"),
+        ):
+            result, text = await call(
+                client, "submit_claims", {"taxonomy_id": TAXONOMY_ID, "claims": claims}
+            )
+            assert result["isError"] is True and message in text, text
+
+        result, _ = await call(
+            client,
+            "submit_claims",
+            {
+                "taxonomy_id": TAXONOMY_ID,
+                "claims": [
+                    claim("a#1", note_ref="a", note_source="agent", note_agent="Claude Code"),
+                    claim("n#1", note_source="reviewer"),
+                ],
+            },
+        )
+        assert result["isError"] is False
+
+        _, text = await call(
+            client, "list_claims", {"taxonomy_id": TAXONOMY_ID, "note_source": "agent"}
+        )
+        payload = json.loads(text.split(SPLIT)[0])
+        assert [(c["key"], c["note_agent"]) for c in payload["claims"]] == [("a#1", "Claude Code")]
+        _, text = await call(client, "list_claims", {"taxonomy_id": TAXONOMY_ID})
+        assert json.loads(text.split(SPLIT)[0])["total"] == 2
+
+
 async def test_bad_claims_are_reported_as_errors(dr_workspace, claim_tools):
     async with mcp_client(dr_workspace, write_tools=claim_tools) as client:
         for arguments, message in (

@@ -93,7 +93,13 @@ class ClaimInput(BaseModel):
     key: str = Field(..., min_length=1, max_length=255, description='"<note_ref>#<n>"')
     text: str = Field(..., min_length=1, description="The claim, in a sentence or two")
     note_ref: str = Field(..., min_length=1, max_length=255, description="The note it came from")
-    note_source: NoteSource = Field(..., description="maintainer or reviewer")
+    note_source: NoteSource = Field(..., description="maintainer, reviewer or agent")
+    note_agent: Optional[str] = Field(
+        default=None,
+        max_length=255,
+        description="The agent that wrote the note (an advocate and its persona version, or a "
+        "client such as Claude Code); required when note_source is agent, and only then",
+    )
     note_text: Optional[str] = Field(default=None, description="The note's full text")
     subject_id: Optional[str] = Field(default=None, description="The entity the note was about")
     category_hint: Optional[str] = Field(default=None, max_length=100)
@@ -191,6 +197,14 @@ class ClaimResponse(ClaimInput):
         description='Who made the decision whose reason the claim was split from ("user" when '
         "a person did, so they may agree with it); null for any other note",
     )
+    note_advocate_id: Optional[str] = Field(
+        default=None,
+        description="The advocate whose opinion the claim's note is; null for any other note",
+    )
+    note_advocate_version: Optional[int] = Field(
+        default=None,
+        description="The persona version of that advocate the opinion was given under",
+    )
     triage: Optional[ClaimTriageSchema] = None
     verdict: Optional[ClaimVerdictSchema] = None
     created_at: datetime
@@ -205,6 +219,7 @@ class ClaimResponse(ClaimInput):
             text=claim.text,
             note_ref=claim.note_ref,
             note_source=claim.note_source,
+            note_agent=claim.note_agent,
             note_text=claim.note_text,
             subject_id=claim.subject_id,
             category_hint=claim.category_hint,
@@ -220,6 +235,8 @@ class ClaimResponse(ClaimInput):
             resolved_by_proposal_id=claim.resolved_by_proposal_id,
             note_proposal_id=claim.note_proposal_id,
             note_decided_by=claim.note_decided_by,
+            note_advocate_id=claim.note_advocate_id,
+            note_advocate_version=claim.note_advocate_version,
             triage=ClaimTriageSchema.from_domain(claim.triage) if claim.triage else None,
             verdict=ClaimVerdictSchema.from_domain(claim.verdict) if claim.verdict else None,
             created_at=claim.created_at,

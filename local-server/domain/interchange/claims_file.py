@@ -11,6 +11,7 @@ files is left to the scripts; this module works on the parsed lines.
     {"format": "context-studio-claims", "version": 1,
      "taxonomy": "<taxonomy identifier>", "source": "<who wrote the file>"}
     {"key", "note_ref", "note_source", "text",
+     "note_agent"? (the agent, required when note_source is "agent"),
      "note_text"?, "subject"?, "affected"?: [...], "category_hint"?,
      "proposed_change"?,
      "verdict"?: {"validity", "adjudicated_by", "category"?, "severity"?,
@@ -53,6 +54,7 @@ _CLAIM_FIELDS = {
     "key",
     "note_ref",
     "note_source",
+    "note_agent",
     "text",
     "note_text",
     "subject",
@@ -85,6 +87,7 @@ class ClaimLine:
     note_source: NoteSource
     text: str
     note_text: Optional[str] = None
+    note_agent: Optional[str] = None
     subject: Optional[str] = None
     affected: tuple[str, ...] = ()
     category_hint: Optional[str] = None
@@ -202,6 +205,7 @@ def _claim(taxonomy_id: str, line: ClaimLine, resolver: EntityRefResolver) -> Cl
         note_ref=line.note_ref,
         note_source=line.note_source,
         note_text=line.note_text,
+        note_agent=line.note_agent,
         subject_id=subject_id,
         category_hint=line.category_hint,
         affected_ids=affected,
@@ -243,6 +247,7 @@ def _claim_line(row: Mapping[str, Any], number: int) -> ClaimLine:
             note_source=NoteSource(required["note_source"]),
             text=_text(row, "text", number),
             note_text=_optional_text(row, "note_text", number),
+            note_agent=_optional_text(row, "note_agent", number),
             subject=_optional_text(row, "subject", number),
             affected=tuple(a.strip() for a in affected if a.strip()),
             category_hint=_optional_text(row, "category_hint", number),

@@ -9451,10 +9451,28 @@
                   "type": "null"
                 }
               ],
-              "description": "Only claims split from a note of this proposal: its operations' notes and its decisions' reasons",
+              "description": "Only claims split from a note of this proposal: its operations' notes, its decisions' reasons and its advocates' opinions",
               "title": "Proposal Id"
             },
-            "description": "Only claims split from a note of this proposal: its operations' notes and its decisions' reasons"
+            "description": "Only claims split from a note of this proposal: its operations' notes, its decisions' reasons and its advocates' opinions"
+          },
+          {
+            "name": "note_source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/NoteSource"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only claims from notes of this source (maintainer, reviewer, agent)",
+              "title": "Note Source"
+            },
+            "description": "Only claims from notes of this source (maintainer, reviewer, agent)"
           },
           {
             "name": "state",
@@ -9667,10 +9685,28 @@
                   "type": "null"
                 }
               ],
-              "description": "Only claims split from a note of this proposal: its operations' notes and its decisions' reasons",
+              "description": "Only claims split from a note of this proposal: its operations' notes, its decisions' reasons and its advocates' opinions",
               "title": "Proposal Id"
             },
-            "description": "Only claims split from a note of this proposal: its operations' notes and its decisions' reasons"
+            "description": "Only claims split from a note of this proposal: its operations' notes, its decisions' reasons and its advocates' opinions"
+          },
+          {
+            "name": "note_source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/NoteSource"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only claims from notes of this source (maintainer, reviewer, agent)",
+              "title": "Note Source"
+            },
+            "description": "Only claims from notes of this source (maintainer, reviewer, agent)"
           },
           {
             "name": "state",
@@ -12339,6 +12375,22 @@
               }
             ],
             "title": "Seqs"
+          },
+          "claims": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "split",
+                  "triage"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claims",
+            "description": "End the run by taking the opinions into claims: split runs notes_to_claims on the proposal (each oppose and concern opinion becomes claims of an agent's note), triage also runs claim_triage on its untriaged claims. A step that fails is a warning and the opinions stand"
           }
         },
         "type": "object",
@@ -14118,7 +14170,20 @@
           },
           "note_source": {
             "$ref": "#/components/schemas/NoteSource",
-            "description": "maintainer or reviewer"
+            "description": "maintainer, reviewer or agent"
+          },
+          "note_agent": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Agent",
+            "description": "The agent that wrote the note (an advocate and its persona version, or a client such as Claude Code); required when note_source is agent, and only then"
           },
           "note_text": {
             "anyOf": [
@@ -14261,7 +14326,20 @@
           },
           "note_source": {
             "$ref": "#/components/schemas/NoteSource",
-            "description": "maintainer or reviewer"
+            "description": "maintainer, reviewer or agent"
+          },
+          "note_agent": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Agent",
+            "description": "The agent that wrote the note (an advocate and its persona version, or a client such as Claude Code); required when note_source is agent, and only then"
           },
           "note_text": {
             "anyOf": [
@@ -14438,6 +14516,30 @@
             ],
             "title": "Note Decided By",
             "description": "Who made the decision whose reason the claim was split from (\"user\" when a person did, so they may agree with it); null for any other note"
+          },
+          "note_advocate_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Advocate Id",
+            "description": "The advocate whose opinion the claim's note is; null for any other note"
+          },
+          "note_advocate_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Advocate Version",
+            "description": "The persona version of that advocate the opinion was given under"
           },
           "triage": {
             "anyOf": [
@@ -21117,10 +21219,11 @@
         "type": "string",
         "enum": [
           "maintainer",
-          "reviewer"
+          "reviewer",
+          "agent"
         ],
         "title": "NoteSource",
-        "description": "Whose note a claim came from."
+        "description": "Whose note a claim came from: a maintainer's or a reviewer's (people), or an\nagent's (an advocate's concern or a client's own observation), kept apart\nfrom the people's in gold and measures."
       },
       "OperationCountResponse": {
         "properties": {

@@ -205,7 +205,10 @@ class AskAdvocatesTool(ToolBase):
         " ones may not). Each advocate gives an opinion per operation (support, concern,"
         " oppose or no view, with a rationale and maybe a suggested change) and may give"
         " one on the whole proposal. Asking changes nothing in the proposal or the"
-        " taxonomy, so it is allowed on any taxonomy, a mirrored one too. " + OPINIONS_ARE_ADVICE
+        " taxonomy, so it is allowed on any taxonomy, a mirrored one too. Pass claims split"
+        " to end the run by taking the advocates' oppose and concern opinions into claims"
+        " (an agent's notes, their advocate and persona version named), or triage to triage"
+        " them too. " + OPINIONS_ARE_ADVICE
     )
     input_schema = {
         "type": "object",
@@ -220,6 +223,14 @@ class AskAdvocatesTool(ToolBase):
                 "type": "array",
                 "items": {"type": "integer"},
                 "description": "Operations to ask about; the pending ones when omitted",
+            },
+            "claims": {
+                "type": "string",
+                "enum": ["split", "triage"],
+                "description": (
+                    "End the run by splitting the opinions into claims, or also"
+                    " triaging them; no claims when omitted"
+                ),
             },
         },
         "required": ["proposal_id"],
@@ -260,6 +271,11 @@ class AskAdvocatesTool(ToolBase):
             input_data["advocate_ids"] = advocate_ids
         if seqs is not None:
             input_data["seqs"] = seqs
+        claims = optional_str(args, "claims")
+        if claims is not None:
+            if claims not in ("split", "triage"):
+                raise ToolArgumentError("'claims' must be split or triage")
+            input_data["claims"] = claims
         try:
             run = self._executor.submit(
                 PipelineType.ADVOCATE_REVIEW,

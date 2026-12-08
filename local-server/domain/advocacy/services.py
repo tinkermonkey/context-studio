@@ -12,7 +12,7 @@ from contextlib import nullcontext
 from typing import TYPE_CHECKING
 from uuid import uuid4
 
-from domain.advocacy.entities import Advocate
+from domain.advocacy.entities import Advocate, AdvocateVersion
 from domain.advocacy.exceptions import (
     AdvocateNotFoundError,
     AdvocateRetiredError,
@@ -52,6 +52,10 @@ class AdvocateService:
 
     def get(self, advocate_id: str) -> Advocate | None:
         return self._advocates.get(advocate_id)
+
+    def get_version(self, advocate_id: str, version: int) -> AdvocateVersion | None:
+        """The persona as it was at that version, if the advocate had one."""
+        return self._advocates.get_version(advocate_id, version)
 
     def list_advocates(self, include_retired: bool = False) -> list[Advocate]:
         """Advocates by name; retired ones only when asked."""

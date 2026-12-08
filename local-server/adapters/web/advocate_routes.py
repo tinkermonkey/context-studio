@@ -306,6 +306,8 @@ async def ask_advocates(
         input_data["advocate_ids"] = list(dict.fromkeys(asked.advocate_ids))
     if asked.seqs is not None:
         input_data["seqs"] = list(dict.fromkeys(asked.seqs))
+    if asked.claims is not None:
+        input_data["claims"] = asked.claims
     try:
         run = await run_sync_in_executor(
             executor.submit, PipelineType.ADVOCATE_REVIEW, None, None, input_data

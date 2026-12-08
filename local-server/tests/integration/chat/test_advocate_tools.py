@@ -250,6 +250,15 @@ async def test_ask_advocates_passes_the_advocates_and_seqs_named(world):
     assert payload["advocates"] == [{"id": world.newcomer.id, "name": "Newcomer"}]
 
 
+async def test_ask_advocates_can_end_the_run_with_claims(world):
+    await call(world, "ask_advocates", proposal_id=world.proposal.id, claims="split")
+    assert world.executor.submitted[0][3]["claims"] == "split"
+    payload, _ = await call(
+        world, "ask_advocates", ok=False, proposal_id=world.proposal.id, claims="all"
+    )
+    assert "'claims' must be split or triage" in payload["error"]
+
+
 async def test_ask_advocates_is_allowed_on_a_mirrored_taxonomy_from_the_chat(world):
     world.ontology.set_taxonomy_mirrored(world.taxonomy.id, True)
     tool = world.tools(RequestedVia.CHAT)["ask_advocates"]
