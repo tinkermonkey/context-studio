@@ -75,10 +75,16 @@ class ProposedOperationRequest(BaseModel):
     """One operation as proposed."""
 
     seq: int = Field(..., description="Position in the proposal; operations apply in this order")
-    op: OperationType = Field(..., description="create, update, move or delete")
+    op: OperationType = Field(
+        ...,
+        description="create, update, move, delete, or merge (individuals only: fold the "
+        "individuals in fields.merged_ids into the target)",
+    )
     kind: OperationKind = Field(..., description="The kind of entity targeted")
     target_id: Optional[str] = Field(
-        default=None, description="The existing entity (update, move, delete); omit for a create"
+        default=None,
+        description="The existing entity (update, move, delete); for a merge, the individual "
+        "that survives; omit for a create",
     )
     ref: Optional[str] = Field(
         default=None,
@@ -88,7 +94,8 @@ class ProposedOperationRequest(BaseModel):
     fields: dict[str, Any] = Field(
         default_factory=dict,
         description="For a create, every field; for an update, only the changed ones; "
-        "for a move, the new parent, scheme or taxonomy. An update may give description, "
+        "for a move, the new parent, scheme or taxonomy; for a merge, only merged_ids (a list "
+        "of existing individual ids of the target's dataset). An update may give description, "
         'vision or standard_reference as anchored edits instead of a whole value: {"edits": [{"after": anchor, '
         '"insert": text} | {"replace": anchor, "with": text} | {"delete": anchor}, ...]}, '
         "applied in order; each anchor must appear exactly once in the current text. An "

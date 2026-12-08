@@ -2657,7 +2657,7 @@
           "ontology"
         ],
         "summary": "Update Individual",
-        "description": "Update an individual's title and/or description.\n\nNote: class membership changes use dedicated endpoints; this endpoint is for data updates only.\n\nArgs:\n    individual_id: The individual ID\n    request: IndividualUpdateRequest with optional fields to update\n    service: OntologyService from dependency injection\n\nReturns:\n    Updated IndividualResponse\n\nRaises:\n    HTTPException: 400 if invalid, 404 if not found, 409 if title exists",
+        "description": "Update an individual's title, description and/or alternative labels.\n\nNote: class membership changes use dedicated endpoints; this endpoint is for data updates only.\n\nArgs:\n    individual_id: The individual ID\n    request: IndividualUpdateRequest with optional fields to update\n    service: OntologyService from dependency injection\n\nReturns:\n    Updated IndividualResponse\n\nRaises:\n    HTTPException: 400 if invalid, 404 if not found, 409 if title exists",
         "operationId": "update_individual_api_individuals__individual_id__put",
         "parameters": [
           {
@@ -18833,6 +18833,14 @@
             "type": "array",
             "title": "External References"
           },
+          "alternative_labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Alternative Labels",
+            "description": "Other names for the individual; the duplicate checks match them like the title"
+          },
           "created_at": {
             "anyOf": [
               {
@@ -18911,6 +18919,21 @@
             ],
             "title": "Description",
             "description": "New description"
+          },
+          "alternative_labels": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alternative Labels",
+            "description": "The complete new list of other names (replaces the current one)"
           }
         },
         "type": "object",
@@ -21425,7 +21448,8 @@
           "create",
           "update",
           "move",
-          "delete"
+          "delete",
+          "merge"
         ],
         "title": "OperationType",
         "description": "What an operation does to its target."
@@ -23630,7 +23654,7 @@
           },
           "op": {
             "$ref": "#/components/schemas/OperationType",
-            "description": "create, update, move or delete"
+            "description": "create, update, move, delete, or merge (individuals only: fold the individuals in fields.merged_ids into the target)"
           },
           "kind": {
             "$ref": "#/components/schemas/OperationKind",
@@ -23646,7 +23670,7 @@
               }
             ],
             "title": "Target Id",
-            "description": "The existing entity (update, move, delete); omit for a create"
+            "description": "The existing entity (update, move, delete); for a merge, the individual that survives; omit for a create"
           },
           "ref": {
             "anyOf": [
@@ -23664,7 +23688,7 @@
             "additionalProperties": true,
             "type": "object",
             "title": "Fields",
-            "description": "For a create, every field; for an update, only the changed ones; for a move, the new parent, scheme or taxonomy. An update may give description, vision or standard_reference as anchored edits instead of a whole value: {\"edits\": [{\"after\": anchor, \"insert\": text} | {\"replace\": anchor, \"with\": text} | {\"delete\": anchor}, ...]}, applied in order; each anchor must appear exactly once in the current text. An operation read back has the text they made in fields and the edits in text_edits: to keep them as edits on amend, send them here again"
+            "description": "For a create, every field; for an update, only the changed ones; for a move, the new parent, scheme or taxonomy; for a merge, only merged_ids (a list of existing individual ids of the target's dataset). An update may give description, vision or standard_reference as anchored edits instead of a whole value: {\"edits\": [{\"after\": anchor, \"insert\": text} | {\"replace\": anchor, \"with\": text} | {\"delete\": anchor}, ...]}, applied in order; each anchor must appear exactly once in the current text. An operation read back has the text they made in fields and the edits in text_edits: to keep them as edits on amend, send them here again"
           },
           "rationale": {
             "anyOf": [
