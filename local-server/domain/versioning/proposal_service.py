@@ -129,6 +129,7 @@ from domain.versioning.proposals import (
     OperationRef,
     OperationStatus,
     OperationType,
+    PossibleDuplicate,
     ProposalFilter,
     ProposalLink,
     ProposalLinkKind,
@@ -179,6 +180,7 @@ if TYPE_CHECKING:
         ChangeProposalRepository,
         ClaimRepository,
         EntitySourceRepository,
+        PossibleDuplicateFinder,
         ProposalApplyRules,
     )
     from domain.versioning.revert_service import OverwrittenEdit, RevertResult, RevertService
@@ -957,6 +959,7 @@ class ProposalService:
         mapping_service: MappingService | None = None,
         litmus_service: LitmusService | None = None,
         claims: ClaimRepository | None = None,
+        duplicates: PossibleDuplicateFinder | None = None,
     ) -> None:
         """
         Args:
@@ -988,6 +991,8 @@ class ProposalService:
             claims: Reads the taxonomy's claims, to check that the ones an
                 operation says it resolves (#2022) are claims of the proposal's
                 taxonomy; without it an operation can't name claims
+            duplicates: Finds what a pending individual create may duplicate in
+                its dataset as it is now (#2067); without it nothing is flagged
         """
         self._proposals = proposals
         self._ontology = ontology_service
@@ -1002,6 +1007,7 @@ class ProposalService:
         self._mappings = mapping_service
         self._litmus = litmus_service
         self._claims = claims
+        self._duplicates = duplicates
         # One lock per proposal: a desktop app runs one process, so two requests
         # deciding on the same proposal are serialized here.
         self._locks: dict[str, threading.Lock] = {}
@@ -2847,6 +2853,7 @@ class ProposalService:
         self._check_resolutions_placed(proposal, chosen, edits, resolutions)
         alternatives = dict(chosen_alternatives or {})
         self._check_alternatives_placed(chosen, edits, alternatives)
+        flagged = self._duplicates_before_apply(proposal, chosen, edits, alternatives)
         times = _checked_review_ms(chosen, review_ms, "applied")
         notes = self._checked_annotations(chosen, annotations, proposal.taxonomy_id, "applied")
         force = set(force_stale)
@@ -2873,8 +2880,18 @@ class ProposalService:
                     self._record_outcome(operation, proposal.id, _raising(invalid))
                 elif alternative is not None and _is_existing(alternative):
                     match = operation.alternative(alternative.get("entity_id"))
+                    if match is None:
+                        # Found since it was proposed (possible_duplicates): the
+                        # card now offers it, which is what makes it "matched".
+                        match = {
+                            "kind": AlternativeKind.EXISTING.value,
+                            "entity_id": alternative["entity_id"],
+                            "similarity": alternative.get("similarity"),
+                        }
+                        operation.alternatives = [*operation.alternatives, match]
+                        self._proposals.amend_operations(proposal.id, [operation])
                     # Gold keeps the near match as proposed, similarity and all.
-                    alternatives[operation.id] = dict(match or alternative)
+                    alternatives[operation.id] = dict(match)
                     self._apply_match(operation, alternative["entity_id"], proposal)
                 elif operation.id in edits and operation.kind is K.INDIVIDUAL:
                     self._apply_edited_create(proposal, operation, edits[operation.id], refs)
@@ -2920,7 +2937,10 @@ class ProposalService:
 
         proposal.settle_status()
         self._proposals.set_status(proposal.id, proposal.status)
-        return self._get(proposal_id)
+        applied = self._get(proposal_id)
+        for operation in applied.operations:
+            operation.possible_duplicates = flagged.get(operation.id, [])
+        return applied
 
     # ------------------------------------------------------- reviewer additions
 
@@ -3379,16 +3399,17 @@ class ProposalService:
             if refs and not relationship_create:
                 raise ValueError(f"{label}: an edit can't point at a $ref ({refs})")
 
-    @staticmethod
     def _check_alternatives_placed(
+        self,
         chosen: list[ProposedOperation],
         edits: dict[str, dict[str, Any]],
         alternatives: dict[str, dict[str, Any]],
     ) -> None:
         """
         Each chosen alternative is non-empty, for an operation being applied:
-        an "existing" one names one of the operation's near matches; any other
-        comes with the edit that applies it.
+        an "existing" one names one of the operation's near matches, or an
+        individual that came to resemble it since (see `possible_duplicates`),
+        which must exist; any other comes with the edit that applies it.
         """
         by_id = {o.id: o for o in chosen}
         misplaced = sorted(set(alternatives) - set(by_id))
@@ -3399,7 +3420,10 @@ class ProposalService:
                 raise ValueError(f"The chosen alternative for {operation_id} is empty")
             if _is_existing(alternative):
                 operation = by_id[operation_id]
-                if operation.alternative(alternative.get("entity_id")) is None:
+                entity_id = alternative.get("entity_id")
+                if operation.alternative(entity_id) is None and (
+                    not isinstance(entity_id, str) or self._repo.get_individual(entity_id) is None
+                ):
                     raise ValueError(
                         f"seq {operation.seq} has no near match"
                         f" {alternative.get('entity_id')!r} to choose"
@@ -3665,6 +3689,86 @@ class ProposalService:
     def sources_of(self, entity_id: str) -> list[EntitySource]:
         """The source passages behind an entity, oldest first (none without a repository)."""
         return self._sources.list_for_entity(entity_id) if self._sources is not None else []
+
+    def possible_duplicates(self, proposal: ChangeProposal) -> dict[str, list[PossibleDuplicate]]:
+        """
+        What each pending or failed individual create may duplicate in the
+        proposal's dataset as it is now (#2067), by operation id: an individual
+        with its title in any class, with its key, or with a close title
+        embedding, and where that individual came from. Evidence only: nothing
+        here merges, rejects or redirects a create. A create this call's apply
+        just made carries what it was checked against before it applied. Decided
+        operations have none; operations with no match are absent.
+        """
+        found = {o.id: o.possible_duplicates for o in proposal.operations if o.possible_duplicates}
+        checked = self._duplicates_of_creates(
+            proposal,
+            [
+                o
+                for o in proposal.operations
+                if o.status in (OperationStatus.PENDING, OperationStatus.FAILED)
+                and o.id not in found
+            ],
+        )
+        found.update(checked)
+        return found
+
+    def _duplicates_of_creates(
+        self,
+        proposal: ChangeProposal,
+        operations: Sequence[ProposedOperation],
+        edits: Mapping[str, dict[str, Any]] | None = None,
+    ) -> dict[str, list[PossibleDuplicate]]:
+        """Of these operations, the individual creates' possible duplicates (see `possible_duplicates`)."""
+        if self._duplicates is None or proposal.dataset_id is None:
+            return {}
+        creates = {}
+        for operation in operations:
+            if operation.kind is not K.INDIVIDUAL or operation.op is not OperationType.CREATE:
+                continue
+            if operation.restore:
+                continue
+            fields = {**operation.fields, **(edits or {}).get(operation.id, {})}
+            title, class_ids = fields.get("title"), fields.get("class_ids")
+            if isinstance(title, str) and title.strip() and isinstance(class_ids, list):
+                offered = [a["entity_id"] for a in operation.alternatives]
+                creates[operation.id] = (title.strip(), class_ids, offered)
+        if not creates:
+            return {}
+        found = self._duplicates.find(proposal.dataset_id, creates)
+        # What landed it, when that was a proposal that still exists
+        proposal_ids = list({d.proposal_id for ds in found.values() for d in ds if d.proposal_id})
+        known = (
+            self._proposals.get_many(proposal_ids, with_operations=False) if proposal_ids else {}
+        )
+        return {
+            operation_id: [
+                d if d.proposal_id in known else replace(d, proposal_id=None) for d in flags
+            ]
+            for operation_id, flags in found.items()
+        }
+
+    def _duplicates_before_apply(
+        self,
+        proposal: ChangeProposal,
+        chosen: Sequence[ProposedOperation],
+        edits: Mapping[str, dict[str, Any]],
+        alternatives: Mapping[str, dict[str, Any]],
+    ) -> dict[str, list[PossibleDuplicate]]:
+        """
+        What the individual creates about to apply may duplicate, in one batch,
+        before any of them makes anything; a create whose reviewer chose an
+        existing individual is left out. Never raises: it only informs.
+        """
+        try:
+            return self._duplicates_of_creates(
+                proposal, [o for o in chosen if o.id not in alternatives], edits
+            )
+        except Exception:  # noqa: BLE001 - a hint never stops an apply
+            _logger.warning(
+                "Possible duplicates of proposal %s unreadable", proposal.id, exc_info=True
+            )
+            return {}
 
     def alternative_titles(self, proposal: ChangeProposal) -> dict[str, str]:
         """The current title of each individual the proposal's near matches name, by id."""
