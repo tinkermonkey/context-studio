@@ -125,3 +125,22 @@ data-store.field.resolves-claim-ids:
     created_at: 2026-12-05T13:11:08.312Z
     updated_at: 2026-12-05T13:11:08.312Z
     version: 1
+data-store.field.claim-notes-agent:
+  id: 75d673e0-0729-4509-963b-d4993faa116b
+  path: data-store.field.claim-notes-agent
+  spec_node_id: data-store.field
+  type: field
+  layer_id: data-store
+  name: claim_notes.agent
+  description: 'claim_notes.agent (#2024): who wrote an agent''s note (source agent): "<advocate name> v<persona version>" for an advocate''s opinion, a client''s name such as Claude Code otherwise; null for a maintainer''s or reviewer''s note and on every note written before migration 9a823d633fc7.'
+  attributes:
+    dataType: string
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/persistence/sqlite/models.py
+        symbol: ClaimNoteRecord
+  metadata:
+    created_at: 2026-12-08T01:58:41.646Z
+    updated_at: 2026-12-08T01:58:41.646Z
+    version: 1

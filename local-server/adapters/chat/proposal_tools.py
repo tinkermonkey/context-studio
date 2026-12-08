@@ -365,7 +365,8 @@ OPERATION_KEYS = frozenset(OPERATION_SCHEMA["properties"])
 SPLIT_REASONS_STEP = (
     " Once its operations are decided, split its reasons into claims: run_refinement with"
     ' pipeline "notes_to_claims" and scope {"proposal_id": <this id>} (it reads the'
-    " operations' notes and the reviewers' reasons), follow it with get_run, then"
+    " operations' notes, the reviewers' reasons and the advocates' concerns), follow it with"
+    " get_run, then"
     ' run_refinement with pipeline "claim_triage" and scope {"proposal_id": <this id>,'
     ' "untriaged": true}; list_claims with proposal_id then lists them with their triage.'
     " A claim split from a person's own decision reason waits for their verdict on the"

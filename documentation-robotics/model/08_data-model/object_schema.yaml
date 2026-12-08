@@ -708,7 +708,7 @@ data-model.objectschema.claim-entity:
   type: objectschema
   layer_id: data-model
   name: Claim Entity
-  description: "Domain entity: a claim about a taxonomy (from notes or a client), with its triage and verdict. #2028: it points at its note (Claim Note) through the claims table's note_id instead of copying the note's text, keeps its verdict_history (Claim Verdict) and records supersession (superseded_at, superseded_by: the run of the re-split, if a run did it). Only superseded is stored: its state (open, triaged, judged, resolved, not_a_defect, superseded) is derived on read, in that priority (superseded, resolved, a verdict's validity, triage, open). #2022: resolved_by_operation_id. #2024: note source agent, naming the agent (not built yet)."
+  description: "Domain entity: a claim about a taxonomy (from notes or a client), with its triage and verdict. #2028: it points at its note (Claim Note) through the claims table's note_id instead of copying the note's text, keeps its verdict_history (Claim Verdict) and records supersession (superseded_at, superseded_by: the run of the re-split, if a run did it). Only superseded is stored: its state (open, triaged, judged, resolved, not_a_defect, superseded) is derived on read, in that priority (superseded, resolved, a verdict's validity, triage, open). #2022: resolved_by_operation_id. #2024: note_source may be agent, with note_agent naming the agent (a Claim names one for an agent's note and none otherwise); and, derived on read from an opinion: note ref like note_proposal_id is from an op: or decision: ref, note_advocate_id and note_advocate_version name the advocate and persona version whose opinion it is, so a claim's advocate version is one lookup away (#2025 counts judged claims per version from them). ClaimFilter takes note_sources, so measures include or exclude the agents' claims (HUMAN_SOURCES is what triage is scored against)."
   attributes:
     type: object
   source_reference:
@@ -1333,7 +1333,7 @@ data-model.objectschema.claim-note:
   type: objectschema
   layer_id: data-model
   name: Claim Note
-  description: "#2028: a note stored once per taxonomy and ref (claim_notes), read by every claim split from it: ref (op:<id>, decision:<id>, opinion:<id>, conversation:<client>:<date> or a client's own; the proposal a note came from and who decided stay derived from an op: or decision: ref, not stored), source (maintainer or reviewer; an agent source and its name are #2024's, not built yet) and text. A claim points at its note through note_id and reads the note's text and source."
+  description: '#2028, #2024: a note stored once per taxonomy and ref (claim_notes), read by every claim split from it: ref (op:<id>, decision:<id>, opinion:<id>, conversation:<client>:<date> or a client''s own), source (maintainer, reviewer or agent), agent (#2024: who wrote an agent''s note, required of it and of no other: "<advocate name> v<persona version>" for an advocate''s opinion, a client''s name such as Claude Code otherwise) and text. The proposal a note came from, who decided it and, for an opinion: note, the advocate and persona version are derived from its ref (op:, decision: or opinion:), not stored; the agent is stored because a client''s agent is named nowhere else. A claim points at its note through note_id and reads the note''s text, source and agent.'
   attributes:
     type: object
   source_reference:

@@ -730,14 +730,14 @@ Route and service tests: another class gives an example to each test between the
 
 **Type**: `testcasesketch`
 
-#2024: an advocate review with oppose, concern and support opinions; the split makes claims only from oppose and concern, with source agent naming the advocate and version, affected ids the cited ids plus the target; amending the operation leaves the claims in place.
+#2024: an advocate review with oppose, concern and support opinions; the split makes claims only from oppose and concern, with source agent naming the advocate and version, affected ids the cited ids plus the target when the splitter names none; the triage runs after it; amending the operation leaves the claims in place. Built in tests/integration/pipelines/test_advocate_concerns_become_claims.py, tests/unit/domain/pipelines/test_notes_to_claims.py (TestAdvocateConcerns) and tests/integration/mcp/test_mcp_claim_tools.py.
 
 #### Attributes
 
 | Name                 | Value     |
 | -------------------- | --------- |
 | implementationFormat | automated |
-| status               | draft     |
+| status               | automated |
 
 #### Relationships
 
@@ -2782,4 +2782,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-08T00:13:21.223Z | Model Version: 0.1.0
+Generated: 2026-12-08T02:01:09.909Z | Model Version: 0.1.0

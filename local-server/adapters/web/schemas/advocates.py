@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Any, Optional
+from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -125,6 +125,13 @@ class AskAdvocatesRequest(BaseModel):
 
     advocate_ids: Optional[list[str]] = Field(default=None, min_length=1)
     seqs: Optional[list[int]] = Field(default=None, min_length=1)
+    claims: Optional[Literal["split", "triage"]] = Field(
+        default=None,
+        description="End the run by taking the opinions into claims: split runs notes_to_claims "
+        "on the proposal (each oppose and concern opinion becomes claims of an agent's note), "
+        "triage also runs claim_triage on its untriaged claims. A step that fails is a warning "
+        "and the opinions stand",
+    )
 
 
 class ToolCallResponse(BaseModel):

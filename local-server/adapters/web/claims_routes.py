@@ -28,7 +28,13 @@ from adapters.web.schemas.claims import (
 from adapters.web.schemas.ontology import ListResponse
 from domain.ontology.exceptions import EntityNotFoundError
 from domain.pipelines.claim_triage.categories import ClaimTriageCategories
-from domain.versioning.claims import ClaimFilter, ClaimService, ClaimStateFilter, Validity
+from domain.versioning.claims import (
+    ClaimFilter,
+    ClaimService,
+    ClaimStateFilter,
+    NoteSource,
+    Validity,
+)
 from domain.versioning.gold import DECIDED_BY_USER
 from utils.async_executor import run_sync_in_executor
 from utils.logger import get_logger
@@ -67,8 +73,11 @@ def _claim_filter(default_state: ClaimStateFilter) -> Callable[..., ClaimFilter]
         validity: Optional[Validity] = Query(None, description="Only claims triaged as this"),
         proposal_id: Optional[str] = Query(
             None,
-            description="Only claims split from a note of this proposal: its operations' notes "
-            "and its decisions' reasons",
+            description="Only claims split from a note of this proposal: its operations' notes, "
+            "its decisions' reasons and its advocates' opinions",
+        ),
+        note_source: Optional[NoteSource] = Query(
+            None, description="Only claims from notes of this source (maintainer, reviewer, agent)"
         ),
         state: ClaimStateFilter = Query(
             default_state,
@@ -86,6 +95,7 @@ def _claim_filter(default_state: ClaimStateFilter) -> Callable[..., ClaimFilter]
             validity=validity,
             states=state.states(),
             proposal_id=proposal_id,
+            note_sources=(note_source,) if note_source else None,
         )
 
     return build

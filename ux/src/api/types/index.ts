@@ -5590,6 +5590,11 @@ export interface components {
       advocate_ids?: string[] | null;
       /** Seqs */
       seqs?: number[] | null;
+      /**
+       * Claims
+       * @description End the run by taking the opinions into claims: split runs notes_to_claims on the proposal (each oppose and concern opinion becomes claims of an agent's note), triage also runs claim_triage on its untriaged claims. A step that fails is a warning and the opinions stand
+       */
+      claims?: ("split" | "triage") | null;
     };
     /**
      * AttributeDefinitionCreateRequest
@@ -6588,8 +6593,13 @@ export interface components {
        * @description The note it came from
        */
       note_ref: string;
-      /** @description maintainer or reviewer */
+      /** @description maintainer, reviewer or agent */
       note_source: components["schemas"]["NoteSource"];
+      /**
+       * Note Agent
+       * @description The agent that wrote the note (an advocate and its persona version, or a client such as Claude Code); required when note_source is agent, and only then
+       */
+      note_agent?: string | null;
       /**
        * Note Text
        * @description The note's full text
@@ -6649,8 +6659,13 @@ export interface components {
        * @description The note it came from
        */
       note_ref: string;
-      /** @description maintainer or reviewer */
+      /** @description maintainer, reviewer or agent */
       note_source: components["schemas"]["NoteSource"];
+      /**
+       * Note Agent
+       * @description The agent that wrote the note (an advocate and its persona version, or a client such as Claude Code); required when note_source is agent, and only then
+       */
+      note_agent?: string | null;
       /**
        * Note Text
        * @description The note's full text
@@ -6716,6 +6731,16 @@ export interface components {
        * @description Who made the decision whose reason the claim was split from ("user" when a person did, so they may agree with it); null for any other note
        */
       note_decided_by?: string | null;
+      /**
+       * Note Advocate Id
+       * @description The advocate whose opinion the claim's note is; null for any other note
+       */
+      note_advocate_id?: string | null;
+      /**
+       * Note Advocate Version
+       * @description The persona version of that advocate the opinion was given under
+       */
+      note_advocate_version?: number | null;
       triage?: components["schemas"]["ClaimTriageSchema"] | null;
       /**
        * Created At
@@ -10488,10 +10513,12 @@ export interface components {
     };
     /**
      * NoteSource
-     * @description Whose note a claim came from.
+     * @description Whose note a claim came from: a maintainer's or a reviewer's (people), or an
+     *     agent's (an advocate's concern or a client's own observation), kept apart
+     *     from the people's in gold and measures.
      * @enum {string}
      */
-    NoteSource: "maintainer" | "reviewer";
+    NoteSource: "maintainer" | "reviewer" | "agent";
     /**
      * OperationCountResponse
      * @description How many of a proposal's operations share one op, kind, status and scope.
@@ -20183,8 +20210,10 @@ export interface operations {
         has_verdict?: boolean | null;
         /** @description Only claims triaged as this */
         validity?: components["schemas"]["Validity"] | null;
-        /** @description Only claims split from a note of this proposal: its operations' notes and its decisions' reasons */
+        /** @description Only claims split from a note of this proposal: its operations' notes, its decisions' reasons and its advocates' opinions */
         proposal_id?: string | null;
+        /** @description Only claims from notes of this source (maintainer, reviewer, agent) */
+        note_source?: components["schemas"]["NoteSource"] | null;
         /** @description Which claims: those in one state (open, triaged, judged, resolved, not_a_defect, superseded), needs_attention (open, triaged and judged) or all (superseded ones included) */
         state?: components["schemas"]["ClaimStateFilter"];
       };
@@ -20276,8 +20305,10 @@ export interface operations {
         has_verdict?: boolean | null;
         /** @description Only claims triaged as this */
         validity?: components["schemas"]["Validity"] | null;
-        /** @description Only claims split from a note of this proposal: its operations' notes and its decisions' reasons */
+        /** @description Only claims split from a note of this proposal: its operations' notes, its decisions' reasons and its advocates' opinions */
         proposal_id?: string | null;
+        /** @description Only claims from notes of this source (maintainer, reviewer, agent) */
+        note_source?: components["schemas"]["NoteSource"] | null;
         /** @description Which claims: those in one state (open, triaged, judged, resolved, not_a_defect, superseded), needs_attention (open, triaged and judged) or all (superseded ones included) */
         state?: components["schemas"]["ClaimStateFilter"];
       };

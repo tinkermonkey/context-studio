@@ -18,6 +18,13 @@ stale. Opinions are advice:
 the run changes nothing in the proposal or the taxonomy, so it may run on a
 mirrored taxonomy's proposal too.
 
+Asked to (the input's `claims`), a run ends by taking the opinions into claims:
+"split" runs notes_to_claims on the proposal, so each oppose and concern opinion
+becomes claims of an agent's note, and "triage" runs claim_triage on the
+proposal's untriaged claims after it. Each runs as a step of the run, under the
+run's id, with its pipeline's default configuration; a step that fails is a
+warning and the opinions stand.
+
 An advocate that names a configuration (configuration_ref) is asked with that
 configuration's model, temperature and output limit; one that names none with
 the run's.
@@ -47,7 +54,7 @@ from domain.chat.ports import ChatModel, ChatTool
 from domain.ontology.evidence import ContextPolicy
 from domain.ontology.exceptions import EntityNotFoundError
 from domain.ontology.ports import OntologyRepository
-from domain.pipelines.entities import PipelineRunStatus
+from domain.pipelines.entities import PipelineRunStatus, PipelineType
 from domain.pipelines.exceptions import PipelineExecutionError, PipelineInputError
 from domain.pipelines.orchestration.base import (
     PipelineOrchestrator,
@@ -56,6 +63,7 @@ from domain.pipelines.orchestration.base import (
     llm_parameters,
 )
 from domain.pipelines.ports import LLMProvider, PipelineRunStatusWriter
+from domain.pipelines.requested_via import REQUESTED_VIA
 from domain.versioning.claim_refs import EntityRefResolver
 from domain.versioning.exceptions import ChangeProposalNotFoundError
 from domain.versioning.proposals import ChangeProposal, OperationStatus, ProposedOperation
@@ -68,6 +76,10 @@ _logger = logging.getLogger(__name__)
 
 ANSWERED = "answered"
 FAILED = "failed"
+# How far a run takes the opinions into claims (the input's `claims`)
+SPLIT = "split"
+TRIAGE = "triage"
+CLAIMS_STEPS = (SPLIT, TRIAGE)
 
 # A configuration's run parameters (model, temperature, max_tokens), by its reference
 AdvocateParameters = Callable[[str], Mapping[str, Any]]
@@ -75,6 +87,22 @@ AdvocateParameters = Callable[[str], Mapping[str, Any]]
 InTaxonomy = Callable[[str, set[str]], set[str]]
 # Taxonomy id -> read-only lookup tools on that taxonomy
 LookupTools = Callable[[str], Sequence[ChatTool]]
+
+
+class ClaimStep(Protocol):
+    """Runs a claims pipeline (notes_to_claims, claim_triage) to its end, as a step of this run."""
+
+    async def __call__(
+        self, pipeline_type: PipelineType, input_data: Mapping[str, Any], run_id: str
+    ) -> Mapping[str, Any]:
+        """
+        Returns:
+            What the pipeline reports (its result)
+
+        Raises:
+            Exception: If the pipeline failed
+        """
+        ...
 
 
 class ProposalReader(Protocol):
@@ -108,6 +136,7 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
         predicate_catalog: Optional[Callable[[str], Any]] = None,
         chat_model: Optional[ChatModel] = None,
         lookup_tools: Optional[LookupTools] = None,
+        claim_step: Optional[ClaimStep] = None,
         config: Optional[dict[str, Any]] = None,
         run_id: Optional[str] = None,
         status_writer: Optional[PipelineRunStatusWriter] = None,
@@ -129,6 +158,8 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
             chat_model, lookup_tools: The tool-calling model and the taxonomy's
                 lookups an advocate may use before answering; without both,
                 advocates are asked without tools
+            claim_step: Runs the claims pipelines a run asked to end with
+                (`claims` in its input); without it such a run is refused
             config: concurrency, max_operations, context_policy and
                 lookup_rounds (see the default configuration)
             run_id, status_writer: Where the run's status and progress go
@@ -143,6 +174,7 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
         self._in_taxonomy = in_taxonomy
         self._chat_model = chat_model
         self._lookup_tools = lookup_tools
+        self._claim_step = claim_step
         self._briefings = BriefingBuilder(ontology_repo, predicate_catalog)
         # The model is the run's (llm_parameters), never a default here
         self._config = {**implementation_settings(get_default_config()), **(config or {})}
@@ -154,6 +186,7 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
         proposal = self._proposal(state.input_data)
         operations = self._operations(proposal, state.input_data.get("seqs"))
         advocates = self._advocates_asked(proposal, state.input_data.get("advocate_ids"))
+        claims_to = self._claims_to(state.input_data.get("claims"))
         run_llm = llm_parameters(state.input_data, self._config, 8000)
         try:
             policy = ContextPolicy(self._config.get("context_policy") or "summary")
@@ -210,6 +243,8 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
             for r in reports
             for w in r["warnings"]
         ]
+        claims, claim_warnings = await self._claims(proposal, claims_to, reports, state)
+        warnings += claim_warnings
         result = {
             "status": "completed_with_warnings" if failed or warnings else "completed",
             "proposal_id": proposal.id,
@@ -217,6 +252,7 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
             "seqs": list(briefing.seqs),
             "advocates": reports,
             "opinions": sum(r["opinions"] for r in reports),
+            "claims": claims,
             "tool_calls": sum(r["tool_calls"] for r in reports),
             "dropped": sum(r["dropped"] for r in reports),
             "failed": [
@@ -233,6 +269,61 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
             llm_metadata=llm_metadata,
             parse_warnings=[*state.parse_warnings, *warnings],
         )
+
+    def _claims_to(self, claims: Any) -> Optional[str]:
+        """How far the run takes the opinions into claims: None, SPLIT or TRIAGE."""
+        if claims is None:
+            return None
+        if claims not in CLAIMS_STEPS:
+            raise PipelineInputError(f"claims must be {SPLIT} or {TRIAGE}, not {claims!r}")
+        if self._claim_step is None:
+            raise PipelineInputError("This run can't take opinions into claims")
+        return cast(str, claims)
+
+    async def _claims(
+        self,
+        proposal: ChangeProposal,
+        claims_to: Optional[str],
+        reports: list[dict[str, Any]],
+        state: PipelineState,
+    ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+        """
+        The run's last steps, when asked: split the proposal's notes (the new
+        opinions among them) into claims, then triage them. Returns what each
+        step reported and the warnings of those that failed.
+        """
+        steps: dict[str, Any] = {}
+        warnings: list[dict[str, Any]] = []
+        if claims_to is None or not any(r["opinions"] for r in reports):
+            return steps, warnings
+        scope: dict[str, Any] = {"proposal_id": proposal.id}
+        plan = [(SPLIT, PipelineType.NOTES_TO_CLAIMS, scope)]
+        if claims_to == TRIAGE:
+            plan.append((TRIAGE, PipelineType.CLAIM_TRIAGE, {**scope, "untriaged": True}))
+        for name, pipeline_type, step_scope in plan:
+            input_data = {
+                "taxonomy_id": proposal.taxonomy_id,
+                "scope": step_scope,
+                # The entry point that started this run is the one asking
+                REQUESTED_VIA: state.input_data.get(REQUESTED_VIA),
+            }
+            try:
+                steps[name] = dict(
+                    await cast(ClaimStep, self._claim_step)(pipeline_type, input_data, state.run_id)
+                )
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:
+                # The opinions are recorded and stand; a later step needs this one
+                _logger.exception("Claims step %s failed on proposal %s", name, proposal.id)
+                warnings.append(
+                    {
+                        "stage": name,
+                        "warning": f"Could not {name}: {str(exc) or type(exc).__name__}",
+                    }
+                )
+                break
+        return steps, warnings
 
     async def _ask(
         self,

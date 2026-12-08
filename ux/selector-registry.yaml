@@ -4849,3 +4849,7 @@ selectors:
   - selector: "value-baseline"
     component: "src/components/proposals/value/ReviewValuePage.tsx"
     description: "The baseline chip on the from-scratch reviews' row (#1974)"
+
+  - selector: "claim-note-source"
+    component: "src/components/claims/ClaimInspector.tsx"
+    description: "The claim's note source chip; an agent note shows the agent's name (#2024)"

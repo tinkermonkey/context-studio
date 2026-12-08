@@ -16,8 +16,8 @@ Databases, data stores, and persistence mechanisms.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 77    |
-| Intra-Layer Relationships | 102   |
+| Elements                  | 78    |
+| Intra-Layer Relationships | 103   |
 | Inter-Layer Relationships | 124   |
 | Inbound Relationships     | 93    |
 | Outbound Relationships    | 31    |
@@ -46,7 +46,7 @@ Databases, data stores, and persistence mechanisms.
 | `data-store.collection.change-events`                            | `collection`      | 2             |
 | `data-store.collection.chat-conversations`                       | `collection`      | 2             |
 | `data-store.collection.chat-messages`                            | `collection`      | 3             |
-| `data-store.collection.claim-notes`                              | `collection`      | 3             |
+| `data-store.collection.claim-notes`                              | `collection`      | 4             |
 | `data-store.collection.claim-triage-runs`                        | `collection`      | 2             |
 | `data-store.collection.claim-verdicts`                           | `collection`      | 2             |
 | `data-store.collection.claims`                                   | `collection`      | 8             |
@@ -90,6 +90,7 @@ Databases, data stores, and persistence mechanisms.
 | `data-store.database.referencedb`                                | `database`        | 2             |
 | `data-store.field.amended-at`                                    | `field`           | 1             |
 | `data-store.field.amendments`                                    | `field`           | 1             |
+| `data-store.field.claim-notes-agent`                             | `field`           | 1             |
 | `data-store.field.note-id`                                       | `field`           | 1             |
 | `data-store.field.resolves-claim-ids`                            | `field`           | 1             |
 | `data-store.field.review-only`                                   | `field`           | 1             |
@@ -546,7 +547,7 @@ Chat messages with their content blocks (operations.db).
 
 **Type**: `collection`
 
-claim_notes: one row per note a claim comes from, so a note's text is stored once and not per claim. Columns: id, taxonomy_id, ref (unique per taxonomy), source (maintainer or reviewer), text, created_at, updated_at. claims.note_id points at it (ON DELETE CASCADE). The proposal and decider of an op:/decision: note stay derived from its ref.
+claim_notes: one row per note a claim comes from, so a note's text is stored once and not per claim. Columns: id, taxonomy_id, ref (unique per taxonomy), source (maintainer, reviewer or agent), agent (#2024, nullable: who wrote an agent's note, "&lt;advocate name&gt; v&lt;persona version&gt;" or a client's name; added by migration 9a823d633fc7, null on every earlier note), text, created_at, updated_at. claims.note_id points at it (ON DELETE CASCADE). The proposal, decider and advocate version of an op:, decision: or opinion: note stay derived from its ref.
 
 #### Relationships
 
@@ -555,6 +556,7 @@ claim_notes: one row per note a claim comes from, so a note's text is stored onc
 | inter-layer | `application.applicationcomponent.sqlite-claim-repository` | `accesses`   | inbound   |
 | inter-layer | `data-model.objectschema.claim-note`                       | `maps-to`    | inbound   |
 | inter-layer | `business.businessobject.claim`                            | `realizes`   | outbound  |
+| intra-layer | `data-store.field.claim-notes-agent`                       | `composes`   | outbound  |
 | intra-layer | `data-store.collection.ontology-entities`                  | `references` | outbound  |
 | intra-layer | `data-store.collection.claims`                             | `references` | inbound   |
 | intra-layer | `data-store.database.localdb`                              | `composes`   | inbound   |
@@ -1582,6 +1584,26 @@ proposal_operations.amendments: the operation's earlier versions, oldest first, 
 | ----------- | ------------------------------------------- | ---------- | --------- |
 | intra-layer | `data-store.collection.proposal-operations` | `composes` | inbound   |
 
+### claim_notes.agent {#claim-notes-agent}
+
+**ID**: `data-store.field.claim-notes-agent`
+
+**Type**: `field`
+
+claim_notes.agent (#2024): who wrote an agent's note (source agent): "&lt;advocate name&gt; v&lt;persona version&gt;" for an advocate's opinion, a client's name such as Claude Code otherwise; null for a maintainer's or reviewer's note and on every note written before migration 9a823d633fc7.
+
+#### Attributes
+
+| Name     | Value  |
+| -------- | ------ |
+| dataType | string |
+
+#### Relationships
+
+| Type        | Related Element                     | Predicate  | Direction |
+| ----------- | ----------------------------------- | ---------- | --------- |
+| intra-layer | `data-store.collection.claim-notes` | `composes` | inbound   |
+
 ### note_id {#note-id}
 
 **ID**: `data-store.field.note-id`
@@ -2019,4 +2041,4 @@ A proposal's operations have distinct sequence numbers.
 
 ---
 
-Generated: 2026-12-08T01:12:38.502Z | Model Version: 0.1.0
+Generated: 2026-12-08T02:01:09.909Z | Model Version: 0.1.0

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from typing import Any, Optional, Sequence
 from uuid import uuid4
@@ -11,6 +11,7 @@ from sqlalchemy import and_, exists, func, literal, not_, or_, select, true
 from sqlalchemy.orm import Query, Session
 
 from adapters.persistence.sqlite.models import (
+    AdvocateOpinionRecord,
     ChangeProposalRun,
     ClaimNoteRecord,
     ClaimRecord,
@@ -107,17 +108,30 @@ def _resolvers(session: Session, claim_ids: Sequence[str]) -> dict[str, tuple[st
 
 OPERATION_NOTE_PREFIX = "op:"
 DECISION_NOTE_PREFIX = "decision:"
+OPINION_NOTE_PREFIX = "opinion:"
 
 
-def _note_origins(
-    session: Session, note_refs: Sequence[str]
-) -> dict[str, tuple[str, Optional[str]]]:
+@dataclass(frozen=True)
+class NoteOrigin:
     """
-    Note ref -> (proposal id, who decided) for the notes that came from a
-    proposal: an operation's maintainer note ("op:<operation id>", no decider)
-    or a decision's reason ("decision:<decision id>").
+    Where a note came from, when it came from a proposal: the proposal, who
+    decided (a decision's reason) and the advocate and persona version (an
+    advocate's opinion).
     """
-    origins: dict[str, tuple[str, Optional[str]]] = {}
+
+    proposal_id: str
+    decided_by: Optional[str] = None
+    advocate_id: Optional[str] = None
+    advocate_version: Optional[int] = None
+
+
+def _note_origins(session: Session, note_refs: Sequence[str]) -> dict[str, NoteOrigin]:
+    """
+    Note ref -> where it came from, for the notes that came from a proposal: an
+    operation's maintainer note ("op:<operation id>"), a decision's reason
+    ("decision:<decision id>") or an advocate's opinion ("opinion:<opinion id>").
+    """
+    origins: dict[str, NoteOrigin] = {}
     operations = {
         r[len(OPERATION_NOTE_PREFIX) :]: r for r in note_refs if r.startswith(OPERATION_NOTE_PREFIX)
     }
@@ -127,7 +141,7 @@ def _note_origins(
                 ProposalOperation.id.in_(list(operations))
             )
         ):
-            origins[operations[str(operation_id)]] = (str(proposal_id), None)
+            origins[operations[str(operation_id)]] = NoteOrigin(str(proposal_id))
     decisions = {
         r[len(DECISION_NOTE_PREFIX) :]: r for r in note_refs if r.startswith(DECISION_NOTE_PREFIX)
     }
@@ -139,7 +153,24 @@ def _note_origins(
                 ProposalDecisionRecord.decided_by,
             ).where(ProposalDecisionRecord.id.in_(list(decisions)))
         ):
-            origins[decisions[str(decision_id)]] = (str(proposal_id), str(decided_by))
+            origins[decisions[str(decision_id)]] = NoteOrigin(str(proposal_id), str(decided_by))
+    opinions = {
+        r[len(OPINION_NOTE_PREFIX) :]: r for r in note_refs if r.startswith(OPINION_NOTE_PREFIX)
+    }
+    if opinions:
+        for opinion_id, proposal_id, advocate_id, advocate_version in session.execute(
+            select(
+                AdvocateOpinionRecord.id,
+                AdvocateOpinionRecord.proposal_id,
+                AdvocateOpinionRecord.advocate_id,
+                AdvocateOpinionRecord.advocate_version,
+            ).where(AdvocateOpinionRecord.id.in_(list(opinions)))
+        ):
+            origins[opinions[str(opinion_id)]] = NoteOrigin(
+                str(proposal_id),
+                advocate_id=str(advocate_id),
+                advocate_version=int(advocate_version),
+            )
     return origins
 
 
@@ -193,7 +224,7 @@ def _to_domain(
     note: ClaimNoteRecord,
     history: list[ClaimVerdictEntry],
     resolver: Optional[tuple[str, str]] = None,
-    origin: Optional[tuple[str, Optional[str]]] = None,
+    origin: Optional[NoteOrigin] = None,
 ) -> Claim:
     return Claim(
         id=str(row.id),
@@ -203,6 +234,7 @@ def _to_domain(
         note_ref=str(note.ref),
         note_source=NoteSource(note.source),
         note_text=note.text,
+        note_agent=note.agent,
         subject_id=row.subject_id,
         category_hint=row.category_hint,
         affected_ids=list(row.affected_ids or []),
@@ -216,8 +248,10 @@ def _to_domain(
         superseded_by=row.superseded_by,
         resolved_by_operation_id=resolver[0] if resolver else None,
         resolved_by_proposal_id=resolver[1] if resolver else None,
-        note_proposal_id=origin[0] if origin else None,
-        note_decided_by=origin[1] if origin else None,
+        note_proposal_id=origin.proposal_id if origin else None,
+        note_decided_by=origin.decided_by if origin else None,
+        note_advocate_id=origin.advocate_id if origin else None,
+        note_advocate_version=origin.advocate_version if origin else None,
         created_at=_utc(row.created_at),
         updated_at=_utc(row.updated_at),
     )
@@ -252,6 +286,7 @@ def _note_for(session: Session, claim: Claim, now: datetime) -> ClaimNoteRecord:
             taxonomy_id=claim.taxonomy_id,
             ref=claim.note_ref,
             source=claim.note_source.value,
+            agent=claim.note_agent,
             text=claim.note_text,
             created_at=now,
             updated_at=now,
@@ -262,8 +297,9 @@ def _note_for(session: Session, claim: Claim, now: datetime) -> ClaimNoteRecord:
     if claim.note_text is not None and note.text != claim.note_text:
         note.text = claim.note_text
         note.updated_at = now
-    if note.source != claim.note_source.value:
+    if note.source != claim.note_source.value or note.agent != claim.note_agent:
         note.source = claim.note_source.value
+        note.agent = claim.note_agent
         note.updated_at = now
     return note
 
@@ -516,6 +552,10 @@ class SQLiteClaimRepository:
             query = query.filter(ClaimRecord.subject_id == str(filters.subject_id))
         if filters.note_ref is not None:
             query = query.filter(ClaimNoteRecord.ref == filters.note_ref)
+        if filters.note_sources is not None:
+            query = query.filter(
+                ClaimNoteRecord.source.in_([source.value for source in filters.note_sources])
+            )
         if filters.proposal_id is not None:
             proposal_id = str(filters.proposal_id)
             query = query.filter(
@@ -528,6 +568,11 @@ class SQLiteClaimRepository:
                     ClaimNoteRecord.ref.in_(
                         select(literal(DECISION_NOTE_PREFIX) + ProposalDecisionRecord.id).where(
                             ProposalDecisionRecord.proposal_id == proposal_id
+                        )
+                    ),
+                    ClaimNoteRecord.ref.in_(
+                        select(literal(OPINION_NOTE_PREFIX) + AdvocateOpinionRecord.id).where(
+                            AdvocateOpinionRecord.proposal_id == proposal_id
                         )
                     ),
                 )

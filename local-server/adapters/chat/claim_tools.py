@@ -22,7 +22,13 @@ from adapters.chat.tools import (
 from adapters.web.schemas.claims import ClaimInput, ClaimResponse, ClaimVerdictRequest
 from domain.chat.value_objects import ToolOutcome
 from domain.ontology.exceptions import EntityNotFoundError
-from domain.versioning.claims import ClaimFilter, ClaimService, ClaimStateFilter, Validity
+from domain.versioning.claims import (
+    ClaimFilter,
+    ClaimService,
+    ClaimStateFilter,
+    NoteSource,
+    Validity,
+)
 
 _CLAIM_SCHEMA = {
     "type": "object",
@@ -30,7 +36,14 @@ _CLAIM_SCHEMA = {
         "key": {"type": "string", "description": '"<note_ref>#<n>", unique in the taxonomy'},
         "text": {"type": "string", "description": "The claim, in a sentence or two"},
         "note_ref": {"type": "string", "description": "The note it came from"},
-        "note_source": {"type": "string", "enum": ["maintainer", "reviewer"]},
+        "note_source": {"type": "string", "enum": [s.value for s in NoteSource]},
+        "note_agent": {
+            "type": "string",
+            "description": (
+                "Who you are (your client's name, e.g. Claude Code); required when"
+                " note_source is agent, and only then"
+            ),
+        },
         "note_text": {"type": "string", "description": "The note's full text"},
         "subject_id": {"type": "string", "description": "The entity the note was about"},
         "category_hint": {"type": "string"},
@@ -56,7 +69,8 @@ class SubmitClaimsTool(ToolBase):
     name = "submit_claims"
     description = (
         "Submit atomic claims split from maintainer or reviewer notes on a taxonomy, so"
-        " they can be triaged and judged. A claim whose key the taxonomy already has is"
+        " they can be triaged and judged. Your own observations are claims too, with"
+        " note_source agent and note_agent your name: they stay apart from people's. A claim whose key the taxonomy already has is"
         " replaced (its triage and verdict survive only if its text is unchanged; if it"
         " changed, a claim that was triaged or judged is kept as superseded and the new"
         " text is a new claim)."
@@ -122,8 +136,10 @@ class ListClaimsTool(ToolBase):
         " other than a real defect) or superseded (a re-split of its note no longer produced"
         " it). By default only the claims still needing attention are listed (open, triaged"
         " and judged); pass state for one state, or all. Filter by subject_id, note_ref,"
-        " proposal_id (claims split from a proposal's notes and decision reasons), triaged,"
-        " has_verdict or validity."
+        " proposal_id (claims split from a proposal's notes, decision reasons and advocates'"
+        " opinions), note_source (maintainer, reviewer or agent), triaged, has_verdict or"
+        " validity. A claim split from an advocate's opinion carries note_advocate_id and"
+        " note_advocate_version."
     )
     input_schema = {
         "type": "object",
@@ -132,6 +148,7 @@ class ListClaimsTool(ToolBase):
             "subject_id": {"type": "string"},
             "note_ref": {"type": "string"},
             "proposal_id": {"type": "string"},
+            "note_source": {"type": "string", "enum": [s.value for s in NoteSource]},
             "triaged": {"type": "boolean"},
             "has_verdict": {"type": "boolean"},
             "validity": {"type": "string", "enum": [v.value for v in Validity]},
@@ -151,6 +168,7 @@ class ListClaimsTool(ToolBase):
 
     def run(self, args: dict[str, Any]) -> ToolOutcome:
         validity = optional_str(args, "validity")
+        note_source = optional_str(args, "note_source")
         state = optional_str(args, "state") or ClaimStateFilter.NEEDS_ATTENTION.value
         for name in ("triaged", "has_verdict"):
             if args.get(name) is not None and not isinstance(args[name], bool):
@@ -161,6 +179,7 @@ class ListClaimsTool(ToolBase):
                 subject_id=optional_str(args, "subject_id"),
                 note_ref=optional_str(args, "note_ref"),
                 proposal_id=optional_str(args, "proposal_id"),
+                note_sources=(NoteSource(note_source),) if note_source else None,
                 triaged=args.get("triaged"),
                 has_verdict=args.get("has_verdict"),
                 validity=Validity(validity) if validity else None,

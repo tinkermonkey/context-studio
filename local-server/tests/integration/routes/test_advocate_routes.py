@@ -232,6 +232,16 @@ def test_asking_named_advocates_about_named_operations(client, world, executor):
     }
 
 
+def test_asking_can_end_the_run_with_claims(client, world, executor):
+    proposal = world.propose()
+    world.advocates.set_panel(world.taxonomy.id, [world.ontologist.id])
+    response = client.post(f"/api/proposals/{proposal.id}/opinions/runs", json={"claims": "triage"})
+    assert response.status_code == 202, response.text
+    assert executor.submitted[0][3] == {"proposal_id": proposal.id, "claims": "triage"}
+    refused = client.post(f"/api/proposals/{proposal.id}/opinions/runs", json={"claims": "all"})
+    assert refused.status_code == 422
+
+
 def test_asking_nobody_is_refused_before_a_run_starts(client, world, executor):
     proposal = world.propose()
     path = f"/api/proposals/{proposal.id}/opinions/runs"

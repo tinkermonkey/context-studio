@@ -98,13 +98,15 @@ CLAIM_INSTRUCTIONS = (
     " conversation. When a person states a problem or an intent about a taxonomy,"
     " call submit_claims with note_source reviewer, note_ref conversation:<client>:<date>"
     " (your client's name and today's date) and note_text the person's own words."
+    " Your own observations are claims too: submit_claims with note_source agent and"
+    " note_agent your client's name (they stay apart from people's)."
     " When a person judges a claim, including saying it works as designed, call"
     " judge_claim with their name as adjudicated_by. Call list_claims on the entity"
     " first (list_claims shows only the claims still needing attention; pass state"
     " all to see judged, resolved and superseded ones too), so a judgment lands on the"
     " existing claim and not a duplicate. A verdict"
     " is a judgment a person gave: never record your own observation as a person's"
-    " verdict or claim; judge_claim refuses without a name."
+    " verdict or as a reviewer's claim; judge_claim refuses without a name."
 )
 
 
