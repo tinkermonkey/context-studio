@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-07T23:46:23.914Z
+# Last updated: 2026-12-08T02:01:09.845Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -21912,4 +21912,9 @@
   target: testing.testcasesketch.gold-marking-writes-one-apply-per-row
   predicate: composes
   layer: testing
+  category: structural
+- source: data-store.collection.claim-notes
+  target: data-store.field.claim-notes-agent
+  predicate: composes
+  layer: data-store
   category: structural

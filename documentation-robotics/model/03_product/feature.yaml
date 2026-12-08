@@ -862,9 +862,9 @@ product.feature.advocate-concerns-become-claims:
   type: feature
   layer_id: product
   name: Advocate concerns become claims
-  description: "#2024: notes_to_claims reads an advocate's oppose and concern opinions as notes (note ref opinion:<opinion id>, text the rationale, affected entities the cited ids plus the operation's target, proposed change the suggested change); support and no view are skipped. The claims carry note source agent naming the advocate and persona version. An amended operation leaves its claims in place. advocate_review can end with the split and a triage when asked."
+  description: "#2024: notes_to_claims reads an advocate's oppose and concern opinions as notes (note ref opinion:<opinion id>, text the rationale, subject the operation's target, the cited ids and the target shown to the splitter and the claim's affected entities when it names none, the suggested change shown as what to propose); support and no view are skipped. The claims carry note source agent naming the advocate and persona version (stored on the note, with the advocate id and version derived from the opinion), and a proposal's claims include them. An amended operation leaves its claims in place. advocate_review can end with the split and a triage when asked (claims: split or triage, over the API, the chat and MCP). Over MCP a client's own observations are agent claims too (submit_claims with note_source agent and note_agent)."
   attributes:
-    status: planned
+    status: delivered
     priority: high
   metadata:
     created_at: 2026-12-05T13:11:13.830Z

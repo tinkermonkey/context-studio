@@ -1053,9 +1053,9 @@ testing.testcasesketch.advocate-concerns-split-into-agent-claims:
   type: testcasesketch
   layer_id: testing
   name: Advocate concerns split into agent claims
-  description: "#2024: an advocate review with oppose, concern and support opinions; the split makes claims only from oppose and concern, with source agent naming the advocate and version, affected ids the cited ids plus the target; amending the operation leaves the claims in place."
+  description: "#2024: an advocate review with oppose, concern and support opinions; the split makes claims only from oppose and concern, with source agent naming the advocate and version, affected ids the cited ids plus the target when the splitter names none; the triage runs after it; amending the operation leaves the claims in place. Built in tests/integration/pipelines/test_advocate_concerns_become_claims.py, tests/unit/domain/pipelines/test_notes_to_claims.py (TestAdvocateConcerns) and tests/integration/mcp/test_mcp_claim_tools.py."
   attributes:
-    status: draft
+    status: automated
     implementationFormat: automated
   metadata:
     created_at: 2026-12-05T13:11:08.314Z

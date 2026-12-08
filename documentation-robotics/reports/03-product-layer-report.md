@@ -705,14 +705,14 @@ flowchart TB
 
 **Type**: `feature`
 
-#2024: notes_to_claims reads an advocate's oppose and concern opinions as notes (note ref opinion:&lt;opinion id&gt;, text the rationale, affected entities the cited ids plus the operation's target, proposed change the suggested change); support and no view are skipped. The claims carry note source agent naming the advocate and persona version. An amended operation leaves its claims in place. advocate_review can end with the split and a triage when asked.
+#2024: notes_to_claims reads an advocate's oppose and concern opinions as notes (note ref opinion:&lt;opinion id&gt;, text the rationale, subject the operation's target, the cited ids and the target shown to the splitter and the claim's affected entities when it names none, the suggested change shown as what to propose); support and no view are skipped. The claims carry note source agent naming the advocate and persona version (stored on the note, with the advocate id and version derived from the opinion), and a proposal's claims include them. An amended operation leaves its claims in place. advocate_review can end with the split and a triage when asked (claims: split or triage, over the API, the chat and MCP). Over MCP a client's own observations are agent claims too (submit_claims with note_source agent and note_agent).
 
 #### Attributes
 
-| Name     | Value   |
-| -------- | ------- |
-| priority | high    |
-| status   | planned |
+| Name     | Value     |
+| -------- | --------- |
+| priority | high      |
+| status   | delivered |
 
 #### Relationships
 
@@ -4288,4 +4288,4 @@ extraction_benchmark.py check --spurious proposes, in the document's gold-check 
 
 ---
 
-Generated: 2026-12-08T00:13:21.223Z | Model Version: 0.1.0
+Generated: 2026-12-08T02:01:09.909Z | Model Version: 0.1.0

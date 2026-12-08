@@ -1600,7 +1600,7 @@ Apply the chosen operations in seq order under the proposal's run.
 
 **Type**: `operation`
 
-POST /api/proposals/\{proposal_id\}/opinions/runs: start an advocate_review run in the background on a proposal (202, the pending run) for its taxonomy's panel or named advocate_ids, about its pending operations or named seqs. Refused before a run starts with 404 for no such proposal and 422 when there is nobody to ask (an empty panel, an unknown or retired advocate); 503 when background runs are off.
+POST /api/proposals/\{proposal_id\}/opinions/runs: start an advocate_review run in the background on a proposal (202, the pending run) for its taxonomy's panel or named advocate_ids, about its pending operations or named seqs; claims (split or triage, #2024) ends the run by taking the oppose and concern opinions into claims. Refused before a run starts with 404 for no such proposal and 422 when there is nobody to ask (an empty panel, an unknown or retired advocate) or claims is another value; 503 when background runs are off.
 
 #### Attributes
 
@@ -4812,7 +4812,7 @@ GET /api/v1/admin/tasks — list all background tasks with status
 
 **Type**: `operation`
 
-The taxonomy's claims, oldest first. Filters include proposal_id (#2023: claims split from a proposal's operation notes and decision reasons) and, since #2028, state: needs_attention (the default when state is omitted: open, triaged and judged), all, or one of open, triaged, judged, resolved, not_a_defect, superseded. Pass state=all for the view before #2028.
+The taxonomy's claims, oldest first. Filters include proposal_id (#2023: claims split from a proposal's operation notes and decision reasons; #2024: and its advocates' opinions), note_source (#2024: maintainer, reviewer or agent, so measures include or exclude the agents' claims) and, since #2028, state: needs_attention (the default when state is omitted: open, triaged and judged), all, or one of open, triaged, judged, resolved, not_a_defect, superseded. Pass state=all for the view before #2028. A claim carries note_agent, and for an advocate's opinion note_advocate_id and note_advocate_version.
 
 #### Attributes
 
@@ -12016,4 +12016,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-08T01:12:38.502Z | Model Version: 0.1.0
+Generated: 2026-12-08T02:01:09.909Z | Model Version: 0.1.0

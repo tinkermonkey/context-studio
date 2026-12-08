@@ -876,7 +876,7 @@ data-store.collection.claim-notes:
   type: collection
   layer_id: data-store
   name: claim_notes
-  description: "claim_notes: one row per note a claim comes from, so a note's text is stored once and not per claim. Columns: id, taxonomy_id, ref (unique per taxonomy), source (maintainer or reviewer), text, created_at, updated_at. claims.note_id points at it (ON DELETE CASCADE). The proposal and decider of an op:/decision: note stay derived from its ref."
+  description: 'claim_notes: one row per note a claim comes from, so a note''s text is stored once and not per claim. Columns: id, taxonomy_id, ref (unique per taxonomy), source (maintainer, reviewer or agent), agent (#2024, nullable: who wrote an agent''s note, "<advocate name> v<persona version>" or a client''s name; added by migration 9a823d633fc7, null on every earlier note), text, created_at, updated_at. claims.note_id points at it (ON DELETE CASCADE). The proposal, decider and advocate version of an op:, decision: or opinion: note stay derived from its ref.'
   source_reference:
     provenance: manual
     locations:

@@ -1,0 +1,426 @@
+- type: update
+  elementId: data-model.objectschema.claim-note
+  layerName: data-model
+  before:
+    id: 5bba46c7-3f1d-4f80-903e-33809255062d
+    path: data-model.objectschema.claim-note
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Claim Note
+    description: "#2028: a note stored once per taxonomy and ref (claim_notes), read by every claim split from it: ref (op:<id>, decision:<id>, opinion:<id>, conversation:<client>:<date> or a client's own; the proposal a note came from and who decided stay derived from an op: or decision: ref, not stored), source (maintainer or reviewer; an agent source and its name are #2024's, not built yet) and text. A claim points at its note through note_id and reads the note's text and source."
+    attributes: &a1
+      type: object
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: ClaimNoteRecord
+    metadata: &a3
+      created_at: 2026-12-05T13:11:08.311Z
+      updated_at: 2026-12-05T13:11:08.311Z
+      version: 1
+  after:
+    id: 5bba46c7-3f1d-4f80-903e-33809255062d
+    path: data-model.objectschema.claim-note
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Claim Note
+    description: '#2028, #2024: a note stored once per taxonomy and ref (claim_notes), read by every claim split from it: ref (op:<id>, decision:<id>, opinion:<id>, conversation:<client>:<date> or a client''s own), source (maintainer, reviewer or agent), agent (#2024: who wrote an agent''s note, required of it and of no other: "<advocate name> v<persona version>" for an advocate''s opinion, a client''s name such as Claude Code otherwise) and text. The proposal a note came from, who decided it and, for an opinion: note, the advocate and persona version are derived from its ref (op:, decision: or opinion:), not stored; the agent is stored because a client''s agent is named nowhere else. A claim points at its note through note_id and reads the note''s text, source and agent.'
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T01:58:17.964Z
+  sequenceNumber: 0
+
+- type: update
+  elementId: data-model.objectschema.claim-entity
+  layerName: data-model
+  before:
+    id: 1155ce47-b6cd-4cf0-b560-1276d49fb09a
+    path: data-model.objectschema.claim-entity
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Claim Entity
+    description: "Domain entity: a claim about a taxonomy (from notes or a client), with its triage and verdict. #2028: it points at its note (Claim Note) through the claims table's note_id instead of copying the note's text, keeps its verdict_history (Claim Verdict) and records supersession (superseded_at, superseded_by: the run of the re-split, if a run did it). Only superseded is stored: its state (open, triaged, judged, resolved, not_a_defect, superseded) is derived on read, in that priority (superseded, resolved, a verdict's validity, triage, open). #2022: resolved_by_operation_id. #2024: note source agent, naming the agent (not built yet)."
+    attributes: &a1
+      type: object
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/claims.py
+          symbol: Claim
+    metadata: &a3
+      created_at: 2026-11-19T14:54:15.821Z
+      updated_at: 2026-11-19T14:54:15.821Z
+      version: 1
+  after:
+    id: 1155ce47-b6cd-4cf0-b560-1276d49fb09a
+    path: data-model.objectschema.claim-entity
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Claim Entity
+    description: "Domain entity: a claim about a taxonomy (from notes or a client), with its triage and verdict. #2028: it points at its note (Claim Note) through the claims table's note_id instead of copying the note's text, keeps its verdict_history (Claim Verdict) and records supersession (superseded_at, superseded_by: the run of the re-split, if a run did it). Only superseded is stored: its state (open, triaged, judged, resolved, not_a_defect, superseded) is derived on read, in that priority (superseded, resolved, a verdict's validity, triage, open). #2022: resolved_by_operation_id. #2024: note_source may be agent, with note_agent naming the agent (a Claim names one for an agent's note and none otherwise); and, derived on read from an opinion: note ref like note_proposal_id is from an op: or decision: ref, note_advocate_id and note_advocate_version name the advocate and persona version whose opinion it is, so a claim's advocate version is one lookup away (#2025 counts judged claims per version from them). ClaimFilter takes note_sources, so measures include or exclude the agents' claims (HUMAN_SOURCES is what triage is scored against)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T01:58:23.448Z
+  sequenceNumber: 1
+
+- type: update
+  elementId: data-store.collection.claim-notes
+  layerName: data-store
+  before:
+    id: acf74101-7445-428e-a3aa-45c6a8452db1
+    path: data-store.collection.claim-notes
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: claim_notes
+    description: "claim_notes: one row per note a claim comes from, so a note's text is stored once and not per claim. Columns: id, taxonomy_id, ref (unique per taxonomy), source (maintainer or reviewer), text, created_at, updated_at. claims.note_id points at it (ON DELETE CASCADE). The proposal and decider of an op:/decision: note stay derived from its ref."
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: ClaimNoteRecord
+    metadata: &a2
+      created_at: 2026-12-05T13:11:08.311Z
+      updated_at: 2026-12-05T13:11:08.311Z
+      version: 1
+  after:
+    id: acf74101-7445-428e-a3aa-45c6a8452db1
+    path: data-store.collection.claim-notes
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: claim_notes
+    description: 'claim_notes: one row per note a claim comes from, so a note''s text is stored once and not per claim. Columns: id, taxonomy_id, ref (unique per taxonomy), source (maintainer, reviewer or agent), agent (#2024, nullable: who wrote an agent''s note, "<advocate name> v<persona version>" or a client''s name; added by migration 9a823d633fc7, null on every earlier note), text, created_at, updated_at. claims.note_id points at it (ON DELETE CASCADE). The proposal, decider and advocate version of an op:, decision: or opinion: note stay derived from its ref.'
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-08T01:58:25.248Z
+  sequenceNumber: 2
+
+- type: update
+  elementId: application.applicationprocess.notes-to-claims-pipeline
+  layerName: application
+  before:
+    id: 79efbaf9-5554-49b4-8aa5-6fd74aec19f2
+    path: application.applicationprocess.notes-to-claims-pipeline
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Notes To Claims Pipeline
+    description: Splits notes into claims against the taxonomy and stores them. Entity names resolve through claim ref resolution; category hints come from the run's configuration, whose default is the neutral category set. Scope proposal_id reads a proposal's op:<operation id> notes, decision:<decision id> reasons and (#2024) its advocates' oppose and concern opinions as opinion:<opinion id> notes (source agent, naming the advocate and persona version; affected ids the cited ids plus the operation's target; proposed change the suggested change). Each note is stored once (#2028). A re-split supersedes the claims it no longer produces instead of deleting them (#2028).
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/notes_to_claims/orchestrator.py
+          symbol: NotesToClaimsOrchestrator
+    metadata: &a2
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  after:
+    id: 79efbaf9-5554-49b4-8aa5-6fd74aec19f2
+    path: application.applicationprocess.notes-to-claims-pipeline
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Notes To Claims Pipeline
+    description: 'Splits notes into claims against the taxonomy and stores them. Entity names resolve through claim ref resolution; category hints come from the run''s configuration, whose default is the neutral category set. Scope proposal_id reads a proposal''s op:<operation id> notes, decision:<decision id> reasons and (#2024) its advocates'' oppose and concern opinions as opinion:<opinion id> notes (support and no view are skipped; stale ones stay, so amending an operation leaves its claims in place): source agent, naming "<advocate name> v<persona version>"; the note text the rationale, its subject the operation''s target (the taxonomy for an opinion on the whole proposal); the splitter is shown the entities cited and the operation''s target, and the suggested change, and a claim it names no entity for is about the cited ones. A client''s note (scope notes) may be an agent''s too, with the agent named. Each note is stored once (#2028). A re-split supersedes the claims it no longer produces instead of deleting them (#2028).'
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-08T01:58:27.689Z
+  sequenceNumber: 3
+
+- type: update
+  elementId: application.applicationprocess.advocate-review-pipeline
+  layerName: application
+  before:
+    id: ad589605-f150-4fbb-9883-c504c5530406
+    path: application.applicationprocess.advocate-review-pipeline
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Advocate Review Pipeline
+    description: "The advocate_review pipeline type (domain/pipelines/advocate_review/): input {proposal_id, advocate_ids?, seqs?, taxonomy_id?, split_claims?}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Its persona is the system prompt (system_prompt(): name, constituent, perspective, and its stated bar for oppose and concern only when it has one, so a persona with no bar is prompted exactly as before) and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata. When asked (#2024), it ends by splitting the run's oppose and concern opinions into claims and triaging them."
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/advocate_review/orchestrator.py
+          symbol: AdvocateReviewOrchestrator
+    metadata: &a2
+      created_at: 2026-11-29T10:54:17.694Z
+      updated_at: 2026-11-29T10:54:17.694Z
+      version: 1
+  after:
+    id: ad589605-f150-4fbb-9883-c504c5530406
+    path: application.applicationprocess.advocate-review-pipeline
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Advocate Review Pipeline
+    description: "The advocate_review pipeline type (domain/pipelines/advocate_review/): input {proposal_id, advocate_ids?, seqs?, taxonomy_id?, claims?}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Its persona is the system prompt (system_prompt(): name, constituent, perspective, and its stated bar for oppose and concern only when it has one, so a persona with no bar is prompted exactly as before) and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata. When asked (#2024: claims split, or triage) it ends by taking the opinions into claims through the ClaimStep port (the orchestrator factory runs notes_to_claims on the proposal, then for triage claim_triage on its untriaged claims, each with its pipeline's default configuration under the run's id, as steps of the run): a step that fails is a warning and the recorded opinions stand; each step's result is in the run's output under claims; without the port, or for another value, the run is refused."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-08T01:58:31.568Z
+  sequenceNumber: 4
+
+- type: add
+  elementId: data-store.field.claim-notes-agent
+  layerName: data-store
+  after:
+    id: 75d673e0-0729-4509-963b-d4993faa116b
+    path: data-store.field.claim-notes-agent
+    spec_node_id: data-store.field
+    type: field
+    layer_id: data-store
+    name: claim_notes.agent
+    description: 'claim_notes.agent (#2024): who wrote an agent''s note (source agent): "<advocate name> v<persona version>" for an advocate''s opinion, a client''s name such as Claude Code otherwise; null for a maintainer''s or reviewer''s note and on every note written before migration 9a823d633fc7.'
+    attributes:
+      dataType: string
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: ClaimNoteRecord
+    metadata:
+      created_at: 2026-12-08T01:58:41.646Z
+      updated_at: 2026-12-08T01:58:41.646Z
+      version: 1
+  timestamp: 2026-12-08T01:58:41.664Z
+  sequenceNumber: 5
+
+- type: relationship-add
+  elementId: data-store.collection.claim-notes::composes::data-store.field.claim-notes-agent
+  layerName: data-store
+  after:
+    source: data-store.collection.claim-notes
+    target: data-store.field.claim-notes-agent
+    predicate: composes
+    layer: data-store
+    category: structural
+  timestamp: 2026-12-08T01:58:41.664Z
+  sequenceNumber: 6
+
+- type: update
+  elementId: product.feature.advocate-concerns-become-claims
+  layerName: product
+  before:
+    id: 564b313d-b938-4e2b-857c-b5a4ac7c3a98
+    path: product.feature.advocate-concerns-become-claims
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Advocate concerns become claims
+    description: "#2024: notes_to_claims reads an advocate's oppose and concern opinions as notes (note ref opinion:<opinion id>, text the rationale, affected entities the cited ids plus the operation's target, proposed change the suggested change); support and no view are skipped. The claims carry note source agent naming the advocate and persona version. An amended operation leaves its claims in place. advocate_review can end with the split and a triage when asked."
+    attributes:
+      status: planned
+      priority: high
+    metadata: &a1
+      created_at: 2026-12-05T13:11:13.830Z
+      updated_at: 2026-12-05T13:11:13.830Z
+      version: 1
+  after:
+    id: 564b313d-b938-4e2b-857c-b5a4ac7c3a98
+    path: product.feature.advocate-concerns-become-claims
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Advocate concerns become claims
+    description: "#2024: notes_to_claims reads an advocate's oppose and concern opinions as notes (note ref opinion:<opinion id>, text the rationale, subject the operation's target, the cited ids and the target shown to the splitter and the claim's affected entities when it names none, the suggested change shown as what to propose); support and no view are skipped. The claims carry note source agent naming the advocate and persona version (stored on the note, with the advocate id and version derived from the opinion), and a proposal's claims include them. An amended operation leaves its claims in place. advocate_review can end with the split and a triage when asked (claims: split or triage, over the API, the chat and MCP). Over MCP a client's own observations are agent claims too (submit_claims with note_source agent and note_agent)."
+    attributes:
+      status: delivered
+      priority: high
+    metadata: *a1
+  timestamp: 2026-12-08T01:58:45.949Z
+  sequenceNumber: 7
+
+- type: update
+  elementId: testing.testcasesketch.advocate-concerns-split-into-agent-claims
+  layerName: testing
+  before:
+    id: 887a36ee-744d-4bf4-865b-2f0cf1e95b40
+    path: testing.testcasesketch.advocate-concerns-split-into-agent-claims
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Advocate concerns split into agent claims
+    description: "#2024: an advocate review with oppose, concern and support opinions; the split makes claims only from oppose and concern, with source agent naming the advocate and version, affected ids the cited ids plus the target; amending the operation leaves the claims in place."
+    attributes:
+      status: draft
+      implementationFormat: automated
+    metadata: &a1
+      created_at: 2026-12-05T13:11:08.314Z
+      updated_at: 2026-12-05T13:11:08.314Z
+      version: 1
+  after:
+    id: 887a36ee-744d-4bf4-865b-2f0cf1e95b40
+    path: testing.testcasesketch.advocate-concerns-split-into-agent-claims
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Advocate concerns split into agent claims
+    description: "#2024: an advocate review with oppose, concern and support opinions; the split makes claims only from oppose and concern, with source agent naming the advocate and version, affected ids the cited ids plus the target when the splitter names none; the triage runs after it; amending the operation leaves the claims in place. Built in tests/integration/pipelines/test_advocate_concerns_become_claims.py, tests/unit/domain/pipelines/test_notes_to_claims.py (TestAdvocateConcerns) and tests/integration/mcp/test_mcp_claim_tools.py."
+    attributes:
+      status: automated
+      implementationFormat: automated
+    metadata: *a1
+  timestamp: 2026-12-08T01:58:47.978Z
+  sequenceNumber: 8
+
+- type: update
+  elementId: api.operation.list-claims
+  layerName: api
+  before:
+    id: c101123f-d8c1-4d00-971f-fde76ec73eac
+    path: api.operation.list-claims
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Claims
+    description: "The taxonomy's claims, oldest first. Filters include proposal_id (#2023: claims split from a proposal's operation notes and decision reasons) and, since #2028, state: needs_attention (the default when state is omitted: open, triaged and judged), all, or one of open, triaged, judged, resolved, not_a_defect, superseded. Pass state=all for the view before #2028."
+    attributes: &a1
+      operationId: list_claims_api_taxonomies__taxonomy_id__claims_get
+      summary: List Claims
+      tags: claims
+      http_method: GET
+      http_path: /api/taxonomies/{taxonomy_id}/claims
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/claims_routes.py
+          symbol: list_claims
+    metadata: &a3
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: c101123f-d8c1-4d00-971f-fde76ec73eac
+    path: api.operation.list-claims
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Claims
+    description: "The taxonomy's claims, oldest first. Filters include proposal_id (#2023: claims split from a proposal's operation notes and decision reasons; #2024: and its advocates' opinions), note_source (#2024: maintainer, reviewer or agent, so measures include or exclude the agents' claims) and, since #2028, state: needs_attention (the default when state is omitted: open, triaged and judged), all, or one of open, triaged, judged, resolved, not_a_defect, superseded. Pass state=all for the view before #2028. A claim carries note_agent, and for an advocate's opinion note_advocate_id and note_advocate_version."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T01:58:49.710Z
+  sequenceNumber: 9
+
+- type: update
+  elementId: api.operation.ask-advocates
+  layerName: api
+  before:
+    id: 0fbad2cd-0339-46c5-ae6f-f3e65a472573
+    path: api.operation.ask-advocates
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Ask advocates
+    description: "POST /api/proposals/{proposal_id}/opinions/runs: start an advocate_review run in the background on a proposal (202, the pending run) for its taxonomy's panel or named advocate_ids, about its pending operations or named seqs. Refused before a run starts with 404 for no such proposal and 422 when there is nobody to ask (an empty panel, an unknown or retired advocate); 503 when background runs are off."
+    attributes: &a1
+      operationId: ask_advocates
+      summary: Ask the advocates about a proposal
+      tags: advocates
+      http_method: POST
+      http_path: /api/proposals/{proposal_id}/opinions/runs
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: ask_advocates
+    metadata: &a3
+      created_at: 2026-11-29T10:54:54.076Z
+      updated_at: 2026-11-29T10:54:54.076Z
+      version: 1
+  after:
+    id: 0fbad2cd-0339-46c5-ae6f-f3e65a472573
+    path: api.operation.ask-advocates
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Ask advocates
+    description: "POST /api/proposals/{proposal_id}/opinions/runs: start an advocate_review run in the background on a proposal (202, the pending run) for its taxonomy's panel or named advocate_ids, about its pending operations or named seqs; claims (split or triage, #2024) ends the run by taking the oppose and concern opinions into claims. Refused before a run starts with 404 for no such proposal and 422 when there is nobody to ask (an empty panel, an unknown or retired advocate) or claims is another value; 503 when background runs are off."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T01:58:55.996Z
+  sequenceNumber: 10
+
+- type: update
+  elementId: application.applicationcomponent.advocate-chat-tools
+  layerName: application
+  before:
+    id: 7cc24c20-e800-419e-9b93-6c3f73dcbd76
+    path: application.applicationcomponent.advocate-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Advocate Chat Tools
+    description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel, each with its persona, its stated bar when it has one, and (#2025) its hit rate per persona version from judged claims with the number judged), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; allowed on a mirrored taxonomy, since it changes nothing) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app."
+    attributes: &a1
+      type: internal
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: local-server/adapters/chat/advocate_tools.py
+          symbol: build_advocate_read_tools
+    metadata: &a3
+      created_at: 2026-11-29T10:54:52.585Z
+      updated_at: 2026-11-29T10:54:52.585Z
+      version: 1
+  after:
+    id: 7cc24c20-e800-419e-9b93-6c3f73dcbd76
+    path: application.applicationcomponent.advocate-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Advocate Chat Tools
+    description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel, each with its persona, its stated bar when it has one, and (#2025) its hit rate per persona version from judged claims with the number judged), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; claims split or triage (#2024) ends the run with the opinions as claims; allowed on a mirrored taxonomy, since it changes nothing, though a claims step on one needs the client's own MCP call) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T01:58:58.279Z
+  sequenceNumber: 11
+
+- type: update
+  elementId: application.applicationcomponent.claim-chat-tools
+  layerName: application
+  before:
+    id: 6418bace-3431-45a2-b437-1afe4815c0e3
+    path: application.applicationcomponent.claim-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Claim Chat Tools
+    description: "Chat/MCP tools on a taxonomy's claims: submit_claims (note source maintainer, reviewer or agent; agent names the agent, #2024), list_claims (filtered by state and by proposal, #2022, #2023, #2028), and judge_claim (#2021): sets or clears a claim's verdict through ClaimService.set_verdict with adjudicated_by required, the person who judged it by name; its description says a verdict is a judgment a person gave, never the agent's own."
+    attributes: &a1
+      type: internal
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: local-server/adapters/chat/claim_tools.py
+          symbol: JudgeClaimTool
+    metadata: &a3
+      created_at: 2026-11-19T14:51:26.964Z
+      updated_at: 2026-11-19T14:51:26.964Z
+      version: 1
+  after:
+    id: 6418bace-3431-45a2-b437-1afe4815c0e3
+    path: application.applicationcomponent.claim-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Claim Chat Tools
+    description: "Chat/MCP tools on a taxonomy's claims: submit_claims (note source maintainer, reviewer or agent; an agent's note names the agent in note_agent, such as the client's name, and no other does, #2024; the MCP instructions tell a client to record its own observations that way), list_claims (filtered by state, by proposal (#2022, #2023, #2028; #2024 includes its advocates' opinions) and by note_source (#2024); a claim split from an advocate's opinion carries note_advocate_id and note_advocate_version), and judge_claim (#2021): sets or clears a claim's verdict through ClaimService.set_verdict with adjudicated_by required, the person who judged it by name; its description says a verdict is a judgment a person gave, never the agent's own."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T01:59:00.418Z
+  sequenceNumber: 12
+
