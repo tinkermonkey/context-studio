@@ -284,6 +284,56 @@ def test_a_note_is_stored_once(repo):
     }
 
 
+def test_an_agents_note_is_stored_once_with_its_agent_and_listed_apart(repo):
+    repo.upsert(
+        [
+            claim("n1#1", note_ref="n1"),
+            Claim(
+                taxonomy_id=TAXONOMY,
+                key="a1#1",
+                text="Seems off",
+                note_ref="a1",
+                note_source=NoteSource.AGENT,
+                note_agent="Newcomer v2",
+            ),
+            Claim(
+                taxonomy_id=TAXONOMY,
+                key="a1#2",
+                text="Also off",
+                note_ref="a1",
+                note_source=NoteSource.AGENT,
+                note_agent="Newcomer v2",
+            ),
+        ]
+    )
+
+    agents = repo.list_claims(ClaimFilter(taxonomy_id=TAXONOMY, note_sources=(NoteSource.AGENT,)))
+    people = repo.list_claims(
+        ClaimFilter(taxonomy_id=TAXONOMY, note_sources=(NoteSource.MAINTAINER, NoteSource.REVIEWER))
+    )
+    assert [(c.key, c.note_source, c.note_agent) for c in agents] == [
+        ("a1#1", NoteSource.AGENT, "Newcomer v2"),
+        ("a1#2", NoteSource.AGENT, "Newcomer v2"),
+    ]
+    assert [(c.key, c.note_agent) for c in people] == [("n1#1", None)]
+    assert repo.count_claims(ClaimFilter(taxonomy_id=TAXONOMY)) == 3
+    # A later claim of the note that names another agent renames the note, for every claim
+    repo.upsert(
+        [
+            Claim(
+                taxonomy_id=TAXONOMY,
+                key="a1#3",
+                text="Third",
+                note_ref="a1",
+                note_source=NoteSource.AGENT,
+                note_agent="Newcomer v3",
+            )
+        ]
+    )
+    renamed = repo.list_claims(ClaimFilter(taxonomy_id=TAXONOMY, note_ref="a1"))
+    assert {c.note_agent for c in renamed} == {"Newcomer v3"}
+
+
 def test_the_states_filter(repo):
     a, b, c, d, e = repo.upsert([claim(f"n#{n}") for n in range(1, 6)])
     repo.save_triage(b.id, triage())

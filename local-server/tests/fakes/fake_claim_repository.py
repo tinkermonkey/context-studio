@@ -146,6 +146,7 @@ class FakeClaimRepository:
                 self.claims[claim_id] = replace(
                     other,
                     note_source=saved.note_source,
+                    note_agent=saved.note_agent,
                     note_text=saved.note_text if saved.note_text is not None else other.note_text,
                 )
 
@@ -184,6 +185,7 @@ class FakeClaimRepository:
             and in_state
             and (f.subject_id is None or claim.subject_id == f.subject_id)
             and (f.note_ref is None or claim.note_ref == f.note_ref)
+            and (f.note_sources is None or claim.note_source in f.note_sources)
             and (f.keys is None or claim.key in f.keys)
             and (f.triaged is None or (claim.triage is not None) == f.triaged)
             and (f.has_verdict is None or (claim.verdict is not None) == f.has_verdict)

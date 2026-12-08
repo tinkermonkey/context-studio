@@ -73,6 +73,14 @@ class TestEntities:
         with pytest.raises(ValueError, match=field_name):
             ClaimVerdict(validity="real_defect", adjudicated_by="user", **{field_name: -1})
 
+    def test_an_agents_note_names_the_agent_and_no_other_note_does(self):
+        agent = claim(note_source="agent", note_agent="  Newcomer v2 ")
+        assert (agent.note_source, agent.note_agent) == (NoteSource.AGENT, "Newcomer v2")
+        with pytest.raises(ValueError, match="names the agent"):
+            claim(note_source="agent")
+        with pytest.raises(ValueError, match="only an agent's note"):
+            claim(note_source="reviewer", note_agent="Claude Code")
+
     def test_a_verdict_names_who_gave_it(self):
         with pytest.raises(ValueError, match="adjudicated_by"):
             ClaimVerdict(validity="real_defect", adjudicated_by=" ")

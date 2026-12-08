@@ -117,6 +117,23 @@ def test_submit_list_get_and_export(client):
     assert [c["key"] for c in lines] == ["n1#1", "n1#2"]
 
 
+def test_an_agents_claims_name_the_agent_and_are_listed_apart(client):
+    agent = body("a#1", note_source="agent", note_agent="Claude Code")
+    assert client.post(f"/api/taxonomies/{T}/claims", json=agent).status_code == 200
+    assert client.post(f"/api/taxonomies/{T}/claims", json=body("n#1")).status_code == 200
+
+    listed = client.get(f"/api/taxonomies/{T}/claims", params={"note_source": "agent"}).json()
+    assert [(c["key"], c["note_agent"]) for c in listed["items"]] == [("a#1", "Claude Code")]
+    assert listed["items"][0]["note_advocate_id"] is None
+    assert client.get(f"/api/taxonomies/{T}/claims").json()["total"] == 2
+
+    # An agent's note names the agent, and no other does
+    nameless = client.post(f"/api/taxonomies/{T}/claims", json=body("b#1", note_source="agent"))
+    assert nameless.status_code == 422 and "names the agent" in nameless.text
+    named = client.post(f"/api/taxonomies/{T}/claims", json=body("c#1", note_agent="Claude Code"))
+    assert named.status_code == 422 and "only an agent's" in named.text
+
+
 def test_filters(client, service):
     stored = client.post(f"/api/taxonomies/{T}/claims", json=body("n1#1", "n2#1")).json()
     service.save_triage(stored[0]["id"], ClaimTriage(validity="real_defect", model="clef"))

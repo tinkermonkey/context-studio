@@ -34,10 +34,19 @@ SCORE_LEVELS = range(0, 4)
 
 
 class NoteSource(str, Enum):
-    """Whose note a claim came from."""
+    """
+    Whose note a claim came from: a maintainer's or a reviewer's (people), or an
+    agent's (an advocate's concern or a client's own observation), kept apart
+    from the people's in gold and measures.
+    """
 
     MAINTAINER = "maintainer"
     REVIEWER = "reviewer"
+    AGENT = "agent"
+
+
+# The notes people wrote: what triage is scored against
+HUMAN_SOURCES = (NoteSource.MAINTAINER, NoteSource.REVIEWER)
 
 
 class Validity(str, Enum):
@@ -228,7 +237,10 @@ class Claim:
         key: Stable within the taxonomy: "<note_ref>#<n>" (DR's claim_id)
         text: The claim, in one sentence or two
         note_ref: The note it came from (a client's note id, an operation or a decision)
-        note_source: A maintainer's or a reviewer's note
+        note_source: A maintainer's, a reviewer's or an agent's note
+        note_agent: The agent that wrote the note (an advocate and its persona
+            version, e.g. "Newcomer v2", or a client such as "Claude Code");
+            required of an agent's note and of no other. Stored with the note
         note_text: The note's full text (stored once, with the note, and read
             into each claim split from it)
         subject_id: The entity the note was about, if any
@@ -254,6 +266,10 @@ class Claim:
         note_decided_by: Who made the decision the note is the reason for ("user",
             "policy", an agent source); None unless the note is a decision's.
             Set when the claim is read
+        note_advocate_id, note_advocate_version: The advocate and the persona
+            version whose opinion ("opinion:<id>") the note is; None for any
+            other note. Set when the claim is read, so a claim's advocate
+            version is one lookup away
         id, created_at, updated_at: Identity and timestamps
     """
 
@@ -263,6 +279,7 @@ class Claim:
     note_ref: str
     note_source: NoteSource
     note_text: Optional[str] = None
+    note_agent: Optional[str] = None
     subject_id: Optional[str] = None
     category_hint: Optional[str] = None
     affected_ids: list[str] = field(default_factory=list)
@@ -278,6 +295,8 @@ class Claim:
     resolved_by_proposal_id: Optional[str] = None
     note_proposal_id: Optional[str] = None
     note_decided_by: Optional[str] = None
+    note_advocate_id: Optional[str] = None
+    note_advocate_version: Optional[int] = None
     id: str = field(default_factory=lambda: str(uuid4()))
     created_at: datetime = field(default_factory=_now)
     updated_at: datetime = field(default_factory=_now)
@@ -301,6 +320,11 @@ class Claim:
         self.note_source = NoteSource(self.note_source)
         self.key = str(self.key or "").strip()
         self.note_ref = str(self.note_ref or "").strip()
+        self.note_agent = str(self.note_agent or "").strip() or None
+        if self.note_source is NoteSource.AGENT and self.note_agent is None:
+            raise ValueError(f"Claim {self.key}: an agent's note names the agent (note_agent)")
+        if self.note_source is not NoteSource.AGENT and self.note_agent is not None:
+            raise ValueError(f"Claim {self.key}: only an agent's note names an agent")
         for name in ("key", "text", "note_ref"):
             if not str(getattr(self, name) or "").strip():
                 raise ValueError(f"A claim's {name} is required")
@@ -315,19 +339,21 @@ class ClaimFilter:
         taxonomy_id: The taxonomy
         subject_id: Only claims about this entity
         note_ref: Only claims from this note
+        note_sources: Only claims from notes of these sources
         triaged: Only triaged (True) or untriaged (False) claims
         has_verdict: Only claims with (True) or without (False) a verdict
         validity: Only claims whose triage found this validity
         states: Only claims in one of these states; unset, every state but
             superseded (a superseded claim is listed only when asked for)
         proposal_id: Only claims split from a note of this proposal: its
-            operations' notes and its decisions' reasons
+            operations' notes, its decisions' reasons and its advocates' opinions
         keys: Only these claim keys
     """
 
     taxonomy_id: str
     subject_id: Optional[str] = None
     note_ref: Optional[str] = None
+    note_sources: Optional[tuple[NoteSource, ...]] = None
     triaged: Optional[bool] = None
     has_verdict: Optional[bool] = None
     validity: Optional[Validity] = None

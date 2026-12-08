@@ -2127,7 +2127,9 @@ class ClaimNoteRecord(Base):
         taxonomy_id: The taxonomy it is about (deleted with it)
         ref: The note's reference ("op:<id>", "decision:<id>" or a client's own),
             unique within the taxonomy
-        source: A maintainer's or a reviewer's note
+        source: A maintainer's, a reviewer's or an agent's note
+        agent: The agent that wrote an agent's note (an advocate and its persona
+            version, or a client such as "Claude Code"); null for the others
         text: The note's full text, if known
         created_at, updated_at: Timestamps (UTC)
     """
@@ -2143,6 +2145,7 @@ class ClaimNoteRecord(Base):
     )
     ref: Mapped[str] = mapped_column(String(255), nullable=False)
     source: Mapped[str] = mapped_column(String(20), nullable=False)
+    agent: Mapped[str | None] = mapped_column(String(255), nullable=True)
     text: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False)
