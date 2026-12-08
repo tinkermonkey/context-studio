@@ -75,10 +75,16 @@ class ProposedOperationRequest(BaseModel):
     """One operation as proposed."""
 
     seq: int = Field(..., description="Position in the proposal; operations apply in this order")
-    op: OperationType = Field(..., description="create, update, move or delete")
+    op: OperationType = Field(
+        ...,
+        description="create, update, move, delete, or merge (individuals only: fold the "
+        "individuals in fields.merged_ids into the target)",
+    )
     kind: OperationKind = Field(..., description="The kind of entity targeted")
     target_id: Optional[str] = Field(
-        default=None, description="The existing entity (update, move, delete); omit for a create"
+        default=None,
+        description="The existing entity (update, move, delete); for a merge, the individual "
+        "that survives; omit for a create",
     )
     ref: Optional[str] = Field(
         default=None,
@@ -88,7 +94,8 @@ class ProposedOperationRequest(BaseModel):
     fields: dict[str, Any] = Field(
         default_factory=dict,
         description="For a create, every field; for an update, only the changed ones; "
-        "for a move, the new parent, scheme or taxonomy. An update may give description, "
+        "for a move, the new parent, scheme or taxonomy; for a merge, only merged_ids (a list "
+        "of existing individual ids of the target's dataset). An update may give description, "
         'vision or standard_reference as anchored edits instead of a whole value: {"edits": [{"after": anchor, '
         '"insert": text} | {"replace": anchor, "with": text} | {"delete": anchor}, ...]}, '
         "applied in order; each anchor must appear exactly once in the current text. An "
@@ -877,6 +884,11 @@ class ProposedOperationResponse(BaseModel):
         'dataset it may be. Choose one at apply with chosen_alternatives {"kind": "existing", '
         '"entity_id"}',
     )
+    merged_titles: dict[str, str] = Field(
+        default_factory=dict,
+        description="A merge only: the title of each merged individual by id, from the "
+        "individual or, once deleted, from its delete change event",
+    )
     possible_duplicates: list[PossibleDuplicateResponse] = Field(
         default_factory=list,
         description="An individual create that is pending or failed, or was applied by this "
@@ -1177,6 +1189,7 @@ class ChangeProposalResponse(BaseModel):
         type_usage: Optional[dict[str, DeleteBlockers]] = None,
         dataset_impacts: Optional[dict[str, list[DatasetImpact]]] = None,
         alternative_titles: Optional[dict[str, str]] = None,
+        merged_titles: Optional[dict[str, str]] = None,
         domain_range_mismatches: Optional[dict[str, str]] = None,
         links: Collection[ProposalLinkResponse] = (),
         mapping_uses: Optional[dict[str, list[MappingUse]]] = None,
@@ -1243,6 +1256,11 @@ class ChangeProposalResponse(BaseModel):
             operation.possible_duplicates = [
                 PossibleDuplicateResponse.model_validate(d) for d in flags.get(operation.id, [])
             ]
+        named = merged_titles or {}
+        for operation in response.operations:
+            operation.merged_titles = {
+                i: named[i] for i in operation.fields.get("merged_ids") or [] if i in named
+            }
         titles = alternative_titles or {}
         for operation in response.operations:
             for alternative in operation.alternatives:

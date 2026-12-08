@@ -1151,6 +1151,7 @@ class SQLiteOntologyRepository:
                 orm_entity.description = individual.description
                 orm_entity.data_properties = mapped_orm.data_properties
                 orm_entity.external_references = mapped_orm.external_references
+                orm_entity.alternative_labels = mapped_orm.alternative_labels
                 orm_entity.status = individual.status.value
                 orm_entity.source_run_id = individual.source_run_id
                 orm_entity.last_modified = datetime.now(timezone.utc)
@@ -2544,6 +2545,7 @@ class SQLiteOntologyRepository:
                 cast(list[dict[str, Any]], orm_entity.external_references) or []
             ),
             dataset_id=cast(str | None, orm_entity.dataset_id),
+            alternative_labels=list(cast(list[str], orm_entity.alternative_labels) or []),
         )
 
     def _would_create_cycle(

@@ -16,8 +16,8 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 234   |
-| Intra-Layer Relationships | 513   |
+| Elements                  | 235   |
+| Intra-Layer Relationships | 515   |
 | Inter-Layer Relationships | 624   |
 | Inbound Relationships     | 299   |
 | Outbound Relationships    | 325   |
@@ -143,6 +143,7 @@ Application components, services, and interactions.
 | `application.applicationfunction.mapping-rule-fix-suggestions`              | `applicationfunction`      | 5             |
 | `application.applicationfunction.mapping-rule-replacement-candidates`       | `applicationfunction`      | 4             |
 | `application.applicationfunction.mapping-rules-at-risk`                     | `applicationfunction`      | 2             |
+| `application.applicationfunction.merge-individuals`                         | `applicationfunction`      | 2             |
 | `application.applicationfunction.network-metrics-function`                  | `applicationfunction`      | 2             |
 | `application.applicationfunction.possible-duplicate-finder`                 | `applicationfunction`      | 1             |
 | `application.applicationfunction.proposal-amendment`                        | `applicationfunction`      | 2             |
@@ -237,7 +238,7 @@ Application components, services, and interactions.
 | `application.applicationservice.ontology-deserializer`                      | `applicationservice`       | 3             |
 | `application.applicationservice.ontology-repository`                        | `applicationservice`       | 45            |
 | `application.applicationservice.ontology-serializer`                        | `applicationservice`       | 3             |
-| `application.applicationservice.ontology-service`                           | `applicationservice`       | 25            |
+| `application.applicationservice.ontology-service`                           | `applicationservice`       | 26            |
 | `application.applicationservice.opinion-service`                            | `applicationservice`       | 1             |
 | `application.applicationservice.page-fetcher`                               | `applicationservice`       | 2             |
 | `application.applicationservice.pipeline-registry`                          | `applicationservice`       | 1             |
@@ -247,7 +248,7 @@ Application components, services, and interactions.
 | `application.applicationservice.pipeline-selection-service`                 | `applicationservice`       | 24            |
 | `application.applicationservice.proposal-apply-rules`                       | `applicationservice`       | 3             |
 | `application.applicationservice.proposal-comparison-service`                | `applicationservice`       | 2             |
-| `application.applicationservice.proposal-service`                           | `applicationservice`       | 53            |
+| `application.applicationservice.proposal-service`                           | `applicationservice`       | 54            |
 | `application.applicationservice.reference-source`                           | `applicationservice`       | 5             |
 | `application.applicationservice.revert-service`                             | `applicationservice`       | 6             |
 | `application.applicationservice.review-value-service`                       | `applicationservice`       | 2             |
@@ -3465,6 +3466,21 @@ ProposalService.mapping_rules_at_risk: the open proposals whose pending or faile
 | intra-layer | `application.applicationfunction.mapping-in-use-check` | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.proposal-service`      | `realizes`   | outbound  |
 
+### Merge Individuals {#merge-individuals}
+
+**ID**: `application.applicationfunction.merge-individuals`
+
+**Type**: `applicationfunction`
+
+OntologyService.merge_individuals, applied for a proposal's merge operation: repoints the merged individuals' relationships to the survivor (dropping self-loops and ones identical to the survivor's), unions external references, adds their titles and alternative labels to the survivor's alternative_labels, copies their source passages under the merge, then deletes them, all as change events of the proposal's run so revert restores them. Refuses as a whole when a repointed relationship would leave its type's domain or range (#2068).
+
+#### Relationships
+
+| Type        | Related Element                                   | Predicate  | Direction |
+| ----------- | ------------------------------------------------- | ---------- | --------- |
+| intra-layer | `application.applicationservice.ontology-service` | `realizes` | outbound  |
+| intra-layer | `application.applicationservice.proposal-service` | `realizes` | outbound  |
+
 ### Network Metrics Function {#network-metrics-function}
 
 **ID**: `application.applicationfunction.network-metrics-function`
@@ -5803,6 +5819,7 @@ Core domain service managing the full ontology lifecycle — create/read/update/
 | intra-layer | `application.applicationcomponent.sqlite-individual-vector-index`  | `realizes`    | inbound   |
 | intra-layer | `application.applicationcomponent.sqlite-ontology-repository`      | `realizes`    | inbound   |
 | intra-layer | `application.applicationcomponent.sqlite-schema-vector-index`      | `realizes`    | inbound   |
+| intra-layer | `application.applicationfunction.merge-individuals`                | `realizes`    | inbound   |
 | intra-layer | `application.applicationinterface.rest-api-interface`              | `assigned-to` | inbound   |
 | intra-layer | `application.applicationservice.drift-import-service`              | `depends-on`  | inbound   |
 | intra-layer | `application.applicationservice.extraction-service`                | `depends-on`  | inbound   |
@@ -6160,6 +6177,7 @@ Change proposals: create, decide, apply, reject (always with a reason code), reo
 | intra-layer | `application.applicationfunction.mapping-rule-fix-suggestions`                            | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.mapping-rule-replacement-candidates`                     | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.mapping-rules-at-risk`                                   | `realizes`   | inbound   |
+| intra-layer | `application.applicationfunction.merge-individuals`                                       | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.possible-duplicate-finder`                               | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.proposal-amendment`                                      | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.proposal-linking`                                        | `realizes`   | inbound   |
@@ -6689,4 +6707,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-08T18:27:43.835Z | Model Version: 0.1.0
+Generated: 2026-12-08T19:23:31.359Z | Model Version: 0.1.0

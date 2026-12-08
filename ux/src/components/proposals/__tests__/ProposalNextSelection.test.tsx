@@ -204,7 +204,9 @@ describe("selection that stays put", () => {
     await inspected("op-rename");
 
     await userEvent.click(
-      within(screen.getByRole("radiogroup", { name: "Show operations" })).getByText(/^Needs decision/),
+      within(screen.getByRole("radiogroup", { name: "Show operations" })).getByText(
+        /^Needs decision/,
+      ),
     );
     expect(selected()).toBe("op-rename");
     await inspected("op-rename");

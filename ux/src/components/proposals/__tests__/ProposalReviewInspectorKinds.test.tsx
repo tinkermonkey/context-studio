@@ -117,6 +117,19 @@ const move = createProposedOperation({
   rationale: "A service sits under the component that exposes it.",
 });
 
+const merge = createProposedOperation({
+  id: "op-merge",
+  seq: 9,
+  op: "merge",
+  kind: "individual",
+  target_id: "ind-1",
+  base: {},
+  fields: { merged_ids: ["ind-2", "ind-3"] },
+  merged_titles: { "ind-2": "Router A", "ind-3": "Router B" },
+  rationale: "The same router under three names.",
+  scope: "breaking",
+});
+
 let proposal: ChangeProposal;
 let applies: ChangeProposalApplyRequest[];
 let rejects: ChangeProposalRejectRequest[];
@@ -130,7 +143,17 @@ beforeEach(() => {
     source: "mcp",
     source_detail: "dr-cli",
     status: "open",
-    operations: structuredClone([update, retype, stale, failed, removal, applied, reorder, move]),
+    operations: structuredClone([
+      update,
+      retype,
+      stale,
+      failed,
+      removal,
+      applied,
+      reorder,
+      move,
+      merge,
+    ]),
   });
   applies = [];
   rejects = [];
@@ -358,5 +381,30 @@ describe("a decided operation", () => {
     // Only an individual or relationship create can be reopened.
     expect(screen.queryByTestId("review-change-decision")).not.toBeInTheDocument();
     expect(screen.queryByTestId("review-decide")).not.toBeInTheDocument();
+  });
+});
+
+describe("a merge in the review inspector", () => {
+  it("reads who survives, who is folded in and what moves, and decides like any operation", async () => {
+    renderPage("op-merge");
+
+    expect(await screen.findByTestId("review-merge", {}, { timeout: 10000 })).toBeInTheDocument();
+    expect(screen.getByTestId("review-inspector-eyebrow")).toHaveTextContent(
+      "merge · individual · seq 9",
+    );
+    expect(screen.getByTestId("review-merge-survivor")).toHaveTextContent(/\S/);
+    const merged = screen.getByTestId("review-merge-merged");
+    expect(merged).toHaveTextContent("Router A, Router B");
+    expect(screen.getByTestId("review-merge")).toHaveTextContent(
+      "relationships, sources, external references and attribute values move to the survivor",
+    );
+    expect(screen.getByTestId("review-why-rationale")).toHaveTextContent(
+      "The same router under three names.",
+    );
+
+    await userEvent.click(screen.getByTestId("review-correct"));
+    await waitFor(() =>
+      expect(applies).toEqual([expect.objectContaining({ operation_ids: ["op-merge"] })]),
+    );
   });
 });

@@ -639,6 +639,7 @@ async def lifespan(app: FastAPI):
             mapping_service=mapping_service,
             litmus_service=litmus_service,
             claims=SQLiteClaimRepository(shared_session_factory),
+            changes=change_repo,
             duplicates=IndividualDuplicateFinder(
                 cast(OntologyRepository, ontology_repo),
                 individual_index=individual_vector_index,

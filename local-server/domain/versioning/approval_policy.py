@@ -138,7 +138,7 @@ class AutoApplyRule:
 
     def _never_matches(self) -> Optional[str]:
         """Why the hard rules mean this rule can never match, if they do."""
-        if self.op in (OperationType.DELETE, OperationType.MOVE):
+        if self.op in (OperationType.DELETE, OperationType.MOVE, OperationType.MERGE):
             return f"a {self.op.value} is breaking and never auto-applies"
         if self.scope is ChangeScope.BREAKING:
             return "breaking operations never auto-apply"

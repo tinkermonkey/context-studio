@@ -999,6 +999,18 @@ selectors:
   - selector: individual-dataset
     component: routes/app/data/individuals_.$id.tsx
     description: The individual's dataset in the identity card (taxonomy with several datasets)
+  - selector: individual-alternative-labels
+    component: components/entity/EntityPageParts.tsx
+    description: The individual's alternative labels in the identity card (shown when it has any)
+  - selector: review-merge
+    component: components/proposals/review/ReviewChange.tsx
+    description: A merge operation's change block in the review inspector
+  - selector: review-merge-survivor
+    component: components/proposals/review/ReviewChange.tsx
+    description: The individual a merge keeps
+  - selector: review-merge-merged
+    component: components/proposals/review/ReviewChange.tsx
+    description: The individuals a merge folds into the survivor
 
   # Hierarchy Tree
   - selector: hierarchy-node-*

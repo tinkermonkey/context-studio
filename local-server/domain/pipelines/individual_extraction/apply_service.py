@@ -83,16 +83,20 @@ def find_individual_by_label(
     dataset_id: str | None = None,
 ) -> str | None:
     """
-    The id of an existing individual titled ``label`` (ignoring case) in any of
-    the classes, within the dataset when one is given; else None. Titles are
-    unique per class, so an extracted mention with an existing title is that
-    individual.
+    The id of an existing individual titled ``label`` (ignoring case), or with
+    it as an alternative label (a title merged away from another individual),
+    in any of the classes, within the dataset when one is given; else None.
+    Titles are unique per class, so an extracted mention with an existing title
+    is that individual.
     """
     for class_id in class_ids:
         for individual in repo.list_individuals(
             class_id=class_id, limit=None, dataset_id=dataset_id
         ):
-            if individual.title.lower() == label.lower():
+            if any(
+                name.lower() == label.lower()
+                for name in (individual.title, *individual.alternative_labels)
+            ):
                 return individual.id
     return None
 

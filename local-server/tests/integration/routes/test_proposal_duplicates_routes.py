@@ -169,3 +169,53 @@ class TestApplying:
             True,
             landed["result_entity_id"],
         )
+
+
+class TestMerge:
+    """A merge of individuals goes through REST like any other operation (#2068)."""
+
+    def test_a_merge_is_proposed_applied_and_leaves_its_labels(self, client, graph, ontology):
+        twin = ontology.create_individual(graph["room"], "The den")
+        merge = {
+            "seq": 1,
+            "op": "merge",
+            "kind": "individual",
+            "target_id": graph["den"],
+            "fields": {"merged_ids": [twin.id]},
+            "rationale": "One room",
+        }
+
+        proposal = propose(client, graph, merge, title="Merge the den")
+
+        [operation] = proposal["operations"]
+        assert (operation["op"], operation["scope"], operation["status"]) == (
+            "merge",
+            "breaking",
+            "pending",
+        )
+        assert operation["fields"] == {"merged_ids": [twin.id]}
+        applied = apply(client, proposal, operation["id"])
+        assert (applied["status"], applied["result_entity_id"]) == ("applied", graph["den"])
+        assert ontology.get_individual(graph["den"]).alternative_labels == ["The den"]
+        assert ontology._repository.get_individual(twin.id) is None
+
+    def test_a_merge_naming_a_missing_individual_is_refused(self, client, graph):
+        response = client.post(
+            "/api/proposals",
+            json={
+                "taxonomy_id": graph["taxonomy"],
+                "title": "Merge",
+                "operations": [
+                    {
+                        "seq": 1,
+                        "op": "merge",
+                        "kind": "individual",
+                        "target_id": graph["den"],
+                        "fields": {"merged_ids": ["nope"]},
+                    }
+                ],
+            },
+        )
+
+        assert response.status_code == 422
+        assert "nope" in response.text

@@ -326,10 +326,9 @@ describe("op and scope filters", () => {
 
     await user.click(screen.getByTestId("proposal-pill-to-decide"));
     expect(shownIds()).toEqual(["op-rename", "op-delete", "op-class"]);
-    const anyOp = within(screen.getByRole("radiogroup", { name: "Show operations by op" })).getByRole(
-      "radio",
-      { name: "Any op" },
-    );
+    const anyOp = within(
+      screen.getByRole("radiogroup", { name: "Show operations by op" }),
+    ).getByRole("radio", { name: "Any op" });
     expect(anyOp).toHaveAttribute("aria-checked", "true");
   });
 

@@ -785,6 +785,9 @@ class IndividualUpdateRequest(BaseModel):
         default=None, description="New title for the individual", min_length=1
     )
     description: Optional[str] = Field(default=None, description="New description")
+    alternative_labels: Optional[list[str]] = Field(
+        default=None, description="The complete new list of other names (replaces the current one)"
+    )
 
 
 class IndividualResponse(BaseModel):
@@ -801,6 +804,10 @@ class IndividualResponse(BaseModel):
     description: Optional[str] = Field(default=None, description="Optional description")
     data_properties: list[DataPropertyValueResponse] = Field(default_factory=list)
     external_references: list[ExternalReferenceResponse] = Field(default_factory=list)
+    alternative_labels: list[str] = Field(
+        default_factory=list,
+        description="Other names for the individual; the duplicate checks match them like the title",
+    )
     created_at: Optional[datetime] = Field(default=None, description="Creation timestamp")
     last_modified: Optional[datetime] = Field(
         default=None, description="Last modification timestamp"

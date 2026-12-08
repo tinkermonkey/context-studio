@@ -16,8 +16,8 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 306   |
-| Intra-Layer Relationships | 523   |
+| Elements                  | 307   |
+| Intra-Layer Relationships | 524   |
 | Inter-Layer Relationships | 450   |
 | Inbound Relationships     | 108   |
 | Outbound Relationships    | 342   |
@@ -47,6 +47,7 @@ User interface components, screens, and user experience elements.
 | `ux.actioncomponent.use-possible-duplicate`         | `actioncomponent`   | 1             |
 | `ux.actioncomponent.wide-diff-button`               | `actioncomponent`   | 3             |
 | `ux.componentinstance.list-rail`                    | `componentinstance` | 3             |
+| `ux.componentinstance.merge-change`                 | `componentinstance` | 1             |
 | `ux.componentinstance.proposal-rationale`           | `componentinstance` | 1             |
 | `ux.componentinstance.source-rail`                  | `componentinstance` | 3             |
 | `ux.componentinstance.wide-field-diff`              | `componentinstance` | 2             |
@@ -315,7 +316,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.properties-view`                           | `view`              | 4             |
 | `ux.view.property-drawer`                           | `view`              | 21            |
 | `ux.view.proposal-compare-view`                     | `view`              | 9             |
-| `ux.view.proposal-detail-view`                      | `view`              | 55            |
+| `ux.view.proposal-detail-view`                      | `view`              | 56            |
 | `ux.view.proposals-view`                            | `view`              | 3             |
 | `ux.view.propose-delete-drawer`                     | `view`              | 3             |
 | `ux.view.propose-mapping-change-drawer`             | `view`              | 5             |
@@ -1168,6 +1169,20 @@ The list folded (\]): rows in list order with the position (5 / 37). Only when t
 | intra-layer | `ux.dataconfig.pane-rail-preference` | `binds-to` | outbound  |
 | intra-layer | `ux.librarycomponent.pane-rail`      | `realizes` | outbound  |
 | intra-layer | `ux.view.proposal-detail-view`       | `composes` | inbound   |
+
+### Merge Change {#merge-change}
+
+**ID**: `ux.componentinstance.merge-change`
+
+**Type**: `componentinstance`
+
+The review page's rendering of a merge operation: the survivor, the merged individuals by title (while pending, and after they're deleted, from merged_titles), and what moves; the operations list reads 'merge &lt;survivor&gt;, absorbs &lt;names&gt;' (#2068).
+
+#### Relationships
+
+| Type        | Related Element                | Predicate  | Direction |
+| ----------- | ------------------------------ | ---------- | --------- |
+| intra-layer | `ux.view.proposal-detail-view` | `composes` | inbound   |
 
 ### Proposal Rationale {#proposal-rationale}
 
@@ -7509,6 +7524,7 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | intra-layer | `ux.actioncomponent.use-possible-duplicate`                                  | `composes`  | outbound  |
 | intra-layer | `ux.actioncomponent.wide-diff-button`                                        | `composes`  | outbound  |
 | intra-layer | `ux.componentinstance.list-rail`                                             | `composes`  | outbound  |
+| intra-layer | `ux.componentinstance.merge-change`                                          | `composes`  | outbound  |
 | intra-layer | `ux.componentinstance.proposal-rationale`                                    | `composes`  | outbound  |
 | intra-layer | `ux.componentinstance.source-rail`                                           | `composes`  | outbound  |
 | intra-layer | `ux.subview.advocate-panel`                                                  | `composes`  | outbound  |
@@ -8166,4 +8182,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-08T17:39:24.524Z | Model Version: 0.1.0
+Generated: 2026-12-08T19:23:31.359Z | Model Version: 0.1.0

@@ -64,7 +64,9 @@ class IndividualDuplicateFinder:
         }
         by_title: dict[str, list[Individual]] = {}
         for existing in individuals.values():
-            by_title.setdefault(existing.title.casefold(), []).append(existing)
+            # An alternative label is matched like the title (a merged-away title)
+            for name in {n.casefold() for n in (existing.title, *existing.alternative_labels)}:
+                by_title.setdefault(name, []).append(existing)
         keys = ExistingKeys(self._repo, dataset_id)
         similar = self._similar(dataset_id, creates)
 
