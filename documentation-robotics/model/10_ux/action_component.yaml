@@ -249,3 +249,25 @@ ux.actioncomponent.review-focus-enter:
     created_at: 2026-12-08T13:51:58.304Z
     updated_at: 2026-12-08T13:51:58.304Z
     version: 1
+ux.actioncomponent.accept-with-another-title:
+  id: 0e5a4063-90c8-40f2-937a-1f2202ab298d
+  path: ux.actioncomponent.accept-with-another-title
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Accept With Another Title
+  description: "OR ANOTHER TITLE in the review inspector, for an individual create awaiting a decision (key T): an inline title field filled with the proposed title and an optional class pick; Enter accepts it with edits {title, class_ids?}, recorded as applied_with_edits. The decision line then reads 'Accepted as <title>, proposed <title>'. Disabled, with a note, while an existing individual is chosen (#2069)."
+  attributes:
+    type: button
+    label: Accept with another title
+    style: secondary
+    channel: web
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/AcceptWithTitle.tsx
+        symbol: AcceptWithTitle
+  metadata:
+    created_at: 2026-12-08T17:02:06.286Z
+    updated_at: 2026-12-08T17:02:06.286Z
+    version: 1

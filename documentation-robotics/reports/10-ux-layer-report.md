@@ -16,8 +16,8 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 304   |
-| Intra-Layer Relationships | 521   |
+| Elements                  | 305   |
+| Intra-Layer Relationships | 522   |
 | Inter-Layer Relationships | 450   |
 | Inbound Relationships     | 108   |
 | Outbound Relationships    | 342   |
@@ -33,6 +33,7 @@ User interface components, screens, and user experience elements.
 
 | Element                                             | Type                | Relationships |
 | --------------------------------------------------- | ------------------- | ------------- |
+| `ux.actioncomponent.accept-with-another-title`      | `actioncomponent`   | 1             |
 | `ux.actioncomponent.agree-with-my-reason`           | `actioncomponent`   | 2             |
 | `ux.actioncomponent.bulk-select`                    | `actioncomponent`   | 3             |
 | `ux.actioncomponent.gold-mark-correct`              | `actioncomponent`   | 2             |
@@ -313,7 +314,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.properties-view`                           | `view`              | 4             |
 | `ux.view.property-drawer`                           | `view`              | 21            |
 | `ux.view.proposal-compare-view`                     | `view`              | 9             |
-| `ux.view.proposal-detail-view`                      | `view`              | 53            |
+| `ux.view.proposal-detail-view`                      | `view`              | 54            |
 | `ux.view.proposals-view`                            | `view`              | 3             |
 | `ux.view.propose-delete-drawer`                     | `view`              | 3             |
 | `ux.view.propose-mapping-change-drawer`             | `view`              | 5             |
@@ -825,6 +826,29 @@ flowchart TB
 | `ux.view.serves.business.businessrole`                  | `ux.view.wide-diff-overlay`                                                            | `business.businessrole.reviewer`                                             | `business`   | `serves`     | many-to-many | medium   |
 
 ## Element Reference
+
+### Accept With Another Title {#accept-with-another-title}
+
+**ID**: `ux.actioncomponent.accept-with-another-title`
+
+**Type**: `actioncomponent`
+
+OR ANOTHER TITLE in the review inspector, for an individual create awaiting a decision (key T): an inline title field filled with the proposed title and an optional class pick; Enter accepts it with edits \{title, class_ids?\}, recorded as applied_with_edits. The decision line then reads 'Accepted as &lt;title&gt;, proposed &lt;title&gt;'. Disabled, with a note, while an existing individual is chosen (#2069).
+
+#### Attributes
+
+| Name    | Value                     |
+| ------- | ------------------------- |
+| channel | web                       |
+| label   | Accept with another title |
+| style   | secondary                 |
+| type    | button                    |
+
+#### Relationships
+
+| Type        | Related Element                | Predicate  | Direction |
+| ----------- | ------------------------------ | ---------- | --------- |
+| intra-layer | `ux.view.proposal-detail-view` | `composes` | inbound   |
 
 ### Agree With My Reason {#agree-with-my-reason}
 
@@ -7449,6 +7473,7 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | intra-layer | `ux.dataconfig.use-taxonomy`                                                 | `binds-to`  | outbound  |
 | intra-layer | `ux.dataconfig.use-taxonomy-classes`                                         | `binds-to`  | outbound  |
 | intra-layer | `ux.dataconfig.use-taxonomy-predicates`                                      | `binds-to`  | outbound  |
+| intra-layer | `ux.actioncomponent.accept-with-another-title`                               | `composes`  | outbound  |
 | intra-layer | `ux.actioncomponent.bulk-select`                                             | `composes`  | outbound  |
 | intra-layer | `ux.actioncomponent.gold-mark-correct`                                       | `composes`  | outbound  |
 | intra-layer | `ux.actioncomponent.not-an-element-button`                                   | `composes`  | outbound  |
@@ -8116,4 +8141,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-08T13:52:08.265Z | Model Version: 0.1.0
+Generated: 2026-12-08T17:02:49.467Z | Model Version: 0.1.0

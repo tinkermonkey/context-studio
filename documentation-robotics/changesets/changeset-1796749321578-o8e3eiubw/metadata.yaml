@@ -1,0 +1,10 @@
+id: changeset-1796749321578-o8e3eiubw
+name: accept-with-another-title
+description: "#2069: the review inspector accepts an individual create with a corrected title (and optional class) in one step, key T."
+created: 2026-12-08T17:02:01.593Z
+modified: 2026-12-08T17:02:49.457Z
+status: committed
+baseSnapshot: v2:sha256:e7f210b43b70abc6fccb7ce6d7dc3438beae4e7ad87ceaff54df69f7255c8047
+origin:
+  kind: plan
+purpose: plan
