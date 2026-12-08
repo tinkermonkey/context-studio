@@ -42,11 +42,11 @@ const disabledConfig = createConfiguration({
   config_ref: "extraction-disabled",
   enabled: false,
 });
-// open_v1 can't extract a source: the extract endpoint refuses it.
+// text_only can't extract a source: the extract endpoint refuses it.
 const openConfig = createConfiguration({
   id: "cfg-2",
-  config_ref: "extraction-open-v1",
-  implementation_id: "open_v1",
+  config_ref: "extraction-text-only",
+  implementation_id: "text_only",
   model: null,
 });
 // Listed before find_then_type's default configuration.
@@ -69,7 +69,7 @@ const findThenTypeConfig = createConfiguration({
 // name nor the order: it follows is_default.
 const IMPLEMENTATIONS = [
   {
-    id: "open_v1",
+    id: "text_only",
     pipeline_type: "individual_extraction",
     source_configuration: null,
     is_default: false,
@@ -92,7 +92,7 @@ const IMPLEMENTATIONS = [
 ];
 // The schema run is selected on its own, from the schema_extraction implementations.
 const SCHEMA_IMPLEMENTATIONS = [
-  { id: "open_v1", pipeline_type: "schema_extraction", is_default: false, extracts_sources: false },
+  { id: "text_only", pipeline_type: "schema_extraction", is_default: false, extracts_sources: false },
   { id: "default", pipeline_type: "schema_extraction", is_default: true, extracts_sources: true },
 ];
 const schemaAltConfig = createConfiguration({
@@ -250,7 +250,7 @@ describe("ExtractSourcePage — configure", () => {
       "aria-checked",
       "true",
     );
-    // The implementations that can extract a source (open_v1 can't), with the one
+    // The implementations that can extract a source (text_only can't), with the one
     // the API marks as default chosen: find_then_type, not the one called "default".
     const implementation = screen.getByTestId("extract-implementation");
     expect(implementation).toHaveAccessibleName("Individual extraction: implementation");
@@ -271,7 +271,7 @@ describe("ExtractSourcePage — configure", () => {
         .getAllByRole("option")
         .map((o) => o.getAttribute("value")),
     ).toEqual(["find-then-type-other-model", "extraction-find-then-type"]);
-    expect(within(config).queryByRole("option", { name: "extraction-open-v1" })).toBeNull();
+    expect(within(config).queryByRole("option", { name: "extraction-text-only" })).toBeNull();
     expect(configRequests).toEqual(["find_then_type"]);
 
     const estimate = screen.getByTestId("extract-estimate");

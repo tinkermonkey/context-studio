@@ -6,10 +6,9 @@ Individual and Relationship entities via OntologyService (so they get validation
 events — and thus revertable ChangeEvents — and vector-index sync).
 
 This is the shared materialization funnel for every individual-extraction
-orchestrator (``default`` and ``open_v1``): both emit the same
-``{triples, warnings, metadata}`` contract, so a recognition stage placed here
-— rather than inside either orchestrator — runs uniformly regardless of which
-one produced the triples. Recognition sits between extraction and
+orchestrator: they all emit the same ``{triples, warnings, metadata}``
+contract, so a recognition stage placed here — rather than inside any one
+orchestrator — runs uniformly regardless of which one produced the triples. Recognition sits between extraction and
 materialization: for each individual not already resolved locally, it attempts
 to resolve the mention to an existing graph node via IndividualRecognizer
 before minting a new one.
@@ -200,7 +199,7 @@ class IndividualExtractionApplyService:
         )
 
         # Track individuals created in this apply pass: (title_lower, class_id) → entity_id.
-        # Classless (open_v1) individuals use a label-only sentinel key ("" for class_id)
+        # Classless individuals use a label-only sentinel key ("" for class_id)
         # since they have no class_ids to key on.
         individual_key_to_id: dict[tuple[str, str], str] = {}
 
@@ -273,7 +272,7 @@ class IndividualExtractionApplyService:
                     continue
 
                 # Verify all class_ids exist; class_ids may legitimately be empty
-                # (e.g. an untyped open_v1 relation triple) — that only rules out
+                # (an untyped relation triple) — that only rules out
                 # minting a new individual below, not attempting recognition.
                 valid_classes: list["Class"] = [
                     cls for cid in class_ids if (cls := self._repo.get_class(cid)) is not None
@@ -578,7 +577,7 @@ class IndividualExtractionApplyService:
         local_cache: dict[tuple[str, str], str],
     ) -> str | None:
         """Return an individual resolved earlier in this apply pass, else None."""
-        # Classless mentions (e.g. open_v1 relation triples with no class_ids) were
+        # Classless mentions (relation triples with no class_ids) were
         # cached under a label-only sentinel key, since there's no class to key on.
         if class_ids:
             for cid in class_ids:

@@ -87,7 +87,6 @@ KNOWN_EXCEPTIONS: dict[tuple[str, str], frozenset[str]] = {
 # comment, so it is not paid for on every start. Keep this list short.
 DEFERRED_IMPORTS: dict[str, frozenset[str]] = {
     # Heavy packages kept off the start-up path
-    "adapters/clustering/sklearn_clusterer.py": frozenset({"sklearn.cluster"}),
     "adapters/embedding/sentence_transformer.py": frozenset(
         {"sentence_transformers", "numpy", "sklearn.metrics.pairwise"}
     ),

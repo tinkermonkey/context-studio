@@ -26,10 +26,8 @@ experiments/
 
 ## `reports/`
 
-Every evaluation of the individual-extraction quality corpus (currently
-emitted by `tests/integration/pipelines/test_quality_individual_extraction_open.py::test_open_v1_soft_metrics_and_error_report`,
-and per-variant by `scripts/quality_tournament.py` — see below)
-writes a `<run_id>.json` / `<run_id>.md` pair here:
+Every evaluation of the individual-extraction quality corpus (per variant,
+by `scripts/quality_tournament.py` — see below) writes a `<run_id>.json` / `<run_id>.md` pair here:
 
 - **`<run_id>.json`** — machine-readable: per-scenario strict + soft P/R/F1,
   `candidate_recall`, `predicate_recall`, `label_accuracy`, dev/holdout means,
@@ -151,12 +149,6 @@ each, about 150k tokens per set). Since #2037 the benchmark set is gone and the 
 recorded with `default` + `extraction-default` (`claude-haiku-5-5`). Either recorder refuses to save a response the provider cut
 short or errored on part-way: the pipeline reads such a response as "found nothing", and a
 cassette would replay that one-off failure as the pipeline's answer from then on.
-
-Stale on `main` as of 2026-11-14: the `open_v1` variant's canonicalization cassettes (70 of 104
-calls have no recording). No benchmark target and no guard reads them, so the tournament flags
-them and exits 0, and Loop C names them to its agents as stale before the change; record them with
-`python scripts/record_individual_canonicalization_cassettes.py --record --spend` (with no flags it
-only prints what it would record) if `open_v1`'s numbers matter.
 
 ### The baseline (recorded 2026-11-12, `default` with `extraction-openrouter-default`, scored on main at c55e3494)
 
@@ -286,7 +278,7 @@ calling anything.
 ## Loop B: `scripts/quality_tournament.py`
 
 `python scripts/quality_tournament.py --pipeline individual` runs the variant
-tournament (§4.2): every registered variant (`open_v1`, `default`,
+tournament (§4.2): every registered variant (`default`,
 `default+grounding`; see `build_registry()` in that script) is Loop-A-tuned on
 dev, then scored on the full corpus. Each variant says what it runs: an
 implementation, a configuration and the model that configuration names, read
@@ -300,7 +292,7 @@ triple corpus was recorded with. Output:
   mean dev soft-F1 with strict-F1 and the §3.1 diagnostics alongside;
 - a scoreboard telemetry row per variant in
   `tests/integration/fixtures/pipelines/_metrics/quality_tournament_individual_extraction.jsonl`
-  (gitignored, same JSONL schema `quality_loop.py` uses). A row's `model` is
+  (gitignored, same JSONL schema `loop_a.py` uses). A row's `model` is
   the model that ran and its `config_ref` the configuration; `implementation`
   and `variant` name the rest.
 
@@ -346,31 +338,15 @@ gate: `acceptGate` in `.claude/workflows/karpathy-loop.js` reads the benchmark's
 `dev` and `holdout` measures and the triple corpus's `guard` measure, and
 structurally cannot read bootstrap metrics.
 
-## Recognition A/B measurement: `scripts/measure_recognition_quality_effect.py`
+## Recognition A/B measurement
 
-Issue #1137 Phase 5: quantifies whether the individual-recognition stage
-(`adapters/recognition/individual_recognizer.py`; see also
-`tests/integration/fixtures/pipelines/individual_recognition/README.md` for
-its dedicated cross-document dedup metrics) changes extraction quality on the
-error-report corpus, using the same harness as above (no new metric) run
-twice — recognition off vs on — and diffing the two report pairs.
-
-```bash
-# from local-server/, venv active
-python scripts/measure_recognition_quality_effect.py
-```
-
-Measured result (open_v1 rule-mode, `QUALITY_SCENARIOS`, 8 scenarios):
-`label_mismatch` count and dev/holdout strict-F1/soft-F1 are **unchanged**
-(13/13 label_mismatch; every F1 delta 0.0000). Recognition does relabel two
-GT triples' failure-stage classification in one scenario
-(`relation_not_derived` → `candidate_missing`, a diagnostic-only
-reclassification with no P/R/F1 effect) by canonicalizing a repeated
-in-document mention — but moves no aggregate quality number. Expected: this
-corpus scores each scenario from an empty graph, and open_v1 rule mode emits
-no class grounding, so recognition can only act on mentions repeated within a
-single scenario's own text, not across documents (that cross-document case is
-what the `individual_recognition` episode corpus measures instead).
+Issue #1137 Phase 5 measured whether the individual-recognition stage changes
+extraction quality on the error-report corpus, recognition off vs on. On
+`open_v1` rule mode it moved no aggregate number (every F1 delta 0.0000): that
+corpus scores each scenario from an empty graph, so recognition can only act on
+mentions repeated within one scenario. The `individual_recognition` episode
+corpus measures the cross-document case instead. The measuring script ran
+`open_v1` and was deleted with it in #2038.
 
 ## Loop C: `.claude/workflows/karpathy-loop.js`
 

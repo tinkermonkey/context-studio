@@ -1,12 +1,11 @@
 """
 Memoizing wrapper around an EmbeddingService.
 
-The grounded sweeps in the eval harness (Loop A/B, see
-`scripts/quality_tournament.py` and `scripts/quality_loop.py`) re-run the same
-open_v1 pipeline dozens of times per iteration, changing only the config knobs.
-The candidate labels handed to grounding are identical across those evals, so
-the underlying SentenceTransformer forward pass for `.embed(label)` is repeated
-many times for the same text.
+The eval harness (Loop A/B, see `scripts/quality_tournament.py`) embeds the
+same labels many times in one run: the soft-match metric compares the same
+gold and extracted labels across every evaluation, so the underlying
+SentenceTransformer forward pass for `.embed(label)` is repeated many times for
+the same text.
 
 `CachingEmbeddingService` wraps any EmbeddingService and memoizes embeddings
 in a plain dict keyed by the exact text: `.embed(text)` and `.embed_batch(texts)`

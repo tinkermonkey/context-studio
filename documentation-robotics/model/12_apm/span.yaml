@@ -117,7 +117,7 @@ apm.span.nlp-process-span:
   type: span
   layer_id: apm
   name: NLP Process Span
-  description: Span around spaCy processing (nlp.process, nlp.process_open).
+  description: Span around spaCy processing (nlp.process).
   attributes:
     traceId: ""
     spanId: ""

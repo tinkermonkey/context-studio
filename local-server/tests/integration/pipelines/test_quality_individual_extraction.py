@@ -73,8 +73,7 @@ _logger = logging.getLogger(__name__)
 
 # Quality fixture scenarios for individual extraction — the fixed dev/holdout
 # split (see _harness/dataset_split.py) is the single source of truth for
-# this list; keeping it here too (rather than importing at every call site)
-# preserves the existing public import surface used by scripts/quality_loop.py.
+# this list; it is kept here too so callers can import it from this module.
 QUALITY_SCENARIOS = list(INDIVIDUAL_EXTRACTION_SCENARIOS)
 
 # Metric floors for individual extraction quality

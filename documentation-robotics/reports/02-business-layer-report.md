@@ -18,8 +18,8 @@ Business processes, functions, roles, and services.
 | ------------------------- | ----- |
 | Elements                  | 43    |
 | Intra-Layer Relationships | 65    |
-| Inter-Layer Relationships | 114   |
-| Inbound Relationships     | 79    |
+| Inter-Layer Relationships | 112   |
+| Inbound Relationships     | 77    |
 | Outbound Relationships    | 35    |
 
 **Cross-Layer References**:
@@ -124,8 +124,6 @@ flowchart TB
 | `application.applicationprocess.realizes.business.businessprocess`   | `application.applicationprocess.find-then-type-individual-extraction`          | `business.businessprocess.extract-a-source-into-a-dataset`                                | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`   | `application.applicationprocess.individual-extraction-pipeline`                | `business.businessprocess.extract-a-source-into-a-dataset`                                | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`   | `application.applicationprocess.notes-to-claims-pipeline`                      | `business.businessprocess.triage-claims`                                                  | `business`   | `realizes`   | many-to-many | medium   |
-| `application.applicationprocess.realizes.business.businessprocess`   | `application.applicationprocess.open-individual-extraction`                    | `business.businessprocess.extract-a-source-into-a-dataset`                                | `business`   | `realizes`   | many-to-many | medium   |
-| `application.applicationprocess.realizes.business.businessprocess`   | `application.applicationprocess.open-schema-extraction`                        | `business.businessprocess.extract-a-source-into-a-dataset`                                | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`   | `application.applicationprocess.schema-extraction-pipeline`                    | `business.businessprocess.extract-a-source-into-a-dataset`                                | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`   | `application.applicationprocess.single-call-individual-extraction`             | `business.businessprocess.extract-a-source-into-a-dataset`                                | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.approval-policy-service`                       | `business.businessservice.proposal-adjudication-service`                                  | `business`   | `realizes`   | many-to-many | medium   |
@@ -770,8 +768,6 @@ Add a source, chunk it, extract, receive one proposal, review it and apply it wi
 | ----------- | --------------------------------------------------------------------- | ------------- | --------- |
 | inter-layer | `application.applicationprocess.find-then-type-individual-extraction` | `realizes`    | inbound   |
 | inter-layer | `application.applicationprocess.individual-extraction-pipeline`       | `realizes`    | inbound   |
-| inter-layer | `application.applicationprocess.open-individual-extraction`           | `realizes`    | inbound   |
-| inter-layer | `application.applicationprocess.open-schema-extraction`               | `realizes`    | inbound   |
 | inter-layer | `application.applicationprocess.schema-extraction-pipeline`           | `realizes`    | inbound   |
 | inter-layer | `application.applicationprocess.single-call-individual-extraction`    | `realizes`    | inbound   |
 | inter-layer | `motivation.outcome.extraction-proposals-worth-a-reviewers-time`      | `realizes`    | outbound  |
@@ -1092,4 +1088,4 @@ The versioned context-studio-proposal JSON document (version 1): a taxonomy, its
 
 ---
 
-Generated: 2026-12-07T21:59:59.651Z | Model Version: 0.1.0
+Generated: 2026-12-07T22:44:23.689Z | Model Version: 0.1.0

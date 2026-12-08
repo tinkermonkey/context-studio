@@ -31,9 +31,6 @@ from domain.pipelines.entities import PipelineRunStatus, PipelineType
 from domain.pipelines.individual_extraction.find_then_type import (
     FindThenTypeOrchestrator,
 )
-from domain.pipelines.individual_extraction.open_orchestrator import (
-    OpenIndividualExtractionOrchestrator,
-)
 from domain.pipelines.individual_extraction.orchestrator import (
     IndividualExtractionOrchestrator,
     IndividualExtractionState,
@@ -51,9 +48,6 @@ from domain.pipelines.orchestration.noop import (
 from domain.pipelines.ports import LLMProvider, PipelineRunStatusWriter
 from domain.pipelines.pricing import run_cost_usd
 from domain.pipelines.refinement.neighborhood import SchemaNeighborhoodTraversal
-from domain.pipelines.schema_extraction.open_orchestrator import (
-    OpenSchemaExtractionOrchestrator,
-)
 from domain.pipelines.schema_extraction.orchestrator import (
     SchemaExtractionOrchestrator,
     SchemaExtractionState,
@@ -149,51 +143,6 @@ def _build_schema_extraction(
         status_writer=services.get("status_writer"),
         config=services.get("config"),
         proposer=_source_proposer(services),
-    )
-
-
-def _build_open_individual_extraction(
-    llm_provider: LLMProvider, services: dict[str, Any]
-) -> PipelineOrchestrator:
-    nlp_processor = services.get("nlp_processor")
-    embedding_service = services.get("embedding_service")
-    if not nlp_processor or not embedding_service:
-        raise ValueError(
-            "nlp_processor and embedding_service are required for "
-            "OpenIndividualExtractionOrchestrator"
-        )
-    return OpenIndividualExtractionOrchestrator(
-        llm_provider=llm_provider,
-        nlp_processor=nlp_processor,
-        embedding_service=embedding_service,
-        schema_index=services.get("schema_index"),
-        config=services.get("open_individual_config"),
-        run_id=services.get("run_id"),
-        status_writer=services.get("status_writer"),
-    )
-
-
-def _build_open_schema_extraction(
-    llm_provider: LLMProvider, services: dict[str, Any]
-) -> PipelineOrchestrator:
-    nlp_processor = services.get("nlp_processor")
-    embedding_service = services.get("embedding_service")
-    clusterer = services.get("clusterer")
-    if not nlp_processor or not embedding_service or not clusterer:
-        raise ValueError(
-            "nlp_processor, embedding_service, and clusterer are required for "
-            "OpenSchemaExtractionOrchestrator"
-        )
-    return OpenSchemaExtractionOrchestrator(
-        llm_provider=llm_provider,
-        nlp_processor=nlp_processor,
-        embedding_service=embedding_service,
-        clusterer=clusterer,
-        ontology_repo=services.get("ontology_repo"),
-        reference_source=services.get("reference_source"),
-        config=services.get("open_schema_config"),
-        run_id=services.get("run_id"),
-        status_writer=services.get("status_writer"),
     )
 
 
@@ -454,9 +403,7 @@ _ORCHESTRATOR_BUILDERS: dict[
     ),
     FindThenTypeOrchestrator: _individual_extraction_builder(FindThenTypeOrchestrator),
     SingleCallOrchestrator: _build_single_call,
-    OpenIndividualExtractionOrchestrator: _build_open_individual_extraction,
     SchemaExtractionOrchestrator: _build_schema_extraction,
-    OpenSchemaExtractionOrchestrator: _build_open_schema_extraction,
     SchemaGroundingOrchestrator: _build_schema_grounding,
     DefinitionRefinementOrchestrator: _build_definition_refinement,
     ConnectionRefinementOrchestrator: _build_connection_refinement,
@@ -540,14 +487,6 @@ def build_orchestrator_services(
         "config": config,
         "grounding_config": _grounding_config(config),
         "refinement_config": config,
-        # Ports + config for the open extraction implementations (open_v1)
-        "nlp_processor": getattr(app_state, "nlp_processor", None),
-        "embedding_service": getattr(app_state, "embedding_service", None),
-        "clusterer": getattr(app_state, "clusterer", None),
-        "schema_index": getattr(app_state, "schema_vector_index", None),
-        "reference_source": getattr(app_state, "conceptnet_source", None),
-        "open_schema_config": config,
-        "open_individual_config": config,
         "run_id": run_id,
         "status_writer": status_writer,
     }

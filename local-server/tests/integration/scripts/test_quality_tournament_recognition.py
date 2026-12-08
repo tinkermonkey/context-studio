@@ -357,7 +357,7 @@ class TestRecognitionNeverGatesAcceptReject:
         regression to 0.0 across the board -- must never change that order.
         """
         leader = _fake_result("default", 0.8)
-        laggard = _fake_result("open_v1", 0.2)
+        laggard = _fake_result("default+grounding", 0.2)
 
         good_recognition = _aggregate_recognition(_fake_reports())
         zero_recognition = _aggregate_recognition({})
@@ -371,4 +371,4 @@ class TestRecognitionNeverGatesAcceptReject:
         results = [leader, laggard]
         results.sort(key=lambda r: r["dev"]["soft_f1"], reverse=True)
 
-        assert [r["variant"] for r in results] == ["default", "open_v1"]
+        assert [r["variant"] for r in results] == ["default", "default+grounding"]

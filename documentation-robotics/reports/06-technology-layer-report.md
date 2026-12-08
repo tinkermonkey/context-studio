@@ -18,9 +18,9 @@ Infrastructure, platforms, systems, and technology components.
 | ------------------------- | ----- |
 | Elements                  | 58    |
 | Intra-Layer Relationships | 61    |
-| Inter-Layer Relationships | 76    |
+| Inter-Layer Relationships | 75    |
 | Inbound Relationships     | 20    |
-| Outbound Relationships    | 56    |
+| Outbound Relationships    | 55    |
 
 **Cross-Layer References**:
 
@@ -156,7 +156,6 @@ flowchart TB
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.rdflib`                                    | `application.applicationcomponent.rdflib-query-engine-adapter`            | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`            | `technology.systemsoftware.reference-api-buddy`                       | `motivation.constraint.external-reference-source-rate-limits`             | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.reference-api-buddy`                       | `application.applicationcomponent.cached-reference-source`                | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.scikit-learn`                              | `application.applicationcomponent.sklearn-clusterer`                      | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.sentence-transformers`                     | `application.applicationcomponent.sentence-transformer-embedding-adapter` | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.spa-cy`                                    | `application.applicationcomponent.sentence-transformer-embedding-adapter` | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.spa-cy`                                    | `application.applicationcomponent.spa-cy-nlp-processor`                   | `application` | `serves`     | many-to-many | medium   |
@@ -1002,12 +1001,6 @@ Clustering and similarity utilities for the clusterer and embedding adapters.
 | ------------ | ---------- |
 | softwareType | middleware |
 
-#### Relationships
-
-| Type        | Related Element                                      | Predicate | Direction |
-| ----------- | ---------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationcomponent.sklearn-clusterer` | `serves`  | outbound  |
-
 ### sentence-transformers {#sentence-transformers}
 
 **ID**: `technology.systemsoftware.sentence-transformers`
@@ -1484,4 +1477,4 @@ What the installed app offers the workstation: one process tree (the Tauri shell
 
 ---
 
-Generated: 2026-12-07T22:04:35.798Z | Model Version: 0.1.0
+Generated: 2026-12-07T22:44:23.689Z | Model Version: 0.1.0

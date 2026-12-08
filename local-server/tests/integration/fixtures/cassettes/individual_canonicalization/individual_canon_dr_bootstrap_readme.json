@@ -1,9 +1,0 @@
-{
-  "2b17679e784e47277fc0c7bd6ea7917306e32c164be1066417f17950b647c669": {
-    "content": "{\"api_endpoint\": \"api_endpoint\", \"api_model\": \"api_model\", \"api_spec_command\": \"api_spec_command\", \"api_specification\": \"api_specification\", \"cli_server\": \"cli_server\", \"error_message\": \"error_message\", \"example\": \"example\", \"http\": \"http\", \"job\": \"job\", \"key_features\": \"key_features\", \"late_api_specification\": \"late_api_specification\", \"local_docs_api\": \"local_docs_api\", \"model\": \"model\", \"npm\": \"npm\", \"npm_test\": \"npm_test\", \"npx_playwright\": \"npx_playwright\", \"path\": \"path\", \"playwright\": \"playwright\", \"port\": \"port\", \"project\": \"project\", \"server\": \"server\", \"server_command\": \"server_command\", \"story\": \"story\", \"storybook_component_catalog\": \"storybook_component_catalog\", \"test\": \"test\", \"viewer\": \"viewer\", \"what\": \"what\", \"workflows\": \"workflows\"}",
-    "tokens_in": 1338,
-    "tokens_out": 1257,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  }
-}
