@@ -15,7 +15,7 @@ import re
 import time
 from datetime import datetime, timezone
 from types import MappingProxyType
-from typing import TYPE_CHECKING, Any, Callable, Mapping
+from typing import TYPE_CHECKING, Any, Callable, Mapping, Sequence
 from uuid import uuid4
 
 from domain.extraction.triples import (
@@ -24,6 +24,7 @@ from domain.extraction.triples import (
     is_below_confidence,
     is_typing_triple,
 )
+from domain.ontology.attribute_values import attributes_of_classes
 from domain.ontology.ports import (
     EmbeddingService,
     IndividualVectorIndex,
@@ -38,7 +39,7 @@ from domain.ports import EventPublisher
 if TYPE_CHECKING:
     from domain.extraction.ports import IndividualRecognizer
 
-from . import find_then_type, layers, pre_review, single_call
+from . import attribute_values, find_then_type, layers, pre_review, single_call
 from .entities import (
     ExtractedEntity,
     ExtractionResult,
@@ -64,6 +65,7 @@ from .ports import (
     ReferenceSource,
 )
 from .prompts import (
+    FILL_ATTRIBUTES_STAGE,
     PRE_REVIEW_STAGE,
     DERIVE_RELATIONSHIPS,
     FIND_INDIVIDUALS,
@@ -877,6 +879,66 @@ class ExtractionService:
             model,
             temperature,
             PRE_REVIEW_STAGE.default,
+            max_tokens,
+            effort,
+        )
+
+    def fill_attributes(
+        self,
+        targets: Sequence[attribute_values.AttributeTarget],
+        ontology_id: str,
+        model: str,
+        temperature: float,
+        max_tokens: int | None = None,
+        effort: str | None = None,
+    ) -> attribute_values.AttributeValuesResult:
+        """
+        Set the attribute values the passages of typed individuals state (the
+        fill_attributes stage): one LLM call per batch of individuals whose
+        class has attributes (its own or its parents'), none when no class does.
+
+        Args:
+            targets: The typed individuals; each names its class by id,
+                identifier, external reference or title
+            ontology_id: ID of the target ontology
+            max_tokens: The most output tokens a call may produce; the stage's
+                own when None
+            effort: How much the model thinks; its default when None
+
+        Returns:
+            The values by target index; a warning for a batch that could not
+            be read, which leaves its individuals without values
+
+        Raises:
+            InvalidInputError: If no ontology has ontology_id
+            ValueError: If temperature is out of range
+        """
+        if not 0.0 <= temperature <= 2.0:
+            raise ValueError(f"temperature must be 0.0–2.0, got {temperature}")
+        ontology = self._taxonomy(ontology_id)
+        classes: dict[str, Any] = {}
+        for scheme in self._ontology_repo.list_concept_schemes(
+            taxonomy_id=str(ontology.id), limit=None
+        ):
+            for cls in self._ontology_repo.list_classes(concept_scheme_id=scheme.id, limit=None):
+                if cls.derived:
+                    continue  # computed by its client, never an extraction target
+                for alias in class_reference_aliases(cls):
+                    classes.setdefault(alias.strip().lower(), cls)
+        attributes: dict[str, Any] = {}
+        for class_ref in {target.class_ref for target in targets}:
+            named = classes.get(class_ref.strip().lower())
+            found = attributes_of_classes(self._ontology_repo, [named.id]) if named else {}
+            if found:
+                attributes[class_ref] = found
+        return attribute_values.fill_attribute_values(
+            self._llm,
+            self._sleep,
+            targets,
+            attributes,
+            model,
+            temperature,
+            FILL_ATTRIBUTES_STAGE.default,
             max_tokens,
             effort,
         )

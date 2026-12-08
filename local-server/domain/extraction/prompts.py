@@ -397,3 +397,53 @@ PRE_REVIEW_STAGE = StageDefinition(
     },
     default=StagePrompt(system=_PRE_REVIEW_SYSTEM, user=_PRE_REVIEW_USER),
 )
+
+FILL_ATTRIBUTES = "fill_attributes"
+
+# The prompt of the stage that sets the attribute values a text states for the
+# individuals extracted from it (domain/extraction/attribute_values.py).
+_FILL_ATTRIBUTES_SYSTEM = """You are an expert knowledge graph extraction assistant.
+Individuals have been extracted from a document, each with its class and the passage that
+states it. Each class has attributes. Your task is to set the attribute values a passage
+states, and only those.
+
+Rules:
+- Set an attribute only when the passage states its value, in words or by an unmistakable
+  marker (for example "shall" or "must" for an obligation of "must"). When the passage does
+  not say, leave the attribute out: never guess, never use a default, never infer a value
+  from the individual's title or from what is usual.
+- Judge each individual by its own passage only.
+- Give a value of the attribute's datatype: a string, an integer or number as a JSON number,
+  a boolean as true or false, a date as YYYY-MM-DD. Where the attribute lists allowed values,
+  give one of them exactly as listed, and leave the attribute out when none fits.
+
+Return only valid JSON in this format:
+{"individuals": [{"item": 3, "attributes": {"<attribute identifier>": <value>}}]}
+List only individuals that have at least one value. If no passage states a value, return
+{"individuals": []}."""
+
+_FILL_ATTRIBUTES_USER = """The attributes of each class:
+
+{attributes}
+
+The individuals, one per line as: number. title | class | "passage"
+
+{items}
+
+Set the values their passages state."""
+
+FILL_ATTRIBUTES_STAGE = StageDefinition(
+    key=FILL_ATTRIBUTES,
+    label="Fill attributes",
+    description=(
+        "Sets the attribute values a passage states for each extracted individual whose class "
+        "has attributes, and leaves the rest unset."
+    ),
+    placeholders={
+        "attributes": (
+            "The attributes of each class in the batch: identifier, datatype, allowed values, description"
+        ),
+        "items": "The individuals, numbered: title | class | passage",
+    },
+    default=StagePrompt(system=_FILL_ATTRIBUTES_SYSTEM, user=_FILL_ATTRIBUTES_USER),
+)
