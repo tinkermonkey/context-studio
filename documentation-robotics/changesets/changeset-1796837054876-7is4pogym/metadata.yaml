@@ -1,0 +1,20 @@
+id: changeset-1796837054876-7is4pogym
+name: house-milestones-2026-12-09
+description: |-
+  Mirror the House milestone "Agents use Context Studio without workarounds", reached 2026-12-09, into the model as a completed `product.milestone`.
+
+  **In scope:**
+  - Add `product.milestone.agents-use-context-studio-without-workarounds` (status: completed), its criteria and reachedOn in `documentation`.
+  - `satisfies` links to the requirements its PRs realised (#2093, #2095, #2096, #2097).
+  - `scheduled-for` from `product.feature.extraction-fills-class-attributes`, which shipped in it.
+
+  No status changes to existing milestones; no `precedes` link (House has no waits-for on it).
+
+  **Done when:** the milestone is in the model with those links and the changeset lands.
+created: 2026-12-09T17:24:14.890Z
+modified: 2026-12-09T17:24:30.669Z
+status: committed
+baseSnapshot: v2:sha256:d002b4c9039fb5c73eed7245eca6df2fcea4a58ff662ee671d07278ac42a4456
+origin:
+  kind: plan
+purpose: plan

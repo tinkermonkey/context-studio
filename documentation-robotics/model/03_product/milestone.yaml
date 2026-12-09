@@ -742,3 +742,26 @@ product.milestone.review-keeps-its-reasons-as-judged-claims:
     created_at: 2026-12-05T13:11:08.310Z
     updated_at: 2026-12-05T13:11:08.310Z
     version: 1
+product.milestone.agents-use-context-studio-without-workarounds:
+  id: ced8a838-a11d-4f06-ac0b-be38425d5c60
+  path: product.milestone.agents-use-context-studio-without-workarounds
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: Agents use Context Studio without workarounds
+  description: "The open dogfood issues are fixed: the proposal API reads the way agents call it, revert proposes the reversal, extraction fills class attributes, bundle v3 round-trips class definitions, and worktree, migration and pipeline tooling works first time."
+  attributes:
+    status: completed
+    documentation: |-
+      The open dogfood issues are fixed: the proposal API reads the way agents call it, revert proposes the reversal, extraction fills class attributes, bundle v3 round-trips class definitions, and worktree, migration and pipeline tooling works first time. GitHub milestone 28.
+
+      Reached 2026-12-09.
+
+      - [x] Every issue in GitHub milestone 28 is closed by a merged PR (#2086, #2089, #2090, #2091, #2093, #2095, #2096, #2097)
+      - [x] main CI is green
+      - [x] The DR model describes what merged (each PR's changeset landed)
+      - [x] House and GitHub agree
+  metadata:
+    created_at: 2026-12-09T17:24:21.801Z
+    updated_at: 2026-12-09T17:24:21.801Z
+    version: 1
