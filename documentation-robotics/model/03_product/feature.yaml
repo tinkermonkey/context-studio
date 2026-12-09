@@ -418,7 +418,7 @@ product.feature.reversal-proposals:
   description: "Undo a decided proposal by proposing its reversal: a new proposal built from the run's change events (restoring deleted entities with their ids), decided operation by operation like any other, on top of the latest state."
   attributes:
     priority: high
-    status: planned
+    status: delivered
     size: l
   source_reference:
     provenance: manual
@@ -900,7 +900,7 @@ product.feature.extraction-fills-class-attributes:
   description: The extraction proposal's individuals carry the attribute values the source states (a requirement's obligation or priority, for example) as data_properties on their create operations, so a reviewer starts from them instead of setting every value by hand. Off per configuration with fill_attributes.enabled false; a configuration may name another model for it.
   attributes:
     priority: high
-    status: developing
+    status: delivered
     size: m
   metadata:
     created_at: 2026-12-08T21:16:52.416Z
