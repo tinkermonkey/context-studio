@@ -5646,8 +5646,9 @@ class ProposalService:
 
     def _unmark_reversed_by(self, reversal_id: str) -> None:
         """
-        A reversal's landing was cleared: the proposal it reversed is done
-        again, as it was before the reversal landed (#1667).
+        A reversal no longer stands (its landing cleared, #1667, or a change of
+        it reopened, #2078): the proposal it reversed is done again. Its
+        superseded decisions and dropped provenance stay as they are.
         """
         for link in self._proposals.links_of(reversal_id):
             if link.kind is not ProposalLinkKind.REVERSES or link.source_proposal_id != reversal_id:

@@ -305,7 +305,8 @@ OPERATION_SCHEMA: dict[str, Any] = {
             "type": "object",
             "description": (
                 "Create: every field (* required); update: only the changed ones; move: the"
-                " new parent or scheme; delete: none. An update may give description,"
+                " new parent or scheme, or a relationship's new source_id and target_id;"
+                " delete: none. An update may give description,"
                 " vision or standard_reference as anchored edits instead of the whole text:"
                 ' {"edits": [{"after":'
                 ' anchor, "insert": text}, {"replace": anchor, "with": text}, {"delete":'

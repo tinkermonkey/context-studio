@@ -76,3 +76,50 @@ def test_relationship_attribute_changes_revert_atomically(parts):  # noqa: F811
     assert repo.get_relationship(to_hooks.id).attributes == {"quantity": 2, "unit": "each"}
     assert repo.get_relationship(to_level.id).attributes == {"optional": True}
     assert repo.list_relationships(source_id=hang.id, target_id=hammer.id, limit=None) == []
+
+
+def test_a_relationship_moves_to_other_ends_that_fit_and_back(parts):  # noqa: F811
+    """#2078: a move keeps the relationship's id; a misfit or a duplicate fails."""
+    ontology, repo, _, service = parts
+    taxonomy = ontology.create_taxonomy(title="House")
+    kinds = ontology.create_scheme(taxonomy_id=taxonomy.id, title="Kinds")
+    activity = ontology.create_class(kinds.id, "Activity")
+    resource = ontology.create_class(kinds.id, "Resource")
+    requires = ontology.create_property_definition(
+        "requires", "requires", domain_class_id=activity.id, range_class_id=resource.id
+    )
+    hang = ontology.create_individual(activity.id, "Hang a picture")
+    hooks = ontology.create_individual(resource.id, "Picture hooks")
+    hammer = ontology.create_individual(resource.id, "Hammer")
+    to_hooks = ontology.create_relationship(hang.id, hooks.id, requires.id)
+    ontology.create_relationship(hang.id, hammer.id, requires.id)
+
+    proposal = service.propose(
+        taxonomy.id,
+        "Moves",
+        [
+            # the triple is there already
+            OperationDraft(1, T.MOVE, K.RELATIONSHIP, to_hooks.id, fields={"target_id": hammer.id}),
+            # a resource can't require
+            OperationDraft(2, T.MOVE, K.RELATIONSHIP, to_hooks.id, fields={"source_id": hammer.id}),
+        ],
+        ProposalSource.BUNDLE,
+    )
+    duplicate, misfit = service.apply(proposal.id, [o.id for o in proposal.operations]).operations
+    assert (duplicate.status, misfit.status) == (OperationStatus.FAILED, OperationStatus.FAILED)
+    assert "already there" in duplicate.reason
+
+    level = ontology.create_individual(resource.id, "Level")
+    moved = service.propose(
+        taxonomy.id,
+        "Move",
+        [OperationDraft(1, T.MOVE, K.RELATIONSHIP, to_hooks.id, fields={"target_id": level.id})],
+        ProposalSource.BUNDLE,
+    )
+    [operation] = service.apply(moved.id, [moved.operations[0].id]).operations
+    assert operation.status is OperationStatus.APPLIED, operation.reason
+    assert repo.get_relationship(to_hooks.id).target_id == level.id
+
+    revert(service, moved.id)
+
+    assert repo.get_relationship(to_hooks.id).target_id == hooks.id
