@@ -1,0 +1,168 @@
+- type: add
+  elementId: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+  layerName: motivation
+  after:
+    id: 6d4c19e3-c679-4ec1-9e1e-4037ae2c6e09
+    path: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Bundle Import Can Ask For A Review-Only Proposal And Answer Compactly
+    description: "#2085: POST /api/v1/interchange/bundles takes review_only (default false), which keeps the approval policy off the import's proposal, dry runs included; it is refused with 422 together with apply=true. With summary=true the answer carries the proposal's id, status, review_only and one line per operation (type, kind, identifier), alongside the counts and deletes."
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-09T21:22:20.709Z
+      updated_at: 2026-12-09T21:22:20.709Z
+      version: 1
+    accepted_gaps:
+      - direction: incoming
+        predicate: satisfies
+        other_spec_node_id: business.businessservice
+        reason: The client-interchange capability and bundle import service carry it; no business service is specific to a review-only option.
+        decided_by: agent
+        decided_at: 2026-12-09T21:22:27.561Z
+        changeset: changeset-1796851334352-qjzvu08po
+      - direction: incoming
+        predicate: satisfies
+        other_spec_node_id: data-store.collection
+        reason: review_only is stored by the existing proposals table column (#1628); this change adds no storage.
+        decided_by: agent
+        decided_at: 2026-12-09T21:22:29.098Z
+        changeset: changeset-1796851334352-qjzvu08po
+      - direction: incoming
+        predicate: satisfies
+        other_spec_node_id: product.feature
+        reason: Bundle import has no product feature of its own; it is the client-interchange capability, wired.
+        decided_by: agent
+        decided_at: 2026-12-09T21:22:30.317Z
+        changeset: changeset-1796851334352-qjzvu08po
+  timestamp: 2026-12-09T21:22:30.319Z
+  sequenceNumber: 0
+#
+- type: add
+  elementId: product.milestone.bundle-import-and-export-are-safe-for-agents
+  layerName: product
+  after:
+    id: b5084ba5-f2c2-472a-9ad7-a973a76d4b1a
+    path: product.milestone.bundle-import-and-export-are-safe-for-agents
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Bundle import and export are safe for agents
+    description: "The open dogfood issues on bundles are fixed: an import can ask for a review-only proposal and a compact answer, never closes another open proposal without saying so, and the bundle format says how its versions stay compatible."
+    attributes:
+      status: active
+      documentation: "The open dogfood issues on bundles are fixed: an import can ask for a review-only proposal and a compact answer (#2085), never closes another open proposal without saying so (#2088), and the bundle format says how its versions stay compatible (#2094). GitHub milestone 29."
+    metadata:
+      created_at: 2026-12-09T21:22:20.709Z
+      updated_at: 2026-12-09T21:22:20.709Z
+      version: 1
+  timestamp: 2026-12-09T21:22:20.727Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: product.milestone.bundle-import-and-export-are-safe-for-agents::satisfies::motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+  layerName: product
+  after:
+    source: product.milestone.bundle-import-and-export-are-safe-for-agents
+    target: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T21:22:20.727Z
+  sequenceNumber: 2
+#
+- type: relationship-add
+  elementId: application.applicationservice.bundle-import-service::satisfies::motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+  layerName: application
+  after:
+    source: application.applicationservice.bundle-import-service
+    target: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T21:22:20.727Z
+  sequenceNumber: 3
+#
+- type: relationship-add
+  elementId: api.operation.import-bundle::satisfies::motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+  layerName: api
+  after:
+    source: api.operation.import-bundle
+    target: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T21:22:20.727Z
+  sequenceNumber: 4
+#
+- type: relationship-add
+  elementId: product.softwarecapability.client-interchange::satisfies::motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+  layerName: product
+  after:
+    source: product.softwarecapability.client-interchange
+    target: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T21:22:20.727Z
+  sequenceNumber: 5
+#
+- type: relationship-add
+  elementId: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly::realizes::motivation.goal.ontology-workbench-for-client-projects
+  layerName: motivation
+  after:
+    source: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+    target: motivation.goal.ontology-workbench-for-client-projects
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-09T21:22:20.727Z
+  sequenceNumber: 6
+#
+- type: update
+  elementId: api.operation.import-bundle
+  layerName: api
+  before:
+    id: 2dc5a0e5-2dbf-4886-a6ac-2aac8c926c01
+    path: api.operation.import-bundle
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Import Bundle
+    description: Plan a Context Studio bundle, its mappings included, and propose it.
+    attributes: &a1
+      operationId: import_bundle_api_v1_interchange_bundles_post
+      summary: Import Bundle
+      tags: interchange
+      http_method: POST
+      http_path: /api/v1/interchange/bundles
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/bundle_routes.py
+          symbol: import_bundle
+    metadata: &a3
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: 2dc5a0e5-2dbf-4886-a6ac-2aac8c926c01
+    path: api.operation.import-bundle
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Import Bundle
+    description: Plan a Context Studio bundle, its mappings included, and propose it. review_only=true keeps the approval policy off the proposal (422 with apply=true); summary=true answers with the proposal's id, status, review_only and one line per operation.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-09T21:23:22.264Z
+  sequenceNumber: 10
+#
