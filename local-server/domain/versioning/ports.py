@@ -271,6 +271,10 @@ class ChangeProposalRepository(Protocol):
         """Persist the dataset its data operations are in (an amendment's first one, #1624)."""
         ...
 
+    def set_summary(self, proposal_id: str, title: str, rationale: Optional[str]) -> None:
+        """Persist the proposal's title and rationale, as an amendment restates them (#2077)."""
+        ...
+
 
 class EntitySourceRepository(Protocol):
     """Port for the source passages behind applied entities (see domain.versioning.provenance)."""

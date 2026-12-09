@@ -104,6 +104,40 @@ class TestAmend:
         ]
         assert closed.status_code == 409
 
+    def test_title_and_rationale_are_restated(self, client, house):
+        """#2077: a rebase leaves no stale instruction in the proposal's own note."""
+        proposal = _propose(
+            client,
+            house,
+            _describe(1, house["attic"], "Dusty"),
+            rationale="Amend me once the other one lands",
+        )
+
+        response = client.post(
+            f"/api/proposals/{proposal['id']}/amend",
+            json={"title": "Attic wording, rebased", "rationale": "Rebased on the other one"},
+        )
+
+        assert response.status_code == 200, response.text
+        stored = client.get(f"/api/proposals/{proposal['id']}").json()
+        assert (stored["title"], stored["rationale"]) == (
+            "Attic wording, rebased",
+            "Rebased on the other one",
+        )
+        assert stored["operations"][0]["amended_at"] is None
+
+    def test_mcp_amend_restates_title_and_rationale(self, client, house):
+        proposal = _propose(client, house, _describe(1, house["attic"], "Dusty"))
+        service = client.app.state.proposal_service
+
+        outcome = AmendProposalTool(service, ProposalSource.MCP).run(
+            {"id": proposal["id"], "title": "Take two", "rationale": "Rebased"}
+        )
+
+        assert not outcome.is_error, outcome.content
+        stored = client.get(f"/api/proposals/{proposal['id']}").json()
+        assert (stored["title"], stored["rationale"]) == ("Take two", "Rebased")
+
 
 class TestWithdraw:
     def test_what_it_applied_is_rolled_back_and_it_ends_withdrawn(self, client, house, ontology):

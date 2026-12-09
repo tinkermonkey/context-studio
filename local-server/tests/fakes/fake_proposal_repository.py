@@ -225,6 +225,12 @@ class FakeChangeProposalRepository:
             raise ValueError(f"No proposal {proposal_id}")
         self._proposals[proposal_id].dataset_id = dataset_id
 
+    def set_summary(self, proposal_id: str, title: str, rationale: Optional[str]) -> None:
+        if proposal_id not in self._proposals:
+            raise ValueError(f"No proposal {proposal_id}")
+        self._proposals[proposal_id].title = title
+        self._proposals[proposal_id].rationale = rationale
+
 
 def _matches(decision: ProposalDecision, f: DecisionFilter) -> bool:
     return (

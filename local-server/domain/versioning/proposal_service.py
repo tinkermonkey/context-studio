@@ -5229,11 +5229,14 @@ class ProposalService:
         add: Sequence[OperationDraft] = (),
         remove: Sequence[int] = (),
         dry_run: bool = False,
+        title: str | None = None,
+        rationale: str | None = None,
     ) -> ChangeProposal:
         """
         Change an open proposal in place, as its proposer (#1624): replace
         pending (or failed) operations by seq, add operations, remove pending
-        ones. Each replacement and addition is validated and scoped as propose
+        ones, and restate its title and rationale (#2077), so a rebase leaves
+        no stale instruction behind. Each replacement and addition is validated and scoped as propose
         does, against the operations the proposal keeps. A replaced operation
         keeps its id, goes back to pending, and records what it replaced in
         amendments (with amended_at); an added one carries amended_at too; a
@@ -5246,6 +5249,9 @@ class ProposalService:
             add: Operations with seqs the proposal doesn't have
             remove: Seqs of pending operations to withdraw
             dry_run: Validate only; the amended proposal is returned unstored
+            title: Its new title (None: kept); never blank
+            rationale: Its new rationale as a whole (None: kept; blank: cleared).
+                Neither is a change to review: no operation goes back to pending
 
         Raises:
             ChangeProposalNotFoundError: If the proposal does not exist
@@ -5259,13 +5265,17 @@ class ProposalService:
                     f"Change proposal {proposal_id} is {proposal.status.value}; only an open"
                     " proposal can be amended"
                 )
-            amended, changed = self._amended(proposal, replace, add, remove, dry_run)
+            amended, changed = self._amended(
+                proposal, replace, add, remove, dry_run, title, rationale
+            )
             if dry_run:
                 return amended
             replaced = [o for o in amended.operations if o.id in changed and o.amendments]
             removed = [o for o in amended.operations if o.seq in set(remove)]
             added = [o for o in amended.operations if o.id in changed and not o.amendments]
             with self._atomic():
+                if (amended.title, amended.rationale) != (proposal.title, proposal.rationale):
+                    self._proposals.set_summary(proposal.id, amended.title, amended.rationale)
                 if replaced or removed:
                     self._proposals.amend_operations(proposal.id, [*replaced, *removed])
                 if amended.dataset_id != proposal.dataset_id:
@@ -5286,15 +5296,21 @@ class ProposalService:
         add: Sequence[OperationDraft],
         remove: Sequence[int],
         dry_run: bool = False,
+        title: str | None = None,
+        rationale: str | None = None,
     ) -> tuple[ChangeProposal, set[str]]:
         """The proposal as the amendment leaves it, and the ids of the operations it changed."""
         errors: list[OperationError] = []
-        if not (replace or add or remove):
+        if not (replace or add or remove or title is not None or rationale is not None):
             errors.append(
                 OperationError(
-                    None, "invalid", "An amendment needs at least one of replace, add or remove"
+                    None,
+                    "invalid",
+                    "An amendment needs at least one of title, rationale, replace, add or remove",
                 )
             )
+        if title is not None and not title.strip():
+            errors.append(OperationError(None, "invalid", "A proposal's title can't be blank"))
         by_seq = {o.seq: o for o in proposal.operations}
         replaced = {d.seq: d for d in replace}
         added = {d.seq: d for d in add}
@@ -5456,7 +5472,13 @@ class ProposalService:
         for seq in added:
             changed[seq].amended_at = now
             operations.append(changed[seq])
-        amended = replace_fields(proposal, operations=operations, dataset_id=dataset_id)
+        amended = replace_fields(
+            proposal,
+            operations=operations,
+            dataset_id=dataset_id,
+            title=proposal.title if title is None else title.strip(),
+            rationale=(proposal.rationale if rationale is None else (rationale.strip() or None)),
+        )
         amended.settle_status()
         return amended, {o.id for o in changed.values()}
 

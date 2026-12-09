@@ -681,7 +681,9 @@ class AmendProposalTool(_ProposalTool):
     name = "amend_proposal"
     description = (
         "Change your open proposal in place instead of proposing it again: replace"
-        " pending (or failed) operations by seq, add operations, remove pending ones."
+        " pending (or failed) operations by seq, add operations, remove pending ones,"
+        " restate its title or rationale (say what a rebase changed there, not in an"
+        " operation's rationale)."
         " A replace item gives seq and what changes (e.g. just fields); anything it"
         " leaves out is kept from the operation it replaces, and its fields merge key by"
         " key over the operation's. Only your own proposals (this client's source). Each changed operation is"
@@ -694,6 +696,14 @@ class AmendProposalTool(_ProposalTool):
         "type": "object",
         "properties": {
             "id": {"type": "string", "description": "The proposal's id"},
+            "title": {"type": "string", "description": "Its new title (left out: kept)"},
+            "rationale": {
+                "type": "string",
+                "description": (
+                    "Its new rationale as a whole (left out: kept; empty: cleared). Neither"
+                    " title nor rationale sends an operation back for review"
+                ),
+            },
             "replace": {
                 "type": "array",
                 "items": {"type": "object"},
@@ -722,6 +732,12 @@ class AmendProposalTool(_ProposalTool):
         dry_run = args.get("dry_run", False)
         if not isinstance(dry_run, bool):
             raise ToolArgumentError("'dry_run' must be true or false")
+        title = args.get("title")
+        rationale = args.get("rationale")
+        if title is not None and not isinstance(title, str):
+            raise ToolArgumentError("'title' must be a string")
+        if rationale is not None and not isinstance(rationale, str):
+            raise ToolArgumentError("'rationale' must be a string")
         remove = args.get("remove") or []
         if not isinstance(remove, list) or not all(
             isinstance(s, int) and not isinstance(s, bool) for s in remove
@@ -749,7 +765,13 @@ class AmendProposalTool(_ProposalTool):
             return _not_amended([*replace_errors, *add_errors])
         try:
             amended = self._service.amend(
-                proposal_id, replace=replace, add=add, remove=remove, dry_run=dry_run
+                proposal_id,
+                replace=replace,
+                add=add,
+                remove=remove,
+                dry_run=dry_run,
+                title=title,
+                rationale=rationale,
             )
         except ProposalValidationError as exc:
             return _not_amended(exc.errors)
