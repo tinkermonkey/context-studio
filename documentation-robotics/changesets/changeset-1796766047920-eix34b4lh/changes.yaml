@@ -1,0 +1,55 @@
+- type: add
+  elementId: application.applicationcomponent.refuse-unknown-query-params
+  layerName: application
+  after:
+    id: 42abb236-2f4c-43aa-ae07-62c2ff938790
+    path: application.applicationcomponent.refuse-unknown-query-params
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: refuse_unknown_query_params
+    description: Raise 422 when the request carries a query parameter its route does not declare.
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/query_params.py
+          symbol: refuse_unknown_query_params
+    metadata:
+      created_at: 2026-12-08T21:40:41.787Z
+      updated_at: 2026-12-08T21:40:41.787Z
+      version: 1
+  timestamp: 2026-12-08T21:40:47.962Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-0
+#
+- type: add
+  elementId: testing.testcoveragetarget.test-unknown-query-parameters
+  layerName: testing
+  after:
+    id: b2be5b53-7bc2-4a1f-8ed8-7f4de3d0c694
+    path: testing.testcoveragetarget.test-unknown-query-parameters
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: TestUnknownQueryParameters
+    attributes:
+      targetType: api-endpoint
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/tests/integration/routes/test_proposal_api_reads_as_called.py
+          symbol: TestUnknownQueryParameters
+    metadata:
+      created_at: 2026-12-08T21:41:36.761Z
+      updated_at: 2026-12-08T21:41:36.761Z
+      version: 1
+  timestamp: 2026-12-08T21:41:39.481Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+#

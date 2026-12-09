@@ -1583,3 +1583,22 @@ application.applicationcomponent.litmus-chat-tools:
     created_at: 2026-12-04T23:01:48.297Z
     updated_at: 2026-12-04T23:01:48.297Z
     version: 1
+application.applicationcomponent.query-parameter-guard:
+  id: 59183466-dec2-4b5b-983e-12aec9897aa4
+  path: application.applicationcomponent.query-parameter-guard
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Query Parameter Guard
+  description: "App-level FastAPI dependency (refuse_unknown_query_params): compares a request's query keys with those the matched route declares, directly or through its dependencies, and answers 422 naming the unknown and the accepted ones."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/query_params.py
+        symbol: refuse_unknown_query_params
+  metadata:
+    created_at: 2026-12-08T21:22:22.391Z
+    updated_at: 2026-12-08T21:22:22.391Z
+    version: 1

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1796766047920-eix34b4lh",
+  "changesetName": "extract-254eeb6..4325518",
+  "gitHead": "43255180afe4951ccf15610e1ead991489487189",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-08T21:41:39.863Z",
+  "staged": [
+    {
+      "id": "application.applicationcomponent.refuse-unknown-query-params",
+      "file": "local-server/adapters/web/query_params.py",
+      "symbol": "refuse_unknown_query_params",
+      "name": "refuse_unknown_query_params",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcoveragetarget.test-unknown-query-parameters",
+      "file": "local-server/tests/integration/routes/test_proposal_api_reads_as_called.py",
+      "symbol": "TestUnknownQueryParameters",
+      "name": "TestUnknownQueryParameters",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationcollaboration.hexagonal-port-adapter-wiring::aggregates::application.applicationcomponent.proposal-chat-tools",
+    "application.applicationcollaboration.hexagonal-port-adapter-wiring::aggregates::application.applicationcomponent.refuse-unknown-query-params",
+    "application.applicationcomponent.proposal-chat-tools::specializes::application.applicationcomponent.ontology-chat-tools",
+    "application.applicationcomponent.proposal-chat-tools::uses::application.applicationcomponent.ontology-chat-tools",
+    "application.applicationservice.proposal-service::serves::application.applicationcomponent.interchange-chat-tools",
+    "application.applicationservice.proposal-service::serves::application.applicationcomponent.proposal-chat-tools",
+    "application.applicationservice.proposal-service::serves::application.applicationprocess.schema-definition-refinement-pipeline",
+    "testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule::tests::application.applicationcomponent.proposal-chat-tools"
+  ],
+  "suggestedDeletes": []
+}

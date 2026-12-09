@@ -1,0 +1,355 @@
+- type: add
+  elementId: motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare
+  layerName: motivation
+  after:
+    id: 1adf50e6-6e95-4ff1-b475-9d74d517d3ee
+    path: motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: An endpoint refuses a query parameter it does not declare
+    description: "#2027: an undeclared query parameter answers 422 on every endpoint, naming the unknown parameter and the ones the endpoint accepts, so a misspelt filter (proposal_status for status) is not silently dropped and the call answered unfiltered. The proposals list's handler parameter is named as it is queried (status)."
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-08T21:22:22.390Z
+      updated_at: 2026-12-08T21:22:22.390Z
+      version: 1
+  timestamp: 2026-12-08T21:22:22.495Z
+  sequenceNumber: 0
+#
+- type: add
+  elementId: motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-review-page
+  layerName: motivation
+  after:
+    id: 08080482-1e98-4422-8ab0-40e009517d90
+    path: motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-review-page
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: A proposal create numbers its operations and links its review page
+    description: "#2062: an operation of POST /api/proposals may leave out seq (it is then its position in the list, counting from 1); an amend still names operations by seq. The answer to a stored create carries review_url, the proposal's review page (left out for a dry run or when server.ui_base_url is null)."
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-08T21:22:22.390Z
+      updated_at: 2026-12-08T21:22:22.390Z
+      version: 1
+  timestamp: 2026-12-08T21:22:22.495Z
+  sequenceNumber: 1
+#
+- type: add
+  elementId: application.applicationcomponent.query-parameter-guard
+  layerName: application
+  after:
+    id: 59183466-dec2-4b5b-983e-12aec9897aa4
+    path: application.applicationcomponent.query-parameter-guard
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Query Parameter Guard
+    description: "App-level FastAPI dependency (refuse_unknown_query_params): compares a request's query keys with those the matched route declares, directly or through its dependencies, and answers 422 naming the unknown and the accepted ones."
+    attributes:
+      type: internal
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/query_params.py
+          symbol: refuse_unknown_query_params
+    metadata:
+      created_at: 2026-12-08T21:22:22.391Z
+      updated_at: 2026-12-08T21:22:22.391Z
+      version: 1
+  timestamp: 2026-12-08T21:22:22.495Z
+  sequenceNumber: 2
+#
+- type: add
+  elementId: testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called
+  layerName: testing
+  after:
+    id: 93c433c3-43cb-46f2-b2d9-9712ace91584
+    path: testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Proposal API reads the way it is called
+    description: Unknown query parameters refused, the status filter, seq defaulting, review_url and the short-id get in test_proposal_api_reads_as_called.py; the guard in test_query_params.py; ProposalService.get's prefix resolution in test_proposal_service.py; the UI's parameter names against the OpenAPI spec in ux/src/api/__tests__/queryParams.test.ts.
+    attributes:
+      targetType: api-endpoint
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/integration/routes/test_proposal_api_reads_as_called.py
+          symbol: TestUnknownQueryParameters
+    metadata:
+      created_at: 2026-12-08T21:22:22.391Z
+      updated_at: 2026-12-08T21:22:22.391Z
+      version: 1
+  timestamp: 2026-12-08T21:22:22.495Z
+  sequenceNumber: 3
+#
+- type: relationship-add
+  elementId: motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare::realizes::motivation.goal.agents-ground-on-the-curated-model
+  layerName: motivation
+  after:
+    source: motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare
+    target: motivation.goal.agents-ground-on-the-curated-model
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-08T21:22:22.495Z
+  sequenceNumber: 4
+#
+- type: relationship-add
+  elementId: motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-review-page::realizes::motivation.goal.agents-ground-on-the-curated-model
+  layerName: motivation
+  after:
+    source: motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-review-page
+    target: motivation.goal.agents-ground-on-the-curated-model
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-08T21:22:22.495Z
+  sequenceNumber: 5
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.query-parameter-guard::satisfies::motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare
+  layerName: application
+  after:
+    source: application.applicationcomponent.query-parameter-guard
+    target: motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-08T21:22:22.495Z
+  sequenceNumber: 6
+#
+- type: relationship-add
+  elementId: application.applicationcomponent.local-server::composes::application.applicationcomponent.query-parameter-guard
+  layerName: application
+  after:
+    source: application.applicationcomponent.local-server
+    target: application.applicationcomponent.query-parameter-guard
+    predicate: composes
+    layer: application
+    category: structural
+  timestamp: 2026-12-08T21:22:22.495Z
+  sequenceNumber: 7
+#
+- type: relationship-add
+  elementId: technology.systemsoftware.fast-api::serves::application.applicationcomponent.query-parameter-guard
+  layerName: technology
+  after:
+    source: technology.systemsoftware.fast-api
+    target: application.applicationcomponent.query-parameter-guard
+    predicate: serves
+    layer: technology
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-08T21:22:22.495Z
+  sequenceNumber: 8
+#
+- type: relationship-add
+  elementId: api.operation.list-proposals::satisfies::motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare
+  layerName: api
+  after:
+    source: api.operation.list-proposals
+    target: motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-08T21:22:22.495Z
+  sequenceNumber: 9
+#
+- type: relationship-add
+  elementId: api.operation.create-proposal::satisfies::motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-review-page
+  layerName: api
+  after:
+    source: api.operation.create-proposal
+    target: motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-review-page
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-08T21:22:22.495Z
+  sequenceNumber: 10
+#
+- type: relationship-add
+  elementId: api.operation.get-proposal::satisfies::motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+  layerName: api
+  after:
+    source: api.operation.get-proposal
+    target: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-08T21:22:22.495Z
+  sequenceNumber: 11
+#
+- type: relationship-add
+  elementId: testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called::covers::application.applicationcomponent.query-parameter-guard
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called
+    target: application.applicationcomponent.query-parameter-guard
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-08T21:22:22.495Z
+  sequenceNumber: 12
+#
+- type: relationship-add
+  elementId: testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called::covers::api.operation.create-proposal
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called
+    target: api.operation.create-proposal
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-08T21:22:22.495Z
+  sequenceNumber: 13
+#
+- type: relationship-add
+  elementId: testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called::covers::api.operation.get-proposal
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called
+    target: api.operation.get-proposal
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-08T21:22:22.495Z
+  sequenceNumber: 14
+#
+- type: relationship-add
+  elementId: testing.testcoveragemodel.context-studio-backend-test-coverage-model::composes::testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called
+  layerName: testing
+  after:
+    source: testing.testcoveragemodel.context-studio-backend-test-coverage-model
+    target: testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-08T21:22:22.495Z
+  sequenceNumber: 15
+#
+- type: update
+  elementId: api.operation.get-proposal
+  layerName: api
+  before:
+    id: 405fa393-fe82-4c27-b8a5-4854369c8b6a
+    path: api.operation.get-proposal
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Proposal
+    description: A proposal; each pending or failed operation says whether it is stale.
+    attributes: &a1
+      operationId: get_proposal_api_proposals__proposal_id__get
+      summary: Get Proposal
+      tags: proposals
+      http_method: GET
+      http_path: /api/proposals/{proposal_id}
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: get_proposal
+    metadata: &a3
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: 405fa393-fe82-4c27-b8a5-4854369c8b6a
+    path: api.operation.get-proposal
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Proposal
+    description: A proposal; each pending or failed operation says whether it is stale. The id may be the start of it (4 or more characters, as the UI shows it) when exactly one proposal starts with it; none or several answer 404 saying to pass the full id (#2003).
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T21:22:26.209Z
+  sequenceNumber: 16
+#
+- type: update
+  elementId: api.operation.create-proposal
+  layerName: api
+  before:
+    id: 2badf872-9c51-402b-9748-8ad7e28c0127
+    path: api.operation.create-proposal
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Create Proposal
+    description: Propose changes to a taxonomy; every operation starts pending. An operation may name the claims it resolves (#2022).
+    attributes: &a1
+      operationId: create_proposal_api_proposals_post
+      summary: Create Proposal
+      tags: proposals
+      http_method: POST
+      http_path: /api/proposals
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: create_proposal
+    metadata: &a3
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: 2badf872-9c51-402b-9748-8ad7e28c0127
+    path: api.operation.create-proposal
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Create Proposal
+    description: Propose changes to a taxonomy; every operation starts pending. An operation may name the claims it resolves (#2022). An operation may leave out seq (its position in the list, from 1), and a stored create answers with review_url, the proposal's review page (#2062).
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T21:22:27.493Z
+  sequenceNumber: 17
+#
+- type: update
+  elementId: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+  layerName: motivation
+  before:
+    id: 67fd3713-6471-4200-bc0e-b823ebaf7a0f
+    path: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: A proposal is found and opened by its short id
+    description: "#1800: a proposal is quoted by the first 8 characters of its id (its short id). The proposal list and the proposal header show it as a control that copies it; GET /api/proposals?q= finds a proposal by words in its title or rationale or by the start of its id (4 or more hex characters); /app/proposals/<short id> opens the one proposal whose id starts with it, lists them when several do, and says so when none does."
+    attributes: &a1
+      requirementType: functional
+      priority: medium
+    metadata: &a2
+      created_at: 2026-12-01T14:41:08.706Z
+      updated_at: 2026-12-01T14:41:08.706Z
+      version: 1
+  after:
+    id: 67fd3713-6471-4200-bc0e-b823ebaf7a0f
+    path: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: A proposal is found and opened by its short id
+    description: "#1800: a proposal is quoted by the first 8 characters of its id (its short id). The proposal list and the proposal header show it as a control that copies it; GET /api/proposals?q= finds a proposal by words in its title or rationale or by the start of its id (4 or more hex characters); /app/proposals/<short id> opens the one proposal whose id starts with it, lists them when several do, and says so when none does. #2003: GET /api/proposals/{id} and the MCP get_proposal resolve the start of an id the same way when exactly one proposal starts with it, and otherwise say to pass the full id (list_proposals has them)."
+    attributes: *a1
+    metadata: *a2
+  timestamp: 2026-12-08T21:22:29.488Z
+  sequenceNumber: 18
+#
