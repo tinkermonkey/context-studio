@@ -1,0 +1,14 @@
+id: changeset-1796766323057-ihcew3ttk
+name: extract-254eeb6..b2be8f3
+description: "As-built record of #2071 (extraction fills class attributes), verifying the extraction-fills-class-attributes plan"
+created: 2026-12-08T21:45:23.071Z
+modified: 2026-12-08T21:48:19.645Z
+status: recorded
+baseSnapshot: v2:sha256:3b9e65bf5c734fad988acb8b4117b7d0e76aefbb867d6075041e6c1191ca244c
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796764594005-adph4xrey
+scope:
+  since: origin/main
+  codeCommit: b2be8f32e931c90ba01cf31fbe115b45663b685c

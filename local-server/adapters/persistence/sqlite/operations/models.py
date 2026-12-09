@@ -4,7 +4,9 @@ SQLAlchemy ORM models for operations.db.
 
 from typing import Any
 
+from adapters.persistence.sqlite.naming import NAMING_CONVENTION
 from sqlalchemy import (
+    MetaData,
     JSON,
     Boolean,
     Float,
@@ -19,6 +21,8 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 class OperationsBase(DeclarativeBase):
     """Declarative base of the operations.db models."""
+
+    metadata = MetaData(naming_convention=NAMING_CONVENTION)
 
 
 class PipelineConfiguration(OperationsBase):

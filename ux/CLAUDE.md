@@ -121,7 +121,7 @@ The skill files are copied from the installed package (`ux/node_modules/@tinkerm
 4. **Error Handling**: Implement error catching within user workflows utilizing tools like useButterToast to communicate errors
 5. **Asynchronous**: Where possible, user interactions should be asynchronous to maintain performance and statelessness
 6. **CSS over inline styles**: Style with classes from `src/design-system/`. Before adding `style={{}}`, check for an existing utility class. If a pattern recurs more than once, add a class. Inline styles are only acceptable for values computed at runtime.
-7. **New component checklist**: Every new interactive component must have: CSS class-based styling, `data-testid` on the root element, and ARIA roles (`role`, `aria-selected`, `aria-controls`, etc.) on any interactive element.
+7. **New component checklist**: Every new interactive component must have: CSS class-based styling, `data-testid` on the root element, and ARIA roles (`role`, `aria-selected`, `aria-controls`, etc.) on any interactive element. A new `data-testid` fails the commit hook (`validate-selectors`) until it is registered: run `npm run validate-selectors -- --write` in `ux/`, replace the TODO descriptions it adds to `selector-registry.yaml`, and stage that file.
 
 ## Layout Patterns
 
