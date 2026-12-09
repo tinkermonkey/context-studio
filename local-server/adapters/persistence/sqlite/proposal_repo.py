@@ -525,6 +525,15 @@ class SQLiteChangeProposalRepository:
             run.dataset_id = dataset_id
             session.commit()
 
+    def set_summary(self, proposal_id: str, title: str, rationale: Optional[str]) -> None:
+        with self._session_factory() as session:
+            run = session.get(ChangeProposalRun, proposal_id)
+            if run is None:
+                raise ValueError(f"No proposal {proposal_id}")
+            run.title = title
+            run.rationale = rationale
+            session.commit()
+
 
 def _unjudged_rejection():
     """

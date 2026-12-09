@@ -1892,7 +1892,7 @@ api.responses.amend-proposal-responses:
   type: responses
   layer_id: api
   name: Amend Proposal Responses
-  description: "200 the amended proposal (a dry run: validated only); 404 unknown proposal; 409 not open, or a named operation is decided; 422 an invalid operation."
+  description: "200 the amended proposal (a dry run: validated only); 404 unknown proposal; 409 not open; 422 an invalid amendment (an unknown or decided seq, an invalid operation, a blank title), detail.errors by seq."
   metadata:
     created_at: 2026-11-24T12:40:18.623Z
     updated_at: 2026-11-24T12:40:18.623Z

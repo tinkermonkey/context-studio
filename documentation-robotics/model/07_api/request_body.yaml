@@ -869,7 +869,7 @@ api.requestbody.proposal-amend-request:
   type: requestbody
   layer_id: api
   name: Proposal Amend Request
-  description: "{replace: [{seq, fields, rationale?, probability?, evidence?}], add: [operation drafts as in propose], remove: [seq], rationale?}: at least one of replace, add, remove."
+  description: "{title?, rationale?, replace: [whole operations by seq, as in propose], add: [operation drafts as in propose], remove: [seq of pending operations]}: at least one of them. title restates the proposal's title (never blank); rationale its rationale (empty clears it)."
   source_reference:
     provenance: manual
     locations:

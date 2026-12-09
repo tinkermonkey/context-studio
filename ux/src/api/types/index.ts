@@ -3920,6 +3920,7 @@ export interface paths {
      *     operations by seq, add operations, remove pending ones (#1624). A replaced
      *     operation goes back to pending and keeps what it replaced in amendments;
      *     a removed one is withdrawn. The approval policy runs over what changed.
+     *     title and rationale restate the proposal's own (#2077).
      */
     post: operations["amend_proposal_api_proposals__proposal_id__amend_post"];
     delete?: never;
@@ -6122,9 +6123,20 @@ export interface components {
     /**
      * ChangeProposalAmendRequest
      * @description Change an open proposal in place, as its proposer (#1624): replace pending
-     *     or failed operations by seq, add operations, remove pending ones.
+     *     or failed operations by seq, add operations, remove pending ones, restate
+     *     its title and rationale (#2077).
      */
     ChangeProposalAmendRequest: {
+      /**
+       * Title
+       * @description Its new title; left out, the title is kept
+       */
+      title?: string | null;
+      /**
+       * Rationale
+       * @description Its new rationale as a whole (an empty string clears it); left out, it is kept. Restating title or rationale sends no operation back for review
+       */
+      rationale?: string | null;
       /**
        * Replace
        * @description Whole operations, each replacing the pending or failed operation with its seq; validated and scoped as on create. The replaced version is kept in the operation's amendments
@@ -6137,7 +6149,7 @@ export interface components {
       add?: components["schemas"]["ProposedOperationRequest"][];
       /**
        * Remove
-       * @description Seqs of pending or failed operations to withdraw (not a decision)
+       * @description Seqs of pending operations to withdraw (not a decision); replace a failed one instead
        */
       remove?: number[];
     };
@@ -19501,7 +19513,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description The amendment is invalid (an unknown or decided seq, an invalid operation); detail.errors lists every problem by seq, and nothing changed */
+      /** @description The amendment is invalid (an unknown or decided seq, an invalid operation, a blank title); detail.errors lists every problem by seq, and nothing changed */
       422: {
         headers: {
           [name: string]: unknown;

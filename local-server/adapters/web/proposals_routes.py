@@ -610,7 +610,8 @@ async def propose_rule_fixes(
         409: {"description": "The proposal is not open"},
         422: {
             "description": (
-                "The amendment is invalid (an unknown or decided seq, an invalid operation); "
+                "The amendment is invalid (an unknown or decided seq, an invalid operation, "
+                "a blank title); "
                 "detail.errors lists every problem by seq, and nothing changed"
             ),
         },
@@ -629,6 +630,7 @@ async def amend_proposal(
     operations by seq, add operations, remove pending ones (#1624). A replaced
     operation goes back to pending and keeps what it replaced in amendments;
     a removed one is withdrawn. The approval policy runs over what changed.
+    title and rationale restate the proposal's own (#2077).
     """
 
     def run() -> ChangeProposalResponse:
@@ -638,6 +640,8 @@ async def amend_proposal(
             add=_drafts(request.add),
             remove=request.remove,
             dry_run=dry_run,
+            title=request.title,
+            rationale=request.rationale,
         )
         return proposal_response(service, proposal, dry_run=dry_run)
 

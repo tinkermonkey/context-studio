@@ -340,9 +340,18 @@ class ChangeProposalApplyRequest(BaseModel):
 class ChangeProposalAmendRequest(BaseModel):
     """
     Change an open proposal in place, as its proposer (#1624): replace pending
-    or failed operations by seq, add operations, remove pending ones.
+    or failed operations by seq, add operations, remove pending ones, restate
+    its title and rationale (#2077).
     """
 
+    title: Optional[str] = Field(
+        None, min_length=1, description="Its new title; left out, the title is kept"
+    )
+    rationale: Optional[str] = Field(
+        None,
+        description="Its new rationale as a whole (an empty string clears it); left out, it "
+        "is kept. Restating title or rationale sends no operation back for review",
+    )
     replace: list[ProposedOperationRequest] = Field(
         default_factory=list,
         description="Whole operations, each replacing the pending or failed operation with "
@@ -354,7 +363,8 @@ class ChangeProposalAmendRequest(BaseModel):
     )
     remove: list[int] = Field(
         default_factory=list,
-        description="Seqs of pending or failed operations to withdraw (not a decision)",
+        description="Seqs of pending operations to withdraw (not a decision); replace a "
+        "failed one instead",
     )
 
 

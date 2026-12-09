@@ -270,6 +270,55 @@ class TestAmend:
         with pytest.raises(ProposalValidationError, match="at least one"):
             service.amend(proposal.id)
 
+    def test_title_and_rationale_are_restated_without_reopening_review(self, service, graph):
+        """#2077: a rebase rewrites the proposal's own note, leaving its operations alone."""
+        proposal = propose(service, graph, *nine_rewordings(graph))
+
+        amended = service.amend(
+            proposal.id, title="  House wording, rebased  ", rationale="Rebased on the other one"
+        )
+
+        stored = service.get(proposal.id)
+        assert (stored.title, stored.rationale) == (
+            "House wording, rebased",
+            "Rebased on the other one",
+        )
+        assert (amended.title, amended.rationale) == (stored.title, stored.rationale)
+        assert all(o.amended_at is None for o in stored.operations)
+
+    def test_title_and_rationale_go_with_an_operation_change(self, service, graph):
+        proposal = propose(service, graph, *nine_rewordings(graph))
+
+        service.amend(
+            proposal.id,
+            rationale="Kitchen is where we cook",
+            replace=[draft(2, T.UPDATE, K.CLASS, graph["kitchen"], description="Where we cook")],
+        )
+
+        stored = service.get(proposal.id)
+        assert stored.rationale == "Kitchen is where we cook"
+        assert stored.title == proposal.title
+        assert by_seq(stored)[2].amended_at is not None
+
+    def test_a_blank_rationale_clears_it_and_a_blank_title_is_refused(self, service, graph):
+        proposal = propose(service, graph, *nine_rewordings(graph))
+        service.amend(proposal.id, rationale="Something")
+
+        service.amend(proposal.id, rationale="  ")
+        with pytest.raises(ProposalValidationError, match="title can't be blank"):
+            service.amend(proposal.id, title=" ")
+
+        assert service.get(proposal.id).rationale is None
+        assert service.get(proposal.id).title == proposal.title
+
+    def test_a_dry_run_restates_nothing(self, service, graph):
+        proposal = propose(service, graph, *nine_rewordings(graph))
+
+        preview = service.amend(proposal.id, title="Preview", dry_run=True)
+
+        assert preview.title == "Preview"
+        assert service.get(proposal.id).title == proposal.title
+
 
 class TestWithdraw:
     def test_withdrawing_rolls_back_what_it_applied_and_withdraws_the_rest(
