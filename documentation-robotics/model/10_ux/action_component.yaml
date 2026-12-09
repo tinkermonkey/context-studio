@@ -49,7 +49,7 @@ ux.actioncomponent.revert-control:
   type: actioncomponent
   layer_id: ux
   name: Revert Control
-  description: "Header control: 'Revert proposal' while unlanded (its dialog's confirm calls the in-place revert), 'Propose the reversal…' once landed (its dialog's confirm creates the reversal proposal); hidden while a reversal is open. Reads the landing state from the proposal."
+  description: "Header control on a decided proposal: 'Revert proposal' opens the Propose Reversal dialog, whose confirm creates the reversal proposal and opens it."
   attributes:
     type: button
     label: Revert proposal / Propose the reversal…

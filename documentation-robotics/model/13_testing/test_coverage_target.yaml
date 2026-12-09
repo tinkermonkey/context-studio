@@ -441,26 +441,6 @@ testing.testcoveragetarget.reject-reason-codes:
     created_at: 2026-11-19T17:01:49.996Z
     updated_at: 2026-11-19T17:01:49.996Z
     version: 1
-testing.testcoveragetarget.revert-preview:
-  id: 4040ae69-00cc-4851-8d7c-311bef7e9052
-  path: testing.testcoveragetarget.revert-preview
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Revert Preview
-  description: "The fields an in-place revert would overwrite: none when untouched since the apply; each later edit listed with applied and current value; deletes and creates do not appear."
-  attributes:
-    targetType: api-endpoint
-    priority: high
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/unit/domain/versioning/test_revert_service.py
-        symbol: test_preview_lists_a_field_edited_after_the_apply
-  metadata:
-    created_at: 2026-11-19T17:01:49.996Z
-    updated_at: 2026-11-19T17:01:49.996Z
-    version: 1
 testing.testcoveragetarget.proposal-reversal:
   id: a1cf1d62-91ea-494a-b079-c26bf3143e03
   path: testing.testcoveragetarget.proposal-reversal

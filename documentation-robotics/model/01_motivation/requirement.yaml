@@ -24,7 +24,7 @@ motivation.requirement.every-applied-proposal-is-revertible:
   type: requirement
   layer_id: motivation
   name: Every Applied Proposal Is Revertible
-  description: An applied proposal can be undone. While unlanded it reverts in place in one transaction, with conflicts and any later edits it would overwrite shown before anything is undone; once landed it is undone by a reversal proposal that is reviewed, applied and landed like any other.
+  description: An applied proposal can be undone. Reverting a decided proposal proposes its reversal on top of the latest state, reviewed like any other proposal; an open proposal is withdrawn instead (#2078).
   attributes:
     requirementType: functional
     priority: high
@@ -460,48 +460,6 @@ motivation.requirement.reason-codes-for-every-reject:
     created_at: 2026-11-19T16:59:05.121Z
     updated_at: 2026-11-19T16:59:05.121Z
     version: 1
-motivation.requirement.in-place-revert-warns-of-overwritten-edits:
-  id: c68b6adb-5218-4a63-b25e-055726e2795b
-  path: motivation.requirement.in-place-revert-warns-of-overwritten-edits
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: In-Place Revert Warns of Overwritten Edits
-  description: Reverting an unlanded proposal in place first lists every field edited since the apply that the revert would overwrite (current value differs from the change event's new_state) and shows them in the confirm dialog.
-  attributes:
-    requirementType: functional
-    priority: high
-    documentation: Owner decision 2; closes the silent-overwrite gap in RevertService._inverse_update.
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/revert_service.py
-        symbol: RevertService.preview
-  metadata:
-    created_at: 2026-11-19T16:59:05.121Z
-    updated_at: 2026-11-19T16:59:05.121Z
-    version: 1
-motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal:
-  id: d25f8abc-9bfa-4675-9ef7-1c71d845edd4
-  path: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Landed Proposals Are Undone by a Reversal Proposal
-  description: "A landed proposal cannot be reverted in place; the Revert control offers 'Propose the reversal…', which explains why and creates a new proposal from the run's change events. Only one open reversal per proposal; the two proposals link each other (reverses / reversed_by) through #1624's proposal-link model."
-  attributes:
-    requirementType: functional
-    priority: high
-    documentation: Owner decisions 2 and 4.
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService.propose_reversal
-  metadata:
-    created_at: 2026-11-19T16:59:05.121Z
-    updated_at: 2026-11-19T16:59:05.121Z
-    version: 1
 motivation.requirement.reversal-restores-deleted-entities-with-their-ids:
   id: a30e98b3-1ad2-4296-b7c4-88dbcc170e40
   path: motivation.requirement.reversal-restores-deleted-entities-with-their-ids
@@ -551,7 +509,7 @@ motivation.requirement.reversed-proposal-status:
   type: requirement
   layer_id: motivation
   name: Reversed Proposal Status
-  description: A proposal moves from done to reversed once its reversal lands, including a partial reversal; its status strip says how much was reversed ('38 of 41 changes reversed'). The status appears in the backend enum, list filters and chips.
+  description: "A proposal moves from done to reversed once its reversal takes effect, including a partial reversal: when the reversal is decided with a change applied for an unlanded original, when it lands for a landed one; reopening the reversal's change makes it done again. Its status strip says how much was reversed ('38 of 41 changes reversed'). The status appears in the backend enum, list filters and chips."
   attributes:
     requirementType: functional
     priority: medium
@@ -560,7 +518,7 @@ motivation.requirement.reversed-proposal-status:
     provenance: manual
     locations:
       - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService._mark_reversed_by
+        symbol: ProposalService._reverse_originals
   accepted_gaps:
     - direction: outgoing
       predicate: realizes
@@ -1189,4 +1147,25 @@ motivation.requirement.amending-restates-a-proposals-title-and-rationale:
   metadata:
     created_at: 2026-12-09T15:04:26.991Z
     updated_at: 2026-12-09T15:04:26.991Z
+    version: 1
+motivation.requirement.proposals-are-undone-by-a-reversal-proposal:
+  id: a6248112-e866-4df1-8ac8-ea76aa7fbc68
+  path: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Proposals Are Undone by a Reversal Proposal
+  description: "No proposal is reverted in place (#2078): the Revert control proposes the reversal, a new proposal planned from the run's change events against the state as it is now. An unlanded original is marked reversed when its reversal is decided with a change applied; a landed one when the reversal lands. Either way its applied decisions are superseded in gold and its provenance passages dropped."
+  attributes:
+    requirementType: functional
+    priority: high
+    documentation: Owner decisions 2 and 4.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.propose_reversal
+  metadata:
+    created_at: 2026-11-19T16:59:05.121Z
+    updated_at: 2026-12-09T15:57:11.956Z
     version: 1

@@ -178,7 +178,7 @@ application.applicationservice.revert-service:
   type: applicationservice
   layer_id: application
   name: Revert Service
-  description: Reverts everything a run or proposal applied, from its change events (a rename gets its old identifier back, an attribute's stored values with it); previews the later edits an in-place revert would overwrite (fields whose current value differs from the event's new_state).
+  description: Undoes everything a run applied, from its change events, in one transaction (used by withdraw, reopen and the pipeline-run revert), and restores a deleted entity with its id for a reversal, refusing when its identifier or slot is taken.
   attributes:
     serviceType: synchronous
   source_reference:

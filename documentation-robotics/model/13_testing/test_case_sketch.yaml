@@ -212,26 +212,6 @@ testing.testcasesketch.partial-reversal-marks-the-original-reversed:
     created_at: 2026-11-19T17:01:49.996Z
     updated_at: 2026-11-19T17:01:49.996Z
     version: 1
-testing.testcasesketch.revert-preview-lists-a-later-edit:
-  id: b0469fda-9a04-425a-9ad9-ac17c5e1528c
-  path: testing.testcasesketch.revert-preview-lists-a-later-edit
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Revert Preview Lists a Later Edit
-  description: "Apply an update, edit the same field afterwards, then GET the revert preview: the field is listed with the applied and the current value."
-  attributes:
-    status: draft
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/routes/test_proposals_routes.py
-        symbol: test_preview_lists_a_later_edit_an_in_place_revert_would_overwrite
-  metadata:
-    created_at: 2026-11-19T17:01:49.996Z
-    updated_at: 2026-11-19T17:01:49.996Z
-    version: 1
 testing.testcasesketch.keep-current-rejects-an-update:
   id: be5406ef-ab30-4d29-89fa-8e310bcef9b9
   path: testing.testcasesketch.keep-current-rejects-an-update

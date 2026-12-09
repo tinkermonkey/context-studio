@@ -1566,17 +1566,6 @@ api.responses.reopen-operations-responses:
     created_at: 2026-11-19T15:16:15.178Z
     updated_at: 2026-11-19T15:16:15.178Z
     version: 1
-api.responses.revert-proposal-responses:
-  id: 20ce8b81-270c-439e-b310-51d8d5005014
-  path: api.responses.revert-proposal-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: revert-proposal-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
 api.responses.mark-proposal-landed-responses:
   id: 2a755909-f361-49a5-8b0a-a3914b1a5212
   path: api.responses.mark-proposal-landed-responses
@@ -1922,23 +1911,6 @@ api.responses.propose-reversal-responses:
     locations:
       - file: local-server/adapters/web/proposals_routes.py
         symbol: propose_reversal
-  metadata:
-    created_at: 2026-11-19T16:59:46.682Z
-    updated_at: 2026-11-19T16:59:46.682Z
-    version: 1
-api.responses.preview-revert-responses:
-  id: 1ea57f97-d219-4bc9-ac71-56e38f3c4e8c
-  path: api.responses.preview-revert-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: preview-revert-responses
-  description: "200: RevertPreviewResponse."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/proposals_routes.py
-        symbol: preview_revert
   metadata:
     created_at: 2026-11-19T16:59:46.682Z
     updated_at: 2026-11-19T16:59:46.682Z
