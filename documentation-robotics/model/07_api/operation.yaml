@@ -3907,7 +3907,7 @@ api.operation.amend-proposal:
   type: operation
   layer_id: api
   name: Amend Proposal
-  description: Replace, add or remove pending operations of an open proposal (dry_run validates only). 409 when the proposal is not open or a named operation is decided.
+  description: Replace, add or remove pending operations of an open proposal, and restate its title and rationale (dry_run validates only). 409 when the proposal is not open; 422 for an invalid amendment (a decided or unknown seq, an invalid operation, a blank title).
   attributes:
     operationId: amend_proposal_api_proposals__proposal_id__amend_post
     summary: Amend Proposal

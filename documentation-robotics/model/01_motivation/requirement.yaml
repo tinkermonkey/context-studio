@@ -1175,3 +1175,18 @@ motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-re
     created_at: 2026-12-08T21:22:22.390Z
     updated_at: 2026-12-08T21:22:22.390Z
     version: 1
+motivation.requirement.amending-restates-a-proposals-title-and-rationale:
+  id: 1327674a-73c5-409c-9cb0-e351f75c6764
+  path: motivation.requirement.amending-restates-a-proposals-title-and-rationale
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Amending restates a proposal's title and rationale
+  description: "#2077 (from #2070): an amendment can restate the open proposal's title and its proposal-level rationale, alone or with operation changes, so a rebase leaves no stale instruction behind. Restating them sends no operation back for review; a blank title is refused and a blank rationale clears it."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-09T15:04:26.991Z
+    updated_at: 2026-12-09T15:04:26.991Z
+    version: 1

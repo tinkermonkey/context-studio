@@ -127,7 +127,7 @@ business.businessevent.proposal-amended:
   type: businessevent
   layer_id: business
   name: Proposal Amended
-  description: The proposer changed, added or removed pending operations of its open proposal.
+  description: The proposer changed, added or removed pending operations of its open proposal, or restated its title and rationale.
   attributes:
     type: external
   metadata:

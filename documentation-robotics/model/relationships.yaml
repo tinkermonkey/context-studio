@@ -179,6 +179,12 @@
   layer: api
   targetLayer: motivation
   category: structural
+- source: api.operation.amend-proposal
+  target: motivation.requirement.amending-restates-a-proposals-title-and-rationale
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
+  category: structural
 - source: api.operation.analyze-text
   target: api.requestbody.analyze-text-request
   predicate: composes
@@ -7237,6 +7243,12 @@
   targetLayer: motivation
   category: structural
 - source: application.applicationfunction.proposal-amendment
+  target: motivation.requirement.amending-restates-a-proposals-title-and-rationale
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.proposal-amendment
   target: motivation.requirement.an-amended-operation-shows-what-it-replaced
   predicate: satisfies
   layer: application
@@ -12020,6 +12032,11 @@
 - source: motivation.requirement.a-proposal-operation-never-drops-a-key-silently
   target: motivation.principle.agents-propose-and-people-decide
   predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.a-proposer-amends-its-open-proposal-in-place
+  target: motivation.requirement.amending-restates-a-proposals-title-and-rationale
+  predicate: aggregates
   layer: motivation
   category: structural
 - source: motivation.requirement.a-proposer-amends-its-open-proposal-in-place

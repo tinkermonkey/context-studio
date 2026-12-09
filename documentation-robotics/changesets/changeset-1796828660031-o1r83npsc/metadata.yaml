@@ -1,0 +1,15 @@
+id: changeset-1796828660031-o1r83npsc
+name: 2077-amend-title-and-rationale
+description: |-
+  Amending a proposal can restate its title and proposal-level rationale (#2077, from dogfood #2070), so a rebase leaves no stale instruction behind.
+
+  **In scope:** `application.applicationfunction.proposal-amendment`, `api.operation.amend-proposal`, `api.requestbody.proposal-amend-request`, `api.responses.amend-proposal-responses`, `business.businessevent.proposal-amended`, and a new requirement under `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`.
+
+  **Done when:** amend takes `title` and `rationale` on the REST API and the `amend_proposal` tool; restating them sends no operation back for review; a blank title is refused and a blank rationale clears it.
+created: 2026-12-09T15:04:20.045Z
+modified: 2026-12-09T15:05:54.073Z
+status: committed
+baseSnapshot: v2:sha256:06e8ff6c19781e813850181a02de36cc5a0edff88f9a71211712de8ded1d7774
+origin:
+  kind: plan
+purpose: plan
