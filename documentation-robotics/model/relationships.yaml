@@ -684,6 +684,12 @@
   targetLayer: motivation
   category: structural
 - source: api.operation.create-proposal
+  target: motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-review-page
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
+  category: structural
+- source: api.operation.create-proposal
   target: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
   predicate: satisfies
   layer: api
@@ -2016,6 +2022,12 @@
   layer: api
   targetLayer: application
   category: structural
+- source: api.operation.get-proposal
+  target: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
+  category: structural
 - source: api.operation.get-proposal-decisions
   target: api.responses.get-proposal-decisions-responses
   predicate: composes
@@ -3055,6 +3067,12 @@
   category: structural
 - source: api.operation.list-proposals
   target: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
+  category: structural
+- source: api.operation.list-proposals
+  target: motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare
   predicate: satisfies
   layer: api
   targetLayer: motivation
@@ -5688,6 +5706,11 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.local-server
+  target: application.applicationcomponent.query-parameter-guard
+  predicate: composes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.local-server
   target: application.applicationcomponent.request-guard
   predicate: composes
   layer: application
@@ -5981,6 +6004,12 @@
   target: application.applicationfunction.proposal-document-import
   predicate: assigned-to
   layer: application
+  category: structural
+- source: application.applicationcomponent.query-parameter-guard
+  target: motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
   category: structural
 - source: application.applicationcomponent.rdflib-query-engine-adapter
   target: data-model.objectschema.concept-scheme-entity
@@ -11973,6 +12002,11 @@
   predicate: realizes
   layer: motivation
   category: structural
+- source: motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-review-page
+  target: motivation.goal.agents-ground-on-the-curated-model
+  predicate: realizes
+  layer: motivation
+  category: structural
 - source: motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier
   target: motivation.principle.agents-propose-and-people-decide
   predicate: realizes
@@ -12050,6 +12084,11 @@
   category: structural
 - source: motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class
   target: motivation.principle.agents-propose-and-people-decide
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare
+  target: motivation.goal.agents-ground-on-the-curated-model
   predicate: realizes
   layer: motivation
   category: structural
@@ -15152,6 +15191,12 @@
     confidence: high
     basis: import dependency
 - source: technology.systemsoftware.fast-api
+  target: application.applicationcomponent.query-parameter-guard
+  predicate: serves
+  layer: technology
+  targetLayer: application
+  category: structural
+- source: technology.systemsoftware.fast-api
   target: application.applicationcomponent.request-guard
   predicate: serves
   layer: technology
@@ -16389,6 +16434,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragemodel.context-studio-backend-test-coverage-model
+  target: testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragemodel.context-studio-backend-test-coverage-model
   target: testing.testcoveragetarget.proposal-reversal
   predicate: composes
   layer: testing
@@ -17006,6 +17056,24 @@
   predicate: covers
   layer: testing
   targetLayer: api
+  category: structural
+- source: testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called
+  target: api.operation.create-proposal
+  predicate: covers
+  layer: testing
+  targetLayer: api
+  category: structural
+- source: testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called
+  target: api.operation.get-proposal
+  predicate: covers
+  layer: testing
+  targetLayer: api
+  category: structural
+- source: testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called
+  target: application.applicationcomponent.query-parameter-guard
+  predicate: covers
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcoveragetarget.proposal-reversal
   target: testing.testcasesketch.a-second-open-reversal-is-refused

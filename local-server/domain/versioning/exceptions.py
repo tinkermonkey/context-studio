@@ -60,9 +60,10 @@ class RevertConflictError(VersioningError):
 class ChangeProposalNotFoundError(VersioningError):
     """Raised when a change proposal does not exist."""
 
-    def __init__(self, proposal_id: str):
+    def __init__(self, proposal_id: str, hint: str | None = None):
         self.proposal_id = proposal_id
-        super().__init__(f"Change proposal {proposal_id} not found")
+        message = f"Change proposal {proposal_id} not found"
+        super().__init__(f"{message}: {hint}" if hint else message)
 
 
 class ChangeProposalStateError(VersioningError):

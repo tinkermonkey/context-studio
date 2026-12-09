@@ -6239,7 +6239,7 @@ export interface components {
        * Operations
        * @description The operations
        */
-      operations: components["schemas"]["ProposedOperationRequest"][];
+      operations: components["schemas"]["NewProposedOperationRequest"][];
       /**
        * Dataset Id
        * @description The dataset its individual and relationship operations are in; may be omitted while the taxonomy has at most one dataset
@@ -6338,6 +6338,11 @@ export interface components {
        * @description Also the batch run id its applied changes are tagged with
        */
       id: string;
+      /**
+       * Review Url
+       * @description The proposal's review page; set on the answer to a create (not a dry run), and left out when server.ui_base_url is null
+       */
+      review_url?: string | null;
       /** Taxonomy Id */
       taxonomy_id: string;
       /** Title */
@@ -10522,6 +10527,77 @@ export interface components {
        * @description List of nodes this node has edges pointing to
        */
       outgoing: string[];
+    };
+    /**
+     * NewProposedOperationRequest
+     * @description An operation of a new proposal: its seq may be left out.
+     */
+    NewProposedOperationRequest: {
+      /**
+       * Seq
+       * @description Position in the proposal; operations apply in this order. Left out, it is the operation's position in the list, counting from 1
+       */
+      seq?: number | null;
+      /** @description create, update, move, delete, or merge (individuals only: fold the individuals in fields.merged_ids into the target) */
+      op: components["schemas"]["OperationType"];
+      /** @description The kind of entity targeted */
+      kind: components["schemas"]["OperationKind"];
+      /**
+       * Target Id
+       * @description The existing entity (update, move, delete); for a merge, the individual that survives; omit for a create
+       */
+      target_id?: string | null;
+      /**
+       * Ref
+       * @description A name a create gives its new entity; later operations point at it as "$<ref>"
+       */
+      ref?: string | null;
+      /**
+       * Fields
+       * @description For a create, every field; for an update, only the changed ones; for a move, the new parent, scheme or taxonomy; for a merge, only merged_ids (a list of existing individual ids of the target's dataset). An update may give description, vision or standard_reference as anchored edits instead of a whole value: {"edits": [{"after": anchor, "insert": text} | {"replace": anchor, "with": text} | {"delete": anchor}, ...]}, applied in order; each anchor must appear exactly once in the current text. An operation read back has the text they made in fields and the edits in text_edits: to keep them as edits on amend, send them here again
+       */
+      fields?: {
+        [key: string]: unknown;
+      };
+      /**
+       * Rationale
+       * @description Why this change
+       */
+      rationale?: string | null;
+      /**
+       * Notes
+       * @description Free-text notes kept with the operation (e.g. a maintainer's notes); never applied to the entity. Blank notes are stored as null
+       */
+      notes?: string | null;
+      /**
+       * Evidence
+       * @description Supporting {"quote", "url", "entity_id"} items (text values), or passages in a source: {"source_id", "page", "start", "end", "quote"}, where start and end are character offsets into the source's text (integers from 0 to 2147483647, end exclusive and not before start) and page is such an integer or null. An applied individual, relationship or class operation records each source passage as the entity's provenance
+       */
+      evidence?: {
+        [key: string]: unknown;
+      }[];
+      /**
+       * Probability
+       * @description The proposer's confidence, 0 to 1
+       */
+      probability?: number | null;
+      /**
+       * Alternatives
+       * @description An individual create only: its near matches, individuals already in the dataset it may be. Applying it with chosen_alternatives {"kind": "existing", "entity_id"} creates nothing and points its "$ref" uses at that individual
+       */
+      alternatives?: components["schemas"]["AlternativeRequest"][];
+      /** @description A claimed scope; it can only make the computed scope stricter */
+      scope?: components["schemas"]["ChangeScope"] | null;
+      /**
+       * Replacement
+       * @description A property (relationship type) or class delete only: what replaces it, by id, identifier or "$<ref>" of an earlier create of the same kind. A relationship type's domain and range are compared with the deleted type's (see replacement_check); a class's replacement tells a mirroring client what to migrate its elements to
+       */
+      replacement?: string | null;
+      /**
+       * Resolves Claim Ids
+       * @description Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were. Each must be a claim of the proposal's taxonomy
+       */
+      resolves_claim_ids?: string[];
     };
     /**
      * NodeReference

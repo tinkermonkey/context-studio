@@ -635,3 +635,22 @@ testing.testcoveragetarget.advocates:
     created_at: 2026-11-29T10:54:56.463Z
     updated_at: 2026-11-29T10:54:56.463Z
     version: 1
+testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called:
+  id: 93c433c3-43cb-46f2-b2d9-9712ace91584
+  path: testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Proposal API reads the way it is called
+  description: Unknown query parameters refused, the status filter, seq defaulting, review_url and the short-id get in test_proposal_api_reads_as_called.py; the guard in test_query_params.py; ProposalService.get's prefix resolution in test_proposal_service.py; the UI's parameter names against the OpenAPI spec in ux/src/api/__tests__/queryParams.test.ts.
+  attributes:
+    targetType: api-endpoint
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_proposal_api_reads_as_called.py
+        symbol: TestUnknownQueryParameters
+  metadata:
+    created_at: 2026-12-08T21:22:22.391Z
+    updated_at: 2026-12-08T21:22:22.391Z
+    version: 1

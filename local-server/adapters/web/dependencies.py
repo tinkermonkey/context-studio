@@ -28,7 +28,7 @@ Usage in route handlers:
 """
 
 from collections.abc import AsyncGenerator
-from typing import cast
+from typing import Optional, cast
 
 from fastapi import HTTPException, Request, status
 from sqlalchemy.orm import Session
@@ -231,6 +231,11 @@ async def get_versioning_service(request: Request) -> VersioningService:
     if service is None:
         raise RuntimeError("VersioningService not initialized in app.state")
     return service
+
+
+async def get_ui_base_url(request: Request) -> Optional[str]:
+    """The UI's base URL (server.ui_base_url), or None when links are off."""
+    return getattr(request.app.state, "ui_base_url", None)
 
 
 async def get_proposal_service(request: Request) -> ProposalService:

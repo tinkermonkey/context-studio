@@ -3171,7 +3171,7 @@ api.operation.create-proposal:
   type: operation
   layer_id: api
   name: Create Proposal
-  description: Propose changes to a taxonomy; every operation starts pending. An operation may name the claims it resolves (#2022).
+  description: Propose changes to a taxonomy; every operation starts pending. An operation may name the claims it resolves (#2022). An operation may leave out seq (its position in the list, from 1), and a stored create answers with review_url, the proposal's review page (#2062).
   attributes:
     operationId: create_proposal_api_proposals_post
     summary: Create Proposal
@@ -3194,7 +3194,7 @@ api.operation.get-proposal:
   type: operation
   layer_id: api
   name: Get Proposal
-  description: A proposal; each pending or failed operation says whether it is stale.
+  description: A proposal; each pending or failed operation says whether it is stale. The id may be the start of it (4 or more characters, as the UI shows it) when exactly one proposal starts with it; none or several answer 404 saying to pass the full id (#2003).
   attributes:
     operationId: get_proposal_api_proposals__proposal_id__get
     summary: Get Proposal

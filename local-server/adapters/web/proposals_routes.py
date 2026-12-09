@@ -10,12 +10,13 @@ service calls touch SQLite, so they run in the thread pool.
 """
 
 from datetime import datetime
-from typing import Any, Literal, Optional
+from typing import Any, Literal, Optional, Sequence
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, Response, status
 from fastapi.responses import JSONResponse, StreamingResponse
 
 from adapters.interchange.dr_decisions import decisions_for
+from adapters.mcp.links import EntityLinks
 from adapters.persistence.sqlite.transaction import TransactionAbortedError
 from adapters.serialization.views import proposal_links_many, proposal_response
 from adapters.web.dependencies import (
@@ -24,6 +25,7 @@ from adapters.web.dependencies import (
     get_ontology_repo,
     get_proposal_service,
     get_review_why_service,
+    get_ui_base_url,
 )
 from adapters.web.schemas.ontology import ListResponse
 from adapters.web.schemas.proposals import (
@@ -53,6 +55,7 @@ from adapters.web.schemas.proposals import (
     SplitIndividualRequest,
     proposal_summary,
 )
+from domain.chat.value_objects import EntityRef
 from domain.mapping.ports import MappingRepository
 from domain.ontology.exceptions import EntityNotFoundError
 from domain.ontology.ports import OntologyRepository
@@ -169,9 +172,7 @@ def _http_error(exc: Exception, unknown_ids_are_invalid: bool = False) -> HTTPEx
 @router.get("/proposals", response_model=ListResponse[ChangeProposalResponse])
 async def list_proposals(
     taxonomy_id: Optional[str] = Query(None, description="Only proposals about this taxonomy"),
-    proposal_status: Optional[ProposalStatus] = Query(
-        None, alias="status", description="open, done or reverted"
-    ),
+    status: Optional[ProposalStatus] = Query(None, description="open, done or reverted"),
     source: Optional[ProposalSource] = Query(None, description="Who or what proposed them"),
     landed: Optional[bool] = Query(
         None,
@@ -221,7 +222,7 @@ async def list_proposals(
     """
     filters: dict[str, Any] = dict(
         taxonomy_id=taxonomy_id,
-        status=proposal_status,
+        status=status,
         source=source,
         landed=landed,
         implementation_id=implementation_id,
@@ -460,6 +461,7 @@ async def create_proposal(
         "auto-apply; store and apply nothing",
     ),
     service: ProposalService = Depends(get_proposal_service),
+    ui_base_url: Optional[str] = Depends(get_ui_base_url),
 ) -> ChangeProposalResponse:
     """
     Propose changes to a taxonomy; every operation starts pending.
@@ -503,7 +505,12 @@ async def create_proposal(
             review_only=request.review_only,
             supersedes=request.supersedes,
         )
-        return proposal_response(service, proposal, dry_run=dry_run)
+        created = proposal_response(service, proposal, dry_run=dry_run)
+        if not dry_run:
+            created.review_url = EntityLinks(ui_base_url).url(
+                EntityRef(id=proposal.id, kind="proposal", title=proposal.title)
+            )
+        return created
 
     if dry_run:
         response.status_code = status.HTTP_200_OK
@@ -513,11 +520,11 @@ async def create_proposal(
         raise _http_error(exc) from exc
 
 
-def _drafts(operations: list[ProposedOperationRequest]) -> list[OperationDraft]:
+def _drafts(operations: Sequence[ProposedOperationRequest]) -> list[OperationDraft]:
     """Request operations as the drafts ProposalService validates."""
     return [
         OperationDraft(
-            seq=o.seq,
+            seq=o.seq,  # a create request has filled in a left-out seq
             op=o.op,
             kind=o.kind,
             target_id=o.target_id,

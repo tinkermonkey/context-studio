@@ -157,6 +157,40 @@ def ids(proposal, *seqs):
     return [ops[s].id for s in seqs]
 
 
+# ---------------------------------------------------------------- short ids
+
+
+class TestShortId:
+    def test_get_resolves_the_start_of_an_id(self, service, proposals, graph):
+        proposal = propose(
+            service, graph, draft(1, T.UPDATE, K.CLASS, graph["room"], description="A")
+        )
+
+        assert service.get(proposal.id[:8]).id == proposal.id
+        assert service.get(proposal.id[:8].upper()).id == proposal.id
+        assert service.get(proposal.id).id == proposal.id
+
+    def test_a_start_two_proposals_share_is_not_guessed(self, service, proposals, graph):
+        first = propose(service, graph, draft(1, T.UPDATE, K.CLASS, graph["room"], description="A"))
+        second = propose(
+            service, graph, draft(1, T.UPDATE, K.CLASS, graph["room"], description="B")
+        )
+        stored = proposals._proposals[second.id]
+        del proposals._proposals[second.id]
+        stored.id = first.id[:12] + "0" * 24
+        proposals._proposals[stored.id] = stored
+
+        with pytest.raises(ChangeProposalNotFoundError, match="2 proposals start with it"):
+            service.get(first.id[:6])
+
+    def test_an_unknown_or_too_short_start_says_to_pass_the_full_id(self, service, graph):
+        propose(service, graph, draft(1, T.UPDATE, K.CLASS, graph["room"], description="A"))
+
+        for text in ("ffffffff", "abc", "not-an-id"):
+            with pytest.raises(ChangeProposalNotFoundError, match="pass the full id"):
+                service.get(text)
+
+
 # ---------------------------------------------------------------- propose
 
 

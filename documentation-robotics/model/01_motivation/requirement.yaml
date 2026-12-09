@@ -658,7 +658,7 @@ motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id:
   type: requirement
   layer_id: motivation
   name: A proposal is found and opened by its short id
-  description: "#1800: a proposal is quoted by the first 8 characters of its id (its short id). The proposal list and the proposal header show it as a control that copies it; GET /api/proposals?q= finds a proposal by words in its title or rationale or by the start of its id (4 or more hex characters); /app/proposals/<short id> opens the one proposal whose id starts with it, lists them when several do, and says so when none does."
+  description: "#1800: a proposal is quoted by the first 8 characters of its id (its short id). The proposal list and the proposal header show it as a control that copies it; GET /api/proposals?q= finds a proposal by words in its title or rationale or by the start of its id (4 or more hex characters); /app/proposals/<short id> opens the one proposal whose id starts with it, lists them when several do, and says so when none does. #2003: GET /api/proposals/{id} and the MCP get_proposal resolve the start of an id the same way when exactly one proposal starts with it, and otherwise say to pass the full id (list_proposals has them)."
   attributes:
     requirementType: functional
     priority: medium
@@ -1144,4 +1144,34 @@ motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
   metadata:
     created_at: 2026-12-08T21:16:47.369Z
     updated_at: 2026-12-08T21:16:47.369Z
+    version: 1
+motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare:
+  id: 1adf50e6-6e95-4ff1-b475-9d74d517d3ee
+  path: motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: An endpoint refuses a query parameter it does not declare
+  description: "#2027: an undeclared query parameter answers 422 on every endpoint, naming the unknown parameter and the ones the endpoint accepts, so a misspelt filter (proposal_status for status) is not silently dropped and the call answered unfiltered. The proposals list's handler parameter is named as it is queried (status)."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-08T21:22:22.390Z
+    updated_at: 2026-12-08T21:22:22.390Z
+    version: 1
+motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-review-page:
+  id: 08080482-1e98-4422-8ab0-40e009517d90
+  path: motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-review-page
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A proposal create numbers its operations and links its review page
+  description: "#2062: an operation of POST /api/proposals may leave out seq (it is then its position in the list, counting from 1); an amend still names operations by seq. The answer to a stored create carries review_url, the proposal's review page (left out for a dry run or when server.ui_base_url is null)."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-08T21:22:22.390Z
+    updated_at: 2026-12-08T21:22:22.390Z
     version: 1
