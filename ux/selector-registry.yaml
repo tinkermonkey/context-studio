@@ -3777,19 +3777,16 @@ selectors:
   # Review queue: decisions (#1361)
   - selector: proposal-actions
     component: src/components/proposals/ProposalDetailPage.tsx
-    description: "Header actions: Export decisions, Revert proposal, Reject all awaiting, Accept all awaiting (absent once reverted)"
+    description: "Header actions: Export decisions, Revert…, Reject all awaiting, Accept all awaiting (absent once reverted)"
   - selector: proposal-export-decisions
     component: src/components/proposals/ProposalDetailPage.tsx
     description: "Downloads DR's decisions JSON (dr_spec proposals only)"
   - selector: proposal-revert
     component: src/components/proposals/RevertControl.tsx
-    description: "Revert proposal button of an unlanded proposal (the header's revert control, #1668); opens a ConfirmDialog saying what it undoes"
-  - selector: proposal-propose-reversal
-    component: src/components/proposals/RevertControl.tsx
-    description: '"Propose the reversal…" button of a landed proposal (the header''s revert control, #1668); opens the propose-reversal dialog. Hidden while a reversal is under way and on a reversal itself'
+    description: "Revert… button of a decided proposal that applied a change (the header's revert control, #1668, #2078); opens the propose-reversal dialog. Hidden while a reversal is under way and on a reversal itself"
   - selector: propose-reversal-dialog
     component: src/components/proposals/ProposeReversalDialog.tsx
-    description: "Propose-reversal confirm dialog body: why a landed proposal can't be undone in place, what the reversal holds, and that it is decided like any proposal"
+    description: "Revert confirm dialog body: that reverting proposes the reversal (nothing is undone in place), what the reversal holds, and when it takes effect"
   - selector: propose-reversal-contents
     component: src/components/proposals/ProposeReversalDialog.tsx
     description: "Propose-reversal dialog: what the new proposal undoes (the count of changes the proposal applied)"
@@ -3805,9 +3802,6 @@ selectors:
   - selector: proposal-reversal-count
     component: src/components/proposals/ProposalDetailPage.tsx
     description: 'On a reversed proposal''s strip: how many of its changes the reversal undid ("N of M changes reversed")'
-  - selector: proposal-revert-message
-    component: src/components/proposals/RevertProposalDialog.tsx
-    description: "What a revert undoes, in the revert ConfirmDialog"
   - selector: proposal-busy
     component: src/components/proposals/ProposalDetailPage.tsx
     description: 'Banner status while an apply or reject runs: spinner and "Applying N operations…"'
@@ -3982,18 +3976,6 @@ selectors:
   - selector: apply-reject-*
     component: src/components/proposals/ApplyResults.tsx
     description: "Rejects a failed operation, by operation id"
-  - selector: revert-conflict
-    component: src/components/proposals/RevertConflict.tsx
-    description: "Why a revert was refused (409); nothing was changed"
-  - selector: revert-conflict-message
-    component: src/components/proposals/RevertConflict.tsx
-    description: "Error callout: Can't revert ... Nothing was changed."
-  - selector: revert-conflict-blockers
-    component: src/components/proposals/RevertConflict.tsx
-    description: "Blocking entities: kind, dependent id (linked to its page), the created entity it references"
-  - selector: revert-conflict-dismiss
-    component: src/components/proposals/RevertConflict.tsx
-    description: "Closes the conflict panel"
 
   # Review queue: relationship-type deletes still in use (#1393)
   - selector: operation-blocked-*
@@ -4116,15 +4098,6 @@ selectors:
   - selector: reject-reason-*
     component: src/components/proposals/RejectReasonPicker.tsx
     description: "A reason code in the bulk reject dialog's picker (role=radio, aria-checked), by code"
-  - selector: revert-proposal-dialog
-    component: src/components/proposals/RevertProposalDialog.tsx
-    description: "Revert confirm dialog body: what the revert undoes (proposal-revert-message) and the later edits it would overwrite"
-  - selector: revert-preview
-    component: src/components/proposals/RevertProposalDialog.tsx
-    description: "Revert dialog: the edits made since the apply that the revert overwrites (role=group); one revert-preview-row-{entity_id}-{field} each, with the current and the applied value"
-  - selector: revert-preview-row-*
-    component: src/components/proposals/RevertProposalDialog.tsx
-    description: "One later edit the revert overwrites: the entity, the field, its current value and the value the proposal applied"
   - selector: revert-preview-loading
     component: src/components/proposals/RevertProposalDialog.tsx
     description: "Revert dialog: checking for edits made since the apply"

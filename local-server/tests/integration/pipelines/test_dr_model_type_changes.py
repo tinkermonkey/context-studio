@@ -55,6 +55,7 @@ from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.integration.pipelines._harness.dr_spec import MODEL_DR_SPEC_VERSION, dr_spec_dir
 from tests.utils.change_recording import wire_change_recorder
 from tests.utils.parent_rows import create_batch_run_row
+from tests.utils.reverted_proposals import revert
 
 # Both used by many of the model's relationships (counted from the model below).
 REVERSED = "data-model.objectschema.maps-to.api.response"
@@ -268,7 +269,7 @@ def test_a_reverse_swaps_a_pair_running_both_ways(parts):
     assert edges(repo, reversed_type) == swapped(before)
     assert repo.get_relationship(mirror.id).source_id == one.source_id
 
-    parts.proposals.revert(proposal.id)
+    revert(parts.proposals, proposal.id)
 
     assert edges(repo, reversed_type) == before
 
@@ -284,9 +285,9 @@ def test_reverting_restores_the_types_and_their_relationships(parts):
     }
     proposal = reverse_and_rename(parts)
 
-    parts.proposals.revert(proposal.id)
+    revert(parts.proposals, proposal.id)
 
-    assert parts.proposals.get(proposal.id).status is ProposalStatus.REVERTED
+    assert parts.proposals.get(proposal.id).status is ProposalStatus.REVERSED
     assert {i: snap(repo.get_property_definition(t.id)) for i, t in types.items()} == before
     after = {
         r.id: snap(r)
@@ -423,7 +424,7 @@ def test_the_sample_model_yields_to_a_retarget_and_a_revert_restores_it(parts):
     assert applied.resolution is None
     assert edges(repo, retargeted) == set()
 
-    parts.proposals.revert(proposal.id)
+    revert(parts.proposals, proposal.id)
 
     assert edges(repo, retargeted) == before
 
@@ -457,6 +458,6 @@ def test_the_sample_model_follows_a_delete_to_its_replacement(parts):
     assert repo.get_property_definition(deleted.id) is None
     assert {(t, s) for _, s, t, *_ in moved} <= {(s, t) for _, s, t, *_ in edges(repo, twin)}
 
-    parts.proposals.revert(proposal.id)
+    revert(parts.proposals, proposal.id)
 
     assert edges(repo, prop_by_dr_id(repo, RETARGETED)) == moved

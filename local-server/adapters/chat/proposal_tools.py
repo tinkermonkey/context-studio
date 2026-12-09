@@ -449,7 +449,7 @@ class ProposeChangesTool(_ProposalTool):
         ' target_id is the survivor, fields {"merged_ids": [the others]}; applying it moves'
         " their relationships, sources, external references and attribute values (the"
         " survivor's win) to the survivor, which also takes a description it lacks, keeps"
-        " their titles as its alternative_labels and deletes them. A person reviews it; revert restores them."
+        " their titles as its alternative_labels and deletes them. A person reviews it; reverting it proposes a reversal that restores them."
         " A class's operational definition: distinguish_from is"
         ' [{"class_id": a class of the taxonomy (or "$<ref>" of an earlier class create in'
         ' the same proposal), "when": when to use it instead}]; for two new classes that'

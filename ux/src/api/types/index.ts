@@ -4179,32 +4179,6 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/api/proposals/{proposal_id}/revert": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Revert Proposal
-     * @description Undo everything applied from the proposal and mark it reverted.
-     *
-     *     Pending and failed operations are rejected, in the same transaction. A
-     *     refused revert is a 409 and changes nothing: entities made outside the
-     *     proposal depend on ones it created (detail.blocking names them), or an event
-     *     can't be undone. Any other error (including an aborted transaction) is a
-     *     logged 500; the revert's transaction is rolled back.
-     */
-    post: operations["revert_proposal_api_proposals__proposal_id__revert_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
   "/api/proposals/{proposal_id}/reversal": {
     parameters: {
       query?: never;
@@ -4216,40 +4190,18 @@ export interface paths {
     put?: never;
     /**
      * Propose Reversal
-     * @description Propose the reversal of a landed proposal: a new proposal, built from its
-     *     run's change events, that undoes them (a create is deleted, an update set
-     *     back, a move moved back, a delete restored with the entity's old id).
+     * @description Revert a decided proposal: propose its reversal, a new proposal built from
+     *     its run's change events against the state as it is now, that undoes them (a
+     *     create is deleted, an update set back, a move moved back, a delete restored
+     *     with the entity's old id). A proposal is never undone in place: later
+     *     proposals build on what it applied (#2078).
      *
-     *     A landed proposal can't be reverted in place, because its client's source
-     *     would bring the change back. The reversal is decided like any proposal; the
-     *     approval policy never applies it. Once it lands, the original is reversed.
+     *     The reversal is decided like any proposal; the approval policy never
+     *     applies it. Once it is decided with a change applied, the original is
+     *     reversed; an original its client landed in its source is reversed once the
+     *     reversal lands too.
      */
     post: operations["propose_reversal_api_proposals__proposal_id__reversal_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/proposals/{proposal_id}/revert/preview": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Preview Revert
-     * @description List the fields an in-place revert of the proposal would overwrite.
-     *
-     *     These are fields edited after the proposal applied them: their current value
-     *     differs from the one the proposal's newest update set. Read-only; empty when
-     *     no field it updated was edited since (or nothing was applied). Entities the
-     *     proposal created are not checked: the revert deletes them whole.
-     */
-    get: operations["preview_revert_api_proposals__proposal_id__revert_preview_get"];
-    put?: never;
-    post?: never;
     delete?: never;
     options?: never;
     head?: never;
@@ -6421,7 +6373,7 @@ export interface components {
     };
     /**
      * ChangeProposalRevertConflictDetail
-     * @description Why a proposal can't be reverted; nothing was changed.
+     * @description Why what a proposal applied can't be undone; nothing was changed.
      */
     ChangeProposalRevertConflictDetail: {
       /** Message */
@@ -6431,54 +6383,10 @@ export interface components {
     };
     /**
      * ChangeProposalRevertConflictResponse
-     * @description 409 body of POST /api/proposals/{id}/revert.
+     * @description 409 body of withdrawing a proposal or reopening its operations.
      */
     ChangeProposalRevertConflictResponse: {
       detail: components["schemas"]["ChangeProposalRevertConflictDetail"];
-    };
-    /**
-     * ChangeProposalRevertResponse
-     * @description What reverting a proposal undid, and the proposal afterwards.
-     */
-    ChangeProposalRevertResponse: {
-      /** Events Reverted */
-      events_reverted: number;
-      /**
-       * Classes Deleted
-       * @default 0
-       */
-      classes_deleted: number;
-      /**
-       * Individuals Deleted
-       * @default 0
-       */
-      individuals_deleted: number;
-      /**
-       * Relationships Deleted
-       * @default 0
-       */
-      relationships_deleted: number;
-      /**
-       * Properties Deleted
-       * @default 0
-       */
-      properties_deleted: number;
-      /**
-       * Taxonomies Deleted
-       * @default 0
-       */
-      taxonomies_deleted: number;
-      /**
-       * Concept Schemes Deleted
-       * @default 0
-       */
-      concept_schemes_deleted: number;
-      /**
-       * Entities Restored
-       * @default 0
-       */
-      entities_restored: number;
-      proposal: components["schemas"]["ChangeProposalResponse"];
     };
     /**
      * ChangeProposalValidationDetail
@@ -12769,47 +12677,6 @@ export interface components {
        * @description The entity the proposal created
        */
       referenced_id: string;
-    };
-    /**
-     * RevertPreviewItem
-     * @description A field edited after the proposal applied it, which an in-place revert would overwrite.
-     */
-    RevertPreviewItem: {
-      /** Entity Id */
-      entity_id: string;
-      /**
-       * Entity Type
-       * @description class, individual, relationship, ...
-       */
-      entity_type: string;
-      /**
-       * Label
-       * @description The entity's title or identifier, as it is now
-       */
-      label: string;
-      /** Field */
-      field: string;
-      /**
-       * Applied Value
-       * @description What the proposal's newest update set it to
-       */
-      applied_value?: unknown;
-      /**
-       * Current Value
-       * @description What it is now; the revert replaces it
-       */
-      current_value?: unknown;
-    };
-    /**
-     * RevertPreviewResponse
-     * @description The later edits an in-place revert of a proposal would overwrite.
-     */
-    RevertPreviewResponse: {
-      /**
-       * Overwritten
-       * @description One per entity and field the proposal updated that was edited since the apply; empty when none was. Entities it created are not checked
-       */
-      overwritten?: components["schemas"]["RevertPreviewItem"][];
     };
     /**
      * RevertRunResponse
@@ -19154,7 +19021,7 @@ export interface operations {
       query?: {
         /** @description Only proposals about this taxonomy */
         taxonomy_id?: string | null;
-        /** @description open, done or reverted */
+        /** @description open, done, withdrawn, reversed or reverted (in place, before #2078) */
         status?: components["schemas"]["ProposalStatus"] | null;
         /** @description Who or what proposed them */
         source?: components["schemas"]["ProposalSource"] | null;
@@ -19553,7 +19420,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description The proposal is not open, or what it applied can't be rolled back (detail.blocking, as for revert) */
+      /** @description The proposal is not open, or what it applied can't be rolled back (detail.message, and in detail.blocking the entities that depend on it) */
       409: {
         headers: {
           [name: string]: unknown;
@@ -19852,53 +19719,6 @@ export interface operations {
       };
     };
   };
-  revert_proposal_api_proposals__proposal_id__revert_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        proposal_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ChangeProposalRevertResponse"];
-        };
-      };
-      /** @description Change proposal not found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Refused, nothing changed: entities outside the proposal depend on ones it created (detail.blocking lists them), or an event can't be undone (blocking is empty) */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ChangeProposalRevertConflictResponse"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
   propose_reversal_api_proposals__proposal_id__reversal_post: {
     parameters: {
       query?: never;
@@ -19926,46 +19746,8 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description It has not landed (revert it in place instead), is already reversed, has an open reversal, has changes a proposal can't undo, or has nothing left to undo */
+      /** @description It is still open (decide its pending operations first), is already reversed, reverted or withdrawn, is itself a reversal, has an open reversal, has changes a proposal can't undo, or has nothing left to undo */
       409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  preview_revert_api_proposals__proposal_id__revert_preview_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        proposal_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RevertPreviewResponse"];
-        };
-      };
-      /** @description Change proposal not found */
-      404: {
         headers: {
           [name: string]: unknown;
         };

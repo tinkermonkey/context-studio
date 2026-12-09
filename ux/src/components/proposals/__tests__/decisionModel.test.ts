@@ -26,8 +26,6 @@ import {
   replacementLabel,
   resolutionLabel,
   resolutionResult,
-  revertConflictOf,
-  revertSummary,
   textEditsProblem,
   splitBlocked,
   splitStale,
@@ -432,52 +430,6 @@ describe("outcomeRows", () => {
     expect(outcomeRows(proposal, ["m"]).map((r) => r.result)).toEqual([
       "used existing Kitchen refrigerator",
     ]);
-  });
-});
-
-describe("revert", () => {
-  it("summarizes what a revert undoes", () => {
-    const proposal = createChangeProposal({
-      operations: [
-        op({ id: "a", op: "create", status: "applied" }),
-        op({ id: "b", op: "update", status: "applied" }),
-        op({ id: "c", op: "delete", status: "applied", applied_fields: { identifier: "x" } }),
-        op({ id: "d", op: "delete", status: "applied" }),
-        op({ id: "e", status: "pending" }),
-        op({ id: "f", status: "rejected" }),
-      ],
-    });
-    expect(revertSummary(proposal)).toEqual({
-      applied: 4,
-      created: 1,
-      updated: 2,
-      deleted: 1,
-      edited: 1,
-      relationships: 0,
-      open: 1,
-    });
-  });
-
-  it("counts the relationships resolved deletes moved or deleted, for the revert to restore", () => {
-    const proposal = createChangeProposal({
-      operations: [
-        op({ id: "a", op: "delete", kind: "property", status: "applied", resolution: deleted }),
-        op({ id: "b", op: "delete", status: "applied" }),
-      ],
-    });
-    expect(revertSummary(proposal)).toMatchObject({ deleted: 2, relationships: 2 });
-  });
-
-  it("reads the blockers from a 409 and ignores other errors", () => {
-    const blocking = [{ kind: "individual", dependent_id: "i1", referenced_id: "c1" }];
-    const conflict = new ApiError("refused", 409, "refused", { message: "refused", blocking });
-    expect(revertConflictOf(conflict)).toEqual({ message: "refused", blocking });
-    expect(revertConflictOf(new ApiError("x", 409, "can't be undone"))).toEqual({
-      message: "can't be undone",
-      blocking: [],
-    });
-    expect(revertConflictOf(new ApiError("boom", 500, "boom"))).toBeUndefined();
-    expect(revertConflictOf(new Error("x"))).toBeUndefined();
   });
 });
 

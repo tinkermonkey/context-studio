@@ -13,6 +13,7 @@ from domain.versioning.proposals import OperationDraft, OperationKind as K
 from domain.versioning.proposals import OperationStatus, ProposalSource
 from domain.versioning.proposals import OperationType as T
 from tests.integration.versioning.test_proposal_service import parts, session_factory  # noqa: F401
+from tests.utils.reverted_proposals import revert
 
 
 def test_relationship_attribute_changes_revert_atomically(parts):  # noqa: F811
@@ -70,7 +71,7 @@ def test_relationship_attribute_changes_revert_atomically(parts):  # noqa: F811
     [created] = [e for e in events if e.entity_id == applied.operations[1].result_entity_id]
     assert created.new_state["attributes"] == {"quantity": 1}
 
-    service.revert(proposal.id)
+    revert(service, proposal.id)
 
     assert repo.get_relationship(to_hooks.id).attributes == {"quantity": 2, "unit": "each"}
     assert repo.get_relationship(to_level.id).attributes == {"optional": True}

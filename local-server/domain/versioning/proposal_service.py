@@ -186,7 +186,7 @@ if TYPE_CHECKING:
         PossibleDuplicateFinder,
         ProposalApplyRules,
     )
-    from domain.versioning.revert_service import OverwrittenEdit, RevertResult, RevertService
+    from domain.versioning.revert_service import RevertResult, RevertService
 
 _logger = logging.getLogger(__name__)
 
@@ -2922,6 +2922,7 @@ class ProposalService:
 
         proposal.settle_status()
         self._proposals.set_status(proposal.id, proposal.status)
+        self._reversal_decided(proposal, decided_by)
         applied = self._get(proposal_id)
         for operation in applied.operations:
             operation.possible_duplicates = flagged.get(operation.id, [])
@@ -3681,8 +3682,8 @@ class ProposalService:
         """
         The source passages of the individuals an applied merge folded in, as rows
         of the survivor written by the merge (the originals stay with the merged
-        ids, so reverting the proposal, which removes what it wrote, restores each
-        individual with its sources). A passage the survivor already has is left out.
+        ids, so reversing or withdrawing the proposal, which drops the rows it wrote,
+        restores each individual with its sources). A passage the survivor already has is left out.
         """
         if self._sources is None:
             return []
@@ -4742,6 +4743,7 @@ class ProposalService:
         self._proposals.save_operations(proposal.id, chosen, decisions)
         proposal.settle_status()
         self._proposals.set_status(proposal.id, proposal.status)
+        self._reversal_decided(proposal, decided_by or DECIDED_BY_USER)
         return self._get(proposal_id)
 
     # ---------------------------------------------------- copies across proposals
@@ -5034,6 +5036,8 @@ class ProposalService:
                     self._sources.delete_for_operations(proposal.id, [o.seq for o in changed])
                 if proposal.status is ProposalStatus.DONE:
                     self._proposals.set_status(proposal.id, ProposalStatus.OPEN)
+                    # A reversal decided again no longer stands (#2078)
+                    self._unmark_reversed_by(proposal.id)
 
             if undo:
                 self._revert.revert_with_summary(proposal.id, on_reverted=close, entity_ids=undo)
@@ -5044,18 +5048,24 @@ class ProposalService:
 
     def propose_reversal(self, proposal_id: str) -> ChangeProposal:
         """
-        Propose the reversal of a landed proposal (#1667): a new proposal, built
-        from the run's change events, that does the opposite (see
-        `domain.versioning.reversal`). A person decides it like any other, one
-        operation at a time or all at once; the approval policy never applies it.
-        It is linked to the original (a `reverses` link), and once it lands the
-        original is marked reversed (`mark_landed`).
+        Revert a decided proposal by proposing its reversal (#1667, #2078): a
+        new proposal, built from the run's change events against the state as it
+        is now, that does the opposite (see `domain.versioning.reversal`). This
+        is the only way to revert a proposal: later proposals build on what it
+        applied, so it is never undone in place or reopened. A person decides
+        the reversal like any other, one operation at a time or all at once;
+        the approval policy never applies it. It is linked to the original (a
+        `reverses` link). The original becomes reversed once the reversal takes
+        effect: when it is decided with a change applied, or, for an original
+        its client landed in its source, when the reversal lands too
+        (`mark_landed`).
 
         Raises:
             ChangeProposalNotFoundError: If the proposal does not exist
-            ChangeProposalStateError: If it has not landed (revert it in place),
-                is already reversed, has an open reversal, has events a proposal
-                can't undo, or has nothing left to undo
+            ChangeProposalStateError: If it is still open (decide its pending
+                operations first), is already reversed, reverted or withdrawn,
+                is itself a reversal, has an open reversal, has events a
+                proposal can't undo, or has nothing left to undo
         """
         with self._lock(proposal_id):
             original = self._get(proposal_id)
@@ -5066,10 +5076,10 @@ class ProposalService:
                     f"Change proposal {proposal_id} is {original.status.value}: what it applied"
                     " is already undone"
                 )
-            if original.landed is None or original.status is not ProposalStatus.DONE:
+            if original.status is not ProposalStatus.DONE:
                 raise ChangeProposalStateError(
-                    f"Change proposal {proposal_id} has not landed in its source; revert it in"
-                    " place instead"
+                    f"Change proposal {proposal_id} is still open; decide its pending"
+                    " operations before reverting it"
                 )
             links = self._proposals.links_of(proposal_id)
             if any(
@@ -5139,86 +5149,6 @@ class ProposalService:
                     )
                 )
             return self._get(stored.id)
-
-    def preview_revert(self, proposal_id: str) -> list[OverwrittenEdit]:
-        """
-        The edits made since the proposal applied that an in-place revert would overwrite.
-
-        Raises:
-            ChangeProposalNotFoundError: If the proposal does not exist
-        """
-        self._get(proposal_id)
-        return self._revert.preview(proposal_id)
-
-    def revert(self, proposal_id: str, reverted_by: str = DECIDED_BY_USER) -> RevertResult:
-        """
-        Undo everything applied from the proposal and mark it reverted.
-
-        Operations still undecided (pending or failed) are rejected ("proposal
-        reverted"), since a reverted proposal takes no more decisions; nobody
-        judged them, so they record no decision. Applied and rejected operations
-        keep their recorded outcomes; the applied ones' decisions are marked
-        superseded by reverted_by (a rejection still stands). The source
-        passages its operations recorded (provenance) are removed. A create
-        applied as a near match created nothing, so nothing of it is undone;
-        relationships pointed at that individual are undone with their own
-        operations.
-
-        Another proposal's copies closed as duplicates of what this one landed
-        (`decide_copies`) are reopened: pending again, their decisions
-        superseded, under every involved proposal's lock (taken in id order).
-
-        A proposal its client has landed on a mirrored taxonomy can't be
-        reverted here: the source already holds it, so the client proposes the
-        reversal instead. Unlanded, it can (that is how it is abandoned).
-
-        Raises:
-            ChangeProposalNotFoundError: If the proposal does not exist
-            ChangeProposalStateError: If it is landed on a mirrored taxonomy
-            RevertConflictError, RevertRefusedError: From RevertService when the
-                run can't be undone; nothing is changed and the status is left as it was
-        """
-        copies = self._duplicates_of(self._get(proposal_id))
-        with ExitStack() as stack:
-            for locked in sorted({proposal_id, *copies}):
-                stack.enter_context(self._lock(locked))
-            proposal = self._get(proposal_id)
-            if proposal.status is ProposalStatus.WITHDRAWN:
-                raise ChangeProposalStateError(
-                    f"Change proposal {proposal_id} is withdrawn; what it applied is"
-                    " already rolled back"
-                )
-            if proposal.status is ProposalStatus.REVERSED:
-                raise ChangeProposalStateError(
-                    f"Change proposal {proposal_id} is reversed: its reversal undid it"
-                )
-            if proposal.landed is not None and self._mirrored(proposal.taxonomy_id):
-                raise ChangeProposalStateError(
-                    f"Change proposal {proposal_id} has landed in the taxonomy's source;"
-                    " propose the reversal from the source instead of reverting it here"
-                )
-            # Only those locked: a copy closed since the first read waits for its own revert.
-            copies = {
-                pid: ids for pid, ids in self._duplicates_of(proposal).items() if pid in copies
-            }
-
-            def close_proposal(_result: RevertResult) -> None:
-                # Inside the revert's transaction: the status commits with the revert.
-                undecided = proposal.pending
-                for operation in undecided:
-                    operation.status = OperationStatus.REJECTED
-                    operation.reason = REVERTED_REASON
-                if undecided:
-                    self._proposals.save_operations(proposal.id, undecided)
-                self._proposals.supersede_decisions(
-                    proposal.id, datetime.now(timezone.utc), reverted_by
-                )
-                if self._sources is not None:
-                    self._sources.delete_for_proposal(proposal.id)
-                self._proposals.set_status(proposal.id, ProposalStatus.REVERTED)
-                self._reopen_duplicates(copies, reverted_by)
-
-            return self._revert.revert_with_summary(proposal.id, on_reverted=close_proposal)
 
     # ---------------------------------------------------- amend and withdraw
 
@@ -5491,7 +5421,7 @@ class ProposalService:
     ) -> ChangeProposal:
         """
         Withdraw an open proposal, as its proposer (#1624): undo it whole. What
-        it applied is rolled back as `revert` does (its decisions superseded),
+        it applied is rolled back in one transaction (its decisions superseded),
         its undecided operations are withdrawn (not a decision), and it ends
         withdrawn, never half-applied. With superseded_by, the proposal that
         replaces it is linked to it (supersedes).
@@ -5656,20 +5586,48 @@ class ProposalService:
             self._proposals.set_landed(
                 proposal_id, Landing(revision=revision, landed_at=datetime.now(timezone.utc))
             )
-            self._mark_reversed_by(proposal_id)
+            self._reversal_landed(proposal_id)
             return self._get(proposal_id)
 
-    def _mark_reversed_by(self, reversal_id: str) -> None:
+    def _reversal_landed(self, reversal_id: str) -> None:
         """
-        The reversal just landed: the proposal it reverses becomes reversed,
-        whether the reversal applied all of its changes or only some (#1667).
+        A reversal landed in its source: an original its client landed there
+        too is reversed now (#1667), whether the reversal applied all of its
+        changes or only some.
+        """
+        self._reverse_originals(reversal_id, landed=True, by=DECIDED_BY_USER)
+
+    def _reversal_decided(self, proposal: ChangeProposal, by: str) -> None:
+        """
+        A reversal just decided with a change applied undoes an original that
+        never landed in a source (#2078): nothing else will bring its changes
+        back. An original its client landed waits for the reversal to land.
+        """
+        if proposal.status is ProposalStatus.DONE and any(
+            o.status is OperationStatus.APPLIED for o in proposal.operations
+        ):
+            self._reverse_originals(proposal.id, landed=False, by=by)
+
+    def _reverse_originals(self, reversal_id: str, landed: bool, by: str) -> None:
+        """
+        Mark reversed each done proposal the reversal reverses that has (or,
+        with landed False, hasn't) landed. What it applied no longer stands, as
+        when it was withdrawn: its applied decisions are superseded in gold and
+        the passages it recorded as provenance are dropped.
         """
         for link in self._proposals.links_of(reversal_id):
             if link.kind is not ProposalLinkKind.REVERSES or link.source_proposal_id != reversal_id:
                 continue
             original = self._proposals.get(link.target_proposal_id)
-            if original is not None and original.status is ProposalStatus.DONE:
+            if original is None or original.status is not ProposalStatus.DONE:
+                continue
+            if (original.landed is not None) is not landed:
+                continue
+            with self._atomic():
                 self._proposals.set_status(original.id, ProposalStatus.REVERSED)
+                self._proposals.supersede_decisions(original.id, datetime.now(timezone.utc), by)
+                if self._sources is not None:
+                    self._sources.delete_for_proposal(original.id)
 
     def clear_landing(self, proposal_id: str) -> ChangeProposal:
         """
@@ -6869,6 +6827,8 @@ class ProposalService:
         if op is OperationType.MOVE:
             if kind is K.SCHEME:
                 return svc.update_concept_scheme(target, taxonomy_id=values["taxonomy_id"]).id
+            if kind is K.RELATIONSHIP:
+                return self._move_relationship(target, values)
             return self._move_class(target, values)
 
         return self._update(kind, target, values)
@@ -7037,6 +6997,39 @@ class ProposalService:
             if svc.get_individual(target).class_ids != wanted:
                 svc.reorder_individual_classes(target, wanted)
         return target
+
+    def _move_relationship(self, target: str, v: dict[str, Any]) -> str:
+        """
+        Move a relationship's ends, as creating it would check them: both
+        exist, differ, fit its type and make no triple already there.
+        """
+        relationship = self._repo.get_relationship(target)
+        if relationship is None:
+            raise EntityNotFoundError("Relationship", target)
+        source = v.get("source_id") or relationship.source_id
+        end = v.get("target_id") or relationship.target_id
+        if source == end:
+            raise ValueError("A relationship cannot have the same source and target")
+        prop = self._repo.get_property_definition(relationship.property_definition_id)
+        if prop is None:
+            raise EntityNotFoundError("PropertyDefinition", relationship.property_definition_id)
+        fit = RelationshipFit(self._repo)
+        source_classes, target_classes = fit.end_class_ids(source), fit.end_class_ids(end)
+        if source_classes is None or target_classes is None:
+            raise EntityNotFoundError("Entity", source if source_classes is None else end)
+        misfit = fit.misfit(prop, source_classes, target_classes)
+        if misfit is not None:
+            raise DomainRangeMismatchError(prop.identifier, misfit)
+        if any(
+            r.id != target
+            for r in self._repo.list_relationships(
+                source_id=source, target_id=end, property_id=prop.id, limit=None
+            )
+        ):
+            raise ValueError(
+                f"A {prop.identifier} relationship from {source} to {end} is already there"
+            )
+        return self._ontology.repoint_relationship(target, source_id=source, target_id=end).id
 
     def _move_class(self, target: str, v: dict[str, Any]) -> str:
         """Scheme first (move_class needs the parent in the class's current scheme), then parent."""

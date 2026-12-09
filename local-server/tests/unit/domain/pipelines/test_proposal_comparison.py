@@ -31,6 +31,7 @@ from domain.versioning.proposals import (
     ProposalSource,
     RejectionReason,
 )
+from tests.utils.reverted_proposals import reverted_before_2078
 from tests.fakes.fake_entity_source_repository import FakeEntitySourceRepository
 from tests.unit.domain.versioning.test_proposal_service import (  # noqa: F401 - fixtures
     K,
@@ -475,7 +476,7 @@ class TestVerdicts:
         a, b = two(
             service, graph, [create(1, "Study", graph["room"])], [create(1, "Study", graph["room"])]
         )
-        service.revert(b.id)
+        reverted_before_2078(service, b.id)
 
         with pytest.raises(ChangeProposalStateError):
             decide(comparisons, a, b, "keep", a.operations[0])
@@ -820,54 +821,7 @@ class TestBothCopiesOfAPair:
             decide(comparisons, a, b, "a_class", a.operations[0])
 
 
-class TestRevertingTheLandedCopy:
-    def test_reopens_the_other_proposals_copy(self, service, graph, comparisons, proposals):
-        a, b = two(
-            service,
-            graph,
-            [create(1, "Study", graph["room"])],
-            [create(1, "Study", graph["room"], ref="study"), near(2, "study", graph["den"], graph)],
-        )
-        decide(comparisons, a, b, "keep", a.operations[0], b.operations[0])
-        assert service.get(b.id).status.value == "open"  # its relationship awaits
-        service.reject(b.id, [by_seq(b)[2].id])  # B done
-        assert service.get(b.id).status.value == "done"
-
-        service.revert(a.id)
-
-        reopened = by_seq(service.get(b.id))[1]
-        assert reopened.status is OperationStatus.PENDING
-        assert (reopened.result_entity_id, reopened.reason_code, reopened.reason) == (
-            None,
-            None,
-            None,
-        )
-        assert service.get(b.id).status.value == "open"
-        superseded = decisions_by_op(proposals)[b.operations[0].id]
-        assert superseded.superseded_at is not None and superseded.superseded_by == "user"
-
-    def test_the_reopened_copy_decided_again_resolves_its_relationship(
-        self, service, graph, comparisons, repo
-    ):
-        a, b = two(
-            service,
-            graph,
-            [create(1, "Study", graph["room"])],
-            [create(1, "Study", graph["room"], ref="study"), near(2, "study", graph["den"], graph)],
-        )
-        decide(comparisons, a, b, "keep", a.operations[0], b.operations[0])
-        landed = service.get(a.id).operations[0].result_entity_id
-        service.revert(a.id)
-        repo.delete_individual(landed)  # the stub revert undoes nothing itself
-
-        applied = service.apply(b.id, [b.operations[0].id, by_seq(b)[2].id])
-
-        study, relationship = by_seq(applied)[1], by_seq(applied)[2]
-        assert relationship.status is OperationStatus.APPLIED
-        assert repo.get_relationship(relationship.result_entity_id).source_id == (
-            study.result_entity_id
-        )
-
+class TestALandedCopyGone:
     def test_a_duplicate_whose_individual_is_gone_fails_unresolved(
         self, service, graph, comparisons, repo
     ):

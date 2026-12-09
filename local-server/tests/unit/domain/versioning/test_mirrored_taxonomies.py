@@ -19,6 +19,7 @@ from domain.versioning.proposals import (
     ProposalStatus,
 )
 from domain.versioning.revert_service import RevertResult
+from tests.utils.reverted_proposals import reverted_before_2078
 from tests.fakes.fake_approval_policy_repository import FakeApprovalPolicyRepository
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.fakes.fake_event_publisher import FakeEventPublisher
@@ -188,7 +189,7 @@ class TestLanding:
 
     def test_a_reverted_proposal_cant_land(self, service, spec):
         proposal = decided(service, spec)
-        service.revert(proposal.id)
+        reverted_before_2078(service, proposal.id)
         with pytest.raises(ChangeProposalStateError, match="reverted"):
             service.mark_landed(proposal.id, LANDED)
 
@@ -226,33 +227,3 @@ class TestUnlandedFilter:
         )
         assert [p.id for p in service.list_proposals(spec["taxonomy"], landed=True)] == [landed.id]
         assert still_open.id in {p.id for p in service.list_proposals(spec["taxonomy"])}
-
-
-class TestRevert:
-    def test_a_landed_proposal_on_a_mirrored_taxonomy_cant_be_reverted(
-        self, service, ontology, spec, reverts
-    ):
-        ontology.set_taxonomy_mirrored(spec["taxonomy"], True)
-        proposal = decided(service, spec)
-        service.mark_landed(proposal.id, LANDED)
-
-        with pytest.raises(ChangeProposalStateError, match="propose the reversal"):
-            service.revert(proposal.id)
-
-        assert reverts.reverted == []
-        assert service.get(proposal.id).status is ProposalStatus.DONE
-
-    def test_an_unlanded_one_can_be_reverted_to_abandon_it(self, service, ontology, spec, reverts):
-        ontology.set_taxonomy_mirrored(spec["taxonomy"], True)
-        proposal = decided(service, spec)
-        service.revert(proposal.id)
-        assert reverts.reverted == [proposal.id]
-        assert service.get(proposal.id).status is ProposalStatus.REVERTED
-
-    def test_a_landed_proposal_on_an_unmirrored_taxonomy_can_be_reverted(
-        self, service, spec, reverts
-    ):
-        proposal = decided(service, spec)
-        service.mark_landed(proposal.id, LANDED)
-        service.revert(proposal.id)
-        assert reverts.reverted == [proposal.id]

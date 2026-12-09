@@ -104,7 +104,7 @@ Scoping: in the blocked state `review-blocked-fixes` renders twice on the page (
 
 Describe-scoped ids, each reset to `null` before its call, reverted in this order, then `clearTestData(page)`:
 
-1. `blockedProposalId`: `POST /api/proposals/{id}/revert` when one of its operations is `applied` (TC2, TC3: restores the class, and the rule when TC2 deleted it). In TC1 and TC4 it applied nothing, so there is nothing to revert and it is skipped.
+1. `blockedProposalId`: `undoProposal` (e2e/fixtures/api-client.ts: withdraws an open proposal, reverts a decided one by applying its reversal) when one of its operations is `applied` (TC2, TC3: restores the class, and the rule when TC2 deleted it). In TC1 and TC4 it applied nothing, so there is nothing to revert and it is skipped.
 2. `ruleProposalId` (TC3): revert, restoring the rule (same rule: only when it applied something).
 3. `seedProposalId`: revert, removing the mapping and its rule.
 

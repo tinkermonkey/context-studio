@@ -481,24 +481,6 @@ class TestProvenance:
 
         assert sources.rows == []
 
-    def test_revert_removes_the_rows_the_proposal_wrote(self, service, graph, sources):
-        earlier = propose(service, graph, create_den_like(graph, [passage()]))
-        service.apply(earlier.id, [earlier.operations[0].id])
-        proposal = propose(
-            service, graph, create_den_like(graph, [passage()], [near(graph["den"])])
-        )
-        create = proposal.operations[0]
-        service.apply(
-            proposal.id,
-            [create.id],
-            chosen_alternatives={create.id: {"kind": "existing", "entity_id": graph["den"]}},
-        )
-
-        service.revert(proposal.id)
-
-        assert service.sources_of(graph["den"]) == []
-        assert [r.proposal_id for r in sources.rows] == [earlier.id]
-
     def test_without_a_repository_nothing_is_recorded(
         self, proposals, ontology, repo, reverter, graph
     ):

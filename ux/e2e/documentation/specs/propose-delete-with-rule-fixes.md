@@ -16,7 +16,7 @@ Follows `ux/e2e/tests/proposals/review-blocked-rule-fixes.spec.ts`: fixtures fro
   - Seed: `POST /api/taxonomies`, `POST /api/taxonomies/{id}/schemes`, `POST /api/schemes/{id}/classes` (factories), `POST /api/proposals`, `POST /api/proposals/{id}/apply`
   - Page reads: `GET /api/classes` (table), `GET /api/mappings/uses?entity_id=...` (class drawer), `POST /api/proposals?dry_run=true` (drawer preview, reruns on each held fix or undo), `GET /api/mappings/{id}/choices` (retarget names, only if a retarget is offered), `GET /api/proposals/{id}` (review page)
   - Page writes (UI): `POST /api/proposals` (Propose delete). Nothing else is written by the drawer.
-  - Verification and cleanup: `GET /api/proposals/{id}`, `GET /api/mappings/{id}`, `GET /api/classes/{id}` (status via `page.request.get`; `apiRequest` throws on non-2xx), `POST /api/proposals/{id}/apply` (Test Case 3), `POST /api/proposals/{id}/revert`
+  - Verification and cleanup: `GET /api/proposals/{id}`, `GET /api/mappings/{id}`, `GET /api/classes/{id}` (status via `page.request.get`; `apiRequest` throws on non-2xx), `POST /api/proposals/{id}/apply` (Test Case 3), `undoProposal` (e2e/fixtures/api-client.ts: withdraws an open proposal, reverts a decided one by applying its reversal)
 - **DB state**: `fixtures/app-test` runs `clearTestData` before each test. No approval policy on the new taxonomy, so the created proposal stays open with both operations pending.
 
 ## Shared Test Data
@@ -145,8 +145,8 @@ Returns `{ sourceTaxonomy, sourceClass, targetClass, mappingId, ruleId }`.
 
 Proposals have no delete route and `clearTestData` does not drain mappings. Describe-scoped `createdProposalId` and `seedProposalId`, each reset to `null` before its call:
 
-1. If `createdProposalId` is set: `POST /api/proposals/${createdProposalId}/revert` (done: restores the class and the rule; open: rejects the pending operations).
-2. If `seedProposalId` is set: `POST /api/proposals/${seedProposalId}/revert` (removes the mapping and its rule; after step 1 so the rule exists again).
+1. If `createdProposalId` is set: `undoProposal` (e2e/fixtures/api-client.ts: withdraws an open proposal, reverts a decided one by applying its reversal) (done: its reversal restores the class and the rule; open: withdrawn).
+2. If `seedProposalId` is set: `undoProposal` (e2e/fixtures/api-client.ts: withdraws an open proposal, reverts a decided one by applying its reversal) (removes the mapping and its rule; after step 1 so the rule exists again).
 3. `await clearTestData(page)`.
 
 ### Anti-Pattern Validations

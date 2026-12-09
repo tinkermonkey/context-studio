@@ -40,6 +40,7 @@ from domain.versioning.proposals import (
 from scripts.import_bundle import build_bundle_importer
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.integration.interchange.test_bundle import _workspace, house_with_kits
+from tests.utils.reverted_proposals import revert
 
 
 @pytest.fixture()
@@ -143,7 +144,7 @@ def test_dropped_entities_wait_for_review_and_revert_with_the_proposal(importer,
         "optional": True,
     }
 
-    proposals.revert(result.proposal.id)
+    revert(proposals, result.proposal.id)
 
     assert repo.get_individual(level.id) is not None
     assert _kit(repo)[("Hang a shelf", "Level")] == {"optional": True}

@@ -336,17 +336,6 @@ class TestRejectionReasonCode:
 
         assert proposals.decisions[0].reason_code is None
 
-    def test_a_revert_rejects_what_is_undecided_without_a_code(self, service, graph):
-        proposal = propose(service, graph, create_study(graph), near_den(graph))
-        ops = ops_of(proposal)
-        service.apply(proposal.id, [ops[1].id])
-
-        service.revert(proposal.id)
-
-        closed = ops_of(service.get(proposal.id))[2]
-        assert closed.status is OperationStatus.REJECTED and closed.reason == REVERTED_REASON
-        assert closed.reason_code is None
-
 
 # ------------------------------------------------------- review time
 

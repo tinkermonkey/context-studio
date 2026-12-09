@@ -45,3 +45,32 @@ export class APIError extends Error {
     super(message);
   }
 }
+
+interface ProposalForCleanup {
+  id: string;
+  status: string;
+  operations: { id: string; status: string }[];
+}
+
+/**
+ * Close a proposal for test clean-up: an open one is withdrawn (what it
+ * applied undone, its pending operations withdrawn), a decided one that
+ * applied something reverted (its reversal proposed, then applied whole, #2078).
+ */
+export async function undoProposal(page: Page, id: string): Promise<void> {
+  const proposal = await apiRequest<ProposalForCleanup>(page, `/api/proposals/${id}`);
+  if (proposal.status === "open") {
+    await apiRequest(page, `/api/proposals/${id}/withdraw`, { method: "POST", body: {} });
+    return;
+  }
+  if (proposal.status !== "done" || !proposal.operations.some((o) => o.status === "applied")) {
+    return;
+  }
+  const reversal = await apiRequest<ProposalForCleanup>(page, `/api/proposals/${id}/reversal`, {
+    method: "POST",
+  });
+  await apiRequest(page, `/api/proposals/${reversal.id}/apply`, {
+    method: "POST",
+    body: { operation_ids: reversal.operations.map((o) => o.id) },
+  });
+}

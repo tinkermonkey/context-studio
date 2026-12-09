@@ -38,6 +38,7 @@ from domain.versioning.proposals import OperationType as T
 from domain.versioning.revert_service import RevertService
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
+from tests.utils.reverted_proposals import revert, reverted_before_2078, undo_run
 
 
 @pytest.fixture()
@@ -224,29 +225,29 @@ def test_a_failed_apply_records_nothing_until_it_applies(parts, house):
     assert [d.decision for d in gold(service, house)] == [DecisionKind.APPLIED]
 
 
-def test_reverting_supersedes_the_applied_decisions_and_records_none_of_its_own(parts, house):
+def test_reversing_supersedes_the_applied_decisions(parts, house):
     service = parts[3]
     proposal = propose(service, house)
     ops = {o.seq: o for o in proposal.operations}
     service.apply(proposal.id, [ops[1].id, ops[2].id])
-    service.reject(proposal.id, [ops[4].id])
+    service.reject(proposal.id, [ops[3].id, ops[4].id])
 
-    service.revert(proposal.id)
+    reversal = revert(service, proposal.id)
 
-    # Superseded decisions are left out by default; the rejection still stands.
-    [standing] = gold(service, house)
-    assert (standing.seq, standing.decision, standing.superseded_at) == (
-        4,
-        DecisionKind.REJECTED,
-        None,
-    )
-    decisions = gold(service, house, include_superseded=True)
-    assert [d.seq for d in decisions] == [1, 2, 4]  # seq 3, rejected by the revert: none
-    undone = [d for d in decisions if d.seq != 4]
+    # The original's applied decisions are superseded; its rejections still stand.
+    standing = [d for d in gold(service, house) if d.proposal_id == proposal.id]
+    assert [(d.seq, d.decision) for d in standing] == [
+        (3, DecisionKind.REJECTED),
+        (4, DecisionKind.REJECTED),
+    ]
+    decisions = [
+        d for d in gold(service, house, include_superseded=True) if d.proposal_id == proposal.id
+    ]
+    undone = [d for d in decisions if d.seq in (1, 2)]
     assert all(d.superseded_by == "user" for d in undone)
     assert all(d.superseded_at >= d.decided_at for d in undone)
-    reverted = service.get(proposal.id).operations[2]
-    assert (reverted.seq, reverted.status) == (3, OperationStatus.REJECTED)
+    # The reversal's own decisions are a person's, like any proposal's.
+    assert {d.proposal_id for d in gold(service, house)} == {proposal.id, reversal.id}
 
 
 def test_policy_auto_apply_is_decided_by_policy(parts, house):
@@ -296,7 +297,9 @@ def test_backfill_records_earlier_decisions_once(parts, house):
     service.apply(reverted.id, [reverted.operations[1].id])
     # A reviewer's own note that happens to start like a bundle's: still judged.
     service.reject(reverted.id, [reverted.operations[3].id], note="superseded by my plan")
-    service.revert(reverted.id)  # rejects seqs 1 and 3 of it: nobody judged those
+    # Reverted in place, as before #2078: seqs 1 and 3 rejected, nobody judged those.
+    undo_run(service, reverted.id)
+    reverted_before_2078(service, reverted.id)
     # A newer bundle import rejecting an older one's operations: nobody judged those.
     bundle = propose(service, house, source=ProposalSource.BUNDLE)
     service.reject(
@@ -424,7 +427,7 @@ def test_an_added_element_round_trips_as_added(parts, house):
 
 
 def test_reverting_undoes_an_added_element_and_its_provenance(parts, house):
-    """#1610: a revert removes the added individual and its passage; its decision is superseded."""
+    """#1610: reverting removes the added individual and its passage; its decision is superseded."""
     session_factory = parts[4]
     # Wired as `parts` is, with entity sources, on one shared session factory
     shared = SharedSessionFactory(session_factory)
@@ -461,14 +464,19 @@ def test_reverting_undoes_an_added_element_and_its_provenance(parts, house):
     added = service.add_individual(proposal.id, "Pantry", [house["room"]], passage)
     individual_id = added.operations[-1].result_entity_id
     assert len(entity_sources.list_for_entity(individual_id)) == 1
+    service.reject(proposal.id, [added.operations[0].id])
 
-    service.revert(proposal.id)
+    revert(service, proposal.id)
 
     with pytest.raises(EntityNotFoundError):
         ontology.get_individual(individual_id)
     assert entity_sources.list_for_entity(individual_id) == []
-    [decision] = gold(service, house, include_superseded=True)
-    assert decision.added and decision.superseded_at is not None
+    [decision] = [
+        d
+        for d in gold(service, house, include_superseded=True)
+        if d.proposal_id == proposal.id and d.added
+    ]
+    assert decision.superseded_at is not None
 
 
 def test_review_annotations_round_trip(parts, house):
