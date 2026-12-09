@@ -8,6 +8,8 @@ revertible. The taxonomy's approval policy auto-applies what it allows; with
 (deletes among them) always wait for review.
 
 A bundle that matches the workspace plans nothing, and no proposal is made.
+With `review_only` the proposal is kept from the approval policy (a person decides
+every operation); it cannot be combined with `apply`.
 The source revision a v3 bundle names (`revision`) is recorded on its proposal,
 dry runs included; without one the proposal takes the taxonomy's, as any does.
 A bundle whose taxonomy does not exist yet has it created first, directly (a
@@ -124,6 +126,7 @@ class BundleImportService:
         file_name: str | None = None,
         dataset: str | None = None,
         apply_breaking: bool = False,
+        review_only: bool = False,
     ) -> BundleImportResult:
         """
         Plan a bundle and propose the plan.
@@ -140,14 +143,22 @@ class BundleImportService:
                 demo dataset loading a taxonomy it creates: a required attribute
                 created with its class is scored breaking, though no individual
                 can yet be missing it
+            review_only: Keep the approval policy off the proposal: a person decides
+                every operation. Contradicts `apply`, which decides them
 
         Returns:
             The plan and the proposal (None when there is nothing to propose)
 
         Raises:
-            BundleError: If the bundle is malformed or conflicts with the workspace
+            BundleError: If the bundle is malformed or conflicts with the workspace,
+                or `review_only` is asked together with `apply`
             ProposalValidationError: If the plan does not validate; nothing is stored
         """
+        if review_only and apply:
+            raise BundleError(
+                "review_only and apply contradict each other: a review-only proposal is decided"
+                " by a person, apply decides every non-breaking operation; ask for one"
+            )
         check_bundle_header(bundle)
         named = dataset or (bundle.get("dataset") or {}).get("identifier")
         with self._lock:
@@ -155,10 +166,12 @@ class BundleImportService:
             plan = plan_bundle(self._repo, bundle, dataset_id, self._mappings)
             if dry_run:
                 if plan.taxonomy_id is None and self._scope is not None:
-                    return self._dry_run_new_taxonomy(bundle, plan, named, file_name)
+                    return self._dry_run_new_taxonomy(bundle, plan, named, file_name, review_only)
                 proposal = None
                 if plan.taxonomy_id is not None and plan.operations:
-                    proposal = self._propose(plan, file_name, dataset_id, dry_run=True)
+                    proposal = self._propose(
+                        plan, file_name, dataset_id, dry_run=True, review_only=review_only
+                    )
                 return BundleImportResult(plan, proposal, True, plan.taxonomy_id is None)
 
             created_taxonomy_id = None
@@ -174,7 +187,11 @@ class BundleImportService:
                 if created_taxonomy_id is not None:
                     dataset_id = self._dataset_id(bundle, named, create=True)
                     plan = plan_bundle(self._repo, bundle, dataset_id, self._mappings)
-                proposal = self._propose(plan, file_name, dataset_id) if plan.operations else None
+                proposal = (
+                    self._propose(plan, file_name, dataset_id, review_only=review_only)
+                    if plan.operations
+                    else None
+                )
             except Exception:
                 # Whatever went wrong, a first import leaves no empty taxonomy behind.
                 if created_taxonomy_id is not None:
@@ -206,6 +223,7 @@ class BundleImportService:
         planned: BundlePlan,
         named: str | None,
         file_name: str | None,
+        review_only: bool = False,
     ) -> BundleImportResult:
         """
         A dry run of a bundle whose taxonomy doesn't exist: create the taxonomy
@@ -226,7 +244,9 @@ class BundleImportService:
                 dataset_id = self._dataset_id(bundle, named, create=True)
                 plan = plan_bundle(self._repo, bundle, dataset_id, self._mappings)
                 proposal = (
-                    self._propose(plan, file_name, dataset_id, dry_run=True)
+                    self._propose(
+                        plan, file_name, dataset_id, dry_run=True, review_only=review_only
+                    )
                     if plan.operations
                     else None
                 )
@@ -267,6 +287,7 @@ class BundleImportService:
         file_name: str | None,
         dataset_id: str | None = None,
         dry_run: bool = False,
+        review_only: bool = False,
     ) -> ChangeProposal:
         counts = ", ".join(
             f"{kind}: {c.created} created, {c.updated} updated, {c.deleted} deleted"
@@ -284,6 +305,7 @@ class BundleImportService:
             dry_run=dry_run,
             dataset_id=dataset_id,
             source_revision=plan.revision,
+            review_only=review_only,
         )
 
 

@@ -5,8 +5,11 @@ POST /api/v1/interchange/bundles takes a bundle (JSON body), plans it against
 the workspace and proposes the plan (source=bundle) for review. The taxonomy's
 approval policy applies what it allows; `apply=true` applies every other
 non-breaking operation too; `dry_run=true` plans and validates without storing
-anything; `summary=true` leaves the proposal out of the answer, so a large plan
-answers with its counts alone. A bundle that matches the workspace proposes nothing.
+anything; `review_only=true` keeps the approval policy off the proposal, so a person
+decides every operation (422 together with `apply=true`); `summary=true` answers
+with the proposal's id, status, review_only and one line per operation instead of
+the proposal itself, so a large plan answers compactly. A bundle that matches the
+workspace proposes nothing.
 """
 
 from typing import Any
@@ -17,7 +20,11 @@ from sqlalchemy.exc import IntegrityError
 from adapters.serialization.views import proposal_response
 from adapters.web.dependencies import get_bundle_import_service, get_proposal_service
 from adapters.web.proposals_routes import _http_error
-from adapters.web.schemas.bundles import BundleImportResponse, BundleKindCounts
+from adapters.web.schemas.bundles import (
+    BundleImportResponse,
+    BundleKindCounts,
+    BundleProposalSummary,
+)
 from domain.interchange.bundle import BundleError
 from domain.ontology.exceptions import (
     DuplicateEntityError,
@@ -26,9 +33,28 @@ from domain.ontology.exceptions import (
 )
 from domain.versioning.bundle_import import BundleImportResult, BundleImportService
 from domain.versioning.proposal_service import ProposalService
+from domain.versioning.proposals import ChangeProposal, ProposedOperation
 from utils.async_executor import run_sync_in_executor
 
 router = APIRouter(prefix="/api/v1/interchange", tags=["interchange"])
+
+
+def _operation_line(operation: ProposedOperation) -> str:
+    """`create class cat`: the operation, the kind and what it names."""
+    fields = {**(operation.base or {}), **operation.fields}
+    named = fields.get("identifier") or operation.target_id or operation.ref
+    kind = getattr(operation.kind, "value", operation.kind)
+    op = getattr(operation.op, "value", operation.op)
+    return f"{op} {kind} {named}" if named else f"{op} {kind}"
+
+
+def _proposal_summary(proposal: ChangeProposal) -> BundleProposalSummary:
+    return BundleProposalSummary(
+        id=proposal.id,
+        status=getattr(proposal.status, "value", proposal.status),
+        review_only=proposal.review_only,
+        operations=[_operation_line(o) for o in proposal.operations],
+    )
 
 
 def _response(
@@ -53,6 +79,9 @@ def _response(
             if proposal is not None and not summary
             else None
         ),
+        proposal_summary=(
+            _proposal_summary(proposal) if proposal is not None and summary else None
+        ),
     )
 
 
@@ -75,10 +104,16 @@ async def import_bundle(
     ),
     apply: bool = Query(False, description="Also apply every non-breaking operation"),
     dry_run: bool = Query(False, description="Plan and validate only; store nothing"),
+    review_only: bool = Query(
+        False,
+        description="Keep the approval policy off the proposal: a person decides every"
+        " operation. Not with `apply=true` (422)",
+    ),
     summary: bool = Query(
         False,
-        description="Answer with the counts, operation count and deletes only, leaving the"
-        " proposal (every operation) out",
+        description="Answer with the counts, operation count, deletes and `proposal_summary`"
+        " (the proposal's id, status, review_only and one line per operation) in place of"
+        " the full proposal",
     ),
     file_name: str | None = Query(
         None, max_length=255, description="The file the bundle came from, for the rationale"
@@ -101,6 +136,7 @@ async def import_bundle(
             dry_run=dry_run,
             file_name=file_name,
             dataset=dataset,
+            review_only=review_only,
         )
         return await run_sync_in_executor(_response, proposals, result, summary)
     except (IntegrityError, IdentifierConflictError, DuplicateEntityError) as exc:

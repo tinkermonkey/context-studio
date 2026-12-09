@@ -10414,16 +10414,28 @@
             "description": "Plan and validate only; store nothing"
           },
           {
+            "name": "review_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Keep the approval policy off the proposal: a person decides every operation. Not with `apply=true` (422)",
+              "default": false,
+              "title": "Review Only"
+            },
+            "description": "Keep the approval policy off the proposal: a person decides every operation. Not with `apply=true` (422)"
+          },
+          {
             "name": "summary",
             "in": "query",
             "required": false,
             "schema": {
               "type": "boolean",
-              "description": "Answer with the counts, operation count and deletes only, leaving the proposal (every operation) out",
+              "description": "Answer with the counts, operation count, deletes and `proposal_summary` (the proposal's id, status, review_only and one line per operation) in place of the full proposal",
               "default": false,
               "title": "Summary"
             },
-            "description": "Answer with the counts, operation count and deletes only, leaving the proposal (every operation) out"
+            "description": "Answer with the counts, operation count, deletes and `proposal_summary` (the proposal's id, status, review_only and one line per operation) in place of the full proposal"
           },
           {
             "name": "file_name",
@@ -13033,7 +13045,18 @@
                 "type": "null"
               }
             ],
-            "description": "The proposal (not stored on a dry run); None when the workspace already matches the bundle, on a dry run that would create the taxonomy, or when `summary=true` asked for the counts alone"
+            "description": "The proposal (not stored on a dry run); None when the workspace already matches the bundle, on a dry run that would create the taxonomy, or when `summary=true` asked for it in brief (see `proposal_summary`)"
+          },
+          "proposal_summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BundleProposalSummary"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "With `summary=true`, the proposal in brief; None otherwise or when there is no proposal"
           }
         },
         "type": "object",
@@ -13079,6 +13102,41 @@
         ],
         "title": "BundleKindCounts",
         "description": "What the import plans for one kind of entity."
+      },
+      "BundleProposalSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "The proposal's id (not stored on a dry run)"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "The proposal's status"
+          },
+          "review_only": {
+            "type": "boolean",
+            "title": "Review Only",
+            "description": "A person decides every operation; the approval policy never applies"
+          },
+          "operations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Operations",
+            "description": "One line per operation: its type, the kind of entity and its identifier (else its target id), as `create class cat`"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "review_only"
+        ],
+        "title": "BundleProposalSummary",
+        "description": "A proposal in brief: what a caller needs to find it and see what it changes."
       },
       "CancelBatchResponse": {
         "properties": {

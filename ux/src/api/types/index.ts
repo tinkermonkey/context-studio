@@ -5962,8 +5962,10 @@ export interface components {
        * @description The entities the plan deletes, described
        */
       deletes?: string[];
-      /** @description The proposal (not stored on a dry run); None when the workspace already matches the bundle, on a dry run that would create the taxonomy, or when `summary=true` asked for the counts alone */
+      /** @description The proposal (not stored on a dry run); None when the workspace already matches the bundle, on a dry run that would create the taxonomy, or when `summary=true` asked for it in brief (see `proposal_summary`) */
       proposal?: components["schemas"]["ChangeProposalResponse"] | null;
+      /** @description With `summary=true`, the proposal in brief; None otherwise or when there is no proposal */
+      proposal_summary?: components["schemas"]["BundleProposalSummary"] | null;
     };
     /**
      * BundleKindCounts
@@ -5990,6 +5992,32 @@ export interface components {
        * @description Entities that already match the bundle
        */
       unchanged: number;
+    };
+    /**
+     * BundleProposalSummary
+     * @description A proposal in brief: what a caller needs to find it and see what it changes.
+     */
+    BundleProposalSummary: {
+      /**
+       * Id
+       * @description The proposal's id (not stored on a dry run)
+       */
+      id: string;
+      /**
+       * Status
+       * @description The proposal's status
+       */
+      status: string;
+      /**
+       * Review Only
+       * @description A person decides every operation; the approval policy never applies
+       */
+      review_only: boolean;
+      /**
+       * Operations
+       * @description One line per operation: its type, the kind of entity and its identifier (else its target id), as `create class cat`
+       */
+      operations?: string[];
     };
     /**
      * CancelBatchResponse
@@ -20918,7 +20946,9 @@ export interface operations {
         apply?: boolean;
         /** @description Plan and validate only; store nothing */
         dry_run?: boolean;
-        /** @description Answer with the counts, operation count and deletes only, leaving the proposal (every operation) out */
+        /** @description Keep the approval policy off the proposal: a person decides every operation. Not with `apply=true` (422) */
+        review_only?: boolean;
+        /** @description Answer with the counts, operation count, deletes and `proposal_summary` (the proposal's id, status, review_only and one line per operation) in place of the full proposal */
         summary?: boolean;
         /** @description The file the bundle came from, for the rationale */
         file_name?: string | null;
