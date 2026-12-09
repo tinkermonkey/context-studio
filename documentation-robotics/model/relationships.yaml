@@ -2583,6 +2583,12 @@
   targetLayer: application
   category: structural
 - source: api.operation.import-bundle
+  target: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
+  category: structural
+- source: api.operation.import-bundle
   target: motivation.requirement.bundle-import-records-its-source-revision
   predicate: satisfies
   layer: api
@@ -7838,6 +7844,12 @@
   targetLayer: product
   category: structural
 - source: application.applicationservice.bundle-import-service
+  target: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.bundle-import-service
   target: motivation.requirement.bundle-import-records-its-source-revision
   predicate: satisfies
   layer: application
@@ -12012,6 +12024,11 @@
   predicate: realizes
   layer: motivation
   category: structural
+- source: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+  target: motivation.goal.ontology-workbench-for-client-projects
+  predicate: realizes
+  layer: motivation
+  category: structural
 - source: motivation.requirement.bundle-import-records-its-source-revision
   target: motivation.goal.ontology-workbench-for-client-projects
   predicate: realizes
@@ -13704,6 +13721,12 @@
   predicate: precedes
   layer: product
   category: structural
+- source: product.milestone.bundle-import-and-export-are-safe-for-agents
+  target: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
 - source: product.milestone.client-round-trip
   target: product.milestone.extraction-you-can-trust-on-real-documents
   predicate: precedes
@@ -13836,6 +13859,12 @@
 - source: product.softwarecapability.claims-triage
   target: motivation.goal.ontology-workbench-for-client-projects
   predicate: supports
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.softwarecapability.client-interchange
+  target: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+  predicate: satisfies
   layer: product
   targetLayer: motivation
   category: structural

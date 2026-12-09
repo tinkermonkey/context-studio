@@ -3792,7 +3792,7 @@ api.operation.import-bundle:
   type: operation
   layer_id: api
   name: Import Bundle
-  description: Plan a Context Studio bundle, its mappings included, and propose it.
+  description: Plan a Context Studio bundle, its mappings included, and propose it. review_only=true keeps the approval policy off the proposal (422 with apply=true); summary=true answers with the proposal's id, status, review_only and one line per operation.
   attributes:
     operationId: import_bundle_api_v1_interchange_bundles_post
     summary: Import Bundle

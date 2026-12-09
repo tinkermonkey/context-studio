@@ -1,0 +1,95 @@
+- sequence: 0
+  removedAt: 7
+  change:
+    type: add
+    elementId: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+    layerName: motivation
+    after:
+      id: 6d4c19e3-c679-4ec1-9e1e-4037ae2c6e09
+      path: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+      spec_node_id: motivation.requirement
+      type: requirement
+      layer_id: motivation
+      name: Bundle Import Can Ask For A Review-Only Proposal And Answer Compactly
+      description: "#2085: POST /api/v1/interchange/bundles takes review_only (default false), which keeps the approval policy off the import's proposal, dry runs included; it is refused with 422 together with apply=true. With summary=true the answer carries the proposal's id, status, review_only and one line per operation (type, kind, identifier), alongside the counts and deletes."
+      attributes:
+        requirementType: functional
+        priority: medium
+      metadata:
+        created_at: 2026-12-09T21:22:20.709Z
+        updated_at: 2026-12-09T21:22:20.709Z
+        version: 1
+    timestamp: 2026-12-09T21:22:20.727Z
+  rewritten: true
+#
+- sequence: 0
+  removedAt: 8
+  change:
+    type: add
+    elementId: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+    layerName: motivation
+    after:
+      id: 6d4c19e3-c679-4ec1-9e1e-4037ae2c6e09
+      path: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+      spec_node_id: motivation.requirement
+      type: requirement
+      layer_id: motivation
+      name: Bundle Import Can Ask For A Review-Only Proposal And Answer Compactly
+      description: "#2085: POST /api/v1/interchange/bundles takes review_only (default false), which keeps the approval policy off the import's proposal, dry runs included; it is refused with 422 together with apply=true. With summary=true the answer carries the proposal's id, status, review_only and one line per operation (type, kind, identifier), alongside the counts and deletes."
+      attributes:
+        requirementType: functional
+        priority: medium
+      metadata:
+        created_at: 2026-12-09T21:22:20.709Z
+        updated_at: 2026-12-09T21:22:20.709Z
+        version: 1
+      accepted_gaps:
+        - direction: incoming
+          predicate: satisfies
+          other_spec_node_id: business.businessservice
+          reason: The client-interchange capability and bundle import service carry it; no business service is specific to a review-only option.
+          decided_by: agent
+          decided_at: 2026-12-09T21:22:27.561Z
+          changeset: changeset-1796851334352-qjzvu08po
+    timestamp: 2026-12-09T21:22:27.563Z
+  rewritten: true
+#
+- sequence: 0
+  removedAt: 9
+  change:
+    type: add
+    elementId: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+    layerName: motivation
+    after:
+      id: 6d4c19e3-c679-4ec1-9e1e-4037ae2c6e09
+      path: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+      spec_node_id: motivation.requirement
+      type: requirement
+      layer_id: motivation
+      name: Bundle Import Can Ask For A Review-Only Proposal And Answer Compactly
+      description: "#2085: POST /api/v1/interchange/bundles takes review_only (default false), which keeps the approval policy off the import's proposal, dry runs included; it is refused with 422 together with apply=true. With summary=true the answer carries the proposal's id, status, review_only and one line per operation (type, kind, identifier), alongside the counts and deletes."
+      attributes:
+        requirementType: functional
+        priority: medium
+      metadata:
+        created_at: 2026-12-09T21:22:20.709Z
+        updated_at: 2026-12-09T21:22:20.709Z
+        version: 1
+      accepted_gaps:
+        - direction: incoming
+          predicate: satisfies
+          other_spec_node_id: business.businessservice
+          reason: The client-interchange capability and bundle import service carry it; no business service is specific to a review-only option.
+          decided_by: agent
+          decided_at: 2026-12-09T21:22:27.561Z
+          changeset: changeset-1796851334352-qjzvu08po
+        - direction: incoming
+          predicate: satisfies
+          other_spec_node_id: data-store.collection
+          reason: review_only is stored by the existing proposals table column (#1628); this change adds no storage.
+          decided_by: agent
+          decided_at: 2026-12-09T21:22:29.098Z
+          changeset: changeset-1796851334352-qjzvu08po
+    timestamp: 2026-12-09T21:22:29.099Z
+  rewritten: true
+#
