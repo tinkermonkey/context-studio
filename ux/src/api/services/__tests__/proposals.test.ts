@@ -207,7 +207,7 @@ describe("ProposalsService", () => {
     ).rejects.toBeTruthy();
   });
 
-  it("applies, rejects and reverts", async () => {
+  it("applies, rejects and proposes a reversal", async () => {
     const bodies: Record<string, unknown> = {};
     const applied = createChangeProposal({
       status: "done",
@@ -222,18 +222,8 @@ describe("ProposalsService", () => {
         bodies.reject = await request.json();
         return HttpResponse.json(createChangeProposal());
       }),
-      http.post("*/api/proposals/proposal-1/revert", () =>
-        HttpResponse.json({
-          events_reverted: 1,
-          classes_deleted: 0,
-          individuals_deleted: 0,
-          relationships_deleted: 0,
-          properties_deleted: 0,
-          taxonomies_deleted: 0,
-          concept_schemes_deleted: 0,
-          entities_restored: 1,
-          proposal: createChangeProposal({ status: "reverted" }),
-        }),
+      http.post("*/api/proposals/proposal-1/reversal", () =>
+        HttpResponse.json(createChangeProposal({ id: "reversal-1" }), { status: 201 }),
       ),
     );
 
@@ -242,13 +232,13 @@ describe("ProposalsService", () => {
       force_stale: ["op-1"],
     });
     const reject = await proposalsService.rejectProposal("proposal-1", { note: "no" });
-    const revert = await proposalsService.revertProposal("proposal-1");
+    const reversal = await proposalsService.proposeReversal("proposal-1");
 
     expect(apply.status).toBe("done");
     expect(bodies.apply).toEqual({ operation_ids: ["op-1"], force_stale: ["op-1"] });
     expect(reject.status).toBe("open");
     expect(bodies.reject).toEqual({ note: "no" });
-    expect(revert.proposal.status).toBe("reverted");
+    expect(reversal.id).toBe("reversal-1");
   });
 
   it("sends an individual create's class edit and the review time with an apply", async () => {
@@ -375,23 +365,6 @@ describe("ProposalsService", () => {
 
     expect(error).toBeInstanceOf(ApiError);
     expect(error).toMatchObject({ status: 422, detail: "Invalid", body: { errors } });
-  });
-
-  it("keeps a refused revert's blockers on the ApiError", async () => {
-    const blocking = [{ kind: "individual", dependent_id: "ind-1", referenced_id: "class-9" }];
-    server.use(
-      http.post("*/api/proposals/proposal-1/revert", () =>
-        HttpResponse.json({ detail: { message: "Can't be reverted", blocking } }, { status: 409 }),
-      ),
-    );
-
-    const error = await proposalsService.revertProposal("proposal-1").catch((e: unknown) => e);
-    expect(error).toBeInstanceOf(ApiError);
-    expect(error).toMatchObject({
-      status: 409,
-      detail: "Can't be reverted",
-      body: { message: "Can't be reverted", blocking },
-    });
   });
 
   it("gets a proposal's DR decisions", async () => {

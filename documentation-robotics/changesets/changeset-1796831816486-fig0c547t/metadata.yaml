@@ -1,0 +1,15 @@
+id: changeset-1796831816486-fig0c547t
+name: revert-proposes-the-reversal
+description: |-
+  Reverting a decided proposal always proposes its reversal on top of the latest state (#2078, #2017); the in-place revert and its preview are gone. Reversals also cover mappings and litmus tests, and a relationship can be moved (new proposal operation).
+
+  **In scope:** revert/reversal requirements and feature, `api.operation.revert-proposal` and `api.operation.preview-revert` removed with their schemas and hooks, `application.applicationfunction.revert-preview` removed, reversal planning and revert control updated.
+
+  **Done when:** the model has no in-place revert of a proposal, and the reversal elements say what was built.
+created: 2026-12-09T15:56:56.502Z
+modified: 2026-12-09T16:08:26.843Z
+status: committed
+baseSnapshot: v2:sha256:5c54e6852f854540a87c71bd3f4df01826f863f27ce449b233477f1cb1afc4eb
+origin:
+  kind: plan
+purpose: plan

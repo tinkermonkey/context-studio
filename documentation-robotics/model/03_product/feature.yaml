@@ -20,7 +20,7 @@ product.feature.proposal-queue-and-detail:
   type: feature
   layer_id: product
   name: Proposal Queue and Detail
-  description: "Proposal list with the needs-decision banner, status filters (reversed included) and a search box (words or the start of an id), and each proposal's header and status strip: the copyable short id, apply, revert in place while unlanded (with a preview of overwritten edits) or propose the reversal once landed, landed and reversal chips, apply results, revert conflicts, export and compare. /app/proposals/<short id> opens a proposal by its short id."
+  description: "Proposal list with the needs-decision banner, status filters (reversed included) and a search box (words or the start of an id), and each proposal's header and status strip: the copyable short id, apply, revert (which proposes the reversal of a decided proposal), landed and reversal chips, apply results, export and compare. /app/proposals/<short id> opens a proposal by its short id."
   attributes:
     priority: high
     status: delivered
@@ -415,7 +415,7 @@ product.feature.reversal-proposals:
   type: feature
   layer_id: product
   name: Reversal Proposals
-  description: "Undo a landed proposal by proposing its reversal: a new proposal built from the run's change events (restoring deleted entities with their ids), decided one by one or all at once, linked both ways to the original, which becomes reversed ('N of M changes reversed')."
+  description: "Undo a decided proposal by proposing its reversal: a new proposal built from the run's change events (restoring deleted entities with their ids), decided operation by operation like any other, on top of the latest state."
   attributes:
     priority: high
     status: planned

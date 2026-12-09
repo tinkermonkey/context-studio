@@ -3,7 +3,6 @@ export {
   useAllChangeProposals,
   useChangeProposal,
   useProposalDecisions,
-  useRevertPreview,
   usePreviewChangeProposal,
 } from "./useProposals";
 export {
@@ -13,7 +12,6 @@ export {
   useApplyChangeProposal,
   useRejectChangeProposal,
   useReopenProposalOperations,
-  useRevertChangeProposal,
   useProposeReversal,
   useAddProposalIndividual,
   useSplitProposalIndividual,

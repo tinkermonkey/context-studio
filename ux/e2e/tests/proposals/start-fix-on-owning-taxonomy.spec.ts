@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 import { test, expect } from "../../fixtures/app-test";
-import { apiRequest } from "../../fixtures/api-client";
+import { apiRequest, undoProposal } from "../../fixtures/api-client";
 import {
   clearTestData,
   createClass,
@@ -115,7 +115,7 @@ test.describe("Start the fix on the owning taxonomy", () => {
   async function revertIfApplied(page: Page, id: string) {
     const proposal = await readProposal(page, id);
     if (proposal.operations.some((o) => o.status === "applied")) {
-      await apiRequest(page, `/api/proposals/${id}/revert`, { method: "POST" });
+      await undoProposal(page, id);
     }
   }
 
@@ -133,7 +133,7 @@ test.describe("Start the fix on the owning taxonomy", () => {
     if (seedProposalId) {
       const id = seedProposalId;
       seedProposalId = null;
-      await apiRequest(page, `/api/proposals/${id}/revert`, { method: "POST" });
+      await undoProposal(page, id);
     }
     await clearTestData(page);
   });

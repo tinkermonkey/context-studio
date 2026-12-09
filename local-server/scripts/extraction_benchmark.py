@@ -342,7 +342,8 @@ def load_document(api: Api, schema: Schema, document_id: str, replace: bool) -> 
         if existing["individual_count"]:
             raise ApiError(
                 f"Dataset {identifier!r} holds individuals. Revert the proposal that loaded it "
-                "(Review queue, or POST /api/proposals/<id>/revert), then run load again"
+                "(Revert on its page, or POST /api/proposals/<id>/reversal and apply that), then"
+                " run load again"
             )
     else:
         existing = api.post(

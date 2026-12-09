@@ -3302,29 +3302,6 @@ api.operation.reopen-operations:
     created_at: 2026-11-19T14:46:21.105Z
     updated_at: 2026-11-19T14:46:21.105Z
     version: 1
-api.operation.revert-proposal:
-  id: 2acd9814-ff1e-47fa-b015-5edea590df0d
-  path: api.operation.revert-proposal
-  spec_node_id: api.operation
-  type: operation
-  layer_id: api
-  name: Revert Proposal
-  description: Undo everything applied from the proposal and mark it reverted.
-  attributes:
-    operationId: revert_proposal_api_proposals__proposal_id__revert_post
-    summary: Revert Proposal
-    tags: proposals
-    http_method: POST
-    http_path: /api/proposals/{proposal_id}/revert
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/proposals_routes.py
-        symbol: revert_proposal
-  metadata:
-    created_at: 2026-11-19T14:46:21.105Z
-    updated_at: 2026-11-19T14:46:21.105Z
-    version: 1
 api.operation.mark-proposal-landed:
   id: ff196842-a1b3-448e-ab5b-f6fac846ad2e
   path: api.operation.mark-proposal-landed
@@ -3953,7 +3930,7 @@ api.operation.propose-reversal:
   type: operation
   layer_id: api
   name: Propose Reversal
-  description: "Propose the reversal of a landed proposal: a new proposal built from its run's change events that restores deleted entities with their ids. 409 while an open reversal of it exists or when it is not landed."
+  description: "Propose the reversal of a decided proposal (409 while it is open): a new proposal built from its run's change events that restores deleted entities with their ids."
   attributes:
     operationId: propose_reversal_api_proposals__proposal_id__reversal_post
     summary: Propose Reversal
@@ -3979,44 +3956,6 @@ api.operation.propose-reversal:
       reason: Every API request is traced by the generic FastAPI request span (apm.span.api-request-span); the model wires no span per operation and this one needs no custom span.
       decided_by: agent
       decided_at: 2026-11-19T17:03:14.500Z
-      changeset: changeset-1795107225483-xwgktrnaj
-  metadata:
-    created_at: 2026-11-19T16:59:46.682Z
-    updated_at: 2026-11-19T16:59:46.682Z
-    version: 1
-api.operation.preview-revert:
-  id: 16fefbe6-b1fc-4ce7-84e3-da7c7b9595e4
-  path: api.operation.preview-revert
-  spec_node_id: api.operation
-  type: operation
-  layer_id: api
-  name: Preview Revert
-  description: List the fields an in-place revert of this proposal would overwrite (edited since the apply), for the revert confirm dialog.
-  attributes:
-    operationId: preview_revert_api_proposals__proposal_id__revert_preview_get
-    summary: Preview Revert
-    tags: proposals
-    http_method: GET
-    http_path: /api/proposals/{proposal_id}/revert/preview
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/proposals_routes.py
-        symbol: preview_revert
-  accepted_gaps:
-    - direction: outgoing
-      predicate: composes
-      other_spec_node_id: api.requestbody
-      reason: A GET with only the proposal id in the path; no body.
-      decided_by: agent
-      decided_at: 2026-11-19T17:02:33.629Z
-      changeset: changeset-1795107225483-xwgktrnaj
-    - direction: incoming
-      predicate: monitors
-      other_spec_node_id: apm.span
-      reason: Every API request is traced by the generic FastAPI request span (apm.span.api-request-span); the model wires no span per operation and this read needs no custom span.
-      decided_by: agent
-      decided_at: 2026-11-19T17:03:15.102Z
       changeset: changeset-1795107225483-xwgktrnaj
   metadata:
     created_at: 2026-11-19T16:59:46.682Z

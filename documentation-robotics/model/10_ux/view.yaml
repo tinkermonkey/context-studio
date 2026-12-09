@@ -420,7 +420,7 @@ ux.view.proposal-detail-view:
   type: view
   layer_id: ux
   name: Proposal Detail View
-  description: "The one review surface for a proposal (ProposalDetailPage): header (its id chip the short id) and status strip (the copyable short id, apply, revert in place or propose the reversal, landed and reversal chips, review timer, export, compare, apply results and revert conflicts), a source pane only when an operation cites a passage (highlights, pills, add from text), the operation list and the review inspector. Either left pane folds to a rail; long changes open in the wide diff overlay; gold checks open here in gold mode without bulk. Reached by a short id, the route resolves it first (Proposal Id Resolver)."
+  description: "The one review surface for a proposal (ProposalDetailPage): header (its id chip the short id) and status strip (the copyable short id, apply, revert (which proposes the reversal), landed and reversal chips, review timer, export, compare, apply results), a source pane only when an operation cites a passage (highlights, pills, add from text), the operation list and the review inspector. Either left pane folds to a rail; long changes open in the wide diff overlay; gold checks open here in gold mode without bulk. Reached by a short id, the route resolves it first (Proposal Id Resolver)."
   attributes:
     type: page
     routable: true
@@ -1015,35 +1015,6 @@ ux.view.wide-diff-overlay:
     created_at: 2026-11-19T17:00:51.603Z
     updated_at: 2026-11-19T17:00:51.603Z
     version: 1
-ux.view.revert-proposal-dialog:
-  id: f7379813-a848-4a09-a138-dc67c5bce04d
-  path: ux.view.revert-proposal-dialog
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Revert Proposal Dialog
-  description: "Confirm an in-place revert of an unlanded proposal: names the fields edited since the apply that the revert will overwrite, and the revert conflicts."
-  attributes:
-    type: dialog
-    routable: false
-    title: Revert proposal
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/RevertProposalDialog.tsx
-        symbol: RevertProposalDialog
-  accepted_gaps:
-    - direction: incoming
-      predicate: maps-to
-      other_spec_node_id: navigation.route
-      reason: A confirm dialog opened from the Revert control; not routable.
-      decided_by: agent
-      decided_at: 2026-11-19T17:02:35.568Z
-      changeset: changeset-1795107225483-xwgktrnaj
-  metadata:
-    created_at: 2026-11-19T17:00:51.603Z
-    updated_at: 2026-11-19T17:00:51.603Z
-    version: 1
 ux.view.propose-reversal-dialog:
   id: 3229ad9a-b320-4bcf-ac9b-f42c683d011d
   path: ux.view.propose-reversal-dialog
@@ -1051,7 +1022,7 @@ ux.view.propose-reversal-dialog:
   type: view
   layer_id: ux
   name: Propose Reversal Dialog
-  description: "For a landed proposal: explains why it cannot be undone in place and what the reversal proposal will contain, then creates it and opens it."
+  description: Explains what the reversal proposal will contain (and, for a landed proposal, why it lands like any other change), then creates it and opens it.
   attributes:
     type: dialog
     routable: false

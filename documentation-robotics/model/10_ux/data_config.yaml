@@ -2022,26 +2022,6 @@ ux.dataconfig.use-reorder-individual-classes:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
     version: 1
-ux.dataconfig.use-revert-change-proposal:
-  id: a5c7a49c-5445-41c5-8cf1-239c7ac5d41a
-  path: ux.dataconfig.use-revert-change-proposal
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useRevertChangeProposal
-  description: POST /api/proposals/{proposal_id}/revert.
-  attributes:
-    source: api
-    target: api.operation.revert-proposal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
-        symbol: useRevertChangeProposal
-  metadata:
-    created_at: 2026-11-19T15:52:25.263Z
-    updated_at: 2026-11-19T15:52:25.263Z
-    version: 1
 ux.dataconfig.use-revert-run:
   id: 5bd62172-44ca-41f3-aa5a-0e1b766412c6
   path: ux.dataconfig.use-revert-run
@@ -2718,26 +2698,6 @@ ux.dataconfig.use-inspector-model:
     locations:
       - file: ux/src/components/proposals/review/useInspectorModel.ts
         symbol: useInspectorModel
-  metadata:
-    created_at: 2026-11-19T17:00:51.604Z
-    updated_at: 2026-11-19T17:00:51.604Z
-    version: 1
-ux.dataconfig.use-revert-preview:
-  id: 2d490c95-5462-44d2-84d6-46e9e2f3caf1
-  path: ux.dataconfig.use-revert-preview
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useRevertPreview
-  description: GET /api/proposals/{proposal_id}/revert/preview.
-  attributes:
-    source: api
-    target: api.operation.preview-revert
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/api/hooks/proposals/useProposals.ts
-        symbol: useRevertPreview
   metadata:
     created_at: 2026-11-19T17:00:51.604Z
     updated_at: 2026-11-19T17:00:51.604Z

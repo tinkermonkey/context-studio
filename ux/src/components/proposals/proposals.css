@@ -492,7 +492,7 @@
   }
 
   /* Triple ids have no spaces, so callout text may break anywhere. */
-  :is(.op-decision, .op-replacement, .apply-results, .revert-conflict) .form-callout__body {
+  :is(.op-decision, .op-replacement, .apply-results) .form-callout__body {
     overflow-wrap: anywhere;
   }
 
@@ -599,49 +599,6 @@
     font-size: 12.5px;
     line-height: 1.55;
     overflow-wrap: anywhere;
-  }
-
-  /* Blocked revert. */
-  .revert-conflict__table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12.5px;
-  }
-
-  .revert-conflict__table th {
-    padding: 0 8px 6px 0;
-    text-align: left;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: rgb(var(--canvas-fg-3));
-  }
-
-  .revert-conflict__table td {
-    padding: 6px 8px 6px 0;
-    vertical-align: top;
-    border-top: 1px dashed rgb(var(--canvas-border));
-    color: rgb(var(--canvas-fg-1));
-  }
-
-  .revert-conflict__kind,
-  .revert-conflict__created {
-    color: rgb(var(--canvas-fg-3));
-  }
-
-  .revert-conflict__id {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    overflow-wrap: anywhere;
-  }
-
-  .revert-conflict__advice {
-    margin: 0;
-    font-size: 12.5px;
-    line-height: 1.55;
-    color: rgb(var(--canvas-fg-2));
   }
 
   /* ============= Conflict cards, in the review list's change-kind view ============= */
@@ -964,60 +921,6 @@
     outline: 2px solid rgb(var(--status-rose));
     outline-offset: 1px;
   }
-  /* ---- revert dialog: the later edits it would overwrite ---- */
-  .revert-preview__note {
-    margin: 0;
-    font-size: 13px;
-    color: rgb(var(--canvas-fg-2));
-  }
-
-  .revert-preview__note--warn,
-  .revert-preview__now {
-    color: rgb(var(--semantic-version-fg));
-  }
-
-  body.dark-canvas .revert-preview__note--warn,
-  body.dark-canvas .revert-preview__now {
-    color: rgb(var(--status-amber));
-  }
-
-  .revert-preview__list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-height: 220px;
-    margin: 6px 0 0;
-    padding: 0;
-    overflow-y: auto;
-    list-style: none;
-  }
-
-  .revert-preview__row {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 6px 8px;
-    border: 1px solid rgb(var(--canvas-border));
-    border-radius: 6px;
-    font-size: 12.5px;
-    color: rgb(var(--canvas-fg-1));
-  }
-
-  .revert-preview__field {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: rgb(var(--canvas-fg-3));
-  }
-
-  .revert-preview__values {
-    display: flex;
-    flex-direction: column;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: rgb(var(--canvas-fg-3));
-    overflow-wrap: anywhere;
-  }
-
   /* The proposal's rationale under the page header, as markdown (#2064): a short
      block, so the review panes stay near the top; a long one scrolls. */
   .intent-markdown.proposal-rationale {

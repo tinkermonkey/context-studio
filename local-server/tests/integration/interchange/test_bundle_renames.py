@@ -11,9 +11,9 @@ import pytest
 
 from domain.interchange.bundle import BundleError, BundleExporter
 from domain.ontology.value_objects import DataPropertyValue, ExternalReference, SourceRevision
-from domain.versioning.exceptions import RevertRefusedError
+
 from domain.versioning.proposal_document import export_document
-from domain.versioning.proposals import OperationType
+from domain.versioning.proposals import OperationStatus, OperationType
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.integration.interchange.test_bundle import (  # noqa: F401 - fixtures
     _assert_round_trip_writes_nothing,
@@ -28,6 +28,7 @@ from tests.integration.interchange.test_bundle import (  # noqa: F401 - fixtures
     service,
     session_factory,
 )
+from tests.utils.reverted_proposals import revert
 
 REVISION = {"repo": "tinkermonkey/house", "commit": "abc1234", "version": "3.1.0"}
 
@@ -222,7 +223,7 @@ def test_an_applied_rename_reverts(importer, repo, house):
     pending = [o.id for o in result.proposal.pending if o.op is not OperationType.DELETE]
     importer._proposals.apply(result.proposal.id, pending)
 
-    importer._proposals.revert(result.proposal.id)
+    revert(importer._proposals, result.proposal.id)
 
     assert repo.get_class(tool.id).identifier == "house_resource_tool"
     exported = BundleExporter(repo).export(_taxonomy_id(repo, "house"))
@@ -291,22 +292,22 @@ def test_a_reversal_proposal_undoes_a_landed_rename(importer, repo, house):
     }
 
 
-def test_a_revert_is_refused_when_the_old_name_was_taken_since(importer, repo, service, house):
+def test_a_reversal_fails_when_the_old_name_was_taken_since(importer, repo, service, house):
     tool = repo.get_by_identifier("house_resource_tool")
     renamed = copy.deepcopy(house)
     _rename_class(renamed, "house_resource_tool", "house_implement")
     applied = _apply(importer, renamed)
     service.create_class(tool.concept_scheme_id, "Tool again", identifier="house_resource_tool")
 
-    with pytest.raises(RevertRefusedError, match="house_resource_tool"):
-        importer._proposals.revert(applied.id)
+    reversal = revert(importer._proposals, applied.id)
 
+    [rename_back] = [o for o in reversal.operations if o.target_id == tool.id]
+    assert rename_back.status is OperationStatus.FAILED
+    assert "house_resource_tool" in rename_back.reason
     assert repo.get_class(tool.id).identifier == "house_implement"
 
 
-def test_restoring_an_attribute_whose_name_its_owner_reused_is_refused(
-    importer, repo, service, house
-):
+def test_restoring_an_attribute_whose_name_its_owner_reused_fails(importer, repo, service, house):
     activity = repo.get_by_identifier("house_activity")
     dropped = copy.deepcopy(house)
     cls = by_key(dropped["classes"], "identifier", "house_activity")
@@ -318,8 +319,11 @@ def test_restoring_an_attribute_whose_name_its_owner_reused_is_refused(
         activity.id, "house_estimate_minutes", "Estimate", "integer"
     )
 
-    with pytest.raises(RevertRefusedError, match="house_estimate_minutes"):
-        importer._proposals.revert(applied.id)
+    reversal = revert(importer._proposals, applied.id)
+
+    [restore] = [o for o in reversal.operations if o.op is OperationType.CREATE]
+    assert restore.status is OperationStatus.FAILED
+    assert "house_estimate_minutes" in restore.reason
 
 
 def test_an_old_name_may_be_reused_once_the_workspace_has_dropped_it(importer, repo, house):

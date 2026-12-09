@@ -67,6 +67,7 @@ from scripts.dr_ontology_loader import DR_SOURCE, import_dr_ontology
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.integration.pipelines._harness.dr_spec import pinned_dr_spec_dir
 from tests.utils.change_recording import wire_change_recorder
+from tests.utils.reverted_proposals import revert, reverted_before_2078
 
 PLAN_FILE = (
     Path(__file__).resolve().parents[1] / "fixtures" / "dr_reflection_plan" / "api_full.json"
@@ -357,7 +358,7 @@ def test_apply_then_revert_restores_every_property_and_relationship(parts):
     assert reversed_prop.identifier == "pathitem_serves_ratelimit"
     assert prop_by_dr_id(repo, "api.pathitem.serves.api.ratelimit").id == reversed_prop.id
 
-    proposals.revert(proposal.id)
+    revert(proposals, proposal.id)
 
     assert {t: snap(prop_by_dr_id(repo, t)) for t in targets} == before
     assert {r: snap(repo.get_relationship(r)) for r in rel_ids} == rels_before
@@ -483,7 +484,7 @@ def test_a_malformed_operation_is_listed(parts):
 # ----------------------------------------------------------- revert, export
 
 
-def test_revert_refused_when_an_old_identifier_was_taken_meanwhile(parts):
+def test_a_reversal_fails_to_rename_back_when_the_old_identifier_was_taken(parts):
     ontology, repo, proposals = parts
     proposal = import_reflection_plan(plan_for(13, 14), proposals, repo)
     applied = apply_all(proposals, proposal)
@@ -496,13 +497,12 @@ def test_revert_refused_when_an_old_identifier_was_taken_meanwhile(parts):
         o.target_id: snap(repo.get_property_definition(o.target_id)) for o in applied.operations
     }
 
-    with pytest.raises(ValueError, match="parameter_references_schema"):
-        proposals.revert(proposal.id)
+    reversal = revert(proposals, proposal.id)
 
-    assert {
-        o.target_id: snap(repo.get_property_definition(o.target_id)) for o in applied.operations
-    } == after_apply
-    assert proposals.get(proposal.id).status is ProposalStatus.DONE
+    failed = [o for o in reversal.operations if o.status is OperationStatus.FAILED]
+    assert [o.target_id for o in failed] == [param.target_id]
+    assert "parameter_references_schema" in failed[0].reason
+    assert snap(repo.get_property_definition(param.target_id)) == after_apply[param.target_id]
 
 
 def test_decisions_export_in_drs_shape(parts):
@@ -542,7 +542,7 @@ def test_decisions_export_in_drs_shape(parts):
     assert by_seq[9]["status"] == "pending"
     json.dumps(decisions)  # serializable as written
 
-    proposals.revert(proposal.id)
+    reverted_before_2078(proposals, proposal.id)
     with pytest.raises(ValueError, match="reverted"):
         decisions_for(proposals.get(proposal.id))
 
@@ -1015,11 +1015,11 @@ def test_revert_of_an_edited_apply_restores_exactly(parts):
     ]
     assert repo.get_property_definition(delivers.id).canonical_predicate == "uses"
 
-    proposals.revert(proposal.id)
+    revert(proposals, proposal.id)
 
     assert {t: snap(repo.get_property_definition(t)) for t in targets} == before
     assert {r: snap(repo.get_relationship(r)) for r in rel_ids} == rels_before
-    assert proposals.get(proposal.id).status is ProposalStatus.REVERTED
+    assert proposals.get(proposal.id).status is ProposalStatus.REVERSED
 
 
 def test_decisions_export_reports_what_was_applied(parts):

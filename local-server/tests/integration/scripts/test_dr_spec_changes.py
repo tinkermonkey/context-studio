@@ -36,6 +36,7 @@ from tests.integration.scripts.test_dr_reflection_plan import (
     prop_by_dr_id,
     put_delivers_in_use,
 )
+from tests.utils.reverted_proposals import reverted_before_2078
 
 # The pinned-spec database fixtures, shared with the reflection-plan tests.
 spec_db = plan_tests.spec_db
@@ -449,7 +450,7 @@ def test_undecided_and_non_type_operations_are_skipped(parts):
 def test_a_reverted_proposal_is_refused(parts):
     _, repo, proposals = parts
     proposal = apply_all(proposals, propose(repo, proposals, create_new(repo)))
-    proposals.revert(proposal.id)
+    reverted_before_2078(proposals, proposal.id)
 
     with pytest.raises(ValueError, match="reverted"):
         spec_changes_for(proposals._get(proposal.id), repo)

@@ -1,0 +1,40 @@
+- sequence: 52
+  removedAt: 60
+  change:
+    type: update
+    elementId: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    layerName: motivation
+    before:
+      id: d25f8abc-9bfa-4675-9ef7-1c71d845edd4
+      path: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+      spec_node_id: motivation.requirement
+      type: requirement
+      layer_id: motivation
+      name: Landed Proposals Are Undone by a Reversal Proposal
+      description: "A landed proposal cannot be reverted in place; the Revert control offers 'Propose the reversal…', which explains why and creates a new proposal from the run's change events. Only one open reversal per proposal; the two proposals link each other (reverses / reversed_by) through #1624's proposal-link model."
+      attributes: &a1
+        requirementType: functional
+        priority: high
+        documentation: Owner decisions 2 and 4.
+      source_reference: &a2
+        provenance: manual
+        locations:
+          - file: local-server/domain/versioning/proposal_service.py
+            symbol: ProposalService.propose_reversal
+      metadata: &a3
+        created_at: 2026-11-19T16:59:05.121Z
+        updated_at: 2026-11-19T16:59:05.121Z
+        version: 1
+    after:
+      id: d25f8abc-9bfa-4675-9ef7-1c71d845edd4
+      path: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+      spec_node_id: motivation.requirement
+      type: requirement
+      layer_id: motivation
+      name: Proposals Are Undone by a Reversal Proposal
+      description: "No proposal is reverted in place (#2078): the Revert control proposes the reversal, a new proposal planned from the run's change events against the state as it is now. An unlanded original is marked reversed when its reversal is decided with a change applied; a landed one when the reversal lands. Either way its applied decisions are superseded in gold and its provenance passages dropped."
+      attributes: *a1
+      source_reference: *a2
+      metadata: *a3
+    timestamp: 2026-12-09T15:57:09.358Z
+#

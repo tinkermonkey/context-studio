@@ -19,6 +19,7 @@ from tests.integration.routes.test_approval_policy_routes import (  # noqa: E402
     ontology,
     session_factory,
 )
+from tests.utils.reverted_proposals import revert_over_api
 
 DESCRIPTION = "Under the roof. Dusty in summer."
 
@@ -91,8 +92,7 @@ def test_apply_keeps_a_change_made_since_and_stale_names_a_lost_anchor(client, o
     assert stored["fields"] == {"description": "Below the roof. Dusty in summer. Has a hatch."}
 
     # Reverting the applied edit restores the text it was applied to.
-    reverted = client.post(f"/api/proposals/{keeps.json()['id']}/revert")
-    assert reverted.status_code == 200, reverted.text
+    revert_over_api(client, keeps.json()["id"])
     assert ontology.get_individual(house["attic"]).description == (
         "Below the roof. Dusty in summer."
     )

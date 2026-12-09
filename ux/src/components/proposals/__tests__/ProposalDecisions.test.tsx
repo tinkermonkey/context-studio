@@ -1,8 +1,8 @@
 /**
  * Deciding on the proposal page (#1361): accept and reject from the inspector,
  * the probability threshold, checkbox selection with the bulk bar, Apply
- * anyway for stale operations, apply results, revert (and its 409) and the
- * decisions export.
+ * anyway for stale operations, apply results and the decisions export.
+ * Revert proposes the reversal: ProposalReversal.test.tsx.
  */
 import { describe, it, expect, beforeAll, beforeEach, afterEach, afterAll, vi } from "vitest";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
@@ -26,7 +26,6 @@ let applied: Record<string, unknown>[];
 let rejected: Record<string, unknown>[];
 /** Operation id -> the failure reason an apply records instead of applying it. */
 let failures: Record<string, string>;
-let revertResponse: () => Response;
 
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
 beforeEach(() => {
@@ -35,7 +34,6 @@ beforeEach(() => {
   applied = [];
   rejected = [];
   failures = {};
-  revertResponse = () => HttpResponse.json({ detail: "unset" }, { status: 500 });
   server.use(
     http.get("*/api/proposals/:id", () => HttpResponse.json(proposal)),
     http.post("*/api/proposals/:id/apply", async ({ request }) => {
@@ -62,7 +60,6 @@ beforeEach(() => {
       }
       return HttpResponse.json(proposal);
     }),
-    http.post("*/api/proposals/:id/revert", () => revertResponse()),
   );
 });
 afterEach(() => {
@@ -767,130 +764,6 @@ describe("accept all and the results", () => {
     await user.click(within(dialog).getByRole("button", { name: "Reject 3" }));
     await waitFor(() => expect(rejected).toHaveLength(1));
     expect(rejected[0]).toMatchObject({ reason_code: "keep_current" });
-  });
-});
-
-describe("revert", () => {
-  it("says what it undoes before reverting", async () => {
-    const user = userEvent.setup();
-    revertResponse = () => {
-      proposal.status = "reverted";
-      return HttpResponse.json({ events_reverted: 1, proposal });
-    };
-    renderPage();
-
-    await user.click(await screen.findByTestId("proposal-revert"));
-    expect(await screen.findByTestId("proposal-revert-message")).toHaveTextContent(
-      "Undoes the 1 operation this proposal applied, in one transaction: 1 created removed. The 3 operations still awaiting a decision are rejected.",
-    );
-    await user.click(
-      within(screen.getByRole("dialog")).getByRole("button", { name: "Revert proposal" }),
-    );
-
-    // Reverted: read-only.
-    await waitFor(() =>
-      expect(screen.getByTestId("proposal-status")).toHaveTextContent("reverted"),
-    );
-    expect(screen.queryByTestId("proposal-actions")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("review-bulk-select")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("operation-check-op-rename")).not.toBeInTheDocument();
-  });
-
-  it("shows the later edits a revert will overwrite before it reverts", async () => {
-    const user = userEvent.setup();
-    server.use(
-      http.get("*/api/proposals/:id/revert/preview", () =>
-        HttpResponse.json({
-          overwritten: [
-            {
-              entity_id: "cls-1",
-              entity_type: "class",
-              label: "Service",
-              field: "description",
-              applied_value: "Runs a task",
-              current_value: "Edited by hand",
-            },
-          ],
-        }),
-      ),
-    );
-    renderPage();
-
-    await user.click(await screen.findByTestId("proposal-revert"));
-
-    const preview = await screen.findByTestId("revert-preview");
-    expect(preview).toHaveAttribute("role", "group");
-    expect(preview).toHaveTextContent("Reverting overwrites 1 edit made since it was applied");
-    const row = within(preview).getByTestId("revert-preview-row-cls-1-description");
-    expect(row).toHaveClass("revert-preview__row");
-    expect(row).toHaveTextContent("Service description");
-    expect(row).toHaveTextContent("now Edited by hand");
-    expect(row).toHaveTextContent("applied as Runs a task");
-    // The revert is still the reviewer's call.
-    expect(
-      within(screen.getByRole("dialog")).getByRole("button", { name: "Revert proposal" }),
-    ).toBeEnabled();
-  });
-
-  it("says nothing was edited when the preview is empty, and when it can't be checked", async () => {
-    const user = userEvent.setup();
-    renderPage();
-    await user.click(await screen.findByTestId("proposal-revert"));
-    expect(await screen.findByTestId("revert-preview-none")).toHaveTextContent(
-      "No field this proposal updated has been edited since it was applied.",
-    );
-    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Cancel" }));
-
-    server.use(
-      http.get("*/api/proposals/:id/revert/preview", () =>
-        HttpResponse.json({ detail: "boom" }, { status: 500 }),
-      ),
-    );
-    await user.click(screen.getByTestId("proposal-revert"));
-    const warning = await screen.findByTestId("revert-preview-error");
-    expect(warning).toHaveAttribute("role", "alert");
-    expect(
-      within(screen.getByRole("dialog")).getByRole("button", { name: "Revert proposal" }),
-    ).toBeEnabled();
-  });
-
-  it("explains a refused (409) revert: nothing changed, what blocks it, what to do first", async () => {
-    const user = userEvent.setup();
-    revertResponse = () =>
-      HttpResponse.json(
-        {
-          detail: {
-            message:
-              "Batch run proposal-1 can't be reverted: 1 entities outside it depend on entities it created",
-            blocking: [{ kind: "individual", dependent_id: "ind-9", referenced_id: "prop-new" }],
-          },
-        },
-        { status: 409 },
-      );
-    renderPage();
-
-    await user.click(await screen.findByTestId("proposal-revert"));
-    await user.click(
-      within(await screen.findByRole("dialog")).getByRole("button", { name: "Revert proposal" }),
-    );
-
-    const conflict = await screen.findByTestId("revert-conflict");
-    expect(within(conflict).getByTestId("revert-conflict-message")).toHaveTextContent(
-      "Can't revert DR reflection plan: application layer. 1 entity made after it depends on what it created. Nothing was changed.",
-    );
-    const blockers = within(conflict).getByTestId("revert-conflict-blockers");
-    expect(within(blockers).getByRole("link", { name: "ind-9" })).toHaveAttribute(
-      "href",
-      "/app/data/individuals/ind-9",
-    );
-    expect(blockers).toHaveTextContent("individual ind-9");
-    expect(blockers).toHaveTextContent("service_uses_component prop-new");
-    expect(conflict).toHaveTextContent("Remove or retype those first");
-    // Still open: nothing was reverted.
-    expect(screen.getByTestId("proposal-status")).toHaveTextContent("open");
-
-    await user.click(within(conflict).getByTestId("revert-conflict-dismiss"));
-    expect(screen.queryByTestId("revert-conflict")).not.toBeInTheDocument();
   });
 });
 

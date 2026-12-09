@@ -32,6 +32,7 @@ from tests.integration.mcp.test_mcp_run_tools import LINKS, call
 from tests.integration.mcp.test_mcp_server import mcp_client
 from tests.integration.scripts import test_dr_reflection_plan as plan_tests
 from tests.integration.scripts.test_dr_reflection_plan import PLAN_FILE, apply_all, plan_for
+from tests.utils.reverted_proposals import reverted_before_2078
 
 # The pinned-spec database fixtures, shared with the reflection-plan tests.
 spec_db = plan_tests.spec_db
@@ -284,7 +285,7 @@ async def test_reverted_or_unknown_proposals_are_errors(parts):
     _, repo, proposals = parts
     proposal = import_reflection_plan(plan_for(14), proposals, repo)
     apply_all(proposals, proposal)
-    proposals.revert(proposal.id)
+    reverted_before_2078(proposals, proposal.id)
 
     async with mcp_client(workspace(parts), write_tools=tools(parts)) as client:
         for name in ("get_spec_changes", "get_decisions"):

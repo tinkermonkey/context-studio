@@ -41,6 +41,7 @@ from domain.versioning.proposals import OperationType as T
 from domain.versioning.revert_service import RevertService
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
+from tests.utils.reverted_proposals import revert
 
 
 @pytest.fixture()
@@ -157,7 +158,7 @@ def test_reverting_or_withdrawing_what_applied_reopens_its_claims(world):
     )
     proposals.apply(reverted.id, [reverted.operations[0].id])
     assert claims.get(one.id).state is ClaimState.RESOLVED
-    proposals.revert(reverted.id)
+    revert(proposals, reverted.id)
     assert claims.get(one.id).state is ClaimState.OPEN
     assert claims.get(one.id).resolved_by_operation_id is None
 

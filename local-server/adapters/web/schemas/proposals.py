@@ -1431,52 +1431,16 @@ class RevertBlocker(BaseModel):
 
 
 class ChangeProposalRevertConflictDetail(BaseModel):
-    """Why a proposal can't be reverted; nothing was changed."""
+    """Why what a proposal applied can't be undone; nothing was changed."""
 
     message: str
     blocking: list[RevertBlocker] = Field(default_factory=list)
 
 
 class ChangeProposalRevertConflictResponse(BaseModel):
-    """409 body of POST /api/proposals/{id}/revert."""
+    """409 body of withdrawing a proposal or reopening its operations."""
 
     detail: ChangeProposalRevertConflictDetail
-
-
-class ChangeProposalRevertResponse(BaseModel):
-    """What reverting a proposal undid, and the proposal afterwards."""
-
-    events_reverted: int
-    classes_deleted: int = 0
-    individuals_deleted: int = 0
-    relationships_deleted: int = 0
-    properties_deleted: int = 0
-    taxonomies_deleted: int = 0
-    concept_schemes_deleted: int = 0
-    entities_restored: int = 0
-    proposal: ChangeProposalResponse
-
-
-class RevertPreviewItem(BaseModel):
-    """A field edited after the proposal applied it, which an in-place revert would overwrite."""
-
-    entity_id: str
-    entity_type: str = Field(description="class, individual, relationship, ...")
-    label: str = Field(description="The entity's title or identifier, as it is now")
-    field: str
-    applied_value: Any = Field(
-        default=None, description="What the proposal's newest update set it to"
-    )
-    current_value: Any = Field(default=None, description="What it is now; the revert replaces it")
-
-
-class RevertPreviewResponse(BaseModel):
-    """The later edits an in-place revert of a proposal would overwrite."""
-
-    overwritten: list[RevertPreviewItem] = Field(
-        default_factory=list,
-        description="One per entity and field the proposal updated that was edited since the apply; empty when none was. Entities it created are not checked",
-    )
 
 
 class DrTripleFields(BaseModel):

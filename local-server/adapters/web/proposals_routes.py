@@ -1,11 +1,11 @@
 """
-FastAPI routes for change proposals: list, get, propose, apply, reject, revert,
+FastAPI routes for change proposals: list, get, propose, apply, reject, reverse,
 the decisions export for DR reflection plans, the proposal document both ways
 (`context-studio-proposal`, see `domain.versioning.proposal_document`), and each
 taxonomy's gold (every recorded decision).
 
 A proposal is a run: everything applied from it is tagged with its id, so
-reverting it undoes them. Each route is a thin adapter over ProposalService;
+its reversal, withdrawing it or reopening an operation can undo them. Each route is a thin adapter over ProposalService;
 service calls touch SQLite, so they run in the thread pool.
 """
 
@@ -42,14 +42,11 @@ from adapters.web.schemas.proposals import (
     ChangeProposalReopenRequest,
     ChangeProposalResponse,
     ChangeProposalRevertConflictResponse,
-    ChangeProposalRevertResponse,
     ChangeProposalValidationErrorResponse,
     ChangeProposalWithdrawRequest,
     DrDecisionResponse,
     GoldDecisionResponse,
     ProposedOperationRequest,
-    RevertPreviewItem,
-    RevertPreviewResponse,
     ReviewAnnotationRequest,
     ReviewWhyRequest,
     SplitIndividualRequest,
@@ -172,7 +169,9 @@ def _http_error(exc: Exception, unknown_ids_are_invalid: bool = False) -> HTTPEx
 @router.get("/proposals", response_model=ListResponse[ChangeProposalResponse])
 async def list_proposals(
     taxonomy_id: Optional[str] = Query(None, description="Only proposals about this taxonomy"),
-    status: Optional[ProposalStatus] = Query(None, description="open, done or reverted"),
+    status: Optional[ProposalStatus] = Query(
+        None, description="open, done, withdrawn, reversed or reverted (in place, before #2078)"
+    ),
     source: Optional[ProposalSource] = Query(None, description="Who or what proposed them"),
     landed: Optional[bool] = Query(
         None,
@@ -659,7 +658,7 @@ async def amend_proposal(
         409: {
             "description": (
                 "The proposal is not open, or what it applied can't be rolled back "
-                "(detail.blocking, as for revert)"
+                "(detail.message, and in detail.blocking the entities that depend on it)"
             )
         },
     },
@@ -1079,62 +1078,6 @@ async def reopen_operations(
 
 
 @router.post(
-    "/proposals/{proposal_id}/revert",
-    response_model=ChangeProposalRevertResponse,
-    responses={
-        **_NOT_FOUND,
-        409: {
-            "model": ChangeProposalRevertConflictResponse,
-            "description": (
-                "Refused, nothing changed: entities outside the proposal depend on ones "
-                "it created (detail.blocking lists them), or an event can't be undone "
-                "(blocking is empty)"
-            ),
-        },
-    },
-)
-async def revert_proposal(
-    proposal_id: str,
-    service: ProposalService = Depends(get_proposal_service),
-) -> ChangeProposalRevertResponse:
-    """
-    Undo everything applied from the proposal and mark it reverted.
-
-    Pending and failed operations are rejected, in the same transaction. A
-    refused revert is a 409 and changes nothing: entities made outside the
-    proposal depend on ones it created (detail.blocking names them), or an event
-    can't be undone. Any other error (including an aborted transaction) is a
-    logged 500; the revert's transaction is rolled back.
-    """
-
-    def run() -> ChangeProposalRevertResponse:
-        try:
-            result = service.revert(proposal_id)
-        except ChangeProposalStateError as exc:
-            # Landed on a mirrored taxonomy: no entity blocks it, the source does.
-            raise HTTPException(
-                status_code=status.HTTP_409_CONFLICT,
-                detail={"message": str(exc), "blocking": []},
-            ) from exc
-        return ChangeProposalRevertResponse(
-            events_reverted=result.events_reverted,
-            classes_deleted=result.classes_deleted,
-            individuals_deleted=result.individuals_deleted,
-            relationships_deleted=result.relationships_deleted,
-            properties_deleted=result.properties_deleted,
-            taxonomies_deleted=result.taxonomies_deleted,
-            concept_schemes_deleted=result.concept_schemes_deleted,
-            entities_restored=result.entities_restored,
-            proposal=proposal_response(service, service.get(proposal_id)),
-        )
-
-    try:
-        return await run_sync_in_executor(run)
-    except Exception as exc:
-        raise _http_error(exc) from exc
-
-
-@router.post(
     "/proposals/{proposal_id}/reversal",
     response_model=ChangeProposalResponse,
     status_code=status.HTTP_201_CREATED,
@@ -1142,8 +1085,9 @@ async def revert_proposal(
         **_NOT_FOUND,
         409: {
             "description": (
-                "It has not landed (revert it in place instead), is already reversed, has an "
-                "open reversal, has changes a proposal can't undo, or has nothing left to undo"
+                "It is still open (decide its pending operations first), is already reversed, "
+                "reverted or withdrawn, is itself a reversal, has an open reversal, has changes "
+                "a proposal can't undo, or has nothing left to undo"
             )
         },
     },
@@ -1153,56 +1097,20 @@ async def propose_reversal(
     service: ProposalService = Depends(get_proposal_service),
 ) -> ChangeProposalResponse:
     """
-    Propose the reversal of a landed proposal: a new proposal, built from its
-    run's change events, that undoes them (a create is deleted, an update set
-    back, a move moved back, a delete restored with the entity's old id).
+    Revert a decided proposal: propose its reversal, a new proposal built from
+    its run's change events against the state as it is now, that undoes them (a
+    create is deleted, an update set back, a move moved back, a delete restored
+    with the entity's old id). A proposal is never undone in place: later
+    proposals build on what it applied (#2078).
 
-    A landed proposal can't be reverted in place, because its client's source
-    would bring the change back. The reversal is decided like any proposal; the
-    approval policy never applies it. Once it lands, the original is reversed.
+    The reversal is decided like any proposal; the approval policy never
+    applies it. Once it is decided with a change applied, the original is
+    reversed; an original its client landed in its source is reversed once the
+    reversal lands too.
     """
 
     def run() -> ChangeProposalResponse:
         return proposal_response(service, service.propose_reversal(proposal_id))
-
-    try:
-        return await run_sync_in_executor(run)
-    except Exception as exc:
-        raise _http_error(exc) from exc
-
-
-@router.get(
-    "/proposals/{proposal_id}/revert/preview",
-    response_model=RevertPreviewResponse,
-    responses={**_NOT_FOUND},
-)
-async def preview_revert(
-    proposal_id: str,
-    service: ProposalService = Depends(get_proposal_service),
-) -> RevertPreviewResponse:
-    """
-    List the fields an in-place revert of the proposal would overwrite.
-
-    These are fields edited after the proposal applied them: their current value
-    differs from the one the proposal's newest update set. Read-only; empty when
-    no field it updated was edited since (or nothing was applied). Entities the
-    proposal created are not checked: the revert deletes them whole.
-    """
-
-    def run() -> RevertPreviewResponse:
-        return RevertPreviewResponse(
-            overwritten=[
-                RevertPreviewItem(
-                    entity_id=edit.entity_id,
-                    entity_type=edit.entity_type,
-                    label=edit.label,
-                    field=edit.field,
-                    applied_value=edit.applied_value,
-                    current_value=edit.current_value,
-                )
-                for edit in service.preview_revert(proposal_id)
-            ]
-        )
 
     try:
         return await run_sync_in_executor(run)

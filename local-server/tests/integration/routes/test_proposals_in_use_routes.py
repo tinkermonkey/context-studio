@@ -31,6 +31,7 @@ from domain.versioning.proposal_service import ProposalService
 from domain.versioning.revert_service import RevertService
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
+from tests.utils.reverted_proposals import revert_over_api
 
 
 @pytest.fixture()
@@ -221,9 +222,7 @@ class TestApply:
         assert ontology._repository.get_property_definition(graph["blocked"]) is None
         assert ontology._repository.get_relationship(graph["first"]) is None
 
-        reverted = client.post(f"/api/proposals/{proposal['id']}/revert")
-        assert reverted.status_code == 200, reverted.text
-        assert reverted.json()["properties_deleted"] == 0
+        revert_over_api(client, proposal["id"])
         restored = ontology._repository.get_property_definition(graph["blocked"])
         assert restored is not None
         assert _ends(ontology, graph["blocked"]) == graph["ends"]
@@ -259,8 +258,7 @@ class TestApply:
         assert retargeted.range_class_id == process_id
         assert _ends(ontology, graph["blocked"]) == set()
 
-        reverted = client.post(f"/api/proposals/{proposal['id']}/revert")
-        assert reverted.status_code == 200, reverted.text
+        revert_over_api(client, proposal["id"])
         restored = ontology._repository.get_property_definition(graph["blocked"])
         assert restored.range_class_id == process.range_class_id == graph["function"]
         assert _ends(ontology, graph["blocked"]) == graph["ends"]
@@ -284,8 +282,7 @@ class TestApply:
         assert _ends(ontology, serves) == graph["ends"]
         assert ontology._repository.get_property_definition(graph["blocked"]) is None
 
-        reverted = client.post(f"/api/proposals/{proposal['id']}/revert")
-        assert reverted.status_code == 200, reverted.text
+        revert_over_api(client, proposal["id"])
         assert _ends(ontology, graph["blocked"]) == graph["ends"]
         assert _ends(ontology, serves) == set()
 
@@ -320,8 +317,7 @@ class TestApply:
         assert _ends(ontology, triggered_by) == swapped
         assert ontology._repository.get_property_definition(graph["blocked"]) is None
 
-        reverted = client.post(f"/api/proposals/{proposal['id']}/revert")
-        assert reverted.status_code == 200, reverted.text
+        revert_over_api(client, proposal["id"])
         assert _ends(ontology, graph["blocked"]) == graph["ends"]
         assert {
             r.id for r in ontology.list_relationships(property_id=graph["blocked"], limit=None)

@@ -3329,39 +3329,16 @@
     source_provenance: inferred
     confidence: high
     basis: shared source file
-- source: api.operation.preview-revert
-  target: api.responses.preview-revert-responses
-  predicate: composes
-  layer: api
-  category: structural
-- source: api.operation.preview-revert
-  target: product.feature.proposal-queue-and-detail
-  predicate: exposes
-  layer: api
-  targetLayer: product
-  category: structural
-- source: api.operation.preview-revert
-  target: application.applicationfunction.revert-preview
-  predicate: realizes
-  layer: api
-  targetLayer: application
-  category: structural
-- source: api.operation.preview-revert
-  target: application.applicationservice.revert-service
-  predicate: references
-  layer: api
-  targetLayer: application
-  category: structural
-- source: api.operation.preview-revert
-  target: motivation.requirement.in-place-revert-warns-of-overwritten-edits
-  predicate: satisfies
-  layer: api
-  targetLayer: motivation
-  category: structural
 - source: api.operation.propose-reversal
   target: api.responses.propose-reversal-responses
   predicate: composes
   layer: api
+  category: structural
+- source: api.operation.propose-reversal
+  target: product.feature.proposal-queue-and-detail
+  predicate: exposes
+  layer: api
+  targetLayer: product
   category: structural
 - source: api.operation.propose-reversal
   target: product.feature.reversal-proposals
@@ -3382,7 +3359,7 @@
   targetLayer: application
   category: structural
 - source: api.operation.propose-reversal
-  target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   predicate: satisfies
   layer: api
   targetLayer: motivation
@@ -3654,29 +3631,6 @@
   predicate: references
   layer: api
   targetLayer: application
-  category: structural
-- source: api.operation.revert-proposal
-  target: api.responses.revert-proposal-responses
-  predicate: composes
-  layer: api
-  category: structural
-- source: api.operation.revert-proposal
-  target: product.feature.proposal-queue-and-detail
-  predicate: exposes
-  layer: api
-  targetLayer: product
-  category: structural
-- source: api.operation.revert-proposal
-  target: application.applicationservice.revert-service
-  predicate: references
-  layer: api
-  targetLayer: application
-  category: structural
-- source: api.operation.revert-proposal
-  target: motivation.requirement.every-applied-proposal-is-revertible
-  predicate: satisfies
-  layer: api
-  targetLayer: motivation
   category: structural
 - source: api.operation.run-grounding-workflow
   target: api.responses.run-grounding-workflow-responses
@@ -4779,11 +4733,6 @@
   predicate: composes
   layer: api
   category: structural
-- source: api.responses.preview-revert-responses
-  target: api.response.revert-preview-response
-  predicate: composes
-  layer: api
-  category: structural
 - source: api.responses.propose-reversal-responses
   target: api.response.change-proposal-response
   predicate: composes
@@ -4836,11 +4785,6 @@
   category: structural
 - source: api.responses.revert-pipeline-run-responses
   target: api.response.revert-run-response
-  predicate: composes
-  layer: api
-  category: structural
-- source: api.responses.revert-proposal-responses
-  target: api.response.change-proposal-revert-response
   predicate: composes
   layer: api
   category: structural
@@ -7335,42 +7279,13 @@
   layer: application
   category: structural
 - source: application.applicationfunction.reversal-planning
-  target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   predicate: satisfies
   layer: application
   targetLayer: motivation
   category: structural
 - source: application.applicationfunction.reversal-planning
   target: motivation.requirement.reversal-restores-deleted-entities-with-their-ids
-  predicate: satisfies
-  layer: application
-  targetLayer: motivation
-  category: structural
-- source: application.applicationfunction.revert-preview
-  target: data-model.objectschema.change-event-entity
-  predicate: accesses
-  layer: application
-  targetLayer: data-model
-  category: structural
-- source: application.applicationfunction.revert-preview
-  target: data-model.objectschema.revert-preview-result
-  predicate: accesses
-  layer: application
-  targetLayer: data-model
-  category: structural
-- source: application.applicationfunction.revert-preview
-  target: data-store.collection.change-events
-  predicate: accesses
-  layer: application
-  targetLayer: data-store
-  category: structural
-- source: application.applicationfunction.revert-preview
-  target: application.applicationservice.revert-service
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationfunction.revert-preview
-  target: motivation.requirement.in-place-revert-warns-of-overwritten-edits
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -7998,11 +7913,6 @@
   category: structural
 - source: application.applicationservice.change-repository
   target: application.applicationfunction.reversal-planning
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.change-repository
-  target: application.applicationfunction.revert-preview
   predicate: serves
   layer: application
   category: structural
@@ -8860,11 +8770,6 @@
   layer: application
   category: structural
 - source: application.applicationservice.ontology-repository
-  target: application.applicationfunction.revert-preview
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.ontology-repository
   target: application.applicationfunction.schema-connection-refinement-apply
   predicate: serves
   layer: application
@@ -9293,12 +9198,6 @@
   targetLayer: motivation
   category: structural
 - source: application.applicationservice.proposal-service
-  target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
-  predicate: satisfies
-  layer: application
-  targetLayer: motivation
-  category: structural
-- source: application.applicationservice.proposal-service
   target: motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client
   predicate: satisfies
   layer: application
@@ -9318,6 +9217,12 @@
   category: structural
 - source: application.applicationservice.proposal-service
   target: motivation.requirement.predicates-carry-inverse-and-owl-characteristics
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -9472,12 +9377,6 @@
   category: structural
 - source: application.applicationservice.revert-service
   target: motivation.requirement.every-applied-proposal-is-revertible
-  predicate: satisfies
-  layer: application
-  targetLayer: motivation
-  category: structural
-- source: application.applicationservice.revert-service
-  target: motivation.requirement.in-place-revert-warns-of-overwritten-edits
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -10197,7 +10096,7 @@
   targetLayer: motivation
   category: structural
 - source: business.businessservice.proposal-adjudication-service
-  target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   predicate: satisfies
   layer: business
   targetLayer: motivation
@@ -10951,12 +10850,6 @@
     source_provenance: inferred
     confidence: high
     basis: naming convention
-- source: data-model.objectschema.revert-preview-result
-  target: api.response.revert-preview-response
-  predicate: maps-to
-  layer: data-model
-  targetLayer: api
-  category: structural
 - source: data-model.objectschema.rule-effect
   target: api.response.change-proposal-response
   predicate: maps-to
@@ -11418,7 +11311,7 @@
   targetLayer: motivation
   category: structural
 - source: data-store.collection.proposals-table
-  target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   predicate: satisfies
   layer: data-store
   targetLayer: motivation
@@ -11985,12 +11878,7 @@
   layer: motivation
   category: structural
 - source: motivation.principle.reliability-and-simplicity-first-in-review
-  target: motivation.requirement.in-place-revert-warns-of-overwritten-edits
-  predicate: influence
-  layer: motivation
-  category: structural
-- source: motivation.principle.reliability-and-simplicity-first-in-review
-  target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   predicate: influence
   layer: motivation
   category: structural
@@ -12155,12 +12043,7 @@
   layer: motivation
   category: structural
 - source: motivation.requirement.every-applied-proposal-is-revertible
-  target: motivation.requirement.in-place-revert-warns-of-overwritten-edits
-  predicate: aggregates
-  layer: motivation
-  category: structural
-- source: motivation.requirement.every-applied-proposal-is-revertible
-  target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   predicate: aggregates
   layer: motivation
   category: structural
@@ -12189,38 +12072,8 @@
   predicate: realizes
   layer: motivation
   category: structural
-- source: motivation.requirement.in-place-revert-warns-of-overwritten-edits
-  target: motivation.goal.one-review-surface
-  predicate: realizes
-  layer: motivation
-  category: structural
 - source: motivation.requirement.individuals-belong-to-one-dataset
   target: motivation.goal.trustworthy-extraction-into-datasets
-  predicate: realizes
-  layer: motivation
-  category: structural
-- source: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
-  target: motivation.requirement.reversal-is-decided-like-any-proposal
-  predicate: aggregates
-  layer: motivation
-  category: structural
-- source: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
-  target: motivation.requirement.reversal-restores-deleted-entities-with-their-ids
-  predicate: aggregates
-  layer: motivation
-  category: structural
-- source: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
-  target: motivation.requirement.reversed-proposal-status
-  predicate: aggregates
-  layer: motivation
-  category: structural
-- source: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
-  target: motivation.goal.one-review-surface
-  predicate: realizes
-  layer: motivation
-  category: structural
-- source: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
-  target: motivation.principle.agents-propose-and-people-decide
   predicate: realizes
   layer: motivation
   category: structural
@@ -12276,6 +12129,31 @@
   category: structural
 - source: motivation.requirement.predicates-carry-inverse-and-owl-characteristics
   target: motivation.goal.ontology-workbench-for-client-projects
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  target: motivation.requirement.reversal-is-decided-like-any-proposal
+  predicate: aggregates
+  layer: motivation
+  category: structural
+- source: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  target: motivation.requirement.reversal-restores-deleted-entities-with-their-ids
+  predicate: aggregates
+  layer: motivation
+  category: structural
+- source: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  target: motivation.requirement.reversed-proposal-status
+  predicate: aggregates
+  layer: motivation
+  category: structural
+- source: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  target: motivation.goal.one-review-surface
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  target: motivation.principle.agents-propose-and-people-decide
   predicate: realizes
   layer: motivation
   category: structural
@@ -13394,12 +13272,6 @@
   targetLayer: motivation
   category: structural
 - source: product.feature.proposal-queue-and-detail
-  target: motivation.requirement.in-place-revert-warns-of-overwritten-edits
-  predicate: satisfies
-  layer: product
-  targetLayer: motivation
-  category: structural
-- source: product.feature.proposal-queue-and-detail
   target: motivation.requirement.proposals-link-to-each-other-through-one-link-model
   predicate: satisfies
   layer: product
@@ -13550,7 +13422,7 @@
   layer: product
   category: structural
 - source: product.feature.reversal-proposals
-  target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   predicate: satisfies
   layer: product
   targetLayer: motivation
@@ -14017,7 +13889,7 @@
   targetLayer: motivation
   category: structural
 - source: product.softwarecapability.proposal-review-and-apply
-  target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   predicate: satisfies
   layer: product
   targetLayer: motivation
@@ -15733,7 +15605,7 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.a-second-open-reversal-is-refused
-  target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   predicate: satisfies
   layer: testing
   targetLayer: motivation
@@ -16045,7 +15917,7 @@
   targetLayer: api
   category: structural
 - source: testing.testcasesketch.landed-proposal-offers-the-reversal
-  target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   predicate: satisfies
   layer: testing
   targetLayer: motivation
@@ -16172,24 +16044,6 @@
   category: structural
 - source: testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id
   target: application.applicationfunction.reversal-planning
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.revert-preview-lists-a-later-edit
-  target: motivation.requirement.in-place-revert-warns-of-overwritten-edits
-  predicate: satisfies
-  layer: testing
-  targetLayer: motivation
-  category: structural
-- source: testing.testcasesketch.revert-preview-lists-a-later-edit
-  target: api.operation.preview-revert
-  predicate: tests
-  layer: testing
-  targetLayer: api
-  category: structural
-- source: testing.testcasesketch.revert-preview-lists-a-later-edit
-  target: application.applicationfunction.revert-preview
   predicate: tests
   layer: testing
   targetLayer: application
@@ -16467,11 +16321,6 @@
   category: structural
 - source: testing.testcoveragemodel.context-studio-backend-test-coverage-model
   target: testing.testcoveragetarget.reject-reason-codes
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragemodel.context-studio-backend-test-coverage-model
-  target: testing.testcoveragetarget.revert-preview
   predicate: composes
   layer: testing
   category: structural
@@ -17171,29 +17020,6 @@
   layer: testing
   targetLayer: ux
   category: structural
-- source: testing.testcoveragetarget.revert-and-reversal-ui
-  target: ux.view.revert-proposal-dialog
-  predicate: covers
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcoveragetarget.revert-preview
-  target: testing.testcasesketch.revert-preview-lists-a-later-edit
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.testcoveragetarget.revert-preview
-  target: api.operation.preview-revert
-  predicate: covers
-  layer: testing
-  targetLayer: api
-  category: structural
-- source: testing.testcoveragetarget.revert-preview
-  target: application.applicationservice.revert-service
-  predicate: covers
-  layer: testing
-  targetLayer: application
-  category: structural
 - source: testing.testcoveragetarget.route-integration-tests
   target: testing.coveragerequirement.route-integration-test-coverage
   predicate: composes
@@ -17423,24 +17249,13 @@
   layer: ux
   category: structural
 - source: ux.actioncomponent.revert-control
-  target: ux.view.revert-proposal-dialog
-  predicate: navigates-to
-  layer: ux
-  category: structural
-- source: ux.actioncomponent.revert-control
-  target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   predicate: satisfies
   layer: ux
   targetLayer: motivation
   category: structural
 - source: ux.actioncomponent.revert-control
   target: api.operation.propose-reversal
-  predicate: triggers
-  layer: ux
-  targetLayer: api
-  category: structural
-- source: ux.actioncomponent.revert-control
-  target: api.operation.revert-proposal
   predicate: triggers
   layer: ux
   targetLayer: api
@@ -18310,18 +18125,6 @@
   category: structural
 - source: ux.dataconfig.use-reorder-individual-classes
   target: api.response.individual-response
-  predicate: maps-to
-  layer: ux
-  targetLayer: api
-  category: structural
-- source: ux.dataconfig.use-revert-change-proposal
-  target: api.response.change-proposal-revert-response
-  predicate: maps-to
-  layer: ux
-  targetLayer: api
-  category: structural
-- source: ux.dataconfig.use-revert-preview
-  target: api.response.revert-preview-response
   predicate: maps-to
   layer: ux
   targetLayer: api
@@ -20892,6 +20695,11 @@
   layer: ux
   category: structural
 - source: ux.view.proposal-detail-view
+  target: ux.dataconfig.use-propose-reversal
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.view.proposal-detail-view
   target: ux.dataconfig.use-propose-review-why
   predicate: binds-to
   layer: ux
@@ -20908,11 +20716,6 @@
   category: structural
 - source: ux.view.proposal-detail-view
   target: ux.dataconfig.use-reopen-proposal-operations
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.view.proposal-detail-view
-  target: ux.dataconfig.use-revert-change-proposal
   predicate: binds-to
   layer: ux
   category: structural
@@ -21320,7 +21123,7 @@
   targetLayer: product
   category: structural
 - source: ux.view.propose-reversal-dialog
-  target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   predicate: satisfies
   layer: ux
   targetLayer: motivation
@@ -21458,34 +21261,6 @@
   predicate: realizes
   layer: ux
   targetLayer: product
-  category: structural
-- source: ux.view.revert-proposal-dialog
-  target: ux.dataconfig.use-revert-change-proposal
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.view.revert-proposal-dialog
-  target: ux.dataconfig.use-revert-preview
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.view.revert-proposal-dialog
-  target: product.feature.proposal-queue-and-detail
-  predicate: realizes
-  layer: ux
-  targetLayer: product
-  category: structural
-- source: ux.view.revert-proposal-dialog
-  target: motivation.requirement.in-place-revert-warns-of-overwritten-edits
-  predicate: satisfies
-  layer: ux
-  targetLayer: motivation
-  category: structural
-- source: ux.view.revert-proposal-dialog
-  target: business.businessrole.reviewer
-  predicate: serves
-  layer: ux
-  targetLayer: business
   category: structural
 - source: ux.view.review-value-view
   target: ux.dataconfig.use-review-value

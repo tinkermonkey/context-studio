@@ -1,10 +1,8 @@
 /**
- * Reverting a proposal, by its landing state (#1668): in place while unlanded,
- * by a reversal proposal once landed. A reversal and the proposal it undoes
- * link each other (`reverses` / `reversed_by`, #1667).
+ * Reverting a proposal proposes its reversal (#1668, #2078). A reversal and the
+ * proposal it undoes link each other (`reverses` / `reversed_by`, #1667).
  */
 import type { ChangeProposal } from "@/api/services/proposals";
-import { takesDecisions } from "./decisionModel";
 import type { ChipVariant } from "./proposalModel";
 
 export type ProposalLinkInfo = NonNullable<ChangeProposal["links"]>[number];
@@ -21,8 +19,8 @@ function rejectedReversal(link: ProposalLinkInfo): boolean {
 
 /**
  * Its reversal still under way: open, or decided with changes applied but not
- * yet landed (only landing it marks this proposal reversed). One whose changes
- * were all rejected is over: a new reversal can be proposed.
+ * yet landed (a landed proposal is reversed only once its reversal lands).
+ * One whose changes were all rejected is over: a new reversal can be proposed.
  */
 export function pendingReversal(proposal: ChangeProposal): ProposalLinkInfo | undefined {
   if (proposal.status === "reversed") return undefined;
@@ -34,17 +32,14 @@ export function pendingReversal(proposal: ChangeProposal): ProposalLinkInfo | un
 }
 
 /**
- * What the header's revert control offers: the in-place revert while the
- * proposal is unlanded (a reversal too), the reversal proposal once landed, or
- * nothing (nothing applied, no more decisions, a reversal under way, or a
- * landed reversal: its changes are proposed again instead, never reversed).
+ * Whether the header's revert control offers to revert the proposal (#2078),
+ * which always proposes its reversal: only a decided proposal that applied a
+ * change, isn't itself a reversal and has no reversal under way.
  */
-export function revertOffer(proposal: ChangeProposal): "revert" | "reversal" | undefined {
-  if (!takesDecisions(proposal)) return undefined;
-  if (!proposal.operations.some((o) => o.status === "applied")) return undefined;
-  if (!proposal.landed) return "revert";
-  if (reversalOf(proposal) || pendingReversal(proposal)) return undefined;
-  return "reversal";
+export function canRevert(proposal: ChangeProposal): boolean {
+  if (proposal.status !== "done") return false;
+  if (!proposal.operations.some((o) => o.status === "applied")) return false;
+  return !reversalOf(proposal) && !pendingReversal(proposal);
 }
 
 export interface ReversalChip {

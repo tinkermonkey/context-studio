@@ -7310,10 +7310,10 @@
                   "type": "null"
                 }
               ],
-              "description": "open, done or reverted",
+              "description": "open, done, withdrawn, reversed or reverted (in place, before #2078)",
               "title": "Status"
             },
-            "description": "open, done or reverted"
+            "description": "open, done, withdrawn, reversed or reverted (in place, before #2078)"
           },
           {
             "name": "source",
@@ -7955,7 +7955,7 @@
             "description": "Change proposal not found"
           },
           "409": {
-            "description": "The proposal is not open, or what it applied can't be rolled back (detail.blocking, as for revert)"
+            "description": "The proposal is not open, or what it applied can't be rolled back (detail.message, and in detail.blocking the entities that depend on it)"
           },
           "422": {
             "description": "Validation Error",
@@ -8300,69 +8300,13 @@
         }
       }
     },
-    "/api/proposals/{proposal_id}/revert": {
-      "post": {
-        "tags": [
-          "proposals"
-        ],
-        "summary": "Revert Proposal",
-        "description": "Undo everything applied from the proposal and mark it reverted.\n\nPending and failed operations are rejected, in the same transaction. A\nrefused revert is a 409 and changes nothing: entities made outside the\nproposal depend on ones it created (detail.blocking names them), or an event\ncan't be undone. Any other error (including an aborted transaction) is a\nlogged 500; the revert's transaction is rolled back.",
-        "operationId": "revert_proposal_api_proposals__proposal_id__revert_post",
-        "parameters": [
-          {
-            "name": "proposal_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Proposal Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChangeProposalRevertResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Change proposal not found"
-          },
-          "409": {
-            "description": "Refused, nothing changed: entities outside the proposal depend on ones it created (detail.blocking lists them), or an event can't be undone (blocking is empty)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChangeProposalRevertConflictResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/proposals/{proposal_id}/reversal": {
       "post": {
         "tags": [
           "proposals"
         ],
         "summary": "Propose Reversal",
-        "description": "Propose the reversal of a landed proposal: a new proposal, built from its\nrun's change events, that undoes them (a create is deleted, an update set\nback, a move moved back, a delete restored with the entity's old id).\n\nA landed proposal can't be reverted in place, because its client's source\nwould bring the change back. The reversal is decided like any proposal; the\napproval policy never applies it. Once it lands, the original is reversed.",
+        "description": "Revert a decided proposal: propose its reversal, a new proposal built from\nits run's change events against the state as it is now, that undoes them (a\ncreate is deleted, an update set back, a move moved back, a delete restored\nwith the entity's old id). A proposal is never undone in place: later\nproposals build on what it applied (#2078).\n\nThe reversal is decided like any proposal; the approval policy never\napplies it. Once it is decided with a change applied, the original is\nreversed; an original its client landed in its source is reversed once the\nreversal lands too.",
         "operationId": "propose_reversal_api_proposals__proposal_id__reversal_post",
         "parameters": [
           {
@@ -8390,53 +8334,7 @@
             "description": "Change proposal not found"
           },
           "409": {
-            "description": "It has not landed (revert it in place instead), is already reversed, has an open reversal, has changes a proposal can't undo, or has nothing left to undo"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/proposals/{proposal_id}/revert/preview": {
-      "get": {
-        "tags": [
-          "proposals"
-        ],
-        "summary": "Preview Revert",
-        "description": "List the fields an in-place revert of the proposal would overwrite.\n\nThese are fields edited after the proposal applied them: their current value\ndiffers from the one the proposal's newest update set. Read-only; empty when\nno field it updated was edited since (or nothing was applied). Entities the\nproposal created are not checked: the revert deletes them whole.",
-        "operationId": "preview_revert_api_proposals__proposal_id__revert_preview_get",
-        "parameters": [
-          {
-            "name": "proposal_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Proposal Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RevertPreviewResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Change proposal not found"
+            "description": "It is still open (decide its pending operations first), is already reversed, reverted or withdrawn, is itself a reversal, has an open reversal, has changes a proposal can't undo, or has nothing left to undo"
           },
           "422": {
             "description": "Validation Error",
@@ -13871,7 +13769,7 @@
           "message"
         ],
         "title": "ChangeProposalRevertConflictDetail",
-        "description": "Why a proposal can't be reverted; nothing was changed."
+        "description": "Why what a proposal applied can't be undone; nothing was changed."
       },
       "ChangeProposalRevertConflictResponse": {
         "properties": {
@@ -13884,60 +13782,7 @@
           "detail"
         ],
         "title": "ChangeProposalRevertConflictResponse",
-        "description": "409 body of POST /api/proposals/{id}/revert."
-      },
-      "ChangeProposalRevertResponse": {
-        "properties": {
-          "events_reverted": {
-            "type": "integer",
-            "title": "Events Reverted"
-          },
-          "classes_deleted": {
-            "type": "integer",
-            "title": "Classes Deleted",
-            "default": 0
-          },
-          "individuals_deleted": {
-            "type": "integer",
-            "title": "Individuals Deleted",
-            "default": 0
-          },
-          "relationships_deleted": {
-            "type": "integer",
-            "title": "Relationships Deleted",
-            "default": 0
-          },
-          "properties_deleted": {
-            "type": "integer",
-            "title": "Properties Deleted",
-            "default": 0
-          },
-          "taxonomies_deleted": {
-            "type": "integer",
-            "title": "Taxonomies Deleted",
-            "default": 0
-          },
-          "concept_schemes_deleted": {
-            "type": "integer",
-            "title": "Concept Schemes Deleted",
-            "default": 0
-          },
-          "entities_restored": {
-            "type": "integer",
-            "title": "Entities Restored",
-            "default": 0
-          },
-          "proposal": {
-            "$ref": "#/components/schemas/ChangeProposalResponse"
-          }
-        },
-        "type": "object",
-        "required": [
-          "events_reverted",
-          "proposal"
-        ],
-        "title": "ChangeProposalRevertResponse",
-        "description": "What reverting a proposal undid, and the proposal afterwards."
+        "description": "409 body of withdrawing a proposal or reopening its operations."
       },
       "ChangeProposalValidationDetail": {
         "properties": {
@@ -25372,60 +25217,6 @@
         ],
         "title": "RevertBlocker",
         "description": "An entity outside the proposal that depends on one the proposal created."
-      },
-      "RevertPreviewItem": {
-        "properties": {
-          "entity_id": {
-            "type": "string",
-            "title": "Entity Id"
-          },
-          "entity_type": {
-            "type": "string",
-            "title": "Entity Type",
-            "description": "class, individual, relationship, ..."
-          },
-          "label": {
-            "type": "string",
-            "title": "Label",
-            "description": "The entity's title or identifier, as it is now"
-          },
-          "field": {
-            "type": "string",
-            "title": "Field"
-          },
-          "applied_value": {
-            "title": "Applied Value",
-            "description": "What the proposal's newest update set it to"
-          },
-          "current_value": {
-            "title": "Current Value",
-            "description": "What it is now; the revert replaces it"
-          }
-        },
-        "type": "object",
-        "required": [
-          "entity_id",
-          "entity_type",
-          "label",
-          "field"
-        ],
-        "title": "RevertPreviewItem",
-        "description": "A field edited after the proposal applied it, which an in-place revert would overwrite."
-      },
-      "RevertPreviewResponse": {
-        "properties": {
-          "overwritten": {
-            "items": {
-              "$ref": "#/components/schemas/RevertPreviewItem"
-            },
-            "type": "array",
-            "title": "Overwritten",
-            "description": "One per entity and field the proposal updated that was edited since the apply; empty when none was. Entities it created are not checked"
-          }
-        },
-        "type": "object",
-        "title": "RevertPreviewResponse",
-        "description": "The later edits an in-place revert of a proposal would overwrite."
       },
       "RevertRunResponse": {
         "properties": {

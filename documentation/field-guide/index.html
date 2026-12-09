@@ -692,7 +692,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
         <div class="trow"><span class="tkind">source</span><div class="tbody">Ongaro and Ousterhout, <i>In search of an understandable consensus algorithm</i> (2014)<span>Pasted as text under Data › Sources, then extracted into <code class="inline">papers</code> with <b>Also suggest schema changes</b> ticked.</span></div><a class="tarea" href="#sources">Sources</a></div>
         <div class="trow hl"><span class="tkind">proposal</span><div class="tbody">3 individuals and 1 new relationship type<span>The individuals <code class="inline">Raft Leader</code>, <code class="inline">Raft Follower</code> and <code class="inline">Raft Candidate</code>, each typed as Raft and each quoting its passage: "each in one of three states: leader, follower, or candidate". A separate schema proposal adds the relationship type <code class="inline">equivalent to</code>, because the paper says Raft "produces a result equivalent to Multi-Paxos" and the schema has no way to say that.</span></div><a class="tarea" href="#proposals">Proposals</a></div>
         <div class="trow"><span class="tkind">review</span><div class="tbody">Accept the clear ones, decide the rest<span>The three roles clear the mechanical tier. Whether the schema needs <code class="inline">equivalent to</code> is a judgment call: accept it, edit it, or reject it with a reason. Either way the decision is stored as gold.</span></div><a class="tarea" href="#proposals">Proposals</a></div>
-        <div class="trow"><span class="tkind">applied</span><div class="tbody">Individuals with their citations<span>Each role's page shows the passage and the paper it came from. The whole proposal can be reverted in one step.</span></div><a class="tarea" href="#data">Data</a></div>
+        <div class="trow"><span class="tkind">applied</span><div class="tbody">Individuals with their citations<span>Each role's page shows the passage and the paper it came from. Reverting the proposal proposes its reversal, reviewed like any other.</span></div><a class="tarea" href="#data">Data</a></div>
         <div class="trow"><span class="tkind">agent context</span><div class="tbody"><code>search_entities</code> · <code>get_neighbors</code> · <code>find_path</code><span>Claude Code, or the chat assistant, now answers questions about Raft from your model, with links back to each page.</span></div><a class="tarea" href="#agents">Agents</a></div>
       </div>
     </div>
@@ -820,7 +820,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
     <div class="values">
       <div class="value"><h3><i data-icon="shield"></i>Nothing changes unreviewed</h3><p>Agent and pipeline writes are proposals. An approval policy can auto-apply routine changes; breaking changes, new taxonomies and vision edits always wait for a person.</p></div>
       <div class="value"><h3><i data-icon="quote"></i>Facts cite their source</h3><p>Extracted individuals keep the page and quote they came from. The citation stays even if the source is removed later.</p></div>
-      <div class="value"><h3><i data-icon="history"></i>Everything is reversible</h3><p>Every write is a change event. Revert a whole proposal in one transaction, with conflicts explained.</p></div>
+      <div class="value"><h3><i data-icon="history"></i>Everything is reversible</h3><p>Every write is a change event. Reverting a proposal proposes its reversal on top of the latest state, so later work that builds on it is never undone behind anyone's back.</p></div>
       <div class="value"><h3><i data-icon="target"></i>Decisions become data</h3><p>Each accept, reject and claim verdict is stored as gold, a benchmark for the pipelines and decision models that made the suggestion.</p></div>
       <div class="value"><h3><i data-icon="bot"></i>Grounded agents</h3><p>Agents read the same model you curate: semantic search, neighbors, paths, the taxonomy's vision and full bundles.</p></div>
       <div class="value"><h3><i data-icon="lock"></i>Local by default</h3><p>SQLite files on your machine. The MCP server only listens on loopback and needs a bearer token.</p></div>
@@ -1305,7 +1305,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
         <span class="link"></span>
         <div class="step">Landed<small>client records commit</small></div>
       </div>
-      <p class="small muted">Any applied proposal can be reverted in one transaction. Conflicts with later changes are explained before anything is undone.</p>
+      <p class="small muted">Reverting a decided proposal proposes its reversal: a new proposal that undoes its changes against the state as it is now, decided like any other. An open proposal is withdrawn instead.</p>
     </div>
   </div>
 
@@ -1321,7 +1321,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
       <div class="case"><span class="who">Extraction</span><h3>Accept what a document says</h3><p>Read the quoted passage beside each candidate individual; accept the clear ones in bulk and decide the rest.</p></div>
       <div class="case"><span class="who">Client plans</span><h3>Adjudicate a DR reflection plan</h3><p>DR submits a plan as one proposal. Edit a triple before accepting, or replace it. The decision goes back to DR.</p></div>
       <div class="case"><span class="who">Safe deletes</span><h3>Remove a relationship type still in use</h3><p>The in-use resolver moves its relationships to another type, deletes them too, or keeps the type.</p></div>
-      <div class="case"><span class="who">Recovery</span><h3>Undo a bad change</h3><p>Revert the whole proposal. Failed rows from an apply can be applied again after a fix.</p></div>
+      <div class="case"><span class="who">Recovery</span><h3>Undo a bad change</h3><p>Revert the proposal: its reversal is proposed for review. Failed rows from an apply can be applied again after a fix.</p></div>
     </div>
   </section>
 
@@ -1336,7 +1336,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
             <li><span class="k">2</span><div><span class="where">Proposal › Needs decision</span>Group by scope or op. Set the threshold for mechanical changes.</div></li>
             <li><span class="k">3</span><div><span class="where">Operation inspector</span>Read the diff and evidence. Accept, reject with a reason, or edit then accept.</div></li>
             <li><span class="k">4</span><div><span class="where">Apply</span>See the outcome per row. Use <b>Apply again</b> for failures.</div></li>
-            <li><span class="k">5</span><div><span class="where">Revert proposal</span>Undo everything it applied, if needed.</div></li>
+            <li><span class="k">5</span><div><span class="where">Revert proposal</span>Propose the reversal of what it applied, if needed.</div></li>
           </ol>
         </div>
       </div>

@@ -258,21 +258,8 @@ export function useProposeReviewWhy() {
   });
 }
 
-export function useRevertChangeProposal() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (id: string) => proposalsService.revertProposal(id),
-    // The page explains a refused (409) revert itself.
-    meta: { skipGlobalErrorToast: true },
-    onSuccess: (result) => {
-      queryClient.setQueryData(QUERY_KEYS.changeProposal(result.proposal.id), result.proposal);
-      invalidateOntology(queryClient);
-    },
-  });
-}
-
 /**
- * Propose the reversal of a landed proposal (#1667). It makes a proposal and
+ * Revert a proposal by proposing its reversal (#1667, #2078). It makes a proposal and
  * links it to the original, so the proposals refresh; the ontology changes only
  * when the reversal is applied. The page explains a refused (409) one itself;
  * a refusal means the proposal changed elsewhere (a reversal opened, say), so it

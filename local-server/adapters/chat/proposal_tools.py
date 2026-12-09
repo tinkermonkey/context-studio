@@ -305,7 +305,8 @@ OPERATION_SCHEMA: dict[str, Any] = {
             "type": "object",
             "description": (
                 "Create: every field (* required); update: only the changed ones; move: the"
-                " new parent or scheme; delete: none. An update may give description,"
+                " new parent or scheme, or a relationship's new source_id and target_id;"
+                " delete: none. An update may give description,"
                 " vision or standard_reference as anchored edits instead of the whole text:"
                 ' {"edits": [{"after":'
                 ' anchor, "insert": text}, {"replace": anchor, "with": text}, {"delete":'
@@ -449,7 +450,7 @@ class ProposeChangesTool(_ProposalTool):
         ' target_id is the survivor, fields {"merged_ids": [the others]}; applying it moves'
         " their relationships, sources, external references and attribute values (the"
         " survivor's win) to the survivor, which also takes a description it lacks, keeps"
-        " their titles as its alternative_labels and deletes them. A person reviews it; revert restores them."
+        " their titles as its alternative_labels and deletes them. A person reviews it; reverting it proposes a reversal that restores them."
         " A class's operational definition: distinguish_from is"
         ' [{"class_id": a class of the taxonomy (or "$<ref>" of an earlier class create in'
         ' the same proposal), "when": when to use it instead}]; for two new classes that'

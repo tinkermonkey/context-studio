@@ -238,7 +238,6 @@ class TestProposedOperation:
             OperationKind.PROPERTY,
             OperationKind.ATTRIBUTE,
             OperationKind.INDIVIDUAL,
-            OperationKind.RELATIONSHIP,
         ],
     )
     def test_nothing_else_can_move(self, kind):

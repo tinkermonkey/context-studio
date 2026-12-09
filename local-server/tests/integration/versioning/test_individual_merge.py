@@ -36,6 +36,7 @@ from domain.versioning.provenance import EntitySource
 from domain.versioning.revert_service import RevertService
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
+from tests.utils.reverted_proposals import revert
 
 
 @pytest.fixture()
@@ -332,7 +333,7 @@ def test_reverting_a_merge_restores_what_it_merged(parts, world):
     apply_all(service, proposal)
     assert triples(repo) != before_triples
 
-    service.revert(proposal.id)
+    revert(service, proposal.id)
 
     twin = repo.get_individual(world["twin"])
     assert (twin.title, twin.alternative_labels, twin.class_ids, twin.dataset_id) == (
@@ -349,7 +350,7 @@ def test_reverting_a_merge_restores_what_it_merged(parts, world):
     # the twin has its own passages back; the survivor has only the one it had
     assert [(s.start, s.end) for s in service.sources_of(world["twin"])] == [(0, 8), (20, 41)]
     assert [(s.start, s.end) for s in service.sources_of(world["survivor"])] == [(0, 8)]
-    assert service.get(proposal.id).status is ProposalStatus.REVERTED
+    assert service.get(proposal.id).status is ProposalStatus.REVERSED
 
 
 def test_a_pending_relationship_to_a_merged_individual_lands_on_the_survivor(parts, world):
@@ -410,7 +411,7 @@ def test_a_reverted_merge_redirects_nothing(parts, world):
     pending = uses_twin(service, world)
     merging = merge(service, world)
     apply_all(service, merging)
-    service.revert(merging.id)
+    revert(service, merging.id)
 
     applied = apply_all(service, pending)
 
@@ -479,7 +480,7 @@ def test_merges_carry_values_and_a_description_the_survivor_lacks(parts, world):
     }
     assert survivor.description == "The twin's words"
 
-    service.revert(proposal.id)
+    revert(service, proposal.id)
 
     survivor = repo.get_individual(world["survivor"])
     assert [(v.property_identifier, v.value) for v in survivor.data_properties] == [

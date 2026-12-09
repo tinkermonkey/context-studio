@@ -16,7 +16,7 @@ Follows the pattern of `ux/e2e/tests/proposals/mapping-rule-review.spec.ts` (fix
   - Seed: `POST /api/taxonomies`, `POST /api/taxonomies/{id}/schemes`, `POST /api/schemes/{id}/classes` (factories), `POST /api/proposals`, `POST /api/proposals/{id}/apply`
   - Page reads: `GET /api/mappings/{id}`, `GET /api/mappings/{id}/check`, `GET /api/mappings/{id}/choices` (new), `GET /api/mappings/uses`, `GET /api/proposals?taxonomy_id=&status=open`
   - Drawer writes (UI): `POST /api/proposals` (Start a new proposal), `POST /api/proposals/{id}/amend` with `add` (an open proposal)
-  - Verification and cleanup: `GET /api/proposals/{id}`, `GET /api/proposals?taxonomy_id=<source>&status=open`, `GET /api/mappings/{id}`, `POST /api/proposals/{id}/revert`
+  - Verification and cleanup: `GET /api/proposals/{id}`, `GET /api/proposals?taxonomy_id=<source>&status=open`, `GET /api/mappings/{id}`, `undoProposal` (e2e/fixtures/api-client.ts: withdraws an open proposal, reverts a decided one by applying its reversal)
 - **DB state**: `fixtures/app-test` runs `clearTestData` before each test. Proposals have no delete route; address them by id, or list them filtered by the test's own source taxonomy, never by global counts. Mappings have no delete route and `clearTestData` does not drain them (see Cleanup). With no approval policy on the new taxonomy, nothing auto-applies, so every operation the drawer adds stays `pending`.
 
 ## Shared Test Data
@@ -170,8 +170,8 @@ A suggested fix appears only on a rule with a check problem (a broken reference)
 
 `clearTestData` does not drain mappings, and a class named by a rule cannot be deleted while the rule exists. Describe-scoped variables: `sourceTaxonomyId`, `seedProposalId`. In `afterEach`, each step guarded on its variable and reset to `null` before calling:
 
-1. If `sourceTaxonomyId` is set: `GET /api/proposals?taxonomy_id=${sourceTaxonomyId}&status=open` and `POST /api/proposals/{id}/revert` for each item. These are the proposals the drawer made; revert rejects their pending operations (nothing of theirs was applied). Listing by the test's own taxonomy catches a proposal made even when the test failed before reading its id.
-2. If `seedProposalId` is set: `POST /api/proposals/${seedProposalId}/revert` (removes the mapping and rule). It runs after step 1 so no open operation still targets the rule.
+1. If `sourceTaxonomyId` is set: `GET /api/proposals?taxonomy_id=${sourceTaxonomyId}&status=open` and `undoProposal` (e2e/fixtures/api-client.ts: withdraws an open proposal, reverts a decided one by applying its reversal) for each item. These are the proposals the drawer made; withdrawing closes them (nothing of theirs was applied). Listing by the test's own taxonomy catches a proposal made even when the test failed before reading its id.
+2. If `seedProposalId` is set: `undoProposal` (e2e/fixtures/api-client.ts: withdraws an open proposal, reverts a decided one by applying its reversal) (removes the mapping and rule). It runs after step 1 so no open operation still targets the rule.
 3. `await clearTestData(page)`.
 
 `fixtures/app-test` also runs `clearTestData` before the next test.

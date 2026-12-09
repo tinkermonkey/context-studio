@@ -1,6 +1,6 @@
 import type { Locator, Page } from "@playwright/test";
 import { test, expect } from "../../fixtures/app-test";
-import { apiRequest } from "../../fixtures/api-client";
+import { apiRequest, undoProposal } from "../../fixtures/api-client";
 import {
   clearTestData,
   createClass,
@@ -126,12 +126,12 @@ test.describe("Unblock a delete from review", () => {
     if (blockedProposalId) {
       const id = blockedProposalId;
       blockedProposalId = null;
-      await apiRequest(page, `/api/proposals/${id}/revert`, { method: "POST" });
+      await undoProposal(page, id);
     }
     if (seedProposalId) {
       const id = seedProposalId;
       seedProposalId = null;
-      await apiRequest(page, `/api/proposals/${id}/revert`, { method: "POST" });
+      await undoProposal(page, id);
     }
     await clearTestData(page);
   });

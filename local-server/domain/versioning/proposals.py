@@ -346,6 +346,8 @@ MOVE_FIELDS = {
     OperationKind.CLASS: frozenset({"parent_class_id", "concept_scheme_id"}),
     # A mapping rule moves among its mapping's rules of the same kind
     OperationKind.MAPPING_RULE: frozenset({"position"}),
+    # A relationship's ends move to other entities; it keeps its id and type
+    OperationKind.RELATIONSHIP: frozenset({"source_id", "target_id"}),
 }
 
 
@@ -760,8 +762,8 @@ class ProposedOperation:
                 raise ValueError("An update needs at least one field")
             if self.kind is OperationKind.RELATIONSHIP and set(self.fields) != {"attributes"}:
                 raise ValueError(
-                    "A relationship update sets only attributes; to change its ends or"
-                    " type, delete it and create another"
+                    "A relationship update sets only attributes; move it to change its"
+                    " ends, or delete it and create another to change its type"
                 )
             moving = sorted(MOVE_FIELDS.get(self.kind, frozenset()) & set(self.fields))
             if moving:

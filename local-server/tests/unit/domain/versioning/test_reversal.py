@@ -266,9 +266,13 @@ def test_an_update_of_an_entity_the_run_made_is_left_to_its_deletion():
         ),
         (
             _event(
-                "r1", "relationship", ChangeOperation.UPDATE, {"source_id": "b"}, {"source_id": "a"}
+                "r1",
+                "relationship",
+                ChangeOperation.UPDATE,
+                {"property_definition_id": "p2"},
+                {"property_definition_id": "p1"},
             ),
-            "can't set source_id",
+            "can't set property_definition_id",
         ),
     ],
 )
@@ -309,3 +313,123 @@ def test_a_rename_is_set_back_to_its_old_identifier(kind):
     [operation] = plan.operations
     assert operation.op is OperationType.UPDATE
     assert operation.fields == {"identifier": "old"}
+
+
+@pytest.mark.parametrize(
+    "entity_type, kind",
+    [
+        ("mapping", OperationKind.MAPPING),
+        ("mapping_rule", OperationKind.MAPPING_RULE),
+        ("litmus_test", OperationKind.LITMUS_TEST),
+        ("litmus_attachment", OperationKind.LITMUS_ATTACHMENT),
+        ("litmus_example", OperationKind.LITMUS_EXAMPLE),
+    ],
+)
+def test_what_other_contexts_own_is_reversed_too(entity_type, kind):
+    """#2078: a mapping's or a litmus test's changes are undone like an entity's."""
+    plan = _plan(
+        [_event("m1", entity_type, ChangeOperation.CREATE, {"identifier": "m"})],
+        {(kind.value, "m1"): {"id": "m1", "identifier": "m"}},
+    )
+
+    [operation] = plan.operations
+    assert (operation.op, operation.kind, operation.target_id) == (
+        OperationType.DELETE,
+        kind,
+        "m1",
+    )
+    assert plan.unplanned == []
+
+
+def test_a_relationship_type_gets_its_predicate_back_by_name():
+    """predicate_id follows canonical_predicate: setting the name back is enough."""
+    event = _event(
+        "p1",
+        "property_definition",
+        ChangeOperation.UPDATE,
+        {"canonical_predicate": "beside", "predicate_id": "q2"},
+        {"canonical_predicate": "near", "predicate_id": "q1"},
+    )
+    now = {"id": "p1", "canonical_predicate": "beside", "predicate_id": "q2"}
+
+    plan = _plan([event], {("property", "p1"): now})
+
+    [operation] = plan.operations
+    assert operation.fields == {"canonical_predicate": "near"}
+    assert plan.unplanned == []
+
+
+def test_a_relationship_moved_is_moved_back():
+    event = _event(
+        "r1", "relationship", ChangeOperation.UPDATE, {"source_id": "b"}, {"source_id": "a"}
+    )
+    now = {"id": "r1", "source_id": "b", "target_id": "c", "property_definition_id": "p1"}
+
+    [operation] = _plan([event], {("relationship", "r1"): now}).operations
+
+    assert (operation.op, operation.fields, operation.base) == (
+        OperationType.MOVE,
+        {"source_id": "a"},
+        {"source_id": "b"},
+    )
+
+
+def test_a_move_that_needs_a_restore_runs_after_it():
+    """A rule's delete closes the gap it leaves: its sibling moves back once it is back."""
+    snapshot = {"id": "r0", "mapping_id": "m1", "position": 0, "kind": "element"}
+    events = [
+        _event("r1", "mapping_rule", ChangeOperation.UPDATE, {"position": 0}, {"position": 1}),
+        _event("r0", "mapping_rule", ChangeOperation.DELETE, previous_state=snapshot),
+    ]
+    now = {("mapping_rule", "r1"): {"id": "r1", "position": 0}}
+
+    plan = _plan(events, now)
+
+    assert [(o.seq, o.op, o.target_id) for o in plan.operations] == [
+        (1, OperationType.CREATE, "r0"),
+        (2, OperationType.MOVE, "r1"),
+    ]
+
+
+def test_a_reversed_types_relationships_are_swapped_back_by_the_type_alone():
+    """Setting a type's domain and range back swaps its relationships' ends back."""
+    pair = {"domain_class_id": "A", "range_class_id": "B"}
+    swapped = {"domain_class_id": "B", "range_class_id": "A"}
+    mirror = {"id": "r2", "source_id": "y", "target_id": "x", "property_definition_id": "p1"}
+    events = [
+        _event("r2", "relationship", ChangeOperation.CREATE, {"source_id": "x"}),
+        _event(
+            "r1",
+            "relationship",
+            ChangeOperation.UPDATE,
+            {"source_id": "y", "target_id": "x"},
+            {"source_id": "x", "target_id": "y"},
+        ),
+        _event(
+            "r2",
+            "relationship",
+            ChangeOperation.DELETE,
+            previous_state={**mirror, "source_id": "x", "target_id": "y"},
+        ),
+        _event("p1", "property_definition", ChangeOperation.UPDATE, swapped, pair),
+    ]
+    now = {
+        ("property", "p1"): {"id": "p1", **swapped},
+        ("relationship", "r1"): {
+            "id": "r1",
+            "source_id": "y",
+            "target_id": "x",
+            "property_definition_id": "p1",
+        },
+        ("relationship", "r2"): mirror,
+    }
+
+    plan = _plan(events, now)
+
+    [operation] = plan.operations
+    assert (operation.op, operation.kind, operation.fields) == (
+        OperationType.UPDATE,
+        OperationKind.PROPERTY,
+        pair,
+    )
+    assert plan.skipped == 3

@@ -18,6 +18,7 @@ from tests.integration.versioning.test_mapping_proposals import (  # noqa: F401 
     World,
     session_factory,
 )
+from tests.utils.reverted_proposals import revert_over_api
 
 
 @pytest.fixture()
@@ -72,8 +73,7 @@ def test_an_agent_proposes_a_rule_change_a_person_applies_and_reverts_it(world, 
     assert applied.json()["operations"][0]["status"] == "applied"
     assert world.mapping_repo.get_rule(rule.id).params == params
 
-    reverted = client.post(f"/api/proposals/{proposal_id}/revert")
-    assert reverted.status_code == 200, reverted.text
+    revert_over_api(client, proposal_id)
     assert world.mapping_repo.get_rule(rule.id).params == rule.params
 
 

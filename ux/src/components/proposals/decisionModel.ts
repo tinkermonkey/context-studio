@@ -2,13 +2,11 @@
  * Deciding a change proposal, worked out in the browser: the probability
  * threshold, stale causes, relationship-type deletes blocked by relationships
  * still using the type, a DR triple edit (checked as it is typed, and the
- * `edits` entry and decision line it makes), apply outcomes and what a revert
- * undoes. Read-only views live in proposalModel.
+ * `edits` entry and decision line it makes) and apply outcomes. Read-only views live in proposalModel.
  */
 import { ApiError } from "@/api/client/interceptors";
 import type {
   ChangeProposal,
-  ChangeProposalRevertConflict,
   DrDecision,
   ProposedOperation,
 } from "@/api/services/proposals";
@@ -987,42 +985,3 @@ export function outcomeRows(proposal: ChangeProposal, operationIds: string[]): O
 }
 
 // ==================== Revert ====================
-
-export interface RevertSummary {
-  applied: number;
-  created: number;
-  updated: number;
-  deleted: number;
-  edited: number;
-  /** Relationships applied deletes moved or deleted with their type: restored on it. */
-  relationships: number;
-  /** Pending or failed: rejected by the revert. */
-  open: number;
-}
-
-/** What reverting the proposal undoes. */
-export function revertSummary(proposal: ChangeProposal): RevertSummary {
-  const applied = proposal.operations.filter((o) => o.status === "applied");
-  const count = (test: (o: ProposedOperation) => boolean) => applied.filter(test).length;
-  const edited = (o: ProposedOperation) => !!o.applied_fields;
-  return {
-    applied: applied.length,
-    created: count((o) => o.op === "create"),
-    // An edited delete applied as an update.
-    updated: count((o) => o.op === "update" || o.op === "move" || (o.op === "delete" && edited(o))),
-    deleted: count((o) => o.op === "delete" && !edited(o)),
-    edited: count(edited),
-    relationships: applied.reduce((sum, o) => sum + (o.resolution?.edges?.length ?? 0), 0),
-    open: proposal.operations.filter(isAwaiting).length,
-  };
-}
-
-/** The blocked-revert explanation in a 409, or undefined for any other error. */
-export function revertConflictOf(error: unknown): ChangeProposalRevertConflict | undefined {
-  if (!(error instanceof ApiError) || error.status !== 409) return undefined;
-  const body = error.body as Partial<ChangeProposalRevertConflict> | undefined;
-  return {
-    message: typeof body?.message === "string" ? body.message : error.detail,
-    blocking: Array.isArray(body?.blocking) ? body.blocking : [],
-  };
-}

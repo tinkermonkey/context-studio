@@ -14,7 +14,7 @@ those, never stored:
 - the advocate's persona was edited since.
 
 Decisions don't make an opinion stale: applying or rejecting an operation,
-or reverting the proposal (which rejects what it hadn't applied), leaves it
+or reverting the proposal (which proposes its reversal), leaves it
 current. Stale opinions are kept and shown as stale.
 """
 

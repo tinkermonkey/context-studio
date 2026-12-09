@@ -20,6 +20,7 @@ from domain.versioning.proposals import OperationDraft, OperationStatus, Proposa
 from scripts.dr_ontology_loader import DR_SOURCE, DR_TAXONOMY_IDENTIFIER
 from tests.integration.scripts import test_dr_reflection_plan as plan_tests
 from tests.integration.scripts.test_dr_reflection_plan import class_by_dr_id
+from tests.utils.reverted_proposals import revert
 
 spec_db = plan_tests.spec_db
 parts = plan_tests.parts
@@ -356,7 +357,7 @@ def test_reverting_a_retirement_restores_the_predicate_and_its_types(parts):
     assert proposal.operations[0].status is OperationStatus.APPLIED, proposal.operations[0].reason
     assert repo.get_property_definition(near.id).canonical_predicate == "beside"
 
-    proposals.revert(proposal.id)
+    revert(proposals, proposal.id)
 
     assert repo.get_predicate(old).identifier == "near"
     assert repo.get_property_definition(near.id).predicate_id == old

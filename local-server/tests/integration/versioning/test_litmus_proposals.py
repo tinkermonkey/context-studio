@@ -25,8 +25,6 @@ from domain.ontology.services import OntologyService
 from domain.versioning.approval_policy import ApprovalPolicy, AutoApplyRule
 from domain.versioning.exceptions import (
     ProposalValidationError,
-    RevertConflictError,
-    RevertRefusedError,
 )
 from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import (
@@ -39,6 +37,7 @@ from domain.versioning.proposals import (
 from domain.versioning.proposals import OperationKind as K
 from domain.versioning.proposals import OperationType as T
 from domain.versioning.revert_service import RevertService
+from tests.utils.reverted_proposals import revert
 from tests.fakes.fake_approval_policy_repository import FakeApprovalPolicyRepository
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
@@ -204,10 +203,10 @@ def test_a_test_its_attachments_and_examples_land_together_and_revert_away(world
         "litmus_example",
     }
 
-    world.service.revert(proposal.id)
+    revert(world.service, proposal.id)
     assert world.litmus_repo.get_test(test.id) is None
     assert world.litmus_repo.list_tests(entity_id=world.risk.id) == []
-    assert world.service.get(proposal.id).status is ProposalStatus.REVERTED
+    assert world.service.get(proposal.id).status is ProposalStatus.REVERSED
 
 
 def test_updates_and_deletes_apply_and_revert(world):
@@ -231,7 +230,7 @@ def test_updates_and_deletes_apply_and_revert(world):
     assert world.litmus_repo.get_attachment(away.id).polarity.value == "toward"
     assert world.litmus_repo.get_example(example.id).reason == "A harm."
 
-    world.service.revert(proposal.id)
+    revert(world.service, proposal.id)
     restored = world.litmus_repo.get_test(test.id)
     assert (restored.question, restored.state) == (test.question, LitmusState.DRAFT)
     assert world.litmus_repo.get_attachment(away.id).polarity.value == "away"
@@ -240,7 +239,7 @@ def test_updates_and_deletes_apply_and_revert(world):
     deleting = world.propose(OperationDraft(1, T.DELETE, K.LITMUS_TEST, test.id))
     world.apply_all(deleting)
     assert world.litmus_repo.get_test(test.id) is None
-    world.service.revert(deleting.id)
+    revert(world.service, deleting.id)
     assert world.litmus_repo.get_test(test.id) is not None
     assert len(world.litmus_repo.list_attachments(test.id)) == 2
     assert len(world.litmus_repo.list_examples(test.id)) == 1
@@ -264,7 +263,8 @@ def test_a_new_class_and_a_test_on_it_land_together(world):
     assert [a.entity_id for a in world.litmus_repo.list_attachments(test_id)] == [threat_id]
 
 
-def test_reverting_a_class_a_later_test_sits_on_is_refused(world):
+def test_reverting_a_class_a_later_test_sits_on_proposes_deleting_it(world):
+    """The reversal deletes the class like any delete; its reviewer decides it."""
     created = world.apply_all(
         world.propose(
             OperationDraft(
@@ -278,8 +278,10 @@ def test_reverting_a_class_a_later_test_sits_on_is_refused(world):
     )
     threat_id = created.operations[0].result_entity_id
     world.apply_all(world.propose(world.test_draft(), world.attachment_draft(2, threat_id)))
-    with pytest.raises(RevertConflictError):
-        world.service.revert(created.id)
+    reversal = world.service.propose_reversal(created.id)
+    assert [(o.op, o.kind, o.target_id) for o in reversal.operations] == [
+        (T.DELETE, K.CLASS, threat_id)
+    ]
 
 
 def test_a_test_cannot_be_proposed_as_kept(world):
@@ -371,16 +373,18 @@ def test_examples_need_their_fields(world):
     assert {seq for seq, _ in errors_of(excinfo)} == {2}
 
 
-def test_reverting_a_delete_whose_identifier_was_taken_again_is_refused(world):
+def test_reverting_a_delete_whose_identifier_was_taken_again_fails_the_restore(world):
     test = world.a_test()
     deleting = world.propose(OperationDraft(1, T.DELETE, K.LITMUS_TEST, test.id))
     world.apply_all(deleting)
     world.apply_all(world.propose(world.test_draft()))
-    with pytest.raises(RevertRefusedError, match="names_a_possible_harm"):
-        world.service.revert(deleting.id)
+    reversal = revert(world.service, deleting.id)
+    assert {o.status for o in reversal.operations} == {OperationStatus.FAILED}
+    assert "names_a_possible_harm" in reversal.operations[0].reason
+    assert "is taken by" in reversal.operations[0].reason
 
 
-def test_reverting_an_attachment_delete_after_attaching_again_is_refused(world):
+def test_reverting_an_attachment_delete_after_attaching_again_fails_the_restore(world):
     test = world.a_test()
     risk = next(
         a for a in world.litmus_repo.list_attachments(test.id) if a.entity_id == world.risk.id
@@ -388,8 +392,9 @@ def test_reverting_an_attachment_delete_after_attaching_again_is_refused(world):
     deleting = world.propose(OperationDraft(1, T.DELETE, K.LITMUS_ATTACHMENT, risk.id))
     world.apply_all(deleting)
     world.apply_all(world.propose(world.attachment_draft(1, world.risk.id, test=test.id)))
-    with pytest.raises(RevertRefusedError, match="taken by"):
-        world.service.revert(deleting.id)
+    reversal = revert(world.service, deleting.id)
+    assert reversal.operations[0].status is OperationStatus.FAILED
+    assert "is taken by" in reversal.operations[0].reason
 
 
 def test_an_attachment_waits_for_the_class_it_names_by_ref(world):

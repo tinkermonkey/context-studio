@@ -399,35 +399,6 @@ describe("bulk decisions skip blocked deletes", () => {
   });
 });
 
-describe("revert after a resolved delete", () => {
-  it("says it restores the relationships with the type", async () => {
-    Object.assign(blocked(), {
-      status: "applied",
-      blockers: null,
-      resolution: {
-        strategy: "delete",
-        replacement_property_id: null,
-        replacement_identifier: null,
-        edges: blockers.edges.map((e) => ({
-          relationship_id: e.relationship_id,
-          source_id: e.source.id,
-          target_id: e.target.id,
-          source_title: e.source.title,
-          target_title: e.target.title,
-        })),
-      },
-    });
-    const user = userEvent.setup();
-    renderPage();
-
-    await user.click(await screen.findByTestId("proposal-revert"));
-
-    expect(await screen.findByTestId("proposal-revert-message")).toHaveTextContent(
-      "1 deleted restored, the 2 relationships moved or deleted with a type restored on it",
-    );
-  });
-});
-
 describe("data that yields to the schema", () => {
   it("shows what the change does to it, as information beside the blockers", async () => {
     Object.assign(blocked(), {

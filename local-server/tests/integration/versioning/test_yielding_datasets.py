@@ -41,6 +41,7 @@ from domain.versioning.proposals import OperationType as T
 from domain.versioning.revert_service import RevertService
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
+from tests.utils.reverted_proposals import revert
 
 
 @pytest.fixture()
@@ -160,7 +161,7 @@ def test_a_type_only_sample_data_uses_deletes_without_blockers_and_drops_its_edg
     assert _edge_types(repo, model["sample"]) == ["calls", "uses"]
     assert _edge_types(repo, model["platform"]) == ["uses"]
 
-    service.revert(proposal.id)
+    revert(service, proposal.id)
 
     assert _edge_types(repo, model["sample"]) == ["calls", "depends", "uses"]
 
@@ -197,7 +198,7 @@ def test_sample_edges_move_to_the_replacement_and_only_other_data_blocks(parts, 
     assert _edge_types(repo, model["sample"]) == ["calls", "depends", "uses_v2"]
     assert _edge_types(repo, model["platform"]) == ["uses_v2"]
 
-    service.revert(proposal.id)
+    revert(service, proposal.id)
 
     assert _edge_types(repo, model["sample"]) == ["calls", "depends", "uses"]
     assert _edge_types(repo, model["platform"]) == ["uses"]
@@ -225,7 +226,7 @@ def test_a_retarget_drops_sample_edges_without_a_resolution(parts, model):
     assert repo.get_property_definition(calls.id).range_class_id == model["component"].id
     assert _edge_types(repo, model["sample"]) == ["depends", "uses"]
 
-    service.revert(proposal.id)
+    revert(service, proposal.id)
 
     assert _edge_types(repo, model["sample"]) == ["calls", "depends", "uses"]
 
@@ -247,7 +248,7 @@ def test_a_class_delete_drops_or_untypes_sample_individuals(parts, model):
     assert repo.get_individual(legacy.id) is None
     assert repo.get_individual(mixed.id).class_ids == [model["component"].id]
 
-    service.revert(proposal.id)
+    revert(service, proposal.id)
 
     assert repo.get_individual(legacy.id).class_ids == [model["legacy"].id]
     assert repo.get_individual(mixed.id).class_ids == [model["component"].id, model["legacy"].id]
@@ -285,7 +286,7 @@ def test_an_attribute_delete_drops_only_sample_values(parts, model):
         "edge"
     ]
 
-    service.revert(proposal.id)
+    revert(service, proposal.id)
 
     assert [v.value for v in repo.get_individual(sample_gateway.id).data_properties] == ["edge"]
 

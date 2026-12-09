@@ -380,7 +380,7 @@ class TestAWithdrawnProposalTakesNoDecisions:
         with pytest.raises(ChangeProposalStateError, match="withdrawn"):
             service.reopen(proposal.id, [first])
         with pytest.raises(ChangeProposalStateError, match="withdrawn"):
-            service.revert(proposal.id)
+            service.propose_reversal(proposal.id)
 
     def test_a_removed_operation_is_never_applied(self, service, graph):
         proposal = propose(service, graph, *nine_rewordings(graph))

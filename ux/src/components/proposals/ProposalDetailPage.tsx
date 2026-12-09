@@ -28,7 +28,6 @@ import { ApplyResults } from "./ApplyResults";
 import { OperationDiff, operationTitle } from "./OperationDiff";
 import { ProposalShortId, shortProposalId } from "./ProposalShortId";
 import { RejectReasonPicker } from "./RejectReasonPicker";
-import { RevertConflict } from "./RevertConflict";
 import { RevertControl } from "./RevertControl";
 import { reversalChips } from "./reversalModel";
 import {
@@ -978,7 +977,6 @@ export function ProposalDetailPage({
                 busy={actions.busy}
                 confirming={confirmRevert}
                 onConfirmingChange={setConfirmRevert}
-                onRevert={() => void actions.revertProposal()}
               />
             </span>
           )}
@@ -1032,14 +1030,6 @@ export function ProposalDetailPage({
         <p className="review-gold-note" data-testid="review-gold-holdout">
           {HOLDOUT_NOTE}
         </p>
-      )}
-
-      {actions.revertConflict && (
-        <RevertConflict
-          proposal={proposal}
-          conflict={actions.revertConflict}
-          onDismiss={actions.dismissRevertConflict}
-        />
       )}
 
       {actions.lastApplied && (

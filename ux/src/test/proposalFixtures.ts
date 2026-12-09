@@ -160,7 +160,6 @@ export const proposalHandlers = [
     HttpResponse.json({ proposal_id: params.id, proposal: [], operations: [], total: 0, stale: 0 }),
   ),
   // Nothing edited since the apply, unless a test says otherwise.
-  http.get("*/api/proposals/:id/revert/preview", () => HttpResponse.json({ overwritten: [] })),
   http.get("*/api/proposals/:id", ({ params }) => {
     const proposal = PROPOSALS.find((p) => p.id === params.id);
     return proposal
