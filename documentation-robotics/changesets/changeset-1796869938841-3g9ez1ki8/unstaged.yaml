@@ -1,0 +1,95 @@
+- sequence: 0
+  removedAt: 7
+  change:
+    type: add
+    elementId: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+    layerName: motivation
+    after:
+      id: 5827029d-e4e4-4d58-9fe6-48214ac66ab4
+      path: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+      spec_node_id: motivation.requirement
+      type: requirement
+      layer_id: motivation
+      name: The Bundle Format States How Its Versions Stay Compatible
+      description: "#2094: adding optional keys never bumps the bundle version; consumers ignore keys they do not know; the version is bumped only for a breaking change; each version lists what it added (domain/interchange/bundle.py, the export and import route descriptions). No version negotiation."
+      attributes:
+        requirementType: functional
+        priority: medium
+      metadata:
+        created_at: 2026-12-10T02:32:23.476Z
+        updated_at: 2026-12-10T02:32:23.476Z
+        version: 1
+    timestamp: 2026-12-10T02:32:23.493Z
+  rewritten: true
+#
+- sequence: 0
+  removedAt: 8
+  change:
+    type: add
+    elementId: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+    layerName: motivation
+    after:
+      id: 5827029d-e4e4-4d58-9fe6-48214ac66ab4
+      path: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+      spec_node_id: motivation.requirement
+      type: requirement
+      layer_id: motivation
+      name: The Bundle Format States How Its Versions Stay Compatible
+      description: "#2094: adding optional keys never bumps the bundle version; consumers ignore keys they do not know; the version is bumped only for a breaking change; each version lists what it added (domain/interchange/bundle.py, the export and import route descriptions). No version negotiation."
+      attributes:
+        requirementType: functional
+        priority: medium
+      metadata:
+        created_at: 2026-12-10T02:32:23.476Z
+        updated_at: 2026-12-10T02:32:23.476Z
+        version: 1
+      accepted_gaps:
+        - direction: incoming
+          predicate: satisfies
+          other_spec_node_id: business.businessservice
+          reason: The client-interchange capability carries it; the rule is documentation of the format, with no business service of its own.
+          decided_by: agent
+          decided_at: 2026-12-10T02:32:29.038Z
+          changeset: changeset-1796869938841-3g9ez1ki8
+    timestamp: 2026-12-10T02:32:29.040Z
+  rewritten: true
+#
+- sequence: 0
+  removedAt: 9
+  change:
+    type: add
+    elementId: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+    layerName: motivation
+    after:
+      id: 5827029d-e4e4-4d58-9fe6-48214ac66ab4
+      path: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+      spec_node_id: motivation.requirement
+      type: requirement
+      layer_id: motivation
+      name: The Bundle Format States How Its Versions Stay Compatible
+      description: "#2094: adding optional keys never bumps the bundle version; consumers ignore keys they do not know; the version is bumped only for a breaking change; each version lists what it added (domain/interchange/bundle.py, the export and import route descriptions). No version negotiation."
+      attributes:
+        requirementType: functional
+        priority: medium
+      metadata:
+        created_at: 2026-12-10T02:32:23.476Z
+        updated_at: 2026-12-10T02:32:23.476Z
+        version: 1
+      accepted_gaps:
+        - direction: incoming
+          predicate: satisfies
+          other_spec_node_id: business.businessservice
+          reason: The client-interchange capability carries it; the rule is documentation of the format, with no business service of its own.
+          decided_by: agent
+          decided_at: 2026-12-10T02:32:29.038Z
+          changeset: changeset-1796869938841-3g9ez1ki8
+        - direction: incoming
+          predicate: satisfies
+          other_spec_node_id: data-store.collection
+          reason: A documentation rule about the exchange format; nothing is stored.
+          decided_by: agent
+          decided_at: 2026-12-10T02:32:30.554Z
+          changeset: changeset-1796869938841-3g9ez1ki8
+    timestamp: 2026-12-10T02:32:30.556Z
+  rewritten: true
+#

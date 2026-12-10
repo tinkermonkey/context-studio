@@ -1,0 +1,147 @@
+- type: add
+  elementId: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+  layerName: motivation
+  after:
+    id: 5827029d-e4e4-4d58-9fe6-48214ac66ab4
+    path: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: The Bundle Format States How Its Versions Stay Compatible
+    description: "#2094: adding optional keys never bumps the bundle version; consumers ignore keys they do not know; the version is bumped only for a breaking change; each version lists what it added (domain/interchange/bundle.py, the export and import route descriptions). No version negotiation."
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-10T02:32:23.476Z
+      updated_at: 2026-12-10T02:32:23.476Z
+      version: 1
+    accepted_gaps:
+      - direction: incoming
+        predicate: satisfies
+        other_spec_node_id: business.businessservice
+        reason: The client-interchange capability carries it; the rule is documentation of the format, with no business service of its own.
+        decided_by: agent
+        decided_at: 2026-12-10T02:32:29.038Z
+        changeset: changeset-1796869938841-3g9ez1ki8
+      - direction: incoming
+        predicate: satisfies
+        other_spec_node_id: data-store.collection
+        reason: A documentation rule about the exchange format; nothing is stored.
+        decided_by: agent
+        decided_at: 2026-12-10T02:32:30.554Z
+        changeset: changeset-1796869938841-3g9ez1ki8
+      - direction: incoming
+        predicate: satisfies
+        other_spec_node_id: product.feature
+        reason: Bundle import and export have no product feature of their own; they are the client-interchange capability, wired.
+        decided_by: agent
+        decided_at: 2026-12-10T02:32:31.960Z
+        changeset: changeset-1796869938841-3g9ez1ki8
+  timestamp: 2026-12-10T02:32:31.962Z
+  sequenceNumber: 0
+#
+- type: relationship-add
+  elementId: product.milestone.bundle-import-and-export-are-safe-for-agents::satisfies::motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+  layerName: product
+  after:
+    source: product.milestone.bundle-import-and-export-are-safe-for-agents
+    target: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-10T02:32:23.493Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: api.operation.export-bundle::satisfies::motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+  layerName: api
+  after:
+    source: api.operation.export-bundle
+    target: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-10T02:32:23.493Z
+  sequenceNumber: 2
+#
+- type: relationship-add
+  elementId: api.operation.import-bundle::satisfies::motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+  layerName: api
+  after:
+    source: api.operation.import-bundle
+    target: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-10T02:32:23.493Z
+  sequenceNumber: 3
+#
+- type: relationship-add
+  elementId: product.softwarecapability.client-interchange::satisfies::motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+  layerName: product
+  after:
+    source: product.softwarecapability.client-interchange
+    target: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-10T02:32:23.493Z
+  sequenceNumber: 4
+#
+- type: relationship-add
+  elementId: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible::realizes::motivation.goal.ontology-workbench-for-client-projects
+  layerName: motivation
+  after:
+    source: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+    target: motivation.goal.ontology-workbench-for-client-projects
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-10T02:32:23.493Z
+  sequenceNumber: 5
+#
+- type: update
+  elementId: api.operation.export-bundle
+  layerName: api
+  before:
+    id: 4589ecf5-8333-4350-acfd-ea32a33423d3
+    path: api.operation.export-bundle
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Export Bundle
+    description: Export one taxonomy as a Context Studio bundle (v3), with the mappings it owns.
+    attributes: &a1
+      operationId: export_bundle_api_v1_interchange_bundles__taxonomy_id__get
+      summary: Export Bundle
+      tags: interchange
+      http_method: GET
+      http_path: /api/v1/interchange/bundles/{taxonomy_id}
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/interchange_routes.py
+          symbol: export_bundle
+    metadata: &a3
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: 4589ecf5-8333-4350-acfd-ea32a33423d3
+    path: api.operation.export-bundle
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Export Bundle
+    description: Export one taxonomy as a Context Studio bundle (v3), with the mappings it owns. The export is always the current version; a new optional key never bumps it (consumers ignore unknown keys), and a bump is only for a breaking change.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-10T02:32:24.566Z
+  sequenceNumber: 6
+#

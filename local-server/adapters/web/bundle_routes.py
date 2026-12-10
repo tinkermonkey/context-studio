@@ -9,7 +9,9 @@ anything; `review_only=true` keeps the approval policy off the proposal, so a pe
 decides every operation (422 together with `apply=true`); `summary=true` answers
 with the proposal's id, status, review_only and one line per operation instead of
 the proposal itself, so a large plan answers compactly. A bundle that matches the
-workspace proposes nothing.
+workspace proposes nothing. An import reads bundle versions 0 to 3. A bundle's version
+changes only for a breaking change, and a new optional key is read when it is there and left
+alone when it is absent; domain/interchange/bundle.py says what each version added.
 
 An import supersedes only what it replaces (#2088): the undecided operations of the
 taxonomy's earlier open proposals from the same bundle source that the new plan repeats
@@ -124,7 +126,8 @@ def _response(
 )
 async def import_bundle(
     bundle: dict[str, Any] = Body(
-        ..., description="A context-studio-bundle document (v3; v0 to v2 still import)"
+        ...,
+        description="A context-studio-bundle document (v3; v0 to v2 still import)",
     ),
     apply: bool = Query(False, description="Also apply every non-breaking operation"),
     dry_run: bool = Query(False, description="Plan and validate only; store nothing"),

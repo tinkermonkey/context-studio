@@ -1,0 +1,14 @@
+id: changeset-1796869938841-3g9ez1ki8
+name: bundle-version-compatibility-rule
+description: |-
+  The bundle format states how its versions stay compatible (#2094): optional keys never bump the version, consumers ignore unknown keys, a bump is only for a breaking change, and each version lists what it added.
+
+  **In scope:** `api.operation.export-bundle` and `api.operation.import-bundle` descriptions, and a requirement for the rule, served by `product.milestone.bundle-import-and-export-are-safe-for-agents`.
+
+  **Done when:** the plan matches the merged docstrings and the requirement is wired.
+created: 2026-12-10T02:32:18.855Z
+status: staged
+baseSnapshot: v2:sha256:690bf02d6f724d6af2214dcf9df708a3e2d53a73558ab5ad0e70b25e26856d84
+origin:
+  kind: plan
+purpose: plan
