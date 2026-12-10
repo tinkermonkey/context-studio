@@ -1,0 +1,14 @@
+id: changeset-1796867401426-w9hg8mu0f
+name: bundle-supersede-only-what-it-replaces
+description: |-
+  A bundle import (#2088) supersedes only the earlier open proposal operations its plan repeats, names them in its answer and dry run, and a proposal left with nothing to decide ends withdrawn, linked to its replacement, not done.
+
+  **In scope:** `application.applicationservice.bundle-import-service`, `application.applicationservice.proposal-service`, `api.operation.import-bundle`, and a new requirement for it, served by `product.milestone.bundle-import-and-export-are-safe-for-agents`.
+
+  **Done when:** the plan matches the merged code and the requirement is wired.
+created: 2026-12-10T01:50:01.440Z
+status: staged
+baseSnapshot: v2:sha256:8a7bf58e47260bde8228d2df8ceca99a0bd9c9342373153d6d3ab4cfb7fbb3cd
+origin:
+  kind: plan
+purpose: plan

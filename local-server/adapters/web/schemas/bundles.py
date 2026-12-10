@@ -16,6 +16,30 @@ class BundleKindCounts(BaseModel):
     unchanged: int = Field(..., description="Entities that already match the bundle")
 
 
+class BundleSupersededOperation(BaseModel):
+    """An undecided operation of an earlier proposal that the import rejects."""
+
+    id: str = Field(..., description="The operation's id")
+    summary: str = Field(
+        ..., description="The operation's type, kind and identifier, as in `proposal_summary`"
+    )
+
+
+class BundleSuperseded(BaseModel):
+    """An earlier import's open proposal that this import supersedes, in whole or in part."""
+
+    proposal_id: str = Field(..., description="The earlier proposal")
+    title: str = Field(..., description="Its title")
+    operations: list[BundleSupersededOperation] = Field(
+        ..., description="Its undecided operations the import rejects as superseded"
+    )
+    closes_all: bool = Field(
+        ...,
+        description="Nothing is left of it to decide: it ends withdrawn (linked to the new"
+        " proposal), not done. False: the rest stays open for its reviewer",
+    )
+
+
 class BundleProposalSummary(BaseModel):
     """A proposal in brief: what a caller needs to find it and see what it changes."""
 
@@ -46,6 +70,12 @@ class BundleImportResponse(BaseModel):
     counts: dict[str, BundleKindCounts] = Field(..., description="Per kind of entity")
     deletes: list[str] = Field(
         default_factory=list, description="The entities the plan deletes, described"
+    )
+    supersedes: list[BundleSuperseded] = Field(
+        default_factory=list,
+        description="The earlier open proposals of this bundle source that the import rejects"
+        " operations of (on a dry run: would), because the new plan repeats them; when the plan"
+        " is empty, every undecided operation of the same source and dataset",
     )
     proposal: Optional[ChangeProposalResponse] = Field(
         default=None,

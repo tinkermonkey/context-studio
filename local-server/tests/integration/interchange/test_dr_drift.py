@@ -513,7 +513,7 @@ def test_a_new_run_supersedes_the_open_proposal_of_an_earlier_one(world, spec):
 
     second = world.drift.reimport(str(spec), dry_run=False).proposal
 
-    assert world.proposals.get(first.id).status is ProposalStatus.DONE
+    assert world.proposals.get(first.id).status is ProposalStatus.WITHDRAWN
     assert all(
         o.status is OperationStatus.REJECTED for o in world.proposals.get(first.id).operations
     )

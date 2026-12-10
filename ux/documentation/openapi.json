@@ -13036,6 +13036,14 @@
             "title": "Deletes",
             "description": "The entities the plan deletes, described"
           },
+          "supersedes": {
+            "items": {
+              "$ref": "#/components/schemas/BundleSuperseded"
+            },
+            "type": "array",
+            "title": "Supersedes",
+            "description": "The earlier open proposals of this bundle source that the import rejects operations of (on a dry run: would), because the new plan repeats them; when the plan is empty, every undecided operation of the same source and dataset"
+          },
           "proposal": {
             "anyOf": [
               {
@@ -13137,6 +13145,63 @@
         ],
         "title": "BundleProposalSummary",
         "description": "A proposal in brief: what a caller needs to find it and see what it changes."
+      },
+      "BundleSuperseded": {
+        "properties": {
+          "proposal_id": {
+            "type": "string",
+            "title": "Proposal Id",
+            "description": "The earlier proposal"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Its title"
+          },
+          "operations": {
+            "items": {
+              "$ref": "#/components/schemas/BundleSupersededOperation"
+            },
+            "type": "array",
+            "title": "Operations",
+            "description": "Its undecided operations the import rejects as superseded"
+          },
+          "closes_all": {
+            "type": "boolean",
+            "title": "Closes All",
+            "description": "Nothing is left of it to decide: it ends withdrawn (linked to the new proposal), not done. False: the rest stays open for its reviewer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "proposal_id",
+          "title",
+          "operations",
+          "closes_all"
+        ],
+        "title": "BundleSuperseded",
+        "description": "An earlier import's open proposal that this import supersedes, in whole or in part."
+      },
+      "BundleSupersededOperation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "The operation's id"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "description": "The operation's type, kind and identifier, as in `proposal_summary`"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "summary"
+        ],
+        "title": "BundleSupersededOperation",
+        "description": "An undecided operation of an earlier proposal that the import rejects."
       },
       "CancelBatchResponse": {
         "properties": {

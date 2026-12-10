@@ -1,0 +1,95 @@
+- sequence: 0
+  removedAt: 8
+  change:
+    type: add
+    elementId: motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces
+    layerName: motivation
+    after:
+      id: 47698aa9-9c1b-4b70-a70d-4e70a1868ddf
+      path: motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces
+      spec_node_id: motivation.requirement
+      type: requirement
+      layer_id: motivation
+      name: A Bundle Import Supersedes Only What It Replaces
+      description: "#2088: a bundle import rejects an earlier open bundle proposal's undecided operation only when its plan has an operation on the same entity; the rest stay open for the reviewer. A bundle that matches the workspace rejects every undecided operation of the same source and dataset. The answer and the dry run name the proposals and operations superseded; a proposal left with nothing to decide ends withdrawn, linked to its replacement, not done."
+      attributes:
+        requirementType: functional
+        priority: medium
+      metadata:
+        created_at: 2026-12-10T01:50:06.755Z
+        updated_at: 2026-12-10T01:50:06.755Z
+        version: 1
+    timestamp: 2026-12-10T01:50:06.772Z
+  rewritten: true
+#
+- sequence: 0
+  removedAt: 9
+  change:
+    type: add
+    elementId: motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces
+    layerName: motivation
+    after:
+      id: 47698aa9-9c1b-4b70-a70d-4e70a1868ddf
+      path: motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces
+      spec_node_id: motivation.requirement
+      type: requirement
+      layer_id: motivation
+      name: A Bundle Import Supersedes Only What It Replaces
+      description: "#2088: a bundle import rejects an earlier open bundle proposal's undecided operation only when its plan has an operation on the same entity; the rest stay open for the reviewer. A bundle that matches the workspace rejects every undecided operation of the same source and dataset. The answer and the dry run name the proposals and operations superseded; a proposal left with nothing to decide ends withdrawn, linked to its replacement, not done."
+      attributes:
+        requirementType: functional
+        priority: medium
+      metadata:
+        created_at: 2026-12-10T01:50:06.755Z
+        updated_at: 2026-12-10T01:50:06.755Z
+        version: 1
+      accepted_gaps:
+        - direction: incoming
+          predicate: satisfies
+          other_spec_node_id: business.businessservice
+          reason: The client-interchange capability and the bundle import and proposal services carry it; no business service is specific to supersession.
+          decided_by: agent
+          decided_at: 2026-12-10T01:50:11.781Z
+          changeset: changeset-1796867401426-w9hg8mu0f
+    timestamp: 2026-12-10T01:50:11.783Z
+  rewritten: true
+#
+- sequence: 0
+  removedAt: 10
+  change:
+    type: add
+    elementId: motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces
+    layerName: motivation
+    after:
+      id: 47698aa9-9c1b-4b70-a70d-4e70a1868ddf
+      path: motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces
+      spec_node_id: motivation.requirement
+      type: requirement
+      layer_id: motivation
+      name: A Bundle Import Supersedes Only What It Replaces
+      description: "#2088: a bundle import rejects an earlier open bundle proposal's undecided operation only when its plan has an operation on the same entity; the rest stay open for the reviewer. A bundle that matches the workspace rejects every undecided operation of the same source and dataset. The answer and the dry run name the proposals and operations superseded; a proposal left with nothing to decide ends withdrawn, linked to its replacement, not done."
+      attributes:
+        requirementType: functional
+        priority: medium
+      metadata:
+        created_at: 2026-12-10T01:50:06.755Z
+        updated_at: 2026-12-10T01:50:06.755Z
+        version: 1
+      accepted_gaps:
+        - direction: incoming
+          predicate: satisfies
+          other_spec_node_id: business.businessservice
+          reason: The client-interchange capability and the bundle import and proposal services carry it; no business service is specific to supersession.
+          decided_by: agent
+          decided_at: 2026-12-10T01:50:11.781Z
+          changeset: changeset-1796867401426-w9hg8mu0f
+        - direction: incoming
+          predicate: satisfies
+          other_spec_node_id: data-store.collection
+          reason: Supersession uses the existing proposal status and link tables; no storage is added.
+          decided_by: agent
+          decided_at: 2026-12-10T01:50:13.319Z
+          changeset: changeset-1796867401426-w9hg8mu0f
+    timestamp: 2026-12-10T01:50:13.320Z
+  rewritten: true
+#

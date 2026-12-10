@@ -10,6 +10,13 @@ decides every operation (422 together with `apply=true`); `summary=true` answers
 with the proposal's id, status, review_only and one line per operation instead of
 the proposal itself, so a large plan answers compactly. A bundle that matches the
 workspace proposes nothing.
+
+An import supersedes only what it replaces (#2088): the undecided operations of the
+taxonomy's earlier open proposals from the same bundle source that the new plan repeats
+(an operation on the same entity) are rejected, and the rest stay open for their
+reviewer. A bundle that matches the workspace rejects every undecided operation of the same
+source and dataset. `supersedes` names the proposals and operations, on a dry run as
+what it would reject; a proposal with nothing left to decide ends withdrawn.
 """
 
 from typing import Any
@@ -24,6 +31,8 @@ from adapters.web.schemas.bundles import (
     BundleImportResponse,
     BundleKindCounts,
     BundleProposalSummary,
+    BundleSuperseded,
+    BundleSupersededOperation,
 )
 from domain.interchange.bundle import BundleError
 from domain.ontology.exceptions import (
@@ -57,6 +66,20 @@ def _proposal_summary(proposal: ChangeProposal) -> BundleProposalSummary:
     )
 
 
+def _superseded(result: BundleImportResult) -> list[BundleSuperseded]:
+    return [
+        BundleSuperseded(
+            proposal_id=s.proposal.id,
+            title=s.proposal.title,
+            operations=[
+                BundleSupersededOperation(id=o.id, summary=_operation_line(o)) for o in s.operations
+            ],
+            closes_all=s.closes_all,
+        )
+        for s in result.supersedes
+    ]
+
+
 def _response(
     service: ProposalService, result: BundleImportResult, summary: bool = False
 ) -> BundleImportResponse:
@@ -74,6 +97,7 @@ def _response(
             for kind, c in plan.counts.items()
         },
         deletes=plan.deletes,
+        supersedes=_superseded(result),
         proposal=(
             proposal_response(service, proposal, dry_run=result.dry_run)
             if proposal is not None and not summary
