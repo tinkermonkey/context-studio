@@ -1250,7 +1250,7 @@ motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
   type: requirement
   layer_id: motivation
   name: The Bundle Format States How Its Versions Stay Compatible
-  description: "#2094: adding optional keys never bumps the bundle version; consumers ignore keys they do not know; the version is bumped only for a breaking change; each version lists what it added (domain/interchange/bundle.py, the export and import route descriptions). No version negotiation."
+  description: "#2094: adding optional keys never bumps the bundle version; consumers ignore keys they do not know, Context Studio's own import too, in every place including a relationship entry, `revision` and a `distinguish_from` entry (#2106); the version is bumped only for a breaking change; each version lists what it added (domain/interchange/bundle.py, the export and import route descriptions). No version negotiation."
   attributes:
     requirementType: functional
     priority: medium

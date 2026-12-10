@@ -49,9 +49,9 @@ older version can still read the document, not how much it holds:
   as valid as before, and an import that finds it absent leaves the field as it is.
 - A consumer ignores the keys it does not know. A v2 reader of a v3 export skips
   `inverse`, `previous_identifiers` and the rest, and reads everything else.
-  Context Studio's own import is the exception where it checks a whole entry
-  (a relationship's keys, `revision`, a `distinguish_from` entry): it refuses a
-  key it does not know there, so a producer sends none of its own in those places.
+  Context Studio's own import does the same everywhere, in a relationship entry,
+  in `revision` and in a `distinguish_from` entry too. It refuses a value it
+  cannot read (a missing or mistyped key it needs), never a key it does not know.
 - The version is bumped only for a breaking change: a key removed or renamed, a
   key's meaning changed, or a new required key. An old reader would misread such
   a document, so it must be told by the version.
@@ -311,7 +311,6 @@ BUNDLE_VERSION = 3
 # Versions an import reads: v0 carries a relationship type's structure and edge
 # attributes in `constraints` (House's keys) and has no predicate catalog.
 _READABLE_VERSIONS = (0, 1, 2, 3)
-_RELATIONSHIP_KEYS = {"source", "property", "target", "attributes"}
 _Keyed = TypeVar("_Keyed", ConceptScheme, Class)
 
 K, T = OperationKind, OperationType
@@ -1755,7 +1754,7 @@ def _revision(bundle: dict[str, Any]) -> SourceRevision | None:
     raw = bundle.get("revision")
     if raw is None:
         return None
-    if not isinstance(raw, dict) or set(raw) - {"repo", "commit", "version"}:
+    if not isinstance(raw, dict):
         raise BundleError(f"A bundle's revision is an object of repo, commit and version: {raw!r}")
     try:
         return SourceRevision(
@@ -1786,7 +1785,7 @@ def _distinguish_from(spec: dict[str, Any], where: str) -> list[dict[str, str]]:
         raise BundleError(f"{where}: distinguish_from must be a list of {{class, when}}")
     checked: list[dict[str, str]] = []
     for entry in entries:
-        if not isinstance(entry, dict) or set(entry) - {"class", "when"}:
+        if not isinstance(entry, dict):
             raise BundleError(f"{where}: each distinguish_from entry is {{class, when}}")
         name, when = entry.get("class"), entry.get("when")
         if not isinstance(name, str) or not name.strip():
@@ -2090,15 +2089,10 @@ def _relationship_attributes(
     A bundle relationship's attributes, checked against its property's edge_properties.
 
     Raises:
-        BundleError: For keys other than source, property, target and attributes,
-            attributes that are not an object of JSON scalars, or names the
-            property's constraints.edge_properties does not list
+        BundleError: For attributes that are not an object of JSON scalars, or names
+            the property's constraints.edge_properties does not list. Other keys of the
+            entry are ignored.
     """
-    extra = set(spec) - _RELATIONSHIP_KEYS
-    if extra:
-        raise BundleError(
-            f"Relationship {spec} has unknown keys {sorted(extra)}; edge values go in 'attributes'"
-        )
     attributes = spec.get("attributes") or {}
     try:
         validate_relationship_attributes(attributes)

@@ -1,0 +1,15 @@
+id: changeset-1796908081477-7tw8mo6lg
+name: bundle-import-ignores-unknown-keys
+description: |-
+  #2106: Context Studio's bundle import ignores unknown keys in a relationship entry, in `revision` and in a `distinguish_from` entry, as it does elsewhere, so it follows the compatibility rule of #2094.
+
+  **In scope:** `motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible` (description says the import follows the rule everywhere).
+
+  **Done when:** the requirement's description names no exception.
+created: 2026-12-10T13:08:01.494Z
+modified: 2026-12-10T13:08:33.693Z
+status: committed
+baseSnapshot: v2:sha256:b2a5cfbfe957cec03f3198ebc699160eca7166add471df9582d736841c8e6256
+origin:
+  kind: plan
+purpose: plan

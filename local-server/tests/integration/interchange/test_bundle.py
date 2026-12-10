@@ -256,12 +256,15 @@ def test_identifier_owned_by_another_taxonomy_is_refused(importer, service, repo
         load_bundle(importer, _bundle())
 
 
-def test_relationship_with_unknown_keys_is_rejected(importer, service, repo):
+def test_relationship_with_unknown_keys_is_read_without_them(importer, service, repo):
+    """The compatibility rule (#2094): a consumer ignores keys it does not know (#2106)."""
+    load_bundle(importer, _bundle())
     bundle = _bundle()
     bundle["relationships"][0]["quantity"] = 2
 
-    with pytest.raises(BundleError, match=r"unknown keys \['quantity'\]; edge values go in"):
-        load_bundle(importer, bundle)
+    plan = load_bundle(importer, bundle)
+
+    assert plan.changed == 0  # the same edge, the unknown key left out of it
 
 
 def test_relationship_attributes_the_property_does_not_list_are_refused(importer, service, repo):

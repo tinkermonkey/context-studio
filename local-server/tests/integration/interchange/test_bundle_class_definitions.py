@@ -107,6 +107,19 @@ def test_new_classes_can_name_each_other_and_carry_definitions(importer, repo, s
     _assert_round_trip_writes_nothing(importer, repo, session_factory, _taxonomy_id(repo, "house"))
 
 
+def test_a_distinguish_from_entry_with_unknown_keys_is_read_without_them(importer, repo):
+    exported = _house(importer, repo)
+    load_bundle(importer, _defined(exported))
+    bundle = _house(importer, repo)
+    tool = by_key(bundle["classes"], "identifier", "house_resource_tool")
+    tool["distinguish_from"][0]["note"] = "a producer's own key"
+
+    plan = load_bundle(importer, bundle)
+
+    assert plan.changed == 0
+    assert repo.get_by_identifier("house_resource_tool").distinguish_from
+
+
 def test_a_bundle_without_the_keys_leaves_them(importer, repo):
     exported = _house(importer, repo)
     load_bundle(importer, _defined(exported))

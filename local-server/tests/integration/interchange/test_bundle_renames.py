@@ -457,7 +457,7 @@ def test_a_dry_run_of_a_new_taxonomy_records_the_revision(house, tmp_path):
 
 @pytest.mark.parametrize(
     "revision",
-    ["abc1234", {"repo": "x", "branch": "main"}, {"commit": 7}],
+    ["abc1234", {"commit": 7}],
 )
 def test_a_malformed_revision_is_refused(importer, house, revision):
     bundle = copy.deepcopy(house)
@@ -465,6 +465,16 @@ def test_a_malformed_revision_is_refused(importer, house, revision):
 
     with pytest.raises(BundleError, match="revision"):
         importer.import_bundle(bundle)
+
+
+def test_a_revision_with_unknown_keys_is_read_without_them(importer, house):
+    bundle = copy.deepcopy(house)
+    bundle["revision"] = {**REVISION, "branch": "main"}
+    by_key(bundle["classes"], "identifier", "house_resource_tool")["title"] = "Tools"
+
+    result = importer.import_bundle(bundle, dry_run=True)
+
+    assert result.proposal.source_revision.commit == "abc1234"
 
 
 def test_a_v2_bundle_still_imports(importer, repo, house):
