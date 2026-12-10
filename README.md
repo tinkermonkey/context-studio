@@ -92,4 +92,4 @@ When the API changes, run `local-server/scripts/update_api_specs.py`, then `npm 
 
 ## License
 
-The repository has no license file yet, so no license is granted for the code.
+[MIT](LICENSE).
