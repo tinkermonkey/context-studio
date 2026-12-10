@@ -5484,6 +5484,42 @@ class ProposalService:
             self._revert.revert_with_summary(proposal.id, on_reverted=close_proposal)
         return self._get(proposal_id)
 
+    def close_superseded(
+        self, proposal_id: str, superseded_by: str | None = None
+    ) -> ChangeProposal:
+        """
+        End a proposal whose every operation was rejected as superseded
+        (a newer import of the same bundle) as withdrawn, not done: it reads as
+        superseded. With superseded_by, the proposal that replaces it is linked
+        to it (supersedes). Nothing was applied, so there is nothing to roll back.
+
+        Raises:
+            ChangeProposalNotFoundError: If the proposal does not exist
+            ChangeProposalStateError: If it is not done, has an operation that is
+                not rejected, or names itself
+        """
+        if superseded_by == proposal_id:
+            raise ChangeProposalStateError("A proposal can't supersede itself")
+        with self._lock(proposal_id):
+            proposal = self._get(proposal_id)
+            if proposal.status is not ProposalStatus.DONE or any(
+                o.status is not OperationStatus.REJECTED for o in proposal.operations
+            ):
+                raise ChangeProposalStateError(
+                    f"Change proposal {proposal_id} is not one whose operations were all rejected"
+                )
+            self._proposals.set_status(proposal_id, ProposalStatus.WITHDRAWN)
+            if superseded_by is not None:
+                self._proposals.add_link(
+                    ProposalLink(
+                        superseded_by,
+                        ProposalLinkKind.SUPERSEDES,
+                        proposal_id,
+                        datetime.now(timezone.utc),
+                    )
+                )
+        return self._get(proposal_id)
+
     def links_of(self, proposal_id: str) -> list[ProposalLink]:
         """Every link from or to the proposal (supersedes, reverses), oldest first."""
         return self._proposals.links_of(proposal_id)

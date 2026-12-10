@@ -105,7 +105,7 @@ def test_a_new_run_supersedes_the_earlier_open_one(world):
 
     service.reimport("spec/", dry_run=False)
 
-    assert proposals.get(first.id).status is ProposalStatus.DONE
+    assert proposals.get(first.id).status is ProposalStatus.WITHDRAWN
     assert proposals.get(first.id).operations[0].status is OperationStatus.REJECTED
 
 

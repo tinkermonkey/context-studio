@@ -325,6 +325,30 @@ def test_route_review_only_keeps_the_policy_off_the_proposal(client, importer, r
     assert not any(o.get("auto_apply") for o in review.json()["proposal"]["operations"])
 
 
+def test_route_names_what_the_import_supersedes(client, importer, session_factory):
+    house = house_with_kits()
+    importer.import_bundle(house, apply=True)
+    first = copy.deepcopy(house)
+    first["taxonomy"]["description"] = "First change"
+    older = client.post("/api/v1/interchange/bundles", json=first).json()["proposal"]
+    second = copy.deepcopy(house)
+    second["taxonomy"]["description"] = "Second change"
+
+    dry = client.post(
+        "/api/v1/interchange/bundles", params={"dry_run": True, "summary": True}, json=second
+    ).json()
+    real = client.post("/api/v1/interchange/bundles", json=second).json()
+
+    for body in (dry, real):
+        [superseded] = body["supersedes"]
+        assert superseded["proposal_id"] == older["id"]
+        assert superseded["closes_all"] is True
+        assert [o["id"] for o in superseded["operations"]] == [o["id"] for o in older["operations"]]
+        assert all(o["summary"].startswith("update taxonomy") for o in superseded["operations"])
+    stored = SQLiteChangeProposalRepository(session_factory).get(older["id"])
+    assert stored.status is ProposalStatus.WITHDRAWN
+
+
 def test_route_refuses_review_only_with_apply(client):
     response = client.post(
         "/api/v1/interchange/bundles",

@@ -5962,6 +5962,11 @@ export interface components {
        * @description The entities the plan deletes, described
        */
       deletes?: string[];
+      /**
+       * Supersedes
+       * @description The earlier open proposals of this bundle source that the import rejects operations of (on a dry run: would), because the new plan repeats them; when the plan is empty, every undecided operation of the same source and dataset
+       */
+      supersedes?: components["schemas"]["BundleSuperseded"][];
       /** @description The proposal (not stored on a dry run); None when the workspace already matches the bundle, on a dry run that would create the taxonomy, or when `summary=true` asked for it in brief (see `proposal_summary`) */
       proposal?: components["schemas"]["ChangeProposalResponse"] | null;
       /** @description With `summary=true`, the proposal in brief; None otherwise or when there is no proposal */
@@ -6018,6 +6023,48 @@ export interface components {
        * @description One line per operation: its type, the kind of entity and its identifier (else its target id), as `create class cat`
        */
       operations?: string[];
+    };
+    /**
+     * BundleSuperseded
+     * @description An earlier import's open proposal that this import supersedes, in whole or in part.
+     */
+    BundleSuperseded: {
+      /**
+       * Proposal Id
+       * @description The earlier proposal
+       */
+      proposal_id: string;
+      /**
+       * Title
+       * @description Its title
+       */
+      title: string;
+      /**
+       * Operations
+       * @description Its undecided operations the import rejects as superseded
+       */
+      operations: components["schemas"]["BundleSupersededOperation"][];
+      /**
+       * Closes All
+       * @description Nothing is left of it to decide: it ends withdrawn (linked to the new proposal), not done. False: the rest stays open for its reviewer
+       */
+      closes_all: boolean;
+    };
+    /**
+     * BundleSupersededOperation
+     * @description An undecided operation of an earlier proposal that the import rejects.
+     */
+    BundleSupersededOperation: {
+      /**
+       * Id
+       * @description The operation's id
+       */
+      id: string;
+      /**
+       * Summary
+       * @description The operation's type, kind and identifier, as in `proposal_summary`
+       */
+      summary: string;
     };
     /**
      * CancelBatchResponse
