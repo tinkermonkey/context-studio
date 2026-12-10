@@ -42,6 +42,35 @@ reading and writing files is left to the scripts.
                                "curation": {}}]}]
     }
 
+Compatibility (#2094). The version number says whether a reader built for an
+older version can still read the document, not how much it holds:
+
+- Adding an optional key never bumps the version. A bundle without the key is
+  as valid as before, and an import that finds it absent leaves the field as it is.
+- A consumer ignores the keys it does not know. A v2 reader of a v3 export skips
+  `inverse`, `previous_identifiers` and the rest, and reads everything else.
+  Context Studio's own import is the exception where it checks a whole entry
+  (a relationship's keys, `revision`, a `distinguish_from` entry): it refuses a
+  key it does not know there, so a producer sends none of its own in those places.
+- The version is bumped only for a breaking change: a key removed or renamed, a
+  key's meaning changed, or a new required key. An old reader would misread such
+  a document, so it must be told by the version.
+- Each version lists what it added, below, and the export says its version in
+  `version`. There is no version negotiation: an export is always the current version.
+
+What each version added (the sections below say how each works):
+
+- v0 (House's first bundle): a relationship type's structure and edge attributes
+  inside `constraints`; no predicate catalog.
+- v1 (#1483): `predicates`; a property's `cardinality`, `hierarchy`, `symmetric` and
+  typed `attributes`; `derived` on classes and properties.
+- v2 (#1757): `mappings`.
+- v3 (#1900, #1893): a predicate's `inverse`, `transitive`, `symmetric`, `reflexive`
+  and `functional`; `previous_identifiers`; the top-level `revision`. Optional keys
+  only, added before this rule: under it, none would have bumped the version.
+- v3, with no bump (#2030): a class's `standard_reference`, `evidence_signals` and
+  `distinguish_from`, and an attribute's `schema`.
+
 Datasets (#1487). A taxonomy's data can be split into named datasets over its
 schema. An export of one dataset carries only that dataset's individuals and
 relationships, and says which dataset in the optional top-level `dataset`; an
