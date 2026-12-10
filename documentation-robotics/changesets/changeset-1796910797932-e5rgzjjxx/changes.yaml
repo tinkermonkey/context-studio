@@ -1,0 +1,41 @@
+- type: update
+  elementId: product.milestone.bundle-import-and-export-are-safe-for-agents
+  layerName: product
+  before:
+    id: b5084ba5-f2c2-472a-9ad7-a973a76d4b1a
+    path: product.milestone.bundle-import-and-export-are-safe-for-agents
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Bundle import and export are safe for agents
+    description: "The open dogfood issues on bundles are fixed: an import can ask for a review-only proposal and a compact answer, never closes another open proposal without saying so, and the bundle format says how its versions stay compatible."
+    attributes:
+      status: active
+      documentation: "The open dogfood issues on bundles are fixed: an import can ask for a review-only proposal and a compact answer (#2085), never closes another open proposal without saying so (#2088), and the bundle format says how its versions stay compatible (#2094). GitHub milestone 29."
+    metadata: &a1
+      created_at: 2026-12-09T21:22:20.709Z
+      updated_at: 2026-12-09T21:22:20.709Z
+      version: 1
+  after:
+    id: b5084ba5-f2c2-472a-9ad7-a973a76d4b1a
+    path: product.milestone.bundle-import-and-export-are-safe-for-agents
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Bundle import and export are safe for agents
+    description: "The open dogfood issues on bundles are fixed: an import can ask for a review-only proposal and a compact answer, never closes another open proposal without saying so, and the bundle format says how its versions stay compatible."
+    attributes:
+      status: completed
+      documentation: |-
+        The open dogfood issues on bundles are fixed: an import can ask for a review-only proposal and a compact answer (#2085), never closes another open proposal without saying so (#2088), and the bundle format says how its versions stay compatible (#2094), which the import itself follows (#2106). GitHub milestone 29.
+
+        Reached 2026-12-10.
+
+        - [x] Every issue in GitHub milestone 29 is closed by a merged PR (#2103, #2104, #2105, #2108)
+        - [x] main CI is green
+        - [x] The DR model describes what merged (each PR's changeset landed)
+        - [x] House and GitHub agree
+    metadata: *a1
+  timestamp: 2026-12-10T13:53:24.568Z
+  sequenceNumber: 0
+#
