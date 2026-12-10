@@ -16,128 +16,61 @@
 <meta property="og:image:alt" content="Context Studio: a local-first workbench for curating an ontology">
 <meta name="twitter:card" content="summary_large_image">
 <title>Context Studio Field Guide</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<!-- Heimdall (@tinkermonkey/heimdall-ui): fonts and design tokens. The Pages workflow copies
+     them from the package into heimdall/; see .github/workflows/field-guide-pages.yml. -->
+<link rel="stylesheet" href="heimdall/fonts/fonts.css">
+<link rel="stylesheet" href="heimdall/base.css">
 <style>
 /* Layout: Heimdall two-surface shell. Dark slate shell (sidebar, topbar, statusbar) in every theme;
    the canvas is light by default and dark navy in dark mode, notched 8px into the shell at top-left. */
-:root {
-  --shell-bg: #0f1729;
-  --shell-bg-2: #13203a;
-  --shell-surface: #1b2949;
-  --shell-border: #1e2a44;
-  --shell-border-2: #2a3a5c;
-  --shell-fg-1: #e6edf3;
-  --shell-fg-2: #a6b1bd;
-  --shell-fg-3: #7d8997;
-  --amber: #fbbf24;
-  --amber-deep: #b45309;
-
-  --canvas-bg: #ffffff;
-  --canvas-bg-2: #f7f9fb;
-  --canvas-card: #ffffff;
-  --canvas-fg-1: #0b1220;
-  --canvas-fg-2: #475569;
-  --canvas-fg-3: #64748b;
-  --canvas-border: #e5e9ee;
-  --canvas-border-strong: #d6dce3;
-
-  --accent-ink: #b45309;
-  --accent-tint: rgba(251, 191, 36, 0.10);
-  --accent-line: rgba(180, 83, 9, 0.35);
-  --ok: #15803d;
-  --ok-tint: rgba(16, 185, 129, 0.10);
-  --warn: #92400e;
-  --warn-tint: rgba(245, 158, 11, 0.08);
-  --warn-line: rgba(245, 158, 11, 0.35);
-  --err: #be123c;
-  --d-indigo: #4f46e5;
-  --d-emerald: #047857;
-  --d-cyan: #0e7490;
-  --d-violet: #6d28d9;
-  --d-amber: #b45309;
-  --d-rose: #be123c;
-  --d-slate: #475569;
-  --graph-edge: #aab4c2;
-
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+/* Colors come from Heimdall's tokens (heimdall/base.css): bare RGB triplets, read as rgb(var(--x)).
+   Heimdall switches the canvas to dark under body.dark-canvas, which the script at the top of the body
+   sets from prefers-color-scheme (or the host's data-theme). The aliases below are declared on body so
+   they follow that class. */
+body {
+  --amber: rgb(var(--accent-primary));
+  --amber-deep: rgb(var(--accent-primary-deep));
+  --accent-ink: rgb(var(--accent-primary-deep));
+  --accent-tint: rgb(var(--accent-primary) / 0.10);
+  --accent-line: rgb(var(--accent-primary-deep) / 0.35);
+  --ok: rgb(var(--status-ok-fg));
+  --ok-tint: rgb(var(--status-emerald) / 0.10);
+  --warn: rgb(var(--semantic-amber-fg));
+  --warn-tint: rgb(var(--status-amber) / 0.08);
+  --warn-line: rgb(var(--status-amber) / 0.35);
+  --err: rgb(var(--semantic-rose-fg));
+  --d-indigo: rgb(var(--graph-layer-2));
+  --d-emerald: rgb(var(--graph-layer-1));
+  --d-cyan: rgb(var(--graph-layer-3));
+  --d-violet: rgb(var(--graph-layer-5));
+  --d-amber: rgb(var(--accent-primary-deep));
+  --d-rose: rgb(var(--graph-layer-4));
+  --d-slate: rgb(var(--graph-layer-12));
+  --graph-edge: rgb(var(--graph-edge-marker));
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --canvas-bg: #0b1426;
-    --canvas-bg-2: #13203a;
-    --canvas-card: #111c33;
-    --canvas-fg-1: #e2e8f0;
-    --canvas-fg-2: #a3b1c4;
-    --canvas-fg-3: #8593a8;
-    --canvas-border: #22314f;
-    --canvas-border-strong: #354973;
-    --accent-ink: #fbbf24;
-    --accent-tint: rgba(251, 191, 36, 0.10);
-    --accent-line: rgba(251, 191, 36, 0.35);
-    --ok: #34d399;
-    --ok-tint: rgba(16, 185, 129, 0.12);
-    --warn: #fcd34d;
-    --warn-tint: rgba(245, 158, 11, 0.08);
-    --warn-line: rgba(245, 158, 11, 0.35);
-    --err: #fb7185;
-    --d-indigo: #818cf8;
-    --d-emerald: #34d399;
-    --d-cyan: #22d3ee;
-    --d-violet: #a78bfa;
-    --d-amber: #fbbf24;
-    --d-rose: #fb7185;
-    --d-slate: #94a3b8;
-  --graph-edge: #4a5d85;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --canvas-bg: #0b1426;
-  --canvas-bg-2: #13203a;
-  --canvas-card: #111c33;
-  --canvas-fg-1: #e2e8f0;
-  --canvas-fg-2: #a3b1c4;
-  --canvas-fg-3: #8593a8;
-  --canvas-border: #22314f;
-  --canvas-border-strong: #354973;
-  --accent-ink: #fbbf24;
-  --accent-tint: rgba(251, 191, 36, 0.10);
-  --accent-line: rgba(251, 191, 36, 0.35);
-  --ok: #34d399;
-  --ok-tint: rgba(16, 185, 129, 0.12);
-  --warn: #fcd34d;
-  --warn-tint: rgba(245, 158, 11, 0.08);
-  --warn-line: rgba(245, 158, 11, 0.35);
-  --err: #fb7185;
-  --d-indigo: #818cf8;
-  --d-emerald: #34d399;
-  --d-cyan: #22d3ee;
-  --d-violet: #a78bfa;
-  --d-amber: #fbbf24;
-  --d-rose: #fb7185;
-  --d-slate: #94a3b8;
-  --graph-edge: #4a5d85;
+body.dark-canvas {
+  --accent-ink: rgb(var(--accent-primary));
+  --accent-line: rgb(var(--accent-primary) / 0.35);
+  --d-amber: rgb(var(--accent-primary));
+  --graph-edge: rgb(var(--canvas-fg-4));
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { background: var(--shell-bg); }
+html { background: rgb(var(--shell-bg)); }
 body { margin: 0; }
 body {
-  background: var(--shell-bg);
-  color: var(--canvas-fg-1);
+  background: rgb(var(--shell-bg));
+  color: rgb(var(--canvas-fg-1));
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: rgba(251, 191, 36, 0.25); }
+::selection { background: rgb(var(--accent-primary) / 0.25); }
 a { color: inherit; }
-:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.35); border-radius: 4px; }
+:focus-visible { outline: none; box-shadow: 0 0 0 3px rgb(var(--accent-primary) / 0.35); border-radius: 4px; }
 code, .mono { font-family: var(--font-mono); }
 
 /* ---------- shell ---------- */
@@ -151,45 +84,46 @@ code, .mono { font-family: var(--font-mono); }
   top: 0;
   height: 100vh;
   overflow-y: auto;
-  background: var(--shell-bg-2);
-  border-right: 1px solid var(--shell-border);
+  background: rgb(var(--shell-bg-2));
+  border-right: 1px solid rgb(var(--shell-border));
   display: flex;
   flex-direction: column;
   gap: 18px;
   padding: 16px 12px 16px max(12px, env(safe-area-inset-left, 0px));
-  color: var(--shell-fg-2);
+  color: rgb(var(--shell-fg-2));
 }
 .brand { display: flex; align-items: center; gap: 10px; padding: 2px 6px 0; text-decoration: none; }
 .brand-mark { width: 30px; height: 30px; flex: none; display: block; }
-.brand-name { color: var(--shell-fg-1); font-weight: 600; font-size: 14px; letter-spacing: -0.01em; }
-.brand-sub { font: 500 10px/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--shell-fg-3); }
+.brand-name { color: rgb(var(--shell-fg-1)); font-weight: 600; font-size: 14px; letter-spacing: -0.01em; }
+.brand-sub { font: 500 10px/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--shell-fg-3)); }
 .nav { display: flex; flex-direction: column; gap: 16px; }
 .nav-group { display: flex; flex-direction: column; gap: 2px; }
 .nav-label {
   font: 500 10px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--shell-fg-3); padding: 0 10px 6px;
+  color: rgb(var(--shell-fg-3)); padding: 0 10px 6px;
 }
 .nav a {
   position: relative;
   display: flex; align-items: center; gap: 10px;
   padding: 7px 10px; border-radius: 6px;
-  color: var(--shell-fg-2); text-decoration: none; font-weight: 500; font-size: 13.5px;
+  color: rgb(var(--shell-fg-2)); text-decoration: none; font-weight: 500; font-size: 13.5px;
   transition: background 120ms ease, color 120ms ease;
   white-space: nowrap;
 }
-.nav a:hover { background: var(--shell-surface); color: var(--shell-fg-1); }
-.nav a[aria-current="page"] { background: var(--shell-surface); color: var(--shell-fg-1); }
+.nav a:hover { background: rgb(var(--shell-surface)); color: rgb(var(--shell-fg-1)); }
+.nav a[aria-current="page"] { background: rgb(var(--shell-surface)); color: rgb(var(--shell-fg-1)); }
 .nav a[aria-current="page"]::before {
   content: ""; position: absolute; left: -12px; top: 6px; bottom: 6px; width: 2px; background: var(--amber); border-radius: 0 2px 2px 0;
 }
-.nav a svg { flex: none; color: var(--shell-fg-3); }
+.nav a svg { flex: none; color: rgb(var(--shell-fg-3)); }
 .nav a[aria-current="page"] svg { color: var(--amber); }
-.nav .count { margin-left: auto; font: 500 10.5px/1 var(--font-mono); color: var(--shell-fg-3); }
+.nav .count { margin-left: auto; font: 500 10.5px/1 var(--font-mono); color: rgb(var(--shell-fg-3)); }
 .sidebar-foot {
-  margin-top: auto; padding: 10px; border: 1px solid var(--shell-border); border-radius: 8px;
-  font-size: 12px; color: var(--shell-fg-3); line-height: 1.5;
+  margin-top: auto; padding: 10px; border: 1px solid rgb(var(--shell-border)); border-radius: 8px;
+  font-size: 12px; color: rgb(var(--shell-fg-3)); line-height: 1.5;
 }
-.sidebar-foot strong { color: var(--shell-fg-2); font-weight: 500; }
+.sidebar-foot strong { color: rgb(var(--shell-fg-2)); font-weight: 500; }
+.sidebar-foot a { color: rgb(var(--shell-fg-2)); text-decoration: underline; text-underline-offset: 2px; }
 
 .main { display: flex; flex-direction: column; min-width: 0; }
 .topbar {
@@ -197,25 +131,25 @@ code, .mono { font-family: var(--font-mono); }
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
   min-height: 48px;
   padding: 8px max(20px, env(safe-area-inset-right, 0px)) 8px 20px;
-  background: var(--shell-bg-2);
-  border-bottom: 1px solid var(--shell-border);
-  color: var(--shell-fg-2);
+  background: rgb(var(--shell-bg-2));
+  border-bottom: 1px solid rgb(var(--shell-border));
+  color: rgb(var(--shell-fg-2));
 }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--shell-bg-2); }
-.crumbs { font: 500 12px/1 var(--font-mono); color: var(--shell-fg-3); display: flex; gap: 8px; align-items: center; min-width: 0; }
-.crumbs b { color: var(--shell-fg-1); font-weight: 500; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: rgb(var(--shell-bg-2)); }
+.crumbs { font: 500 12px/1 var(--font-mono); color: rgb(var(--shell-fg-3)); display: flex; gap: 8px; align-items: center; min-width: 0; }
+.crumbs b { color: rgb(var(--shell-fg-1)); font-weight: 500; }
 .topbar-chips { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
 .env-pill {
   font: 500 11px/1 var(--font-mono); padding: 5px 9px; border-radius: 999px;
-  border: 1px solid rgba(251, 191, 36, 0.28); background: rgba(251, 191, 36, 0.10); color: var(--amber);
+  border: 1px solid rgb(var(--accent-primary) / 0.28); background: rgb(var(--accent-primary) / 0.10); color: var(--amber);
 }
 .shell-chip {
   font: 500 11px/1 var(--font-mono); padding: 5px 8px; border-radius: 4px;
-  border: 1px solid var(--shell-border-2); color: var(--shell-fg-2);
+  border: 1px solid rgb(var(--shell-border-2)); color: rgb(var(--shell-fg-2));
 }
 .canvas {
   flex: 1;
-  background: var(--canvas-bg);
+  background: rgb(var(--canvas-bg));
   border-top-left-radius: 8px;
   margin-top: 6px;
   min-width: 0;
@@ -229,13 +163,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .statusbar {
   display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center;
   padding: 7px max(20px, env(safe-area-inset-right, 0px)) 7px 20px;
-  background: var(--shell-bg-2); border-top: 1px solid var(--shell-border);
-  font: 500 11px/1.3 var(--font-mono); color: var(--shell-fg-3);
+  background: rgb(var(--shell-bg-2)); border-top: 1px solid rgb(var(--shell-border));
+  font: 500 11px/1.3 var(--font-mono); color: rgb(var(--shell-fg-3));
 }
-.statusbar .live { display: inline-flex; align-items: center; gap: 7px; color: var(--shell-fg-2); }
-.dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block; }
+.statusbar .live { display: inline-flex; align-items: center; gap: 7px; color: rgb(var(--shell-fg-2)); }
+.dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--status-emerald)); display: inline-block; }
 .dot::after {
-  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #10b981;
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgb(var(--status-emerald));
   animation: pulse 1.6s ease-out infinite;
 }
 @keyframes pulse { from { transform: scale(0.6); opacity: 0.5; } to { transform: scale(2.2); opacity: 0; } }
@@ -245,48 +179,48 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .page { display: flex; flex-direction: column; gap: 28px; }
 .page-head { display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
 .eyebrow {
-  font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--canvas-fg-3);
+  font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: rgb(var(--canvas-fg-3));
   display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
 }
 .eyebrow .tag { color: var(--accent-ink); }
 h1 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -0.022em; text-wrap: balance; }
 .hero h1 { font-size: 34px; letter-spacing: -0.028em; }
-.lede { margin: 0; color: var(--canvas-fg-2); font-size: 15.5px; line-height: 1.6; max-width: 68ch; }
+.lede { margin: 0; color: rgb(var(--canvas-fg-2)); font-size: 15.5px; line-height: 1.6; max-width: 68ch; }
 h2 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
 h3 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
 p { margin: 0; }
-.muted { color: var(--canvas-fg-2); }
+.muted { color: rgb(var(--canvas-fg-2)); }
 .small { font-size: 12.5px; }
 .section { display: flex; flex-direction: column; gap: 12px; }
 .section-head { display: flex; flex-direction: column; gap: 4px; }
-.section-head p { color: var(--canvas-fg-2); max-width: 72ch; }
+.section-head p { color: rgb(var(--canvas-fg-2)); max-width: 72ch; }
 
 /* ---------- primitives ---------- */
 .chip {
   display: inline-flex; align-items: center; gap: 5px;
   font: 500 11.5px/1 var(--font-mono); padding: 4px 7px; border-radius: 4px;
-  border: 1px solid var(--canvas-border-strong); background: var(--canvas-bg-2); color: var(--canvas-fg-2);
+  border: 1px solid rgb(var(--canvas-border-strong)); background: rgb(var(--canvas-bg-2)); color: rgb(var(--canvas-fg-2));
   white-space: nowrap;
 }
 .chip.accent { border-color: var(--accent-line); background: var(--accent-tint); color: var(--accent-ink); }
-.chip.ok { border-color: rgba(16, 185, 129, 0.3); background: var(--ok-tint); color: var(--ok); }
+.chip.ok { border-color: rgb(var(--status-emerald) / 0.3); background: var(--ok-tint); color: var(--ok); }
 .chip.warn { border-color: var(--warn-line); background: var(--warn-tint); color: var(--warn); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 code.inline {
   font-size: 12.5px; padding: 1px 5px; border-radius: 4px;
-  background: var(--canvas-bg-2); border: 1px solid var(--canvas-border); color: var(--canvas-fg-1);
+  background: rgb(var(--canvas-bg-2)); border: 1px solid rgb(var(--canvas-border)); color: rgb(var(--canvas-fg-1));
   overflow-wrap: anywhere;
 }
 .panel {
-  border: 1px solid var(--canvas-border); border-radius: 8px; background: var(--canvas-card);
+  border: 1px solid rgb(var(--canvas-border)); border-radius: 8px; background: rgb(var(--canvas-card));
   min-width: 0;
 }
 .panel-head {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-  padding: 11px 16px; border-bottom: 1px solid var(--canvas-border);
-  background: var(--canvas-bg-2); border-radius: 8px 8px 0 0;
+  padding: 11px 16px; border-bottom: 1px solid rgb(var(--canvas-border));
+  background: rgb(var(--canvas-bg-2)); border-radius: 8px 8px 0 0;
 }
-.panel-head .eyebrow { color: var(--canvas-fg-2); }
+.panel-head .eyebrow { color: rgb(var(--canvas-fg-2)); }
 .panel-head .right { margin-left: auto; }
 .panel-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 
@@ -296,248 +230,248 @@ code.inline {
 
 /* stat tiles: 2px colored left bar keyed to the metric */
 .stat {
-  position: relative; padding: 14px 16px 14px 18px; border: 1px solid var(--canvas-border); border-radius: 8px;
-  background: var(--canvas-card); display: flex; flex-direction: column; gap: 6px; overflow: hidden;
+  position: relative; padding: 14px 16px 14px 18px; border: 1px solid rgb(var(--canvas-border)); border-radius: 8px;
+  background: rgb(var(--canvas-card)); display: flex; flex-direction: column; gap: 6px; overflow: hidden;
 }
 .stat::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--bar, var(--amber)); }
 .stat .num { font: 700 28px/1 var(--font-mono); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.stat .label { font: 500 10.5px/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--canvas-fg-3); }
-.stat .note { font-size: 12.5px; color: var(--canvas-fg-2); }
+.stat .label { font: 500 10.5px/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--canvas-fg-3)); }
+.stat .note { font-size: 12.5px; color: rgb(var(--canvas-fg-2)); }
 
 /* the one-door diagram */
 .door {
   display: grid; grid-template-columns: 1.1fr 0.9fr 1fr 1.1fr; gap: 0; align-items: stretch;
-  border: 1px solid var(--canvas-border); border-radius: 8px; background: var(--canvas-bg-2); overflow: hidden;
+  border: 1px solid rgb(var(--canvas-border)); border-radius: 8px; background: rgb(var(--canvas-bg-2)); overflow: hidden;
 }
 .door-col { padding: 14px; display: flex; flex-direction: column; gap: 8px; position: relative; min-width: 0; }
-.door-col + .door-col { border-left: 1px dashed var(--canvas-border-strong); }
+.door-col + .door-col { border-left: 1px dashed rgb(var(--canvas-border-strong)); }
 .door-col + .door-col::before {
   content: ""; position: absolute; left: -6px; top: 50%; width: 10px; height: 10px; margin-top: -5px;
-  border-top: 1px solid var(--canvas-fg-3); border-right: 1px solid var(--canvas-fg-3);
-  transform: rotate(45deg); background: var(--canvas-bg-2);
+  border-top: 1px solid rgb(var(--canvas-fg-3)); border-right: 1px solid rgb(var(--canvas-fg-3));
+  transform: rotate(45deg); background: rgb(var(--canvas-bg-2));
 }
 .door-col .eyebrow { margin-bottom: 2px; }
-.door-col .eyebrow b { color: var(--canvas-fg-1); font-weight: 600; }
+.door-col .eyebrow b { color: rgb(var(--canvas-fg-1)); font-weight: 600; }
 .node {
   display: flex; align-items: center; gap: 8px;
-  padding: 8px 10px; border-radius: 6px; border: 1px solid var(--canvas-border-strong);
-  background: var(--canvas-card); text-decoration: none; font-size: 13px; font-weight: 500;
+  padding: 8px 10px; border-radius: 6px; border: 1px solid rgb(var(--canvas-border-strong));
+  background: rgb(var(--canvas-card)); text-decoration: none; font-size: 13px; font-weight: 500;
   transition: background 120ms ease, border-color 120ms ease;
 }
 .node:hover { border-color: var(--accent-line); }
 .node .sw { width: 3px; align-self: stretch; border-radius: 2px; background: var(--c, var(--d-slate)); flex: none; }
-.node small { display: block; font-weight: 400; color: var(--canvas-fg-3); font-size: 11.5px; }
+.node small { display: block; font-weight: 400; color: rgb(var(--canvas-fg-3)); font-size: 11.5px; }
 .node.focus { border-color: var(--accent-line); background: var(--accent-tint); }
 
 /* stage ladder */
-.ladder { display: flex; flex-direction: column; border: 1px solid var(--canvas-border); border-radius: 8px; overflow: hidden; background: var(--canvas-card); }
+.ladder { display: flex; flex-direction: column; border: 1px solid rgb(var(--canvas-border)); border-radius: 8px; overflow: hidden; background: rgb(var(--canvas-card)); }
 .rung {
   display: grid; grid-template-columns: 56px minmax(0, 1.25fr) minmax(0, 1fr); gap: 0;
-  border-top: 1px solid var(--canvas-border);
+  border-top: 1px solid rgb(var(--canvas-border));
 }
 .rung:first-child { border-top: 0; }
 .rung > div { padding: 14px 16px; min-width: 0; }
 .rung .n {
-  font: 600 13px/1 var(--font-mono); color: var(--canvas-fg-3); background: var(--canvas-bg-2);
-  border-right: 1px solid var(--canvas-border); display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 16px;
+  font: 600 13px/1 var(--font-mono); color: rgb(var(--canvas-fg-3)); background: rgb(var(--canvas-bg-2));
+  border-right: 1px solid rgb(var(--canvas-border)); display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 16px;
 }
 .rung .n span { font-size: 9.5px; letter-spacing: 0.1em; }
 .rung .do { display: flex; flex-direction: column; gap: 6px; }
-.rung .get { border-left: 1px dashed var(--canvas-border); display: flex; flex-direction: column; gap: 6px; }
+.rung .get { border-left: 1px dashed rgb(var(--canvas-border)); display: flex; flex-direction: column; gap: 6px; }
 .rung .get .eyebrow { color: var(--ok); }
-.rung .do .eyebrow { color: var(--canvas-fg-3); }
+.rung .do .eyebrow { color: rgb(var(--canvas-fg-3)); }
 .rung.value .n { color: var(--accent-ink); }
 
 /* flow strip (pipeline card) */
 .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0; row-gap: 10px; }
 .flow .step {
   display: flex; flex-direction: column; gap: 3px;
-  padding: 8px 11px; border: 1px solid var(--canvas-border-strong); border-radius: 6px; background: var(--canvas-card);
+  padding: 8px 11px; border: 1px solid rgb(var(--canvas-border-strong)); border-radius: 6px; background: rgb(var(--canvas-card));
   font-size: 12.5px; font-weight: 500; max-width: 200px;
 }
-.flow .step small { font: 400 11px/1.35 var(--font-mono); color: var(--canvas-fg-3); }
+.flow .step small { font: 400 11px/1.35 var(--font-mono); color: rgb(var(--canvas-fg-3)); }
 .flow .step.hl { border-color: var(--accent-line); background: var(--accent-tint); }
-.flow .link { width: 26px; height: 1px; background: var(--canvas-fg-3); position: relative; flex: none; }
+.flow .link { width: 26px; height: 1px; background: rgb(var(--canvas-fg-3)); position: relative; flex: none; }
 .flow .link::after {
   content: ""; position: absolute; right: 0; top: -3px; width: 6px; height: 6px;
-  border-top: 1px solid var(--canvas-fg-3); border-right: 1px solid var(--canvas-fg-3); transform: rotate(45deg);
+  border-top: 1px solid rgb(var(--canvas-fg-3)); border-right: 1px solid rgb(var(--canvas-fg-3)); transform: rotate(45deg);
 }
 
 /* workflows: UX steps vs agent tool calls */
 .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px dashed var(--canvas-border); }
+.steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px dashed rgb(var(--canvas-border)); }
 .steps li:first-child { border-top: 0; padding-top: 0; }
 .steps .k {
-  width: 22px; height: 22px; border-radius: 4px; border: 1px solid var(--canvas-border-strong); background: var(--canvas-bg-2);
-  font: 600 11px/20px var(--font-mono); text-align: center; color: var(--canvas-fg-2);
+  width: 22px; height: 22px; border-radius: 4px; border: 1px solid rgb(var(--canvas-border-strong)); background: rgb(var(--canvas-bg-2));
+  font: 600 11px/20px var(--font-mono); text-align: center; color: rgb(var(--canvas-fg-2));
 }
 .steps .where { display: block; font: 500 11.5px/1.4 var(--font-mono); color: var(--accent-ink); margin-bottom: 2px; overflow-wrap: anywhere; }
 .term {
-  background: var(--shell-bg); color: var(--shell-fg-2); border: 1px solid var(--shell-border-2); border-radius: 8px;
+  background: rgb(var(--shell-bg)); color: rgb(var(--shell-fg-2)); border: 1px solid rgb(var(--shell-border-2)); border-radius: 8px;
   font: 400 12.5px/1.65 var(--font-mono); overflow-x: auto; min-width: 0;
 }
 .term-head {
-  display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--shell-border);
-  font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--shell-fg-3);
+  display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid rgb(var(--shell-border));
+  font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--shell-fg-3));
 }
 .term-head .right { margin-left: auto; letter-spacing: 0; text-transform: none; }
 .term pre { margin: 0; padding: 12px 14px; white-space: pre; }
-.term .t { color: #fbbf24; }
-.term .c { color: #6e7a87; }
-.term .a { color: #e6edf3; }
-.term .s { color: #34d399; }
+.term .t { color: rgb(var(--accent-primary)); }
+.term .c { color: rgb(var(--shell-fg-3)); }
+.term .a { color: rgb(var(--shell-fg-1)); }
+.term .s { color: rgb(var(--status-emerald)); }
 .copy {
-  font: 500 11px/1 var(--font-mono); color: var(--shell-fg-2); background: transparent; border: 1px solid var(--shell-border-2);
+  font: 500 11px/1 var(--font-mono); color: rgb(var(--shell-fg-2)); background: transparent; border: 1px solid rgb(var(--shell-border-2));
   border-radius: 4px; padding: 5px 8px; cursor: pointer;
 }
-.copy:hover { color: var(--shell-fg-1); border-color: var(--shell-fg-3); }
+.copy:hover { color: rgb(var(--shell-fg-1)); border-color: rgb(var(--shell-fg-3)); }
 
 /* use cases */
-.case { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--canvas-border); border-radius: 8px; background: var(--canvas-card); }
-.case .who { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--canvas-fg-3); }
-.case p { color: var(--canvas-fg-2); font-size: 13.5px; }
+.case { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid rgb(var(--canvas-border)); border-radius: 8px; background: rgb(var(--canvas-card)); }
+.case .who { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--canvas-fg-3)); }
+.case p { color: rgb(var(--canvas-fg-2)); font-size: 13.5px; }
 
 /* area cards on vision */
 .area {
   display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; text-decoration: none;
-  border: 1px solid var(--canvas-border); border-radius: 8px; background: var(--canvas-card);
+  border: 1px solid rgb(var(--canvas-border)); border-radius: 8px; background: rgb(var(--canvas-card));
   transition: border-color 120ms ease, background 120ms ease;
 }
-.area:hover { border-color: var(--accent-line); background: var(--canvas-bg-2); }
+.area:hover { border-color: var(--accent-line); background: rgb(var(--canvas-bg-2)); }
 .area-top { display: flex; align-items: center; gap: 9px; }
-.area-ic { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; border: 1px solid var(--canvas-border-strong); color: var(--c); flex: none; }
+.area-ic { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; border: 1px solid rgb(var(--canvas-border-strong)); color: var(--c); flex: none; }
 .area h3 { font-size: 14px; }
-.area p { color: var(--canvas-fg-2); font-size: 13px; }
-.area .route { margin-top: auto; font: 500 11.5px/1 var(--font-mono); color: var(--canvas-fg-3); }
+.area p { color: rgb(var(--canvas-fg-2)); font-size: 13px; }
+.area .route { margin-top: auto; font: 500 11.5px/1 var(--font-mono); color: rgb(var(--canvas-fg-3)); }
 
 /* values */
-.value { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-top: 1px solid var(--canvas-border); }
+.value { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-top: 1px solid rgb(var(--canvas-border)); }
 .values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
 .value h3 { display: flex; gap: 8px; align-items: center; }
 .value h3 svg { color: var(--ok); flex: none; }
-.value p { color: var(--canvas-fg-2); font-size: 13.5px; }
+.value p { color: rgb(var(--canvas-fg-2)); font-size: 13.5px; }
 .callout {
   display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center;
   padding: 16px 18px; border: 1px solid var(--accent-line); background: var(--accent-tint); border-radius: 8px;
 }
 .callout .big { font: 700 30px/1 var(--font-mono); color: var(--accent-ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.callout p { color: var(--canvas-fg-2); }
-.callout b { color: var(--canvas-fg-1); font-weight: 600; }
+.callout p { color: rgb(var(--canvas-fg-2)); }
+.callout b { color: rgb(var(--canvas-fg-1)); font-weight: 600; }
 
 /* limits (AlertStrip-style) */
 .limits { border: 1px solid var(--warn-line); background: var(--warn-tint); border-radius: 8px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
 .limits .eyebrow { color: var(--warn); }
-.limits ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: var(--canvas-fg-2); font-size: 13px; }
+.limits ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: rgb(var(--canvas-fg-2)); font-size: 13px; }
 
 /* connects-to */
 .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .xlink {
-  display: flex; flex-direction: column; gap: 4px; padding: 11px 14px; border: 1px solid var(--canvas-border); border-radius: 8px;
-  text-decoration: none; background: var(--canvas-card); transition: border-color 120ms ease;
+  display: flex; flex-direction: column; gap: 4px; padding: 11px 14px; border: 1px solid rgb(var(--canvas-border)); border-radius: 8px;
+  text-decoration: none; background: rgb(var(--canvas-card)); transition: border-color 120ms ease;
 }
 .xlink:hover { border-color: var(--accent-line); }
 .xlink .to { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-ink); }
 .xlink b { font-weight: 600; font-size: 13.5px; }
-.xlink span { color: var(--canvas-fg-2); font-size: 12.5px; }
+.xlink span { color: rgb(var(--canvas-fg-2)); font-size: 12.5px; }
 
 /* tables */
-.table-wrap { overflow-x: auto; border: 1px solid var(--canvas-border); border-radius: 8px; background: var(--canvas-card); }
+.table-wrap { overflow-x: auto; border: 1px solid rgb(var(--canvas-border)); border-radius: 8px; background: rgb(var(--canvas-card)); }
 table { border-collapse: collapse; width: 100%; font-size: 13px; }
 th {
   text-align: left; font: 500 10.5px/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--canvas-fg-3); background: var(--canvas-bg-2); padding: 9px 14px; border-bottom: 1px solid var(--canvas-border);
+  color: rgb(var(--canvas-fg-3)); background: rgb(var(--canvas-bg-2)); padding: 9px 14px; border-bottom: 1px solid rgb(var(--canvas-border));
 }
-td { padding: 9px 14px; border-top: 1px solid var(--canvas-border); vertical-align: top; color: var(--canvas-fg-2); }
+td { padding: 9px 14px; border-top: 1px solid rgb(var(--canvas-border)); vertical-align: top; color: rgb(var(--canvas-fg-2)); }
 tr:first-child td { border-top: 0; }
-td:first-child { color: var(--canvas-fg-1); white-space: nowrap; }
-td code { font-size: 12px; color: var(--canvas-fg-1); }
+td:first-child { color: rgb(var(--canvas-fg-1)); white-space: nowrap; }
+td code { font-size: 12px; color: rgb(var(--canvas-fg-1)); }
 
 /* hierarchy tree */
 .tree { list-style: none; margin: 0; padding: 0; font: 500 12.5px/1 var(--font-mono); }
-.tree li { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px dashed var(--canvas-border); }
+.tree li { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px dashed rgb(var(--canvas-border)); }
 .tree li:first-child { border-top: 0; }
-.tree .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 0; border: 1px solid var(--canvas-border-strong); border-radius: 4px; background: var(--canvas-card); overflow: hidden; }
+.tree .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 0; border: 1px solid rgb(var(--canvas-border-strong)); border-radius: 4px; background: rgb(var(--canvas-card)); overflow: hidden; }
 .tree .pill::before { content: ""; width: 3px; align-self: stretch; margin: -4px 4px -4px 0; background: var(--c, var(--d-slate)); }
-.tree .kind { color: var(--canvas-fg-3); font-size: 11px; }
+.tree .kind { color: rgb(var(--canvas-fg-3)); font-size: 11px; }
 .tree .l1 { padding-left: 18px; } .tree .l2 { padding-left: 36px; } .tree .l3 { padding-left: 54px; }
 
-.divider { height: 1px; background: var(--canvas-border); }
+.divider { height: 1px; background: rgb(var(--canvas-border)); }
 .next { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.next a { font: 500 12.5px/1 var(--font-mono); color: var(--canvas-fg-2); text-decoration: none; padding: 8px 10px; border: 1px solid var(--canvas-border); border-radius: 6px; }
+.next a { font: 500 12.5px/1 var(--font-mono); color: rgb(var(--canvas-fg-2)); text-decoration: none; padding: 8px 10px; border: 1px solid rgb(var(--canvas-border)); border-radius: 6px; }
 .next a:hover { color: var(--accent-ink); border-color: var(--accent-line); }
 
 
 /* in the box */
-.box { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--canvas-border); border-radius: 8px; background: var(--canvas-card); }
+.box { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid rgb(var(--canvas-border)); border-radius: 8px; background: rgb(var(--canvas-card)); }
 .box-item { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.box-item + .box-item { border-left: 1px dashed var(--canvas-border); }
-.box-item p { font-size: 13px; color: var(--canvas-fg-2); }
+.box-item + .box-item { border-left: 1px dashed rgb(var(--canvas-border)); }
+.box-item p { font-size: 13px; color: rgb(var(--canvas-fg-2)); }
 .canvas a:not(.node):not(.area):not(.xlink):not(.tarea):not(.kg-link) { color: var(--accent-ink); text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 2px; }
 .canvas a:not(.node):not(.area):not(.xlink):not(.tarea):not(.kg-link):hover { text-decoration-color: currentColor; }
 /* the idea table */
-table.idea td:first-child { font: 500 11.5px/1.4 var(--font-mono); color: var(--canvas-fg-3); text-transform: uppercase; letter-spacing: 0.06em; }
-table.idea td:nth-child(3) { color: var(--canvas-fg-1); }
+table.idea td:first-child { font: 500 11.5px/1.4 var(--font-mono); color: rgb(var(--canvas-fg-3)); text-transform: uppercase; letter-spacing: 0.06em; }
+table.idea td:nth-child(3) { color: rgb(var(--canvas-fg-1)); }
 table.idea th:nth-child(3) { color: var(--accent-ink); }
 /* thread */
 .thread { display: flex; flex-direction: column; }
-.trow { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 10px 16px; border-top: 1px dashed var(--canvas-border); }
+.trow { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 10px 16px; border-top: 1px dashed rgb(var(--canvas-border)); }
 .trow:first-child { border-top: 0; }
 .trow.hl { background: var(--accent-tint); }
-.tkind { font: 500 10.5px/1.6 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--canvas-fg-3); }
+.tkind { font: 500 10.5px/1.6 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--canvas-fg-3)); }
 .tbody { display: block; min-width: 0; font-size: 13.5px; font-weight: 500; line-height: 1.5; }
 .tbody > code { font-size: 12.5px; overflow-wrap: anywhere; }
-.tbody > span:not(.chip) { display: block; margin-top: 3px; font-weight: 400; color: var(--canvas-fg-2); font-size: 13px; }
+.tbody > span:not(.chip) { display: block; margin-top: 3px; font-weight: 400; color: rgb(var(--canvas-fg-2)); font-size: 13px; }
 .tbody > .chip { margin-left: 4px; vertical-align: 1px; }
-.tarea { font: 500 11px/1.6 var(--font-mono); color: var(--canvas-fg-3); text-decoration: none; white-space: nowrap; }
+.tarea { font: 500 11px/1.6 var(--font-mono); color: rgb(var(--canvas-fg-3)); text-decoration: none; white-space: nowrap; }
 .tarea:hover { color: var(--accent-ink); }
-.ask { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--canvas-border); border-radius: 8px; background: var(--canvas-bg-2); }
-.ask p { color: var(--canvas-fg-2); font-size: 13px; }
+.ask { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid rgb(var(--canvas-border)); border-radius: 8px; background: rgb(var(--canvas-bg-2)); }
+.ask p { color: rgb(var(--canvas-fg-2)); font-size: 13px; }
 .ask .via { margin-top: auto; font: 500 11px/1.4 var(--font-mono); color: var(--accent-ink); }
 /* checks and status lists */
-.checks, .slist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: var(--canvas-fg-2); }
+.checks, .slist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: rgb(var(--canvas-fg-2)); }
 .checks li, .slist li { position: relative; padding-left: 16px; }
 .checks li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 7px; height: 4px; border-left: 1.5px solid var(--ok); border-bottom: 1.5px solid var(--ok); transform: rotate(-45deg); }
-.slist li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--canvas-fg-3); }
+.slist li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: rgb(var(--canvas-fg-3)); }
 .rung h3 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .rung .do .term { margin-top: 4px; }
 .rung .do .term pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-@media (max-width: 1000px) { .box { grid-template-columns: repeat(2, minmax(0, 1fr)); } .box-item:nth-child(3) { border-left: 0; } .box-item:nth-child(n+3) { border-top: 1px dashed var(--canvas-border); } }
+@media (max-width: 1000px) { .box { grid-template-columns: repeat(2, minmax(0, 1fr)); } .box-item:nth-child(3) { border-left: 0; } .box-item:nth-child(n+3) { border-top: 1px dashed rgb(var(--canvas-border)); } }
 @media (max-width: 820px) { .trow { grid-template-columns: minmax(0, 1fr) auto; } .tkind { grid-column: 1 / -1; } }
-@media (max-width: 560px) { .box { grid-template-columns: minmax(0, 1fr); } .box-item + .box-item { border-left: 0; border-top: 1px dashed var(--canvas-border); } }
+@media (max-width: 560px) { .box { grid-template-columns: minmax(0, 1fr); } .box-item + .box-item { border-left: 0; border-top: 1px dashed rgb(var(--canvas-border)); } }
 
 
 /* hero concept graph (Heimdall GraphCanvas look: card nodes, swatch, kind chip, label pills, dot grid) */
-.kg { border: 1px solid var(--canvas-border); border-radius: 8px; background: var(--canvas-bg); overflow: hidden; }
-.kg-head { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-bottom: 1px solid var(--canvas-border); background: var(--canvas-bg-2); }
+.kg { border: 1px solid rgb(var(--canvas-border)); border-radius: 8px; background: rgb(var(--canvas-bg)); overflow: hidden; }
+.kg-head { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-bottom: 1px solid rgb(var(--canvas-border)); background: rgb(var(--canvas-bg-2)); }
 .kg-head .right { margin-left: auto; }
 .kg-svg { display: block; width: 100%; }
-.kg-dot { fill: var(--canvas-fg-3); opacity: 0.3; }
-.kg-node .box { fill: var(--canvas-card); stroke: var(--canvas-border-strong); stroke-width: 1; transition: stroke 100ms ease; }
+.kg-dot { fill: rgb(var(--canvas-fg-3)); opacity: 0.3; }
+.kg-node .box { fill: rgb(var(--canvas-card)); stroke: rgb(var(--canvas-border-strong)); stroke-width: 1; transition: stroke 100ms ease; }
 .kg-node a:hover .box, .kg-node a:focus-visible .box { stroke: var(--amber-deep); }
 .kg-node a { cursor: pointer; outline: none; }
 .kg-node .ring { fill: none; stroke: var(--amber); stroke-width: 2; }
 .kg-node.sel .box { stroke: var(--amber-deep); }
-.kg-node .lbl { font: 500 13px var(--font-sans); fill: var(--canvas-fg-1); dominant-baseline: central; }
+.kg-node .lbl { font: 500 13px var(--font-sans); fill: rgb(var(--canvas-fg-1)); dominant-baseline: central; }
 .kg-node.sel .lbl { font-weight: 600; }
-.kg-node .kind-bg { fill: var(--canvas-bg-2); stroke: var(--canvas-border); }
-.kg-node .kind { font: 600 9.5px var(--font-mono); letter-spacing: 0.05em; fill: var(--canvas-fg-3); dominant-baseline: central; text-transform: uppercase; }
+.kg-node .kind-bg { fill: rgb(var(--canvas-bg-2)); stroke: rgb(var(--canvas-border)); }
+.kg-node .kind { font: 600 9.5px var(--font-mono); letter-spacing: 0.05em; fill: rgb(var(--canvas-fg-3)); dominant-baseline: central; text-transform: uppercase; }
 .kg-edge .line { fill: none; stroke: var(--graph-edge); stroke-width: 1.25; }
 .kg-edge.hot .line { stroke: var(--amber); stroke-width: 1.75; }
 .kg-arrow { fill: var(--graph-edge); }
 .kg-arrow.hot { fill: var(--amber); }
-.kg-edge .lbg { fill: var(--canvas-bg); stroke: var(--canvas-border); }
+.kg-edge .lbg { fill: rgb(var(--canvas-bg)); stroke: rgb(var(--canvas-border)); }
 .kg-edge.hot .lbg { fill: var(--amber-deep); stroke: var(--amber-deep); }
-.kg-edge .ltx { font: 500 10.5px var(--font-mono); fill: var(--canvas-fg-2); text-anchor: middle; dominant-baseline: central; }
-.kg-edge.hot .ltx { fill: #ffffff; font-weight: 600; }
-.kg-foot { padding: 8px 14px; border-top: 1px dashed var(--canvas-border); font-size: 12.5px; color: var(--canvas-fg-2); }
+.kg-edge .ltx { font: 500 10.5px var(--font-mono); fill: rgb(var(--canvas-fg-2)); text-anchor: middle; dominant-baseline: central; }
+.kg-edge.hot .ltx { fill: rgb(var(--shell-fg-1)); font-weight: 600; }
+.kg-foot { padding: 8px 14px; border-top: 1px dashed rgb(var(--canvas-border)); font-size: 12.5px; color: rgb(var(--canvas-fg-2)); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1000px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .door { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .door-col:nth-child(3) { border-left: 0; border-top: 1px dashed var(--canvas-border-strong); }
+  .door-col:nth-child(3) { border-left: 0; border-top: 1px dashed rgb(var(--canvas-border-strong)); }
   .door-col:nth-child(3)::before { display: none; }
-  .door-col:nth-child(4) { border-top: 1px dashed var(--canvas-border-strong); }
+  .door-col:nth-child(4) { border-top: 1px dashed rgb(var(--canvas-border-strong)); }
   .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 820px) {
@@ -545,7 +479,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
   .sidebar {
     position: static; height: auto; flex-direction: row; align-items: center; gap: 12px;
     padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
-    border-right: 0; border-bottom: 1px solid var(--shell-border); overflow-x: auto;
+    border-right: 0; border-bottom: 1px solid rgb(var(--shell-border)); overflow-x: auto;
   }
   .brand-sub, .sidebar-foot, .nav-label, .nav .count { display: none; }
   .brand-name { display: none; }
@@ -561,10 +495,10 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
 }
 @media (max-width: 560px) {
   .grid-4, .door, .values { grid-template-columns: minmax(0, 1fr); }
-  .door-col + .door-col { border-left: 0; border-top: 1px dashed var(--canvas-border-strong); }
+  .door-col + .door-col { border-left: 0; border-top: 1px dashed rgb(var(--canvas-border-strong)); }
   .door-col + .door-col::before { left: 50%; top: -6px; margin: 0 0 0 -5px; transform: rotate(135deg); display: block; }
   .rung { grid-template-columns: 44px minmax(0, 1fr); }
-  .rung .get { grid-column: 2; border-left: 0; border-top: 1px dashed var(--canvas-border); }
+  .rung .get { grid-column: 2; border-left: 0; border-top: 1px dashed rgb(var(--canvas-border)); }
   .rung .n { grid-row: span 2; }
   .callout { grid-template-columns: minmax(0, 1fr); }
   .flow .link { width: 16px; }
@@ -573,6 +507,20 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
 </style>
 </head>
 <body>
+<script>
+/* Heimdall's dark canvas is body.dark-canvas. Follow the host's data-theme when it sets one,
+   otherwise the reader's color scheme. */
+(function () {
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function apply() {
+    var t = document.documentElement.getAttribute('data-theme');
+    document.body.classList.toggle('dark-canvas', t ? t === 'dark' : mq.matches);
+  }
+  apply();
+  mq.addEventListener('change', apply);
+  new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>
 
 
 <div class="app">
@@ -605,7 +553,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
       </div>
     </nav>
     <div class="sidebar-foot">
-      <strong>Written against main</strong> on 2026-11-12. Each page lists what is not built yet.<br><a href="https://github.com/tinkermonkey/context-studio" target="_blank" rel="noopener" style="color: var(--shell-fg-2)">tinkermonkey/context-studio</a>
+      <strong>Written against main</strong> on 2026-12-10. Each page lists what is not built yet.<br><a href="https://github.com/tinkermonkey/context-studio" target="_blank" rel="noopener">tinkermonkey/context-studio</a>
     </div>
   </aside>
 
@@ -625,7 +573,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
 <!-- =================================================================== VISION -->
 <section class="page" data-page="vision" id="p-vision">
   <div class="page-head hero">
-    <div class="eyebrow"><span class="tag">Overview · November 2026</span><span>Vision &amp; getting started</span></div>
+    <div class="eyebrow"><span class="tag">Overview · December 2026</span><span>Vision &amp; getting started</span></div>
     <h1>Agents propose. People decide. The graph becomes everyone's context.</h1>
     <p class="lede">Context Studio is a local-first workbench for designing and curating an ontology: the taxonomies, classes, relationship types and individuals that describe a domain. Pipelines, chat, and agents connected over MCP all suggest changes. Every suggestion waits in one review queue with its rationale and evidence. What you accept becomes structure that people browse and agents query.</p>
   </div>
@@ -640,16 +588,16 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
   </figure>
 
   <div class="box">
-    <div class="box-item"><span class="eyebrow">The app</span><p><a href="#schema">Schema</a>, <a href="#data">Data</a>, <a href="#proposals">Proposals</a>, <a href="#claims">Claims</a>, <a href="#sources">Sources</a>, <a href="#pipelines">Pipelines</a> and the <a href="#explore">Graph view</a>, at <code class="inline">localhost:3100</code>.</p></div>
-    <div class="box-item"><span class="eyebrow">The MCP server</span><p><a href="#agents">26 tools and 2 resources</a> at <code class="inline">:8000/mcp</code>, for Claude Code and client projects.</p></div>
+    <div class="box-item"><span class="eyebrow">The app</span><p><a href="#schema">Schema</a>, <a href="#data">Data</a>, <a href="#proposals">Proposals</a>, <a href="#claims">Claims</a>, <a href="#proposals">Advocates</a>, <a href="#sources">Sources</a>, <a href="#pipelines">Pipelines</a> and the <a href="#explore">Graph view</a>, at <code class="inline">localhost:3100</code>.</p></div>
+    <div class="box-item"><span class="eyebrow">The MCP server</span><p><a href="#agents">39 tools and 3 kinds of resource</a> at <code class="inline">:8000/mcp</code>, for Claude Code and client projects.</p></div>
     <div class="box-item"><span class="eyebrow">The chat assistant</span><p><a href="#explore">⌘J anywhere</a>. The same tools as MCP, inside the app.</p></div>
     <div class="box-item"><span class="eyebrow">The source</span><p><a href="https://github.com/tinkermonkey/context-studio" target="_blank" rel="noopener">tinkermonkey/context-studio</a>: FastAPI and SQLite back end, React front end built on <a href="https://github.com/tinkermonkey/heimdall" target="_blank" rel="noopener">Heimdall</a>.</p></div>
   </div>
 
   <div class="grid-4">
     <div class="stat" style="--bar: var(--d-amber)"><span class="label">Review queue</span><span class="num">1</span><span class="note">Every change from every source goes through it</span></div>
-    <div class="stat" style="--bar: var(--d-indigo)"><span class="label">MCP tools</span><span class="num">26</span><span class="note">Read, propose, extract, run, triage</span></div>
-    <div class="stat" style="--bar: var(--d-violet)"><span class="label">Pipeline types</span><span class="num">8</span><span class="note">Extraction, refinement, reflection, triage</span></div>
+    <div class="stat" style="--bar: var(--d-indigo)"><span class="label">MCP tools</span><span class="num">39</span><span class="note">Read, propose, extract, run, triage, advise</span></div>
+    <div class="stat" style="--bar: var(--d-violet)"><span class="label">Pipeline types</span><span class="num">10</span><span class="note">Extraction, refinement, reflection, triage, advocates, litmus tests</span></div>
     <div class="stat" style="--bar: var(--d-emerald)"><span class="label">Proposal sources</span><span class="num">5</span><span class="note">Pipeline, MCP, chat, bundle import, user</span></div>
   </div>
 
@@ -665,7 +613,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
         <tbody>
           <tr><td>Unit of change</td><td>A file diff</td><td>A typed operation: create a class, retarget a relationship, delete a type still in use</td></tr>
           <tr><td>Who suggests</td><td>Whoever edits the file</td><td>Pipelines, chat, Claude Code and client projects over MCP, bundle imports</td></tr>
-          <tr><td>Checked by</td><td>A reviewer reading YAML</td><td>A review queue: diff, rationale, evidence and probability on every operation, routine changes accepted in bulk</td></tr>
+          <tr><td>Checked by</td><td>A reviewer reading YAML</td><td>A review queue: diff, rationale, evidence and probability on every operation, advice from a panel of advocate personas if you seat one, routine changes accepted in bulk</td></tr>
           <tr><td>Evidence</td><td>The commit message, if anywhere</td><td>The quoted source passage, kept on each accepted fact</td></tr>
           <tr><td>What agents see</td><td>What was pasted into the prompt</td><td>Live search, neighbors, paths, the taxonomy's vision and full bundles</td></tr>
           <tr><td>Decisions</td><td>Lost in pull request threads</td><td>Stored as gold and used to benchmark the pipelines that made the suggestion</td></tr>
@@ -721,6 +669,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
       <div class="door-col" role="listitem">
         <div class="eyebrow"><b>Decide</b></div>
         <a class="node focus" href="#proposals" style="--c: var(--d-amber)"><span class="sw"></span><span>Proposals<small>Accept, edit, reject, revert</small></span></a>
+        <a class="node" href="#proposals" style="--c: var(--d-violet)"><span class="sw"></span><span>Advocates<small>Persona opinions, advice only</small></span></a>
         <a class="node" href="#claims" style="--c: var(--d-rose)"><span class="sw"></span><span>Claims<small>Triaged review notes</small></span></a>
       </div>
       <div class="door-col" role="listitem">
@@ -748,7 +697,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
         <div class="n">1<span>RUN</span></div>
         <div class="do">
           <h3>Run it locally</h3>
-          <p class="muted small">Clone <a href="https://github.com/tinkermonkey/context-studio" target="_blank" rel="noopener">the repo</a>, copy <code class="inline">local-server/config.example.json</code> to <code class="inline">config.json</code> and add your Anthropic API key (<code class="inline">llm.anthropic_api_key</code>): Anthropic is the only LLM provider. Then start both servers from the repo root:</p>
+          <p class="muted small">Clone <a href="https://github.com/tinkermonkey/context-studio" target="_blank" rel="noopener">the repo</a> and install the back end (Python 3.14) and the front end (Node.js 24) as the <a href="https://github.com/tinkermonkey/context-studio#install-and-start" target="_blank" rel="noopener">README</a> shows. Copy <code class="inline">local-server/config.example.json</code> to <code class="inline">config.json</code> and add your Anthropic API key (<code class="inline">llm.anthropic_api_key</code>), or add it in Configuration once the app is up: Anthropic is the only LLM provider. Then start both servers from the repo root:</p>
           <div class="term"><pre><span class="a">./dev.sh --migrate</span>   <span class="c"># API :8000, UI :3100, waits for health</span></pre></div>
         </div>
         <div class="get">
@@ -797,7 +746,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
         <div class="n">5<span>LOOP</span></div>
         <div class="do">
           <h3>Run the loop with your clients <span class="chip accent">compounds</span></h3>
-          <p class="muted small">Client projects send proposals over MCP and read decisions back, or exchange them as <code class="inline">context-studio-proposal</code> documents that name everything by identifier. Review notes become triaged claims. Refinement runs sharpen definitions and connections. An approval policy applies routine, non-breaking changes by itself.</p>
+          <p class="muted small">Client projects send proposals over MCP and read decisions back, or exchange them as <code class="inline">context-studio-proposal</code> documents that name everything by identifier. A panel of advocates can weigh in before you decide. Review notes and advocates' concerns become triaged claims. Refinement runs sharpen definitions and connections. An approval policy applies routine, non-breaking changes by itself.</p>
           <div class="term"><pre><span class="c">&gt;</span> <span class="s">Run definition refinement on the consensus_protocols scheme of software_architecture.</span></pre></div>
         </div>
         <div class="get">
@@ -815,7 +764,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
     </div>
     <div class="callout">
       <div class="big">221/221</div>
-      <p><b>Operations accepted with no field edits</b> when the <a href="https://github.com/tinkermonkey/documentation_robotics" target="_blank" rel="noopener">Documentation Robotics</a> spec was refined through Context Studio (Gate C). Both passes landed back in DR from the export with no hand-edited spec files. House now pulls its structure from Context Studio and tests its code against it.</p>
+      <p><b>Operations accepted with no field edits</b> when the <a href="https://github.com/tinkermonkey/documentation_robotics" target="_blank" rel="noopener">Documentation Robotics</a> spec was refined through Context Studio in November 2026: two passes of DR's own rules, 108 and 113 operations. Both passes landed back in DR from the export with no hand-edited spec files. House now pulls its structure from Context Studio and tests its code against it.</p>
     </div>
     <div class="values">
       <div class="value"><h3><i data-icon="shield"></i>Nothing changes unreviewed</h3><p>Agent and pipeline writes are proposals. An approval policy can auto-apply routine changes; breaking changes, new taxonomies and vision edits always wait for a person.</p></div>
@@ -823,7 +772,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
       <div class="value"><h3><i data-icon="history"></i>Everything is reversible</h3><p>Every write is a change event. Reverting a proposal proposes its reversal on top of the latest state, so later work that builds on it is never undone behind anyone's back.</p></div>
       <div class="value"><h3><i data-icon="target"></i>Decisions become data</h3><p>Each accept, reject and claim verdict is stored as gold, a benchmark for the pipelines and decision models that made the suggestion.</p></div>
       <div class="value"><h3><i data-icon="bot"></i>Grounded agents</h3><p>Agents read the same model you curate: semantic search, neighbors, paths, the taxonomy's vision and full bundles.</p></div>
-      <div class="value"><h3><i data-icon="lock"></i>Local by default</h3><p>SQLite files on your machine. The MCP server only listens on loopback and needs a bearer token.</p></div>
+      <div class="value"><h3><i data-icon="lock"></i>Local by default</h3><p>SQLite files on your machine. LLM calls go to Anthropic alone; the default decision model runs on Cloudflare Workers AI when you give it an account. The MCP server only listens on loopback and needs a bearer token.</p></div>
     </div>
     <div class="panel">
       <div class="panel-head"><span class="eyebrow">You'll know it's working when</span></div>
@@ -846,7 +795,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
     <div class="grid-4">
       <a class="area" href="#schema" style="--c: var(--d-indigo)"><div class="area-top"><span class="area-ic"><i data-icon="layers"></i></span><h3>Schema</h3></div><p>Design taxonomies, concept schemes, classes and relationship types.</p><span class="route">/app/schema</span></a>
       <a class="area" href="#data" style="--c: var(--d-emerald)"><div class="area-top"><span class="area-ic"><i data-icon="database"></i></span><h3>Data</h3></div><p>Datasets and individuals over one schema, each with provenance.</p><span class="route">/app/data</span></a>
-      <a class="area" href="#proposals" style="--c: var(--d-amber)"><div class="area-top"><span class="area-ic"><i data-icon="pr"></i></span><h3>Proposals</h3></div><p>The review queue: tiered decisions, evidence, apply and revert.</p><span class="route">/app/proposals</span></a>
+      <a class="area" href="#proposals" style="--c: var(--d-amber)"><div class="area-top"><span class="area-ic"><i data-icon="pr"></i></span><h3>Proposals</h3></div><p>The review queue: tiered decisions, evidence, advocates' opinions, apply and revert.</p><span class="route">/app/proposals</span></a>
       <a class="area" href="#claims" style="--c: var(--d-rose)"><div class="area-top"><span class="area-ic"><i data-icon="message"></i></span><h3>Claims</h3></div><p>Review notes split into claims, triaged by a decision model.</p><span class="route">/app/claims</span></a>
       <a class="area" href="#sources" style="--c: var(--d-cyan)"><div class="area-top"><span class="area-ic"><i data-icon="doc"></i></span><h3>Sources</h3></div><p>Turn documents into proposed individuals that cite their passage.</p><span class="route">/app/data/sources</span></a>
       <a class="area" href="#pipelines" style="--c: var(--d-violet)"><div class="area-top"><span class="area-ic"><i data-icon="workflow"></i></span><h3>Pipelines</h3></div><p>Configure, try out and audit the LLM pipelines and decision models.</p><span class="route">/app/pipelines</span></a>
@@ -859,31 +808,34 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
     <div class="section-head">
       <div class="eyebrow">Where it stands</div>
       <h2>What works, what's moving, what's next</h2>
-      <p>As of 2026-11-12 on <code class="inline">main</code>. Each area page lists its own gaps under "Not built yet".</p>
+      <p>As of 2026-12-10 on <code class="inline">main</code>. Each area page lists its own gaps under "Not built yet"; the <a href="https://github.com/tinkermonkey/context-studio/milestones" target="_blank" rel="noopener">GitHub milestones</a> hold the open work.</p>
     </div>
     <div class="grid-3 status">
       <div class="panel">
         <div class="panel-head"><span class="eyebrow">Works today</span><span class="right chip ok">main</span></div>
         <div class="panel-body">
           <ul class="slist">
-            <li>Schema and data editing, datasets, provenance</li>
+            <li>Schema and data editing, datasets, provenance, merging duplicate individuals</li>
             <li>Relationships checked against their type's domain and range</li>
-            <li>Proposals: tiered review, edit then accept, apply, revert, gold</li>
+            <li>Proposals: tiered review, edit then accept, amend, withdraw, apply, revert by reversal, gold</li>
+            <li>Advocates: persona panels whose opinions inform review</li>
+            <li>Litmus tests on classes and individuals; mappings between taxonomies</li>
             <li>Sources: files, web pages and text, extracted into proposals</li>
-            <li>Refinement runs, claims triage, decision models</li>
+            <li>Refinement runs, the grounding wizard, claims triage, decision models</li>
+            <li>Benchmark gold and the review value of each pipeline</li>
             <li>Graph view with paths and SPARQL; chat assistant</li>
             <li>MCP server and the DR and House round trips</li>
+            <li>A macOS desktop build (<a href="https://github.com/tinkermonkey/context-studio/blob/main/app/README.md" target="_blank" rel="noopener">app/README.md</a>)</li>
           </ul>
         </div>
       </div>
       <div class="panel">
-        <div class="panel-head"><span class="eyebrow">Next up</span><span class="right chip accent">Phase D</span></div>
+        <div class="panel-head"><span class="eyebrow">In progress</span><span class="right chip accent">milestones</span></div>
         <div class="panel-body">
           <ul class="slist">
-            <li>Extraction quality on real documents: <a href="https://github.com/tinkermonkey/context-studio/issues/1570" target="_blank" rel="noopener">#1570</a> <a href="https://github.com/tinkermonkey/context-studio/issues/1571" target="_blank" rel="noopener">#1571</a> <a href="https://github.com/tinkermonkey/context-studio/issues/1575" target="_blank" rel="noopener">#1575</a></li>
-            <li>Relationships between individuals in different chunks: <a href="https://github.com/tinkermonkey/context-studio/issues/1572" target="_blank" rel="noopener">#1572</a></li>
-            <li>Litmus tests and examples on nodes, to sharpen disambiguation: <a href="https://github.com/tinkermonkey/context-studio/issues/1333" target="_blank" rel="noopener">#1333</a></li>
-            <li>Tracking: <a href="https://github.com/tinkermonkey/context-studio/issues/1453" target="_blank" rel="noopener">#1453</a></li>
+            <li>Extraction you can trust on real documents: a larger human-checked benchmark (<a href="https://github.com/tinkermonkey/context-studio/issues/1968" target="_blank" rel="noopener">#1968</a>) and relationships between individuals in different chunks (<a href="https://github.com/tinkermonkey/context-studio/issues/1572" target="_blank" rel="noopener">#1572</a>)</li>
+            <li>Context Studio holds nothing DR-specific: exchange with DR through standard formats (<a href="https://github.com/tinkermonkey/context-studio/issues/1897" target="_blank" rel="noopener">#1897</a>)</li>
+            <li>Notarized public release of the desktop app (<a href="https://github.com/tinkermonkey/context-studio/issues/1840" target="_blank" rel="noopener">#1840</a>)</li>
           </ul>
         </div>
       </div>
@@ -893,8 +845,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
           <ul class="slist">
             <li>Graph view: searchable selectors, entity links, schema graph, latest Heimdall graph: <a href="https://github.com/tinkermonkey/context-studio/issues/1318" target="_blank" rel="noopener">#1318</a> <a href="https://github.com/tinkermonkey/context-studio/issues/1319" target="_blank" rel="noopener">#1319</a> <a href="https://github.com/tinkermonkey/context-studio/issues/1320" target="_blank" rel="noopener">#1320</a> <a href="https://github.com/tinkermonkey/context-studio/issues/1448" target="_blank" rel="noopener">#1448</a></li>
             <li>Bulk operations when authoring a proposal: <a href="https://github.com/tinkermonkey/context-studio/issues/1468" target="_blank" rel="noopener">#1468</a></li>
-            <li>Grounding wizard, one run per node: <a href="https://github.com/tinkermonkey/context-studio/issues/1504" target="_blank" rel="noopener">#1504</a></li>
-            <li>No issue yet: screens for approval policies and reference search</li>
+            <li>No issue yet: screens for approval policies, reference search and asking advocates</li>
           </ul>
         </div>
       </div>
@@ -941,10 +892,12 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
         <div class="table-wrap" style="border: 0">
           <table>
             <tbody>
-              <tr><td>Taxonomy</td><td>Summary, vision, draft or published version, approval policy</td></tr>
+              <tr><td>Taxonomy</td><td>Summary, vision, draft or published version, approval policy, a panel of advocates</td></tr>
               <tr><td>Concept scheme</td><td>Scope note; becomes a layer in the graph view</td></tr>
-              <tr><td>Class</td><td>Definition plus an operational definition: what to distinguish it from, evidence signals, standard reference</td></tr>
-              <tr><td>Relationship type</td><td>Predicate, domain and range, cardinality, symmetry, edge attributes, relevance</td></tr>
+              <tr><td>Class</td><td>Definition plus an operational definition: what to distinguish it from, evidence signals, standard reference; attributes</td></tr>
+              <tr><td>Relationship type</td><td>Predicate (with its inverse and OWL characteristics), domain and range, cardinality, symmetry, edge attributes, relevance</td></tr>
+              <tr><td>Litmus test</td><td>A yes/no question that separates near neighbours, attached toward or away from a class, predicate, individual or relationship, with examples and measured agreement</td></tr>
+              <tr><td>Mapping</td><td>Rules that read one taxonomy's models as another's, for example a DR model as C4; exported as SSSOM</td></tr>
             </tbody>
           </table>
         </div>
@@ -957,7 +910,8 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
     <div class="grid-2">
       <div class="case"><span class="who">New domain</span><h3>Design a model from scratch</h3><p>Start with a taxonomy and a one-paragraph vision, or load the Software Architecture demo to see a finished one. Sketch the schemes, then let extraction from real documents tell you which classes are missing.</p></div>
       <div class="case"><span class="who">Client spec</span><h3>Mirror a project's spec</h3><p>Import the <a href="https://github.com/tinkermonkey/documentation_robotics" target="_blank" rel="noopener">DR</a> spec as the <code class="inline">dr_spec</code> taxonomy. <b>Check drift</b> compares it with the spec on disk and proposes the difference.</p></div>
-      <div class="case"><span class="who">Quality</span><h3>Sharpen definitions</h3><p>Operational definitions drive matching. Classes that say what they are not, and what evidence signals them, get fewer wrong extractions.</p></div>
+      <div class="case"><span class="who">Quality</span><h3>Sharpen definitions</h3><p>Operational definitions drive matching. Classes that say what they are not, and what evidence signals them, get fewer wrong extractions. Litmus tests go further: extraction asks them when it types an individual, and the <code class="inline">litmus_drafting</code> pipeline drafts them for classes that get confused.</p></div>
+      <div class="case"><span class="who">Two vocabularies</span><h3>Read one taxonomy as another</h3><p>A mapping's rules say how a model in one taxonomy reads in another, as the DR spec maps to C4. Changes that would break a rule are flagged in review, with suggested fixes.</p></div>
       <div class="case"><span class="who">Release</span><h3>Publish and share a version</h3><p>Publish moves a taxonomy from draft with a commit message and diff summary. <b>Export bundle</b> gives clients a JSON snapshot.</p></div>
     </div>
   </section>
@@ -984,6 +938,8 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
 <span class="t">get_entity</span>(<span class="a">id</span>=…)                     <span class="c"># fields, parents, definition</span>
 <span class="t">list_relationship_types</span>(<span class="a">taxonomy_id</span>=…)
 <span class="t">list_predicates</span>(<span class="a">taxonomy_id</span>=…)         <span class="c"># the relation verbs</span>
+<span class="t">list_litmus_tests</span>(<span class="a">entity_id</span>=…)        <span class="c"># what separates it</span>
+<span class="t">list_mappings</span>(<span class="a">taxonomy_id</span>=…)           <span class="c"># then get_mapping</span>
 
 <span class="c"># read the intent before proposing</span>
 resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
@@ -1002,7 +958,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
     <ul>
       <li>SKOS, OWL and GraphML import and export exist only as REST calls under <code class="inline">/api/v1/interchange</code>; there is no screen for them.</li>
       <li>Bundle import runs from <code class="inline">scripts/import_bundle.py</code> or REST, not from the UI.</li>
-      <li>Next up: litmus tests and examples on classes and relationship types, to sharpen disambiguation (<a href="https://github.com/tinkermonkey/context-studio/issues/1333" target="_blank" rel="noopener">#1333</a>).</li>
+      <li>Mappings have a page each, opened from a class's or property's "Used by mapping rules" list; there is no list of all mappings in the app.</li>
     </ul>
   </div>
 
@@ -1085,6 +1041,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
     <div class="eyebrow">Good to know</div>
     <ul>
       <li>Bulk loads of a client's model run as scripts, for example <code class="inline">scripts/import_dr_model.py</code> for DR model elements.</li>
+      <li>Two individuals that turn out to be one are merged through a proposal (a <code class="inline">merge</code> operation): relationships and citations move to the one that stays, and the other's title becomes an alternative label.</li>
     </ul>
   </div>
 
@@ -1122,7 +1079,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
         <span class="link"></span>
         <div class="step">Applied<small>provenance recorded</small></div>
       </div>
-      <p class="small muted">Web pages are fetched once and kept. Wikipedia pages go through the built-in caching proxy, <a href="https://github.com/tinkermonkey/reference-api-buddy" target="_blank" rel="noopener">reference-api-buddy</a>. Extracting a source again replaces its open proposal.</p>
+      <p class="small muted">Web pages are fetched once and kept. Wikipedia pages go through the built-in caching proxy, <a href="https://github.com/tinkermonkey/reference-api-buddy" target="_blank" rel="noopener">reference-api-buddy</a>. Extracting a source again with the same pipeline, dataset and pages supersedes the earlier run's open proposal. Extraction asks the litmus tests of the candidate classes when it types an individual, fills in the class attributes the text states, and flags likely duplicates of what is already in the dataset for the reviewer.</p>
     </div>
   </div>
 
@@ -1172,7 +1129,8 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
       <li>URL sources fetch public web addresses only: a URL, or a redirect, that leads to this machine, a private network or a link-local address is refused, unless <code class="inline">config.json › sources.allow_private_urls</code> is on (it is off by default).</li>
       <li>Schema suggestions are off for mirrored taxonomies such as <code class="inline">dr_spec</code>; only that client proposes schema changes there.</li>
       <li>Removing a source hides it but keeps the citations on facts already accepted.</li>
-      <li>Next up: fewer duplicate and junk candidates on real documents (<a href="https://github.com/tinkermonkey/context-studio/issues/1570" target="_blank" rel="noopener">#1570</a>, <a href="https://github.com/tinkermonkey/context-studio/issues/1571" target="_blank" rel="noopener">#1571</a>, <a href="https://github.com/tinkermonkey/context-studio/issues/1575" target="_blank" rel="noopener">#1575</a>) and relationships across chunks (<a href="https://github.com/tinkermonkey/context-studio/issues/1572" target="_blank" rel="noopener">#1572</a>).</li>
+      <li>The boilerplate skip, which leaves out sections with nothing to extract, recognises English sections only. For a source in another language it skips nothing, and the Extract call says so.</li>
+      <li>Not built yet: relationships between individuals found in different chunks (<a href="https://github.com/tinkermonkey/context-studio/issues/1572" target="_blank" rel="noopener">#1572</a>).</li>
     </ul>
   </div>
 
@@ -1191,7 +1149,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
   <div class="page-head">
     <div class="eyebrow"><span class="tag">Grow</span><span>/app/pipelines</span></div>
     <h1>Pipelines</h1>
-    <p class="lede">The LLM pipelines that extract and refine. Configure provider, model and prompts, try a configuration on sample paragraphs, and audit every run. Results from schema-level runs arrive as proposals, so a person still decides.</p>
+    <p class="lede">The LLM pipelines that extract and refine. Configure the Claude model and prompts, try a configuration on sample paragraphs, audit every run, and measure each pipeline against checked gold. Results from schema-level runs arrive as proposals, so a person still decides.</p>
   </div>
 
   <div class="table-wrap">
@@ -1206,6 +1164,8 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
         <tr><td><code>schema_relationship_reflection</code></td><td>A change plan from sorting questions about relationship types</td><td><code>run_refinement</code></td></tr>
         <tr><td><code>notes_to_claims</code></td><td>Atomic claims split from review notes</td><td><code>run_refinement</code></td></tr>
         <tr><td><code>claim_triage</code></td><td>Validity, category, severity and fix scope for each claim</td><td><code>run_refinement</code></td></tr>
+        <tr><td><code>advocate_review</code></td><td>Each advocate's opinion on a proposal's operations: support, concern, oppose or no view</td><td><code>ask_advocates</code></td></tr>
+        <tr><td><code>litmus_drafting</code></td><td>Litmus tests for confusable class pairs, measured on gold, the reliable ones proposed</td><td><code>run_refinement</code></td></tr>
       </tbody>
     </table>
   </div>
@@ -1221,6 +1181,21 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
       <div class="panel-head"><span class="eyebrow">Reference data</span><span class="right chip">/app/reference/sources</span></div>
       <div class="panel-body">
         <p class="muted">ConceptNet, DBpedia, Wikidata and schema.org back the grounding pipeline. A built-in proxy, <a href="https://github.com/tinkermonkey/reference-api-buddy" target="_blank" rel="noopener">reference-api-buddy</a>, caches every response and rate-limits each upstream, so repeated runs are fast and polite. The Reference Sources page shows which upstreams are reachable.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head"><span class="eyebrow">Benchmark gold</span><span class="right chip">/app/pipelines/gold</span></div>
+      <div class="panel-body">
+        <p class="muted">The extractions every pipeline is scored against. Models draft and review them until a person checks each one on its proposal page; a checked gold re-scores every saved run at no cost.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><span class="eyebrow">Review value</span><span class="right chip">/app/pipelines/review-value</span></div>
+      <div class="panel-body">
+        <p class="muted">What each extraction pipeline and version saves the person reviewing it: how much of a proposal is kept as proposed, and minutes per element kept. It is recorded from ordinary reviews, so nobody fills anything in. Runs also record what they cost.</p>
       </div>
     </div>
   </div>
@@ -1242,7 +1217,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
         <div class="panel-head"><span class="eyebrow">In the app</span></div>
         <div class="panel-body">
           <ol class="steps">
-            <li><span class="k">1</span><div><span class="where">Pipelines › Pipeline types › type</span>Create a configuration: provider, model, temperature, max tokens, stage prompts.</div></li>
+            <li><span class="k">1</span><div><span class="where">Pipelines › Pipeline types › type</span>Create a configuration: Claude model, temperature, max tokens, stage prompts.</div></li>
             <li><span class="k">2</span><div><span class="where">Sources</span>Add a paragraph, choose taxonomy and configuration, run the extractor. The result is a proposal to review.</div></li>
             <li><span class="k">3</span><div><span class="where">Type › Run</span>Use the run wizard for extraction, grounding, definition or connection refinement.</div></li>
             <li><span class="k">4</span><div><span class="where">Pipelines › Runs</span>Filter by type and status. Open a run to apply a node suggestion&rsquo;s candidates or revert an apply; an extraction run opens the proposal it made.</div></li>
@@ -1266,8 +1241,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
   <div class="limits">
     <div class="eyebrow">Not built yet</div>
     <ul>
-      <li>Batch runs (<code class="inline">/app/pipelines/batches</code>) are a placeholder until a background task runner exists (<a href="https://github.com/tinkermonkey/context-studio/issues/1505" target="_blank" rel="noopener">#1505</a>).</li>
-      <li>Planned: the grounding wizard running one run per selected node (<a href="https://github.com/tinkermonkey/context-studio/issues/1504" target="_blank" rel="noopener">#1504</a>).</li>
+      <li>The grounding wizard runs one grounding run per selected class, as one batch. The batch's own page (<code class="inline">/app/pipelines/batches/…</code>) is still a placeholder; follow the runs on the Runs page.</li>
       <li>Grounding workflows (<code class="inline">/app/reference/workflows</code>) save fine, but <b>Run now</b> does not enrich anything yet.</li>
       <li>Reference search exists in the REST API only; no screen searches ConceptNet or DBpedia. The Configure, Sync and Delete actions on Reference Sources do nothing yet.</li>
     </ul>
@@ -1288,7 +1262,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
   <div class="page-head">
     <div class="eyebrow"><span class="tag">Curate</span><span>/app/proposals</span></div>
     <h1>Proposals</h1>
-    <p class="lede">The one door. Changes from pipelines, chat, Claude Code over MCP and bundle imports all land here, with rationale, evidence and a probability. Nothing changes the ontology until it is applied, except what a taxonomy's approval policy applies by itself.</p>
+    <p class="lede">The one door. Changes from pipelines, chat, Claude Code over MCP and bundle imports all land here, with rationale, evidence and a probability, and with advocates' opinions when you ask for them. Nothing changes the ontology until it is applied, except what a taxonomy's approval policy applies by itself.</p>
   </div>
 
   <div class="panel">
@@ -1299,13 +1273,15 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
         <span class="link"></span>
         <div class="step">Classified<small>editorial · additive · breaking</small></div>
         <span class="link"></span>
+        <div class="step">Advised<small>advocates' opinions, optional</small></div>
+        <span class="link"></span>
         <div class="step hl">Decided<small>accept · edit · reject</small></div>
         <span class="link"></span>
         <div class="step">Applied<small>change events + gold</small></div>
         <span class="link"></span>
         <div class="step">Landed<small>client records commit</small></div>
       </div>
-      <p class="small muted">Reverting a decided proposal proposes its reversal: a new proposal that undoes its changes against the state as it is now, decided like any other. An open proposal is withdrawn instead.</p>
+      <p class="small muted">Reverting a decided proposal proposes its reversal: a new proposal that undoes its changes against the state as it is now, decided like any other. An open proposal is withdrawn instead. While a proposal is open, its proposer can amend it in place, and a reviewer can compare two pipelines' proposals for the same source and decide both at once.</p>
     </div>
   </div>
 
@@ -1321,6 +1297,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
       <div class="case"><span class="who">Extraction</span><h3>Accept what a document says</h3><p>Read the quoted passage beside each candidate individual; accept the clear ones in bulk and decide the rest.</p></div>
       <div class="case"><span class="who">Client plans</span><h3>Adjudicate a DR reflection plan</h3><p>DR submits a plan as one proposal. Edit a triple before accepting, or replace it. The decision goes back to DR.</p></div>
       <div class="case"><span class="who">Safe deletes</span><h3>Remove a relationship type still in use</h3><p>The in-use resolver moves its relationships to another type, deletes them too, or keeps the type.</p></div>
+      <div class="case"><span class="who">Duplicates</span><h3>Catch the same thing twice</h3><p>An individual create that may duplicate one already in the dataset says so on its card, with <b>Use this one</b>. Two that both landed can be merged by a proposal.</p></div>
       <div class="case"><span class="who">Recovery</span><h3>Undo a bad change</h3><p>Revert the proposal: its reversal is proposed for review. Failed rows from an apply can be applied again after a fix.</p></div>
     </div>
   </section>
@@ -1346,6 +1323,8 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
 <span class="t">propose_changes</span>(…)                     <span class="c"># returns proposal id + link</span>
 <span class="t">list_proposals</span>(<span class="a">status</span>=<span class="s">"open"</span>, <span class="a">source</span>=<span class="s">"mcp"</span>)
 <span class="t">get_proposal</span>(<span class="a">id</span>=…)                     <span class="c"># per-op status, stale flag</span>
+<span class="t">amend_proposal</span>(<span class="a">id</span>=…, <span class="a">replace</span>=[…])     <span class="c"># or withdraw_proposal</span>
+<span class="t">ask_advocates</span>(<span class="a">proposal_id</span>=…)         <span class="c"># then get_opinions</span>
 
 <span class="c"># client round trip (DR)</span>
 <span class="t">submit_reflection_plan</span>(<span class="a">taxonomy_id</span>=<span class="s">"dr_spec"</span>, <span class="a">plan</span>=…)
@@ -1364,10 +1343,18 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
     </div>
   </div>
 
+  <div class="panel">
+    <div class="panel-head"><span class="eyebrow">Advocates</span><span class="right chip">/app/advocates</span></div>
+    <div class="panel-body">
+      <p class="muted">An advocate is a persona that speaks for one of a taxonomy's constituents, such as a senior architect or a QA engineer, with what it cares about and when it would object. Seat advocates on a taxonomy's panel and ask them about a proposal: each gives an opinion per operation (support, concern, oppose or no view) with its reasons, shown in the review inspector. Opinions are advice, never decisions. Their oppose and concern opinions can become claims, and each advocate shows a hit rate: how often its concerns turned out to be real defects. Whether their objections land where a person later rejects is measured, not assumed: see the <a href="https://github.com/tinkermonkey/context-studio/blob/main/documentation/extraction/experiments/2026-12-03-advocate-opinions.md" target="_blank" rel="noopener">advocate opinions experiment</a>.</p>
+    </div>
+  </div>
+
   <div class="limits">
     <div class="eyebrow">Not built yet</div>
     <ul>
       <li>Approval policies are set only through REST: <code class="inline">PUT /api/taxonomies/{id}/approval-policy</code>. There is no screen or MCP tool for them yet.</li>
+      <li>Advocates are asked from chat, an agent or REST; the review page shows their opinions, but has no button to ask them yet.</li>
       <li>Planned: bulk operations when authoring a proposal (<a href="https://github.com/tinkermonkey/context-studio/issues/1468" target="_blank" rel="noopener">#1468</a>).</li>
     </ul>
   </div>
@@ -1394,7 +1381,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
     <div class="panel-head"><span class="eyebrow">From notes to fixes</span></div>
     <div class="panel-body">
       <div class="flow">
-        <div class="step">Notes<small>review comments, issues</small></div>
+        <div class="step">Notes<small>review comments, decision reasons, advocates' concerns</small></div>
         <span class="link"></span>
         <div class="step">Claims<small>one statement each</small></div>
         <span class="link"></span>
@@ -1433,7 +1420,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
           <ol class="steps">
             <li><span class="k">1</span><div><span class="where">Claims</span>Filter by taxonomy, subject, triage validity and whether a verdict exists.</div></li>
             <li><span class="k">2</span><div><span class="where">Claim inspector</span>Read the source note, affected entities, triage probabilities and suggested change.</div></li>
-            <li><span class="k">3</span><div><span class="where">Verdict form</span>Save your verdict with a reason, or clear it.</div></li>
+            <li><span class="k">3</span><div><span class="where">Verdict form</span>Save your verdict with a reason, or clear it. A claim split from your own decision reason can be agreed with in one click.</div></li>
             <li><span class="k">4</span><div><span class="where">Export</span>Export claims with verdicts for benchmarking.</div></li>
           </ol>
         </div>
@@ -1448,10 +1435,12 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
 <span class="t">run_refinement</span>(<span class="a">taxonomy_id</span>=…, <span class="a">pipeline</span>=<span class="s">"claim_triage"</span>)
 <span class="t">list_claims</span>(<span class="a">taxonomy_id</span>=…, <span class="a">validity</span>=<span class="s">"real_defect"</span>,
             <span class="a">has_verdict</span>=<span class="s">true</span>)
+<span class="t">judge_claim</span>(<span class="a">claim_id</span>=…, <span class="a">adjudicated_by</span>=<span class="s">"&lt;the person&gt;"</span>,
+            <span class="a">validity</span>=<span class="s">"real_defect"</span>)   <span class="c"># a person's verdict</span>
 <span class="t">propose_changes</span>(…)                     <span class="c"># the fix, for review</span></pre>
       </div>
     </div>
-    <p class="small muted">A client can also hand its claims over as a file: the <code class="inline">context-studio-claims</code> JSONL format, which names entities by identifier and can carry verdicts, imported with <code class="inline">python scripts/import_claims.py PATH</code> from <code class="inline">local-server/</code>. The format is described in <a href="https://github.com/tinkermonkey/context-studio/blob/main/documentation/features/backend/claims-file-format.md">claims-file-format.md</a>. Triage categories are the run's configuration; the default set is neutral.</p>
+    <p class="small muted">A client can also hand its claims over as a file: the <code class="inline">context-studio-claims</code> JSONL format, which names entities by identifier and can carry verdicts, imported with <code class="inline">python scripts/import_claims.py PATH</code> from <code class="inline">local-server/</code>. The format is described in <a href="https://github.com/tinkermonkey/context-studio/blob/main/documentation/features/backend/claims-file-format.md">claims-file-format.md</a>. Triage categories are the run's configuration; the default set is neutral. A claim keeps its history: the note it came from, each verdict it was given, and the proposal that resolved it.</p>
   </section>
 
   <div class="limits">
@@ -1576,21 +1565,23 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
 <pre id="mcp-cmd"><span class="a">claude mcp add --transport http context-studio http://127.0.0.1:8000/mcp \
   --header "Authorization: Bearer &lt;token from Configuration › Integrations&gt;"</span></pre>
   </div>
-  <p class="small muted">The <a href="https://github.com/tinkermonkey/context-studio#connect-an-agent-mcp" target="_blank" rel="noopener">README's MCP section</a> covers setup. The token is generated on first start and saved as <code class="inline">mcp.auth_token</code> in <code class="inline">config.json</code>. Configuration › Integrations shows it and the full command. To rotate it, clear the value and restart. The MCP server only starts when the API listens on loopback.</p>
+  <p class="small muted">The <a href="https://github.com/tinkermonkey/context-studio#connect-an-agent" target="_blank" rel="noopener">README's MCP section</a> covers setup. The token is generated on first start and saved as <code class="inline">mcp.auth_token</code> in <code class="inline">config.json</code>. Configuration › Integrations shows it and the full command. To rotate it, clear the value and restart. The MCP server only starts when the API listens on loopback.</p>
 
   <section class="section">
-    <div class="section-head"><div class="eyebrow">Tool catalog</div><h2>26 tools, 2 resources</h2><p>Results end with links to the matching page in the app. Unknown arguments are refused with the list of valid ones.</p></div>
+    <div class="section-head"><div class="eyebrow">Tool catalog</div><h2>39 tools, 3 kinds of resource</h2><p>Results end with links to the matching page in the app. Unknown arguments are refused with the list of valid ones.</p></div>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Group</th><th>Tools</th><th>For</th></tr></thead>
         <tbody>
           <tr><td>Read</td><td><code>list_taxonomies</code> <code>list_datasets</code> <code>search_entities</code> <code>get_entity</code> <code>list_children</code> <code>list_relationships</code> <code>list_relationship_types</code> <code>list_predicates</code> <code>get_neighbors</code> <code>find_path</code></td><td>Grounding: look things up instead of guessing</td></tr>
-          <tr><td>Propose</td><td><code>propose_changes</code> <code>get_proposal</code> <code>list_proposals</code></td><td>Suggest changes; follow their review</td></tr>
+          <tr><td>Mappings and litmus tests</td><td><code>list_mappings</code> <code>get_mapping</code> <code>check_mapping</code> <code>list_litmus_tests</code> <code>get_litmus_test</code></td><td>How one taxonomy reads as another; what separates near neighbours</td></tr>
+          <tr><td>Propose</td><td><code>propose_changes</code> <code>amend_proposal</code> <code>withdraw_proposal</code> <code>get_proposal</code> <code>list_proposals</code></td><td>Suggest changes, revise or withdraw your own, follow their review</td></tr>
+          <tr><td>Advocates</td><td><code>list_advocates</code> <code>ask_advocates</code> <code>get_opinions</code></td><td>Ask a taxonomy's panel about a proposal; read the advice</td></tr>
           <tr><td>Sources</td><td><code>add_source</code> <code>list_sources</code> <code>get_source</code> <code>extract_source</code></td><td>Grow a dataset from documents</td></tr>
           <tr><td>Runs</td><td><code>run_refinement</code> <code>get_run</code></td><td>Start refinement pipelines in the background</td></tr>
-          <tr><td>Claims</td><td><code>submit_claims</code> <code>list_claims</code></td><td>Feed review notes into triage</td></tr>
-          <tr><td>Client round trip</td><td><code>submit_reflection_plan</code> <code>dr_spec_drift</code> <code>get_decisions</code> <code>get_spec_changes</code> <code>mark_proposal_landed</code></td><td>Send plans in, read decisions out, record where they landed</td></tr>
-          <tr><td>Resources</td><td><code>contextstudio://taxonomies/{id}/vision</code> <code>…/{id}/bundle</code></td><td>The model's intent and a full JSON snapshot</td></tr>
+          <tr><td>Claims</td><td><code>submit_claims</code> <code>list_claims</code> <code>judge_claim</code></td><td>Feed review notes into triage; record a person's verdict</td></tr>
+          <tr><td>Client round trip</td><td><code>submit_proposal_document</code> <code>get_proposal_document</code> <code>submit_reflection_plan</code> <code>dr_spec_drift</code> <code>get_decisions</code> <code>get_spec_changes</code> <code>mark_proposal_landed</code></td><td>Send changes in, read decisions out, record where they landed</td></tr>
+          <tr><td>Resources</td><td><code>contextstudio://taxonomies/{id}/vision</code> <code>…/{id}/bundle</code> <code>contextstudio://mappings/{id}/sssom</code></td><td>The model's intent, a full JSON snapshot, and a mapping's term rules as SSSOM</td></tr>
         </tbody>
       </table>
     </div>
@@ -1609,8 +1600,8 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
       <div class="panel">
         <div class="panel-head"><span class="eyebrow"><a href="https://github.com/tinkermonkey/documentation_robotics" target="_blank" rel="noopener">Documentation Robotics</a></span></div>
         <div class="panel-body">
-          <p class="muted small">DR plans changes to its spec and submits them as one proposal. A person adjudicates here. DR reads the decisions, writes its spec, and records the commit where the change landed.</p>
-          <div class="chips"><span class="chip">submit_reflection_plan</span><span class="chip">get_decisions</span><span class="chip accent">mark_proposal_landed</span></div>
+          <p class="muted small">DR plans changes to its spec and submits them as one proposal, a reflection plan or a <code class="inline">context-studio-proposal</code> document. A person adjudicates here. DR reads the decisions, writes its spec, and records the commit where the change landed.</p>
+          <div class="chips"><span class="chip">submit_proposal_document</span><span class="chip">get_decisions</span><span class="chip accent">mark_proposal_landed</span></div>
         </div>
       </div>
       <div class="panel">
@@ -1628,11 +1619,11 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
     <div class="panel">
       <div class="panel-head"><span class="eyebrow">dr_spec · dataset context-studio</span><span class="right chip accent">example</span></div>
       <div class="thread">
-        <div class="trow"><span class="tkind">class</span><div class="tbody"><code>ApplicationService</code> <span class="chip">application.applicationservice</span><span>One class per DR node type, one scheme per DR layer. Standard: ArchiMate 3.2 §9.3. Its distinguish-from text separates it from ApplicationFunction.</span></div><a class="tarea" href="#schema">Schema</a></div>
-        <div class="trow"><span class="tkind">rel. type</span><div class="tbody"><code>operation references applicationservice</code><span>From DR spec 0.10.0's relationship schemas, many-to-many.</span></div><a class="tarea" href="#schema">Schema</a></div>
-        <div class="trow"><span class="tkind">individual</span><div class="tbody"><code>application.applicationservice.versioning-service</code><span>Loaded from <code class="inline">documentation-robotics/model</code> by <code class="inline">scripts/import_dr_model.py</code>, with <code class="inline">approve-proposal</code> and three other operations referencing it.</span></div><a class="tarea" href="#data">Data</a></div>
-        <div class="trow hl"><span class="tkind">proposal</span><div class="tbody">Claude Code corrects the model<span>Reading the code, the agent sees proposals are now applied with <code class="inline">POST /api/proposals/{id}/apply</code> and proposes <code class="inline">api.operation.apply-proposal</code> with its <code class="inline">references</code> edge. A hypothetical step: it shows drift being caught by review.</span></div><a class="tarea" href="#proposals">Proposals</a></div>
-        <div class="trow"><span class="tkind">round trip</span><div class="tbody">Schema changes go the other way<span>DR proposes changes to its own spec with <code class="inline">submit_reflection_plan</code>, a person decides here, and DR reads <code class="inline">get_decisions</code>, lands them, and calls <code class="inline">mark_proposal_landed</code>.</span></div><a class="tarea" href="#proposals">Proposals</a></div>
+        <div class="trow"><span class="tkind">class</span><div class="tbody"><code>ApplicationService</code> <span class="chip">application_applicationservice</span><span>One class per DR node type, one scheme per DR layer: 197 classes in 13 schemes in the demo's <code class="inline">dr_spec</code> bundle.</span></div><a class="tarea" href="#schema">Schema</a></div>
+        <div class="trow"><span class="tkind">rel. type</span><div class="tbody"><code>operation references applicationservice</code><span>From DR's relationship schemas, many-to-many: an API operation references the application service behind it.</span></div><a class="tarea" href="#schema">Schema</a></div>
+        <div class="trow"><span class="tkind">individual</span><div class="tbody"><code>application.applicationservice.versioning-service</code><span>Loaded from <code class="inline">documentation-robotics/model</code> by <code class="inline">scripts/import_dr_model.py</code>, with <code class="inline">get-change-history-all</code> and four other operations referencing it.</span></div><a class="tarea" href="#data">Data</a></div>
+        <div class="trow hl"><span class="tkind">proposal</span><div class="tbody">Claude Code corrects the model<span>Suppose a new endpoint, say <code class="inline">POST /api/proposals/{id}/amend</code>, lands in code before the model has it. Reading the code, the agent proposes <code class="inline">api.operation.amend-proposal</code> with its <code class="inline">references</code> edge, and a person reviews it. A hypothetical step: the model already has this one, but it shows how drift is caught by review.</span></div><a class="tarea" href="#proposals">Proposals</a></div>
+        <div class="trow"><span class="tkind">round trip</span><div class="tbody">Schema changes go the other way<span>DR proposes changes to its own spec with <code class="inline">submit_proposal_document</code> or <code class="inline">submit_reflection_plan</code>, a person decides here, and DR reads <code class="inline">get_decisions</code>, lands them, and calls <code class="inline">mark_proposal_landed</code>.</span></div><a class="tarea" href="#proposals">Proposals</a></div>
       </div>
     </div>
   </section>
@@ -1670,7 +1661,7 @@ read <span class="s">contextstudio://taxonomies/house/vision</span>
     <div class="eyebrow">Good to know</div>
     <ul>
       <li>Mirrored taxonomies, such as <code class="inline">dr_spec</code>, accept schema proposals and refinement runs only from their own client over MCP.</li>
-      <li>The REST API itself has no login; origin and host checks keep other web pages out. While <code class="inline">npm run dev</code> runs, Vite listens on all network interfaces, so treat your local network as trusted.</li>
+      <li>The REST API itself has no login; origin and host checks keep other web pages out, and the Vite dev server listens on this machine only. Anything on this machine that can reach the port can still read and change the workspace.</li>
       <li>The MCP server offers tools and resources but no prompts.</li>
     </ul>
   </div>
