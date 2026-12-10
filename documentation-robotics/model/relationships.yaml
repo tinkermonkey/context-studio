@@ -1077,6 +1077,12 @@
   layer: api
   targetLayer: motivation
   category: structural
+- source: api.operation.export-bundle
+  target: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
+  category: structural
 - source: api.operation.export-claims
   target: product.feature.claim-history
   predicate: exposes
@@ -2608,6 +2614,12 @@
   category: structural
 - source: api.operation.import-bundle
   target: motivation.requirement.predicates-carry-inverse-and-owl-characteristics
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
+  category: structural
+- source: api.operation.import-bundle
+  target: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
   predicate: satisfies
   layer: api
   targetLayer: motivation
@@ -12267,6 +12279,11 @@
   predicate: realizes
   layer: motivation
   category: structural
+- source: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+  target: motivation.goal.ontology-workbench-for-client-projects
+  predicate: realizes
+  layer: motivation
+  category: structural
 - source: motivation.requirement.unlanded-lists-only-proposals-with-something-to-land
   target: motivation.outcome.client-changes-land-without-hand-edited-specs
   predicate: realizes
@@ -13756,6 +13773,12 @@
   layer: product
   targetLayer: motivation
   category: structural
+- source: product.milestone.bundle-import-and-export-are-safe-for-agents
+  target: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
 - source: product.milestone.client-round-trip
   target: product.milestone.extraction-you-can-trust-on-real-documents
   predicate: precedes
@@ -13923,6 +13946,12 @@
   category: structural
 - source: product.softwarecapability.client-interchange
   target: motivation.requirement.predicates-carry-inverse-and-owl-characteristics
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.softwarecapability.client-interchange
+  target: motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
   predicate: satisfies
   layer: product
   targetLayer: motivation

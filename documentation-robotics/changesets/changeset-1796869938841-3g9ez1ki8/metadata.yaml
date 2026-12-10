@@ -7,7 +7,8 @@ description: |-
 
   **Done when:** the plan matches the merged docstrings and the requirement is wired.
 created: 2026-12-10T02:32:18.855Z
-status: staged
+modified: 2026-12-10T02:32:39.443Z
+status: committed
 baseSnapshot: v2:sha256:690bf02d6f724d6af2214dcf9df708a3e2d53a73558ab5ad0e70b25e26856d84
 origin:
   kind: plan
