@@ -1,7 +1,9 @@
 name: Field guide (GitHub Pages)
 
 # Publishes documentation/field-guide/ to https://tinkermonkey.github.io/context-studio/
-# whenever the guide changes on main.
+# whenever the guide changes on main. The page takes its fonts and design tokens from
+# Heimdall (@tinkermonkey/heimdall-ui): this job copies them from the package into
+# heimdall/ beside the page. Bump HEIMDALL_VERSION to the latest release when gardening the docs.
 "on":
   push:
     branches: [ main ]
@@ -19,6 +21,10 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  GUIDE_DIR: documentation/field-guide
+  HEIMDALL_VERSION: 0.19.1
+
 jobs:
   deploy:
     name: Deploy the field guide
@@ -29,9 +35,20 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Stage the guide with Heimdall
+        run: |
+          mkdir -p "$RUNNER_TEMP/heimdall" _site/heimdall
+          npm pack "@tinkermonkey/heimdall-ui@$HEIMDALL_VERSION" --pack-destination "$RUNNER_TEMP/heimdall" --silent
+          tar -xzf "$RUNNER_TEMP"/heimdall/*.tgz -C "$RUNNER_TEMP/heimdall"
+          cp -R "$GUIDE_DIR"/. _site/
+          cp "$RUNNER_TEMP/heimdall/package/dist/css/base.css" _site/heimdall/base.css
+          cp -R "$RUNNER_TEMP/heimdall/package/dist/fonts" _site/heimdall/fonts
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: documentation/field-guide
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
