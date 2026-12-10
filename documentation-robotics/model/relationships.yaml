@@ -2583,6 +2583,12 @@
   targetLayer: application
   category: structural
 - source: api.operation.import-bundle
+  target: motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
+  category: structural
+- source: api.operation.import-bundle
   target: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
   predicate: satisfies
   layer: api
@@ -7844,6 +7850,12 @@
   targetLayer: product
   category: structural
 - source: application.applicationservice.bundle-import-service
+  target: motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.bundle-import-service
   target: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
   predicate: satisfies
   layer: application
@@ -9160,6 +9172,12 @@
   predicate: realizes
   layer: application
   targetLayer: product
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
   category: structural
 - source: application.applicationservice.proposal-service
   target: motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits
@@ -11899,6 +11917,11 @@
   predicate: influence
   layer: motivation
   category: structural
+- source: motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces
+  target: motivation.goal.ontology-workbench-for-client-projects
+  predicate: realizes
+  layer: motivation
+  category: structural
 - source: motivation.requirement.a-claim-never-loses-a-judgment
   target: motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
   predicate: realizes
@@ -13722,6 +13745,12 @@
   layer: product
   category: structural
 - source: product.milestone.bundle-import-and-export-are-safe-for-agents
+  target: motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.milestone.bundle-import-and-export-are-safe-for-agents
   target: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
   predicate: satisfies
   layer: product
@@ -13859,6 +13888,12 @@
 - source: product.softwarecapability.claims-triage
   target: motivation.goal.ontology-workbench-for-client-projects
   predicate: supports
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.softwarecapability.client-interchange
+  target: motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces
+  predicate: satisfies
   layer: product
   targetLayer: motivation
   category: structural

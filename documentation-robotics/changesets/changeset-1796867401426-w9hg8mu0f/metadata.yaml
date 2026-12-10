@@ -7,7 +7,8 @@ description: |-
 
   **Done when:** the plan matches the merged code and the requirement is wired.
 created: 2026-12-10T01:50:01.440Z
-status: staged
+modified: 2026-12-10T02:09:41.986Z
+status: committed
 baseSnapshot: v2:sha256:8a7bf58e47260bde8228d2df8ceca99a0bd9c9342373153d6d3ab4cfb7fbb3cd
 origin:
   kind: plan
