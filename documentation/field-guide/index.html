@@ -553,7 +553,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
       </div>
     </nav>
     <div class="sidebar-foot">
-      <strong>Written against main</strong> on 2026-11-12. Each page lists what is not built yet.<br><a href="https://github.com/tinkermonkey/context-studio" target="_blank" rel="noopener">tinkermonkey/context-studio</a>
+      <strong>Written against main</strong> on 2026-12-10. Each page lists what is not built yet.<br><a href="https://github.com/tinkermonkey/context-studio" target="_blank" rel="noopener">tinkermonkey/context-studio</a>
     </div>
   </aside>
 
@@ -573,7 +573,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
 <!-- =================================================================== VISION -->
 <section class="page" data-page="vision" id="p-vision">
   <div class="page-head hero">
-    <div class="eyebrow"><span class="tag">Overview · November 2026</span><span>Vision &amp; getting started</span></div>
+    <div class="eyebrow"><span class="tag">Overview · December 2026</span><span>Vision &amp; getting started</span></div>
     <h1>Agents propose. People decide. The graph becomes everyone's context.</h1>
     <p class="lede">Context Studio is a local-first workbench for designing and curating an ontology: the taxonomies, classes, relationship types and individuals that describe a domain. Pipelines, chat, and agents connected over MCP all suggest changes. Every suggestion waits in one review queue with its rationale and evidence. What you accept becomes structure that people browse and agents query.</p>
   </div>
@@ -588,16 +588,16 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
   </figure>
 
   <div class="box">
-    <div class="box-item"><span class="eyebrow">The app</span><p><a href="#schema">Schema</a>, <a href="#data">Data</a>, <a href="#proposals">Proposals</a>, <a href="#claims">Claims</a>, <a href="#sources">Sources</a>, <a href="#pipelines">Pipelines</a> and the <a href="#explore">Graph view</a>, at <code class="inline">localhost:3100</code>.</p></div>
-    <div class="box-item"><span class="eyebrow">The MCP server</span><p><a href="#agents">26 tools and 2 resources</a> at <code class="inline">:8000/mcp</code>, for Claude Code and client projects.</p></div>
+    <div class="box-item"><span class="eyebrow">The app</span><p><a href="#schema">Schema</a>, <a href="#data">Data</a>, <a href="#proposals">Proposals</a>, <a href="#claims">Claims</a>, <a href="#proposals">Advocates</a>, <a href="#sources">Sources</a>, <a href="#pipelines">Pipelines</a> and the <a href="#explore">Graph view</a>, at <code class="inline">localhost:3100</code>.</p></div>
+    <div class="box-item"><span class="eyebrow">The MCP server</span><p><a href="#agents">39 tools and 3 kinds of resource</a> at <code class="inline">:8000/mcp</code>, for Claude Code and client projects.</p></div>
     <div class="box-item"><span class="eyebrow">The chat assistant</span><p><a href="#explore">⌘J anywhere</a>. The same tools as MCP, inside the app.</p></div>
     <div class="box-item"><span class="eyebrow">The source</span><p><a href="https://github.com/tinkermonkey/context-studio" target="_blank" rel="noopener">tinkermonkey/context-studio</a>: FastAPI and SQLite back end, React front end built on <a href="https://github.com/tinkermonkey/heimdall" target="_blank" rel="noopener">Heimdall</a>.</p></div>
   </div>
 
   <div class="grid-4">
     <div class="stat" style="--bar: var(--d-amber)"><span class="label">Review queue</span><span class="num">1</span><span class="note">Every change from every source goes through it</span></div>
-    <div class="stat" style="--bar: var(--d-indigo)"><span class="label">MCP tools</span><span class="num">26</span><span class="note">Read, propose, extract, run, triage</span></div>
-    <div class="stat" style="--bar: var(--d-violet)"><span class="label">Pipeline types</span><span class="num">8</span><span class="note">Extraction, refinement, reflection, triage</span></div>
+    <div class="stat" style="--bar: var(--d-indigo)"><span class="label">MCP tools</span><span class="num">39</span><span class="note">Read, propose, extract, run, triage, advise</span></div>
+    <div class="stat" style="--bar: var(--d-violet)"><span class="label">Pipeline types</span><span class="num">10</span><span class="note">Extraction, refinement, reflection, triage, advocates, litmus tests</span></div>
     <div class="stat" style="--bar: var(--d-emerald)"><span class="label">Proposal sources</span><span class="num">5</span><span class="note">Pipeline, MCP, chat, bundle import, user</span></div>
   </div>
 
@@ -613,7 +613,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
         <tbody>
           <tr><td>Unit of change</td><td>A file diff</td><td>A typed operation: create a class, retarget a relationship, delete a type still in use</td></tr>
           <tr><td>Who suggests</td><td>Whoever edits the file</td><td>Pipelines, chat, Claude Code and client projects over MCP, bundle imports</td></tr>
-          <tr><td>Checked by</td><td>A reviewer reading YAML</td><td>A review queue: diff, rationale, evidence and probability on every operation, routine changes accepted in bulk</td></tr>
+          <tr><td>Checked by</td><td>A reviewer reading YAML</td><td>A review queue: diff, rationale, evidence and probability on every operation, advice from a panel of advocate personas if you seat one, routine changes accepted in bulk</td></tr>
           <tr><td>Evidence</td><td>The commit message, if anywhere</td><td>The quoted source passage, kept on each accepted fact</td></tr>
           <tr><td>What agents see</td><td>What was pasted into the prompt</td><td>Live search, neighbors, paths, the taxonomy's vision and full bundles</td></tr>
           <tr><td>Decisions</td><td>Lost in pull request threads</td><td>Stored as gold and used to benchmark the pipelines that made the suggestion</td></tr>
@@ -669,6 +669,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
       <div class="door-col" role="listitem">
         <div class="eyebrow"><b>Decide</b></div>
         <a class="node focus" href="#proposals" style="--c: var(--d-amber)"><span class="sw"></span><span>Proposals<small>Accept, edit, reject, revert</small></span></a>
+        <a class="node" href="#proposals" style="--c: var(--d-violet)"><span class="sw"></span><span>Advocates<small>Persona opinions, advice only</small></span></a>
         <a class="node" href="#claims" style="--c: var(--d-rose)"><span class="sw"></span><span>Claims<small>Triaged review notes</small></span></a>
       </div>
       <div class="door-col" role="listitem">
@@ -696,7 +697,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
         <div class="n">1<span>RUN</span></div>
         <div class="do">
           <h3>Run it locally</h3>
-          <p class="muted small">Clone <a href="https://github.com/tinkermonkey/context-studio" target="_blank" rel="noopener">the repo</a>, copy <code class="inline">local-server/config.example.json</code> to <code class="inline">config.json</code> and add your Anthropic API key (<code class="inline">llm.anthropic_api_key</code>): Anthropic is the only LLM provider. Then start both servers from the repo root:</p>
+          <p class="muted small">Clone <a href="https://github.com/tinkermonkey/context-studio" target="_blank" rel="noopener">the repo</a> and install the back end (Python 3.14) and the front end (Node.js 24) as the <a href="https://github.com/tinkermonkey/context-studio#install-and-start" target="_blank" rel="noopener">README</a> shows. Copy <code class="inline">local-server/config.example.json</code> to <code class="inline">config.json</code> and add your Anthropic API key (<code class="inline">llm.anthropic_api_key</code>), or add it in Configuration once the app is up: Anthropic is the only LLM provider. Then start both servers from the repo root:</p>
           <div class="term"><pre><span class="a">./dev.sh --migrate</span>   <span class="c"># API :8000, UI :3100, waits for health</span></pre></div>
         </div>
         <div class="get">
@@ -745,7 +746,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
         <div class="n">5<span>LOOP</span></div>
         <div class="do">
           <h3>Run the loop with your clients <span class="chip accent">compounds</span></h3>
-          <p class="muted small">Client projects send proposals over MCP and read decisions back, or exchange them as <code class="inline">context-studio-proposal</code> documents that name everything by identifier. Review notes become triaged claims. Refinement runs sharpen definitions and connections. An approval policy applies routine, non-breaking changes by itself.</p>
+          <p class="muted small">Client projects send proposals over MCP and read decisions back, or exchange them as <code class="inline">context-studio-proposal</code> documents that name everything by identifier. A panel of advocates can weigh in before you decide. Review notes and advocates' concerns become triaged claims. Refinement runs sharpen definitions and connections. An approval policy applies routine, non-breaking changes by itself.</p>
           <div class="term"><pre><span class="c">&gt;</span> <span class="s">Run definition refinement on the consensus_protocols scheme of software_architecture.</span></pre></div>
         </div>
         <div class="get">
@@ -763,7 +764,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
     </div>
     <div class="callout">
       <div class="big">221/221</div>
-      <p><b>Operations accepted with no field edits</b> when the <a href="https://github.com/tinkermonkey/documentation_robotics" target="_blank" rel="noopener">Documentation Robotics</a> spec was refined through Context Studio (Gate C). Both passes landed back in DR from the export with no hand-edited spec files. House now pulls its structure from Context Studio and tests its code against it.</p>
+      <p><b>Operations accepted with no field edits</b> when the <a href="https://github.com/tinkermonkey/documentation_robotics" target="_blank" rel="noopener">Documentation Robotics</a> spec was refined through Context Studio in November 2026: two passes of DR's own rules, 108 and 113 operations. Both passes landed back in DR from the export with no hand-edited spec files. House now pulls its structure from Context Studio and tests its code against it.</p>
     </div>
     <div class="values">
       <div class="value"><h3><i data-icon="shield"></i>Nothing changes unreviewed</h3><p>Agent and pipeline writes are proposals. An approval policy can auto-apply routine changes; breaking changes, new taxonomies and vision edits always wait for a person.</p></div>
@@ -771,7 +772,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
       <div class="value"><h3><i data-icon="history"></i>Everything is reversible</h3><p>Every write is a change event. Reverting a proposal proposes its reversal on top of the latest state, so later work that builds on it is never undone behind anyone's back.</p></div>
       <div class="value"><h3><i data-icon="target"></i>Decisions become data</h3><p>Each accept, reject and claim verdict is stored as gold, a benchmark for the pipelines and decision models that made the suggestion.</p></div>
       <div class="value"><h3><i data-icon="bot"></i>Grounded agents</h3><p>Agents read the same model you curate: semantic search, neighbors, paths, the taxonomy's vision and full bundles.</p></div>
-      <div class="value"><h3><i data-icon="lock"></i>Local by default</h3><p>SQLite files on your machine. The MCP server only listens on loopback and needs a bearer token.</p></div>
+      <div class="value"><h3><i data-icon="lock"></i>Local by default</h3><p>SQLite files on your machine. LLM calls go to Anthropic alone; the default decision model runs on Cloudflare Workers AI when you give it an account. The MCP server only listens on loopback and needs a bearer token.</p></div>
     </div>
     <div class="panel">
       <div class="panel-head"><span class="eyebrow">You'll know it's working when</span></div>
@@ -794,7 +795,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
     <div class="grid-4">
       <a class="area" href="#schema" style="--c: var(--d-indigo)"><div class="area-top"><span class="area-ic"><i data-icon="layers"></i></span><h3>Schema</h3></div><p>Design taxonomies, concept schemes, classes and relationship types.</p><span class="route">/app/schema</span></a>
       <a class="area" href="#data" style="--c: var(--d-emerald)"><div class="area-top"><span class="area-ic"><i data-icon="database"></i></span><h3>Data</h3></div><p>Datasets and individuals over one schema, each with provenance.</p><span class="route">/app/data</span></a>
-      <a class="area" href="#proposals" style="--c: var(--d-amber)"><div class="area-top"><span class="area-ic"><i data-icon="pr"></i></span><h3>Proposals</h3></div><p>The review queue: tiered decisions, evidence, apply and revert.</p><span class="route">/app/proposals</span></a>
+      <a class="area" href="#proposals" style="--c: var(--d-amber)"><div class="area-top"><span class="area-ic"><i data-icon="pr"></i></span><h3>Proposals</h3></div><p>The review queue: tiered decisions, evidence, advocates' opinions, apply and revert.</p><span class="route">/app/proposals</span></a>
       <a class="area" href="#claims" style="--c: var(--d-rose)"><div class="area-top"><span class="area-ic"><i data-icon="message"></i></span><h3>Claims</h3></div><p>Review notes split into claims, triaged by a decision model.</p><span class="route">/app/claims</span></a>
       <a class="area" href="#sources" style="--c: var(--d-cyan)"><div class="area-top"><span class="area-ic"><i data-icon="doc"></i></span><h3>Sources</h3></div><p>Turn documents into proposed individuals that cite their passage.</p><span class="route">/app/data/sources</span></a>
       <a class="area" href="#pipelines" style="--c: var(--d-violet)"><div class="area-top"><span class="area-ic"><i data-icon="workflow"></i></span><h3>Pipelines</h3></div><p>Configure, try out and audit the LLM pipelines and decision models.</p><span class="route">/app/pipelines</span></a>
@@ -807,31 +808,34 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
     <div class="section-head">
       <div class="eyebrow">Where it stands</div>
       <h2>What works, what's moving, what's next</h2>
-      <p>As of 2026-11-12 on <code class="inline">main</code>. Each area page lists its own gaps under "Not built yet".</p>
+      <p>As of 2026-12-10 on <code class="inline">main</code>. Each area page lists its own gaps under "Not built yet"; the <a href="https://github.com/tinkermonkey/context-studio/milestones" target="_blank" rel="noopener">GitHub milestones</a> hold the open work.</p>
     </div>
     <div class="grid-3 status">
       <div class="panel">
         <div class="panel-head"><span class="eyebrow">Works today</span><span class="right chip ok">main</span></div>
         <div class="panel-body">
           <ul class="slist">
-            <li>Schema and data editing, datasets, provenance</li>
+            <li>Schema and data editing, datasets, provenance, merging duplicate individuals</li>
             <li>Relationships checked against their type's domain and range</li>
-            <li>Proposals: tiered review, edit then accept, apply, revert, gold</li>
+            <li>Proposals: tiered review, edit then accept, amend, withdraw, apply, revert by reversal, gold</li>
+            <li>Advocates: persona panels whose opinions inform review</li>
+            <li>Litmus tests on classes and individuals; mappings between taxonomies</li>
             <li>Sources: files, web pages and text, extracted into proposals</li>
-            <li>Refinement runs, claims triage, decision models</li>
+            <li>Refinement runs, the grounding wizard, claims triage, decision models</li>
+            <li>Benchmark gold and the review value of each pipeline</li>
             <li>Graph view with paths and SPARQL; chat assistant</li>
             <li>MCP server and the DR and House round trips</li>
+            <li>A macOS desktop build (<a href="https://github.com/tinkermonkey/context-studio/blob/main/app/README.md" target="_blank" rel="noopener">app/README.md</a>)</li>
           </ul>
         </div>
       </div>
       <div class="panel">
-        <div class="panel-head"><span class="eyebrow">Next up</span><span class="right chip accent">Phase D</span></div>
+        <div class="panel-head"><span class="eyebrow">In progress</span><span class="right chip accent">milestones</span></div>
         <div class="panel-body">
           <ul class="slist">
-            <li>Extraction quality on real documents: <a href="https://github.com/tinkermonkey/context-studio/issues/1570" target="_blank" rel="noopener">#1570</a> <a href="https://github.com/tinkermonkey/context-studio/issues/1571" target="_blank" rel="noopener">#1571</a> <a href="https://github.com/tinkermonkey/context-studio/issues/1575" target="_blank" rel="noopener">#1575</a></li>
-            <li>Relationships between individuals in different chunks: <a href="https://github.com/tinkermonkey/context-studio/issues/1572" target="_blank" rel="noopener">#1572</a></li>
-            <li>Litmus tests and examples on nodes, to sharpen disambiguation: <a href="https://github.com/tinkermonkey/context-studio/issues/1333" target="_blank" rel="noopener">#1333</a></li>
-            <li>Tracking: <a href="https://github.com/tinkermonkey/context-studio/issues/1453" target="_blank" rel="noopener">#1453</a></li>
+            <li>Extraction you can trust on real documents: a larger human-checked benchmark (<a href="https://github.com/tinkermonkey/context-studio/issues/1968" target="_blank" rel="noopener">#1968</a>) and relationships between individuals in different chunks (<a href="https://github.com/tinkermonkey/context-studio/issues/1572" target="_blank" rel="noopener">#1572</a>)</li>
+            <li>Context Studio holds nothing DR-specific: exchange with DR through standard formats (<a href="https://github.com/tinkermonkey/context-studio/issues/1897" target="_blank" rel="noopener">#1897</a>)</li>
+            <li>Notarized public release of the desktop app (<a href="https://github.com/tinkermonkey/context-studio/issues/1840" target="_blank" rel="noopener">#1840</a>)</li>
           </ul>
         </div>
       </div>
@@ -841,8 +845,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
           <ul class="slist">
             <li>Graph view: searchable selectors, entity links, schema graph, latest Heimdall graph: <a href="https://github.com/tinkermonkey/context-studio/issues/1318" target="_blank" rel="noopener">#1318</a> <a href="https://github.com/tinkermonkey/context-studio/issues/1319" target="_blank" rel="noopener">#1319</a> <a href="https://github.com/tinkermonkey/context-studio/issues/1320" target="_blank" rel="noopener">#1320</a> <a href="https://github.com/tinkermonkey/context-studio/issues/1448" target="_blank" rel="noopener">#1448</a></li>
             <li>Bulk operations when authoring a proposal: <a href="https://github.com/tinkermonkey/context-studio/issues/1468" target="_blank" rel="noopener">#1468</a></li>
-            <li>Grounding wizard, one run per node: <a href="https://github.com/tinkermonkey/context-studio/issues/1504" target="_blank" rel="noopener">#1504</a></li>
-            <li>No issue yet: screens for approval policies and reference search</li>
+            <li>No issue yet: screens for approval policies, reference search and asking advocates</li>
           </ul>
         </div>
       </div>
@@ -889,10 +892,12 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
         <div class="table-wrap" style="border: 0">
           <table>
             <tbody>
-              <tr><td>Taxonomy</td><td>Summary, vision, draft or published version, approval policy</td></tr>
+              <tr><td>Taxonomy</td><td>Summary, vision, draft or published version, approval policy, a panel of advocates</td></tr>
               <tr><td>Concept scheme</td><td>Scope note; becomes a layer in the graph view</td></tr>
-              <tr><td>Class</td><td>Definition plus an operational definition: what to distinguish it from, evidence signals, standard reference</td></tr>
-              <tr><td>Relationship type</td><td>Predicate, domain and range, cardinality, symmetry, edge attributes, relevance</td></tr>
+              <tr><td>Class</td><td>Definition plus an operational definition: what to distinguish it from, evidence signals, standard reference; attributes</td></tr>
+              <tr><td>Relationship type</td><td>Predicate (with its inverse and OWL characteristics), domain and range, cardinality, symmetry, edge attributes, relevance</td></tr>
+              <tr><td>Litmus test</td><td>A yes/no question that separates near neighbours, attached toward or away from a class, predicate, individual or relationship, with examples and measured agreement</td></tr>
+              <tr><td>Mapping</td><td>Rules that read one taxonomy's models as another's, for example a DR model as C4; exported as SSSOM</td></tr>
             </tbody>
           </table>
         </div>
@@ -905,7 +910,8 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
     <div class="grid-2">
       <div class="case"><span class="who">New domain</span><h3>Design a model from scratch</h3><p>Start with a taxonomy and a one-paragraph vision, or load the Software Architecture demo to see a finished one. Sketch the schemes, then let extraction from real documents tell you which classes are missing.</p></div>
       <div class="case"><span class="who">Client spec</span><h3>Mirror a project's spec</h3><p>Import the <a href="https://github.com/tinkermonkey/documentation_robotics" target="_blank" rel="noopener">DR</a> spec as the <code class="inline">dr_spec</code> taxonomy. <b>Check drift</b> compares it with the spec on disk and proposes the difference.</p></div>
-      <div class="case"><span class="who">Quality</span><h3>Sharpen definitions</h3><p>Operational definitions drive matching. Classes that say what they are not, and what evidence signals them, get fewer wrong extractions.</p></div>
+      <div class="case"><span class="who">Quality</span><h3>Sharpen definitions</h3><p>Operational definitions drive matching. Classes that say what they are not, and what evidence signals them, get fewer wrong extractions. Litmus tests go further: extraction asks them when it types an individual, and the <code class="inline">litmus_drafting</code> pipeline drafts them for classes that get confused.</p></div>
+      <div class="case"><span class="who">Two vocabularies</span><h3>Read one taxonomy as another</h3><p>A mapping's rules say how a model in one taxonomy reads in another, as the DR spec maps to C4. Changes that would break a rule are flagged in review, with suggested fixes.</p></div>
       <div class="case"><span class="who">Release</span><h3>Publish and share a version</h3><p>Publish moves a taxonomy from draft with a commit message and diff summary. <b>Export bundle</b> gives clients a JSON snapshot.</p></div>
     </div>
   </section>
@@ -932,6 +938,8 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
 <span class="t">get_entity</span>(<span class="a">id</span>=…)                     <span class="c"># fields, parents, definition</span>
 <span class="t">list_relationship_types</span>(<span class="a">taxonomy_id</span>=…)
 <span class="t">list_predicates</span>(<span class="a">taxonomy_id</span>=…)         <span class="c"># the relation verbs</span>
+<span class="t">list_litmus_tests</span>(<span class="a">entity_id</span>=…)        <span class="c"># what separates it</span>
+<span class="t">list_mappings</span>(<span class="a">taxonomy_id</span>=…)           <span class="c"># then get_mapping</span>
 
 <span class="c"># read the intent before proposing</span>
 resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
@@ -950,7 +958,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
     <ul>
       <li>SKOS, OWL and GraphML import and export exist only as REST calls under <code class="inline">/api/v1/interchange</code>; there is no screen for them.</li>
       <li>Bundle import runs from <code class="inline">scripts/import_bundle.py</code> or REST, not from the UI.</li>
-      <li>Next up: litmus tests and examples on classes and relationship types, to sharpen disambiguation (<a href="https://github.com/tinkermonkey/context-studio/issues/1333" target="_blank" rel="noopener">#1333</a>).</li>
+      <li>Mappings have a page each, opened from a class's or property's "Used by mapping rules" list; there is no list of all mappings in the app.</li>
     </ul>
   </div>
 
@@ -1033,6 +1041,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
     <div class="eyebrow">Good to know</div>
     <ul>
       <li>Bulk loads of a client's model run as scripts, for example <code class="inline">scripts/import_dr_model.py</code> for DR model elements.</li>
+      <li>Two individuals that turn out to be one are merged through a proposal (a <code class="inline">merge</code> operation): relationships and citations move to the one that stays, and the other's title becomes an alternative label.</li>
     </ul>
   </div>
 
@@ -1070,7 +1079,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
         <span class="link"></span>
         <div class="step">Applied<small>provenance recorded</small></div>
       </div>
-      <p class="small muted">Web pages are fetched once and kept. Wikipedia pages go through the built-in caching proxy, <a href="https://github.com/tinkermonkey/reference-api-buddy" target="_blank" rel="noopener">reference-api-buddy</a>. Extracting a source again replaces its open proposal.</p>
+      <p class="small muted">Web pages are fetched once and kept. Wikipedia pages go through the built-in caching proxy, <a href="https://github.com/tinkermonkey/reference-api-buddy" target="_blank" rel="noopener">reference-api-buddy</a>. Extracting a source again with the same pipeline, dataset and pages supersedes the earlier run's open proposal. Extraction asks the litmus tests of the candidate classes when it types an individual, fills in the class attributes the text states, and flags likely duplicates of what is already in the dataset for the reviewer.</p>
     </div>
   </div>
 
@@ -1120,7 +1129,8 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
       <li>URL sources fetch public web addresses only: a URL, or a redirect, that leads to this machine, a private network or a link-local address is refused, unless <code class="inline">config.json › sources.allow_private_urls</code> is on (it is off by default).</li>
       <li>Schema suggestions are off for mirrored taxonomies such as <code class="inline">dr_spec</code>; only that client proposes schema changes there.</li>
       <li>Removing a source hides it but keeps the citations on facts already accepted.</li>
-      <li>Next up: fewer duplicate and junk candidates on real documents (<a href="https://github.com/tinkermonkey/context-studio/issues/1570" target="_blank" rel="noopener">#1570</a>, <a href="https://github.com/tinkermonkey/context-studio/issues/1571" target="_blank" rel="noopener">#1571</a>, <a href="https://github.com/tinkermonkey/context-studio/issues/1575" target="_blank" rel="noopener">#1575</a>) and relationships across chunks (<a href="https://github.com/tinkermonkey/context-studio/issues/1572" target="_blank" rel="noopener">#1572</a>).</li>
+      <li>The boilerplate skip, which leaves out sections with nothing to extract, recognises English sections only. For a source in another language it skips nothing, and the Extract call says so.</li>
+      <li>Not built yet: relationships between individuals found in different chunks (<a href="https://github.com/tinkermonkey/context-studio/issues/1572" target="_blank" rel="noopener">#1572</a>).</li>
     </ul>
   </div>
 
@@ -1139,7 +1149,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
   <div class="page-head">
     <div class="eyebrow"><span class="tag">Grow</span><span>/app/pipelines</span></div>
     <h1>Pipelines</h1>
-    <p class="lede">The LLM pipelines that extract and refine. Configure provider, model and prompts, try a configuration on sample paragraphs, and audit every run. Results from schema-level runs arrive as proposals, so a person still decides.</p>
+    <p class="lede">The LLM pipelines that extract and refine. Configure the Claude model and prompts, try a configuration on sample paragraphs, audit every run, and measure each pipeline against checked gold. Results from schema-level runs arrive as proposals, so a person still decides.</p>
   </div>
 
   <div class="table-wrap">
@@ -1154,6 +1164,8 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
         <tr><td><code>schema_relationship_reflection</code></td><td>A change plan from sorting questions about relationship types</td><td><code>run_refinement</code></td></tr>
         <tr><td><code>notes_to_claims</code></td><td>Atomic claims split from review notes</td><td><code>run_refinement</code></td></tr>
         <tr><td><code>claim_triage</code></td><td>Validity, category, severity and fix scope for each claim</td><td><code>run_refinement</code></td></tr>
+        <tr><td><code>advocate_review</code></td><td>Each advocate's opinion on a proposal's operations: support, concern, oppose or no view</td><td><code>ask_advocates</code></td></tr>
+        <tr><td><code>litmus_drafting</code></td><td>Litmus tests for confusable class pairs, measured on gold, the reliable ones proposed</td><td><code>run_refinement</code></td></tr>
       </tbody>
     </table>
   </div>
@@ -1169,6 +1181,21 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
       <div class="panel-head"><span class="eyebrow">Reference data</span><span class="right chip">/app/reference/sources</span></div>
       <div class="panel-body">
         <p class="muted">ConceptNet, DBpedia, Wikidata and schema.org back the grounding pipeline. A built-in proxy, <a href="https://github.com/tinkermonkey/reference-api-buddy" target="_blank" rel="noopener">reference-api-buddy</a>, caches every response and rate-limits each upstream, so repeated runs are fast and polite. The Reference Sources page shows which upstreams are reachable.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head"><span class="eyebrow">Benchmark gold</span><span class="right chip">/app/pipelines/gold</span></div>
+      <div class="panel-body">
+        <p class="muted">The extractions every pipeline is scored against. Models draft and review them until a person checks each one on its proposal page; a checked gold re-scores every saved run at no cost.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><span class="eyebrow">Review value</span><span class="right chip">/app/pipelines/review-value</span></div>
+      <div class="panel-body">
+        <p class="muted">What each extraction pipeline and version saves the person reviewing it: how much of a proposal is kept as proposed, and minutes per element kept. It is recorded from ordinary reviews, so nobody fills anything in. Runs also record what they cost.</p>
       </div>
     </div>
   </div>
@@ -1190,7 +1217,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
         <div class="panel-head"><span class="eyebrow">In the app</span></div>
         <div class="panel-body">
           <ol class="steps">
-            <li><span class="k">1</span><div><span class="where">Pipelines › Pipeline types › type</span>Create a configuration: provider, model, temperature, max tokens, stage prompts.</div></li>
+            <li><span class="k">1</span><div><span class="where">Pipelines › Pipeline types › type</span>Create a configuration: Claude model, temperature, max tokens, stage prompts.</div></li>
             <li><span class="k">2</span><div><span class="where">Sources</span>Add a paragraph, choose taxonomy and configuration, run the extractor. The result is a proposal to review.</div></li>
             <li><span class="k">3</span><div><span class="where">Type › Run</span>Use the run wizard for extraction, grounding, definition or connection refinement.</div></li>
             <li><span class="k">4</span><div><span class="where">Pipelines › Runs</span>Filter by type and status. Open a run to apply a node suggestion&rsquo;s candidates or revert an apply; an extraction run opens the proposal it made.</div></li>
@@ -1214,8 +1241,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
   <div class="limits">
     <div class="eyebrow">Not built yet</div>
     <ul>
-      <li>Batch runs (<code class="inline">/app/pipelines/batches</code>) are a placeholder until a background task runner exists (<a href="https://github.com/tinkermonkey/context-studio/issues/1505" target="_blank" rel="noopener">#1505</a>).</li>
-      <li>Planned: the grounding wizard running one run per selected node (<a href="https://github.com/tinkermonkey/context-studio/issues/1504" target="_blank" rel="noopener">#1504</a>).</li>
+      <li>The grounding wizard runs one grounding run per selected class, as one batch. The batch's own page (<code class="inline">/app/pipelines/batches/…</code>) is still a placeholder; follow the runs on the Runs page.</li>
       <li>Grounding workflows (<code class="inline">/app/reference/workflows</code>) save fine, but <b>Run now</b> does not enrich anything yet.</li>
       <li>Reference search exists in the REST API only; no screen searches ConceptNet or DBpedia. The Configure, Sync and Delete actions on Reference Sources do nothing yet.</li>
     </ul>
@@ -1236,7 +1262,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
   <div class="page-head">
     <div class="eyebrow"><span class="tag">Curate</span><span>/app/proposals</span></div>
     <h1>Proposals</h1>
-    <p class="lede">The one door. Changes from pipelines, chat, Claude Code over MCP and bundle imports all land here, with rationale, evidence and a probability. Nothing changes the ontology until it is applied, except what a taxonomy's approval policy applies by itself.</p>
+    <p class="lede">The one door. Changes from pipelines, chat, Claude Code over MCP and bundle imports all land here, with rationale, evidence and a probability, and with advocates' opinions when you ask for them. Nothing changes the ontology until it is applied, except what a taxonomy's approval policy applies by itself.</p>
   </div>
 
   <div class="panel">
@@ -1247,13 +1273,15 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
         <span class="link"></span>
         <div class="step">Classified<small>editorial · additive · breaking</small></div>
         <span class="link"></span>
+        <div class="step">Advised<small>advocates' opinions, optional</small></div>
+        <span class="link"></span>
         <div class="step hl">Decided<small>accept · edit · reject</small></div>
         <span class="link"></span>
         <div class="step">Applied<small>change events + gold</small></div>
         <span class="link"></span>
         <div class="step">Landed<small>client records commit</small></div>
       </div>
-      <p class="small muted">Reverting a decided proposal proposes its reversal: a new proposal that undoes its changes against the state as it is now, decided like any other. An open proposal is withdrawn instead.</p>
+      <p class="small muted">Reverting a decided proposal proposes its reversal: a new proposal that undoes its changes against the state as it is now, decided like any other. An open proposal is withdrawn instead. While a proposal is open, its proposer can amend it in place, and a reviewer can compare two pipelines' proposals for the same source and decide both at once.</p>
     </div>
   </div>
 
@@ -1269,6 +1297,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
       <div class="case"><span class="who">Extraction</span><h3>Accept what a document says</h3><p>Read the quoted passage beside each candidate individual; accept the clear ones in bulk and decide the rest.</p></div>
       <div class="case"><span class="who">Client plans</span><h3>Adjudicate a DR reflection plan</h3><p>DR submits a plan as one proposal. Edit a triple before accepting, or replace it. The decision goes back to DR.</p></div>
       <div class="case"><span class="who">Safe deletes</span><h3>Remove a relationship type still in use</h3><p>The in-use resolver moves its relationships to another type, deletes them too, or keeps the type.</p></div>
+      <div class="case"><span class="who">Duplicates</span><h3>Catch the same thing twice</h3><p>An individual create that may duplicate one already in the dataset says so on its card, with <b>Use this one</b>. Two that both landed can be merged by a proposal.</p></div>
       <div class="case"><span class="who">Recovery</span><h3>Undo a bad change</h3><p>Revert the proposal: its reversal is proposed for review. Failed rows from an apply can be applied again after a fix.</p></div>
     </div>
   </section>
@@ -1294,6 +1323,8 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
 <span class="t">propose_changes</span>(…)                     <span class="c"># returns proposal id + link</span>
 <span class="t">list_proposals</span>(<span class="a">status</span>=<span class="s">"open"</span>, <span class="a">source</span>=<span class="s">"mcp"</span>)
 <span class="t">get_proposal</span>(<span class="a">id</span>=…)                     <span class="c"># per-op status, stale flag</span>
+<span class="t">amend_proposal</span>(<span class="a">id</span>=…, <span class="a">replace</span>=[…])     <span class="c"># or withdraw_proposal</span>
+<span class="t">ask_advocates</span>(<span class="a">proposal_id</span>=…)         <span class="c"># then get_opinions</span>
 
 <span class="c"># client round trip (DR)</span>
 <span class="t">submit_reflection_plan</span>(<span class="a">taxonomy_id</span>=<span class="s">"dr_spec"</span>, <span class="a">plan</span>=…)
@@ -1312,10 +1343,18 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
     </div>
   </div>
 
+  <div class="panel">
+    <div class="panel-head"><span class="eyebrow">Advocates</span><span class="right chip">/app/advocates</span></div>
+    <div class="panel-body">
+      <p class="muted">An advocate is a persona that speaks for one of a taxonomy's constituents, such as a senior architect or a QA engineer, with what it cares about and when it would object. Seat advocates on a taxonomy's panel and ask them about a proposal: each gives an opinion per operation (support, concern, oppose or no view) with its reasons, shown in the review inspector. Opinions are advice, never decisions. Their oppose and concern opinions can become claims, and each advocate shows a hit rate: how often its concerns turned out to be real defects. Whether their objections land where a person later rejects is measured, not assumed: see the <a href="https://github.com/tinkermonkey/context-studio/blob/main/documentation/extraction/experiments/2026-12-03-advocate-opinions.md" target="_blank" rel="noopener">advocate opinions experiment</a>.</p>
+    </div>
+  </div>
+
   <div class="limits">
     <div class="eyebrow">Not built yet</div>
     <ul>
       <li>Approval policies are set only through REST: <code class="inline">PUT /api/taxonomies/{id}/approval-policy</code>. There is no screen or MCP tool for them yet.</li>
+      <li>Advocates are asked from chat, an agent or REST; the review page shows their opinions, but has no button to ask them yet.</li>
       <li>Planned: bulk operations when authoring a proposal (<a href="https://github.com/tinkermonkey/context-studio/issues/1468" target="_blank" rel="noopener">#1468</a>).</li>
     </ul>
   </div>
@@ -1342,7 +1381,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
     <div class="panel-head"><span class="eyebrow">From notes to fixes</span></div>
     <div class="panel-body">
       <div class="flow">
-        <div class="step">Notes<small>review comments, issues</small></div>
+        <div class="step">Notes<small>review comments, decision reasons, advocates' concerns</small></div>
         <span class="link"></span>
         <div class="step">Claims<small>one statement each</small></div>
         <span class="link"></span>
@@ -1381,7 +1420,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
           <ol class="steps">
             <li><span class="k">1</span><div><span class="where">Claims</span>Filter by taxonomy, subject, triage validity and whether a verdict exists.</div></li>
             <li><span class="k">2</span><div><span class="where">Claim inspector</span>Read the source note, affected entities, triage probabilities and suggested change.</div></li>
-            <li><span class="k">3</span><div><span class="where">Verdict form</span>Save your verdict with a reason, or clear it.</div></li>
+            <li><span class="k">3</span><div><span class="where">Verdict form</span>Save your verdict with a reason, or clear it. A claim split from your own decision reason can be agreed with in one click.</div></li>
             <li><span class="k">4</span><div><span class="where">Export</span>Export claims with verdicts for benchmarking.</div></li>
           </ol>
         </div>
@@ -1396,10 +1435,12 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
 <span class="t">run_refinement</span>(<span class="a">taxonomy_id</span>=…, <span class="a">pipeline</span>=<span class="s">"claim_triage"</span>)
 <span class="t">list_claims</span>(<span class="a">taxonomy_id</span>=…, <span class="a">validity</span>=<span class="s">"real_defect"</span>,
             <span class="a">has_verdict</span>=<span class="s">true</span>)
+<span class="t">judge_claim</span>(<span class="a">claim_id</span>=…, <span class="a">adjudicated_by</span>=<span class="s">"&lt;the person&gt;"</span>,
+            <span class="a">validity</span>=<span class="s">"real_defect"</span>)   <span class="c"># a person's verdict</span>
 <span class="t">propose_changes</span>(…)                     <span class="c"># the fix, for review</span></pre>
       </div>
     </div>
-    <p class="small muted">A client can also hand its claims over as a file: the <code class="inline">context-studio-claims</code> JSONL format, which names entities by identifier and can carry verdicts, imported with <code class="inline">python scripts/import_claims.py PATH</code> from <code class="inline">local-server/</code>. The format is described in <a href="https://github.com/tinkermonkey/context-studio/blob/main/documentation/features/backend/claims-file-format.md">claims-file-format.md</a>. Triage categories are the run's configuration; the default set is neutral.</p>
+    <p class="small muted">A client can also hand its claims over as a file: the <code class="inline">context-studio-claims</code> JSONL format, which names entities by identifier and can carry verdicts, imported with <code class="inline">python scripts/import_claims.py PATH</code> from <code class="inline">local-server/</code>. The format is described in <a href="https://github.com/tinkermonkey/context-studio/blob/main/documentation/features/backend/claims-file-format.md">claims-file-format.md</a>. Triage categories are the run's configuration; the default set is neutral. A claim keeps its history: the note it came from, each verdict it was given, and the proposal that resolved it.</p>
   </section>
 
   <div class="limits">
@@ -1524,21 +1565,23 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
 <pre id="mcp-cmd"><span class="a">claude mcp add --transport http context-studio http://127.0.0.1:8000/mcp \
   --header "Authorization: Bearer &lt;token from Configuration › Integrations&gt;"</span></pre>
   </div>
-  <p class="small muted">The <a href="https://github.com/tinkermonkey/context-studio#connect-an-agent-mcp" target="_blank" rel="noopener">README's MCP section</a> covers setup. The token is generated on first start and saved as <code class="inline">mcp.auth_token</code> in <code class="inline">config.json</code>. Configuration › Integrations shows it and the full command. To rotate it, clear the value and restart. The MCP server only starts when the API listens on loopback.</p>
+  <p class="small muted">The <a href="https://github.com/tinkermonkey/context-studio#connect-an-agent" target="_blank" rel="noopener">README's MCP section</a> covers setup. The token is generated on first start and saved as <code class="inline">mcp.auth_token</code> in <code class="inline">config.json</code>. Configuration › Integrations shows it and the full command. To rotate it, clear the value and restart. The MCP server only starts when the API listens on loopback.</p>
 
   <section class="section">
-    <div class="section-head"><div class="eyebrow">Tool catalog</div><h2>26 tools, 2 resources</h2><p>Results end with links to the matching page in the app. Unknown arguments are refused with the list of valid ones.</p></div>
+    <div class="section-head"><div class="eyebrow">Tool catalog</div><h2>39 tools, 3 kinds of resource</h2><p>Results end with links to the matching page in the app. Unknown arguments are refused with the list of valid ones.</p></div>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Group</th><th>Tools</th><th>For</th></tr></thead>
         <tbody>
           <tr><td>Read</td><td><code>list_taxonomies</code> <code>list_datasets</code> <code>search_entities</code> <code>get_entity</code> <code>list_children</code> <code>list_relationships</code> <code>list_relationship_types</code> <code>list_predicates</code> <code>get_neighbors</code> <code>find_path</code></td><td>Grounding: look things up instead of guessing</td></tr>
-          <tr><td>Propose</td><td><code>propose_changes</code> <code>get_proposal</code> <code>list_proposals</code></td><td>Suggest changes; follow their review</td></tr>
+          <tr><td>Mappings and litmus tests</td><td><code>list_mappings</code> <code>get_mapping</code> <code>check_mapping</code> <code>list_litmus_tests</code> <code>get_litmus_test</code></td><td>How one taxonomy reads as another; what separates near neighbours</td></tr>
+          <tr><td>Propose</td><td><code>propose_changes</code> <code>amend_proposal</code> <code>withdraw_proposal</code> <code>get_proposal</code> <code>list_proposals</code></td><td>Suggest changes, revise or withdraw your own, follow their review</td></tr>
+          <tr><td>Advocates</td><td><code>list_advocates</code> <code>ask_advocates</code> <code>get_opinions</code></td><td>Ask a taxonomy's panel about a proposal; read the advice</td></tr>
           <tr><td>Sources</td><td><code>add_source</code> <code>list_sources</code> <code>get_source</code> <code>extract_source</code></td><td>Grow a dataset from documents</td></tr>
           <tr><td>Runs</td><td><code>run_refinement</code> <code>get_run</code></td><td>Start refinement pipelines in the background</td></tr>
-          <tr><td>Claims</td><td><code>submit_claims</code> <code>list_claims</code></td><td>Feed review notes into triage</td></tr>
-          <tr><td>Client round trip</td><td><code>submit_reflection_plan</code> <code>dr_spec_drift</code> <code>get_decisions</code> <code>get_spec_changes</code> <code>mark_proposal_landed</code></td><td>Send plans in, read decisions out, record where they landed</td></tr>
-          <tr><td>Resources</td><td><code>contextstudio://taxonomies/{id}/vision</code> <code>…/{id}/bundle</code></td><td>The model's intent and a full JSON snapshot</td></tr>
+          <tr><td>Claims</td><td><code>submit_claims</code> <code>list_claims</code> <code>judge_claim</code></td><td>Feed review notes into triage; record a person's verdict</td></tr>
+          <tr><td>Client round trip</td><td><code>submit_proposal_document</code> <code>get_proposal_document</code> <code>submit_reflection_plan</code> <code>dr_spec_drift</code> <code>get_decisions</code> <code>get_spec_changes</code> <code>mark_proposal_landed</code></td><td>Send changes in, read decisions out, record where they landed</td></tr>
+          <tr><td>Resources</td><td><code>contextstudio://taxonomies/{id}/vision</code> <code>…/{id}/bundle</code> <code>contextstudio://mappings/{id}/sssom</code></td><td>The model's intent, a full JSON snapshot, and a mapping's term rules as SSSOM</td></tr>
         </tbody>
       </table>
     </div>
@@ -1557,8 +1600,8 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
       <div class="panel">
         <div class="panel-head"><span class="eyebrow"><a href="https://github.com/tinkermonkey/documentation_robotics" target="_blank" rel="noopener">Documentation Robotics</a></span></div>
         <div class="panel-body">
-          <p class="muted small">DR plans changes to its spec and submits them as one proposal. A person adjudicates here. DR reads the decisions, writes its spec, and records the commit where the change landed.</p>
-          <div class="chips"><span class="chip">submit_reflection_plan</span><span class="chip">get_decisions</span><span class="chip accent">mark_proposal_landed</span></div>
+          <p class="muted small">DR plans changes to its spec and submits them as one proposal, a reflection plan or a <code class="inline">context-studio-proposal</code> document. A person adjudicates here. DR reads the decisions, writes its spec, and records the commit where the change landed.</p>
+          <div class="chips"><span class="chip">submit_proposal_document</span><span class="chip">get_decisions</span><span class="chip accent">mark_proposal_landed</span></div>
         </div>
       </div>
       <div class="panel">
@@ -1576,11 +1619,11 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
     <div class="panel">
       <div class="panel-head"><span class="eyebrow">dr_spec · dataset context-studio</span><span class="right chip accent">example</span></div>
       <div class="thread">
-        <div class="trow"><span class="tkind">class</span><div class="tbody"><code>ApplicationService</code> <span class="chip">application.applicationservice</span><span>One class per DR node type, one scheme per DR layer. Standard: ArchiMate 3.2 §9.3. Its distinguish-from text separates it from ApplicationFunction.</span></div><a class="tarea" href="#schema">Schema</a></div>
-        <div class="trow"><span class="tkind">rel. type</span><div class="tbody"><code>operation references applicationservice</code><span>From DR spec 0.10.0's relationship schemas, many-to-many.</span></div><a class="tarea" href="#schema">Schema</a></div>
-        <div class="trow"><span class="tkind">individual</span><div class="tbody"><code>application.applicationservice.versioning-service</code><span>Loaded from <code class="inline">documentation-robotics/model</code> by <code class="inline">scripts/import_dr_model.py</code>, with <code class="inline">approve-proposal</code> and three other operations referencing it.</span></div><a class="tarea" href="#data">Data</a></div>
-        <div class="trow hl"><span class="tkind">proposal</span><div class="tbody">Claude Code corrects the model<span>Reading the code, the agent sees proposals are now applied with <code class="inline">POST /api/proposals/{id}/apply</code> and proposes <code class="inline">api.operation.apply-proposal</code> with its <code class="inline">references</code> edge. A hypothetical step: it shows drift being caught by review.</span></div><a class="tarea" href="#proposals">Proposals</a></div>
-        <div class="trow"><span class="tkind">round trip</span><div class="tbody">Schema changes go the other way<span>DR proposes changes to its own spec with <code class="inline">submit_reflection_plan</code>, a person decides here, and DR reads <code class="inline">get_decisions</code>, lands them, and calls <code class="inline">mark_proposal_landed</code>.</span></div><a class="tarea" href="#proposals">Proposals</a></div>
+        <div class="trow"><span class="tkind">class</span><div class="tbody"><code>ApplicationService</code> <span class="chip">application_applicationservice</span><span>One class per DR node type, one scheme per DR layer: 197 classes in 13 schemes in the demo's <code class="inline">dr_spec</code> bundle.</span></div><a class="tarea" href="#schema">Schema</a></div>
+        <div class="trow"><span class="tkind">rel. type</span><div class="tbody"><code>operation references applicationservice</code><span>From DR's relationship schemas, many-to-many: an API operation references the application service behind it.</span></div><a class="tarea" href="#schema">Schema</a></div>
+        <div class="trow"><span class="tkind">individual</span><div class="tbody"><code>application.applicationservice.versioning-service</code><span>Loaded from <code class="inline">documentation-robotics/model</code> by <code class="inline">scripts/import_dr_model.py</code>, with <code class="inline">get-change-history-all</code> and four other operations referencing it.</span></div><a class="tarea" href="#data">Data</a></div>
+        <div class="trow hl"><span class="tkind">proposal</span><div class="tbody">Claude Code corrects the model<span>Suppose a new endpoint, say <code class="inline">POST /api/proposals/{id}/amend</code>, lands in code before the model has it. Reading the code, the agent proposes <code class="inline">api.operation.amend-proposal</code> with its <code class="inline">references</code> edge, and a person reviews it. A hypothetical step: the model already has this one, but it shows how drift is caught by review.</span></div><a class="tarea" href="#proposals">Proposals</a></div>
+        <div class="trow"><span class="tkind">round trip</span><div class="tbody">Schema changes go the other way<span>DR proposes changes to its own spec with <code class="inline">submit_proposal_document</code> or <code class="inline">submit_reflection_plan</code>, a person decides here, and DR reads <code class="inline">get_decisions</code>, lands them, and calls <code class="inline">mark_proposal_landed</code>.</span></div><a class="tarea" href="#proposals">Proposals</a></div>
       </div>
     </div>
   </section>
@@ -1618,7 +1661,7 @@ read <span class="s">contextstudio://taxonomies/house/vision</span>
     <div class="eyebrow">Good to know</div>
     <ul>
       <li>Mirrored taxonomies, such as <code class="inline">dr_spec</code>, accept schema proposals and refinement runs only from their own client over MCP.</li>
-      <li>The REST API itself has no login; origin and host checks keep other web pages out. While <code class="inline">npm run dev</code> runs, Vite listens on all network interfaces, so treat your local network as trusted.</li>
+      <li>The REST API itself has no login; origin and host checks keep other web pages out, and the Vite dev server listens on this machine only. Anything on this machine that can reach the port can still read and change the workspace.</li>
       <li>The MCP server offers tools and resources but no prompts.</li>
     </ul>
   </div>
