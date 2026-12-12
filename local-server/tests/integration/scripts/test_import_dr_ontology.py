@@ -908,7 +908,7 @@ class TestPruneStale:
             repo,
             RevertService(change_repo=change_repo, ontology_repo=repo),
         )
-        # As a reflection plan's create does: a new triple carrying its DR reference.
+        # A proposed create: a new triple carrying its DR reference.
         new_triple = "motivation.goal.serves.motivation.stakeholder"
         proposal = proposal_service.propose(
             repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER).id,

@@ -3815,28 +3815,6 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/api/proposals/{proposal_id}/decisions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Get Proposal Decisions
-     * @description The decisions on a DR reflection-plan proposal, for DR's
-     *     `proposal-import.ts --decisions`: the same JSON as
-     *     `scripts/export_dr_decisions.py` writes, joined to DR's plan by seq.
-     */
-    get: operations["get_proposal_decisions_api_proposals__proposal_id__decisions_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
   "/api/proposals/{proposal_id}/document": {
     parameters: {
       query?: never;
@@ -6443,7 +6421,7 @@ export interface components {
       dataset_id?: string | null;
       /**
        * Client Metadata
-       * @description What the proposing client keeps on the proposal for itself (e.g. a DR reflection plan's predicate_retirements: [{from, to, note}]); Context Studio acts on none of it
+       * @description What the proposing client keeps on the proposal for itself; Context Studio acts on none of it
        */
       client_metadata?: {
         [key: string]: unknown;
@@ -7875,40 +7853,6 @@ export interface components {
       when: string;
     };
     /**
-     * DrDecisionResponse
-     * @description One operation's decision, as DR's `proposal-import.ts --decisions` reads it.
-     *
-     *     `fields` is present only on an operation a reviewer edited before applying
-     *     it: the triple that was applied. `resolution` is present only on a
-     *     relationship-type delete applied with the relationships using it moved or
-     *     deleted.
-     */
-    DrDecisionResponse: {
-      /** Seq */
-      seq: number;
-      /** Op Id */
-      op_id: string;
-      status: components["schemas"]["OperationStatus"];
-      /** @description Only on an edited operation; absent (not null) otherwise */
-      fields?: components["schemas"]["DrTripleFields"] | null;
-      /** @description Only on a delete or retarget applied with a resolution: the strategy, the replacement type and the relationships moved or deleted; absent (not null) otherwise */
-      resolution?: components["schemas"]["InUseResolutionResponse"] | null;
-      /** Reason */
-      reason?: string | null;
-      /** Result Entity Id */
-      result_entity_id?: string | null;
-      /**
-       * Decided At
-       * @description When the operation was decided (ISO 8601); null if undecided
-       */
-      decided_at?: string | null;
-      /**
-       * Decided By
-       * @description Who decided: user, policy, an agent source, or unknown (decided before decisions were recorded); null if undecided
-       */
-      decided_by?: string | null;
-    };
-    /**
      * DrSpecDriftRequest
      * @description Where the DR spec is, and whether to store anything.
      */
@@ -7924,18 +7868,6 @@ export interface components {
        * @default true
        */
       dry_run: boolean;
-    };
-    /**
-     * DrTripleFields
-     * @description A DR relationship's triple in DR's vocabulary.
-     */
-    DrTripleFields: {
-      /** Predicate */
-      predicate: string;
-      /** Source Spec Node Id */
-      source_spec_node_id: string;
-      /** Destination Spec Node Id */
-      destination_spec_node_id: string;
     };
     /**
      * DriftEntryResponse
@@ -19217,51 +19149,6 @@ export interface operations {
       };
       /** @description Change proposal not found */
       404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  get_proposal_decisions_api_proposals__proposal_id__decisions_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        proposal_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description The decisions, one per operation in seq order */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DrDecisionResponse"][];
-        };
-      };
-      /** @description Change proposal not found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description The proposal was reverted, so none of its decisions stand, or an edited operation's applied fields carry no DR relationship id */
-      409: {
         headers: {
           [name: string]: unknown;
         };
