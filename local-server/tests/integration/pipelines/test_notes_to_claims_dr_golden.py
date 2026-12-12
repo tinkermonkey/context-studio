@@ -16,6 +16,7 @@ from pathlib import Path
 
 import pytest
 
+from adapters.events.in_process import InProcessEventPublisher
 from adapters.interchange.dr_relationships import DR_TAXONOMY_IDENTIFIER
 from adapters.interchange.dr_spec import slugify_spec_node_id
 from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
@@ -23,6 +24,7 @@ from adapters.persistence.sqlite.connection import create_local_db_engine, creat
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from domain.interchange.claims_file import import_claims_file, read_claims_file
+from domain.ontology.services import OntologyService
 from domain.pipelines.entities import PipelineType
 from domain.pipelines.notes_to_claims import NotesToClaimsOrchestrator, NotesToClaimsState
 from domain.pipelines.notes_to_claims.configurations.default import get_default_config
@@ -30,7 +32,6 @@ from domain.pipelines.requested_via import REQUESTED_VIA, RequestedVia
 from domain.versioning.claims import ClaimFilter, ClaimService
 from scripts.dr_ontology_loader import import_dr_ontology
 from scripts.import_claims import read_jsonl
-from scripts.import_dr_model import build_import_service
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.fakes.fake_note_splitter import FakeNoteSplitter
 from tests.integration.pipelines._harness.dr_spec import GOLDEN_DR_SPEC_VERSION, dr_spec_dir
@@ -99,7 +100,13 @@ def dr(tmp_path_factory):
     session_factory = create_session_factory(engine)
     repo = SQLiteOntologyRepository(session_factory)
     import_dr_ontology(
-        build_import_service(session_factory, FakeEmbeddingService()),
+        OntologyService(
+            repo,
+            FakeEmbeddingService(),
+            InProcessEventPublisher(),
+            schema_index=None,
+            individual_index=None,
+        ),
         repo,
         dr_spec_dir(GOLDEN_DR_SPEC_VERSION),
     )

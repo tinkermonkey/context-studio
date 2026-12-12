@@ -77,7 +77,7 @@ motivation.stakeholder.documentation-robotics-project:
   type: stakeholder
   layer_id: motivation
   name: Documentation Robotics Project
-  description: Client project whose spec is mirrored as the dr_spec taxonomy (and whose own model is the dataset context-studio); its maintainer agent submits reflection plans over MCP and lands decisions in the DR repo.
+  description: Client project whose spec is mirrored as the dr_spec taxonomy; its maintainer agent submits reflection plans over MCP and lands decisions in the DR repo.
   attributes:
     type: external
   source_reference:
