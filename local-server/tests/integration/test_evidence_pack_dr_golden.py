@@ -43,14 +43,18 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import pytest
 
 from adapters.interchange.dr_relationships import dr_property_definitions
+from adapters.interchange.dr_spec import slugify_spec_node_id
 from adapters.persistence.sqlite.connection import create_local_db_engine, create_session_factory
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from domain.ontology.evidence import ContextPolicy, EvidencePackBuilder
-from scripts.dr_ontology_loader import import_dr_ontology, slugify_spec_node_id
-from scripts.import_dr_model import build_import_service
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
-from tests.integration.pipelines._harness.dr_spec import GOLDEN_DR_SPEC_VERSION, dr_spec_dir
+from tests.integration.pipelines._harness.dr_spec import (
+    GOLDEN_DR_SPEC_VERSION,
+    dr_spec_bundle,
+    dr_spec_dir,
+    import_dr_spec_bundle,
+)
 
 DR_EVIDENCE = {
     "motivation.requirement.realizes.motivation.goal": (
@@ -195,8 +199,8 @@ def workspace(tmp_path_factory):
     session_factory = create_session_factory(engine)
     repo = SQLiteOntologyRepository(session_factory)
     spec_dir = dr_spec_dir(GOLDEN_DR_SPEC_VERSION)
-    import_dr_ontology(
-        build_import_service(session_factory, FakeEmbeddingService()), repo, spec_dir
+    import_dr_spec_bundle(
+        session_factory, FakeEmbeddingService(), dr_spec_bundle(GOLDEN_DR_SPEC_VERSION)
     )
     type_by_class_id = _security_types(repo, spec_dir)
     catalog = json.loads((spec_dir / "schemas" / "base" / "predicates.json").read_text())

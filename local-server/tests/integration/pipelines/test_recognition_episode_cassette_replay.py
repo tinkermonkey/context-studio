@@ -33,11 +33,13 @@ from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from domain.extraction.services import ExtractionService
 from domain.ontology.entities import Individual
-from domain.ontology.services import OntologyService
-from scripts.dr_ontology_loader import DR_TAXONOMY_IDENTIFIER, import_dr_ontology
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.integration.pipelines._harness.cassettes import _compute_prompt_hash
 from tests.integration.pipelines._harness.dataset_split import RECOGNITION_EPISODES
+from tests.integration.pipelines._harness.dr_spec import (
+    DR_SPEC_TAXONOMY_IDENTIFIER,
+    import_dr_spec_bundle,
+)
 from tests.integration.pipelines._harness.episode_runner import (
     run_full_pipeline_episode,
 )
@@ -45,19 +47,18 @@ from tests.integration.pipelines._harness.metrics import (
     entity_key_clusters,
     recognition_metrics,
 )
-from tests.integration.pipelines.conftest import _find_dr_spec_dir
+from tests.integration.pipelines.conftest import _find_dr_spec_bundle
 from tests.utils.datasets import save_in_dataset
 
 _EPISODES = Path(__file__).parent.parent / "fixtures" / "pipelines" / "individual_recognition"
 
 
 @pytest.fixture(scope="module")
-def dr_ontology_dir() -> Path:
-    spec_dir = _find_dr_spec_dir()
-    if spec_dir is None:
-        pytest.skip("DR spec checkout not available")
-    assert spec_dir is not None
-    return spec_dir
+def dr_bundle() -> dict:
+    bundle = _find_dr_spec_bundle()
+    if bundle is None:
+        pytest.skip("DR spec snapshot not available")
+    return bundle
 
 
 @pytest.fixture(scope="module")
@@ -78,16 +79,14 @@ def real_embedding_service():
 
 class TestCassetteReplayAgainstLevel1:
     @pytest.mark.asyncio
-    async def test_surface_variants_replay_matches_level1(
-        self, dr_ontology_dir, real_embedding_service
-    ):
+    async def test_surface_variants_replay_matches_level1(self, dr_bundle, real_embedding_service):
         """Level 2 (full pipeline, real cassettes) reproduces Level 1's perfect
         surface-variant dedup: every casing/pluralization variant merges, no
         false merges (test_recognition_solves_surface_variants: precision=1.0,
         recall=1.0, node_count_ratio=1.0)."""
         cassette_dir = _EPISODES / "surface_variants" / "cassettes"
         result = await run_full_pipeline_episode(
-            "surface_variants", cassette_dir, dr_ontology_dir, real_embedding_service
+            "surface_variants", cassette_dir, dr_bundle, real_embedding_service
         )
         assert not result.extraction_misses
 
@@ -99,9 +98,7 @@ class TestCassetteReplayAgainstLevel1:
         assert metrics.node_count_ratio == 1.0
 
     @pytest.mark.asyncio
-    async def test_kubernetes_energy_replay_matches_level1(
-        self, dr_ontology_dir, real_embedding_service
-    ):
+    async def test_kubernetes_energy_replay_matches_level1(self, dr_bundle, real_embedding_service):
         """Level 2 stays precision-safe on the hard abbreviation-alias episode,
         consistent with Level 1 (test_recognition_is_precision_safe_on_hard_aliases:
         dedup_precision >= 0.9, no false merges). The embedding does not know
@@ -110,7 +107,7 @@ class TestCassetteReplayAgainstLevel1:
         extraction) limitation, unaffected by cassette replay."""
         cassette_dir = _EPISODES / "kubernetes_energy" / "cassettes"
         result = await run_full_pipeline_episode(
-            "kubernetes_energy", cassette_dir, dr_ontology_dir, real_embedding_service
+            "kubernetes_energy", cassette_dir, dr_bundle, real_embedding_service
         )
         assert not result.extraction_misses
 
@@ -121,7 +118,7 @@ class TestCassetteReplayAgainstLevel1:
 
     @pytest.mark.asyncio
     async def test_distractor_same_class_replay_matches_level1(
-        self, dr_ontology_dir, real_embedding_service
+        self, dr_bundle, real_embedding_service
     ):
         """Level 2 stays false-merge-free on the same-class distractor episode,
         consistent with Level 1 (test_recognition_keeps_same_class_distractors_distinct:
@@ -132,7 +129,7 @@ class TestCassetteReplayAgainstLevel1:
         result = await run_full_pipeline_episode(
             "distractor_same_class",
             cassette_dir,
-            dr_ontology_dir,
+            dr_bundle,
             real_embedding_service,
         )
         assert not result.extraction_misses
@@ -145,7 +142,7 @@ class TestCassetteReplayAgainstLevel1:
 
     @pytest.mark.asyncio
     async def test_cross_doc_convergence_replay_matches_level1(
-        self, dr_ontology_dir, real_embedding_service
+        self, dr_bundle, real_embedding_service
     ):
         """Level 2 reproduces Level 1's perfect 3-document convergence
         (test_recognition_converges_surface_variants_across_three_documents:
@@ -156,7 +153,7 @@ class TestCassetteReplayAgainstLevel1:
         result = await run_full_pipeline_episode(
             "cross_doc_convergence",
             cassette_dir,
-            dr_ontology_dir,
+            dr_bundle,
             real_embedding_service,
         )
         assert not result.extraction_misses
@@ -183,14 +180,14 @@ class TestStructuralReproducibilityAcrossCorpus:
     @pytest.mark.asyncio
     @pytest.mark.parametrize("episode", RECOGNITION_EPISODES)
     async def test_two_runs_produce_identical_cluster_structure(
-        self, episode, dr_ontology_dir, real_embedding_service
+        self, episode, dr_bundle, real_embedding_service
     ):
         cassette_dir = _EPISODES / episode / "cassettes"
         first = await run_full_pipeline_episode(
-            episode, cassette_dir, dr_ontology_dir, real_embedding_service
+            episode, cassette_dir, dr_bundle, real_embedding_service
         )
         second = await run_full_pipeline_episode(
-            episode, cassette_dir, dr_ontology_dir, real_embedding_service
+            episode, cassette_dir, dr_bundle, real_embedding_service
         )
 
         first_ids = {m["node_id"] for m in first.mentions}
@@ -205,7 +202,7 @@ class TestStructuralReproducibilityAcrossCorpus:
 
 class TestCassetteHashGraphStateIndependence:
     @pytest.mark.asyncio
-    async def test_pass1_prompt_hash_independent_of_graph_state(self, dr_ontology_dir):
+    async def test_pass1_prompt_hash_independent_of_graph_state(self, dr_bundle):
         """ADR-1: a document's pass-1 prompt -- and therefore its cassette hash
         key -- is identical whether built against a pristine graph or one that
         already holds individuals materialized by a prior document's apply()."""
@@ -214,14 +211,8 @@ class TestCassetteHashGraphStateIndependence:
         session_factory = create_session_factory(engine)
         repo = SQLiteOntologyRepository(session_factory)
         embedding = FakeEmbeddingService()
-        ontology_service = OntologyService(
-            repository=repo,
-            embedding_service=embedding,
-            event_publisher=InProcessEventPublisher(),
-            schema_index=None,
-        )
-        import_dr_ontology(ontology_service, repo, dr_ontology_dir)
-        taxonomy = repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER)
+        import_dr_spec_bundle(session_factory, embedding, dr_bundle)
+        taxonomy = repo.get_by_identifier(DR_SPEC_TAXONOMY_IDENTIFIER)
         assert taxonomy is not None
 
         service = ExtractionService(

@@ -142,7 +142,7 @@ def test_split_names_real_documents():
 
 
 def test_pinned_spec_builds_the_schema_the_gold_files_were_made_against(ontology):
-    """The pinned DR spec and the schema bundle are two snapshots of one schema."""
+    """The pinned DR spec's bundle and the benchmark's schema bundle are two snapshots of one schema."""
     snapshot = SchemaSnapshot.load()
     assert set(ontology.class_refs.values()) == set(snapshot.attributes)
     built_types = {

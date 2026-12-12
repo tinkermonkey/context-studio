@@ -1180,3 +1180,23 @@ testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values:
     created_at: 2026-12-08T21:16:52.416Z
     updated_at: 2026-12-08T21:16:52.416Z
     version: 1
+testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle:
+  id: 294b232f-f454-417b-979c-bca61b7c8afc
+  path: testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Benchmarks and tests build the DR ontology from a bundle
+  description: The DR taxonomy the benchmark replay, the recognition episodes, the quality tournament, the cassette recorders and the evidence-pack golden test run against is read from the committed schema-only bundle of its spec version (tests/integration/fixtures/dr_spec/dr_spec_<version>.bundle.json.xz) and imported through the standard bundle import, not the DR spec loaders. The bundles were exported from what the loaders built, in the order they built it, with the bundle's own source reference dropped after import, so every prompt hashes as before and the recorded cassettes replay unchanged.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/pipelines/_harness/dr_spec.py
+        symbol: import_dr_spec_bundle
+  metadata:
+    created_at: 2026-12-12T11:27:59.625Z
+    updated_at: 2026-12-12T11:27:59.625Z
+    version: 1

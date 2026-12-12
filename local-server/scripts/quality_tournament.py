@@ -438,7 +438,7 @@ def build_registry() -> dict[str, Variant]:
     - 'default' / 'default+grounding': the LLM pipeline
       (`IndividualExtractionOrchestrator`), admitted under a GUARD. The default
       pipeline can only be replayed offline once cassettes have been recorded
-      for it AND the DR spec checkout is present (its replay set includes
+      for it AND the DR spec snapshot is present (its replay set includes
       DR-context scenarios). When both hold, this registers a `default` and a
       `default+grounding` variant; both resolve each scenario's ontology through
       a shared `DefaultPipelineOntologyResolver` (the same conftest builders the
@@ -466,7 +466,7 @@ def build_registry() -> dict[str, Variant]:
         # One resolver shared by both variants builds each scenario's ontology
         # via the same conftest builders the recorder used, so the replayed
         # prompt title matches the recorded one. DR-context scenarios need the
-        # DR spec checkout, so both must be present to register the default
+        # DR spec snapshot, so both must be present to register the default
         # variants (their replay set includes DR scenarios).
         resolver = DefaultPipelineOntologyResolver()
         register_variant(_make_default_variant(resolver, grounding=False))
@@ -640,7 +640,7 @@ async def _build_recognition_reports(
     episode exercises the real pipeline directly via its own per-document
     cassettes (not a variant's config), so this runs once per tournament
     invocation rather than once per variant (see `_amain`). Degrades
-    gracefully (returns `{}` or skips an episode) when the DR spec checkout or
+    gracefully (returns `{}` or skips an episode) when the DR spec snapshot or
     an episode's cassettes are missing, the same guard `build_registry` uses
     for the `default` variants via `dr_spec_available()`. Also skips (with a
     warning, never raising) an episode that fails with a recoverable,
@@ -658,10 +658,10 @@ async def _build_recognition_reports(
     """
     from tests.integration.pipelines import conftest
 
-    dr_ontology_dir = conftest._find_dr_spec_dir()
-    if dr_ontology_dir is None:
+    dr_bundle = conftest._find_dr_spec_bundle()
+    if dr_bundle is None:
         print(
-            "note: recognition diagnostics skipped -- DR spec checkout not "
+            "note: recognition diagnostics skipped -- DR spec snapshot not "
             "available, so recognition episodes cannot be graded."
         )
         return {}
@@ -676,9 +676,7 @@ async def _build_recognition_reports(
             )
             continue
         try:
-            result = await run_full_pipeline_episode(
-                episode, cassette_dir, dr_ontology_dir, embedding
-            )
+            result = await run_full_pipeline_episode(episode, cassette_dir, dr_bundle, embedding)
         except (
             FileNotFoundError,
             json.JSONDecodeError,
@@ -1010,7 +1008,7 @@ def _render_scoreboard_digest(
             )
     else:
         lines.append(
-            "_Skipped -- DR spec checkout or episode cassettes not available in this environment._"
+            "_Skipped -- DR spec snapshot or episode cassettes not available in this environment._"
         )
     lines.append("")
 

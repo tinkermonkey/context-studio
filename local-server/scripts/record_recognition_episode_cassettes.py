@@ -52,17 +52,19 @@ from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from domain.extraction.services import ExtractionService
 from domain.ontology.ports import OntologyRepository
-from domain.ontology.services import OntologyService
 from domain.pipelines.entities import PipelineType
 from domain.pipelines.individual_extraction.orchestrator import (
     IndividualExtractionOrchestrator,
     IndividualExtractionState,
 )
 from domain.pipelines.ports import LLMResponse
-from scripts.dr_ontology_loader import DR_TAXONOMY_IDENTIFIER, import_dr_ontology
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.integration.pipelines._harness.cassettes import RecordingLLMProvider
-from tests.integration.pipelines._harness.dr_spec import pinned_dr_spec_dir
+from tests.integration.pipelines._harness.dr_spec import (
+    DR_SPEC_TAXONOMY_IDENTIFIER,
+    import_dr_spec_bundle,
+    pinned_dr_spec_bundle,
+)
 
 _EPISODES_DIR = (
     Path(__file__).parent.parent
@@ -251,7 +253,7 @@ class _ScriptedExtractionLLM:
 
 
 async def _record_document(
-    dr_ontology_dir: Path,
+    dr_bundle: dict,
     doc_fixture: dict,
     pass1_triples: list[dict],
     pass2_triples: list[dict],
@@ -265,17 +267,11 @@ async def _record_document(
     session_factory = create_session_factory(engine)
     repo = SQLiteOntologyRepository(session_factory)
     embedding = FakeEmbeddingService()
-    ontology_service = OntologyService(
-        repository=cast(OntologyRepository, repo),
-        embedding_service=embedding,
-        event_publisher=InProcessEventPublisher(),
-        schema_index=None,
-    )
-    import_dr_ontology(ontology_service, cast(OntologyRepository, repo), dr_ontology_dir)
-    taxonomy = repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER)
+    import_dr_spec_bundle(session_factory, embedding, dr_bundle)
+    taxonomy = repo.get_by_identifier(DR_SPEC_TAXONOMY_IDENTIFIER)
     if taxonomy is None:
         raise RuntimeError(
-            f"Import of {dr_ontology_dir} did not create the '{DR_TAXONOMY_IDENTIFIER}' taxonomy"
+            f"Import of the DR spec bundle did not create the '{DR_SPEC_TAXONOMY_IDENTIFIER}' taxonomy"
         )
 
     recorder = RecordingLLMProvider(
@@ -318,7 +314,7 @@ async def _record_document(
 async def _record_all() -> int:
     # The pinned snapshot the replay tests build against (never the live
     # sibling checkout), so the recorded prompt hashes match at replay time.
-    dr_ontology_dir = pinned_dr_spec_dir()
+    dr_bundle = pinned_dr_spec_bundle()
 
     total = 0
     for episode, docs in _DOCUMENTS.items():
@@ -329,7 +325,7 @@ async def _record_all() -> int:
             doc_fixture = json.loads((episode_dir / f"{doc}.json").read_text())
             cassette_path = cassette_dir / f"{doc}.json"
             n = await _record_document(
-                dr_ontology_dir,
+                dr_bundle,
                 doc_fixture,
                 calls["pass1"],
                 calls["pass2"],
