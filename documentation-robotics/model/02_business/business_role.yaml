@@ -37,7 +37,7 @@ business.businessrole.client-lander:
   type: businessrole
   layer_id: business
   name: Client Lander
-  description: The client-side role that reads decisions and spec changes, writes them into its own spec and records where they landed.
+  description: The client-side role that reads decisions, writes them into its own spec and records where they landed.
   source_reference:
     provenance: manual
     locations:

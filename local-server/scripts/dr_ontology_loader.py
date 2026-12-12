@@ -12,8 +12,7 @@ cardinality is its property definition's structure fields (min_per_source,
 max_per_source, max_per_target; see `DR_CARDINALITIES`; many-to-many when the
 schema gives none), and its strength and x-dr-evidence ride on the property
 definition's DR reference as metadata (`{"strength", "evidence"}`; see
-`DR_ATTRIBUTE_KEYS`), so a change proposal can change them and
-`scripts/export_dr_spec_changes.py` can hand them back to DR.
+`DR_ATTRIBUTE_KEYS`), so a change proposal can change them.
 
 The spec's design charter (`spec/DESIGN_CHARTER.md`) becomes the taxonomy's
 vision, and its "In one paragraph" section the taxonomy's summary

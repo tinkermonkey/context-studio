@@ -739,25 +739,6 @@ application.applicationcomponent.dr-relationship-rules:
     created_at: 2026-11-19T14:51:26.963Z
     updated_at: 2026-11-19T14:51:26.963Z
     version: 1
-application.applicationcomponent.dr-claims-importer:
-  id: a6cedc06-2647-4dca-b18b-83b88db6ddeb
-  path: application.applicationcomponent.dr-claims-importer
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DR Claims Importer
-  description: Imports DR claims JSONL into a taxonomy's claims, resolving DR spec ids to entity ids.
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/dr_claims.py
-        symbol: import_dr_claims
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
 application.applicationcomponent.dr-reflection-plan-importer:
   id: 1f734932-1486-4714-a166-da116d42235d
   path: application.applicationcomponent.dr-reflection-plan-importer
@@ -773,25 +754,6 @@ application.applicationcomponent.dr-reflection-plan-importer:
     locations:
       - file: local-server/adapters/interchange/dr_reflection_plan.py
         symbol: import_reflection_plan
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
-application.applicationcomponent.dr-spec-changes-exporter:
-  id: aed7984e-5a16-486d-838d-71c67596125b
-  path: application.applicationcomponent.dr-spec-changes-exporter
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DR Spec Changes Exporter
-  description: Exports a decided proposal's applied DR spec changes in the cs-dr-spec-changes/1 format.
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/dr_spec_changes.py
-        symbol: spec_changes_for
   metadata:
     created_at: 2026-11-19T14:51:26.963Z
     updated_at: 2026-11-19T14:51:26.963Z
@@ -936,7 +898,7 @@ application.applicationcomponent.interchange-chat-tools:
   type: applicationcomponent
   layer_id: application
   name: Interchange Chat Tools
-  description: "Chat/MCP tools for clients: submit a proposal document and read any proposal as one (submit_proposal_document, get_proposal_document); and, until DR moves to the document, submit a DR reflection plan and read spec changes and decisions."
+  description: "Chat/MCP tools for clients: submit a proposal document and read any proposal as one (submit_proposal_document, get_proposal_document); and, until DR moves to the document, submit a DR reflection plan and read its decisions."
   attributes:
     type: internal
   source_reference:

@@ -131,7 +131,7 @@ product.softwarecapability.client-interchange:
   type: softwarecapability
   layer_id: product
   name: Client Interchange
-  description: Bundle import and export, DR reflection plans, drift checks, decisions, spec changes and landing records.
+  description: Bundle import and export, DR reflection plans, drift checks, decisions and landing records.
   attributes:
     status: delivered
   metadata:

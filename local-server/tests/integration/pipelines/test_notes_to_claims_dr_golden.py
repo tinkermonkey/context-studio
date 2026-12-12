@@ -1,14 +1,13 @@
 """
 Golden test for the notes-to-claims pipeline (#1519) against DR: three of DR's
-maintainer notes, split as DR's split-notes.ts split them (claims.jsonl), on the
-pinned DR spec.
+maintainer notes, split as DR's split-notes.ts split them, on the pinned DR spec.
 
 The notes are DR's own (cli/scripts/spec-enrich/data/proposals/, the notes
-behind the committed claims.jsonl snapshot). The fake LLM returns DR's split of
-each note with its affected ids written as the Context Studio names the prompt's
-context lists (DR spec ids mapped through the DR external references, as the
-#1521 importer maps them), so the test pins what the pipeline does with a
-split: the keys, the text, and how the names resolve.
+behind the committed claims snapshot). The fake LLM returns DR's split of each
+note from the snapshot's claims file (`context-studio-claims`, #1895), whose
+affected names are already the Context Studio names the prompt's context lists,
+so the test pins what the pipeline does with a split: the keys, the text, and
+how the names resolve.
 """
 
 import asyncio
@@ -17,30 +16,29 @@ from pathlib import Path
 
 import pytest
 
-from adapters.interchange.dr_claims import (
-    DR_BENCH_GOLD,
-    DrIdResolver,
-    import_dr_claims,
-    read_jsonl,
-)
 from adapters.interchange.dr_relationships import DR_TAXONOMY_IDENTIFIER
 from adapters.interchange.dr_spec import slugify_spec_node_id
 from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
 from adapters.persistence.sqlite.connection import create_local_db_engine, create_session_factory
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
+from domain.interchange.claims_file import import_claims_file, read_claims_file
 from domain.pipelines.entities import PipelineType
 from domain.pipelines.notes_to_claims import NotesToClaimsOrchestrator, NotesToClaimsState
 from domain.pipelines.notes_to_claims.configurations.default import get_default_config
 from domain.pipelines.requested_via import REQUESTED_VIA, RequestedVia
 from domain.versioning.claims import ClaimFilter, ClaimService
 from scripts.dr_ontology_loader import import_dr_ontology
+from scripts.import_claims import read_jsonl
 from scripts.import_dr_model import build_import_service
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.fakes.fake_note_splitter import FakeNoteSplitter
 from tests.integration.pipelines._harness.dr_spec import GOLDEN_DR_SPEC_VERSION, dr_spec_dir
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "dr_triage"
+CLAIMS_FILE = FIXTURES / "claims.context-studio-claims.jsonl.xz"
+# The adjudicator the claims file records DR's bench gold under
+DR_BENCH_GOLD = "dr-bench-gold"
 # DR's triage vocabulary: the categories DR's runs are configured with
 DR_CATEGORIES = json.loads((FIXTURES / "categories.json").read_text())
 
@@ -119,21 +117,15 @@ def name_of(repo, entity_id):
     return f"{repo.get_class(attribute.class_id).identifier}.{attribute.identifier}"
 
 
-def dr_split_in_context_studio_names(repo, claims):
-    """DR's split of each note, its spec ids written as Context Studio names."""
-    resolver = DrIdResolver(repo)
-
-    def cs_name(dr_id):
-        entity_id = resolver.resolve(dr_id)
-        return name_of(repo, entity_id) if entity_id else dr_id
-
+def dr_split(claims):
+    """DR's split of each note, from the claims file's lines (names are Context Studio's)."""
     by_note = {}
     for row in claims:
-        by_note.setdefault(row["note_id"], []).append(
+        by_note.setdefault(row["note_ref"], []).append(
             {
                 "text": row["text"],
                 "category": row["category_hint"],
-                "affected_ids": [cs_name(i) for i in row["affected_ids"]],
+                "affected_ids": row["affected"],
                 "proposed_change": row["proposed_change"],
             }
         )
@@ -166,8 +158,8 @@ def split_notes(repo, claims, llm, taxonomy_id, notes):
 def test_dr_notes_split_into_dr_claims_with_resolved_entities(dr):
     repo, claims = dr
     note_ids = {note_id for note_id, _, _ in DR_NOTES}
-    dr_claims = [c for c in read_jsonl(FIXTURES / "claims.jsonl.xz") if c["note_id"] in note_ids]
-    split = dr_split_in_context_studio_names(repo, dr_claims)
+    dr_claims = [c for c in read_jsonl(CLAIMS_FILE)[1:] if c["note_ref"] in note_ids]
+    split = dr_split(dr_claims)
     texts = {note_id: text for note_id, _, text in DR_NOTES}
     llm = FakeNoteSplitter({texts[note_id][:60]: rows for note_id, rows in split.items()})
     taxonomy = repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER)
@@ -186,22 +178,17 @@ def test_dr_notes_split_into_dr_claims_with_resolved_entities(dr):
         for c in claims.list_claims(ClaimFilter(taxonomy_id=taxonomy.id))
         if c.note_ref in note_ids
     }
-    assert sorted(stored) == sorted(c["id"] for c in dr_claims) == sorted(EXPECTED)
+    assert sorted(stored) == sorted(c["key"] for c in dr_claims) == sorted(EXPECTED)
     callback = repo.get_by_identifier("api_callback")
-    resolver = DrIdResolver(repo)
     for row in dr_claims:
-        claim = stored[row["id"]]
+        claim = stored[row["key"]]
         assert claim.text == row["text"]
         assert claim.category_hint == row["category_hint"]
         assert claim.proposed_change == row["proposed_change"]
-        assert claim.note_text == texts[row["note_id"]]
-        affected, unresolved = EXPECTED[row["id"]]
-        assert [name_of(repo, i) for i in claim.affected_ids] == affected, row["id"]
-        assert claim.unresolved_refs == unresolved, row["id"]
-        # The same entities the #1521 importer finds for DR's own ids
-        assert claim.affected_ids == [
-            e for e in (resolver.resolve(i) for i in row["affected_ids"]) if e
-        ]
+        assert claim.note_text == texts[row["note_ref"]]
+        affected, unresolved = EXPECTED[row["key"]]
+        assert [name_of(repo, i) for i in claim.affected_ids] == affected, row["key"]
+        assert claim.unresolved_refs == unresolved, row["key"]
     assert stored["node:api.callback#1"].subject_id == callback.id
     assert (result["notes"], result["claims"], result["error_count"]) == (3, 10, 0)
 
@@ -215,12 +202,7 @@ def test_dr_notes_split_into_dr_claims_with_resolved_entities(dr):
 def test_a_split_run_leaves_imported_dr_bench_gold_alone(dr):
     """DR's imported claims carry bench-gold verdicts; splitting their note again skips it."""
     repo, claims = dr
-    import_dr_claims(
-        claims,
-        repo,
-        read_jsonl(FIXTURES / "claims.jsonl.xz"),
-        read_jsonl(FIXTURES / "bench-gold.jsonl"),
-    )
+    import_claims_file(claims, repo, read_claims_file(read_jsonl(CLAIMS_FILE)))
     taxonomy = repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER)
     note_ref = "node:security.accesscondition"
     by_note = ClaimFilter(taxonomy_id=taxonomy.id, note_ref=note_ref)

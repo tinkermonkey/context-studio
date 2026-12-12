@@ -13,8 +13,6 @@ And in the formats DR's scripts read today, until DR moves to the document:
 - `submit_reflection_plan`: a `dr-reflection-plan/1` plan becomes a proposal,
   as `scripts/import_dr_reflection_plan.py` makes it
   (`adapters/interchange/dr_reflection_plan.py`).
-- `get_spec_changes`: a proposal's applied spec changes as
-  `cs-dr-spec-changes/1`, as `scripts/export_dr_spec_changes.py` writes them.
 - `get_decisions`: a proposal's decisions, as
   `GET /api/proposals/{id}/decisions` serves them.
 
@@ -48,7 +46,6 @@ from adapters.chat.tools import (
 from adapters.interchange.dr_decisions import decisions_for
 from adapters.interchange.dr_reflection_plan import PLAN_FORMAT, PlanError, import_reflection_plan
 from adapters.interchange.dr_relationships import DR_TAXONOMY_IDENTIFIER
-from adapters.interchange.dr_spec_changes import SPEC_CHANGES_FORMAT, spec_changes_for
 from domain.chat.value_objects import ToolOutcome
 from domain.mapping.ports import MappingRepository
 from domain.ontology.entities import Taxonomy
@@ -69,15 +66,6 @@ from domain.versioning.proposals import ChangeProposal, ProposalSource
 
 _logger = logging.getLogger(__name__)
 
-# The lists of a cs-dr-spec-changes/1 document, in the order get_spec_changes pages them.
-SPEC_CHANGE_LISTS = (
-    "changes",
-    "node_changes",
-    "attribute_changes",
-    "predicate_changes",
-    "skipped",
-    "records",
-)
 _REVIEW = (
     "A person decides each operation in Context Studio's review queue; these tools never decide."
 )
@@ -100,8 +88,7 @@ class SubmitReflectionPlanTool(ToolBase):
         " false), so fix the plan and submit it whole again. With dry_run true nothing is"
         " stored: you get each operation's scope, stale flag, blockers and auto_apply. A"
         " stored proposal waits as pending: " + _REVIEW + " Follow it with get_proposal;"
-        " once decided, get_decisions and get_spec_changes return what to write into the"
-        " spec."
+        " once decided, get_decisions returns what to write into the spec."
     )
     input_schema = {
         "type": "object",
@@ -361,7 +348,7 @@ class _ProposalReadTool(ToolBase):
             )
         try:
             header, lists = self._document(proposal)
-        except ValueError as exc:  # reverted, or an applied change DR can't express
+        except ValueError as exc:  # reverted
             return error_outcome(str(exc), f"{self.name}: not available")
         total = sum(len(entries) for entries in lists.values())
         offset = int_arg(args, "offset", 0, 0, total)
@@ -374,38 +361,6 @@ class _ProposalReadTool(ToolBase):
     def _document(self, proposal: ChangeProposal) -> tuple[dict[str, Any], dict[str, list[Any]]]:
         """The result's header and its lists of entries, in paging order."""
         raise NotImplementedError
-
-
-class GetSpecChangesTool(_ProposalReadTool):
-    """A decided proposal's applied DR spec changes, as cs-dr-spec-changes/1."""
-
-    name = "get_spec_changes"
-    description = (
-        f"Get a proposal's applied changes to DR's spec as {SPEC_CHANGES_FORMAT}, the same"
-        " JSON scripts/export_dr_spec_changes.py writes, for DR's cs-decisions-to-spec.ts to"
-        " write into spec/schemas: changes (relationship types), node_changes (node types),"
-        " attribute_changes, predicate_changes, skipped (operations not exported, and why;"
-        " one with blocks_landing true is a change DR's spec needs that is missing until"
-        " fixed, e.g. an entity without its DR reference: give it one and export again."
-        " A proposal with a blocking skip isn't fully landable)"
-        " and records (DR change-record actions), with the source_revision the proposal was"
-        " drafted against and landed once you marked it landed. Works for any proposal on"
-        " the DR spec, reflection plan or not; only applied operations export, so read it"
-        " once the proposal is decided (" + _REVIEW + "). A reverted proposal is refused."
-        " A large document pages: each page has the header and a slice of the entries, the"
-        f" lists in the order {', '.join(SPEC_CHANGE_LISTS)}; pass the offset its truncated"
-        " note gives and append each list's entries to the previous page's. Land the"
-        " changes in the spec, then mark_proposal_landed."
-    )
-
-    def __init__(self, service: ProposalService, repo: OntologyRepository) -> None:
-        super().__init__(service)
-        self._repo = repo
-
-    def _document(self, proposal: ChangeProposal) -> tuple[dict[str, Any], dict[str, list[Any]]]:
-        document = spec_changes_for(proposal, self._repo, self._service.decisions_of(proposal.id))
-        lists = {key: document.pop(key) for key in SPEC_CHANGE_LISTS}
-        return document, lists
 
 
 class GetDecisionsTool(_ProposalReadTool):
@@ -516,7 +471,7 @@ def build_interchange_tools(
 
     Args:
         service: Makes and reads proposals
-        repo: Resolves plans and spec changes against the DR spec taxonomy
+        repo: Resolves plans and documents against their taxonomy
         source: Recorded on the proposals a submitted plan makes
         mappings: Reads the taxonomies' mappings, for a document's mapping operations
     """
@@ -525,5 +480,4 @@ def build_interchange_tools(
         GetProposalDocumentTool(service, repo, mappings),
         SubmitReflectionPlanTool(service, repo, source),
         GetDecisionsTool(service),
-        GetSpecChangesTool(service, repo),
     ]

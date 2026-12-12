@@ -32,7 +32,6 @@ from sqlalchemy.orm import sessionmaker
 
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.interchange.dr_predicates import DrPredicateRules
-from adapters.interchange.dr_spec_changes import spec_changes_for
 from adapters.interchange.dr_reflection_plan import (
     PlanError,
     decisions_for,
@@ -906,9 +905,6 @@ def test_a_create_on_dr_spec_classes_gets_the_dr_reference_its_triple_names(part
     made = repo.get_property_definition(op.result_entity_id)
     assert dr_relationship_id(made.external_references) == new_id
     assert made.identifier == "new_governs"
-    changes = spec_changes_for(applied, repo)
-    assert changes["skipped"] == []
-    assert [c["relationship_id"] for c in changes["changes"]] == [new_id]
 
 
 def test_a_create_with_one_end_outside_the_dr_spec_is_refused(parts):

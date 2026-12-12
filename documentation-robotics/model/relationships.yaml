@@ -5338,11 +5338,6 @@
   predicate: uses
   layer: application
   category: structural
-- source: application.applicationcomponent.dr-claims-importer
-  target: application.applicationservice.claim-service
-  predicate: realizes
-  layer: application
-  category: structural
 - source: application.applicationcomponent.dr-decisions-exporter
   target: application.applicationservice.proposal-service
   predicate: realizes
@@ -5372,28 +5367,6 @@
   target: application.applicationservice.proposal-service
   predicate: realizes
   layer: application
-  category: structural
-- source: application.applicationcomponent.dr-spec-changes-exporter
-  target: application.applicationfunction.spec-changes-for-a-proposal
-  predicate: assigned-to
-  layer: application
-  category: structural
-- source: application.applicationcomponent.dr-spec-changes-exporter
-  target: application.applicationservice.proposal-service
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.dr-spec-changes-exporter
-  target: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
-  predicate: satisfies
-  layer: application
-  targetLayer: motivation
-  category: structural
-- source: application.applicationcomponent.dr-spec-changes-exporter
-  target: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
-  predicate: satisfies
-  layer: application
-  targetLayer: motivation
   category: structural
 - source: application.applicationcomponent.dr-spec-drift-planner
   target: application.applicationservice.drift-import-service
@@ -5569,11 +5542,6 @@
   category: structural
 - source: application.applicationcomponent.interchange-chat-tools
   target: application.applicationcomponent.dr-reflection-plan-importer
-  predicate: uses
-  layer: application
-  category: structural
-- source: application.applicationcomponent.interchange-chat-tools
-  target: application.applicationcomponent.dr-spec-changes-exporter
   predicate: uses
   layer: application
   category: structural
@@ -7378,12 +7346,6 @@
     source_provenance: inferred
     confidence: high
     basis: shared source file
-- source: application.applicationfunction.spec-changes-for-a-proposal
-  target: motivation.requirement.one-unexportable-operation-never-blocks-a-dr-spec-export
-  predicate: satisfies
-  layer: application
-  targetLayer: motivation
-  category: structural
 - source: application.applicationfunction.split-witness
   target: application.applicationfunction.individual-pre-review
   predicate: flows-to
@@ -8119,11 +8081,6 @@
   layer: application
   category: structural
 - source: application.applicationservice.claim-service
-  target: application.applicationcomponent.dr-claims-importer
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.claim-service
   target: application.applicationprocess.advocate-review-pipeline
   predicate: serves
   layer: application
@@ -8736,11 +8693,6 @@
   layer: application
   category: structural
 - source: application.applicationservice.ontology-repository
-  target: application.applicationcomponent.dr-claims-importer
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.ontology-repository
   target: application.applicationcomponent.dr-predicate-rules
   predicate: serves
   layer: application
@@ -8752,11 +8704,6 @@
   category: structural
 - source: application.applicationservice.ontology-repository
   target: application.applicationcomponent.dr-relationship-rules
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.ontology-repository
-  target: application.applicationcomponent.dr-spec-changes-exporter
   predicate: serves
   layer: application
   category: structural
@@ -12156,11 +12103,6 @@
   category: structural
 - source: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
   target: motivation.principle.agents-propose-and-people-decide
-  predicate: realizes
-  layer: motivation
-  category: structural
-- source: motivation.requirement.one-unexportable-operation-never-blocks-a-dr-spec-export
-  target: motivation.outcome.client-changes-land-without-hand-edited-specs
   predicate: realizes
   layer: motivation
   category: structural

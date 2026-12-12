@@ -190,7 +190,7 @@ product.workflowstep.client-lands-the-decisions:
   name: Client Lands the Decisions
   attributes:
     sequence: 4
-    action: The client reads decisions and spec changes, lands them and marks the proposal landed
+    action: The client reads the decisions, lands them and marks the proposal landed
     outcome: The proposal shows where it landed
   metadata:
     created_at: 2026-11-19T16:21:41.309Z

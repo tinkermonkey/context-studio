@@ -3,8 +3,7 @@ Integration tests (#1451): a client does the whole DR round trip over MCP.
 
 submit_reflection_plan proposes a `dr-reflection-plan/1` plan as the import
 script does (an invalid one stores nothing); once a reviewer applies it,
-get_spec_changes returns the `cs-dr-spec-changes/1` document the export script
-writes and get_decisions what GET /api/proposals/{id}/decisions serves, paging
+get_decisions returns what GET /api/proposals/{id}/decisions serves, paging
 when too large for one result.
 
 Built on the pinned DR spec snapshot and the reflection-plan fixtures of
@@ -19,19 +18,17 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from adapters.chat import interchange_tools
-from adapters.chat.interchange_tools import SPEC_CHANGE_LISTS, build_interchange_tools
+from adapters.chat.interchange_tools import build_interchange_tools
 from adapters.graph.networkx_engine import NetworkXGraphEngine
 from adapters.graph.rdflib_engine import RDFLibQueryEngine
-from adapters.interchange.dr_reflection_plan import import_reflection_plan, read_plan
-from adapters.interchange.dr_spec_changes import spec_changes_for
+from adapters.interchange.dr_reflection_plan import import_reflection_plan
 from adapters.web.proposals_routes import router as proposals_router
 from domain.graph.services import GraphAnalysisService
-from domain.versioning.gold import DecisionFilter, by_operation
 from domain.versioning.proposals import ProposalSource
 from tests.integration.mcp.test_mcp_run_tools import LINKS, call
 from tests.integration.mcp.test_mcp_server import mcp_client
 from tests.integration.scripts import test_dr_reflection_plan as plan_tests
-from tests.integration.scripts.test_dr_reflection_plan import PLAN_FILE, apply_all, plan_for
+from tests.integration.scripts.test_dr_reflection_plan import apply_all, plan_for
 from tests.utils.reverted_proposals import reverted_before_2078
 
 # The pinned-spec database fixtures, shared with the reflection-plan tests.
@@ -221,50 +218,24 @@ def test_only_a_mirrored_taxonomys_client_submits_plans_to_it(parts):
     assert proposals.count_proposals() == 0
 
 
-# ------------------------------------------------------- get_spec_changes, get_decisions
+# ------------------------------------------------------- get_decisions
 
 
-async def test_an_applied_plan_comes_back_as_the_scripts_and_rests_output(parts):
+async def test_an_applied_plan_comes_back_as_the_rests_output(parts):
     _, repo, proposals = parts
     proposal = import_reflection_plan(plan_for(1, 13, 14, 28), proposals, repo)
-    applied = apply_all(proposals, proposal)
+    apply_all(proposals, proposal)
     app = FastAPI()
     app.include_router(proposals_router)
     app.state.proposal_service = proposals
     rest = TestClient(app).get(f"/api/proposals/{proposal.id}/decisions")
     assert rest.status_code == 200
-    # As scripts/export_dr_spec_changes.py reads the decisions and builds the document
-    recorded = by_operation(
-        proposals.list_decisions(DecisionFilter(proposal_id=proposal.id, include_superseded=True))
-    )
-    exported = spec_changes_for(applied, repo, recorded)
-
     async with mcp_client(workspace(parts), write_tools=tools(parts)) as client:
-        _, spec_text = await call(client, "get_spec_changes", {"proposal_id": proposal.id})
         _, decisions_text = await call(client, "get_decisions", {"proposal_id": proposal.id})
 
-    assert body(spec_text) == json.loads(json.dumps(exported))
-    assert len(exported["changes"]) == 4
     assert body(decisions_text) == {"proposal_id": proposal.id, "decisions": rest.json()}
     assert {d["status"] for d in rest.json()} == {"applied"}
-    assert proposal.id in spec_text.split(LINKS)[1]
-
-
-async def test_a_large_document_pages_without_cutting_an_entry(parts):
-    _, repo, proposals = parts
-    proposal = import_reflection_plan(read_plan(PLAN_FILE), proposals, repo)
-    applied = apply_all(proposals, proposal)
-    exported = json.loads(
-        json.dumps(spec_changes_for(applied, repo, proposals.decisions_of(proposal.id)))
-    )
-    assert len(json.dumps(exported)) > interchange_tools.MAX_PROPOSAL_CHARS
-
-    async with mcp_client(workspace(parts), write_tools=tools(parts)) as client:
-        found = await pages(client, "get_spec_changes", proposal.id)
-
-    assert len(found) > 1
-    assert found[0]["total"] == sum(len(exported[k]) for k in SPEC_CHANGE_LISTS)
-    assert merged(found, SPEC_CHANGE_LISTS) == exported
+    assert proposal.id in decisions_text.split(LINKS)[1]
 
 
 async def test_decisions_page_too(parts, monkeypatch):
@@ -288,7 +259,7 @@ async def test_reverted_or_unknown_proposals_are_errors(parts):
     reverted_before_2078(proposals, proposal.id)
 
     async with mcp_client(workspace(parts), write_tools=tools(parts)) as client:
-        for name in ("get_spec_changes", "get_decisions"):
+        for name in ("get_decisions",):
             result, text = await call(client, name, {"proposal_id": proposal.id})
             assert result["isError"] is True and "was reverted" in text
             result, text = await call(client, name, {"proposal_id": "no-such-proposal"})
