@@ -34,7 +34,11 @@ const retired = createAdvocate({
   retired: true,
   retired_at: "2026-12-02T10:00:00Z",
 });
-const dr = createTaxonomy({ id: "tax-dr", identifier: "dr_spec", title: "Documentation Robotics" });
+const dr = createTaxonomy({
+  id: "tax-dr",
+  identifier: "shop_spec",
+  title: "Documentation Robotics",
+});
 const life = createTaxonomy({ id: "tax-life", identifier: "life", title: "Life Sciences" });
 
 const server = setupServer();

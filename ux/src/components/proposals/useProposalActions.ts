@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import {
   useApplyChangeProposal,
-  useExportProposalDecisions,
   useRejectChangeProposal,
   useReopenProposalOperations,
 } from "@/api/hooks/proposals";
@@ -14,13 +13,7 @@ import type {
   ReviewAnnotation,
 } from "@/api/services/proposals";
 import { useToasts } from "@/components/ui/Toast";
-import { downloadJson } from "@/lib/download";
-import {
-  plural,
-  splitBlocked,
-  splitStale,
-  type Resolutions,
-} from "./decisionModel";
+import { plural, splitBlocked, splitStale, type Resolutions } from "./decisionModel";
 import {
   nearMatchHeldIds,
   nearMatchHeldNote,
@@ -159,7 +152,6 @@ export function useProposalActions(proposal: ChangeProposal | undefined) {
   const apply = useApplyChangeProposal();
   const reject = useRejectChangeProposal();
   const reopen = useReopenProposalOperations();
-  const exportDecisions = useExportProposalDecisions();
   const [lastApplied, setLastApplied] = useState<string[] | null>(null);
   const [forceRequest, setForceRequest] = useState<ForceRequest | null>(null);
   // The waiting request, claimed once: by Apply anyway or by Cancel, whichever comes first.
@@ -448,22 +440,12 @@ export function useProposalActions(proposal: ChangeProposal | undefined) {
     await rejectOperations(others, keptNote(keep.seq));
   };
 
-  const downloadDecisions = async () => {
-    try {
-      const decisions = await exportDecisions.mutateAsync(id);
-      downloadJson(`dr-decisions-${id.slice(0, 8)}.json`, decisions);
-    } catch {
-      // the global mutation toast reports it
-    }
-  };
-
   return {
     accept,
     acceptFresh,
     rejectOperations,
     reopenOperations,
     keepConflict,
-    downloadDecisions,
     forceRequest,
     confirmForce,
     cancelForce,
@@ -475,14 +457,9 @@ export function useProposalActions(proposal: ChangeProposal | undefined) {
     /** Operation ids the last apply sent; null until one ran. */
     lastApplied,
     closeResults: () => setLastApplied(null),
-    busy:
-      pending !== null ||
-      apply.isPending ||
-      reject.isPending ||
-      reopen.isPending,
+    busy: pending !== null || apply.isPending || reject.isPending || reopen.isPending,
     /** The apply or reject in flight, for a busy label; null when none is. */
     pending,
-    exporting: exportDecisions.isPending,
   };
 }
 

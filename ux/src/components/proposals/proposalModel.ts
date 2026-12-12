@@ -160,7 +160,7 @@ export function formatAge(createdAt: string, now: Date = new Date()): string {
 }
 
 /**
- * The plan kind a DR reflection plan writes into each operation's rationale
+ * The plan kind a reflection plan writes into each operation's rationale
  * ("… Plan kind rename-predicate, p 0.82; …"), or undefined when absent.
  */
 export function planKind(operation: ProposedOperation): string | undefined {
@@ -774,16 +774,16 @@ export function changeRows(operation: ProposedOperation): ChangeRow[] {
     }
   }
   const references = rows.find((row) => row.field === "external_references");
-  const drFields = DR_FIELDS[operation.kind];
-  if (drFields && references) {
-    // References read by identifier; the DR fields on a DR reference get rows of their own.
+  const metaFields = METADATA_FIELDS[operation.kind];
+  if (metaFields && references) {
+    // References read by identifier; the catalog fields on a reference's metadata get rows of their own.
     references.changed = !sameValue(
-      withoutDrFields(references.before, drFields),
-      withoutDrFields(references.after, drFields),
+      withoutMetadataFields(references.before, metaFields),
+      withoutMetadataFields(references.after, metaFields),
     );
-    const before = drMetadata(references.before, drFields);
-    const after = drMetadata(references.after, drFields);
-    for (const field of drFields) {
+    const before = referenceMetadata(references.before, metaFields);
+    const after = referenceMetadata(references.after, metaFields);
+    for (const field of metaFields) {
       if (!(field in before) && !(field in after)) continue;
       // A field of the entity's own (a predicate's inverse, #1900) has its row already.
       if (rows.some((row) => row.field === field)) continue;
@@ -800,33 +800,33 @@ export function changeRows(operation: ProposedOperation): ChangeRow[] {
     .filter((row) => !isEmpty(row.before) || !isEmpty(row.after));
 }
 
-/** A DR relationship type's spec attributes, kept on its DR reference's metadata. */
-export const DR_ATTRIBUTES = ["cardinality", "strength", "evidence"] as const;
-/** A DR predicate's catalog fields, kept on its DR reference's metadata (#1481). */
-export const DR_PREDICATE_FIELDS = [
+/** A relationship type's spec attributes, kept on its external reference's metadata. */
+export const REFERENCE_ATTRIBUTES = ["cardinality", "strength", "evidence"] as const;
+/** A predicate's catalog fields, kept on its external reference's metadata (#1481). */
+export const REFERENCE_PREDICATE_FIELDS = [
   "inverse",
   "category",
   "archimate_alignment",
   "semantics",
 ] as const;
 
-/** Per kind, the DR fields that get rows of their own. */
-const DR_FIELDS: Record<string, readonly string[]> = {
-  property: DR_ATTRIBUTES,
-  predicate: DR_PREDICATE_FIELDS,
+/** Per kind, the reference metadata fields that get rows of their own. */
+const METADATA_FIELDS: Record<string, readonly string[]> = {
+  property: REFERENCE_ATTRIBUTES,
+  predicate: REFERENCE_PREDICATE_FIELDS,
 };
 
 /**
  * References compared by full value (source, identifier, uri, metadata), less
- * the DR fields, which have rows of their own; key order doesn't count.
+ * the metadata fields that have rows of their own; key order doesn't count.
  */
-function withoutDrFields(references: unknown, drFields: readonly string[]): unknown {
+function withoutMetadataFields(references: unknown, fields: readonly string[]): unknown {
   if (!Array.isArray(references)) return references;
   return references.map((r) => {
     if (!r || typeof r !== "object") return r;
     const { source, identifier, uri, metadata } = r as Record<string, unknown>;
     const rest = Object.entries((metadata ?? {}) as Record<string, unknown>)
-      .filter(([key]) => !drFields.includes(key))
+      .filter(([key]) => !fields.includes(key))
       .sort(([a], [b]) => a.localeCompare(b));
     return {
       source,
@@ -837,15 +837,19 @@ function withoutDrFields(references: unknown, drFields: readonly string[]): unkn
   });
 }
 
-/** The DR fields on the DR ("documentation_robotics") reference among references. */
-function drMetadata(references: unknown, drFields: readonly string[]): Record<string, unknown> {
+/** The named metadata fields across references; the first reference holding a field supplies it. */
+function referenceMetadata(
+  references: unknown,
+  fields: readonly string[],
+): Record<string, unknown> {
   if (!Array.isArray(references)) return {};
-  const ref = references.find(
-    (r) =>
-      r && typeof r === "object" && (r as { source?: unknown }).source === "documentation_robotics",
-  ) as { metadata?: Record<string, unknown> | null } | undefined;
-  const metadata = ref?.metadata ?? {};
-  return Object.fromEntries(drFields.filter((k) => k in metadata).map((k) => [k, metadata[k]]));
+  const out: Record<string, unknown> = {};
+  for (const ref of references) {
+    const metadata = (ref as { metadata?: Record<string, unknown> | null } | null)?.metadata;
+    if (!metadata) continue;
+    for (const key of fields) if (key in metadata && !(key in out)) out[key] = metadata[key];
+  }
+  return out;
 }
 
 function isEmpty(value: unknown): boolean {

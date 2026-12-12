@@ -41,7 +41,7 @@ afterEach(() => {
 });
 afterAll(() => server.close());
 
-const taxonomy = { id: "tax-1", label: "dr_spec" };
+const taxonomy = { id: "tax-1", label: "shop_spec" };
 
 describe("ClaimInspector", () => {
   it("shows an open claim's state, and for a resolved one the proposal that resolved it", () => {
@@ -258,9 +258,7 @@ describe("ClaimVerdictForm", () => {
         onClose={vi.fn()}
       />,
     );
-    expect(screen.getByTestId("claim-agree-button")).toHaveTextContent(
-      "Agree: works as designed",
-    );
+    expect(screen.getByTestId("claim-agree-button")).toHaveTextContent("Agree: works as designed");
     expect(screen.getByTestId("claim-agree-button")).toBeEnabled();
 
     rerender(

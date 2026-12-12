@@ -100,7 +100,7 @@ ux.subview.review-inspector:
   type: subview
   layer_id: ux
   name: Review Inspector
-  description: "Inspector for one operation of any kind (the #1631 inspector, extended): pills and evidence (quotes with captions when sourceless), 'The change' as was/now rows with a word diff for long text, Why, the decided record, stale and failed verbs with callouts, DR relationship types (class-ended triple, reflection quick picks, 'Or correct it'), replacement and in-use blocks, and reason-code buttons filtered by operation kind. A field proposed as anchored edits (#1630) is marked as applied to the text as it is at accept, and a stale one says which anchor no longer matches. Replaces OperationInspector, OperationDecision, OperationDecided, DecisionBars, the ReflectionAnswers and DrTripleEditor UIs, and the source passage sections."
+  description: "Inspector for one operation of any kind (the #1631 inspector, extended): pills and evidence (quotes with captions when sourceless), 'The change' as was/now rows with a word diff for long text, Why, the decided record, stale and failed verbs with callouts, relationship types of any taxonomy (class-ended triple, reflection quick picks, 'Or correct it' with the triple checked against the taxonomy's own classes and predicate catalog, #2112), replacement and in-use blocks, and reason-code buttons filtered by operation kind. A field proposed as anchored edits (#1630) is marked as applied to the text as it is at accept, and a stale one says which anchor no longer matches. Replaces OperationInspector, OperationDecision, OperationDecided, DecisionBars, the ReflectionAnswers and DrTripleEditor UIs, and the source passage sections."
   source_reference:
     provenance: extracted
     locations:

@@ -35,7 +35,7 @@ const KIND_BADGE: Record<GraphViewNode["node_type"], string> = {
   individual: "I",
 };
 
-/** Edge labels sit on the canvas; long predicates (e.g. DR's "a.b verb c.d") would bury the nodes. */
+/** Edge labels sit on the canvas; long predicates (e.g. "layer.type verb layer.type") would bury the nodes. */
 const MAX_EDGE_LABEL_LENGTH = 28;
 
 export function truncateLabel(label: string | null | undefined): string | undefined {

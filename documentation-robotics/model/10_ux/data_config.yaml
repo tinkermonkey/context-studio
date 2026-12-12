@@ -1102,26 +1102,6 @@ ux.dataconfig.use-export-claims:
     created_at: 2026-11-19T15:50:49.277Z
     updated_at: 2026-11-19T15:50:49.277Z
     version: 1
-ux.dataconfig.use-export-proposal-decisions:
-  id: 235804c4-42f5-42d6-9de6-96fbbe0f5d9d
-  path: ux.dataconfig.use-export-proposal-decisions
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useExportProposalDecisions
-  description: GET /api/proposals/{proposal_id}/decisions.
-  attributes:
-    source: api
-    target: api.operation.get-proposal-decisions
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
-        symbol: useExportProposalDecisions
-  metadata:
-    created_at: 2026-11-19T15:50:49.277Z
-    updated_at: 2026-11-19T15:50:49.277Z
-    version: 1
 ux.dataconfig.use-extract-source:
   id: 6598619a-677a-4390-8d2a-77d06caa14da
   path: ux.dataconfig.use-extract-source

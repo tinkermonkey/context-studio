@@ -99,7 +99,7 @@ describe("IndividualPage", () => {
     expect(within(properties).getByText("python")).toBeInTheDocument();
     expect(within(properties).getByText("[80,443]")).toBeInTheDocument();
     expect(screen.getByTestId("individual-provenance-panel")).toHaveTextContent(
-      "Imported from documentation_robotics",
+      "Imported from catalog_source",
     );
     expect(screen.getByRole("complementary", { name: "Identity" })).toBeInTheDocument();
   });

@@ -214,7 +214,7 @@ describe("ClaimsPage", () => {
     await waitFor(() => expect(downloadText).toHaveBeenCalled());
     expect(requests.exports.at(-1)!.get("has_verdict")).toBe("true");
     const [filename, text, type] = vi.mocked(downloadText).mock.calls[0];
-    expect(filename).toBe("claims-dr_spec.jsonl");
+    expect(filename).toBe("claims-shop_spec.jsonl");
     expect(type).toBe("application/x-ndjson");
     expect(
       text

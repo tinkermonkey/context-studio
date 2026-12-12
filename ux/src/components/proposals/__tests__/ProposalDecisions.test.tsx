@@ -14,10 +14,7 @@ import { component, entityPageHandlers, serviceClass, taxonomy } from "@/test/en
 import { openProposal, proposalHandlers, unamended } from "@/test/proposalFixtures";
 import type { ChangeProposal } from "@/api/services/proposals";
 import { createPredicate } from "@/api/services/__tests__/fixtures/ontology.fixtures";
-import { downloadJson } from "@/lib/download";
 import { ProposalDetailPage } from "../ProposalDetailPage";
-
-vi.mock("@/lib/download", () => ({ downloadJson: vi.fn() }));
 
 const server = setupServer(...proposalHandlers, ...entityPageHandlers);
 
@@ -64,13 +61,12 @@ beforeEach(() => {
 });
 afterEach(() => {
   server.resetHandlers();
-  vi.mocked(downloadJson).mockClear();
 });
 afterAll(() => server.close());
 
-/** dr_spec classes with DR references, and the taxonomy's predicate catalog. */
+/** shop_spec classes with DR references, and the taxonomy's predicate catalog. */
 function useDrSpec() {
-  const dr = (identifier: string) => [{ source: "documentation_robotics", identifier }];
+  const dr = (identifier: string) => [{ source: "catalog_source", identifier }];
   const drClasses = [
     { ...component, external_references: dr("application.component") },
     { ...serviceClass, external_references: dr("application.service") },
@@ -764,33 +760,5 @@ describe("accept all and the results", () => {
     await user.click(within(dialog).getByRole("button", { name: "Reject 3" }));
     await waitFor(() => expect(rejected).toHaveLength(1));
     expect(rejected[0]).toMatchObject({ reason_code: "keep_current" });
-  });
-});
-
-describe("export decisions", () => {
-  it("downloads the decisions file for a dr_spec proposal", async () => {
-    const user = userEvent.setup();
-    const decisions = [{ seq: 1, op_id: "op-rename", status: "pending", reason: null }];
-    server.use(http.get("*/api/proposals/:id/decisions", () => HttpResponse.json(decisions)));
-    renderPage();
-
-    await user.click(await screen.findByTestId("proposal-export-decisions"));
-    await waitFor(() =>
-      expect(downloadJson).toHaveBeenCalledWith("dr-decisions-proposal.json", decisions),
-    );
-  });
-
-  it("is not offered outside dr_spec", async () => {
-    server.use(
-      http.get("*/api/taxonomies/:id", () =>
-        HttpResponse.json({ ...taxonomy, identifier: "house" }),
-      ),
-    );
-    renderPage();
-    await screen.findByTestId("review-bulk-select");
-    await waitFor(() =>
-      expect(screen.getByTestId("proposal-page")).toHaveTextContent("PROPOSAL · house"),
-    );
-    expect(screen.queryByTestId("proposal-export-decisions")).not.toBeInTheDocument();
   });
 });

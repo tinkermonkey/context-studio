@@ -367,16 +367,6 @@ describe("ProposalsService", () => {
     expect(error).toMatchObject({ status: 422, detail: "Invalid", body: { errors } });
   });
 
-  it("gets a proposal's DR decisions", async () => {
-    const decisions = [
-      { seq: 1, op_id: "op-1", status: "applied", reason: null, result_entity_id: "p-1" },
-    ];
-    server.use(
-      http.get("*/api/proposals/proposal-1/decisions", () => HttpResponse.json(decisions)),
-    );
-    expect(await proposalsService.getDecisions("proposal-1")).toEqual(decisions);
-  });
-
   it("reads and replaces a taxonomy's approval policy", async () => {
     const policy = {
       taxonomy_id: "tax-1",
