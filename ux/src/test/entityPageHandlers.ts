@@ -19,7 +19,7 @@ import {
 
 export const taxonomy = createTaxonomy({
   id: "tax-1",
-  identifier: "dr_spec",
+  identifier: "sample",
   title: "Documentation Robotics",
   description: "Architecture ontology",
   vision: "# Design charter\n\nAn element is a named architectural fact.",

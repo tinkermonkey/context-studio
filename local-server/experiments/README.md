@@ -555,10 +555,8 @@ A `decision: "baseline_reset"` entry marks a measurement-layer or
 ontology/corpus swap — e.g. the DR ontology import replacing the placeholder
 3-class ontology
 (`documentation/karpathy_loop_dr_ontology_design.md` §9, #1109 Phase 3).
-`scripts/import_dr_ontology.py` appends one automatically on a successful
-import, recording the imported `spec_version`; re-running the import against
-an unchanged `spec_version` does not append a duplicate
-(`record_baseline_reset_if_new`).
+The DR ontology import that once appended one automatically is gone; append one with
+`append_baseline_reset` (or the CLI) when an ontology or corpus swap changes the baseline.
 
 A reset that names an `implementation` (`--implementation`, and with it
 `--configuration`) resets only the history of what it names: use it when one

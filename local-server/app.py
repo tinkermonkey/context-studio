@@ -37,7 +37,6 @@ from adapters.chat.litmus_tools import build_litmus_tools
 from adapters.chat.mapping_tools import build_mapping_tools
 from adapters.chat.proposal_tools import (
     AmendProposalTool,
-    DrSpecDriftTool,
     MarkProposalLandedTool,
     WithdrawProposalTool,
     build_proposal_tools,
@@ -59,7 +58,6 @@ from adapters.events.in_process import InProcessEventPublisher
 from adapters.factories.litmus_factory import build_litmus_measurement, litmus_decision_model
 from adapters.graph.networkx_engine import NetworkXGraphEngine
 from adapters.graph.rdflib_engine import RDFLibQueryEngine
-from adapters.interchange.dr_drift import DrDriftPlanner
 from adapters.interchange.dr_predicates import DrPredicateRules
 from adapters.interchange.dr_relationships import DrRelationshipRules
 from adapters.interchange.sssom import SssomExporter
@@ -128,7 +126,6 @@ from adapters.web.bundle_routes import router as bundle_router
 from adapters.web.chat_routes import router as chat_router
 from adapters.web.claims_routes import router as claims_router
 from adapters.web.decision_routes import router as decision_router
-from adapters.web.drift_routes import router as drift_router
 from adapters.web.extraction_routes import router as extraction_router
 from adapters.web.graph_routes import router as graph_router
 from adapters.web.interchange_routes import router as interchange_router
@@ -226,7 +223,6 @@ from domain.pipelines.source_extraction import SourceExtractionService
 from domain.versioning.approval_policy import ApprovalPolicyService
 from domain.versioning.bundle_import import BundleImportService
 from domain.versioning.claims import ClaimService
-from domain.versioning.drift import DriftImportService
 from domain.versioning.events import SyncCompleted
 from domain.versioning.ports import SyncTarget
 from domain.versioning.proposal_service import ProposalService
@@ -907,11 +903,6 @@ async def lifespan(app: FastAPI):
             )
         )
         logger.info("CanonDemoDatasetLoader and LoadDemoDataset use case created")
-        app.state.drift_import_service = DriftImportService(
-            proposal_service,
-            ontology_service,
-            DrDriftPlanner(cast(OntologyRepository, ontology_repo)),
-        )
         app.state.approval_policy_service = approval_policy_service
         app.state.claim_service = claim_service
         app.state.advocate_service = advocate_service
@@ -1051,7 +1042,6 @@ async def lifespan(app: FastAPI):
                         MarkProposalLandedTool(proposal_service, ProposalSource.MCP),
                         AmendProposalTool(proposal_service, ProposalSource.MCP),
                         WithdrawProposalTool(proposal_service, ProposalSource.MCP),
-                        DrSpecDriftTool(app.state.drift_import_service),
                         *build_interchange_tools(
                             proposal_service, ontology_repo, ProposalSource.MCP, mapping_repo
                         ),
@@ -1146,7 +1136,6 @@ app.include_router(review_value_router)
 app.include_router(claims_router)
 app.include_router(sources_router)
 app.include_router(bundle_router)
-app.include_router(drift_router)
 app.include_router(decision_router)
 app.include_router(mappings_router)
 app.include_router(litmus_router)

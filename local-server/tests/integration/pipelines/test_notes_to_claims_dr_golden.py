@@ -16,25 +16,25 @@ from pathlib import Path
 
 import pytest
 
-from adapters.events.in_process import InProcessEventPublisher
 from adapters.interchange.dr_relationships import DR_TAXONOMY_IDENTIFIER
-from adapters.interchange.dr_spec import slugify_spec_node_id
 from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
 from adapters.persistence.sqlite.connection import create_local_db_engine, create_session_factory
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from domain.interchange.claims_file import import_claims_file, read_claims_file
-from domain.ontology.services import OntologyService
 from domain.pipelines.entities import PipelineType
 from domain.pipelines.notes_to_claims import NotesToClaimsOrchestrator, NotesToClaimsState
 from domain.pipelines.notes_to_claims.configurations.default import get_default_config
 from domain.pipelines.requested_via import REQUESTED_VIA, RequestedVia
 from domain.versioning.claims import ClaimFilter, ClaimService
-from scripts.dr_ontology_loader import import_dr_ontology
 from scripts.import_claims import read_jsonl
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.fakes.fake_note_splitter import FakeNoteSplitter
-from tests.integration.pipelines._harness.dr_spec import GOLDEN_DR_SPEC_VERSION, dr_spec_dir
+from tests.integration.pipelines._harness.dr_spec import (
+    GOLDEN_DR_SPEC_VERSION,
+    dr_spec_bundle,
+    import_dr_spec_bundle,
+)
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "dr_triage"
 CLAIMS_FILE = FIXTURES / "claims.context-studio-claims.jsonl.xz"
@@ -99,16 +99,8 @@ def dr(tmp_path_factory):
     Base.metadata.create_all(engine)
     session_factory = create_session_factory(engine)
     repo = SQLiteOntologyRepository(session_factory)
-    import_dr_ontology(
-        OntologyService(
-            repo,
-            FakeEmbeddingService(),
-            InProcessEventPublisher(),
-            schema_index=None,
-            individual_index=None,
-        ),
-        repo,
-        dr_spec_dir(GOLDEN_DR_SPEC_VERSION),
+    import_dr_spec_bundle(
+        session_factory, FakeEmbeddingService(), dr_spec_bundle(GOLDEN_DR_SPEC_VERSION)
     )
     yield repo, ClaimService(SQLiteClaimRepository(session_factory), repo)
     engine.dispose()
@@ -174,7 +166,7 @@ def test_dr_notes_split_into_dr_claims_with_resolved_entities(dr):
     # identifier as subject, so DR sends its spec node id as the class identifier
     # the DR loader gives it ("api.callback" -> "api_callback")
     notes = [
-        {"ref": note_id, "subject": slugify_spec_node_id(subject), "text": text}
+        {"ref": note_id, "subject": subject.replace(".", "_").replace("-", "_"), "text": text}
         for note_id, subject, text in DR_NOTES
     ]
 

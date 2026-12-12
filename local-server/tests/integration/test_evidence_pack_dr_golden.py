@@ -43,7 +43,6 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import pytest
 
 from adapters.interchange.dr_relationships import dr_property_definitions
-from adapters.interchange.dr_spec import slugify_spec_node_id
 from adapters.persistence.sqlite.connection import create_local_db_engine, create_session_factory
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
@@ -185,7 +184,7 @@ def _security_types(repo, spec_dir) -> dict[str, str]:
     type_by_class_id = {}
     for path in sorted((spec_dir / "schemas" / "nodes" / "security").glob("*.node.schema.json")):
         spec_node_id = json.loads(path.read_text())["properties"]["spec_node_id"]["const"]
-        cls = repo.get_by_identifier(slugify_spec_node_id(spec_node_id))
+        cls = repo.get_by_identifier(spec_node_id.replace(".", "_").replace("-", "_"))
         type_by_class_id[cls.id] = spec_node_id.split(".")[1]
     return type_by_class_id
 
