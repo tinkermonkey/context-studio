@@ -42,7 +42,6 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
 
-from adapters.interchange.dr_relationships import dr_property_definitions
 from adapters.persistence.sqlite.connection import create_local_db_engine, create_session_factory
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
@@ -203,7 +202,13 @@ def workspace(tmp_path_factory):
     )
     type_by_class_id = _security_types(repo, spec_dir)
     catalog = json.loads((spec_dir / "schemas" / "base" / "predicates.json").read_text())
-    by_dr_id = dr_property_definitions(repo)
+    # The bundle keeps DR's relationship id on each type's external reference
+    by_dr_id = {
+        ref.identifier: prop
+        for prop in repo.list_property_definitions(limit=None)
+        for ref in prop.external_references
+        if ref.source == "documentation_robotics"
+    }
     return {
         "repo": repo,
         "type_by_class_id": type_by_class_id,

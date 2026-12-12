@@ -663,44 +663,6 @@ application.applicationcomponent.pipeline-orchestrator-factory:
     created_at: 2026-11-19T14:51:26.963Z
     updated_at: 2026-11-19T14:51:26.963Z
     version: 1
-application.applicationcomponent.dr-predicate-rules:
-  id: 9c3bd2fa-e90d-4e78-bbd5-ce5e7c5df8a3
-  path: application.applicationcomponent.dr-predicate-rules
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DR Predicate Rules
-  description: ProposalApplyRules for DR predicates on the dr_spec taxonomy.
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/dr_predicates.py
-        symbol: DrPredicateRules
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
-application.applicationcomponent.dr-relationship-rules:
-  id: 981e288c-80ee-4f13-94ac-be86f50df214
-  path: application.applicationcomponent.dr-relationship-rules
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DR Relationship Rules
-  description: "ProposalApplyRules for the DR spec's relationship types: refuses edits and unedited creates or updates whose triple, classes, predicate or cardinality the DR spec can't hold, and completes them with what the triple implies (identifier, DR external reference). A create between DR spec classes that gives no DR reference gets the one its triple names (#2029)."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/dr_relationships.py
-        symbol: DrRelationshipRules
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
 application.applicationcomponent.mcp-server:
   id: cb96a9df-a7e4-4740-91ed-7db9bc83bfa4
   path: application.applicationcomponent.mcp-server

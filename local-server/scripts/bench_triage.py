@@ -33,7 +33,6 @@ from typing import Any, Optional
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adapters.decision.registry import build_decision_models
-from adapters.interchange.dr_relationships import DR_TAXONOMY_IDENTIFIER, dr_predicate_catalog_for
 from adapters.llm.provider_router import LLMProviderRouter
 from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
 from adapters.persistence.sqlite.connection import DatabaseManager
@@ -41,6 +40,7 @@ from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
 from config import get_config_manager
 from domain.decision.ports import DecisionModels
+from domain.ontology.evidence import taxonomy_predicate_catalog
 from domain.ontology.ports import OntologyRepository
 from domain.pipelines.claim_triage import ClaimTriageOrchestrator, ClaimTriageState
 from domain.pipelines.claim_triage.configurations.default import get_default_config
@@ -55,6 +55,8 @@ from domain.versioning.claims import (
 )
 
 BENCH_RUN_ID = "bench"
+# The bench's own data is DR's: the taxonomy its gold was judged against, and its categories
+DR_BENCH_TAXONOMY = "dr_spec"
 DR_CATEGORIES_FILE = (
     Path(__file__).resolve().parents[1]
     / "tests"
@@ -106,7 +108,7 @@ def run_bench(
         decision_models=decision_models,
         claim_service=claims,
         proposal_service=proposals,
-        predicate_catalog=lambda t: dr_predicate_catalog_for(repo, t),
+        predicate_catalog=lambda t: taxonomy_predicate_catalog(repo, t),
         config={**get_default_config(), **(config or {})},
     )
     state = ClaimTriageState(
@@ -172,9 +174,7 @@ def render(bench: BenchResult, label: str) -> str:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument(
-        "--taxonomy", default=DR_TAXONOMY_IDENTIFIER, help="Taxonomy id or identifier"
-    )
+    parser.add_argument("--taxonomy", default=DR_BENCH_TAXONOMY, help="Taxonomy id or identifier")
     parser.add_argument("--model", help="Decision model instance (default: the configured one)")
     parser.add_argument("--policy", choices=["full", "summary", "none"], help="Context policy")
     parser.add_argument(
@@ -214,7 +214,7 @@ def main() -> int:
         if v is not None
     }
     categories = args.categories
-    if categories is None and taxonomy.identifier == DR_TAXONOMY_IDENTIFIER:
+    if categories is None and taxonomy.identifier == DR_BENCH_TAXONOMY:
         categories = DR_CATEGORIES_FILE
     if categories is not None:
         config["categories"] = json.loads(categories.read_text())

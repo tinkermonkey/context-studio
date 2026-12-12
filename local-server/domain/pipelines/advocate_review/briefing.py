@@ -69,7 +69,7 @@ class BriefingBuilder:
         Args:
             repo: The ontology the proposal changes
             predicate_catalog: Taxonomy id -> predicate catalog for evidence packs
-                (DR's predicate meanings for the dr_spec taxonomy), or None
+                (the taxonomy's own predicate meanings), or None
         """
         self._repo = repo
         self._predicate_catalog = predicate_catalog

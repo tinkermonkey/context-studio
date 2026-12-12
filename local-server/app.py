@@ -58,8 +58,6 @@ from adapters.events.in_process import InProcessEventPublisher
 from adapters.factories.litmus_factory import build_litmus_measurement, litmus_decision_model
 from adapters.graph.networkx_engine import NetworkXGraphEngine
 from adapters.graph.rdflib_engine import RDFLibQueryEngine
-from adapters.interchange.dr_predicates import DrPredicateRules
-from adapters.interchange.dr_relationships import DrRelationshipRules
 from adapters.interchange.sssom import SssomExporter
 from adapters.llm.provider_router import LLMProviderRouter
 from adapters.mcp.server import McpEndpoint, is_loopback_host, start_mcp_server
@@ -625,10 +623,6 @@ async def lifespan(app: FastAPI):
             ontology_repo=cast(OntologyRepository, ontology_repo),
             revert_service=revert_service,
             approval_policies=approval_policy_repo,
-            apply_rules=[
-                DrRelationshipRules(cast(OntologyRepository, ontology_repo)),
-                DrPredicateRules(cast(OntologyRepository, ontology_repo)),
-            ],
             transaction_scope=SqliteTransactionScope(shared_session_factory),
             event_publisher=event_publisher,
             entity_sources=SQLiteEntitySourceRepository(shared_session_factory),
