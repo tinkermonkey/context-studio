@@ -5289,26 +5289,6 @@
   predicate: uses
   layer: application
   category: structural
-- source: application.applicationcomponent.dr-predicate-rules
-  target: application.applicationservice.proposal-apply-rules
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.dr-predicate-rules
-  target: application.applicationservice.proposal-service
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.dr-relationship-rules
-  target: application.applicationservice.proposal-apply-rules
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.dr-relationship-rules
-  target: application.applicationservice.proposal-service
-  predicate: realizes
-  layer: application
-  category: structural
 - source: application.applicationcomponent.duck-db-sync-adapter
   target: data-model.objectschema.change-event-entity
   predicate: accesses
@@ -8576,16 +8556,6 @@
   layer: application
   category: structural
 - source: application.applicationservice.ontology-repository
-  target: application.applicationcomponent.dr-predicate-rules
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.ontology-repository
-  target: application.applicationcomponent.dr-relationship-rules
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.ontology-repository
   target: application.applicationcomponent.interchange-chat-tools
   predicate: serves
   layer: application
@@ -8873,18 +8843,6 @@
   predicate: serves
   layer: application
   category: structural
-- source: application.applicationservice.proposal-apply-rules
-  target: motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client
-  predicate: satisfies
-  layer: application
-  targetLayer: motivation
-  category: structural
-- source: application.applicationservice.proposal-apply-rules
-  target: motivation.requirement.relationships-limited-to-allowed-types
-  predicate: satisfies
-  layer: application
-  targetLayer: motivation
-  category: structural
 - source: application.applicationservice.proposal-comparison-service
   target: application.applicationservice.ontology-repository
   predicate: depends-on
@@ -8957,11 +8915,6 @@
   category: structural
 - source: application.applicationservice.proposal-service
   target: application.applicationservice.ontology-service
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationservice.proposal-service
-  target: application.applicationservice.proposal-apply-rules
   predicate: depends-on
   layer: application
   category: structural
