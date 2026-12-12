@@ -5,7 +5,7 @@ business.businesscollaboration.client-round-trip-collaboration:
   type: businesscollaboration
   layer_id: business
   name: Client Round-Trip Collaboration
-  description: "A client project (DR's or House's maintainer agent), the reviewer and CS jointly carry the round trip: the client submits a plan, the reviewer adjudicates in CS, CS exports decisions and spec changes, and the client lands them and marks the proposal landed. Changeset editing and conflict resolution were retired (#1369, #1400)."
+  description: "A client project (DR's or House's maintainer agent), the reviewer and CS jointly carry the round trip: the client submits a plan, the reviewer adjudicates in CS, CS exports the decisions, and the client lands them and marks the proposal landed. Changeset editing and conflict resolution were retired (#1369, #1400); the spec-changes export was removed (#1911)."
   source_reference:
     provenance: manual
     locations:

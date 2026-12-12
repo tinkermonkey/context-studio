@@ -21,7 +21,7 @@ business.businessprocess.client-round-trip:
   type: businessprocess
   layer_id: business
   name: Client Round Trip
-  description: A client submits a plan, the reviewer adjudicates it in CS, the client reads decisions and spec changes, lands them in its repo and marks the proposal landed.
+  description: A client submits a plan, the reviewer adjudicates it in CS, the client reads the decisions, lands them in its repo and marks the proposal landed.
   source_reference:
     provenance: manual
     locations:
