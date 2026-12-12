@@ -281,8 +281,8 @@ SCENARIO_ONTOLOGY: dict[str, OntologyContext] = {
 
 # Wave 1 bootstrap scenarios (documentation/karpathy_loop_dr_ontology_design.md
 # §5): one per qualifying prose source file discovered in
-# documentation_robotics_viewer's dogfooded model by
-# scripts/generate_dr_bootstrap_corpus.py. Graded against the Wave 0 DR spec
+# documentation_robotics_viewer's dogfooded model (the fixtures were generated
+# once from pinned text; their generator is gone). Graded against the Wave 0 DR spec
 # import, never the placeholder. These are a distinct, always-reported
 # diagnostic group -- deliberately NOT added to
 # INDIVIDUAL_EXTRACTION_SCENARIOS / the dev-holdout split (too thin, several
