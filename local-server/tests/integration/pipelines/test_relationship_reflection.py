@@ -108,7 +108,7 @@ class Models:
 
 
 def spec_with_catalog(spec):
-    """The pinned spec with its predicate catalog as dist/base.json (as test_dr_reflection_plan)."""
+    """The pinned spec with its predicate catalog as dist/base.json."""
     shutil.copytree(pinned_dr_spec_dir(), spec)
     catalog = json.loads((spec / "schemas" / "base" / "predicates.json").read_text())
     (spec / "dist" / "base.json").write_text(

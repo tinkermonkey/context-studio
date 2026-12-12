@@ -21,6 +21,7 @@ from sqlalchemy.orm import sessionmaker
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
 from adapters.persistence.sqlite.connection import create_local_db_engine
+from adapters.persistence.sqlite.mapping_repo import SQLiteMappingRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
@@ -60,6 +61,8 @@ def client(factory, ontology):
     scope = SqliteTransactionScope(factory)
     app = FastAPI()
     app.include_router(router)
+    app.state.ontology_repo = repo
+    app.state.mapping_repo = SQLiteMappingRepository(factory)
     app.state.proposal_service = ProposalService(
         SQLiteChangeProposalRepository(factory),
         ontology,
@@ -355,19 +358,17 @@ class TestApply:
         assert "needs replacement_property_id" in response.json()["detail"]
 
 
-class TestDecisions:
-    def test_the_export_carries_the_resolution_and_the_affected_relationships(self, client, graph):
+class TestDocumentDecisions:
+    def test_the_document_carries_the_resolution(self, client, graph):
         proposal, op = _propose_delete(client, graph)
         _apply(client, proposal, op, {"strategy": "delete"})
 
-        decision = client.get(f"/api/proposals/{proposal['id']}/decisions").json()[0]
+        response = client.get(f"/api/proposals/{proposal['id']}/document")
+        assert response.status_code == 200, response.text
+        decision = response.json()["operations"][0]["decision"]
 
         assert decision["status"] == "applied"
-        assert decision["resolution"]["strategy"] == "delete"
-        assert [e["source_title"] for e in decision["resolution"]["edges"]] == [
-            "Entity Changed Event",
-            "Sync Completed Event",
-        ]
+        assert decision["resolution"] == {"strategy": "delete", "replacement": None}
 
     def test_a_kept_type_is_a_rejection_with_its_reason(self, client, graph):
         proposal, op = _propose_delete(client, graph)
@@ -376,11 +377,13 @@ class TestDecisions:
             json={"operation_ids": [op["id"]], "note": "Still used by two events"},
         )
 
-        decision = client.get(f"/api/proposals/{proposal['id']}/decisions").json()[0]
+        response = client.get(f"/api/proposals/{proposal['id']}/document")
+        assert response.status_code == 200, response.text
+        decision = response.json()["operations"][0]["decision"]
 
         assert decision["status"] == "rejected"
         assert decision["reason"] == "Still used by two events"
-        assert "resolution" not in decision
+        assert not decision.get("resolution")
 
 
 class TestReviewFindings:

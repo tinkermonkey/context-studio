@@ -1295,7 +1295,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
     <div class="section-head"><div class="eyebrow">Use cases</div><h2>When you work here</h2></div>
     <div class="grid-2">
       <div class="case"><span class="who">Extraction</span><h3>Accept what a document says</h3><p>Read the quoted passage beside each candidate individual; accept the clear ones in bulk and decide the rest.</p></div>
-      <div class="case"><span class="who">Client plans</span><h3>Adjudicate a DR reflection plan</h3><p>DR submits a plan as one proposal. Edit a triple before accepting, or replace it. The decision goes back to DR.</p></div>
+      <div class="case"><span class="who">Client plans</span><h3>Adjudicate a client's plan</h3><p>A client submits a proposal document as one proposal. Edit a triple before accepting, or replace it. The decision goes back to DR.</p></div>
       <div class="case"><span class="who">Safe deletes</span><h3>Remove a relationship type still in use</h3><p>The in-use resolver moves its relationships to another type, deletes them too, or keeps the type.</p></div>
       <div class="case"><span class="who">Duplicates</span><h3>Catch the same thing twice</h3><p>An individual create that may duplicate one already in the dataset says so on its card, with <b>Use this one</b>. Two that both landed can be merged by a proposal.</p></div>
       <div class="case"><span class="who">Recovery</span><h3>Undo a bad change</h3><p>Revert the proposal: its reversal is proposed for review. Failed rows from an apply can be applied again after a fix.</p></div>
@@ -1327,8 +1327,8 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
 <span class="t">ask_advocates</span>(<span class="a">proposal_id</span>=…)         <span class="c"># then get_opinions</span>
 
 <span class="c"># client round trip (DR)</span>
-<span class="t">submit_reflection_plan</span>(<span class="a">taxonomy_id</span>=<span class="s">"dr_spec"</span>, <span class="a">plan</span>=…)
-<span class="t">get_decisions</span>(<span class="a">proposal_id</span>=…)           <span class="c"># joined to plan by seq</span>
+<span class="t">submit_proposal_document</span>(<span class="a">document</span>=…)
+<span class="t">get_proposal_document</span>(<span class="a">proposal_id</span>=…)    <span class="c"># each operation with its decision</span>
 <span class="t">mark_proposal_landed</span>(<span class="a">id</span>=…, <span class="a">commit</span>=<span class="s">"a1b2c3d"</span>,
                      <span class="a">repo</span>=…, <span class="a">spec_version</span>=…)</pre>
       </div>
@@ -1579,7 +1579,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
           <tr><td>Sources</td><td><code>add_source</code> <code>list_sources</code> <code>get_source</code> <code>extract_source</code></td><td>Grow a dataset from documents</td></tr>
           <tr><td>Runs</td><td><code>run_refinement</code> <code>get_run</code></td><td>Start refinement pipelines in the background</td></tr>
           <tr><td>Claims</td><td><code>submit_claims</code> <code>list_claims</code> <code>judge_claim</code></td><td>Feed review notes into triage; record a person's verdict</td></tr>
-          <tr><td>Client round trip</td><td><code>submit_proposal_document</code> <code>get_proposal_document</code> <code>submit_reflection_plan</code> <code>dr_spec_drift</code> <code>get_decisions</code> <code>mark_proposal_landed</code></td><td>Send changes in, read decisions out, record where they landed</td></tr>
+          <tr><td>Client round trip</td><td><code>submit_proposal_document</code> <code>get_proposal_document</code> <code>dr_spec_drift</code> <code>mark_proposal_landed</code></td><td>Send changes in, read decisions out, record where they landed</td></tr>
           <tr><td>Resources</td><td><code>contextstudio://taxonomies/{id}/vision</code> <code>…/{id}/bundle</code> <code>contextstudio://mappings/{id}/sssom</code></td><td>The model's intent, a full JSON snapshot, and a mapping's term rules as SSSOM</td></tr>
         </tbody>
       </table>
@@ -1599,8 +1599,8 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
       <div class="panel">
         <div class="panel-head"><span class="eyebrow"><a href="https://github.com/tinkermonkey/documentation_robotics" target="_blank" rel="noopener">Documentation Robotics</a></span></div>
         <div class="panel-body">
-          <p class="muted small">DR plans changes to its spec and submits them as one proposal, a reflection plan or a <code class="inline">context-studio-proposal</code> document. A person adjudicates here. DR reads the decisions, writes its spec, and records the commit where the change landed.</p>
-          <div class="chips"><span class="chip">submit_proposal_document</span><span class="chip">get_decisions</span><span class="chip accent">mark_proposal_landed</span></div>
+          <p class="muted small">DR plans changes to its spec and submits them as one proposal, a <code class="inline">context-studio-proposal</code> document. A person adjudicates here. DR reads the document back with its decisions, writes its spec, and records the commit where the change landed.</p>
+          <div class="chips"><span class="chip">submit_proposal_document</span><span class="chip">get_proposal_document</span><span class="chip accent">mark_proposal_landed</span></div>
         </div>
       </div>
       <div class="panel">
@@ -1622,7 +1622,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
         <div class="trow"><span class="tkind">rel. type</span><div class="tbody"><code>operation references applicationservice</code><span>From DR's relationship schemas, many-to-many: an API operation references the application service behind it.</span></div><a class="tarea" href="#schema">Schema</a></div>
         <div class="trow"><span class="tkind">individual</span><div class="tbody"><code>application.applicationservice.versioning-service</code><span>Imported from the DR model's bundle by <code class="inline">scripts/import_bundle.py</code>, with <code class="inline">get-change-history-all</code> and four other operations referencing it.</span></div><a class="tarea" href="#data">Data</a></div>
         <div class="trow hl"><span class="tkind">proposal</span><div class="tbody">Claude Code corrects the model<span>Suppose a new endpoint, say <code class="inline">POST /api/proposals/{id}/amend</code>, lands in code before the model has it. Reading the code, the agent proposes <code class="inline">api.operation.amend-proposal</code> with its <code class="inline">references</code> edge, and a person reviews it. A hypothetical step: the model already has this one, but it shows how drift is caught by review.</span></div><a class="tarea" href="#proposals">Proposals</a></div>
-        <div class="trow"><span class="tkind">round trip</span><div class="tbody">Schema changes go the other way<span>DR proposes changes to its own spec with <code class="inline">submit_proposal_document</code> or <code class="inline">submit_reflection_plan</code>, a person decides here, and DR reads <code class="inline">get_decisions</code>, lands them, and calls <code class="inline">mark_proposal_landed</code>.</span></div><a class="tarea" href="#proposals">Proposals</a></div>
+        <div class="trow"><span class="tkind">round trip</span><div class="tbody">Schema changes go the other way<span>DR proposes changes to its own spec with <code class="inline">submit_proposal_document</code>, a person decides here, and DR reads <code class="inline">get_proposal_document</code>, lands them, and calls <code class="inline">mark_proposal_landed</code>.</span></div><a class="tarea" href="#proposals">Proposals</a></div>
       </div>
     </div>
   </section>

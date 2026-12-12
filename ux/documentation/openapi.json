@@ -7619,59 +7619,6 @@
         }
       }
     },
-    "/api/proposals/{proposal_id}/decisions": {
-      "get": {
-        "tags": [
-          "proposals"
-        ],
-        "summary": "Get Proposal Decisions",
-        "description": "The decisions on a DR reflection-plan proposal, for DR's\n`proposal-import.ts --decisions`: the same JSON as\n`scripts/export_dr_decisions.py` writes, joined to DR's plan by seq.",
-        "operationId": "get_proposal_decisions_api_proposals__proposal_id__decisions_get",
-        "parameters": [
-          {
-            "name": "proposal_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Proposal Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The decisions, one per operation in seq order",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/DrDecisionResponse"
-                  },
-                  "title": "Response 200 Get Proposal Decisions Api Proposals  Proposal Id  Decisions Get"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Change proposal not found"
-          },
-          "409": {
-            "description": "The proposal was reverted, so none of its decisions stand, or an edited operation's applied fields carry no DR relationship id"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/proposals/{proposal_id}/document": {
       "get": {
         "tags": [
@@ -13845,7 +13792,7 @@
             "additionalProperties": true,
             "type": "object",
             "title": "Client Metadata",
-            "description": "What the proposing client keeps on the proposal for itself (e.g. a DR reflection plan's predicate_retirements: [{from, to, note}]); Context Studio acts on none of it"
+            "description": "What the proposing client keeps on the proposal for itself; Context Studio acts on none of it"
           },
           "origin": {
             "anyOf": [
@@ -16572,97 +16519,6 @@
         "title": "DistinguishFromSchema",
         "description": "When to use another class instead of this one."
       },
-      "DrDecisionResponse": {
-        "properties": {
-          "seq": {
-            "type": "integer",
-            "title": "Seq"
-          },
-          "op_id": {
-            "type": "string",
-            "title": "Op Id"
-          },
-          "status": {
-            "$ref": "#/components/schemas/OperationStatus"
-          },
-          "fields": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/DrTripleFields"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Only on an edited operation; absent (not null) otherwise"
-          },
-          "resolution": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/InUseResolutionResponse"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Only on a delete or retarget applied with a resolution: the strategy, the replacement type and the relationships moved or deleted; absent (not null) otherwise"
-          },
-          "reason": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Reason"
-          },
-          "result_entity_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Result Entity Id"
-          },
-          "decided_at": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Decided At",
-            "description": "When the operation was decided (ISO 8601); null if undecided"
-          },
-          "decided_by": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Decided By",
-            "description": "Who decided: user, policy, an agent source, or unknown (decided before decisions were recorded); null if undecided"
-          }
-        },
-        "type": "object",
-        "required": [
-          "seq",
-          "op_id",
-          "status"
-        ],
-        "title": "DrDecisionResponse",
-        "description": "One operation's decision, as DR's `proposal-import.ts --decisions` reads it.\n\n`fields` is present only on an operation a reviewer edited before applying\nit: the triple that was applied. `resolution` is present only on a\nrelationship-type delete applied with the relationships using it moved or\ndeleted."
-      },
       "DrSpecDriftRequest": {
         "properties": {
           "spec_dir": {
@@ -16685,30 +16541,6 @@
         ],
         "title": "DrSpecDriftRequest",
         "description": "Where the DR spec is, and whether to store anything."
-      },
-      "DrTripleFields": {
-        "properties": {
-          "predicate": {
-            "type": "string",
-            "title": "Predicate"
-          },
-          "source_spec_node_id": {
-            "type": "string",
-            "title": "Source Spec Node Id"
-          },
-          "destination_spec_node_id": {
-            "type": "string",
-            "title": "Destination Spec Node Id"
-          }
-        },
-        "type": "object",
-        "required": [
-          "predicate",
-          "source_spec_node_id",
-          "destination_spec_node_id"
-        ],
-        "title": "DrTripleFields",
-        "description": "A DR relationship's triple in DR's vocabulary."
       },
       "DriftEntryResponse": {
         "properties": {

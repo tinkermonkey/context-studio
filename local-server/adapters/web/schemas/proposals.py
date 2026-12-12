@@ -1203,9 +1203,8 @@ class ChangeProposalResponse(BaseModel):
     )
     client_metadata: dict[str, Any] = Field(
         default_factory=dict,
-        description="What the proposing client keeps on the proposal for itself (e.g. a DR "
-        "reflection plan's predicate_retirements: [{from, to, note}]); Context Studio acts "
-        "on none of it",
+        description="What the proposing client keeps on the proposal for itself; Context "
+        "Studio acts on none of it",
     )
     origin: Optional[ProposalOriginResponse] = Field(
         default=None,
@@ -1441,47 +1440,6 @@ class ChangeProposalRevertConflictResponse(BaseModel):
     """409 body of withdrawing a proposal or reopening its operations."""
 
     detail: ChangeProposalRevertConflictDetail
-
-
-class DrTripleFields(BaseModel):
-    """A DR relationship's triple in DR's vocabulary."""
-
-    predicate: str
-    source_spec_node_id: str
-    destination_spec_node_id: str
-
-
-class DrDecisionResponse(BaseModel):
-    """
-    One operation's decision, as DR's `proposal-import.ts --decisions` reads it.
-
-    `fields` is present only on an operation a reviewer edited before applying
-    it: the triple that was applied. `resolution` is present only on a
-    relationship-type delete applied with the relationships using it moved or
-    deleted.
-    """
-
-    seq: int
-    op_id: str
-    status: OperationStatus
-    fields: Optional[DrTripleFields] = Field(
-        default=None, description="Only on an edited operation; absent (not null) otherwise"
-    )
-    resolution: Optional[InUseResolutionResponse] = Field(
-        default=None,
-        description="Only on a delete or retarget applied with a resolution: the strategy, the "
-        "replacement type and the relationships moved or deleted; absent (not null) otherwise",
-    )
-    reason: Optional[str] = None
-    result_entity_id: Optional[str] = None
-    decided_at: Optional[str] = Field(
-        default=None, description="When the operation was decided (ISO 8601); null if undecided"
-    )
-    decided_by: Optional[str] = Field(
-        default=None,
-        description="Who decided: user, policy, an agent source, or unknown (decided "
-        "before decisions were recorded); null if undecided",
-    )
 
 
 # ==================== Gold ====================

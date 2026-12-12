@@ -7,9 +7,8 @@ The DR spec is held as the `dr_spec` taxonomy (see
 definition per relationship schema, each keyed back to DR by an external
 reference (source "documentation_robotics"; a class's identifier is its spec
 node id, a property definition's the relationship id
-"{source}.{predicate}.{destination}"). The loader, the reflection-plan importer
-(`dr_reflection_plan.py`) and `DrRelationshipRules`, which ProposalService
-applies to changes of DR relationship types, share what is here.
+"{source}.{predicate}.{destination}"). The loader and `DrRelationshipRules`, which
+ProposalService applies to changes of DR relationship types, share what is here.
 """
 
 from __future__ import annotations
@@ -59,10 +58,6 @@ DR_CARDINALITY_FIELDS: Mapping[str, int | None] = MappingProxyType(DR_CARDINALIT
 # less what the definition itself holds, under this key of its DR reference's
 # metadata (the reference's identifier is the attribute's name).
 DR_ATTRIBUTE_SCHEMA = "schema"
-# A DR reflection plan's predicate retirements ([{from, to, note}]: retire
-# predicate `from` into `to`), kept under this key of its proposal's client
-# metadata and exported as `retire-predicate` records.
-PREDICATE_RETIREMENTS = "predicate_retirements"
 # The ArchiMate 3.2 core relationships DR's reflection offers after a type's own
 # predicates (`sortingQuestions()` in cli/scripts/spec-enrich/triage-reflect.ts).
 DR_GENERAL_PREDICATES = (
@@ -201,8 +196,7 @@ def assign_relationship_identifiers(
     Like `compress_relationship_identifiers`, plus: a form held by an entity
     outside this spec's own property definitions (a non-DR or stale property
     definition, a taxonomy, scheme or class) falls back to the hashed form.
-    The reflection-plan importer calls this on the spec a plan would produce,
-    so the identifiers it proposes are the ones a re-import computes.
+    The identifiers it returns are the ones a re-import of the spec computes.
 
     Args:
         records: Every relationship schema of the spec
@@ -345,14 +339,6 @@ class Triple:
     def default_description(self) -> str:
         """The description DR's relationship schemas give a triple unless curated."""
         return f"Defines relationship: {self.source} {self.predicate} {self.destination}"
-
-    def fields(self) -> dict[str, str]:
-        """The triple in DR's vocabulary, as DR's decisions file carries it."""
-        return {
-            "predicate": self.predicate,
-            "source_spec_node_id": self.source,
-            "destination_spec_node_id": self.destination,
-        }
 
 
 def dr_relationship_id(external_references: Iterable[Any] | None) -> str | None:

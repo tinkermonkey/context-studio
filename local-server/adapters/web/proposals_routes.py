@@ -1,6 +1,6 @@
 """
 FastAPI routes for change proposals: list, get, propose, apply, reject, reverse,
-the decisions export for DR reflection plans, the proposal document both ways
+the proposal document both ways
 (`context-studio-proposal`, see `domain.versioning.proposal_document`), and each
 taxonomy's gold (every recorded decision).
 
@@ -15,7 +15,6 @@ from typing import Any, Literal, Optional, Sequence
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, Response, status
 from fastapi.responses import JSONResponse, StreamingResponse
 
-from adapters.interchange.dr_decisions import decisions_for
 from adapters.mcp.links import EntityLinks
 from adapters.persistence.sqlite.transaction import TransactionAbortedError
 from adapters.serialization.views import proposal_links_many, proposal_response
@@ -44,7 +43,6 @@ from adapters.web.schemas.proposals import (
     ChangeProposalRevertConflictResponse,
     ChangeProposalValidationErrorResponse,
     ChangeProposalWithdrawRequest,
-    DrDecisionResponse,
     GoldDecisionResponse,
     ProposedOperationRequest,
     ReviewAnnotationRequest,
@@ -269,46 +267,6 @@ async def get_proposal(
         )
     except Exception as exc:
         raise _http_error(exc) from exc
-
-
-@router.get(
-    "/proposals/{proposal_id}/decisions",
-    response_model=None,
-    responses={
-        200: {
-            "model": list[DrDecisionResponse],
-            "description": "The decisions, one per operation in seq order",
-        },
-        **_NOT_FOUND,
-        409: {
-            "description": (
-                "The proposal was reverted, so none of its decisions stand, or an edited "
-                "operation's applied fields carry no DR relationship id"
-            )
-        },
-    },
-)
-async def get_proposal_decisions(
-    proposal_id: str,
-    service: ProposalService = Depends(get_proposal_service),
-) -> JSONResponse:
-    """
-    The decisions on a DR reflection-plan proposal, for DR's
-    `proposal-import.ts --decisions`: the same JSON as
-    `scripts/export_dr_decisions.py` writes, joined to DR's plan by seq.
-    """
-
-    def run() -> list[dict]:
-        proposal = service.get(proposal_id)
-        return decisions_for(proposal, service.decisions_of(proposal.id))
-
-    try:
-        decisions = await run_sync_in_executor(run)
-    except ValueError as exc:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
-    except Exception as exc:
-        raise _http_error(exc) from exc
-    return JSONResponse(content=decisions)
 
 
 @router.get(
