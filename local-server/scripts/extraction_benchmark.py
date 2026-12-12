@@ -1,12 +1,13 @@
 """
 The individual-extraction benchmark: hand-made extractions of prose documents
-against the Documentation Robotics schema, and how a pipeline run compares.
+against a schema, and how a pipeline run compares. Each gold file names the taxonomy it
+was made against; --taxonomy and --reference-source override that.
 
 The gold extractions live in tests/integration/fixtures/pipelines/extraction_benchmark/
 (see its README). This script works against a running Context Studio server:
 
     validate   Check every gold file against its source and the schema snapshot (no server).
-    load       Put a gold extraction into the workspace as a dataset of the DR taxonomy:
+    load       Put a gold extraction into the workspace as a dataset of the gold's taxonomy:
                the source document, then one proposal of individual and relationship
                creates, each with its passages, applied.
     check      Load a gold extraction for a person to check: one unapplied proposal of
@@ -72,8 +73,6 @@ from tests.integration.pipelines._harness.benchmark import (
 )
 
 DEFAULT_BASE_URL = "http://127.0.0.1:8000"
-# The external reference that names a class's DR type (a bundle import adds one of its own)
-DR_REFERENCE_SOURCE = "documentation_robotics"
 REPORTS_DIR = Path(__file__).resolve().parents[1] / "experiments" / "reports"
 FINISHED = {"completed", "failed", "cancelled"}
 POLL_SECONDS = 5
@@ -156,10 +155,18 @@ def _items(payload: Any) -> list[dict[str, Any]]:
     return payload["items"] if isinstance(payload, dict) else payload
 
 
-class Schema:
-    """The workspace's DR taxonomy: ids for the classes and relationship types gold uses."""
+def class_reference(cls: dict[str, Any], source: str | None) -> str:
+    """The reference gold names a class by: the one from `source`, else its first."""
+    references = cls.get("external_references") or []
+    named = [r for r in references if r.get("source") == source]
+    return (named or references)[0]["identifier"] if references else cls["identifier"]
 
-    def __init__(self, api: Api, identifier: str) -> None:
+
+class Schema:
+    """The workspace's taxonomy: ids for the classes and relationship types gold uses."""
+
+    def __init__(self, api: Api, identifier: str, reference_source: str | None = None) -> None:
+        self.reference_source = reference_source
         taxonomy = next(
             (t for t in _items(api.get("/api/taxonomies")) if t["identifier"] == identifier), None
         )
@@ -188,12 +195,8 @@ class Schema:
                 self.property_id[triple] = prop["id"]
                 self.property_triple[prop["id"]] = triple
 
-    @staticmethod
-    def _ref(cls: dict[str, Any]) -> str:
-        """The class's DR reference: its documentation_robotics one, else its first."""
-        references = cls.get("external_references") or []
-        dr = [r for r in references if r.get("source") == DR_REFERENCE_SOURCE]
-        return (dr or references)[0]["identifier"] if references else cls["identifier"]
+    def _ref(self, cls: dict[str, Any]) -> str:
+        return class_reference(cls, self.reference_source)
 
 
 def _documents(selected: list[str] | None) -> list[str]:
@@ -206,6 +209,18 @@ def _documents(selected: list[str] | None) -> list[str]:
 
 def _gold_json(document_id: str) -> dict[str, Any]:
     return json.loads((BENCHMARK_DIR / document_id / "gold.json").read_text(encoding="utf-8"))
+
+
+def _gold_taxonomy(taxonomy: str | None, reference_source: str | None) -> tuple[str, str | None]:
+    """The taxonomy and reference source to use: as given, else the ones the gold files name."""
+    named = {
+        (g["taxonomy"]["identifier"], g["taxonomy"].get("reference_source"))
+        for g in (_gold_json(d) for d in benchmark_documents())
+    }
+    if len(named) != 1:
+        raise SystemExit(f"The gold files name different taxonomies: {sorted(named, key=str)}")
+    ((gold_taxonomy, gold_source),) = named
+    return taxonomy or gold_taxonomy, reference_source or gold_source
 
 
 # ---------------------------------------------------------------- validate
@@ -323,7 +338,7 @@ def load_document(api: Api, schema: Schema, document_id: str, replace: bool) -> 
     gold_version = gold["taxonomy"].get("spec_version")
     if gold_version != schema.spec_version:
         print(
-            f"  note: gold was made against DR spec {gold_version}; "
+            f"  note: gold was made against spec {gold_version}; "
             f"the workspace has {schema.spec_version}"
         )
     missing = sorted({i["class"] for i in gold["individuals"]} - set(schema.class_id))
@@ -386,7 +401,7 @@ def load_document(api: Api, schema: Schema, document_id: str, replace: bool) -> 
 
 def cmd_load(args: argparse.Namespace) -> int:
     api = Api(args.base_url)
-    schema = Schema(api, args.taxonomy)
+    schema = Schema(api, args.taxonomy, args.reference_source)
     for document_id in _documents(args.document):
         problems = validate_gold(document_id)
         if problems:
@@ -1225,7 +1240,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     if validate_gold(document_id):
         raise SystemExit(f"{document_id}: gold file has problems; run validate")
     api = Api(args.base_url)
-    schema = Schema(api, args.taxonomy)
+    schema = Schema(api, args.taxonomy, args.reference_source)
     if args.spurious:
         proposal = check_candidates(api, schema, document_id, args.min_runs)
         what = "spurious candidates proposal"
@@ -1301,7 +1316,7 @@ def cmd_write_gold(args: argparse.Namespace) -> int:
     document_id = _documents([args.document])[0]
     api = Api(args.base_url)
     proposal = api.get(f"/api/proposals/{args.proposal}")
-    schema = Schema(api, args.taxonomy)
+    schema = Schema(api, args.taxonomy, args.reference_source)
     problem = gold_check_problem(proposal, document_id, schema.taxonomy_id)
     if problem is not None:
         raise SystemExit(problem)
@@ -1476,7 +1491,7 @@ def print_summary(result: BenchmarkScore) -> None:
 
 def cmd_score(args: argparse.Namespace) -> int:
     api = Api(args.base_url)
-    schema = Schema(api, args.taxonomy)
+    schema = Schema(api, args.taxonomy, args.reference_source)
     proposal = api.get(f"/api/proposals/{args.proposal}")
     individuals, relationships = predictions_from_proposal(proposal, schema, api)
     result = score(load_gold(args.document), individuals, relationships)
@@ -1496,7 +1511,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             "pass --spend to go ahead"
         )
     api = Api(args.base_url)
-    schema = Schema(api, args.taxonomy)
+    schema = Schema(api, args.taxonomy, args.reference_source)
     gold = _gold_json(args.document)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     identifier = f"bench-run-{args.document.replace('_', '-')}-{stamp}"[:64]
@@ -1557,7 +1572,13 @@ def main() -> int:
     def common(sub: argparse.ArgumentParser, server: bool = True) -> None:
         if server:
             sub.add_argument("--base-url", default=DEFAULT_BASE_URL)
-            sub.add_argument("--taxonomy", default="dr_spec", help="Identifier of the DR taxonomy")
+            sub.add_argument(
+                "--taxonomy", help="Identifier of the taxonomy (default: the gold files' own)"
+            )
+            sub.add_argument(
+                "--reference-source",
+                help="The external reference source gold names classes by (default: the gold files' own)",
+            )
 
     validate = commands.add_parser("validate", help="Check the gold files")
     validate.add_argument(
@@ -1640,6 +1661,8 @@ def main() -> int:
     run.set_defaults(func=cmd_run)
 
     args = parser.parse_args()
+    if hasattr(args, "taxonomy"):
+        args.taxonomy, args.reference_source = _gold_taxonomy(args.taxonomy, args.reference_source)
     try:
         return args.func(args)
     except ApiError as exc:

@@ -163,7 +163,7 @@ class DatasetResponse(BaseModel):
     yields_to_schema: bool = Field(
         default=False,
         description="Schema operations never block on its data, which follows them instead "
-        "(set by the DR model loader; no UI toggle)",
+        "(no UI toggle)",
     )
     individual_count: int = Field(default=0, description="Individuals in the dataset")
     relationship_count: int = Field(
@@ -257,8 +257,7 @@ class TaxonomyResponse(BaseModel):
     color: Optional[str] = Field(default=None, description="Optional hex color '#rrggbb'")
     external_references: list[ExternalReferenceResponse] = Field(
         default_factory=list,
-        description="References to the source it was imported from (dr_spec: the DR spec, "
-        "whose metadata holds the predicate catalog)",
+        description="References to the source it was imported from",
     )
     created_at: Optional[datetime] = Field(default=None, description="Creation timestamp")
     last_modified: Optional[datetime] = Field(

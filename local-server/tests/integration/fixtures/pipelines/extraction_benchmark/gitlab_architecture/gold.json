@@ -17,6 +17,7 @@
  },
  "taxonomy": {
   "identifier": "dr_spec",
+  "reference_source": "documentation_robotics",
   "spec_version": "0.11.0",
   "source_commit": "a06f0564a1a32dda9837e6b8053b619bc98ea22b"
  },

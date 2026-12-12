@@ -194,7 +194,7 @@ application.applicationprocess.claim-triage-pipeline:
   type: applicationprocess
   layer_id: application
   name: Claim Triage Pipeline
-  description: Triages a taxonomy's claims with decision-model questions and saves each claim's answers. The categories it triages into come from the run's configuration; the default configuration carries a neutral category set (DEFAULT_CATEGORIES). scripts/bench_triage.py takes --categories, and uses DR's vocabulary (tests/integration/fixtures/dr_triage/categories.json) for the dr_spec taxonomy.
+  description: "Triages a taxonomy's claims with decision-model questions and saves each claim's answers. The categories it triages into come from the run's configuration; the default configuration carries a neutral category set (DEFAULT_CATEGORIES). scripts/bench_triage.py requires --taxonomy and takes --categories (default: the neutral set); the committed bench gold's categories are in tests/integration/fixtures/dr_triage/categories.json."
   source_reference:
     provenance: extracted
     locations:
