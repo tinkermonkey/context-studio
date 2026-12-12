@@ -1,5 +1,4 @@
 import { describe, it, expect } from "vitest";
-import { ApiError } from "@/api/client/interceptors";
 import {
   createChangeProposal,
   createProposedOperation,
@@ -7,20 +6,19 @@ import {
 import {
   atOrAboveThreshold,
   blockersOf,
-  checkDrTriple,
-  decisionPreview,
+  checkTriple,
   decisionProgress,
   decisionState,
   filterOperations,
-  drEditFields,
   predicateCatalog,
   predicateDescriptions,
-  drSpecOf,
-  drTriplesOf,
+  tripleCatalogOf,
+  tripleEditFields,
+  triplesOf,
   hasProbabilities,
   hasTripleErrors,
   isBelowThreshold,
-  isDrEditable,
+  isTripleEditable,
   nextSelection,
   outcomeRows,
   replacementLabel,
@@ -32,7 +30,7 @@ import {
   staleCause,
   staleCauseText,
   takesDecisions,
-  type DrTriple,
+  type Triple,
 } from "../decisionModel";
 
 const op = createProposedOperation;
@@ -175,21 +173,15 @@ describe("staleCause", () => {
   });
 });
 
-// ==================== DR triple edits ====================
+// ==================== Triple edits ====================
 
-const dr = (identifier: string) => [{ source: "documentation_robotics", identifier }];
-const spec = drSpecOf(
+const catalog = tripleCatalogOf(
   [
-    { id: "c-role", external_references: dr("business.businessrole") },
-    { id: "c-process", external_references: dr("business.businessprocess") },
-    { id: "c-event", external_references: dr("business.businessevent") },
-    { id: "c-other", external_references: [] },
+    { id: "c-role", identifier: "customer" },
+    { id: "c-process", identifier: "order" },
+    { id: "c-event", identifier: "shipment" },
   ],
-  predicateCatalog([
-    { identifier: "performs" },
-    { identifier: "triggers" },
-    { identifier: "assigned-to" },
-  ]),
+  predicateCatalog([{ identifier: "places" }, { identifier: "triggers" }, { identifier: "owns" }]),
 );
 
 const update = op({
@@ -197,22 +189,22 @@ const update = op({
   seq: 1,
   op: "update",
   kind: "property",
-  target_id: "p-assigned",
-  fields: { canonical_predicate: "performs" },
-  base: { canonical_predicate: "assigned-to" },
+  target_id: "p-owns",
+  fields: { canonical_predicate: "places" },
+  base: { canonical_predicate: "owns" },
 });
 const current = {
-  canonical_predicate: "assigned-to",
+  canonical_predicate: "owns",
   domain_class_id: "c-role",
   range_class_id: "c-process",
 };
 
-describe("drSpecOf and the predicate catalog", () => {
-  it("maps spec node ids to class ids and reads the catalog", () => {
-    expect(spec.classIdByNode.get("business.businessrole")).toBe("c-role");
-    expect(spec.nodeByClassId.get("c-event")).toBe("business.businessevent");
-    expect(spec.classIdByNode.size).toBe(3);
-    expect([...(spec.predicates ?? [])].sort()).toEqual(["assigned-to", "performs", "triggers"]);
+describe("tripleCatalogOf and the predicate catalog", () => {
+  it("maps class identifiers to class ids and reads the catalog", () => {
+    expect(catalog.classIdByIdentifier.get("customer")).toBe("c-role");
+    expect(catalog.identifierByClassId.get("c-event")).toBe("shipment");
+    expect(catalog.classIdByIdentifier.size).toBe(3);
+    expect([...(catalog.predicates ?? [])].sort()).toEqual(["owns", "places", "triggers"]);
   });
 
   it("has no catalog until the predicates load, or when the taxonomy has none", () => {
@@ -220,53 +212,47 @@ describe("drSpecOf and the predicate catalog", () => {
     expect(predicateCatalog([])).toBeUndefined();
   });
 
-  it("gives an update's current and proposed triples by spec node", () => {
-    expect(drTriplesOf(update, spec, current)).toEqual({
-      current: {
-        source: "business.businessrole",
-        predicate: "assigned-to",
-        destination: "business.businessprocess",
-      },
-      proposed: {
-        source: "business.businessrole",
-        predicate: "performs",
-        destination: "business.businessprocess",
-      },
+  it("gives an update's current and proposed triples by class identifier", () => {
+    expect(triplesOf(update, catalog, current)).toEqual({
+      current: { source: "customer", predicate: "owns", destination: "order" },
+      proposed: { source: "customer", predicate: "places", destination: "order" },
     });
   });
 
-  it("edits only property updates and deletes on dr_spec", () => {
-    expect(isDrEditable(update, "dr_spec")).toBe(true);
-    expect(isDrEditable(op({ ...update, op: "delete" }), "dr_spec")).toBe(true);
-    expect(isDrEditable(update, "house")).toBe(false);
-    expect(isDrEditable(op({ ...update, op: "create", target_id: null }), "dr_spec")).toBe(false);
-    expect(isDrEditable(op({ kind: "class" }), "dr_spec")).toBe(false);
+  it("edits only property updates and deletes, in any taxonomy", () => {
+    expect(isTripleEditable(update)).toBe(true);
+    expect(isTripleEditable(op({ ...update, op: "delete" }))).toBe(true);
+    expect(isTripleEditable(op({ ...update, op: "create", target_id: null }))).toBe(false);
+    expect(isTripleEditable(op({ kind: "class" }))).toBe(false);
   });
 });
 
-describe("checkDrTriple", () => {
-  const triple = (source: string, predicate: string, destination: string): DrTriple => ({
+describe("checkTriple", () => {
+  const triple = (source: string, predicate: string, destination: string): Triple => ({
     source,
     predicate,
     destination,
   });
-  const check = (t: DrTriple, extra: Partial<Parameters<typeof checkDrTriple>[2]> = {}) =>
-    checkDrTriple(t, spec, { operation: update, others: [update], ...extra });
+  const check = (t: Triple, extra: Partial<Parameters<typeof checkTriple>[3]> = {}) =>
+    checkTriple(t, catalog, "shop", { operation: update, others: [update], ...extra });
 
-  it("accepts a triple of dr_spec classes and a catalog predicate", () => {
-    const errors = check(triple("business.businessevent", "triggers", "business.businessprocess"));
+  it("accepts a triple of the taxonomy's classes and a catalog predicate", () => {
+    const errors = check(triple("shipment", "triggers", "order"));
     expect(hasTripleErrors(errors)).toBe(false);
   });
 
-  it("names an unknown class, an unknown predicate and empty parts", () => {
-    expect(check(triple("business.typo", "triggers", "business.businessrole"))).toEqual({
-      source: "No class business.typo in dr_spec",
+  it("names an unknown class (in its taxonomy), an unknown predicate and empty parts", () => {
+    expect(check(triple("typo", "triggers", "customer"))).toEqual({
+      source: "No class typo in shop",
       destination: undefined,
       predicate: undefined,
     });
-    expect(
-      check(triple("business.businessrole", "befriends", "business.businessrole")).predicate,
-    ).toBe("befriends is not in the predicate catalog");
+    expect(check(triple("customer", "befriends", "customer")).predicate).toBe(
+      "befriends is not in the predicate catalog",
+    );
+    expect(check(triple("customer", "has space", "customer")).predicate).toBe(
+      "has space is not a predicate verb",
+    );
     expect(check(triple("", "", "")).source).toBe("Required");
     expect(check(triple("", "", "")).predicate).toBe("Required");
   });
@@ -275,25 +261,23 @@ describe("checkDrTriple", () => {
     const existing = [
       {
         id: "p-other",
-        identifier: "businessevent_triggers_businessprocess",
+        identifier: "shipment_triggers_order",
         canonical_predicate: "triggers",
         domain_class_id: "c-event",
         range_class_id: "c-process",
       },
     ];
-    const errors = check(triple("business.businessevent", "triggers", "business.businessprocess"), {
-      existing,
-    });
+    const errors = check(triple("shipment", "triggers", "order"), { existing });
     expect(errors.triple).toMatch(
-      /^business\.businessevent\.triggers\.business\.businessprocess already exists as businessevent_triggers_businessprocess/,
+      /^shipment triggers order already exists as shipment_triggers_order/,
     );
     // The target itself may keep its own triple.
-    const own = check(triple("business.businessrole", "assigned-to", "business.businessprocess"), {
+    const own = check(triple("customer", "owns", "order"), {
       existing: [
         {
           ...existing[0],
-          id: "p-assigned",
-          canonical_predicate: "assigned-to",
+          id: "p-owns",
+          canonical_predicate: "owns",
           domain_class_id: "c-role",
         },
       ],
@@ -308,79 +292,53 @@ describe("checkDrTriple", () => {
       op: "create",
       kind: "property",
       fields: {
-        external_references: dr("business.businessevent.triggers.business.businessrole"),
+        canonical_predicate: "triggers",
+        domain_class_id: "c-event",
+        range_class_id: "c-role",
       },
     });
-    const errors = check(triple("business.businessevent", "triggers", "business.businessrole"), {
+    const errors = check(triple("shipment", "triggers", "customer"), {
       others: [update, other],
     });
-    expect(errors.triple).toBe(
-      "seq 4 also produces business.businessevent.triggers.business.businessrole.",
-    );
+    expect(errors.triple).toBe("seq 4 also produces shipment triggers customer.");
   });
 
   it("refuses an update edited back to the current triple, but not to the proposed one", () => {
-    const now = triple("business.businessrole", "assigned-to", "business.businessprocess");
-    const proposed = triple("business.businessrole", "performs", "business.businessprocess");
+    const now = triple("customer", "owns", "order");
+    const proposed = triple("customer", "places", "order");
     expect(check(now, { current: now, proposed }).triple).toBe(
-      "business.businessrole.assigned-to.business.businessprocess is the current triple. To keep it, reject the update.",
+      "customer owns order is the current triple. To keep it, reject the update.",
     );
     // An update that leaves the triple alone proposes the current triple itself.
     expect(check(now, { current: now, proposed: now }).triple).toBeUndefined();
   });
 
   it("refuses every edit without a predicate catalog", () => {
-    const noCatalog = { ...spec, predicates: undefined };
-    const errors = checkDrTriple(
-      triple("business.businessevent", "triggers", "business.businessprocess"),
-      noCatalog,
-      { operation: update, others: [update] },
-    );
-    expect(errors.catalog).toMatch(/imported without its predicate catalog/);
+    const noCatalog = { ...catalog, predicates: undefined };
+    const errors = checkTriple(triple("shipment", "triggers", "order"), noCatalog, "shop", {
+      operation: update,
+      others: [update],
+    });
+    expect(errors.catalog).toMatch(/no predicate catalog/);
     expect(hasTripleErrors(errors)).toBe(true);
   });
 
   it("refuses a delete's replacement that is the current triple", () => {
     const remove = op({ ...update, op: "delete", fields: {} });
-    const now = triple("business.businessrole", "assigned-to", "business.businessprocess");
+    const now = triple("customer", "owns", "order");
     expect(check(now, { operation: remove, current: now }).triple).toMatch(
       /is the current triple\. To keep it, reject the delete\./,
     );
   });
 });
 
-describe("the edits payload and the decision preview", () => {
-  const edited: DrTriple = {
-    source: "business.businessevent",
-    predicate: "triggers",
-    destination: "business.businessprocess",
-  };
-
+describe("the edits payload", () => {
   it("sends the triple as Context Studio fields", () => {
-    expect(drEditFields(edited, spec)).toEqual({
+    const edited: Triple = { source: "shipment", predicate: "triggers", destination: "order" };
+    expect(tripleEditFields(edited, catalog)).toEqual({
       canonical_predicate: "triggers",
       domain_class_id: "c-event",
       range_class_id: "c-process",
-    });
-  });
-
-  it("previews DR's decision line, with fields only on an edit", () => {
-    expect(decisionPreview(update, edited)).toEqual({
-      seq: 1,
-      op_id: "op-u",
-      status: "applied",
-      fields: {
-        predicate: "triggers",
-        source_spec_node_id: "business.businessevent",
-        destination_spec_node_id: "business.businessprocess",
-      },
-      reason: null,
-    });
-    expect(decisionPreview(update)).toEqual({
-      seq: 1,
-      op_id: "op-u",
-      status: "applied",
-      reason: null,
     });
   });
 });

@@ -101,7 +101,7 @@ export const openProposal = createChangeProposal({
   title: "DR reflection plan: application layer",
   rationale: "Relationship schemas the triage wants changed.",
   source: "pipeline",
-  source_detail: "documentation_robotics proposal-export.ts",
+  source_detail: "catalog_source proposal-export.ts",
   created_at: new Date(Date.now() - 6 * 24 * 3600 * 1000).toISOString(),
   status: "open",
   operations: [renameOperation, deleteOperation, createOperation, classOperation],

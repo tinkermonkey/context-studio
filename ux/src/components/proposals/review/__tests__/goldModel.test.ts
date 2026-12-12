@@ -106,8 +106,8 @@ describe("gold checks", () => {
       id: "c-1",
       identifier: "product_feature",
       external_references: [
+        { source: "catalog", identifier: "product.feature" },
         { source: "wikidata", identifier: "Q1" },
-        { source: "documentation_robotics", identifier: "product.feature" },
       ],
     });
     const other = createClass({

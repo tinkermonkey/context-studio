@@ -17886,12 +17886,6 @@
   layer: ux
   targetLayer: api
   category: structural
-- source: ux.dataconfig.use-export-proposal-decisions
-  target: api.response.dr-decision-response
-  predicate: maps-to
-  layer: ux
-  targetLayer: api
-  category: structural
 - source: ux.dataconfig.use-extract-source
   target: api.requestbody.source-extract-request
   predicate: maps-to
@@ -20732,11 +20726,6 @@
   category: structural
 - source: ux.view.proposal-detail-view
   target: ux.dataconfig.use-datasets
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.view.proposal-detail-view
-  target: ux.dataconfig.use-export-proposal-decisions
   predicate: binds-to
   layer: ux
   category: structural

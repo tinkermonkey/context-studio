@@ -81,7 +81,7 @@ const feature = createClass({
   identifier: "product.feature",
   title: "Feature",
   description: "A unit of product functionality a persona can perceive.",
-  external_references: [{ source: "documentation_robotics", identifier: "product.feature" }],
+  external_references: [{ source: "catalog_source", identifier: "product.feature" }],
 });
 const capability = createClass({
   id: "cls-capability",
@@ -106,7 +106,7 @@ const stakeholder = createClass({
   identifier: "motivation.stakeholder",
   title: "Stakeholder",
   description: STAKEHOLDER_DEFINITION,
-  external_references: [{ source: "documentation_robotics", identifier: "motivation.stakeholder" }],
+  external_references: [{ source: "catalog_source", identifier: "motivation.stakeholder" }],
 });
 const goal = createClass({
   id: "cls-goal",
@@ -115,7 +115,7 @@ const goal = createClass({
   identifier: "motivation_goal",
   title: "Goal",
   description: "A high-level statement of intent.",
-  external_references: [{ source: "documentation_robotics", identifier: "motivation.goal" }],
+  external_references: [{ source: "catalog_source", identifier: "motivation.goal" }],
 });
 const classes = [feature, capability, derivedClass, stakeholder, goal];
 const dataset = createDataset({
@@ -849,7 +849,7 @@ describe("the review page", () => {
             mapping_identifier: "c4",
             mapping_title: "DR spec as C4",
             owner_taxonomy_id: "tax-2",
-            owner_taxonomy_title: "DR spec",
+            owner_taxonomy_title: "Shop spec",
             rule_id: "rule-1",
             rule_kind: "element",
             rule_position: 1,
@@ -870,10 +870,10 @@ describe("the review page", () => {
     const callout = await screen.findByTestId("review-mapping-in-use-callout");
     expect(callout).toHaveTextContent("applying it fails until they are fixed");
     const fixes = screen.getByTestId("review-blocked-fixes");
-    expect(fixes).toHaveTextContent("element rule #2 of mapping c4 (target_class), on DR spec");
+    expect(fixes).toHaveTextContent("element rule #2 of mapping c4 (target_class), on Shop spec");
     // A rule of another taxonomy: only a note, its fix is proposed there (#1866)
     expect(screen.getByTestId("review-blocked-fix-0-elsewhere")).toHaveTextContent(
-      "This rule belongs to DR spec",
+      "This rule belongs to Shop spec",
     );
     expect(screen.queryByTestId("review-blocked-fix-0-remove")).not.toBeInTheDocument();
   });
@@ -1806,7 +1806,7 @@ describe("gold mode", () => {
       taxonomy_id: "tax-1",
       identifier: "motivation_driver",
       title: "Driver",
-      external_references: [{ source: "documentation_robotics", identifier: "motivation.driver" }],
+      external_references: [{ source: "catalog_source", identifier: "motivation.driver" }],
     });
     const all = [...classes, driver];
     server.use(

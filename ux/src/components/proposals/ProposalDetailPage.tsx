@@ -33,7 +33,6 @@ import { reversalChips } from "./reversalModel";
 import {
   DEFAULT_THRESHOLD,
   decidedByLabel,
-  DR_TAXONOMY_IDENTIFIER,
   atOrAboveThreshold,
   decisionHeadline,
   decisionProgress,
@@ -168,7 +167,7 @@ interface ProposalDetailPageProps {
  * selected operation in the inspector. Until it is reverted, the reviewer
  * decides here: one at a time in the inspector or by key (A, X, J / K), or in
  * bulk (Select ▾ and the bulk bar; a gold check marks checked rows correct one
- * by one instead); edit a DR triple before accepting it; and revert what the
+ * by one instead); edit a triple before accepting it; and revert what the
  * proposal applied. The three review columns can cover the window (focus, F / Esc).
  */
 export function ProposalDetailPage({
@@ -684,7 +683,6 @@ export function ProposalDetailPage({
   }
 
   const taxonomyLabel = taxonomy?.identifier ?? proposal.taxonomy_id;
-  const isDr = taxonomy?.identifier === DR_TAXONOMY_IDENTIFIER;
   const proposedBy = proposal.source_detail ? ` by ${proposal.source_detail}` : "";
   const subtitle = `Proposed ${formatAgo(proposal.created_at)}${proposedBy}.`;
   const emptyMessage =
@@ -759,7 +757,7 @@ export function ProposalDetailPage({
       ...base,
     };
   };
-  // A DR relationship type's decision: its picks, triple and in-use resolution.
+  // A relationship type's decision: its picks, triple and in-use resolution.
   const typeOf = (operation: ProposedOperation) => {
     if (operation.kind !== "property") return undefined;
     const picks = picksByOperation[operation.id] ?? {};
@@ -961,17 +959,6 @@ export function ProposalDetailPage({
           )}
           {deciding && (
             <span className="proposal-summary__actions" data-testid="proposal-actions">
-              {isDr && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  disabled={actions.exporting}
-                  onClick={actions.downloadDecisions}
-                  data-testid="proposal-export-decisions"
-                >
-                  <Icon name="download" size={13} /> Export decisions
-                </Button>
-              )}
               <RevertControl
                 proposal={proposal}
                 busy={actions.busy}

@@ -25,7 +25,7 @@ const PROPERTY_FIELD_LABELS: Record<string, string> = {
   canonical_predicate: "predicate",
   domain_class_id: "source",
   range_class_id: "destination",
-  // A DR relationship type's x-dr-evidence lines, not the proposal's evidence.
+  // A relationship type's evidence lines, not the proposal's evidence.
   evidence: "spec evidence",
 };
 

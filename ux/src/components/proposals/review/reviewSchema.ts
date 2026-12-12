@@ -15,7 +15,7 @@ export interface ReviewSchema {
   /** The classes and relationship types are still loading. */
   loading: boolean;
   classOf: (classId: string | null | undefined) => ClassResponse | undefined;
-  /** A class as the reviewer reads it (its DR reference), "…" while loading, else its id. */
+  /** A class as the reviewer reads it (its external reference), "…" while loading, else its id. */
   classLabel: (classId: string | null | undefined) => string;
   /** The layer (concept scheme) a class is in. */
   layerOf: (classId: string | null | undefined) => string | undefined;
