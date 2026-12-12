@@ -15,11 +15,13 @@ from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from domain.interchange.claims_file import ClaimsFileError, import_claims_file, read_claims_file
 from domain.versioning.claims import ClaimFilter, ClaimService, Validity
-from scripts.dr_ontology_loader import import_dr_ontology
 from scripts.import_claims import read_jsonl, report
-from scripts.import_dr_model import build_import_service
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
-from tests.integration.pipelines._harness.dr_spec import GOLDEN_DR_SPEC_VERSION, dr_spec_dir
+from tests.integration.pipelines._harness.dr_spec import (
+    GOLDEN_DR_SPEC_VERSION,
+    dr_spec_bundle,
+    import_dr_spec_bundle,
+)
 
 CLAIMS_FILE = (
     Path(__file__).resolve().parents[1]
@@ -38,10 +40,8 @@ def workspace(tmp_path_factory):
     Base.metadata.create_all(engine)
     session_factory = create_session_factory(engine)
     repo = SQLiteOntologyRepository(session_factory)
-    import_dr_ontology(
-        build_import_service(session_factory, FakeEmbeddingService()),
-        repo,
-        dr_spec_dir(GOLDEN_DR_SPEC_VERSION),
+    import_dr_spec_bundle(
+        session_factory, FakeEmbeddingService(), dr_spec_bundle(GOLDEN_DR_SPEC_VERSION)
     )
     service = ClaimService(SQLiteClaimRepository(session_factory), repo)
     claims_file = read_claims_file(read_jsonl(CLAIMS_FILE))

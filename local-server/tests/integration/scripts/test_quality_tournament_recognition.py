@@ -31,7 +31,7 @@ from tests.integration.pipelines._harness.episode_runner import (
     EpisodeSetupError,
 )
 from tests.integration.pipelines._harness.metrics import RecognitionMetrics
-from tests.integration.pipelines.conftest import _find_dr_spec_dir
+from tests.integration.pipelines.conftest import _find_dr_spec_bundle
 
 
 def _fake_reports() -> dict[str, RecognitionMetrics]:
@@ -111,7 +111,7 @@ class TestBuildRecognitionReports:
     async def test_returns_empty_when_dr_spec_unavailable(self, monkeypatch):
         import tests.integration.pipelines.conftest as conftest
 
-        monkeypatch.setattr(conftest, "_find_dr_spec_dir", lambda: None)
+        monkeypatch.setattr(conftest, "_find_dr_spec_bundle", lambda: None)
         reports = await _build_recognition_reports(embedding=None)
         assert reports == {}
 
@@ -127,7 +127,7 @@ class TestBuildRecognitionReports:
         import scripts.quality_tournament as quality_tournament
         import tests.integration.pipelines.conftest as conftest
 
-        monkeypatch.setattr(conftest, "_find_dr_spec_dir", lambda: tmp_path)
+        monkeypatch.setattr(conftest, "_find_dr_spec_bundle", lambda: {})
         cassettes_root = tmp_path / "episodes"
         for episode in RECOGNITION_EPISODES:
             (cassettes_root / episode / "cassettes").mkdir(parents=True)
@@ -174,7 +174,7 @@ class TestBuildRecognitionReports:
         import scripts.quality_tournament as quality_tournament
         import tests.integration.pipelines.conftest as conftest
 
-        monkeypatch.setattr(conftest, "_find_dr_spec_dir", lambda: tmp_path)
+        monkeypatch.setattr(conftest, "_find_dr_spec_bundle", lambda: {})
         cassettes_root = tmp_path / "episodes"
         for episode in RECOGNITION_EPISODES:
             (cassettes_root / episode / "cassettes").mkdir(parents=True)
@@ -203,7 +203,7 @@ class TestBuildRecognitionReports:
         import scripts.quality_tournament as quality_tournament
         import tests.integration.pipelines.conftest as conftest
 
-        monkeypatch.setattr(conftest, "_find_dr_spec_dir", lambda: tmp_path)
+        monkeypatch.setattr(conftest, "_find_dr_spec_bundle", lambda: {})
         cassettes_root = tmp_path / "episodes"
         for episode in RECOGNITION_EPISODES:
             (cassettes_root / episode / "cassettes").mkdir(parents=True)
@@ -251,7 +251,7 @@ class TestBuildRecognitionReports:
 
     @pytest.mark.asyncio
     async def test_runs_every_recognition_episode_against_real_pipeline(self):
-        if _find_dr_spec_dir() is None:
+        if _find_dr_spec_bundle() is None:
             pytest.skip("DR spec checkout not available")
         os.environ.setdefault("HF_HUB_OFFLINE", "1")
         os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")

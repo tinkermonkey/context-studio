@@ -69,7 +69,6 @@ from adapters.persistence.sqlite.schema_vector_index import SqliteSchemaVectorIn
 from adapters.sources.readers import MarkdownReader
 from domain.extraction.services import ExtractionService
 from domain.ontology.ports import EmbeddingService, OntologyRepository
-from domain.ontology.services import OntologyService
 from domain.pipelines.entities import PipelineType
 from domain.pipelines.exceptions import (
     ConfigurationDisabledError,
@@ -90,7 +89,6 @@ from domain.pipelines.registry import (
 )
 from domain.pipelines.selection import PipelineResolver, PipelineSelection
 from domain.versioning.proposals import OperationKind
-from scripts.dr_ontology_loader import DR_TAXONOMY_IDENTIFIER, import_dr_ontology
 from tests.fakes.fake_nlp_processor import FakeNLPProcessor
 from tests.fakes.fake_reference_source import FakeReferenceSource
 from tests.integration.pipelines._harness.benchmark import (
@@ -111,7 +109,11 @@ from tests.integration.pipelines._harness.cassettes import (
     CassetteLLMProvider,
     RecordingLLMProvider,
 )
-from tests.integration.pipelines._harness.dr_spec import dr_spec_dir
+from tests.integration.pipelines._harness.dr_spec import (
+    DR_SPEC_TAXONOMY_IDENTIFIER,
+    dr_spec_bundle,
+    import_dr_spec_bundle,
+)
 
 # The DR spec version the gold extractions were made against.
 BENCHMARK_DR_SPEC_VERSION = "0.11.0"
@@ -318,8 +320,9 @@ class BenchmarkOntology:
 @cache
 def benchmark_ontology(embedding_model: str | None = EMBEDDING_MODEL) -> BenchmarkOntology:
     """
-    Build the pinned DR ontology once per process (about a minute) for each
-    embedding model asked for.
+    Build the DR ontology the gold extractions were made against (its spec
+    version's bundle) once per process (about a minute) for each embedding model
+    asked for.
 
     The two-pass implementation offers the classes the schema index finds for a
     chunk, so its prompts, and the recordings that answer them, depend on the
@@ -336,17 +339,11 @@ def benchmark_ontology(embedding_model: str | None = EMBEDDING_MODEL) -> Benchma
         if embedding_model
         else FakeEmbeddingService()
     )
-    # schema_index=None while importing: index once afterwards, not per entity
-    service = OntologyService(
-        repository=repo,
-        embedding_service=embedding,
-        event_publisher=InProcessEventPublisher(),
-        schema_index=None,
-    )
-    import_dr_ontology(service, repo, dr_spec_dir(BENCHMARK_DR_SPEC_VERSION))
+    # The import leaves the schema index out: index once afterwards, not per entity
+    import_dr_spec_bundle(session_factory, embedding, dr_spec_bundle(BENCHMARK_DR_SPEC_VERSION))
     schema_index = SqliteSchemaVectorIndex(session_factory, embedding)
     schema_index.reindex_all()
-    taxonomy = repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER)
+    taxonomy = repo.get_by_identifier(DR_SPEC_TAXONOMY_IDENTIFIER)
     if taxonomy is None:
         raise RuntimeError("The DR spec snapshot imported no taxonomy")
     # The only taxonomy in this database is the DR one

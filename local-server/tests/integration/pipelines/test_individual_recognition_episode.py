@@ -41,13 +41,13 @@ def _build_service_over_dr():
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
     os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
     sys.path.append(str(Path(__file__).parent))
-    from tests.integration.pipelines.conftest import _find_dr_spec_dir
+    from tests.integration.pipelines.conftest import _find_dr_spec_bundle
 
-    if _find_dr_spec_dir() is None:
+    bundle = _find_dr_spec_bundle()
+    if bundle is None:
         pytest.skip("DR spec checkout not available")
 
     from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
-    from adapters.events.in_process import InProcessEventPublisher
     from adapters.persistence.sqlite.connection import (
         create_local_db_engine,
         create_session_factory,
@@ -58,8 +58,7 @@ def _build_service_over_dr():
     from adapters.persistence.sqlite.models import Base
     from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
     from domain.extraction.services import ExtractionService
-    from domain.ontology.services import OntologyService
-    from scripts.import_dr_ontology import import_dr_ontology
+    from tests.integration.pipelines._harness.dr_spec import import_dr_spec_bundle
 
     try:
         emb = SentenceTransformerEmbedding()
@@ -71,13 +70,7 @@ def _build_service_over_dr():
     Base.metadata.create_all(engine)
     session_factory = create_session_factory(engine)
     repo = SQLiteOntologyRepository(session_factory)
-    ontology_service = OntologyService(
-        repository=repo,
-        embedding_service=emb,
-        event_publisher=InProcessEventPublisher(),
-        schema_index=None,
-    )
-    import_dr_ontology(ontology_service, repo, _find_dr_spec_dir())
+    import_dr_spec_bundle(session_factory, emb, bundle)
     index = SqliteIndividualVectorIndex(session_factory, emb)
 
     from unittest.mock import Mock

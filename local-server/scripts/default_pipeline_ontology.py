@@ -33,7 +33,7 @@ _PLACEHOLDER_TAXONOMY_IDENTIFIER = "placeholder"
 
 def dr_spec_available() -> bool:
     """
-    True when the DR spec checkout exists, so its ontology can be built.
+    True when the DR spec snapshot exists, so its ontology can be built.
 
     ``conftest._build_dr_spec_ontology`` calls ``pytest.skip()`` when the spec
     is absent — which would raise ``Skipped`` outside a test and crash a
@@ -42,7 +42,7 @@ def dr_spec_available() -> bool:
     """
     from tests.integration.pipelines import conftest
 
-    return conftest._find_dr_spec_dir() is not None
+    return conftest._find_dr_spec_bundle() is not None
 
 
 class DefaultPipelineOntologyResolver:
@@ -62,8 +62,10 @@ class DefaultPipelineOntologyResolver:
     def get(self, context: OntologyContext) -> tuple[Any, Any, Any]:
         """Return ``(ontology_repo, taxonomy, schema_index)`` for ``context``."""
         if context not in self._cache:
-            from scripts.dr_ontology_loader import DR_TAXONOMY_IDENTIFIER
             from tests.integration.pipelines import conftest
+            from tests.integration.pipelines._harness.dr_spec import (
+                DR_SPEC_TAXONOMY_IDENTIFIER,
+            )
 
             builder = {
                 OntologyContext.PLACEHOLDER: conftest._build_placeholder_ontology,
@@ -71,7 +73,7 @@ class DefaultPipelineOntologyResolver:
             }[context]
             identifier = {
                 OntologyContext.PLACEHOLDER: _PLACEHOLDER_TAXONOMY_IDENTIFIER,
-                OntologyContext.DR_SPEC: DR_TAXONOMY_IDENTIFIER,
+                OntologyContext.DR_SPEC: DR_SPEC_TAXONOMY_IDENTIFIER,
             }[context]
             repo, index = builder()
             taxonomy = repo.get_by_identifier(identifier)

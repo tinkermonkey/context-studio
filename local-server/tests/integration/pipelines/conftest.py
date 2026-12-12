@@ -34,7 +34,6 @@ from adapters.persistence.sqlite.schema_vector_index import SqliteSchemaVectorIn
 from adapters.web.pipelines_routes import router
 from config import get_settings
 from domain.ontology.entities import Class, ConceptScheme, Taxonomy
-from domain.ontology.services import OntologyService
 from domain.pipelines.entities import PipelineType
 from domain.pipelines.orchestration.noop import NoOpPipelineOrchestrator
 from domain.pipelines.registry import (
@@ -42,7 +41,6 @@ from domain.pipelines.registry import (
     PipelineImplementationRegistry,
 )
 from domain.pipelines.schema_extraction.bootstrap import register_schema_extraction
-from scripts.dr_ontology_loader import import_dr_ontology
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.fakes.fake_llm_provider import FakeLLMProvider
 from tests.integration.pipelines._harness.cassettes import (
@@ -50,19 +48,22 @@ from tests.integration.pipelines._harness.cassettes import (
     RecordingLLMProvider,
 )
 from tests.integration.pipelines._harness.dataset_split import OntologyContext
-from tests.integration.pipelines._harness.dr_spec import pinned_dr_spec_dir
+from tests.integration.pipelines._harness.dr_spec import (
+    import_dr_spec_bundle,
+    pinned_dr_spec_bundle,
+)
 from tests.integration.pipelines._harness.report import metrics_dir_for_run
 
 
-def _find_dr_spec_dir() -> Path | None:
+def _find_dr_spec_bundle() -> dict | None:
     """
-    The pinned DR spec snapshot (see tests/integration/fixtures/dr_spec/).
+    The pinned DR spec snapshot's bundle (see tests/integration/fixtures/dr_spec/).
 
     Always the committed snapshot, never the live sibling `documentation_robotics`
     checkout, so DR_SPEC row counts and recorded cassettes cannot drift. Typed
     Optional so callers (and tests that monkeypatch it) can model "unavailable".
     """
-    return pinned_dr_spec_dir()
+    return pinned_dr_spec_bundle()
 
 
 def _build_placeholder_ontology():
@@ -108,11 +109,11 @@ def _build_dr_spec_ontology():
     """
     The imported DR spec ontology (~1,750 rows), in-memory.
 
-    Reuses the Phase 1 DR-spec transform (scripts.dr_ontology_loader) rather
-    than duplicating any translation logic, against the pinned spec snapshot.
+    Imports the pinned spec snapshot's bundle through the standard bundle import,
+    so Context Studio holds no DR-specific translation.
     """
-    spec_dir = _find_dr_spec_dir()
-    if spec_dir is None:
+    bundle = _find_dr_spec_bundle()
+    if bundle is None:
         pytest.skip("DR spec snapshot unavailable; skipping DR_SPEC ontology tests")
 
     engine = create_local_db_engine("sqlite:///:memory:")
@@ -120,16 +121,9 @@ def _build_dr_spec_ontology():
     session_factory = create_session_factory(engine)
     repo = SQLiteOntologyRepository(session_factory)
     embedding_service = FakeEmbeddingService()
-    # schema_index=None here for the same reason as import_dr_ontology.py's
-    # CLI entrypoint: suppress per-entity embedding sync during import, then
+    # The import leaves the schema index out (no per-entity embedding sync):
     # reindex once in a single batch below.
-    ontology_service = OntologyService(
-        repository=repo,
-        embedding_service=embedding_service,
-        event_publisher=InProcessEventPublisher(),
-        schema_index=None,
-    )
-    import_dr_ontology(ontology_service, repo, spec_dir)
+    import_dr_spec_bundle(session_factory, embedding_service, bundle)
 
     index = SqliteSchemaVectorIndex(session_factory, embedding_service)
     index.reindex_all()
