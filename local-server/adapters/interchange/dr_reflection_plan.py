@@ -25,15 +25,13 @@ plan's create of it; review compares its pair of classes with the deleted
 type's (see `domain.versioning.in_use`).
 
 A plan's top-level `source_revision` ({repo, commit, spec_version}: the spec
-revision DR drafted it against) is recorded on the proposal and comes back in
-the `cs-dr-spec-changes/1` header; without one, the proposal records the
+revision DR drafted it against) is recorded on the proposal; without one, the proposal records the
 revision the taxonomy was last imported at.
 
 The plan's top-level `predicate_retirements` ([{from, to, note}]: retire
 predicate `from` into `to`) are checked against the dr_spec taxonomy's
 predicates and become predicate deletes naming `to` as replacement (the note
-as rationale), after the plan's own operations; `cs-dr-spec-changes/1` sends
-an applied one back as a `retire-predicate` record. An operation's `kind` is the kind of
+as rationale), after the plan's own operations. An operation's `kind` is the kind of
 entity it changes and must be "property"; a plan kind there is refused, saying so.
 
 `decisions_for` (in `adapters/interchange/dr_decisions.py`, re-exported here)

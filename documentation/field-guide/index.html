@@ -1329,7 +1329,6 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
 <span class="c"># client round trip (DR)</span>
 <span class="t">submit_reflection_plan</span>(<span class="a">taxonomy_id</span>=<span class="s">"dr_spec"</span>, <span class="a">plan</span>=…)
 <span class="t">get_decisions</span>(<span class="a">proposal_id</span>=…)           <span class="c"># joined to plan by seq</span>
-<span class="t">get_spec_changes</span>(<span class="a">proposal_id</span>=…)        <span class="c"># applied changes to write</span>
 <span class="t">mark_proposal_landed</span>(<span class="a">id</span>=…, <span class="a">commit</span>=<span class="s">"a1b2c3d"</span>,
                      <span class="a">repo</span>=…, <span class="a">spec_version</span>=…)</pre>
       </div>
@@ -1580,7 +1579,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
           <tr><td>Sources</td><td><code>add_source</code> <code>list_sources</code> <code>get_source</code> <code>extract_source</code></td><td>Grow a dataset from documents</td></tr>
           <tr><td>Runs</td><td><code>run_refinement</code> <code>get_run</code></td><td>Start refinement pipelines in the background</td></tr>
           <tr><td>Claims</td><td><code>submit_claims</code> <code>list_claims</code> <code>judge_claim</code></td><td>Feed review notes into triage; record a person's verdict</td></tr>
-          <tr><td>Client round trip</td><td><code>submit_proposal_document</code> <code>get_proposal_document</code> <code>submit_reflection_plan</code> <code>dr_spec_drift</code> <code>get_decisions</code> <code>get_spec_changes</code> <code>mark_proposal_landed</code></td><td>Send changes in, read decisions out, record where they landed</td></tr>
+          <tr><td>Client round trip</td><td><code>submit_proposal_document</code> <code>get_proposal_document</code> <code>submit_reflection_plan</code> <code>dr_spec_drift</code> <code>get_decisions</code> <code>mark_proposal_landed</code></td><td>Send changes in, read decisions out, record where they landed</td></tr>
           <tr><td>Resources</td><td><code>contextstudio://taxonomies/{id}/vision</code> <code>…/{id}/bundle</code> <code>contextstudio://mappings/{id}/sssom</code></td><td>The model's intent, a full JSON snapshot, and a mapping's term rules as SSSOM</td></tr>
         </tbody>
       </table>
