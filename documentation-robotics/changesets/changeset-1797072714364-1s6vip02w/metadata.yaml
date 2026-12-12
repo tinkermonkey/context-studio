@@ -1,0 +1,14 @@
+id: changeset-1797072714364-1s6vip02w
+name: extract-e0a5720..bbe8a3a
+description: As-built check for removing the DR claims importer (#1914)
+created: 2026-12-12T10:51:54.375Z
+modified: 2026-12-12T11:00:37.918Z
+status: recorded
+baseSnapshot: v2:sha256:e530ade8675eb9db6ae1cf3736783604584e9e60377ad1b96848971cb14a326e
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797072657525-8oso8zskq
+scope:
+  since: origin/main
+  codeCommit: bbe8a3a3d20d1dd7125c9200ddedaf35d0f92543

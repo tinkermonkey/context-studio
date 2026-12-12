@@ -5338,11 +5338,6 @@
   predicate: uses
   layer: application
   category: structural
-- source: application.applicationcomponent.dr-claims-importer
-  target: application.applicationservice.claim-service
-  predicate: realizes
-  layer: application
-  category: structural
 - source: application.applicationcomponent.dr-decisions-exporter
   target: application.applicationservice.proposal-service
   predicate: realizes
@@ -8119,11 +8114,6 @@
   layer: application
   category: structural
 - source: application.applicationservice.claim-service
-  target: application.applicationcomponent.dr-claims-importer
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.claim-service
   target: application.applicationprocess.advocate-review-pipeline
   predicate: serves
   layer: application
@@ -8732,11 +8722,6 @@
   category: structural
 - source: application.applicationservice.ontology-repository
   target: application.applicationcomponent.claims-file-importer
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.ontology-repository
-  target: application.applicationcomponent.dr-claims-importer
   predicate: serves
   layer: application
   category: structural
