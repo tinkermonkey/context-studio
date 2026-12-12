@@ -1,0 +1,10 @@
+id: changeset-1797081660014-ydguoixx9
+name: Proposal review and graph views are generic (#2112)
+description: "Proposal review and graph views work the same for every taxonomy (#2112): a relationship type's triple can be edited on any taxonomy, checked against that taxonomy's own classes (by identifier) and predicate catalog, and the DR-only Export decisions action and its useExportProposalDecisions hook are removed from the front end."
+created: 2026-12-12T13:21:00.050Z
+modified: 2026-12-12T13:21:20.927Z
+status: committed
+baseSnapshot: v2:sha256:93eca54c29c7961e9b8a7d21e1cb7b0d1b5f95d366c132b6964552f31f181927
+origin:
+  kind: plan
+purpose: plan
