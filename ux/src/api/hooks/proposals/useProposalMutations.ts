@@ -283,10 +283,3 @@ export function useProposeReversal() {
     },
   });
 }
-
-/** Fetch a DR reflection-plan proposal's decisions file, to download it. */
-export function useExportProposalDecisions() {
-  return useMutation({
-    mutationFn: (id: string) => proposalsService.getDecisions(id),
-  });
-}

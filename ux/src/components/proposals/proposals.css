@@ -284,7 +284,7 @@
     font-weight: 600;
   }
 
-  /* ============= A DR type's decision, replacement and questions (review/) ============= */
+  /* ============= A relationship type's decision, replacement and questions (review/) ============= */
   .op-inspector__stack {
     display: flex;
     flex-direction: column;

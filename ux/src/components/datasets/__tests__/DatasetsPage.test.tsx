@@ -25,7 +25,11 @@ vi.mock("@tanstack/react-router", async () => {
   return { ...actual, useNavigate: () => mockNavigate, useSearch: () => mockSearch };
 });
 
-const dr = createTaxonomy({ id: "tax-dr", identifier: "dr_spec", title: "Documentation Robotics" });
+const dr = createTaxonomy({
+  id: "tax-dr",
+  identifier: "shop_spec",
+  title: "Documentation Robotics",
+});
 const life = createTaxonomy({ id: "tax-life", identifier: "life", title: "Life Sciences" });
 const contextStudio = createDataset({
   id: "ds-1",

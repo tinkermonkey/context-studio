@@ -1,5 +1,5 @@
 /**
- * Claims on taxonomy "tax-1" (identifier dr_spec): "claim-1" is triaged as a
+ * Claims on taxonomy "tax-1" (identifier shop_spec): "claim-1" is triaged as a
  * real defect about class cls-actor, naming the class, its "name" attribute,
  * a property and an unresolved DR id; "claim-2" is untriaged and has DR's
  * bench-gold verdict. Both are triaged with DR's own categories
@@ -136,7 +136,7 @@ export const claimCategories: Record<string, string> = {
 };
 
 export const claimTaxonomies = [
-  createTaxonomy({ id: "tax-1", identifier: "dr_spec", title: "DR spec" }),
+  createTaxonomy({ id: "tax-1", identifier: "shop_spec", title: "Shop spec" }),
   createTaxonomy({ id: "tax-2", identifier: "house", title: "House" }),
 ];
 

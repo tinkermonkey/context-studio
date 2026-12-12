@@ -27,7 +27,7 @@ const server = setupServer(
   http.get("*/api/taxonomies", () =>
     HttpResponse.json({
       items: [
-        createTaxonomy({ id: "tax-1", identifier: "dr_spec" }),
+        createTaxonomy({ id: "tax-1", identifier: "shop_spec" }),
         createTaxonomy({ id: "tax-2", identifier: "house" }),
       ],
       total: 2,
@@ -55,10 +55,10 @@ describe("ProposalsListPage", () => {
     expect(screen.queryByTestId("proposal-link-proposal-2")).not.toBeInTheDocument();
 
     const row = link.closest("tr") as HTMLElement;
-    expect(within(row).getByText("documentation_robotics proposal-export.ts")).toHaveClass(
+    expect(within(row).getByText("catalog_source proposal-export.ts")).toHaveClass(
       "proposal-cell__detail",
     );
-    expect(await within(row).findByText("dr_spec")).toBeInTheDocument();
+    expect(await within(row).findByText("shop_spec")).toBeInTheDocument();
     expect(within(row).getByText("pipeline")).toHaveClass("chip--violet");
     expect(within(row).getByText("open")).toHaveClass("chip--amber");
     expect(within(row).getByText("breaking")).toHaveClass("chip--rose");
@@ -204,7 +204,7 @@ describe("ProposalsListPage", () => {
       id: "proposal-3",
       title: "Landed in the spec",
       landed: {
-        repo: "documentation_robotics",
+        repo: "catalog_source",
         commit: "ccc333",
         spec_version: "0.10.1",
         landed_at: "2026-11-09T12:00:00+00:00",

@@ -27,8 +27,6 @@ export type ReviewAnnotation = components["schemas"]["ReviewAnnotationRequest"];
 /** Why a reviewer rejected an operation, as a code (sent with a reject, kept on the operation). */
 export type RejectionReason = components["schemas"]["RejectionReason"];
 export type RevertBlocker = components["schemas"]["RevertBlocker"];
-/** One operation's decision in DR's decisions file (`proposal-import.ts --decisions`). */
-export type DrDecision = components["schemas"]["DrDecisionResponse"];
 export type ApprovalPolicy = components["schemas"]["ApprovalPolicyResponse"];
 export type ApprovalPolicyRequest = components["schemas"]["ApprovalPolicyRequest"];
 /** A standing reviewer or policy decision on one operation, with who decided it and when. */
@@ -228,11 +226,6 @@ class ProposalsService extends BaseService {
    */
   async proposeReversal(id: string): Promise<ChangeProposal> {
     return this.post<ChangeProposal>(`/api/proposals/${id}/reversal`);
-  }
-
-  /** DR's decisions file for a reflection-plan proposal; 409 once it is reverted. */
-  async getDecisions(id: string): Promise<DrDecision[]> {
-    return this.get<DrDecision[]>(`/api/proposals/${id}/decisions`);
   }
 
   /**

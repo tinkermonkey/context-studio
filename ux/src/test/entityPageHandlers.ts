@@ -38,7 +38,7 @@ export const component = createClass({
   identifier: "application_component",
   title: "ApplicationComponent",
   description: "Modular, deployable part of a system",
-  external_references: [{ source: "documentation_robotics", identifier: "application.component" }],
+  external_references: [{ source: "catalog_source", identifier: "application.component" }],
 });
 export const serviceClass = createClass({
   id: "class-2",
@@ -58,7 +58,7 @@ export const router = createIndividual({
     { property_identifier: "language", value: "python", datatype: "string" },
     { property_identifier: "ports", value: [80, 443], datatype: "rdf:JSON" },
   ],
-  external_references: [{ source: "documentation_robotics", identifier: "app.router" }],
+  external_references: [{ source: "catalog_source", identifier: "app.router" }],
 });
 export const api = createIndividual({
   id: "ind-2",

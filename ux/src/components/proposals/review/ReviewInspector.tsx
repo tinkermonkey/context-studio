@@ -139,7 +139,7 @@ export interface ReviewInspectorProps {
   reverted?: boolean;
   /** Open one of the operation's long text changes in the wide diff (#1661). */
   onWide?: (field: string) => void;
-  /** A DR relationship type's operation (#1662): its decision, triple editor and questions. */
+  /** A relationship type's operation (#1662): its decision, triple editor and questions. */
   type?: TypeInspector;
   operations: ProposedOperation[];
   names: ReviewNames;
@@ -205,7 +205,7 @@ export interface ReviewInspectorProps {
   opinions?: Opinion[];
 }
 
-/** What a DR relationship type's operation adds to the inspector (#1662). */
+/** What a relationship type's operation adds to the inspector (#1662). */
 export interface TypeInspector {
   /** DECIDE: Accept (plan, picks, anyway, again), the triple editor, the in-use resolution. */
   decision: Omit<TypeDecisionProps, "operation" | "onReject">;
@@ -584,7 +584,7 @@ export function ReviewInspector({
   // any other operation reads as its change.
   const relationship = !element && isRelationship(operation) && operation.op === "create";
   const change = !element && !relationship;
-  // A DR relationship type reads as its triple, with its own decision and questions.
+  // A relationship type reads as its triple, with its own decision and questions.
   const relationshipType = operation.kind === "property";
   const triple = relationshipType
     ? (() => {

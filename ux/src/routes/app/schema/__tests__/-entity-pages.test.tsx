@@ -407,7 +407,7 @@ describe("ClassPage", () => {
     const target = await within(types).findByRole("link", { name: "ApplicationService" });
     expect(target).toHaveAttribute("href", "/app/schema/classes/class-2");
     expect(await within(types).findByText("Application Layer")).toBeInTheDocument();
-    expect(screen.getByText("documentation_robotics ·", { exact: false })).toBeInTheDocument();
+    expect(screen.getByText("catalog_source ·", { exact: false })).toBeInTheDocument();
   });
 
   it("edits the definition inline", async () => {

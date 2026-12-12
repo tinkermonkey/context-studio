@@ -33,7 +33,7 @@ describe("ProposalDetailPage", () => {
     expect(
       await screen.findByRole("heading", { name: "DR reflection plan: application layer" }),
     ).toBeInTheDocument();
-    expect(await screen.findByText("PROPOSAL · dr_spec · pipeline")).toBeInTheDocument();
+    expect(await screen.findByText(/^PROPOSAL · \S+ · pipeline$/)).toBeInTheDocument();
     expect(screen.getByTestId("proposal-status")).toHaveClass("chip--amber");
     expect(screen.getByTestId("proposal-status")).toHaveTextContent("open");
     expect(screen.getByTestId("proposal-tally")).toHaveTextContent("3 of 4 need a decision");
@@ -79,7 +79,7 @@ describe("ProposalDetailPage", () => {
     expect(rationale).not.toHaveTextContent("`");
     // The subtitle keeps only who proposed it and when.
     expect(
-      screen.getByText(/^Proposed .* by documentation_robotics proposal-export\.ts\.$/),
+      screen.getByText(/^Proposed .* by catalog_source proposal-export\.ts\.$/),
     ).toBeInTheDocument();
   });
 
@@ -247,7 +247,7 @@ describe("ProposalDetailPage", () => {
                     ...o.fields,
                     external_references: [
                       {
-                        source: "documentation_robotics",
+                        source: "catalog_source",
                         identifier:
                           "business.businessservice.uses.application.applicationcomponent",
                         metadata: {

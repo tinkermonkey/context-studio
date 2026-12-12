@@ -7,7 +7,6 @@
 import type { ChangeProposal, ProposedOperation, RejectionReason } from "@/api/services/proposals";
 import type { components } from "@/api/types";
 import type { KeyedSpan } from "./sourceSpans";
-import { DR_SOURCE } from "../decisionModel";
 import { isAwaiting, type ChipVariant } from "../proposalModel";
 import { relationshipEnds, sourcePassagesOf, type RelationshipEnd } from "../sourceModel";
 import { offsetMap } from "./textOffsets";
@@ -230,11 +229,11 @@ export function nextAwaiting(
 // ==================== Classes ====================
 
 /**
- * A class as the reviewer reads it: its DR reference ("product.feature") when
- * it mirrors a DR spec class, else its title, else its identifier.
+ * A class as the reviewer reads it: its external reference ("product.feature"
+ * when it mirrors a class of another model), else its title, else its identifier.
  */
 export function classLabel(cls: ClassResponse): string {
-  const reference = cls.external_references?.find((r) => r.source === DR_SOURCE)?.identifier;
+  const reference = cls.external_references?.[0]?.identifier;
   return reference || cls.title || cls.identifier;
 }
 

@@ -212,13 +212,13 @@ describe("groups and selection", () => {
 });
 
 describe("classes and reasons", () => {
-  it("names a class by its DR reference, else its title, else its identifier", () => {
+  it("names a class by its external reference, else its title, else its identifier", () => {
     const dr = createClass({
       identifier: "product_feature",
       title: "Feature",
       external_references: [
+        { source: "catalog", identifier: "product.feature" },
         { source: "wikidata", identifier: "Q1" },
-        { source: "documentation_robotics", identifier: "product.feature" },
       ],
     });
     expect(classLabel(dr)).toBe("product.feature");

@@ -1,15 +1,10 @@
 /**
  * Deciding a change proposal, worked out in the browser: the probability
  * threshold, stale causes, relationship-type deletes blocked by relationships
- * still using the type, a DR triple edit (checked as it is typed, and the
- * `edits` entry and decision line it makes) and apply outcomes. Read-only views live in proposalModel.
+ * still using the type, a triple edit (checked as it is typed, and the
+ * `edits` entry it makes) and apply outcomes. Read-only views live in proposalModel.
  */
-import { ApiError } from "@/api/client/interceptors";
-import type {
-  ChangeProposal,
-  DrDecision,
-  ProposedOperation,
-} from "@/api/services/proposals";
+import type { ChangeProposal, ProposedOperation } from "@/api/services/proposals";
 import type { components } from "@/api/types";
 import { isAwaiting, propertyTriples, type ChipVariant, type TripleSource } from "./proposalModel";
 import { isNearMatch, matchedAlternative, nearMatchesOf } from "./sourceModel";
@@ -682,39 +677,22 @@ export function nextSelection(
   return below ?? after[after.length - 1];
 }
 
-// ==================== DR triple edits (accept with edit) ====================
+// ==================== Triple edits (accept with edit) ====================
 
-export const DR_SOURCE = "documentation_robotics";
-export const DR_TAXONOMY_IDENTIFIER = "dr_spec";
-
-/** A DR relationship's triple by spec node ids: business.businessrole performs business.businessprocess. */
-export interface DrTriple {
+/** A relationship type's triple by class identifiers: business_role performs business_process. */
+export interface Triple {
   source: string;
   predicate: string;
   destination: string;
 }
 
-/** What checking an edited DR triple needs: dr_spec's classes and predicate catalog. */
-export interface DrSpec {
-  /** Spec node id (e.g. "business.businessrole") -> class id. */
-  classIdByNode: Map<string, string>;
-  nodeByClassId: Map<string, string>;
-  /** dr_spec's predicate catalog; undefined when it has none (no edit can apply then). */
+/** What checking an edited triple needs: a taxonomy's classes and predicate catalog. */
+export interface TripleCatalog {
+  /** Class identifier -> class id. */
+  classIdByIdentifier: Map<string, string>;
+  identifierByClassId: Map<string, string>;
+  /** The taxonomy's predicate catalog; undefined when it has none (no edit can apply then). */
   predicates?: Set<string>;
-}
-
-interface ExternalRef {
-  source: string;
-  identifier: string;
-}
-
-/** The DR id among external references (spec node id of a class, relationship id of a property). */
-export function drIdentifier(refs: unknown): string | undefined {
-  if (!Array.isArray(refs)) return undefined;
-  const ref = (refs as ExternalRef[]).find(
-    (r) => r && r.source === DR_SOURCE && typeof r.identifier === "string",
-  );
-  return ref?.identifier;
 }
 
 /** A predicate of a taxonomy's catalog, as the predicates API returns it. */
@@ -737,38 +715,25 @@ export function predicateDescriptions(predicates?: CatalogPredicate[]): Map<stri
   );
 }
 
-export function drSpecOf(
-  classes: { id: string; external_references?: ExternalRef[] | null }[],
+export function tripleCatalogOf(
+  classes: { id: string; identifier: string }[],
   predicates?: Set<string>,
-): DrSpec {
-  const classIdByNode = new Map<string, string>();
-  const nodeByClassId = new Map<string, string>();
+): TripleCatalog {
+  const classIdByIdentifier = new Map<string, string>();
+  const identifierByClassId = new Map<string, string>();
   for (const cls of classes) {
-    const node = drIdentifier(cls.external_references);
-    if (!node) continue;
-    classIdByNode.set(node, cls.id);
-    nodeByClassId.set(cls.id, node);
+    classIdByIdentifier.set(cls.identifier, cls.id);
+    identifierByClassId.set(cls.id, cls.identifier);
   }
-  return { classIdByNode, nodeByClassId, predicates };
+  return { classIdByIdentifier, identifierByClassId, predicates };
 }
 
-/** "business.businessrole.performs.business.businessprocess" */
-export function drTripleId(triple: DrTriple): string {
-  return `${triple.source}.${triple.predicate}.${triple.destination}`;
+/** "business_role performs business_process" */
+export function tripleText(triple: Triple): string {
+  return `${triple.source} ${triple.predicate} ${triple.destination}`;
 }
 
-/** Parse a DR relationship id into its triple (spec node ids have one dot). */
-export function parseDrTripleId(id: string): DrTriple | undefined {
-  const parts = id.split(".");
-  if (parts.length !== 5 || parts.some((p) => !p)) return undefined;
-  return {
-    source: `${parts[0]}.${parts[1]}`,
-    predicate: parts[2],
-    destination: `${parts[3]}.${parts[4]}`,
-  };
-}
-
-export function sameDrTriple(a?: DrTriple, b?: DrTriple): boolean {
+export function sameTriple(a?: Triple, b?: Triple): boolean {
   return (
     !!a &&
     !!b &&
@@ -778,13 +743,9 @@ export function sameDrTriple(a?: DrTriple, b?: DrTriple): boolean {
   );
 }
 
-/** True for a property update or delete on dr_spec: the reviewer can edit its triple. */
-export function isDrEditable(
-  operation: ProposedOperation,
-  taxonomyIdentifier: string | undefined,
-): boolean {
+/** True for a property update or delete: the reviewer can edit its triple. */
+export function isTripleEditable(operation: ProposedOperation): boolean {
   return (
-    taxonomyIdentifier === DR_TAXONOMY_IDENTIFIER &&
     operation.kind === "property" &&
     (operation.op === "update" || operation.op === "delete") &&
     !!operation.target_id
@@ -792,22 +753,22 @@ export function isDrEditable(
 }
 
 /**
- * An operation's current and proposed triples by spec node id. The current one
- * is the target's (or a delete's base); the proposed one an update's result.
+ * An operation's current and proposed triples by class identifier. The current
+ * one is the target's (or a delete's base); the proposed one an update's result.
  */
-export function drTriplesOf(
+export function triplesOf(
   operation: ProposedOperation,
-  spec: DrSpec,
+  catalog: TripleCatalog,
   current?: TripleSource,
-): { current?: DrTriple; proposed?: DrTriple } {
+): { current?: Triple; proposed?: Triple } {
   const { before, after } = propertyTriples(operation, current);
-  const toDr = (t?: typeof before): DrTriple | undefined => {
+  const toTriple = (t?: typeof before): Triple | undefined => {
     if (!t?.predicate || !t.domain || !t.range) return undefined;
-    const source = spec.nodeByClassId.get(t.domain);
-    const destination = spec.nodeByClassId.get(t.range);
+    const source = catalog.identifierByClassId.get(t.domain);
+    const destination = catalog.identifierByClassId.get(t.range);
     return source && destination ? { source, predicate: t.predicate, destination } : undefined;
   };
-  return { current: toDr(before), proposed: toDr(after) };
+  return { current: toTriple(before), proposed: toTriple(after) };
 }
 
 /** A property definition as far as the "already exists" check reads it. */
@@ -819,8 +780,8 @@ export interface ExistingProperty {
   range_class_id?: string | null;
 }
 
-export const NO_CATALOG =
-  "The DR spec was imported without its predicate catalog; re-import it to edit triples.";
+/** Why no edit can apply: the taxonomy has no predicate catalog. */
+export const NO_CATALOG = "This taxonomy has no predicate catalog; import one to edit triples.";
 
 export interface TripleErrors {
   source?: string;
@@ -828,7 +789,7 @@ export interface TripleErrors {
   destination?: string;
   /** About the triple as a whole: it already exists, or another operation makes it. */
   triple?: string;
-  /** No predicate catalog: the server refuses every edit until the DR spec is re-imported. */
+  /** No predicate catalog: the server refuses every edit until the taxonomy has one. */
   catalog?: string;
 }
 
@@ -843,10 +804,10 @@ export function hasTripleErrors(errors: TripleErrors): boolean {
 }
 
 /**
- * Check an edited triple the way DrRelationshipRules will: both ends are
- * imported dr_spec classes, the predicate is in the catalog, no other
- * relationship type has the triple, and no other open operation of the
- * proposal makes it. The server checks again on apply.
+ * Check an edited triple against its taxonomy: both ends are its classes, the
+ * predicate is in its catalog, no other relationship type has the triple, and
+ * no other open operation of the proposal makes it. The server checks again
+ * on apply.
  *
  * Args:
  *   existing: Property definitions whose domain is the edited source class
@@ -854,40 +815,45 @@ export function hasTripleErrors(errors: TripleErrors): boolean {
  *   others: The proposal's other operations
  *   current: The target's current triple; a replaced delete must change it
  */
-export function checkDrTriple(
-  triple: DrTriple,
-  spec: DrSpec,
+export function checkTriple(
+  triple: Triple,
+  catalog: TripleCatalog,
+  taxonomyIdentifier: string,
   context: {
     existing?: ExistingProperty[];
     operation: ProposedOperation;
     others: ProposedOperation[];
-    current?: DrTriple;
+    current?: Triple;
     /** An update's proposed triple: editing back to it applies as proposed. */
-    proposed?: DrTriple;
+    proposed?: Triple;
   },
 ): TripleErrors {
   const errors: TripleErrors = {};
-  if (!spec.predicates) errors.catalog = NO_CATALOG;
+  if (!catalog.predicates) errors.catalog = NO_CATALOG;
   const end = (node: string) =>
-    !node ? "Required" : spec.classIdByNode.has(node) ? undefined : `No class ${node} in dr_spec`;
+    !node
+      ? "Required"
+      : catalog.classIdByIdentifier.has(node)
+        ? undefined
+        : `No class ${node} in ${taxonomyIdentifier}`;
   errors.source = end(triple.source);
   errors.destination = end(triple.destination);
   if (!triple.predicate) errors.predicate = "Required";
-  else if (/[.\s]/.test(triple.predicate))
-    errors.predicate = `${triple.predicate} is not a DR predicate`;
-  else if (spec.predicates && !spec.predicates.has(triple.predicate)) {
+  else if (/\s/.test(triple.predicate))
+    errors.predicate = `${triple.predicate} is not a predicate verb`;
+  else if (catalog.predicates && !catalog.predicates.has(triple.predicate)) {
     errors.predicate = `${triple.predicate} is not in the predicate catalog`;
   }
   if (errors.source || errors.destination || errors.predicate) return errors;
 
-  const id = drTripleId(triple);
+  const text = tripleText(triple);
   const { operation } = context;
-  if (sameDrTriple(triple, context.current) && !sameDrTriple(triple, context.proposed)) {
-    errors.triple = `${id} is the current triple. To keep it, reject the ${operation.op}.`;
+  if (sameTriple(triple, context.current) && !sameTriple(triple, context.proposed)) {
+    errors.triple = `${text} is the current triple. To keep it, reject the ${operation.op}.`;
     return errors;
   }
-  const domain = spec.classIdByNode.get(triple.source);
-  const range = spec.classIdByNode.get(triple.destination);
+  const domain = catalog.classIdByIdentifier.get(triple.source);
+  const range = catalog.classIdByIdentifier.get(triple.destination);
   const holder = (context.existing ?? []).find(
     (p) =>
       p.id !== operation.target_id &&
@@ -896,46 +862,28 @@ export function checkDrTriple(
       p.range_class_id === range,
   );
   if (holder) {
-    errors.triple = `${id} already exists as ${holder.identifier}. Reject this operation instead, or pick another triple.`;
+    errors.triple = `${text} already exists as ${holder.identifier}. Reject this operation instead, or pick another triple.`;
     return errors;
   }
   const producer = context.others.find((o) => {
     if (o.id === operation.id || !isAwaiting(o)) return false;
-    const made = parseDrTripleId(drIdentifier(o.fields?.external_references) ?? "");
-    return sameDrTriple(made, triple);
+    const fields = o.fields ?? {};
+    return (
+      fields.canonical_predicate === triple.predicate &&
+      fields.domain_class_id === domain &&
+      fields.range_class_id === range
+    );
   });
-  if (producer) errors.triple = `seq ${producer.seq} also produces ${id}.`;
+  if (producer) errors.triple = `seq ${producer.seq} also produces ${text}.`;
   return errors;
 }
 
 /** The `edits[op_id]` entry for an edited triple, in Context Studio fields. */
-export function drEditFields(triple: DrTriple, spec: DrSpec): Record<string, unknown> {
+export function tripleEditFields(triple: Triple, catalog: TripleCatalog): Record<string, unknown> {
   return {
     canonical_predicate: triple.predicate,
-    domain_class_id: spec.classIdByNode.get(triple.source),
-    range_class_id: spec.classIdByNode.get(triple.destination),
-  };
-}
-
-/** What DR's decisions file will say for the operation once applied (with the edit, if any). */
-export function decisionPreview(
-  operation: ProposedOperation,
-  edited?: DrTriple,
-): Omit<DrDecision, "result_entity_id"> {
-  return {
-    seq: operation.seq,
-    op_id: operation.id,
-    status: "applied",
-    ...(edited
-      ? {
-          fields: {
-            predicate: edited.predicate,
-            source_spec_node_id: edited.source,
-            destination_spec_node_id: edited.destination,
-          },
-        }
-      : {}),
-    reason: null,
+    domain_class_id: catalog.classIdByIdentifier.get(triple.source),
+    range_class_id: catalog.classIdByIdentifier.get(triple.destination),
   };
 }
 
