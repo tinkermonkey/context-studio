@@ -15776,6 +15776,12 @@
   layer: testing
   targetLayer: business
   category: structural
+- source: testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle
+  target: business.businessservice.pipeline-benchmarking-service
+  predicate: tests
+  layer: testing
+  targetLayer: business
+  category: structural
 - source: testing.testcasesketch.blocked-change-offers-rule-fixes-in-review
   target: product.feature.fix-blocked-rules-from-review
   predicate: tests
@@ -16937,6 +16943,11 @@
   category: structural
 - source: testing.testcoveragetarget.pipeline-integration-tests
   target: testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.pipeline-integration-tests
+  target: testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle
   predicate: composes
   layer: testing
   category: structural
