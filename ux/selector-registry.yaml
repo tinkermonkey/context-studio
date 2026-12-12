@@ -3777,10 +3777,7 @@ selectors:
   # Review queue: decisions (#1361)
   - selector: proposal-actions
     component: src/components/proposals/ProposalDetailPage.tsx
-    description: "Header actions: Export decisions, Revert…, Reject all awaiting, Accept all awaiting (absent once reverted)"
-  - selector: proposal-export-decisions
-    component: src/components/proposals/ProposalDetailPage.tsx
-    description: "Downloads DR's decisions JSON (dr_spec proposals only)"
+    description: "Header actions: Revert…, Reject all awaiting, Accept all awaiting (absent once reverted)"
   - selector: proposal-revert
     component: src/components/proposals/RevertControl.tsx
     description: "Revert… button of a decided proposal that applied a change (the header's revert control, #1668, #2078); opens the propose-reversal dialog. Hidden while a reversal is under way and on a reversal itself"
@@ -3897,10 +3894,10 @@ selectors:
     description: "Accept (Apply anyway when stale, Apply again when failed)"
   - selector: operation-edit
     component: src/components/proposals/review/TypeDecision.tsx
-    description: '"Edit, then accept" (update) or "Replace instead" (delete) for a DR relationship type'
+    description: '"Edit, then accept" (update) or "Replace instead" (delete) for a relationship type'
   - selector: operation-edit-panel
     component: src/components/proposals/review/ReviewTripleEditor.tsx
-    description: "Accept-with-edit editor for a DR relationship type's triple"
+    description: "Accept-with-edit editor for a relationship type's triple"
   - selector: operation-edit-triples
     component: src/components/proposals/review/ReviewTripleEditor.tsx
     description: "Current / Proposed / Your edit triples"
@@ -3924,7 +3921,7 @@ selectors:
     description: "Error callout: the triple already exists, another operation makes it, or a replacement keeps the current one"
   - selector: operation-edit-no-catalog
     component: src/components/proposals/review/ReviewTripleEditor.tsx
-    description: "Error callout when dr_spec has no predicate catalog: no edit can apply until it is re-imported"
+    description: "Error callout when the taxonomy has no predicate catalog: no edit can apply until one is imported"
   - selector: operation-edit-server-error
     component: src/components/proposals/review/ReviewTripleEditor.tsx
     description: "The server's refusal of the last edited apply, until the next change"
@@ -3940,9 +3937,6 @@ selectors:
   - selector: operation-edit-cancel
     component: src/components/proposals/review/ReviewTripleEditor.tsx
     description: "Closes the editor"
-  - selector: operation-edit-preview
-    component: src/components/proposals/review/ReviewTripleEditor.tsx
-    description: "The decision line DR receives, as JSON (fields only on an edit)"
   - selector: proposal-apply-results
     component: src/components/proposals/ApplyResults.tsx
     description: "Results panel of the last apply"
