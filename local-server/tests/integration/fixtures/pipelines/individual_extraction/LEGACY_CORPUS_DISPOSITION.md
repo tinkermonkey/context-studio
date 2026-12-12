@@ -6,7 +6,7 @@ imported Documentation Robotics 12-layer ontology as the corpus's real,
 structural grading target (see that doc §9 and discussion #1111). That
 document treats the import as resetting the Karpathy loop's incumbent
 baselines — see `local-server/experiments/ledger.py`'s `baseline_reset`
-mechanism, appended automatically by `scripts/import_dr_ontology.py`.
+mechanism (the DR import script that appended it automatically is gone).
 
 Retiring the placeholder ontology raises one question per pre-existing
 scenario: what happens to ground truth that was authored and labeled

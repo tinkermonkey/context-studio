@@ -909,7 +909,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
     <div class="section-head"><div class="eyebrow">Use cases</div><h2>When you work here</h2></div>
     <div class="grid-2">
       <div class="case"><span class="who">New domain</span><h3>Design a model from scratch</h3><p>Start with a taxonomy and a one-paragraph vision, or load the Software Architecture demo to see a finished one. Sketch the schemes, then let extraction from real documents tell you which classes are missing.</p></div>
-      <div class="case"><span class="who">Client spec</span><h3>Mirror a project's spec</h3><p>Import the <a href="https://github.com/tinkermonkey/documentation_robotics" target="_blank" rel="noopener">DR</a> spec as the <code class="inline">dr_spec</code> taxonomy. <b>Check drift</b> compares it with the spec on disk and proposes the difference.</p></div>
+      <div class="case"><span class="who">Client spec</span><h3>Mirror a project's spec</h3><p>Import the <a href="https://github.com/tinkermonkey/documentation_robotics" target="_blank" rel="noopener">DR</a> spec as a bundle. Importing the bundle again is the drift check: the difference arrives as a proposal to review.</p></div>
       <div class="case"><span class="who">Quality</span><h3>Sharpen definitions</h3><p>Operational definitions drive matching. Classes that say what they are not, and what evidence signals them, get fewer wrong extractions. Litmus tests go further: extraction asks them when it types an individual, and the <code class="inline">litmus_drafting</code> pipeline drafts them for classes that get confused.</p></div>
       <div class="case"><span class="who">Two vocabularies</span><h3>Read one taxonomy as another</h3><p>A mapping's rules say how a model in one taxonomy reads in another, as the DR spec maps to C4. Changes that would break a rule are flagged in review, with suggested fixes.</p></div>
       <div class="case"><span class="who">Release</span><h3>Publish and share a version</h3><p>Publish moves a taxonomy from draft with a commit message and diff summary. <b>Export bundle</b> gives clients a JSON snapshot.</p></div>
@@ -1579,7 +1579,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
           <tr><td>Sources</td><td><code>add_source</code> <code>list_sources</code> <code>get_source</code> <code>extract_source</code></td><td>Grow a dataset from documents</td></tr>
           <tr><td>Runs</td><td><code>run_refinement</code> <code>get_run</code></td><td>Start refinement pipelines in the background</td></tr>
           <tr><td>Claims</td><td><code>submit_claims</code> <code>list_claims</code> <code>judge_claim</code></td><td>Feed review notes into triage; record a person's verdict</td></tr>
-          <tr><td>Client round trip</td><td><code>submit_proposal_document</code> <code>get_proposal_document</code> <code>dr_spec_drift</code> <code>mark_proposal_landed</code></td><td>Send changes in, read decisions out, record where they landed</td></tr>
+          <tr><td>Client round trip</td><td><code>submit_proposal_document</code> <code>get_proposal_document</code> <code>mark_proposal_landed</code></td><td>Send changes in, read decisions out, record where they landed</td></tr>
           <tr><td>Resources</td><td><code>contextstudio://taxonomies/{id}/vision</code> <code>…/{id}/bundle</code> <code>contextstudio://mappings/{id}/sssom</code></td><td>The model's intent, a full JSON snapshot, and a mapping's term rules as SSSOM</td></tr>
         </tbody>
       </table>

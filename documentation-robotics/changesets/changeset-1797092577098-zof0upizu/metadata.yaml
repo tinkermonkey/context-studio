@@ -1,0 +1,10 @@
+id: changeset-1797092577098-zof0upizu
+name: Remove the DR spec reader and drift check (#1910)
+description: "Context Studio no longer reads the DR spec from disk or checks drift against it: the spec reader, drift planner and service, the drift route and MCP tool, and the UX drift dialog and button are gone. Re-importing a bundle is the drift check."
+created: 2026-12-12T16:22:57.113Z
+modified: 2026-12-12T16:38:29.293Z
+status: committed
+baseSnapshot: v2:sha256:08960f5e98adcefd174bb510be1c0eefb86a3ad3709bf951ca144478bf5133bf
+origin:
+  kind: plan
+purpose: plan

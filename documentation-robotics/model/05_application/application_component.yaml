@@ -663,44 +663,6 @@ application.applicationcomponent.pipeline-orchestrator-factory:
     created_at: 2026-11-19T14:51:26.963Z
     updated_at: 2026-11-19T14:51:26.963Z
     version: 1
-application.applicationcomponent.dr-spec-reader:
-  id: a092ce21-d4bf-42ba-aa01-ec0e196617c9
-  path: application.applicationcomponent.dr-spec-reader
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DR Spec Reader
-  description: "Reads a Documentation Robotics spec checkout: manifest, node and relationship schemas, predicate catalog and charter."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/dr_spec.py
-        symbol: iter_node_schemas
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
-application.applicationcomponent.dr-spec-drift-planner:
-  id: 21acff8b-13db-4a8a-8914-05006b7ad7e4
-  path: application.applicationcomponent.dr-spec-drift-planner
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DR Spec Drift Planner
-  description: Plans the drift between a DR spec checkout and the dr_spec taxonomy (DriftPlanner port).
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/dr_drift.py
-        symbol: DrDriftPlanner
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
 application.applicationcomponent.dr-predicate-rules:
   id: 9c3bd2fa-e90d-4e78-bbd5-ce5e7c5df8a3
   path: application.applicationcomponent.dr-predicate-rules

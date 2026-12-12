@@ -7,11 +7,10 @@ and links the one change proposal it makes; the DR relationship identity of a
 proposed rename is completed so the operation applies.
 """
 
-import json
 import re
-import shutil
 import tempfile
 import time
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -45,10 +44,12 @@ from domain.pipelines.schema_relationship_reflection import (
 from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import OperationStatus, OperationType, ProposalSource
 from domain.versioning.revert_service import RevertService
-from scripts.dr_ontology_loader import import_dr_ontology
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.fakes.fake_llm_provider import FakeLLMProvider
-from tests.integration.pipelines._harness.dr_spec import pinned_dr_spec_dir
+from tests.integration.pipelines._harness.dr_spec import (
+    import_dr_spec_bundle,
+    pinned_dr_spec_bundle,
+)
 from tests.utils.change_recording import wire_change_recorder
 
 RENAMED = "api.operation.delivers.api.response"
@@ -107,16 +108,6 @@ class Models:
         return []
 
 
-def spec_with_catalog(spec):
-    """The pinned spec with its predicate catalog as dist/base.json."""
-    shutil.copytree(pinned_dr_spec_dir(), spec)
-    catalog = json.loads((spec / "schemas" / "base" / "predicates.json").read_text())
-    (spec / "dist" / "base.json").write_text(
-        json.dumps({"specVersion": "0.8.4", "predicates": catalog["predicates"]})
-    )
-    return spec
-
-
 @pytest.fixture(scope="module")
 def spec_db():
     with tempfile.TemporaryDirectory() as tmpdir:
@@ -124,8 +115,12 @@ def spec_db():
         engine = create_local_db_engine(f"sqlite:///{path}")
         Base.metadata.create_all(engine)
         repo = SQLiteOntologyRepository(session_factory=sessionmaker(bind=engine))
-        service = OntologyService(repo, FakeEmbeddingService(), InProcessEventPublisher())
-        import_dr_ontology(service, repo, spec_with_catalog(Path(tmpdir) / "spec"))
+        import_dr_spec_bundle(
+            sessionmaker(bind=engine), FakeEmbeddingService(), pinned_dr_spec_bundle()
+        )
+        # DR mirrors this taxonomy: only its client, over MCP, may run the reflection
+        taxonomy = repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER)
+        repo.save_taxonomy(replace(taxonomy, mirrored=True))
         engine.dispose()
         yield path
 
@@ -195,7 +190,7 @@ def test_background_run_proposes_a_dr_rename_that_applies(world):
     props = by_dr_id(world.repo)
     renamed, kept = props[RENAMED], props[KEPT]
     taxonomy = world.repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER)
-    # The import marks the DR taxonomy mirrored: only its client, over MCP, may run this
+    # The workspace marks the DR taxonomy mirrored: only its client, over MCP, may run this
     assert taxonomy.mirrored
     model = RenamingModel(rename="api_operation delivers api_response")
     executor = make_executor(world, model)

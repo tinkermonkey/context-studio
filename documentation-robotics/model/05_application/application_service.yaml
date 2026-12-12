@@ -251,25 +251,6 @@ application.applicationservice.bundle-import-service:
     created_at: 2026-11-19T14:52:22.373Z
     updated_at: 2026-11-19T14:52:22.373Z
     version: 1
-application.applicationservice.drift-import-service:
-  id: bc9c51db-41c6-4058-aae3-0ca7aae58b8b
-  path: application.applicationservice.drift-import-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Drift Import Service
-  description: Reports or proposes the drift between a client's spec (DR) and its taxonomy.
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/versioning/drift.py
-        symbol: DriftImportService
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
 application.applicationservice.bundle-export-service:
   id: c63cd2f9-a502-4fb5-9624-cf05ba254dca
   path: application.applicationservice.bundle-export-service
@@ -1292,25 +1273,6 @@ application.applicationservice.source-file-store:
     locations:
       - file: local-server/domain/extraction/ports.py
         symbol: SourceFileStore
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.drift-planner:
-  id: af8bd7ba-b367-4666-81ba-98f8f1dbe5c4
-  path: application.applicationservice.drift-planner
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: DriftPlanner
-  description: "Hexagonal port: compares one kind of client source (the DR spec) with the taxonomy that mirrors it."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/versioning/drift.py
-        symbol: DriftPlanner
   metadata:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z

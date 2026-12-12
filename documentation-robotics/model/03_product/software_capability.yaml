@@ -131,7 +131,7 @@ product.softwarecapability.client-interchange:
   type: softwarecapability
   layer_id: product
   name: Client Interchange
-  description: Bundle import and export, the proposal document both ways, drift checks and landing records.
+  description: Bundle import and export, the proposal document both ways and landing records.
   attributes:
     status: delivered
   metadata:

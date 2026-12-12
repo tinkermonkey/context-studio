@@ -88,21 +88,6 @@ product.feature.approval-policy:
     created_at: 2026-11-19T16:21:41.307Z
     updated_at: 2026-11-19T16:21:41.307Z
     version: 1
-product.feature.check-drift:
-  id: 7db54184-cf3a-477d-8185-e9e791109d34
-  path: product.feature.check-drift
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Check Drift
-  description: Compare the mirrored dr_spec taxonomy with the DR spec on disk and propose the difference (from the taxonomy page).
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
 product.feature.export-bundle:
   id: 55c60001-ee33-42d7-a349-52f9b60e2700
   path: product.feature.export-bundle

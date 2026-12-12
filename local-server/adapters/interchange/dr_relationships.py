@@ -2,13 +2,12 @@
 Documentation Robotics (DR) relationship types in the workspace, and the rules
 a change proposal's operations on them are under.
 
-The DR spec is held as the `dr_spec` taxonomy (see
-`scripts/dr_ontology_loader.py`): one class per spec node, and one property
+The DR spec is held as the `dr_spec` taxonomy (imported as a bundle): one class per spec node, and one property
 definition per relationship schema, each keyed back to DR by an external
 reference (source "documentation_robotics"; a class's identifier is its spec
 node id, a property definition's the relationship id
-"{source}.{predicate}.{destination}"). The loader and `DrRelationshipRules`, which
-ProposalService applies to changes of DR relationship types, share what is here.
+"{source}.{predicate}.{destination}"). `DrRelationshipRules`, which
+ProposalService applies to changes of DR relationship types, is here.
 """
 
 from __future__ import annotations

@@ -186,41 +186,14 @@ describe("TaxonomyPage", () => {
       expect(mirrors).toHaveClass("mono");
       expect(mirrors).toHaveAttribute("title", "git@github.com:x/dr.git");
     });
-
-    it("opens the drift check from the DR taxonomy's header", async () => {
-      const user = userEvent.setup();
-      render(<TaxonomyPage id="tax-1" />);
-
-      const button = await screen.findByTestId("taxonomy-check-drift");
-      expect(button).toBe(screen.getByRole("button", { name: /Check drift/ }));
-      expect(button).toHaveClass("btn", "btn--ghost");
-      expect(screen.queryByTestId("taxonomy-mirrors")).not.toBeInTheDocument();
-
-      await user.click(button);
-
-      expect(screen.getByTestId("dr-drift-dialog")).toBeInTheDocument();
-      expect(screen.getByTestId("dr-drift-spec-dir")).toBeInTheDocument();
-    });
-
-    it("offers no drift check on another taxonomy", async () => {
-      server.use(
-        http.get("*/api/taxonomies/:id", () =>
-          HttpResponse.json({ ...taxonomy, identifier: "house" }),
-        ),
-      );
-      render(<TaxonomyPage id="tax-1" />);
-
-      expect(await screen.findByTestId("taxonomy-export-bundle")).toBeInTheDocument();
-      expect(screen.queryByTestId("taxonomy-check-drift")).not.toBeInTheDocument();
-    });
   });
 
   describe("Export bundle", () => {
     const bundle = {
       format: "context-studio-bundle",
       version: 0,
-      source: "dr_spec",
-      taxonomy: { identifier: "dr_spec", title: "Documentation Robotics" },
+      source: "sample",
+      taxonomy: { identifier: "sample", title: "Documentation Robotics" },
       classes: [],
     };
     let downloads: { filename: string; href: string }[];
@@ -248,7 +221,7 @@ describe("TaxonomyPage", () => {
       const button = await screen.findByTestId("taxonomy-export-bundle");
       expect(button).toBe(screen.getByRole("button", { name: /Export bundle/ }));
       expect(button).toHaveClass("btn", "btn--ghost");
-      expect(button).toHaveAttribute("title", "Download dr_spec.bundle.json");
+      expect(button).toHaveAttribute("title", "Download sample.bundle.json");
       expect(button).toHaveAttribute("aria-busy", "false");
       expect(button).toBeEnabled();
     });
@@ -267,7 +240,7 @@ describe("TaxonomyPage", () => {
       await user.click(await screen.findByTestId("taxonomy-export-bundle"));
 
       await vi.waitFor(() =>
-        expect(downloads).toEqual([{ filename: "dr_spec.bundle.json", href: "blob:bundle" }]),
+        expect(downloads).toEqual([{ filename: "sample.bundle.json", href: "blob:bundle" }]),
       );
       expect(requested).toBe("tax-1");
       expect(blobs[0].type).toBe("application/json");

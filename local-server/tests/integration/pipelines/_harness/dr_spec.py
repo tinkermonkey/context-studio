@@ -10,14 +10,12 @@ regenerate a snapshot.
 
 Tests and benchmarks that only need the DR taxonomy as a corpus build it from
 the snapshot's Context Studio bundle (`dr_spec_bundle`, `import_dr_spec_bundle`),
-through the standard bundle import, not the DR spec loaders. The spec snapshots
-(`dr_spec_dir`) remain for the tests of those loaders.
+through the standard bundle import. The one spec snapshot (`dr_spec_dir`) is read by
+the evidence pack golden test, for the node types and predicate catalog.
 
-Context Studio's own DR model is written for a newer spec than the cassette
-pin, so its import test uses its own snapshot (`MODEL_DR_SPEC_VERSION`). The
-DR golden tests (DR's claims and bench gold, its claimEvidence strings, spec
-drift) compare against output DR made from one spec, so they keep that
-snapshot (`GOLDEN_DR_SPEC_VERSION`) when the model moves on.
+The DR golden tests (DR's claims and bench gold, its claimEvidence strings) compare
+against output DR made from one spec, so they keep that snapshot
+(`GOLDEN_DR_SPEC_VERSION`).
 """
 
 import atexit
@@ -42,8 +40,6 @@ from scripts.import_bundle import build_bundle_importer
 # The identifier of the taxonomy a DR spec bundle creates
 DR_SPEC_TAXONOMY_IDENTIFIER = "dr_spec"
 PINNED_DR_SPEC_VERSION = "0.8.4"
-# The spec version documentation-robotics/model/ is written for.
-MODEL_DR_SPEC_VERSION = "0.21.0"
 # The spec version the DR golden fixtures were made against.
 GOLDEN_DR_SPEC_VERSION = "0.10.0"
 DR_SPEC_FIXTURE_DIR = Path(__file__).resolve().parents[2] / "fixtures" / "dr_spec"
@@ -61,11 +57,6 @@ def dr_spec_dir(version: str) -> Path:
     with tarfile.open(DR_SPEC_FIXTURE_DIR / f"dr_spec_{version}.tar.xz", "r:xz") as archive:
         archive.extractall(extract_root, filter="data")
     return extract_root / "spec"
-
-
-def pinned_dr_spec_dir() -> Path:
-    """The pinned spec snapshot's `spec/` dir (the version the cassettes were recorded on)."""
-    return dr_spec_dir(PINNED_DR_SPEC_VERSION)
 
 
 @cache
