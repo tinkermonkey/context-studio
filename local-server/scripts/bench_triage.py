@@ -3,7 +3,7 @@ Score claim triage against people's verdicts (#1522), as DR's triage-bench.ts do
 
 Runs the claim_triage pipeline in-process on a taxonomy's claims that have a
 verdict (recorded in Context Studio, or imported from DR's bench gold with
-scripts/import_dr_claims.py), then prints a markdown table comparable with DR's
+scripts/import_claims.py), then prints a markdown table comparable with DR's
 report-clef@evidence.md, and the claims whose validity it missed.
 
 Usage (from local-server/; calls the decision model unless --score-only):
