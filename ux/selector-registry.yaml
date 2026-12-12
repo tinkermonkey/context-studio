@@ -3888,7 +3888,7 @@ selectors:
     description: "Inspector Decision section of an operation awaiting a decision"
   - selector: operation-failed-callout
     component: src/components/proposals/review/TypeDecision.tsx
-    description: "After a failed edit of a DR relationship type: what can be done (edit again, apply as proposed, reject); the failure and its reason are the inspector's review-failed"
+    description: "After a failed edit of a relationship type: what can be done (edit again, apply as proposed, reject); the failure and its reason are the inspector's review-failed"
   - selector: operation-accept
     component: src/components/proposals/review/TypeDecision.tsx
     description: "Accept (Apply anyway when stale, Apply again when failed)"
@@ -3909,7 +3909,7 @@ selectors:
     description: "Delete as proposed / Replace with another triple (deletes only)"
   - selector: operation-edit-source
     component: src/components/proposals/review/ReviewTripleEditor.tsx
-    description: "Source spec node id input (dr_spec classes as suggestions)"
+    description: "Source class identifier input (the taxonomy's classes as suggestions)"
   - selector: operation-edit-predicate
     component: src/components/proposals/review/ReviewTripleEditor.tsx
     description: "Predicate input (the predicate catalog as suggestions)"
