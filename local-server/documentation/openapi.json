@@ -16143,7 +16143,7 @@
           "yields_to_schema": {
             "type": "boolean",
             "title": "Yields To Schema",
-            "description": "Schema operations never block on its data, which follows them instead (set by the DR model loader; no UI toggle)",
+            "description": "Schema operations never block on its data, which follows them instead (no UI toggle)",
             "default": false
           },
           "individual_count": {
@@ -27556,7 +27556,7 @@
             },
             "type": "array",
             "title": "External References",
-            "description": "References to the source it was imported from (dr_spec: the DR spec, whose metadata holds the predicate catalog)"
+            "description": "References to the source it was imported from"
           },
           "created_at": {
             "anyOf": [

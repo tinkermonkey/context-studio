@@ -7604,7 +7604,7 @@ export interface components {
       title: string;
       /**
        * Yields To Schema
-       * @description Schema operations never block on its data, which follows them instead (set by the DR model loader; no UI toggle)
+       * @description Schema operations never block on its data, which follows them instead (no UI toggle)
        * @default false
        */
       yields_to_schema: boolean;
@@ -14075,7 +14075,7 @@ export interface components {
       color?: string | null;
       /**
        * External References
-       * @description References to the source it was imported from (dr_spec: the DR spec, whose metadata holds the predicate catalog)
+       * @description References to the source it was imported from
        */
       external_references?: components["schemas"]["ExternalReferenceResponse"][];
       /**
