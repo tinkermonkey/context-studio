@@ -1102,24 +1102,6 @@ api.response.demo-dataset-load-response:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
-api.response.dr-decision-response:
-  id: e5534f49-b4da-49be-a7c1-18ba3eb985ae
-  path: api.response.dr-decision-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: DrDecisionResponse
-  attributes:
-    description: DrDecisionResponse
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/proposals.py
-        symbol: DrDecisionResponse
-  metadata:
-    created_at: 2026-11-19T15:15:02.501Z
-    updated_at: 2026-11-19T15:15:02.501Z
-    version: 1
 api.response.drift-response:
   id: 2f4296cf-cd59-469e-9a45-a39e5398bd20
   path: api.response.drift-response

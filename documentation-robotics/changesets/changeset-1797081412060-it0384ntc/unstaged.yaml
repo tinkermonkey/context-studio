@@ -1,0 +1,57 @@
+- sequence: 18
+  removedAt: 25
+  change:
+    type: add
+    elementId: ux.dataconfig.use-export-proposal-document
+    layerName: ux
+    after:
+      id: 054f4a50-b1de-4a80-824a-f96cb2fa220a
+      path: ux.dataconfig.use-export-proposal-document
+      spec_node_id: ux.dataconfig
+      type: dataconfig
+      layer_id: ux
+      name: useExportProposalDocument
+      description: "GET /api/proposals/{proposal_id}/document: the Export document button downloads it."
+      attributes:
+        source: api
+        target: api.operation.get-proposal-document
+      source_reference:
+        provenance: extracted
+        locations:
+          - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+            symbol: useExportProposalDocument
+      metadata:
+        created_at: 2026-12-12T13:17:04.302Z
+        updated_at: 2026-12-12T13:17:04.302Z
+        version: 1
+    timestamp: 2026-12-12T13:17:04.362Z
+#
+- sequence: 19
+  removedAt: 26
+  change:
+    type: relationship-add
+    elementId: ux.view.proposal-detail-view::binds-to::ux.dataconfig.use-export-proposal-document
+    layerName: ux
+    after:
+      source: ux.view.proposal-detail-view
+      target: ux.dataconfig.use-export-proposal-document
+      predicate: binds-to
+      layer: ux
+      category: structural
+    timestamp: 2026-12-12T13:17:04.362Z
+#
+- sequence: 21
+  removedAt: 27
+  change:
+    type: relationship-add
+    elementId: ux.dataconfig.use-export-proposal-document::maps-to::api.operation.get-proposal-document
+    layerName: ux
+    after:
+      source: ux.dataconfig.use-export-proposal-document
+      target: api.operation.get-proposal-document
+      predicate: maps-to
+      layer: ux
+      targetLayer: api
+      category: structural
+    timestamp: 2026-12-12T13:17:18.528Z
+#

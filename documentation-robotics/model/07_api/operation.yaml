@@ -3210,29 +3210,6 @@ api.operation.get-proposal:
     created_at: 2026-11-19T14:46:21.105Z
     updated_at: 2026-11-19T14:46:21.105Z
     version: 1
-api.operation.get-proposal-decisions:
-  id: 8a552d3c-45ec-420b-afff-d47e4bb52849
-  path: api.operation.get-proposal-decisions
-  spec_node_id: api.operation
-  type: operation
-  layer_id: api
-  name: Get Proposal Decisions
-  description: The decisions on a DR reflection-plan proposal, for DR's client.
-  attributes:
-    operationId: get_proposal_decisions_api_proposals__proposal_id__decisions_get
-    summary: Get Proposal Decisions
-    tags: proposals
-    http_method: GET
-    http_path: /api/proposals/{proposal_id}/decisions
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/proposals_routes.py
-        symbol: get_proposal_decisions
-  metadata:
-    created_at: 2026-11-19T14:46:21.105Z
-    updated_at: 2026-11-19T14:46:21.105Z
-    version: 1
 api.operation.add-proposal-operations:
   id: 8f301186-a5e8-4103-9a81-b568f70483e4
   path: api.operation.add-proposal-operations
