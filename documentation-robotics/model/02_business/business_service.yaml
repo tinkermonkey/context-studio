@@ -53,7 +53,7 @@ business.businessservice.client-interchange-service:
   type: businessservice
   layer_id: business
   name: Client Interchange Service
-  description: Import client plans and bundles as proposals, run drift checks against a client spec, export decisions, spec changes and bundles, and record landings.
+  description: Import client plans and bundles as proposals, run drift checks against a client spec, export decisions and bundles, and record landings.
   source_reference:
     provenance: manual
     locations:

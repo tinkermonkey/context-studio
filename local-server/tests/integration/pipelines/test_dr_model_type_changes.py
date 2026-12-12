@@ -3,9 +3,8 @@ Schema changes to the relationship types Context Studio's own DR model uses
 (#1417): a reverse swaps the ends of every relationship of the type in place
 (ids, provenance and creation time kept) and a rename keeps them, in one
 transaction with the type's change; an in-use retarget waits for a
-resolution; reverting the proposal restores types and relationships, and
-reverting the run that made a relationship still removes it; and the export
-carries the change records in the action shape of DR's `applied-*.json`.
+resolution; and reverting the proposal restores types and relationships, and
+reverting the run that made a relationship still removes it.
 
 Built like test_dr_model_import.py: the model's spec snapshot
 (`MODEL_DR_SPEC_VERSION`, with its predicate catalog as dist/base.json), then
@@ -28,7 +27,6 @@ from sqlalchemy.orm import sessionmaker
 
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.interchange.dr_relationships import DR_TAXONOMY_IDENTIFIER, DrRelationshipRules
-from adapters.interchange.dr_spec_changes import spec_changes_for
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
 from adapters.persistence.sqlite.connection import create_local_db_engine
 from adapters.persistence.sqlite.models import Base
@@ -323,43 +321,6 @@ def test_reverting_the_run_that_made_a_relationship_removes_it_after_a_reverse(p
     assert repo.get_relationship(made.id) is None
 
 
-def test_the_export_carries_the_records_as_drs_change_actions(parts):
-    repo, proposals = parts.repo, parts.proposals
-    proposal = reverse_and_rename(parts)
-    decisions = proposals.decisions_of(proposal.id)
-
-    document = spec_changes_for(proposal, repo, decisions)
-
-    first, second = proposal.operations
-    assert [
-        {k: r[k] for k in ("action", "kind", "from", "to", "swap", "operation_id")}
-        for r in document["records"]
-    ] == [
-        {
-            "action": "rename",
-            "kind": "cs:reverse",
-            "from": REVERSED,
-            "to": AFTER_REVERSE,
-            "swap": True,
-            "operation_id": first.id,
-        },
-        {
-            "action": "rename",
-            "kind": "cs:rename",
-            "from": RENAMED,
-            "to": AFTER_RENAME,
-            "swap": False,
-            "operation_id": second.id,
-        },
-    ]
-    assert all(r["proposal_id"] == proposal.id and r["p"] == 1.0 for r in document["records"])
-    assert document["records"][0]["applied_at"] == decisions[first.id].decided_at.isoformat()
-    assert [(c["previous_relationship_id"], c["relationship_id"]) for c in document["changes"]] == [
-        (REVERSED, AFTER_REVERSE),
-        (RENAMED, AFTER_RENAME),
-    ]
-
-
 def _model_blocks(repo):
     """Make the model's dataset an ordinary one, which blocks schema operations."""
     for dataset in repo.list_datasets():
@@ -382,31 +343,6 @@ def test_an_in_use_retarget_waits_for_a_resolution(parts):
     assert "a retarget needs a resolution" in failed.reason
     assert edges(repo, retargeted) == before
     assert prop_by_dr_id(repo, RETARGETED).id == retargeted.id
-
-
-def test_a_retarget_that_moved_its_relationships_exports_like_a_moved_delete(parts):
-    """The old triple's relationships went to the reversed type: DR moves them there too."""
-    repo = parts.repo
-    retargeted, replacement = prop_by_dr_id(repo, RETARGETED), prop_by_dr_id(repo, REVERSED_TWIN)
-    moved = edges(repo, retargeted)
-    proposal = propose_edits(parts, "Retarget", retargeted)
-    (op,) = proposal.operations
-    edit = {"range_class_id": class_by_dr_id(repo, RETARGET_RANGE).id}
-    resolution = InUseResolution(strategy=MOVE, replacement_property_id=replacement.id)
-
-    applied = parts.proposals.apply(
-        proposal.id, [op.id], edits={op.id: edit}, resolutions={op.id: resolution}
-    )
-
-    (op,) = applied.operations
-    assert op.status is OperationStatus.APPLIED, op.reason
-    assert edges(repo, retargeted) == set()
-    assert {(t, s) for _, s, t, *_ in moved} <= {(s, t) for _, s, t, *_ in edges(repo, replacement)}
-    records = spec_changes_for(applied, repo, parts.proposals.decisions_of(applied.id))["records"]
-    assert [(r["action"], r["kind"], r["from"], r["to"], r["swap"]) for r in records] == [
-        ("delete", "cs:retarget", RETARGETED, REVERSED_TWIN, True),
-        ("create", "cs:retarget", AFTER_RETARGET, AFTER_RETARGET, False),
-    ]
 
 
 def test_the_sample_model_yields_to_a_retarget_and_a_revert_restores_it(parts):

@@ -5,7 +5,7 @@ business.contract.dr-interchange-contract:
   type: contract
   layer_id: business
   name: DR Interchange Contract
-  description: dr-reflection-plan/1 in; cs-dr-spec-changes/1 and decisions out. Agreed with DR on 2026-10-27 and extended since.
+  description: "dr-reflection-plan/1 in; decisions out. The cs-dr-spec-changes/1 export was removed (#1911): the proposal document replaces it. Agreed with DR on 2026-10-27 and extended since."
   source_reference:
     provenance: manual
     locations:

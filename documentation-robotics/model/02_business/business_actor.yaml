@@ -21,7 +21,7 @@ business.businessactor.documentation-robotics-project:
   type: businessactor
   layer_id: business
   name: Documentation Robotics Project
-  description: Client project whose spec is the mirrored dr_spec taxonomy; its maintainer agent submits reflection plans and lands decisions and spec changes.
+  description: Client project whose spec is the mirrored dr_spec taxonomy; its maintainer agent submits reflection plans and lands decisions.
   source_reference:
     provenance: manual
     locations:

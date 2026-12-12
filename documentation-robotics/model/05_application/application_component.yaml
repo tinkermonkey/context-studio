@@ -758,25 +758,6 @@ application.applicationcomponent.dr-reflection-plan-importer:
     created_at: 2026-11-19T14:51:26.963Z
     updated_at: 2026-11-19T14:51:26.963Z
     version: 1
-application.applicationcomponent.dr-spec-changes-exporter:
-  id: aed7984e-5a16-486d-838d-71c67596125b
-  path: application.applicationcomponent.dr-spec-changes-exporter
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DR Spec Changes Exporter
-  description: Exports a decided proposal's applied DR spec changes in the cs-dr-spec-changes/1 format.
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/dr_spec_changes.py
-        symbol: spec_changes_for
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
 application.applicationcomponent.dr-decisions-exporter:
   id: 75c30cb4-bfb5-4ff2-93c2-5ea075af0203
   path: application.applicationcomponent.dr-decisions-exporter
@@ -917,7 +898,7 @@ application.applicationcomponent.interchange-chat-tools:
   type: applicationcomponent
   layer_id: application
   name: Interchange Chat Tools
-  description: "Chat/MCP tools for clients: submit a proposal document and read any proposal as one (submit_proposal_document, get_proposal_document); and, until DR moves to the document, submit a DR reflection plan and read spec changes and decisions."
+  description: "Chat/MCP tools for clients: submit a proposal document and read any proposal as one (submit_proposal_document, get_proposal_document); and, until DR moves to the document, submit a DR reflection plan and read its decisions."
   attributes:
     type: internal
   source_reference:
