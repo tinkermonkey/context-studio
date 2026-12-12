@@ -16,7 +16,6 @@ from pathlib import Path
 
 import pytest
 
-from adapters.interchange.dr_relationships import DR_TAXONOMY_IDENTIFIER
 from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
 from adapters.persistence.sqlite.connection import create_local_db_engine, create_session_factory
 from adapters.persistence.sqlite.models import Base
@@ -31,6 +30,7 @@ from scripts.import_claims import read_jsonl
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.fakes.fake_note_splitter import FakeNoteSplitter
 from tests.integration.pipelines._harness.dr_spec import (
+    DR_SPEC_TAXONOMY_IDENTIFIER,
     GOLDEN_DR_SPEC_VERSION,
     dr_spec_bundle,
     import_dr_spec_bundle,
@@ -161,7 +161,7 @@ def test_dr_notes_split_into_dr_claims_with_resolved_entities(dr):
     split = dr_split(dr_claims)
     texts = {note_id: text for note_id, _, text in DR_NOTES}
     llm = FakeNoteSplitter({texts[note_id][:60]: rows for note_id, rows in split.items()})
-    taxonomy = repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER)
+    taxonomy = repo.get_by_identifier(DR_SPEC_TAXONOMY_IDENTIFIER)
     # The client's side: the {notes} contract takes a Context Studio id or
     # identifier as subject, so DR sends its spec node id as the class identifier
     # the DR loader gives it ("api.callback" -> "api_callback")
@@ -202,7 +202,7 @@ def test_a_split_run_leaves_imported_dr_bench_gold_alone(dr):
     """DR's imported claims carry bench-gold verdicts; splitting their note again skips it."""
     repo, claims = dr
     import_claims_file(claims, repo, read_claims_file(read_jsonl(CLAIMS_FILE)))
-    taxonomy = repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER)
+    taxonomy = repo.get_by_identifier(DR_SPEC_TAXONOMY_IDENTIFIER)
     note_ref = "node:security.accesscondition"
     by_note = ClaimFilter(taxonomy_id=taxonomy.id, note_ref=note_ref)
     before = {c.key: (c.text, c.verdict) for c in claims.list_claims(by_note)}

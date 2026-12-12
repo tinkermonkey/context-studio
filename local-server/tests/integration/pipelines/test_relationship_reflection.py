@@ -1,10 +1,10 @@
 """
 Integration tests for the schema relationship reflection pipeline (#1410), run
 through the background executor on real SQLite with the pinned DR spec (0.8.4)
-imported: the run asks every relationship type in scope its sorting questions
-(a scripted decision model, no network), records progress, cost and latency,
-and links the one change proposal it makes; the DR relationship identity of a
-proposed rename is completed so the operation applies.
+bundle imported as a corpus: the run asks every relationship type in scope its
+sorting questions (a scripted decision model, no network), records progress,
+cost and latency, and links the one change proposal it makes; the proposed
+retarget applies as any update does.
 """
 
 import re
@@ -18,11 +18,6 @@ import pytest
 from sqlalchemy.orm import sessionmaker
 
 from adapters.events.in_process import InProcessEventPublisher
-from adapters.interchange.dr_relationships import (
-    DR_TAXONOMY_IDENTIFIER,
-    DrRelationshipRules,
-    dr_relationship_id,
-)
 from adapters.persistence.sqlite.batch_repo import BatchRepository
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
 from adapters.persistence.sqlite.connection import create_local_db_engine
@@ -47,39 +42,37 @@ from domain.versioning.revert_service import RevertService
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.fakes.fake_llm_provider import FakeLLMProvider
 from tests.integration.pipelines._harness.dr_spec import (
+    DR_SPEC_TAXONOMY_IDENTIFIER,
     import_dr_spec_bundle,
     pinned_dr_spec_bundle,
 )
 from tests.utils.change_recording import wire_change_recorder
 
-RENAMED = "api.operation.delivers.api.response"
-KEPT = "api.operation.aggregates.api.parameter"
+RETARGETED = "operation_delivers_response"
+KEPT = "operation_aggregates_parameter"
 _TRIPLE = re.compile(r"The catalog says '(\S+) (\S+) (\S+)'")
 
 
-class RenamingModel:
+class RetargetingModel:
     """
-    Keeps every relationship type except `rename` (a 'source predicate target'
-    string), whose best predicate is the first other forward predicate offered.
+    Keeps every relationship type except `retarget` (a 'source predicate target'
+    string), whose best target is `new_target`.
     """
 
     name = "scripted"
     is_configured = True
 
-    def __init__(self, rename):
-        self.rename = rename
+    def __init__(self, retarget, new_target):
+        self.retarget = retarget
+        self.new_target = new_target
         self.calls = 0
 
     def decide(self, state, questions):
         self.calls += 1
         source, predicate, target = _TRIPLE.search(questions["source_for"].instructions).groups()
         current = {"source_for": source, "target_for": target, "predicate_for": predicate}
-        if f"{source} {predicate} {target}" == self.rename:
-            current["predicate_for"] = next(
-                o
-                for o in questions["predicate_for"].criteria
-                if o not in (predicate, "none") and not o.startswith("reverse:")
-            )
+        if f"{source} {predicate} {target}" == self.retarget:
+            current["target_for"] = self.new_target
         out = {}
         for name, question in questions.items():
             options = list(question.options())
@@ -119,7 +112,7 @@ def spec_db():
             sessionmaker(bind=engine), FakeEmbeddingService(), pinned_dr_spec_bundle()
         )
         # DR mirrors this taxonomy: only its client, over MCP, may run the reflection
-        taxonomy = repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER)
+        taxonomy = repo.get_by_identifier(DR_SPEC_TAXONOMY_IDENTIFIER)
         repo.save_taxonomy(replace(taxonomy, mirrored=True))
         engine.dispose()
         yield path
@@ -141,7 +134,6 @@ def world(spec_db, tmp_path):
         ontology,
         repo,
         RevertService(change_repo=change_repo, ontology_repo=repo),
-        apply_rules=[DrRelationshipRules(repo)],
     )
     yield SimpleNamespace(
         session_factory=session_factory, repo=repo, proposals=proposals, engine=engine
@@ -149,12 +141,8 @@ def world(spec_db, tmp_path):
     engine.dispose()
 
 
-def by_dr_id(repo):
-    return {
-        dr_relationship_id(p.external_references): p
-        for p in repo.list_property_definitions(limit=None)
-        if dr_relationship_id(p.external_references)
-    }
+def by_identifier(repo):
+    return {p.identifier: p for p in repo.list_property_definitions(limit=None)}
 
 
 def make_executor(world, model):
@@ -186,19 +174,19 @@ def wait_for_end(runs, run_id, timeout=60.0):
     raise AssertionError("run did not finish")
 
 
-def test_background_run_proposes_a_dr_rename_that_applies(world):
-    props = by_dr_id(world.repo)
-    renamed, kept = props[RENAMED], props[KEPT]
-    taxonomy = world.repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER)
+def test_background_run_proposes_a_retarget_that_applies(world):
+    props = by_identifier(world.repo)
+    retargeted, kept = props[RETARGETED], props[KEPT]
+    taxonomy = world.repo.get_by_identifier(DR_SPEC_TAXONOMY_IDENTIFIER)
     # The workspace marks the DR taxonomy mirrored: only its client, over MCP, may run this
     assert taxonomy.mirrored
-    model = RenamingModel(rename="api_operation delivers api_response")
+    model = RetargetingModel("api_operation delivers api_response", "api_tag")
     executor = make_executor(world, model)
     run = executor.submit(
         PipelineType.SCHEMA_RELATIONSHIP_REFLECTION,
         "default",
         "default",
-        {"taxonomy_id": taxonomy.id, "scope": [renamed.id, kept.id], "requested_via": "mcp"},
+        {"taxonomy_id": taxonomy.id, "scope": [retargeted.id, kept.id], "requested_via": "mcp"},
     )
     executor.start()
     try:
@@ -219,15 +207,15 @@ def test_background_run_proposes_a_dr_rename_that_applies(world):
     assert proposal.source is ProposalSource.PIPELINE
     assert proposal.taxonomy_id == taxonomy.id
     (op,) = proposal.operations
-    assert op.op is OperationType.UPDATE and op.target_id == renamed.id
-    new_predicate = op.fields["canonical_predicate"]
-    new_id = f"api.operation.{new_predicate}.api.response"
-    # The DR identity of the new triple is completed, so the DR rules let it apply
-    assert dr_relationship_id(op.fields["external_references"]) == new_id
-    assert op.fields["identifier"] != renamed.identifier
+    assert op.op is OperationType.UPDATE and op.target_id == retargeted.id
+    tag = next(c for c in world.repo.list_classes(limit=None) if c.identifier == "api_tag")
+    assert op.fields["range_class_id"] == tag.id
 
     applied = world.proposals.apply(proposal.id, [op.id])
     assert applied.operations[0].status is OperationStatus.APPLIED, applied.operations[0].reason
-    after = world.repo.get_property_definition(renamed.id)
-    assert after.canonical_predicate == new_predicate
-    assert dr_relationship_id(after.external_references) == new_id
+    after = world.repo.get_property_definition(retargeted.id)
+    assert after.range_class_id == tag.id
+    assert (after.domain_class_id, after.canonical_predicate) == (
+        retargeted.domain_class_id,
+        retargeted.canonical_predicate,
+    )

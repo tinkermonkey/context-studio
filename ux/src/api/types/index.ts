@@ -4048,15 +4048,9 @@ export interface paths {
      *
      *     edits corrects property-definition updates and deletes before they apply:
      *     each replaces the operation's proposed fields, applied as an update. A field
-     *     problem, or a breach of the taxonomy's rules (for dr_spec: both classes are
-     *     DR spec classes, the predicate is in its predicate catalog, and no other
-     *     relationship type or operation has the triple), fails only that operation
-     *     with "invalid_edit: ..."; it stays open, to apply again with a corrected
-     *     edit or reject. For dr_spec the identifier and DR external reference follow
-     *     from the triple. What was applied is returned as the operation's
-     *     applied_fields. (An unedited property create between DR spec classes that
-     *     gives no DR external reference is created with the one its triple names;
-     *     it has no applied_fields.)
+     *     problem fails only that operation with "invalid_edit: ..."; it stays open,
+     *     to apply again with a corrected edit or reject. What was applied is
+     *     returned as the operation's applied_fields.
      *
      *     resolutions lets a relationship-type delete apply although relationships
      *     still use the type (its blockers list them): "move" gives each the
@@ -6167,7 +6161,7 @@ export interface components {
       force_stale?: string[];
       /**
        * Edits
-       * @description Operation id -> the reviewer's corrections, for ops in operation_ids. A property update/delete's edit is the complete Context Studio fields to apply as a property-definition update instead of the proposed ones (an edited delete applies as an update); for a dr_spec proposal the identifier and DR external reference follow from the triple (canonical_predicate, domain_class_id, range_class_id). An individual create's edit sets only title (non-empty) and/or class_ids (a non-empty list of class ids of the proposal's taxonomy), overriding the proposed values; the individual is created with the merged fields, recorded as applied_fields. An individual create applied as an existing near match (chosen_alternatives {"kind": "existing"}) takes no edit
+       * @description Operation id -> the reviewer's corrections, for ops in operation_ids. A property update/delete's edit is the complete Context Studio fields to apply as a property-definition update instead of the proposed ones (an edited delete applies as an update). An individual create's edit sets only title (non-empty) and/or class_ids (a non-empty list of class ids of the proposal's taxonomy), overriding the proposed values; the individual is created with the merged fields, recorded as applied_fields. An individual create applied as an existing near match (chosen_alternatives {"kind": "existing"}) takes no edit
        */
       edits?: {
         [key: string]: {

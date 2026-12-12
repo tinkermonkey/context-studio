@@ -30,31 +30,6 @@ class StubRevertService:
         return result
 
 
-class RecordingRules:
-    """ProposalApplyRules that records its calls, then refuses or completes."""
-
-    def __init__(self, refuse=None, add=None, governed=None):
-        self.calls = []
-        self.refuse = refuse
-        self.add = add or {}
-        self.governed = governed  # target ids it governs; None: every one
-
-    def governs(self, operation, fields):
-        return self.governed is None or operation.target_id in self.governed
-
-    def check(self, operation, fields):
-        self.calls.append(("check", operation.seq, dict(fields)))
-        if self.refuse:
-            raise ValueError(self.refuse)
-        return fields
-
-    def prepare(self, proposal, operation, fields, other_edits):
-        self.calls.append((proposal.id, operation.seq, dict(fields), dict(other_edits)))
-        if self.refuse:
-            raise ValueError(self.refuse)
-        return {**fields, **self.add}
-
-
 @pytest.fixture()
 def ontology():
     return OntologyService(FakeOntologyRepository(), FakeEmbeddingService(), FakeEventPublisher())
@@ -85,14 +60,8 @@ def graph(ontology):
     }
 
 
-def make_service(ontology, repo, rules=None):
-    return ProposalService(
-        FakeChangeProposalRepository(),
-        ontology,
-        repo,
-        StubRevertService(),
-        apply_rules=[rules] if rules else (),
-    )
+def make_service(ontology, repo):
+    return ProposalService(FakeChangeProposalRepository(), ontology, repo, StubRevertService())
 
 
 @pytest.fixture()
@@ -304,109 +273,6 @@ def test_text_starting_with_a_dollar_is_not_a_ref(service, graph, ontology):
 
     assert result.operations[0].status is OperationStatus.APPLIED, result.operations[0].reason
     assert ontology.get_property_definition(graph["near"]).title == "$5 attic"
-
-
-# -------------------------------------------------------------------- rules
-
-
-def test_the_taxonomys_rules_complete_the_edit(ontology, repo, graph):
-    rules = RecordingRules(add={"identifier": "next_to"})
-    service = make_service(ontology, repo, rules)
-    proposal = propose(
-        service,
-        graph,
-        draft(1, T.UPDATE, K.PROPERTY, graph["near"], title="close"),
-        draft(2, T.DELETE, K.PROPERTY, graph["far"]),
-    )
-    ops = by_seq(proposal)
-    edits = {ops[1].id: {"title": "next to"}, ops[2].id: {"title": "remote"}}
-
-    result = by_seq(service.apply(proposal.id, [ops[1].id, ops[2].id], edits=edits))
-
-    assert result[1].applied_fields == {"title": "next to", "identifier": "next_to"}
-    assert ontology.get_property_definition(graph["near"]).identifier == "next_to"
-    assert rules.calls[0] == (
-        proposal.id,
-        1,
-        {"title": "next to"},
-        {ops[2].id: {"title": "remote"}},
-    )
-    assert rules.calls[1][1] == 2 and rules.calls[1][3] == {ops[1].id: {"title": "next to"}}
-
-
-def test_a_refusal_by_the_rules_fails_only_that_operation(ontology, repo, graph):
-    rules = RecordingRules(refuse="that triple already exists", governed={graph["near"]})
-    service = make_service(ontology, repo, rules)
-    proposal = propose(
-        service,
-        graph,
-        draft(1, T.UPDATE, K.PROPERTY, graph["near"], title="close"),
-        draft(2, T.UPDATE, K.PROPERTY, graph["far"], title="distant"),
-    )
-    ops = by_seq(proposal)
-
-    result = by_seq(
-        service.apply(proposal.id, [ops[1].id, ops[2].id], edits={ops[1].id: {"title": "y"}})
-    )
-
-    assert result[1].status is OperationStatus.FAILED
-    assert result[1].reason == "invalid_edit: that triple already exists"
-    assert result[2].status is OperationStatus.APPLIED
-    assert ontology.get_property_definition(graph["near"]).title == "near"
-
-
-def test_what_the_rules_add_is_checked_too(ontology, repo, graph):
-    service = make_service(ontology, repo, RecordingRules(add={"range_class_id": "gone"}))
-    proposal = propose(service, graph, draft(1, T.UPDATE, K.PROPERTY, graph["near"], title="x"))
-    op = proposal.operations[0]
-
-    result = service.apply(proposal.id, [op.id], edits={op.id: {"title": "y"}}).operations[0]
-
-    assert result.status is OperationStatus.FAILED
-    assert result.reason.startswith("invalid_edit: range_class_id gone is not an existing")
-
-
-def test_rules_are_asked_only_for_targets_they_govern(ontology, repo, graph):
-    rules = RecordingRules(refuse="no", governed={graph["far"]})
-    service = make_service(ontology, repo, rules)
-    proposal = propose(
-        service,
-        graph,
-        draft(1, T.UPDATE, K.PROPERTY, graph["near"], title="x"),
-        draft(2, T.UPDATE, K.PROPERTY, graph["far"], title="y"),
-    )
-    ops = by_seq(proposal)
-    edits = {ops[1].id: {"title": "close"}, ops[2].id: {"title": "remote"}}
-
-    result = by_seq(service.apply(proposal.id, [ops[1].id, ops[2].id], edits=edits))
-
-    assert result[1].status is OperationStatus.APPLIED
-    assert result[2].reason == "invalid_edit: no"
-    assert [call[1] for call in rules.calls] == [2]
-
-
-def test_unedited_property_changes_are_checked_by_the_rules_that_govern_them(ontology, repo, graph):
-    rules = RecordingRules(refuse="X already exists", governed={graph["far"], None})
-    service = make_service(ontology, repo, rules)
-    proposal = propose(
-        service,
-        graph,
-        draft(1, T.UPDATE, K.PROPERTY, graph["near"], title="close"),
-        draft(2, T.UPDATE, K.PROPERTY, graph["far"], title="distant"),
-        draft(3, T.CREATE, K.PROPERTY, None, identifier="by", title="by"),
-        draft(4, T.UPDATE, K.CLASS, graph["room"], title="Chamber"),
-    )
-    ops = by_seq(proposal)
-
-    result = by_seq(service.apply(proposal.id, [o.id for o in ops.values()]))
-
-    assert result[1].status is OperationStatus.APPLIED  # not governed
-    assert result[2].status is OperationStatus.FAILED
-    assert result[2].reason == "refused: X already exists"
-    assert result[3].reason == "refused: X already exists"  # a create, governed (no target)
-    assert result[4].status is OperationStatus.APPLIED  # not a property
-    assert [(c[0], c[1]) for c in rules.calls] == [("check", 2), ("check", 3)]
-    assert ontology.get_property_definition(graph["far"]).title == "far"
 
 
 # -------------------------------------------------------------------- scope

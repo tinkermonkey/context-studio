@@ -9,11 +9,7 @@ from collections.abc import Mapping
 from hashlib import sha256
 from typing import Any, Callable, Type
 
-from adapters.interchange.dr_relationships import (
-    DrRelationshipRules,
-    dr_general_predicates_for,
-    dr_predicate_catalog_for,
-)
+from domain.ontology.evidence import taxonomy_predicate_catalog
 from domain.pipelines.advocate_review.orchestrator import (
     AdvocateReviewOrchestrator,
     AdvocateReviewState,
@@ -219,19 +215,13 @@ def _build_relationship_reflection(
             "ontology_repo, decision_models and proposal_service are required for "
             "RelationshipReflectionOrchestrator"
         )
-    # DR's predicate catalog, general predicates and relationship identity
-    # apply to the dr_spec taxonomy only; any other taxonomy reflects on its
-    # own predicates.
-    dr_rules = DrRelationshipRules(ontology_repo)
     return RelationshipReflectionOrchestrator(
         ontology_repo=ontology_repo,
         decision_models=decision_models,
         proposal_service=proposal_service,
-        predicate_catalog=lambda taxonomy_id: dr_predicate_catalog_for(ontology_repo, taxonomy_id),
-        general_predicates=lambda taxonomy_id: dr_general_predicates_for(
+        predicate_catalog=lambda taxonomy_id: taxonomy_predicate_catalog(
             ontology_repo, taxonomy_id
         ),
-        complete_fields=dr_rules.complete_triple_fields,
         config=services.get("refinement_config", {}),
         run_id=services.get("run_id"),
         status_writer=services.get("status_writer"),
@@ -254,8 +244,10 @@ def _build_claim_triage(
         decision_models=decision_models,
         claim_service=claim_service,
         proposal_service=services.get("proposal_service"),
-        # DR's predicate meanings for the dr_spec taxonomy's evidence packs
-        predicate_catalog=lambda taxonomy_id: dr_predicate_catalog_for(ontology_repo, taxonomy_id),
+        # The taxonomy's own predicate meanings for its evidence packs
+        predicate_catalog=lambda taxonomy_id: taxonomy_predicate_catalog(
+            ontology_repo, taxonomy_id
+        ),
         config=services.get("refinement_config", {}),
         run_id=services.get("run_id"),
         status_writer=services.get("status_writer"),
@@ -308,8 +300,10 @@ def _build_advocate_review(
         advocate_parameters=services.get("advocate_parameters"),
         # The ids an opinion may cite: the taxonomy's own, as a claim's
         in_taxonomy=claim_service.in_taxonomy if claim_service else None,
-        # DR's predicate meanings for the dr_spec taxonomy's evidence packs
-        predicate_catalog=lambda taxonomy_id: dr_predicate_catalog_for(ontology_repo, taxonomy_id),
+        # The taxonomy's own predicate meanings for its evidence packs
+        predicate_catalog=lambda taxonomy_id: taxonomy_predicate_catalog(
+            ontology_repo, taxonomy_id
+        ),
         # Advocates look the taxonomy up through the chat model's tool calling (#1782)
         chat_model=services.get("chat_model"),
         lookup_tools=services.get("advocate_lookup_tools"),

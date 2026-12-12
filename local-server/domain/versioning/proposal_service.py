@@ -184,7 +184,6 @@ if TYPE_CHECKING:
         ClaimRepository,
         EntitySourceRepository,
         PossibleDuplicateFinder,
-        ProposalApplyRules,
     )
     from domain.versioning.revert_service import RevertResult, RevertService
 
@@ -198,7 +197,6 @@ UNRESOLVED_REF = "unresolved_ref"
 APPLY_ERROR = "error"
 INVALID_EDIT = "invalid_edit"
 INVALID_EVIDENCE = "invalid_evidence"
-RULE_REFUSED = "refused"
 UNRESOLVABLE = "unresolvable"
 DOMAIN_RANGE_MISMATCH = "domain_range_mismatch"
 # A delete, or an allowed-value removal, that a mapping rule names (#1753)
@@ -926,7 +924,6 @@ class ProposalService:
         ontology_repo: OntologyRepository,
         revert_service: RevertService,
         approval_policies: ApprovalPolicyRepository | None = None,
-        apply_rules: Sequence[ProposalApplyRules] = (),
         transaction_scope: TransactionScope | None = None,
         event_publisher: EventPublisher | None = None,
         entity_sources: EntitySourceRepository | None = None,
@@ -945,8 +942,6 @@ class ProposalService:
             revert_service: Undoes everything applied under a proposal's run id
             approval_policies: Taxonomies' approval policies; without them
                 nothing auto-applies
-            apply_rules: Rules some property definitions are under (each
-                says which it governs); the rest get only the generic checks
             transaction_scope: Makes an operation of several steps (a resolved
                 relationship-type delete) atomic; without one, a step failing
                 keeps the steps before it
@@ -975,7 +970,6 @@ class ProposalService:
         self._repo = ontology_repo
         self._revert = revert_service
         self._policies = approval_policies
-        self._apply_rules = tuple(apply_rules)
         self._transaction_scope = transaction_scope
         self._event_publisher = event_publisher
         self._sources = entity_sources
@@ -2881,10 +2875,8 @@ class ProposalService:
                 elif operation.id in edits and operation.kind is K.RELATIONSHIP:
                     self._apply_edited_relationship(proposal, operation, edits[operation.id], refs)
                 elif operation.id in edits:
-                    others = {i: e for i, e in edits.items() if i != operation.id}
-                    edit = edits[operation.id]
                     self._apply_edited(
-                        proposal, operation, edit, others, forced, resolution, covered
+                        proposal, operation, edits[operation.id], forced, resolution, covered
                     )
                 elif resolution is not None and operation.op is OperationType.DELETE:
                     self._apply_resolved(operation, resolution, refs, proposal.id, forced, covered)
@@ -3472,18 +3464,11 @@ class ProposalService:
                     f"seq {deleted[replacement]} deletes"
                 )
 
-    def _rules_for(
-        self, operation: ProposedOperation, fields: dict[str, Any]
-    ) -> ProposalApplyRules | None:
-        """The rules that govern a property or predicate operation, if any."""
-        return next((r for r in self._apply_rules if r.governs(operation, fields)), None)
-
     def _apply_edited(
         self,
         proposal: ChangeProposal,
         operation: ProposedOperation,
         edit: dict[str, Any],
-        other_edits: dict[str, dict[str, Any]],
         forced: bool,
         resolution: InUseResolution | None = None,
         covered: Mapping[str, int] | None = None,
@@ -3493,14 +3478,6 @@ class ProposalService:
         def run() -> str:
             self._check_fresh(operation, forced)
             fields = self._checked_edit(operation, edit)
-            rules = self._rules_for(operation, fields)
-            if rules is not None:
-                try:
-                    fields = rules.prepare(proposal, operation, fields, other_edits)
-                except ValueError as exc:
-                    raise _ApplyFailed(INVALID_EDIT, str(exc)) from exc
-                fields = self._checked_edit(operation, fields)
-            # After the client's rules, whose reasons are the more specific.
             self._checked_edit_predicate(operation, fields)
             target_id: str = operation.target_id  # type: ignore[assignment]
             before = entity_snapshot(self._load(K.PROPERTY, target_id))
@@ -4305,16 +4282,6 @@ class ProposalService:
             if operation.text_edits:
                 self._rebase_text_edits(operation)
                 fields.update({name: operation.fields[name] for name in operation.text_edits})
-            if operation.kind in (K.PROPERTY, K.PREDICATE) and operation.op in (
-                OperationType.CREATE,
-                OperationType.UPDATE,
-            ):
-                rules = self._rules_for(operation, fields)
-                if rules is not None:
-                    try:
-                        fields = rules.check(operation, fields)
-                    except ValueError as exc:
-                        raise _ApplyFailed(RULE_REFUSED, str(exc)) from exc
             if operation.kind is K.PROPERTY and operation.op is OperationType.UPDATE:
                 return self._update_type(
                     operation,
@@ -4431,9 +4398,7 @@ class ProposalService:
     ) -> None:
         """
         Before a predicate delete, move the relationship types still using it to
-        its replacement. Each move is a predicate change of that type, so a
-        client's rules for it apply (DR refuses one: its relationship ids embed
-        the predicate, so delete or rename those types first).
+        its replacement.
         """
         target: str = operation.target_id  # type: ignore[assignment]
         replacement = None
@@ -4456,23 +4421,6 @@ class ProposalService:
                 " name a replacement",
             )
         for prop in users:
-            fields = {"canonical_predicate": replacement.identifier}
-            move = ProposedOperation(
-                seq=operation.seq,
-                op=OperationType.UPDATE,
-                kind=K.PROPERTY,
-                target_id=prop.id,
-                fields=fields,
-            )
-            rules = self._rules_for(move, fields)
-            if rules is not None:
-                try:
-                    rules.check(move, fields)
-                except ValueError as exc:
-                    raise _ApplyFailed(
-                        RULE_REFUSED,
-                        f"relationship type {prop.identifier} still uses the predicate: {exc}",
-                    ) from exc
             self._ontology.update_property_definition(
                 prop.id, canonical_predicate=replacement.identifier, update_canonical_predicate=True
             )
