@@ -3785,29 +3785,6 @@ api.operation.import-bundle:
     created_at: 2026-11-19T14:46:21.105Z
     updated_at: 2026-11-19T14:46:21.105Z
     version: 1
-api.operation.dr-spec-drift:
-  id: 8d72630e-9d66-4bc6-b49d-68390599f130
-  path: api.operation.dr-spec-drift
-  spec_node_id: api.operation
-  type: operation
-  layer_id: api
-  name: Dr Spec Drift
-  description: Report, or propose, the drift between the DR spec and its taxonomy.
-  attributes:
-    operationId: dr_spec_drift_api_v1_interchange_dr_spec_drift_post
-    summary: Dr Spec Drift
-    tags: interchange
-    http_method: POST
-    http_path: /api/v1/interchange/dr-spec/drift
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/drift_routes.py
-        symbol: dr_spec_drift
-  metadata:
-    created_at: 2026-11-19T14:46:21.105Z
-    updated_at: 2026-11-19T14:46:21.105Z
-    version: 1
 api.operation.list-decision-models:
   id: 1523ae38-0266-48b0-930d-58cc37e00398
   path: api.operation.list-decision-models

@@ -1102,24 +1102,6 @@ api.response.demo-dataset-load-response:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
-api.response.drift-response:
-  id: 2f4296cf-cd59-469e-9a45-a39e5398bd20
-  path: api.response.drift-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: DriftResponse
-  attributes:
-    description: DriftResponse
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/drift.py
-        symbol: DriftResponse
-  metadata:
-    created_at: 2026-11-19T15:15:02.501Z
-    updated_at: 2026-11-19T15:15:02.501Z
-    version: 1
 api.response.enqueue-batch-runs-response:
   id: 2cffe2f7-7150-4c2c-aeb2-e9d1011289dc
   path: api.response.enqueue-batch-runs-response

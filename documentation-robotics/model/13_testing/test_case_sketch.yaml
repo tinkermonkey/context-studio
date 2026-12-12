@@ -1187,7 +1187,7 @@ testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle:
   type: testcasesketch
   layer_id: testing
   name: Benchmarks and tests build the DR ontology from a bundle
-  description: The DR taxonomy the benchmark replay, the recognition episodes, the quality tournament, the cassette recorders and the evidence-pack golden test run against is read from the committed schema-only bundle of its spec version (tests/integration/fixtures/dr_spec/dr_spec_<version>.bundle.json.xz) and imported through the standard bundle import, not the DR spec loaders. The bundles were exported from what the loaders built, in the order they built it, with the bundle's own source reference dropped after import, so every prompt hashes as before and the recorded cassettes replay unchanged.
+  description: The DR taxonomy the benchmark replay, the recognition episodes, the quality tournament, the cassette recorders, the evidence-pack golden test and the notes-to-claims golden test run against is read from the committed schema-only bundle of its spec version (tests/integration/fixtures/dr_spec/dr_spec_<version>.bundle.json.xz) and imported through the standard bundle import. The bundles were exported from what the (removed) DR spec loader built, in the order it built it, with the bundle's own source reference dropped after import, so every prompt hashes as before and the recorded cassettes replay unchanged.
   attributes:
     status: automated
     implementationFormat: automated

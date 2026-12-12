@@ -953,28 +953,6 @@
     source_provenance: inferred
     confidence: high
     basis: shared source file
-- source: api.operation.dr-spec-drift
-  target: api.requestbody.dr-spec-drift-request
-  predicate: composes
-  layer: api
-  category: structural
-- source: api.operation.dr-spec-drift
-  target: api.responses.dr-spec-drift-responses
-  predicate: composes
-  layer: api
-  category: structural
-- source: api.operation.dr-spec-drift
-  target: product.feature.check-drift
-  predicate: exposes
-  layer: api
-  targetLayer: product
-  category: structural
-- source: api.operation.dr-spec-drift
-  target: application.applicationservice.drift-import-service
-  predicate: references
-  layer: api
-  targetLayer: application
-  category: structural
 - source: api.operation.enqueue-batch-runs
   target: api.requestbody.enqueue-batch-runs-request
   predicate: composes
@@ -4215,11 +4193,6 @@
   predicate: composes
   layer: api
   category: structural
-- source: api.responses.dr-spec-drift-responses
-  target: api.response.drift-response
-  predicate: composes
-  layer: api
-  category: structural
 - source: api.responses.enqueue-batch-runs-responses
   target: api.response.enqueue-batch-runs-response
   predicate: composes
@@ -5333,26 +5306,6 @@
   category: structural
 - source: application.applicationcomponent.dr-relationship-rules
   target: application.applicationservice.proposal-service
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.dr-spec-drift-planner
-  target: application.applicationservice.drift-import-service
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.dr-spec-drift-planner
-  target: application.applicationservice.drift-planner
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.dr-spec-drift-planner
-  target: application.applicationcomponent.dr-spec-reader
-  predicate: uses
-  layer: application
-  category: structural
-- source: application.applicationcomponent.dr-spec-reader
-  target: application.applicationservice.drift-import-service
   predicate: realizes
   layer: application
   category: structural
@@ -8122,34 +8075,6 @@
   layer: application
   targetLayer: product
   category: structural
-- source: application.applicationservice.drift-import-service
-  target: application.applicationservice.drift-planner
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationservice.drift-import-service
-  target: application.applicationservice.ontology-service
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationservice.drift-import-service
-  target: business.businessservice.client-interchange-service
-  predicate: realizes
-  layer: application
-  targetLayer: business
-  category: structural
-- source: application.applicationservice.drift-import-service
-  target: product.feature.check-drift
-  predicate: realizes
-  layer: application
-  targetLayer: product
-  category: structural
-- source: application.applicationservice.drift-import-service
-  target: motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client
-  predicate: satisfies
-  layer: application
-  targetLayer: motivation
-  category: structural
 - source: application.applicationservice.embedding-service
   target: application.applicationcomponent.caching-embedding-service
   predicate: serves
@@ -8657,11 +8582,6 @@
   category: structural
 - source: application.applicationservice.ontology-repository
   target: application.applicationcomponent.dr-relationship-rules
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.ontology-repository
-  target: application.applicationcomponent.dr-spec-drift-planner
   predicate: serves
   layer: application
   category: structural
@@ -12704,27 +12624,6 @@
   predicate: serves
   layer: product
   category: structural
-- source: product.feature.check-drift
-  target: product.softwarecapability.client-interchange
-  predicate: realizes
-  layer: product
-  category: structural
-- source: product.feature.check-drift
-  target: motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client
-  predicate: satisfies
-  layer: product
-  targetLayer: motivation
-  category: structural
-- source: product.feature.check-drift
-  target: product.persona.client-maintainer
-  predicate: serves
-  layer: product
-  category: structural
-- source: product.feature.check-drift
-  target: product.persona.ontology-curator
-  predicate: serves
-  layer: product
-  category: structural
 - source: product.feature.claim-history
   target: product.softwarecapability.claims-triage
   predicate: realizes
@@ -14003,11 +13902,6 @@
   targetLayer: motivation
   category: structural
 - source: product.userworkflow.adjudicate-a-client-plan
-  target: product.workflowstep.check-drift-against-the-client-spec
-  predicate: composes
-  layer: product
-  category: structural
-- source: product.userworkflow.adjudicate-a-client-plan
   target: product.workflowstep.client-lands-the-decisions
   predicate: composes
   layer: product
@@ -14217,16 +14111,6 @@
   predicate: uses
   layer: product
   category: structural
-- source: product.workflowstep.check-drift-against-the-client-spec
-  target: product.workflowstep.client-lands-the-decisions
-  predicate: flows-to
-  layer: product
-  category: structural
-- source: product.workflowstep.check-drift-against-the-client-spec
-  target: product.feature.check-drift
-  predicate: uses
-  layer: product
-  category: structural
 - source: product.workflowstep.clear-mechanical-operations-by-threshold
   target: product.workflowstep.judge-the-remaining-operations
   predicate: flows-to
@@ -14320,11 +14204,6 @@
 - source: product.workflowstep.revert-an-applied-proposal
   target: product.feature.reversal-proposals
   predicate: uses
-  layer: product
-  category: structural
-- source: product.workflowstep.review-the-client-plan
-  target: product.workflowstep.check-drift-against-the-client-spec
-  predicate: flows-to
   layer: product
   category: structural
 - source: product.workflowstep.review-the-client-plan
@@ -15111,12 +14990,6 @@
   category: structural
 - source: technology.systemsoftware.fast-api
   target: application.applicationcomponent.ui-static-route
-  predicate: serves
-  layer: technology
-  targetLayer: application
-  category: structural
-- source: technology.systemsoftware.git
-  target: application.applicationcomponent.dr-spec-reader
   predicate: serves
   layer: technology
   targetLayer: application
@@ -17696,18 +17569,6 @@
   layer: ux
   targetLayer: api
   category: structural
-- source: ux.dataconfig.use-dr-spec-drift
-  target: api.requestbody.dr-spec-drift-request
-  predicate: maps-to
-  layer: ux
-  targetLayer: api
-  category: structural
-- source: ux.dataconfig.use-dr-spec-drift
-  target: api.response.drift-response
-  predicate: maps-to
-  layer: ux
-  targetLayer: api
-  category: structural
 - source: ux.dataconfig.use-edge-attributes
   target: api.response.attribute-definition-response
   predicate: maps-to
@@ -19887,17 +19748,6 @@
   layer: ux
   targetLayer: product
   category: structural
-- source: ux.view.dr-spec-drift-dialog
-  target: ux.dataconfig.use-dr-spec-drift
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.view.dr-spec-drift-dialog
-  target: product.feature.check-drift
-  predicate: realizes
-  layer: ux
-  targetLayer: product
-  category: structural
 - source: ux.view.extract-source-view
   target: ux.dataconfig.use-cancel-extraction-run
   predicate: binds-to
@@ -21627,12 +21477,6 @@
   target: ux.subview.taxonomy-panel-editor
   predicate: composes
   layer: ux
-  category: structural
-- source: ux.view.taxonomy-detail-view
-  target: product.feature.check-drift
-  predicate: realizes
-  layer: ux
-  targetLayer: product
   category: structural
 - source: ux.view.taxonomy-detail-view
   target: product.feature.export-bundle

@@ -616,22 +616,6 @@ api.requestbody.dataset-create-request:
     created_at: 2026-11-19T15:15:02.502Z
     updated_at: 2026-11-19T15:15:02.502Z
     version: 1
-api.requestbody.dr-spec-drift-request:
-  id: 992d59f8-d05b-4ab0-90f8-c85766735a69
-  path: api.requestbody.dr-spec-drift-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: DrSpecDriftRequest
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/drift.py
-        symbol: DrSpecDriftRequest
-  metadata:
-    created_at: 2026-11-19T15:15:02.502Z
-    updated_at: 2026-11-19T15:15:02.502Z
-    version: 1
 api.requestbody.enqueue-batch-runs-request:
   id: 2699e916-bd58-4acb-b354-5bf2c65751b4
   path: api.requestbody.enqueue-batch-runs-request

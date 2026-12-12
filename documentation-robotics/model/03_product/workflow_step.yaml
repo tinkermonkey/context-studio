@@ -165,22 +165,6 @@ product.workflowstep.review-the-client-plan:
     created_at: 2026-11-19T16:21:41.309Z
     updated_at: 2026-11-19T16:21:41.309Z
     version: 1
-product.workflowstep.check-drift-against-the-client-spec:
-  id: 1299494f-be26-4d70-9da7-54efeedca01b
-  path: product.workflowstep.check-drift-against-the-client-spec
-  spec_node_id: product.workflowstep
-  type: workflowstep
-  layer_id: product
-  name: Check Drift Against the Client Spec
-  attributes:
-    sequence: 3
-    action: Compare the mirrored taxonomy with the client's spec on disk
-    outcome: Any difference becomes a proposal
-    optional: true
-  metadata:
-    created_at: 2026-11-19T16:21:41.309Z
-    updated_at: 2026-11-19T16:21:41.309Z
-    version: 1
 product.workflowstep.client-lands-the-decisions:
   id: ac1591d7-560e-4a3c-a257-0bae2ee47a7a
   path: product.workflowstep.client-lands-the-decisions

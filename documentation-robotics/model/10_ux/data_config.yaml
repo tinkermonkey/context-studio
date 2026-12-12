@@ -942,26 +942,6 @@ ux.dataconfig.use-demo-datasets:
     created_at: 2026-11-19T15:50:49.277Z
     updated_at: 2026-11-19T15:50:49.277Z
     version: 1
-ux.dataconfig.use-dr-spec-drift:
-  id: 0bdc826e-680d-412a-9358-6e526c4d2040
-  path: ux.dataconfig.use-dr-spec-drift
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useDrSpecDrift
-  description: POST /api/v1/interchange/dr-spec/drift.
-  attributes:
-    source: api
-    target: api.operation.dr-spec-drift
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/interchange/useDrSpecDrift.ts
-        symbol: useDrSpecDrift
-  metadata:
-    created_at: 2026-11-19T15:50:49.277Z
-    updated_at: 2026-11-19T15:50:49.277Z
-    version: 1
 ux.dataconfig.use-edge-attributes:
   id: ad521533-f0e3-4612-a5da-e5b1f40e18d9
   path: ux.dataconfig.use-edge-attributes

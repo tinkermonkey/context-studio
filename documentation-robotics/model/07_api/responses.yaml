@@ -1775,17 +1775,6 @@ api.responses.import-bundle-responses:
     created_at: 2026-11-19T15:16:15.179Z
     updated_at: 2026-11-19T15:16:15.179Z
     version: 1
-api.responses.dr-spec-drift-responses:
-  id: e00440b3-2f21-4680-b7bb-1055d2f35c90
-  path: api.responses.dr-spec-drift-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: dr-spec-drift-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.179Z
-    updated_at: 2026-11-19T15:16:15.179Z
-    version: 1
 api.responses.list-decision-models-responses:
   id: e755bdab-434f-474d-9d17-9c38099cd88c
   path: api.responses.list-decision-models-responses

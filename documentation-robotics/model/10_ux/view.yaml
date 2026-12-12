@@ -785,26 +785,6 @@ ux.view.taxonomy-publish-dialog:
     created_at: 2026-11-19T15:02:28.474Z
     updated_at: 2026-11-19T15:02:28.474Z
     version: 1
-ux.view.dr-spec-drift-dialog:
-  id: eee98deb-bcc3-4bee-96ec-5b0128784b30
-  path: ux.view.dr-spec-drift-dialog
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: DR Spec Drift Dialog
-  description: Report or propose drift between the DR spec and its taxonomy (taxonomy detail).
-  attributes:
-    type: dialog
-    routable: false
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/ontology/DrSpecDriftDialog.tsx
-        symbol: DrSpecDriftDialog
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
 ux.view.run-detail-drawer:
   id: 87ad4958-57b1-453b-878f-61e32986a99b
   path: ux.view.run-detail-drawer
