@@ -516,11 +516,10 @@ describe("a superseded proposal (#1624)", () => {
       ],
     });
     await openPage("op-router");
-    const link = await screen.findByTestId("proposal-supersede-superseded_by");
-    expect(link).toHaveTextContent("superseded by");
-    expect(within(link).getByRole("link", { name: "Newer extraction" })).toHaveAttribute(
-      "href",
-      "/app/proposals/proposal-9",
+    const rail = await screen.findByTestId("proposal-lineage");
+    expect(rail).toHaveAttribute(
+      "aria-label",
+      "Lineage: superseded by · Newer extraction → This proposal",
     );
     await screen.findByTestId("review-inspector");
     expect(screen.queryByTestId("review-correct")).not.toBeInTheDocument();
