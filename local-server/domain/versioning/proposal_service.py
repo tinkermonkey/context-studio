@@ -3266,12 +3266,9 @@ class ProposalService:
             operation = next((o for o in proposal.operations if o.id == operation_id), None)
             if operation is None:
                 raise ValueError(f"Change proposal {proposal.id} has no operation {operation_id}")
-            standing = [
-                d
-                for d in self._proposals.list_decisions(
-                    DecisionFilter(proposal_id=proposal.id, operation_ids=(operation_id,))
-                )
-            ]
+            standing = self._proposals.list_decisions(
+                DecisionFilter(proposal_id=proposal.id, operation_ids=(operation_id,))
+            )
             if not standing:
                 raise ChangeProposalStateError(
                     f"seq {operation.seq} of change proposal {proposal.id} is not decided;"
