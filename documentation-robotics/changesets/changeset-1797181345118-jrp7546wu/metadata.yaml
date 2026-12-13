@@ -1,0 +1,14 @@
+id: changeset-1797181345118-jrp7546wu
+name: extract-7e0cd47..96f44ba
+description: "As-built record of #1468: bulk delete/move filters on proposals"
+created: 2026-12-13T17:02:25.150Z
+modified: 2026-12-13T17:05:49.128Z
+status: recorded
+baseSnapshot: v2:sha256:1221b53baeab3d89a11c8824c3a58f0c9903b7c2b36601fa8ef5eaddfa6403cb
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797180391891-klo9uzrhh
+scope:
+  since: origin/main
+  codeCommit: 96f44bae137a323ad6e857d54c9311217e6a1434

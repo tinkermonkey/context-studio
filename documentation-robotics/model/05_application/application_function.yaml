@@ -734,3 +734,22 @@ application.applicationfunction.schema-change-flag:
     created_at: 2026-12-13T15:22:15.063Z
     updated_at: 2026-12-13T15:22:15.063Z
     version: 1
+application.applicationfunction.bulk-operation-expansion:
+  id: 2afd50e2-9c5b-4b86-bdf3-7e634a174e44
+  path: application.applicationfunction.bulk-operation-expansion
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Bulk operation expansion
+  description: "ProposalService.propose and amend turn a bulk filter (delete or move every individual of class X, within a dataset or not) into ordinary individual delete or class_ids update operations: direct members only, frozen when the proposal is written, each carrying the filter as its `bulk` group. Refuses a filter that matches nothing, an explicit operation on a target the filter covers (conflicting_op), and a proposal over the 500-operation cap after expansion (the error points to the bundle import)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.propose
+      - file: local-server/domain/versioning/bulk.py
+        symbol: expand
+  metadata:
+    created_at: 2026-12-13T16:46:42.596Z
+    updated_at: 2026-12-13T16:46:42.596Z
+    version: 1
