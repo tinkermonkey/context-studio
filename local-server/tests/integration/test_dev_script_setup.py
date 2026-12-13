@@ -515,3 +515,13 @@ def test_a_start_refused_for_an_earlier_instance_keeps_that_instance(repos, tool
     assert result.returncode != 0
     assert "left from an earlier instance" in result.stderr
     assert (state_dir / "state").exists()
+
+
+def test_teardown_names_each_thing_it_removes_once_after_a_reinstall(repos, tools):
+    _, worktree = repos
+    install_record(worktree / "ux" / "node_modules", STALE)
+    assert setup_with_venv(repos, tools).returncode == 0
+    assert setup(worktree, tools).returncode == 0
+    result = run("./dev.sh", "--worktree", "--teardown", cwd=worktree, env=tools.env)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.count("removed ux/node_modules") == 1

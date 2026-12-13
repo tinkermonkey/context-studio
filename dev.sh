@@ -156,8 +156,8 @@ is_our_server() {
   [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null && ps -o command= -p "$pid" | grep -q -- "$pattern"
 }
 
-record_link() { mkdir -p "$STATE_DIR"; echo "$1" >>"$LINKS_FILE"; }
 is_recorded() { [[ -f "$LINKS_FILE" ]] && grep -qx -- "$1" "$LINKS_FILE"; }
+record_link() { mkdir -p "$STATE_DIR"; is_recorded "$1" || echo "$1" >>"$LINKS_FILE"; }
 
 # Link one path (relative to the repo root) to the main checkout's copy.
 link_from_main() {
