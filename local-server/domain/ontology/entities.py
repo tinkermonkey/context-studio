@@ -262,8 +262,6 @@ class Dataset:
         taxonomy_id: The taxonomy whose schema the dataset's data uses
         identifier: Slug, unique within the taxonomy
         title: Display name
-        yields_to_schema: Schema operations never block on this dataset's data;
-            its data follows them instead
         created_at: Timestamp of creation
         last_modified: Timestamp of last modification
     """
@@ -272,7 +270,6 @@ class Dataset:
     taxonomy_id: str
     identifier: str
     title: str
-    yields_to_schema: bool = False
     created_at: datetime | None = None
     last_modified: datetime | None = None
 

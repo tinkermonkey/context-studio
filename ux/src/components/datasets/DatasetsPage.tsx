@@ -94,7 +94,6 @@ export function DatasetsPage({ taxonomyId, onTaxonomyChange }: DatasetsPageProps
         <span className="dataset-title-cell" data-testid={`dataset-row-${row.id}`}>
           <span className="dataset-title-cell__title">{row.title}</span>
           <span className="entity-muted-cell mono">{row.identifier}</span>
-          {row.yields_to_schema && <Chip variant="neutral">{copy.page.yieldsToSchema}</Chip>}
         </span>
       ),
     },

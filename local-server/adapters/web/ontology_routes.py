@@ -1910,7 +1910,6 @@ def _dataset_response(service: OntologyService, dataset: Dataset) -> DatasetResp
         taxonomy_id=dataset.taxonomy_id,
         identifier=dataset.identifier,
         title=dataset.title,
-        yields_to_schema=dataset.yields_to_schema,
         individual_count=service.count_individuals(dataset_id=dataset.id),
         relationship_count=service.count_relationships(dataset_id=dataset.id),
         created_at=dataset.created_at,

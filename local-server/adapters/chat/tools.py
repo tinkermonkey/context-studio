@@ -405,7 +405,6 @@ class ListDatasetsTool(_Tool):
                 "identifier": d.identifier,
                 "title": d.title,
                 "taxonomy_id": d.taxonomy_id,
-                "yields_to_schema": d.yields_to_schema,
                 "individuals": self._ontology.count_individuals(dataset_id=d.id),
                 "relationships": self._ontology.count_relationships(dataset_id=d.id),
             }

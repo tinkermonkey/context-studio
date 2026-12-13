@@ -160,11 +160,6 @@ class DatasetResponse(BaseModel):
     taxonomy_id: str
     identifier: str = Field(..., description="Slug, unique within the taxonomy")
     title: str
-    yields_to_schema: bool = Field(
-        default=False,
-        description="Schema operations never block on its data, which follows them instead "
-        "(no UI toggle)",
-    )
     individual_count: int = Field(default=0, description="Individuals in the dataset")
     relationship_count: int = Field(
         default=0, description="Relationships in the dataset (by their source individual)"

@@ -986,7 +986,6 @@ _DRY_RUN_KEYS = (
     "blockers",
     "domain_range_mismatch",
     "mapping_in_use",
-    "dataset_impact",
 )
 
 

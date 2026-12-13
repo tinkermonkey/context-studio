@@ -6,7 +6,6 @@ import type { Opinion } from "@/api/services/advocates";
 import { OpinionList } from "./AdvocateOpinions";
 import { latestPerAdvocate } from "./opinionModel";
 import {
-  datasetImpactText,
   decidedRecord,
   decisionState,
   mappingFailureOf,
@@ -760,16 +759,6 @@ export function ReviewInspector({
             busy={busy}
           />
         </>
-      )}
-      {!!operation.dataset_impact?.length && (
-        <FormCallout variant="info" icon="info" data-testid="review-dataset-impact">
-          Data that yields to the schema follows this change, without blocking it.
-          <ul className="review-impact" aria-label="Data that follows the change">
-            {operation.dataset_impact.map((impact) => (
-              <li key={impact.dataset_id}>{datasetImpactText(impact)}</li>
-            ))}
-          </ul>
-        </FormCallout>
       )}
       {ends.rejected.length > 0 ? (
         <FormCallout variant="warn" icon="alert" data-testid="review-ends-callout">

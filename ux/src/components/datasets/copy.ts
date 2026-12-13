@@ -14,7 +14,6 @@ export const datasetsCopy = {
     searchPlaceholder: "Search by title or identifier…",
     allTaxonomies: "All taxonomies",
     loadError: "Failed to load datasets",
-    yieldsToSchema: "yields to schema",
   },
   table: {
     title: "Dataset",

@@ -160,14 +160,6 @@ from domain.versioning.text_edits import (
     apply_text_edits,
     parse_text_edits,
 )
-from domain.versioning.yielding import (
-    DatasetImpact,
-    YieldPlan,
-    apply_yield,
-    plan_attribute_delete,
-    plan_class_delete,
-    plan_type_delete,
-)
 
 if TYPE_CHECKING:
     from domain.extraction.ports import SourceRepository
@@ -3848,20 +3840,14 @@ class ProposalService:
                     (e.relationship_id for e in edges), covered, needs_resolution=False
                 )
                 taxonomies = self._taxonomies_of(edges)
-                edges, follows = inspector.partition(edges)
                 resolved, replacement, swap = self._resolve_edges(
                     target_id, resolution, inspector, edges, run_id
                 )
-                if replacement is not None:
-                    # A move: the change record names its replacement, so follow it.
-                    self._yield_edges(inspector, follows, replacement, swap, run_id)
-                else:
-                    self._yield_type_delete(unused, inspector, follows, run_id)
                 self._ontology.delete_property_definition(target_id)
             # Committed: invalidate again, so no graph rebuilt mid-transaction stays cached.
             for taxonomy_id in sorted(taxonomies):
                 self._invalidate_graph(taxonomy_id)
-            # Nothing (but yielding data) used the type after all: it applied as proposed.
+            # Nothing used the type after all: it applied as proposed.
             if not resolved:
                 operation.type_change = unused
                 return target_id
@@ -3980,10 +3966,6 @@ class ProposalService:
                     needs_resolution=pair is PairMatch.DIFFERENT and resolution is None,
                 )
             taxonomies = self._taxonomies_of(edges)
-            follows: list[Any] = []
-            if pair is PairMatch.DIFFERENT:
-                # Only relationships of datasets that don't yield need a resolution.
-                edges, follows = inspector.partition(edges)
             if pair is PairMatch.DIFFERENT and edges and resolution is None:
                 raise _ApplyFailed(
                     APPLY_ERROR,
@@ -3994,10 +3976,6 @@ class ProposalService:
                 resolved, replacement, swap = self._resolve_edges(
                     target_id, resolution, inspector, edges, run_id
                 )
-            # Yielding relationships follow the type's change record: to the
-            # resolution's replacement when it moves them, else dropped (DR's
-            # record of a retarget deletes the old triple).
-            self._yield_edges(inspector, follows, replacement, swap, run_id)
             result = update()
             if pair is PairMatch.REVERSED and edges:
                 definitions = self._repo.list_attribute_definitions(
@@ -4032,123 +4010,6 @@ class ProposalService:
                 replacement=self._type_fields(replacement.id) if replacement else None,
             )
         return result
-
-    def _yield_type_delete(
-        self,
-        change: TypeChange,
-        inspector: InUseInspector,
-        follows: list[Any],
-        run_id: str,
-    ) -> None:
-        """Move or drop yielding relationships of a deleted type, per its change record."""
-        if not follows:
-            return
-        replacement = (
-            self._repo.get_property_definition(change.replacement["id"])
-            if change.replacement
-            else None
-        )
-        self._yield_edges(inspector, follows, replacement, change.swap, run_id)
-
-    def _yield_edges(
-        self,
-        inspector: InUseInspector,
-        follows: list[Any],
-        replacement: Any,
-        swap: bool,
-        run_id: str,
-    ) -> None:
-        """Move yielding relationships to the replacement where they fit; drop the rest."""
-        if follows:
-            plan = plan_type_delete(inspector, follows, replacement, swap)
-            apply_yield(self._ontology, plan, run_id)
-
-    def _yield_plan(
-        self,
-        operation: ProposedOperation,
-        refs: dict[str, ProposedOperation],
-        inspector: InUseInspector,
-    ) -> YieldPlan | None:
-        """
-        What an awaiting schema operation, as proposed, does to yielding datasets'
-        data (see domain.versioning.yielding); None when it touches none.
-        """
-        target_id = operation.target_id
-        if not target_id or operation.op not in (OperationType.DELETE, OperationType.UPDATE):
-            return None
-        yielding = inspector.yielding()
-        if not yielding:
-            return None
-        kind = operation.kind
-        if kind is K.PROPERTY and self._load(K.PROPERTY, target_id) is not None:
-            _, follows = inspector.partition(inspector.edges(target_id))
-            if not follows:
-                return None
-            if operation.op is OperationType.UPDATE:
-                return YieldPlan(drops=follows) if self._retargets(operation) else None
-            change = self._delete_change(self._type_fields(target_id), operation, refs)
-            if change.replacement:
-                replacement = self._repo.get_property_definition(change.replacement["id"])
-                return plan_type_delete(inspector, follows, replacement, change.swap)
-            replacement, swap = self._pending_replacement(operation, refs, target_id)
-            return plan_type_delete(inspector, follows, replacement, swap)
-        if operation.op is not OperationType.DELETE:
-            return None
-        if kind is K.CLASS:
-            return plan_class_delete(self._repo, inspector, yielding, target_id)
-        if kind is K.ATTRIBUTE:
-            attribute = self._repo.get_attribute_definition(target_id)
-            if attribute is not None:
-                return plan_attribute_delete(self._repo, inspector, yielding, attribute)
-        return None
-
-    def _pending_replacement(
-        self, operation: ProposedOperation, refs: dict[str, ProposedOperation], deleted_id: str
-    ) -> tuple[PropertyDefinition | None, bool]:
-        """
-        A delete's replacement that a create of the same proposal makes, as it
-        will be once created (it applies first), when it links the same pair of
-        classes or the reverse; else (None, False).
-        """
-        named = operation.proposed_replacement_id
-        create = refs.get(named[1:]) if named and _is_ref(named) else None
-        if create is None or create.status is OperationStatus.REJECTED:
-            return None, False
-        deleted = self._repo.get_property_definition(deleted_id)
-        names = {f.name for f in dataclass_fields(PropertyDefinition)}
-        values = {
-            name: decode_field(name, value)
-            for name, value in create.fields.items()
-            if name in names and name != "id"
-        }
-        try:
-            pending = PropertyDefinition(id=f"${create.ref}", **values)
-        except (TypeError, ValueError):
-            return None, False
-        pair = compare_pair(
-            (deleted.domain_class_id, deleted.range_class_id) if deleted else (None, None),
-            (pending.domain_class_id, pending.range_class_id),
-        )
-        if pair is PairMatch.DIFFERENT:
-            return None, False
-        return pending, pair is PairMatch.REVERSED
-
-    def dataset_impacts(self, proposal: ChangeProposal) -> dict[str, list[DatasetImpact]]:
-        """
-        For each awaiting schema operation that touches data of datasets that
-        yield to the schema: what it will do to that data, per dataset. Review
-        shows it as information only; it never blocks the operation.
-        """
-        inspector = InUseInspector(self._repo)
-        if not inspector.yielding():
-            return {}
-        refs = {o.ref: o for o in proposal.operations if o.ref}
-        impacts: dict[str, list[DatasetImpact]] = {}
-        for operation in proposal.pending:
-            plan = self._yield_plan(operation, refs, inspector)
-            if plan:
-                impacts[operation.id] = plan.impacts(self._repo)
-        return impacts
 
     def _type_fields(self, property_id: str) -> dict[str, Any]:
         """A type's id and TYPE_KEY_FIELDS, as snapshot JSON."""
@@ -4297,11 +4158,7 @@ class ProposalService:
                 assert operation.target_id is not None  # a property delete names its type
                 before = self._type_fields(operation.target_id)
                 change = self._delete_change(before, operation, refs)
-                with self._atomic():
-                    inspector = InUseInspector(self._repo)
-                    _, follows = inspector.partition(inspector.edges(operation.target_id))
-                    self._yield_type_delete(change, inspector, follows, run_id)
-                    result = self._dispatch(operation, fields, proposal, operation.op)
+                result = self._dispatch(operation, fields, proposal, operation.op)
                 operation.type_change = change
                 return result
             if operation.op is OperationType.DELETE and operation.kind is K.PREDICATE:
@@ -4309,11 +4166,7 @@ class ProposalService:
                     self._move_predicate_users(operation, refs)
                     return self._dispatch(operation, fields, proposal, operation.op)
             if operation.op is OperationType.DELETE and operation.kind in (K.CLASS, K.ATTRIBUTE):
-                with self._atomic():
-                    plan = self._yield_plan(operation, refs, InUseInspector(self._repo))
-                    if plan:
-                        apply_yield(self._ontology, plan, run_id)
-                    return self._dispatch(operation, fields, proposal, operation.op)
+                return self._dispatch(operation, fields, proposal, operation.op)
             try:
                 # The graph may have moved on since review: check the dataset again.
                 self._check_dataset(operation, proposal.dataset_id)
