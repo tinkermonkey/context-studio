@@ -5,7 +5,9 @@
 Extractions of ten prose documents against the Documentation Robotics (DR) schema, drafted and
 checked by models (see "How they were made"). The first three were then checked by a person on the
 Review page's gold mode: `edit_check` on 2026-11-18, `gitlab_architecture` and `wikimedia_enterprise`
-on 2026-12-04, `aosa_llvm` on 2026-12-08. The other six added on 2026-12-05 (#1968) are model-made until a person checks them.
+on 2026-12-04. Of the seven added on 2026-12-05 (#1968), `aosa_llvm`, `activitypub`,
+`mastodon_overview` and `mastodon_scaling` were checked by a person by 2026-12-08; the other three
+are model-made until a person checks them.
 They are the baseline the individual-extraction pipelines are scored against: each `gold.json`
 holds every individual a careful modeller finds in its `source.md`, typed against DR, with the
 passages that evidence it.
@@ -29,7 +31,7 @@ reach the review queue.
 | `mastodon_overview` | dev | engineering | [Mastodon: Technical overview](https://docs.joinmastodon.org/dev/overview/) | CC BY-SA 4.0 | 20 (13) | 8 |
 | `mastodon_scaling` | dev | operations | [Mastodon: Scaling up your server](https://docs.joinmastodon.org/admin/scaling/) | CC BY-SA 4.0 | 78 (34) | 39 |
 | `microservices` | holdout | pattern trade-offs | [Microservices](https://en.wikipedia.org/wiki/Microservices), Wikipedia | CC BY-SA 4.0 | 73 (40) | 33 |
-| `activitypub` | holdout | protocol specification | [ActivityPub](https://www.w3.org/TR/2018/REC-activitypub-20180123/), W3C Recommendation | W3C Software and Document License (2015) | 136 (72) | 38 |
+| `activitypub` | holdout | protocol specification | [ActivityPub](https://www.w3.org/TR/2018/REC-activitypub-20180123/), W3C Recommendation | W3C Software and Document License (2015) | 135 (71) | 38 |
 
 `wikimedia_enterprise` was the holdout until 2026-12-05; it moved to dev because it had been used
 in prompt work. The holdout documents' gold is drafted and checked like the rest, but their
@@ -141,6 +143,22 @@ were written back (see "Checking the gold"): `edit_check` on 2026-11-18, the oth
 The person changed little. In `gitlab_architecture` one individual got another class; in
 `wikimedia_enterprise` three individuals were excluded, one item was split in two and a relationship
 went with the excluded ones. Every individual and relationship now carries a `checked` mark.
+
+Four of the seven added on 2026-12-05 were checked the same way by 2026-12-08:
+
+- `aosa_llvm`: five individuals got another class. The three graphics and media products LLVM is
+  built into (Apple's OpenGL stack, Adobe After Effects, OpenCL) became
+  `technology.systemsoftware`, the linker became `application.applicationcomponent`, and the risk
+  that LLVM grows less nimble became `motivation.driver`. Two relationships the new classes no
+  longer allow were rejected (the risk influences reconsidering decisions; the linker accesses
+  bitcode), though the reviewer judged both links real: the schema has no way to say them.
+- `activitypub`: five endpoint and key properties of an actor (`proxyUrl`, the OAuth authorization
+  and token endpoints, `provideClientKey`, `signClientKey`) became
+  `data-model.schemaproperty`, and "Client to server protocol" was excluded: it still describes
+  ActivityPub, not a separate thing.
+- `mastodon_overview`: the development, production and test environments became
+  `technology.node` rather than configuration artifacts.
+- `mastodon_scaling`: accepted as drafted.
 
 They are a careful reading, not a ruling: where a run's "spurious" prediction turns out to be
 something the document does say, fix the gold file (and note it in the commit) rather than tune a
