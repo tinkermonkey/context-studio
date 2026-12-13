@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { type ReactNode, useId } from "react";
 import { Loader, CheckCircle, AlertCircle, X } from "lucide-react";
 import { Drawer as HeimdallDrawer, Button } from "@tinkermonkey/heimdall-ui";
 import { formatTimeAgo } from "@/utils/dateFormatting";
@@ -30,13 +30,16 @@ export function Drawer({
   lastSavedAt,
   headerAction,
 }: DrawerProps) {
+  const titleId = useId();
   const hasAutosaveStatus = autosaveState && autosaveState !== "idle";
   const hasRevert = isDirty && onRevert;
   const hasDelete = onDelete;
 
   const headerContent = (
     <>
-      <div className="title">{title}</div>
+      <div className="title" id={titleId}>
+        {title}
+      </div>
       <div className="drawer-actions">
         {headerAction}
         {hasAutosaveStatus && (
@@ -81,6 +84,7 @@ export function Drawer({
       onClose={onClose}
       position="right"
       className="drawer--context-studio"
+      aria-labelledby={titleId}
     >
       <div className="drawer-head">
         {headerContent}

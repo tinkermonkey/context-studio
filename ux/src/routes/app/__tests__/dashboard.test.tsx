@@ -129,6 +129,14 @@ describe("Dashboard", () => {
       let loaded: string | undefined;
       server.use(
         ...baseHandlers([
+          // Once the dataset is in, the workspace has a taxonomy
+          http.get("*/api/taxonomies", () =>
+            HttpResponse.json(
+              loaded
+                ? { items: [{ id: "t-1", title: "Software Architecture" }], total: 1, offset: 0 }
+                : { items: [], total: 0, offset: 0 },
+            ),
+          ),
           http.post("*/api/v1/admin/demo-datasets/:name/load", ({ params }) => {
             loaded = params.name as string;
             return HttpResponse.json(
@@ -155,6 +163,10 @@ describe("Dashboard", () => {
       const load = await screen.findByRole("button", { name: "Load Software Architecture" });
       load.click();
       await waitFor(() => expect(loaded).toBe("software-architecture"));
+      // The Dashboard refreshes and leaves the empty state
+      await waitFor(() =>
+        expect(screen.queryByTestId("dashboard-empty-state")).not.toBeInTheDocument(),
+      );
     });
 
     it("keeps the welcome without an offer when no dataset is for users", async () => {
@@ -170,6 +182,21 @@ describe("Dashboard", () => {
 
       expect(await screen.findByTestId("dashboard-all-demo-datasets")).toBeInTheDocument();
       expect(screen.getByText("Start building your knowledge graph")).toBeInTheDocument();
+      expect(screen.queryByTestId("dashboard-demo-offer")).not.toBeInTheDocument();
+    });
+
+    it("still opens the picker when the demo dataset list fails to load", async () => {
+      server.use(
+        ...baseHandlers([
+          http.get("*/api/v1/admin/demo-datasets", () =>
+            HttpResponse.json({ detail: "boom" }, { status: 500 }),
+          ),
+        ]),
+      );
+
+      render(<Dashboard />);
+
+      expect(await screen.findByTestId("dashboard-all-demo-datasets")).toBeInTheDocument();
       expect(screen.queryByTestId("dashboard-demo-offer")).not.toBeInTheDocument();
     });
   });

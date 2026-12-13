@@ -65,7 +65,7 @@ function EmptyState() {
   const navigate = useNavigate();
   const [pickerOpen, setPickerOpen] = useState(false);
   // The first run offers the demo datasets meant for users; the picker has every one.
-  const { data: datasets } = useDemoDatasets();
+  const { data: datasets, isError: datasetsError } = useDemoDatasets();
   const forUsers = datasets?.filter((dataset) => dataset.audience === "users") ?? [];
   return (
     <div className="empty-state" data-testid="dashboard-empty-state">
@@ -88,7 +88,8 @@ function EmptyState() {
         </section>
       )}
       <div className="row empty-state-actions">
-        {datasets && datasets.length > forUsers.length && (
+        {/* The picker shows its own error when the list fails to load */}
+        {(datasetsError || (datasets && datasets.length > forUsers.length)) && (
           <Button
             variant="ghost"
             onClick={() => setPickerOpen(true)}

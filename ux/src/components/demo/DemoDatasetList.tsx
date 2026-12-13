@@ -77,7 +77,7 @@ export function DemoDatasetList({ datasets, onLoaded }: DemoDatasetListProps) {
             data-testid={`demo-dataset-card-${dataset.name}`}
           >
             <header className="demo-dataset-card-head">
-              <h3 className="demo-dataset-card-title">{dataset.title}</h3>
+              <span className="demo-dataset-card-title">{dataset.title}</span>
               {dataset.audience === "developers" && (
                 <Chip variant="neutral" data-testid={`demo-dataset-audience-${dataset.name}`}>
                   For developers

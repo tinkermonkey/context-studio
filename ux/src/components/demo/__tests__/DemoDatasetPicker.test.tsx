@@ -1,9 +1,21 @@
 import { describe, it, expect, beforeAll, afterEach, afterAll } from "vitest";
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { render } from "@/test/test-utils";
+import { ToastViewport, useToasts } from "@/components/ui/Toast";
 import { DemoDatasetPicker } from "../DemoDatasetPicker";
+
+/** The picker with the toasts it raises shown, as the app shell shows them. */
+function PickerWithToasts() {
+  const { toasts, dismiss } = useToasts();
+  return (
+    <>
+      <DemoDatasetPicker open onClose={() => {}} />
+      <ToastViewport toasts={toasts} onDismiss={dismiss} />
+    </>
+  );
+}
 
 const DEMO_DATASETS = [
   {
@@ -51,5 +63,47 @@ describe("DemoDatasetPicker", () => {
     expect(
       screen.getByRole("button", { name: "Load Documentation Robotics spec" }),
     ).toBeInTheDocument();
+  });
+
+  it("says inline when a dataset is already loaded", async () => {
+    server.use(
+      http.post("*/api/v1/admin/demo-datasets/:name/load", () =>
+        HttpResponse.json(
+          { detail: "Demo dataset 'software-architecture' is already loaded" },
+          { status: 409 },
+        ),
+      ),
+    );
+    render(<DemoDatasetPicker open onClose={() => {}} />);
+
+    (await screen.findByRole("button", { name: "Load Software Architecture" })).click();
+
+    const error = await screen.findByTestId("demo-dataset-error-software-architecture");
+    expect(error).toHaveClass("demo-dataset-card-error");
+    expect(error).toHaveAttribute("role", "alert");
+    expect(screen.queryByTestId("demo-dataset-error-dr-spec")).not.toBeInTheDocument();
+  });
+
+  it("reports any other load failure in a toast, not inline", async () => {
+    server.use(
+      http.post("*/api/v1/admin/demo-datasets/:name/load", () =>
+        HttpResponse.json({ detail: "boom" }, { status: 500 }),
+      ),
+    );
+    render(<PickerWithToasts />);
+
+    (await screen.findByRole("button", { name: "Load Software Architecture" })).click();
+
+    expect(await screen.findByText("Failed to load demo dataset")).toBeInTheDocument();
+    expect(
+      screen.queryByTestId("demo-dataset-error-software-architecture"),
+    ).not.toBeInTheDocument();
+  });
+
+  it("names the drawer by its title", async () => {
+    render(<DemoDatasetPicker open onClose={() => {}} />);
+
+    const dialog = await screen.findByRole("dialog", { name: "Load Demo Dataset" });
+    expect(within(dialog).getAllByRole("button", { name: "Close drawer" })).toHaveLength(1);
   });
 });
