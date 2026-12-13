@@ -1,0 +1,10 @@
+id: changeset-1797180306567-t4hxuknid
+name: reconcile-model-drift
+description: "Reconcile the DR model with the code on main (#2140): bring the model in step with what 209 commits since the last reconcile (2594d7a) built, most of which landed through verified plans. Checks the changed code's cards, the API and testing layers, candidate deletes and suggested updates, and lands as the record that the model matches the code at cb043977."
+created: 2026-12-13T16:45:06.602Z
+modified: 2026-12-13T16:50:32.599Z
+status: committed
+baseSnapshot: v2:sha256:70fe2e358460cf330469c53b2065e90746fbf20c997f6de4420ee3d36dfb61a0
+origin:
+  kind: extract
+purpose: reconcile

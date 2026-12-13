@@ -85,10 +85,10 @@ testing.testcasesketch.not-an-element-opens-the-reason-step:
     status: automated
     implementationFormat: automated
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: ux/src/components/proposals/review/__tests__/ReviewPage.test.tsx
-        symbol: "opens the reason step on Not an element: prompt, highlight, focus, nothing sent"
+      - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
+        symbol: "the review page > opens the reason step on Not an element: prompt, highlight, focus, nothing sent"
   metadata:
     created_at: 2026-11-24T12:33:48.269Z
     updated_at: 2026-11-24T12:33:48.269Z
@@ -124,10 +124,10 @@ testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-
     status: automated
     implementationFormat: automated
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: ux/src/components/proposals/review/__tests__/ReviewPage.test.tsx
-        symbol: a relationship's ends on a fresh extraction (#1673)
+      - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
+        symbol: a relationship's ends on a fresh extraction (#1673) > finds this proposal's pending elements, and won't accept until the one picked applies
   metadata:
     created_at: 2026-11-24T13:18:56.353Z
     updated_at: 2026-11-24T13:18:56.353Z
@@ -244,10 +244,10 @@ testing.testcasesketch.bulk-is-hidden-on-gold-checks:
     status: draft
     implementationFormat: automated
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
       - file: ux/src/components/proposals/__tests__/ProposalReviewList.test.tsx
-        symbol: "are hidden on a gold check: no Select, no checkboxes, no bulk bar"
+        symbol: bulk decisions > on a gold check mark the checked rows correct, one apply each with its own time (#1978)
   metadata:
     created_at: 2026-11-19T17:01:49.996Z
     updated_at: 2026-11-19T17:01:49.996Z
@@ -1002,6 +1002,11 @@ testing.testcasesketch.a-forced-re-split-supersedes-judged-claims:
   attributes:
     status: draft
     implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/integration/pipelines/test_notes_to_claims.py
+        symbol: test_a_forced_resplit_leaves_judged_claims_in_place_as_superseded
   metadata:
     created_at: 2026-12-05T13:11:08.313Z
     updated_at: 2026-12-05T13:11:08.313Z
@@ -1037,6 +1042,11 @@ testing.testcasesketch.advocate-concerns-split-into-agent-claims:
   attributes:
     status: automated
     implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/integration/pipelines/test_advocate_concerns_become_claims.py
+        symbol: test_oppose_and_concern_opinions_become_triaged_claims_naming_their_advocate
   metadata:
     created_at: 2026-12-05T13:11:08.314Z
     updated_at: 2026-12-05T13:11:08.314Z
@@ -1170,12 +1180,10 @@ testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values:
   attributes:
     status: implemented
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
       - file: local-server/tests/unit/domain/extraction/test_attribute_values.py
-        symbol: TestAttributeValues
-      - file: local-server/tests/unit/domain/extraction/test_attribute_values.py
-        symbol: TestTheCall
+        symbol: TestReadingTheAnswer
   metadata:
     created_at: 2026-12-08T21:16:52.416Z
     updated_at: 2026-12-08T21:16:52.416Z

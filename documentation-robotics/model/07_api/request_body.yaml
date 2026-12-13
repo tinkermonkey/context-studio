@@ -680,22 +680,6 @@ api.requestbody.pair-decision-request:
     created_at: 2026-11-19T15:15:02.502Z
     updated_at: 2026-11-19T15:15:02.502Z
     version: 1
-api.requestbody.recognition-preview-request:
-  id: 437c9908-e722-471d-86c3-083744fe7dec
-  path: api.requestbody.recognition-preview-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: RecognitionPreviewRequest
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/extraction.py
-        symbol: RecognitionPreviewRequest
-  metadata:
-    created_at: 2026-11-19T15:15:02.502Z
-    updated_at: 2026-11-19T15:15:02.502Z
-    version: 1
 api.requestbody.send-message-request:
   id: 33d4fbd1-e722-4297-8f0f-384958440df0
   path: api.requestbody.send-message-request

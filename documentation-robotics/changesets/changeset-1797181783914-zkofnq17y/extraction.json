@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797181783914-zkofnq17y",
+  "changesetName": "reconcile-after-2138",
+  "gitHead": "92ae8b7fe0b20c9eddbf24df36ada2fdc8eef7d7",
+  "since": "7e0cd47f",
+  "layers": null,
+  "writtenAt": "2026-12-13T17:11:25.848Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends",
+    "testing.testcasesketch.not-an-element-opens-the-reason-step"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
