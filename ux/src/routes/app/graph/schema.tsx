@@ -45,7 +45,10 @@ export function SchemaGraphPage() {
     [view, taxonomyId, schemeIds],
   );
   const effectiveLayout = layoutFits(layout, slice.nodes.length) ? layout : "layered";
-  const selectedNode = view?.nodes.find((n) => n.id === selectedNodeId);
+  // A class whose scheme was filtered out is no longer selected.
+  const visibleSelectedId = slice.nodes.some((n) => n.id === selectedNodeId)
+    ? selectedNodeId
+    : undefined;
 
   const changeTaxonomy = (id: string) => {
     setChosenTaxonomyId(id);
@@ -76,7 +79,7 @@ export function SchemaGraphPage() {
         idChip="/graph/schema"
         subtitle={SCHEMA_COPY.PAGE_DESCRIPTION}
         actions={
-          <Link to="/app/graph" className="btn btn--secondary" data-testid="schema-graph-data-link">
+          <Link to="/app/graph" className="btn btn--ghost" data-testid="schema-graph-data-link">
             {SCHEMA_COPY.DATA_GRAPH_LINK}
           </Link>
         }
@@ -136,7 +139,7 @@ export function SchemaGraphPage() {
                 edges={slice.edges}
                 layers={view.layers}
                 layout={effectiveLayout}
-                selectedNodeId={selectedNodeId}
+                selectedNodeId={visibleSelectedId}
                 onNodeSelect={setSelectedNodeId}
                 emptyText={SCHEMA_COPY.NO_MATCHING_CLASSES}
               />
@@ -149,11 +152,11 @@ export function SchemaGraphPage() {
               >
                 <GraphNodeInspector
                   view={view}
-                  nodeId={selectedNodeId}
+                  nodeId={visibleSelectedId}
                   onNavigate={navigateTo}
                   emptyStateText={SCHEMA_COPY.NO_CLASS_SELECTED}
                 />
-                {selectedNode && <ClassOpenProperties classId={selectedNode.id} />}
+                {visibleSelectedId && <ClassOpenProperties classId={visibleSelectedId} />}
               </div>
             }
           />

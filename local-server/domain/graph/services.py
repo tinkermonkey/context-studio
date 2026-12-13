@@ -323,6 +323,8 @@ class GraphAnalysisService:
         Returns:
             GraphView with taxonomies, layers, class nodes and schema edges
         """
+        # Reads individuals and relationships only to drop them: the repository has
+        # no schema-only read, and one is worth adding if large datasets make this slow.
         entities, _ = self._repository.get_all_entities_and_relationships()
         return self._build_view([e for e in entities if not isinstance(e, Individual)], [])
 

@@ -1,6 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { createGraphView } from "@/api/services/__tests__/fixtures/graph.fixtures";
-import { defaultTaxonomyId, schemaSlice, taxonomySchemes } from "../schemaGraph";
+import {
+  defaultTaxonomyId,
+  schemaSlice,
+  taxonomiesWithClasses,
+  taxonomySchemes,
+} from "../schemaGraph";
 
 const view = createGraphView();
 
@@ -11,6 +16,13 @@ describe("schemaGraph", () => {
       "layer-business",
       "layer-api",
     ]);
+  });
+
+  it("lists only the taxonomies that have classes", () => {
+    const withEmpty = createGraphView({
+      taxonomies: [...view.taxonomies, { id: "tax-empty", title: "Empty" }],
+    });
+    expect(taxonomiesWithClasses(withEmpty).map((t) => t.id)).toEqual(["tax-dr", "tax-side"]);
   });
 
   it("opens on the taxonomy with the most schemes", () => {

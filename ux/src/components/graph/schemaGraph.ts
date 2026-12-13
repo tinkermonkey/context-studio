@@ -14,14 +14,19 @@ export function taxonomySchemes(view: GraphView, taxonomyId: string): GraphViewL
   return view.layers.filter((layer) => layer.taxonomy_id === taxonomyId);
 }
 
+/** The taxonomies that have at least one class: the ones the schema graph can draw. */
+export function taxonomiesWithClasses(view: GraphView): GraphView["taxonomies"] {
+  const withClasses = new Set(view.nodes.map((n) => n.taxonomy_id).filter(Boolean));
+  return view.taxonomies.filter((t) => withClasses.has(t.id));
+}
+
 /**
  * The taxonomy the schema graph opens on: the one with the most concept schemes
  * among those with classes (the layered model, when several are in view), else
  * the first taxonomy. Undefined when there are none.
  */
 export function defaultTaxonomyId(view: GraphView): string | undefined {
-  const withClasses = new Set(view.nodes.map((n) => n.taxonomy_id).filter(Boolean));
-  const candidates = view.taxonomies.filter((t) => withClasses.has(t.id));
+  const candidates = taxonomiesWithClasses(view);
   let best: string | undefined;
   let bestCount = -1;
   for (const taxonomy of candidates.length > 0 ? candidates : view.taxonomies) {

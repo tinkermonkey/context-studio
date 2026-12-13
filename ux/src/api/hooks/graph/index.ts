@@ -34,13 +34,14 @@ export function useGraphView(datasetId?: string) {
 
 /**
  * The schema graph's view: the schema alone, with no individuals or relationships.
- * Small and changed by direct schema edits that don't invalidate the graph keys, so
- * it refetches whenever the page mounts (an unchanged answer keeps the layout).
+ * Direct schema edits don't invalidate the graph keys, so it is stale at once and
+ * refetches whenever the page mounts (an unchanged answer keeps the layout).
  */
 export function useSchemaGraphView() {
   return useQuery({
     queryKey: QUERY_KEYS.graphSchemaView,
     queryFn: () => graphService.getSchemaView(),
+    staleTime: 0,
   });
 }
 

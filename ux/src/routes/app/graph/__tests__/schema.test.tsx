@@ -161,6 +161,88 @@ describe("Schema graph page", () => {
     expect(canvasNodeLabels()).toEqual(["Business Service", "Operation"]);
   });
 
+  it("switches taxonomy when a related class in another taxonomy is clicked in the inspector", async () => {
+    const user = userEvent.setup();
+    const view = schemaView();
+    mockView({
+      data: {
+        ...view,
+        edges: [
+          ...view.edges,
+          {
+            id: "e-svc-side",
+            source: "svc",
+            target: "side-class",
+            edge_type: "schema",
+            predicate_id: "p3",
+            predicate: "uses",
+          },
+        ],
+      },
+    });
+    renderPage();
+    await user.click(screen.getByRole("button", { name: "node:Business Service" }));
+    await user.click(
+      within(screen.getByTestId("node-inspector")).getByRole("button", { name: /Side Class/ }),
+    );
+    expect(canvasNodeLabels()).toEqual(["Side Class"]);
+    expect(screen.getByTestId("schema-graph-taxonomy-filter")).toHaveTextContent("Side Taxonomy");
+    expect(within(screen.getByTestId("node-inspector")).getByText("Side Class")).toBeVisible();
+  });
+
+  it("clears the selection and the scheme filter when the taxonomy changes", async () => {
+    const user = userEvent.setup();
+    mockView({ data: schemaView() });
+    renderPage();
+    await user.click(screen.getByTestId("schema-graph-scheme-filter"));
+    await user.click(screen.getByRole("option", { name: /Motivation Layer/ }));
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: "node:Business Service" }));
+
+    await user.click(screen.getByTestId("schema-graph-taxonomy-filter"));
+    await user.click(screen.getByRole("radio", { name: /Side Taxonomy/ }));
+    await user.click(screen.getByTestId("schema-graph-taxonomy-filter"));
+    await user.click(screen.getByRole("radio", { name: /Documentation Robotics/ }));
+
+    expect(canvasNodeLabels()).toEqual(["Goal", "Outcome", "Business Service", "Operation"]);
+    expect(screen.getByTestId("schema-graph-scheme-filter")).toHaveTextContent("All");
+    expect(
+      screen.getByText("Select a class to see its properties and relationships"),
+    ).toBeVisible();
+  });
+
+  it("drops the selection when the selected class's scheme is filtered out", async () => {
+    const user = userEvent.setup();
+    mockView({ data: schemaView() });
+    renderPage();
+    await user.click(screen.getByRole("button", { name: "node:Business Service" }));
+    expect(screen.getByTestId("class-open-properties")).toBeInTheDocument();
+
+    await user.click(screen.getByTestId("schema-graph-scheme-filter"));
+    await user.click(screen.getByRole("option", { name: /Business Layer/ }));
+
+    expect(canvasNodeLabels()).toEqual(["Goal", "Outcome", "Operation"]);
+    expect(
+      screen.getByText("Select a class to see its properties and relationships"),
+    ).toBeVisible();
+    expect(screen.queryByTestId("class-open-properties")).not.toBeInTheDocument();
+  });
+
+  it("does not offer a taxonomy that has no classes", async () => {
+    const user = userEvent.setup();
+    const view = schemaView();
+    mockView({
+      data: {
+        ...view,
+        taxonomies: [...view.taxonomies, { id: "tax-empty", title: "Empty Taxonomy" }],
+      },
+    });
+    renderPage();
+    await user.click(screen.getByTestId("schema-graph-taxonomy-filter"));
+    expect(screen.getByRole("radio", { name: /Side Taxonomy/ })).toBeInTheDocument();
+    expect(screen.queryByRole("radio", { name: /Empty Taxonomy/ })).not.toBeInTheDocument();
+  });
+
   it("renders the skeleton shell while loading", () => {
     mockView({ isPending: true });
     renderPage();

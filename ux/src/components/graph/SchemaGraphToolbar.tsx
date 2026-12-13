@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { FilterDropdown, SegmentedControl } from "@tinkermonkey/heimdall-ui";
 import type { GraphView } from "@/api/hooks/graph";
 import { layoutFits, type GraphLayoutMode } from "./graphLayers";
-import { taxonomySchemes } from "./schemaGraph";
+import { taxonomiesWithClasses, taxonomySchemes } from "./schemaGraph";
 
 interface SchemaGraphToolbarProps {
   view: GraphView;
@@ -42,6 +42,8 @@ export function SchemaGraphToolbar({
   const taxonomyTitle = view.taxonomies.find((t) => t.id === taxonomyId)?.title ?? "None";
   const schemes = useMemo(() => taxonomySchemes(view, taxonomyId), [view, taxonomyId]);
   const selectedSchemes = schemeIds ?? schemes.map((s) => s.id);
+  // A taxonomy with no classes has nothing to draw, so it is not offered.
+  const taxonomies = useMemo(() => taxonomiesWithClasses(view), [view]);
 
   const schemesSummary =
     schemeIds === null || schemeIds.length === schemes.length
@@ -76,7 +78,7 @@ export function SchemaGraphToolbar({
           data-testid="schema-graph-taxonomy-filter-panel"
         >
           <FilterDropdown.Section>
-            {view.taxonomies.map((taxonomy) => (
+            {taxonomies.map((taxonomy) => (
               <FilterDropdown.Radio
                 key={taxonomy.id}
                 value={taxonomy.id}
