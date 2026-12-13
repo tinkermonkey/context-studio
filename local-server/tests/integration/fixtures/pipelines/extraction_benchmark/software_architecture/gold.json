@@ -1,0 +1,3104 @@
+{
+ "format": "extraction-benchmark/1",
+ "document": {
+  "id": "software_architecture",
+  "title": "Software architecture",
+  "perspective": "patterns",
+  "source_url": "https://en.wikipedia.org/wiki/Software_architecture",
+  "revision": "1388853235",
+  "retrieved": "2026-12-05",
+  "license": "CC BY-SA 4.0",
+  "attribution": "Wikipedia contributors. Adapted: converted from the rendered HTML; navigation, infoboxes, figures, footnote markers and the See also, References, Further reading and External links sections removed.",
+  "dataset": {
+   "identifier": "bench-software-architecture",
+   "title": "Benchmark: Software architecture (Wikipedia)"
+  }
+ },
+ "taxonomy": {
+  "identifier": "dr_spec",
+  "reference_source": "documentation_robotics",
+  "spec_version": "0.11.0",
+  "source_commit": "a06f0564a1a32dda9837e6b8053b619bc98ea22b"
+ },
+ "individuals": [
+  {
+   "key": "software-architecture",
+   "title": "Software architecture",
+   "class": "business.businessfunction",
+   "tier": "core",
+   "description": "The discipline of creating the structures needed to reason about a software system, and those structures themselves.",
+   "aliases": [
+    "Software architecture design",
+    "Architecture",
+    "Architectural design"
+   ],
+   "acceptable_classes": [
+    "motivation.meaning"
+   ],
+   "evidence": [
+    {
+     "quote": "**Software architecture** is the set of structures needed to reason about a software system and the discipline of creating such structures and systems.",
+     "start": 25,
+     "end": 176
+    },
+    {
+     "quote": "There are four core activities in software architecture design.",
+     "start": 15201,
+     "end": 15264
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:51:48.791436Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "architectural-analysis",
+   "title": "Architectural analysis",
+   "class": "business.businessfunction",
+   "tier": "core",
+   "description": "The core activity of understanding the environment a proposed system will operate in and determining its requirements.",
+   "aliases": [
+    "Analysis",
+    "Analysis activity"
+   ],
+   "acceptable_classes": [
+    "business.businessprocess"
+   ],
+   "evidence": [
+    {
+     "quote": "**Architectural analysis** is the process of understanding the environment in which a proposed system will operate and determining the requirements for the system.",
+     "start": 15442,
+     "end": 15605
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:52:26.138716Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "architectural-synthesis",
+   "title": "Architectural synthesis",
+   "class": "business.businessfunction",
+   "tier": "core",
+   "description": "The core activity of creating and improving an architecture from the significant requirements, the current design and evaluation results.",
+   "aliases": [
+    "Synthesis",
+    "Design"
+   ],
+   "acceptable_classes": [
+    "business.businessprocess"
+   ],
+   "evidence": [
+    {
+     "quote": "**Architectural synthesis** or design is the process of creating an architecture.",
+     "start": 16459,
+     "end": 16540
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:52:30.202493Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "architecture-evaluation",
+   "title": "Architecture evaluation",
+   "class": "business.businessfunction",
+   "tier": "core",
+   "description": "The core activity of determining how well the current design, or part of it, satisfies the requirements derived during analysis.",
+   "aliases": [
+    "Evaluation"
+   ],
+   "acceptable_classes": [
+    "business.businessprocess"
+   ],
+   "evidence": [
+    {
+     "quote": "**Architecture evaluation** is the process of determining how well the current design or a portion of it satisfies the requirements derived during analysis.",
+     "start": 16735,
+     "end": 16891
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:52:32.461567Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "architecture-evolution",
+   "title": "Architecture evolution",
+   "class": "business.businessfunction",
+   "tier": "core",
+   "description": "The core activity of maintaining and adapting an existing architecture to changes in requirements and environment.",
+   "aliases": [
+    "Evolution"
+   ],
+   "acceptable_classes": [
+    "business.businessprocess"
+   ],
+   "evidence": [
+    {
+     "quote": "**Architecture evolution** is the process of maintaining and adapting an existing software architecture to meet changes in requirements and environment.",
+     "start": 17421,
+     "end": 17573
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:52:36.587820Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "knowledge-management-and-communication",
+   "title": "Knowledge management and communication",
+   "class": "business.businessfunction",
+   "tier": "core",
+   "description": "The supporting activity of finding, communicating and retaining the knowledge needed to design a software architecture.",
+   "aliases": [
+    "Software architecture knowledge management",
+    "Knowledge management"
+   ],
+   "acceptable_classes": [
+    "business.businessprocess"
+   ],
+   "evidence": [
+    {
+     "quote": "**Knowledge management and communication** is the act of exploring and managing knowledge that is essential to designing a software architecture.",
+     "start": 18508,
+     "end": 18653
+    },
+    {
+     "quote": "Software architecture knowledge management activity is about finding, communicating, and retaining knowledge.",
+     "start": 18942,
+     "end": 19051
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:52:19.044358Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "design-reasoning-and-decision-making",
+   "title": "Design reasoning and decision making",
+   "class": "business.businessfunction",
+   "tier": "core",
+   "description": "The supporting activity of evaluating design decisions: gathering decision contexts, formulating problems, finding options and weighing trade-offs.",
+   "aliases": [
+    "Design reasoning and decision-making",
+    "Making architectural decisions",
+    "Decision making"
+   ],
+   "acceptable_classes": [
+    "business.businessprocess"
+   ],
+   "evidence": [
+    {
+     "quote": "**Design reasoning and decision making** is the activity of evaluating design decisions.",
+     "start": 19518,
+     "end": 19606
+    },
+    {
+     "quote": "Making architectural decisions involves collecting sufficient relevant information, providing justification for the decision, documenting the decision and its rationale, and communicating it effectively to the appropriate stakeholders.",
+     "start": 14392,
+     "end": 14627
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:52:56.058488Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "documentation",
+   "title": "Documentation",
+   "class": "business.businessfunction",
+   "tier": "core",
+   "description": "The supporting activity of recording the design produced during the software architecture process.",
+   "aliases": [
+    "Architecture documentation",
+    "Documenting software architecture"
+   ],
+   "acceptable_classes": [
+    "business.businessprocess"
+   ],
+   "evidence": [
+    {
+     "quote": "**Documentation** is the act of recording the design generated during the software architecture process.",
+     "start": 20333,
+     "end": 20437
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:03.081198Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "architecture-recovery",
+   "title": "Software architecture recovery",
+   "class": "business.businessprocess",
+   "tier": "core",
+   "description": "The methods, techniques and processes that uncover a system's architecture from its implementation, documentation and other available information.",
+   "aliases": [
+    "Architecture recovery",
+    "Reconstruction",
+    "Reverse engineering"
+   ],
+   "acceptable_classes": [
+    "business.businessfunction"
+   ],
+   "evidence": [
+    {
+     "quote": "Software architecture recovery (or reconstruction, or reverse engineering) includes the methods, techniques, and processes to uncover a software system's architecture from available information, including its implementation and documentation.",
+     "start": 24997,
+     "end": 25239
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:10.093900Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "requirements-engineering",
+   "title": "Requirements engineering",
+   "class": "business.businessfunction",
+   "tier": "core",
+   "description": "The related field that elicits, negotiates, specifies, validates, documents and manages requirements, addressing the problem space.",
+   "acceptable_classes": [
+    "business.businessprocess"
+   ],
+   "evidence": [
+    {
+     "quote": "Requirements engineering entails the elicitation, negotiation, specification, validation, documentation, and management of requirements.",
+     "start": 26793,
+     "end": 26929
+    },
+    {
+     "quote": "requirements engineering addresses the 'problem space' or the 'what'",
+     "start": 26723,
+     "end": 26791
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:13.311141Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "architectural-kata",
+   "title": "Architectural Kata",
+   "class": "business.businessprocess",
+   "tier": "core",
+   "description": "A team exercise in which each team extracts and prioritises architectural characteristics and then models the components to produce a fitting architectural solution.",
+   "acceptable_classes": [
+    "business.businessinteraction",
+    "business.businessfunction"
+   ],
+   "evidence": [
+    {
+     "quote": "\"Architectural Kata\" is a teamwork which can be used to produce an architectural solution that fits the needs.",
+     "start": 943,
+     "end": 1053
+    },
+    {
+     "quote": "Each team extracts and prioritizes architectural characteristics (aka non functional requirements) then models the components accordingly.",
+     "start": 1054,
+     "end": 1192
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:29.225271Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "component-right-sizing-cycle",
+   "title": "Iterative approach to identifying and right-sizing components",
+   "class": "business.businessprocess",
+   "tier": "core",
+   "description": "A cycle of stages, from choosing a partitioning strategy to restructuring components on feedback, for identifying components and getting their size right.",
+   "aliases": [
+    "Right-sizing components",
+    "Component identification cycle",
+    "Software architecture design strategies"
+   ],
+   "acceptable_classes": [
+    "business.businessfunction"
+   ],
+   "evidence": [
+    {
+     "quote": "Neal Ford and Mark Richards propose an iterative approach to address the challenge of identifying and right-sizing components.",
+     "start": 21363,
+     "end": 21489
+    },
+    {
+     "quote": "The approach typically involves a cycle with several stages:",
+     "start": 21619,
+     "end": 21679
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:42.855760Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "software-architect",
+   "title": "Software architect",
+   "class": "business.businessrole",
+   "tier": "core",
+   "description": "The role that makes architectural decisions, carries out the architecture activities and keeps additions to the system in line with the architecture.",
+   "aliases": [
+    "Architect",
+    "Software architects",
+    "Architects",
+    "Keeper of the vision"
+   ],
+   "acceptable_classes": [
+    "motivation.stakeholder",
+    "business.businessactor"
+   ],
+   "evidence": [
+    {
+     "quote": "These supporting activities assist a software architect to carry out analysis, synthesis, evaluation, and evolution.",
+     "start": 18280,
+     "end": 18396
+    },
+    {
+     "quote": "The architect assumes the role of \"keeper of the vision\", making sure that additions to the system are in line with the architecture, hence preserving conceptual integrity.",
+     "start": 9092,
+     "end": 9264
+    },
+    {
+     "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
+     "start": 14629,
+     "end": 14770
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:47.424604Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "development-team",
+   "title": "Development team",
+   "class": "business.businessrole",
+   "tier": "supporting",
+   "description": "The team that builds the system, whose feedback architects use to adjust decisions and restructure components.",
+   "aliases": [
+    "Development teams",
+    "Developers"
+   ],
+   "acceptable_classes": [
+    "motivation.stakeholder",
+    "business.businessactor"
+   ],
+   "evidence": [
+    {
+     "quote": "ongoing and close collaboration with the development team is often necessary",
+     "start": 5418,
+     "end": 5494
+    },
+    {
+     "quote": "Components may be restructured based on feedback from development teams.",
+     "start": 22324,
+     "end": 22396
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:49.882308Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "business-managers",
+   "title": "Business managers",
+   "class": "motivation.stakeholder",
+   "tier": "supporting",
+   "description": "Business managers, named as one kind of stakeholder a software system has to cater to.",
+   "acceptable_classes": [
+    "business.businessrole"
+   ],
+   "evidence": [
+    {
+     "quote": "a variety of stakeholders such as business managers, owners, users, and operators",
+     "start": 6927,
+     "end": 7008
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:51.698333Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "owners",
+   "title": "Owners",
+   "class": "motivation.stakeholder",
+   "tier": "supporting",
+   "description": "Owners, named as one kind of stakeholder a software system has to cater to.",
+   "acceptable_classes": [
+    "business.businessrole"
+   ],
+   "evidence": [
+    {
+     "quote": "a variety of stakeholders such as business managers, owners, users, and operators",
+     "start": 6927,
+     "end": 7008
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:57.672784Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "users",
+   "title": "Users",
+   "class": "motivation.stakeholder",
+   "tier": "supporting",
+   "description": "Users, named as one kind of stakeholder a software system has to cater to.",
+   "acceptable_classes": [
+    "business.businessrole"
+   ],
+   "data": {
+    "type": "end-user"
+   },
+   "evidence": [
+    {
+     "quote": "a variety of stakeholders such as business managers, owners, users, and operators",
+     "start": 6927,
+     "end": 7008
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:58.991607Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "operators",
+   "title": "Operators",
+   "class": "motivation.stakeholder",
+   "tier": "supporting",
+   "description": "Operators, named as one kind of stakeholder a software system has to cater to.",
+   "acceptable_classes": [
+    "business.businessrole"
+   ],
+   "evidence": [
+    {
+     "quote": "a variety of stakeholders such as business managers, owners, users, and operators",
+     "start": 6927,
+     "end": 7008
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:00.140886Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "project-management",
+   "title": "Project management",
+   "class": "business.businessfunction",
+   "tier": "supporting",
+   "description": "The party that uses the architecture as a blueprint to work out the tasks the teams must carry out.",
+   "acceptable_classes": [
+    "business.businessrole",
+    "motivation.stakeholder"
+   ],
+   "evidence": [
+    {
+     "quote": "which project management can later use to extrapolate the tasks necessary to be executed by the teams and people involved",
+     "start": 466,
+     "end": 587
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:04.251680Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "agile-proponents",
+   "title": "Proponents of agile software development",
+   "class": "motivation.stakeholder",
+   "tier": "supporting",
+   "description": "Those who hold the concern that software architecture leads to too much big design up front.",
+   "aliases": [
+    "Agile proponents"
+   ],
+   "evidence": [
+    {
+     "quote": "especially among proponents of agile software development",
+     "start": 22653,
+     "end": 22710
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:08.900612Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "everything-is-a-trade-off",
+   "title": "Everything is a trade-off",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "The first of the two fundamental laws of software architecture.",
+   "aliases": [
+    "First law of software architecture"
+   ],
+   "data": {
+    "category": "architecture"
+   },
+   "evidence": [
+    {
+     "quote": "1. Everything is a trade-off",
+     "start": 877,
+     "end": 905
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:13.163661Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "why-over-how",
+   "title": "Why is more important than how",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "The second of the two fundamental laws of software architecture.",
+   "aliases": [
+    "Second law of software architecture"
+   ],
+   "data": {
+    "category": "architecture"
+   },
+   "evidence": [
+    {
+     "quote": "2. \"Why is more important than how\"",
+     "start": 906,
+     "end": 941
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:16.702187Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "separation-of-concerns",
+   "title": "Separation of concerns",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "Reduce complexity by separating the concerns that drive the design, describing the architecture from separate points of view.",
+   "evidence": [
+    {
+     "quote": "**Separation of concerns:** the established way for architects to reduce complexity is to separate the concerns that drive the design.",
+     "start": 7321,
+     "end": 7455
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:21.097364Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "conceptual-integrity",
+   "title": "Conceptual integrity",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "The architecture represents one overall vision of what the system should do and how, kept separate from its implementation and preserved as the system grows.",
+   "acceptable_classes": [
+    "motivation.meaning"
+   ],
+   "evidence": [
+    {
+     "quote": "to denote the idea that the architecture of a software system represents an overall vision of what it should do and how it should do it. This vision should be separated from its implementation.",
+     "start": 8898,
+     "end": 9091
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:23.224461Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "last-responsible-moment",
+   "title": "Decide at the last responsible moment",
+   "class": "motivation.driver",
+   "tier": "core",
+   "description": "Make an architectural decision only when there is enough information to justify and validate it, without delaying so long that the team is held up.",
+   "aliases": [
+    "Last responsible moment"
+   ],
+   "evidence": [
+    {
+     "quote": "decisions are typically made at the \"last responsible moment,\" ensuring there is enough information to justify and validate the decision, while avoiding unnecessary delays",
+     "start": 5577,
+     "end": 5748
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:39.488259Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "fitness-functions",
+   "title": "Use fitness functions to keep the architecture in check",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "Architects should use fitness functions to check the architecture continuously as it grows more complex.",
+   "aliases": [
+    "Fitness functions"
+   ],
+   "evidence": [
+    {
+     "quote": "Software architects should use \"fitness functions\" to continuously keep the architecture in check.",
+     "start": 2304,
+     "end": 2402
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:50.346872Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "collaborate-with-development-team",
+   "title": "Collaborate closely with the development team on architectural choices",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "Architects work in ongoing, close collaboration with the development team and adjust architectural choices on its feedback.",
+   "evidence": [
+    {
+     "quote": "To address this, ongoing and close collaboration with the development team is often necessary, with architectural choices being adjusted based on their feedback.",
+     "start": 5401,
+     "end": 5562
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:55.602938Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "single-decision-record",
+   "title": "Keep one central record of each architectural decision",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "Give the technical and business justification of a decision in a single record kept in an accessible repository, so there is one updated source of truth.",
+   "aliases": [
+    "Single source of truth"
+   ],
+   "evidence": [
+    {
+     "quote": "architects typically provide both technical and business justifications (often related to cost, user satisfaction, and time to market) in a single record of the architectural decision",
+     "start": 6089,
+     "end": 6272
+    },
+    {
+     "quote": "This ensures there is always a single updated source of truth.",
+     "start": 6549,
+     "end": 6611
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:55:00.756821Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "reconsider-decisions-without-business-value",
+   "title": "Reconsider decisions that offer no tangible business value",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "An architectural decision with no tangible business value, or value misaligned with business stakeholders, may need to be reconsidered.",
+   "evidence": [
+    {
+     "quote": "if an architectural decision does not offer tangible business value, or if the business value is misaligned with business stakeholders, it may need to be reconsidered",
+     "start": 6626,
+     "end": 6792
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:55:08.743609Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "decision-avoidance",
+   "title": "Delaying or avoiding architectural decisions",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "Architects may delay or avoid decisions for fear of choosing wrongly, risking analysis paralysis.",
+   "aliases": [
+    "Anti-pattern: delaying or avoiding architectural decisions"
+   ],
+   "acceptable_classes": [
+    "motivation.driver"
+   ],
+   "evidence": [
+    {
+     "quote": "An architect may delay or avoid making architectural decisions due to the fear of choosing incorrectly.",
+     "start": 5297,
+     "end": 5400
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:09:53.484949Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "forgotten-decisions",
+   "title": "Forgotten or undocumented architectural decisions",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "Decisions that are forgotten, not documented or not understood lead to repeated discussions without resolution, often when email carries them.",
+   "acceptable_classes": [
+    "motivation.driver"
+   ],
+   "evidence": [
+    {
+     "quote": "Another anti-pattern can arise when architectural decisions are forgotten, not documented, or not understood, leading to repeated discussions without resolution.",
+     "start": 5821,
+     "end": 5982
+    }
+   ],
+   "aliases": [
+    "Anti-pattern: decisions forgotten, undocumented or not understood"
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:10:46.840437Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "multitude-of-stakeholders",
+   "title": "Multitude of stakeholders",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "Software systems have to cater to many stakeholders, and designing the system includes balancing their concerns and showing they are addressed.",
+   "acceptable_classes": [
+    "motivation.assessment",
+    "motivation.driver"
+   ],
+   "evidence": [
+    {
+     "quote": "**Multitude of stakeholders:** software systems have to cater to a variety of stakeholders",
+     "start": 6862,
+     "end": 6952
+    },
+    {
+     "quote": "Balancing these concerns and demonstrating that they are addressed is part of designing the system.",
+     "start": 7085,
+     "end": 7184
+    },
+    {
+     "quote": "This implies that architecture involves dealing with a broad variety of concerns and stakeholders, and has a multidisciplinary nature.",
+     "start": 7185,
+     "end": 7319
+    }
+   ],
+   "aliases": [
+    "Balance the concerns of a multitude of stakeholders"
+   ],
+   "data": {
+    "category": "architecture"
+   },
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:56:52.477155Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "quality-driven",
+   "title": "Architecture is related to quality",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "The current insight that a system's architecture is more closely related to its quality attributes than to its functionality and data flow.",
+   "acceptable_classes": [
+    "motivation.assessment",
+    "motivation.meaning"
+   ],
+   "evidence": [
+    {
+     "quote": "the current insight is that the architecture of a software system is more closely related to its quality attributes",
+     "start": 7944,
+     "end": 8059
+    }
+   ],
+   "aliases": [
+    "Quality-driven architecture",
+    "Quality-driven"
+   ],
+   "data": {
+    "category": "architecture"
+   },
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:57:41.132219Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "recurring-styles",
+   "title": "Recurring styles",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "The discipline has developed standard ways to address recurring concerns, called styles, tactics, reference architectures and patterns.",
+   "acceptable_classes": [
+    "motivation.meaning"
+   ],
+   "evidence": [
+    {
+     "quote": "**Recurring styles:** like building architecture, the software architecture discipline has developed standard ways to address recurring concerns.",
+     "start": 8446,
+     "end": 8591
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:58:02.991579Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "conways-law",
+   "title": "Conway's Law",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "The observation that organisations that design systems are constrained to produce designs that copy their own communication structures.",
+   "aliases": [
+    "Cognitive constraints"
+   ],
+   "acceptable_classes": [
+    "motivation.constraint",
+    "motivation.principle",
+    "motivation.driver"
+   ],
+   "evidence": [
+    {
+     "quote": "organizations which design systems are constrained to produce designs which are copies of the communication structures of these organizations",
+     "start": 9377,
+     "end": 9518
+    },
+    {
+     "quote": "calling it Conway's Law",
+     "start": 9632,
+     "end": 9655
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:58:31.375159Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "synchronous-communication-entangles",
+   "title": "Synchronous communication entangles components",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "Components that communicate synchronously are entangled and must share the same architectural characteristics.",
+   "acceptable_classes": [
+    "motivation.constraint",
+    "motivation.principle"
+   ],
+   "evidence": [
+    {
+     "quote": "synchronous communication between architectural components entangles them and they must share the same architectural characteristics",
+     "start": 1295,
+     "end": 1427
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:58:37.645151Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "growing-complexity",
+   "title": "Architecture tends to become more complex over time",
+   "class": "motivation.driver",
+   "tier": "supporting",
+   "description": "The finding that a software architecture grows more complex as time passes.",
+   "acceptable_classes": [
+    "motivation.assessment"
+   ],
+   "evidence": [
+    {
+     "quote": "Software architecture tends to become more complex over time.",
+     "start": 2242,
+     "end": 2303
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:58:42.944186Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "big-design-up-front",
+   "title": "Too much big design up front",
+   "class": "motivation.driver",
+   "tier": "supporting",
+   "description": "The concern that doing software architecture means too much design before development starts.",
+   "aliases": [
+    "Big design up front",
+    "Concern: architecture leads to too much big design up front"
+   ],
+   "acceptable_classes": [
+    "motivation.assessment"
+   ],
+   "evidence": [
+    {
+     "quote": "There are also concerns that software architecture leads to too much big design up front",
+     "start": 22563,
+     "end": 22651
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:58:48.155935Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "architecture-erosion",
+   "title": "Software architecture erosion",
+   "class": "motivation.driver",
+   "tier": "core",
+   "description": "The gradual gap that opens over time between a system's intended and implemented architecture, lowering performance and quality and raising the cost of change.",
+   "aliases": [
+    "Architecture erosion",
+    "Erosion"
+   ],
+   "acceptable_classes": [
+    "motivation.assessment"
+   ],
+   "evidence": [
+    {
+     "quote": "Software architecture erosion refers to a gradual gap between the intended and implemented architecture of a software system over time.",
+     "start": 23071,
+     "end": 23206
+    },
+    {
+     "quote": "Architecture erosion can decrease software performance, substantially increase evolutionary costs, and degrade software quality.",
+     "start": 24144,
+     "end": 24272
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:58:54.354206Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "architectural-violations",
+   "title": "Architectural violations",
+   "class": "motivation.driver",
+   "tier": "supporting",
+   "description": "Architectural violations, named as one reason software architecture erosion occurs.",
+   "acceptable_classes": [
+    "motivation.assessment"
+   ],
+   "evidence": [
+    {
+     "quote": "*architectural violations*",
+     "start": 23606,
+     "end": 23632
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:59:02.853759Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "technical-debt",
+   "title": "Accumulation of technical debt",
+   "class": "motivation.driver",
+   "tier": "supporting",
+   "description": "Accumulation of technical debt, named as one reason software architecture erosion occurs.",
+   "aliases": [
+    "Technical debt"
+   ],
+   "acceptable_classes": [
+    "motivation.assessment"
+   ],
+   "evidence": [
+    {
+     "quote": "*the accumulation of technical debt*",
+     "start": 23634,
+     "end": 23670
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:59:05.318295Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "knowledge-vaporization",
+   "title": "Knowledge vaporization",
+   "class": "motivation.driver",
+   "tier": "supporting",
+   "description": "Knowledge vaporization, named as one reason software architecture erosion occurs.",
+   "acceptable_classes": [
+    "motivation.assessment"
+   ],
+   "evidence": [
+    {
+     "quote": "*knowledge vaporization*",
+     "start": 23676,
+     "end": 23700
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:59:07.613089Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "value-basis-for-analysis",
+   "title": "Basis for analysing a system's behaviour before it is built",
+   "class": "motivation.value",
+   "tier": "core",
+   "description": "Being able to check that a future system meets its stakeholders' needs without building it saves cost and reduces risk.",
+   "acceptable_classes": [
+    "motivation.goal",
+    "motivation.outcome"
+   ],
+   "evidence": [
+    {
+     "quote": "*It gives a basis for analysis of software systems' behavior before the system has been built.*",
+     "start": 9812,
+     "end": 9907
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:02:18.180294Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "value-reuse",
+   "title": "Basis for re-use of elements and decisions",
+   "class": "motivation.value",
+   "tier": "core",
+   "description": "An architecture, or its strategies and decisions, can be re-used across systems, saving design cost and reducing the risk of design mistakes.",
+   "acceptable_classes": [
+    "motivation.goal",
+    "motivation.outcome"
+   ],
+   "evidence": [
+    {
+     "quote": "*It provides a basis for re-use of elements and decisions.*",
+     "start": 10232,
+     "end": 10291
+    },
+    {
+     "quote": "allows the reuse of design components between projects",
+     "start": 1570,
+     "end": 1624
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:02:25.072788Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "value-early-decisions",
+   "title": "Supports early design decisions",
+   "class": "motivation.value",
+   "tier": "core",
+   "description": "Architecture supports the early, high-impact decisions that shape a system's development, deployment and maintenance.",
+   "acceptable_classes": [
+    "motivation.goal",
+    "motivation.outcome"
+   ],
+   "evidence": [
+    {
+     "quote": "*It supports early design decisions that impact a system's development, deployment, and maintenance life.*",
+     "start": 10574,
+     "end": 10680
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:02:29.486308Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "value-communication",
+   "title": "Facilitates communication with stakeholders",
+   "class": "motivation.value",
+   "tier": "core",
+   "description": "Architecture lets stakeholders understand the consequences of their requirements and of design decisions while those are still easy to change.",
+   "acceptable_classes": [
+    "motivation.goal",
+    "motivation.outcome"
+   ],
+   "evidence": [
+    {
+     "quote": "*It facilitates communication with stakeholders, contributing to a system that better fulfills their needs.*",
+     "start": 10784,
+     "end": 10892
+    },
+    {
+     "quote": "Documenting software architecture facilitates communication between stakeholders",
+     "start": 1430,
+     "end": 1510
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:03:00.372997Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "value-risk-management",
+   "title": "Helps in risk management",
+   "class": "motivation.value",
+   "tier": "core",
+   "description": "Architecture helps to reduce risks and the chance of failure.",
+   "acceptable_classes": [
+    "motivation.goal",
+    "motivation.outcome"
+   ],
+   "evidence": [
+    {
+     "quote": "*It helps in risk management.*",
+     "start": 11227,
+     "end": 11257
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:03:03.635308Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "value-cost-reduction",
+   "title": "Enables cost reduction",
+   "class": "motivation.value",
+   "tier": "core",
+   "description": "Architecture is a means to manage risk and costs in complex IT projects.",
+   "acceptable_classes": [
+    "motivation.goal",
+    "motivation.outcome"
+   ],
+   "data": {
+    "value_type": "financial"
+   },
+   "evidence": [
+    {
+     "quote": "*It enables cost reduction.*",
+     "start": 11327,
+     "end": 11355
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:03:05.490456Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "scope-macroscopic-structure",
+   "title": "Macroscopic system structure",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "A view of architecture's scope: a higher-level abstraction of a system as computational components and the connectors between them.",
+   "evidence": [
+    {
+     "quote": "**Macroscopic system structure**: this refers to architecture as a higher-level abstraction of a software system",
+     "start": 2474,
+     "end": 2586
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:03:24.669526Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "scope-important-stuff",
+   "title": "The important stuff—whatever that is",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "A view of architecture's scope: the decisions with high impact on the system and its stakeholders.",
+   "acceptable_classes": [
+    "motivation.principle"
+   ],
+   "evidence": [
+    {
+     "quote": "**The important stuff—whatever that is**: this refers to the fact that software architects should concern themselves with those decisions that have high impact on the system and its stakeholders.",
+     "start": 2732,
+     "end": 2927
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:03:30.528966Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "scope-fundamental-to-understanding",
+   "title": "That which is fundamental to understanding a system in its environment",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "A view of architecture's scope: whatever is fundamental to understanding a system in its environment.",
+   "evidence": [
+    {
+     "quote": "**That which is fundamental to understanding a system in its environment**",
+     "start": 2930,
+     "end": 3004
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:03:42.158149Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "scope-hard-to-change",
+   "title": "Things that people perceive as hard to change",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "A view of architecture's scope: the decisions that have to be right the first time because they are costly to reverse.",
+   "acceptable_classes": [
+    "motivation.principle"
+   ],
+   "evidence": [
+    {
+     "quote": "**Things that people perceive as hard to change**: since designing the architecture takes place at the beginning of a software system's lifecycle, the architect should focus on decisions that \"have to\" be right the first time.",
+     "start": 3007,
+     "end": 3233
+    },
+    {
+     "quote": "Software architecture is about making fundamental structural choices that are costly to change once implemented.",
+     "start": 590,
+     "end": 702
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:03:54.441794Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "scope-design-decisions",
+   "title": "A set of architectural design decisions",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "A view of architecture's scope: not only models or structures but the decisions that led to them and their rationale.",
+   "acceptable_classes": [
+    "motivation.principle"
+   ],
+   "evidence": [
+    {
+     "quote": "**A set of architectural design decisions**: software architecture should not be considered merely a set of models or structures, but should include the decisions that lead to these particular structures, and the rationale behind them.",
+     "start": 3369,
+     "end": 3604
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:04:15.591008Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "architecture-pattern",
+   "title": "Software architecture pattern",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "What 'architecture pattern' means: a reusable, proven solution to a recurring system-level problem.",
+   "aliases": [
+    "Architectural pattern",
+    "Architectural patterns"
+   ],
+   "evidence": [
+    {
+     "quote": "**Software architecture pattern** is a reusable, proven solution to a recurring problem at the system level, addressing concerns related to the overall structure, component interactions, and quality attributes of the system.",
+     "start": 3954,
+     "end": 4178
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:04:20.920000Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "architecture-style",
+   "title": "Software architecture style",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "What 'architecture style' means: a high-level structural organisation saying how components are organised, how they interact and what constrains those interactions.",
+   "aliases": [
+    "Architectural style",
+    "Architectural styles",
+    "Architecture styles"
+   ],
+   "evidence": [
+    {
+     "quote": "**Software architecture style** is a high-level structural organization that defines the overall system organization, specifying how components are organized, how they interact, and the constraints on those interactions.",
+     "start": 4516,
+     "end": 4736
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:04:25.321680Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "architecture-decision-record",
+   "title": "Architecture Decision Record",
+   "class": "business.businessobject",
+   "tier": "core",
+   "description": "The single record of an architectural decision with its technical and business justification, kept in an accessible repository.",
+   "aliases": [
+    "ADR",
+    "Record of the architectural decision"
+   ],
+   "evidence": [
+    {
+     "quote": "in a single record of the architectural decision (usually an Architecture Decision Record)",
+     "start": 6224,
+     "end": 6314
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:04:29.524992Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "architectural-views",
+   "title": "Architectural views",
+   "class": "business.businessobject",
+   "tier": "core",
+   "description": "Separate descriptions of the architecture, each from a point of view tied to particular stakeholder concerns.",
+   "aliases": [
+    "Views",
+    "Architectural view"
+   ],
+   "acceptable_classes": [
+    "business.representation"
+   ],
+   "evidence": [
+    {
+     "quote": "These separate descriptions are called architectural views",
+     "start": 7656,
+     "end": 7714
+    },
+    {
+     "quote": "System design is described using several views",
+     "start": 20438,
+     "end": 20484
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:04:31.284947Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "static-view",
+   "title": "Static code view",
+   "class": "business.businessobject",
+   "tier": "supporting",
+   "description": "The view showing the code structure of the system.",
+   "acceptable_classes": [
+    "business.representation"
+   ],
+   "evidence": [
+    {
+     "quote": "a static view showing the code structure of the system",
+     "start": 20509,
+     "end": 20563
+    }
+   ],
+   "aliases": [
+    "Static view"
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:04:50.322271Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "dynamic-view",
+   "title": "Dynamic view",
+   "class": "business.businessobject",
+   "tier": "supporting",
+   "description": "The view showing the actions of the system during execution.",
+   "acceptable_classes": [
+    "business.representation"
+   ],
+   "evidence": [
+    {
+     "quote": "a dynamic view showing the actions of the system during execution",
+     "start": 20565,
+     "end": 20630
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:28.749880Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "deployment-view",
+   "title": "Deployment view",
+   "class": "business.businessobject",
+   "tier": "supporting",
+   "description": "The view showing how a system is placed on hardware for execution.",
+   "acceptable_classes": [
+    "business.representation"
+   ],
+   "evidence": [
+    {
+     "quote": "a deployment view showing how a system is placed on hardware for execution",
+     "start": 20636,
+     "end": 20710
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:30.085480Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "availability",
+   "title": "Availability",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Availability, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "requires availability, fault tolerance, security",
+     "start": 14824,
+     "end": 14872
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:34.677032Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "fault-tolerance",
+   "title": "Fault tolerance",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Fault tolerance, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "aliases": [
+    "Fault-tolerance"
+   ],
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "requires availability, fault tolerance, security",
+     "start": 14824,
+     "end": 14872
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:36.702394Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "security",
+   "title": "Security",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Security, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "requires availability, fault tolerance, security",
+     "start": 14824,
+     "end": 14872
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:38.858862Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "testability",
+   "title": "Testability",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Testability, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "security, testability, recoverability, agility and performance in the system",
+     "start": 14864,
+     "end": 14940
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:40.447891Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "recoverability",
+   "title": "Recoverability",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Recoverability, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "security, testability, recoverability, agility and performance in the system",
+     "start": 14864,
+     "end": 14940
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:41.591926Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "agility",
+   "title": "Agility",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Agility, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "security, testability, recoverability, agility and performance in the system",
+     "start": 14864,
+     "end": 14940
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:43.142409Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "performance",
+   "title": "Performance",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Performance, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "security, testability, recoverability, agility and performance in the system",
+     "start": 14864,
+     "end": 14940
+    },
+    {
+     "quote": "performance efficiency",
+     "start": 15904,
+     "end": 15926
+    }
+   ],
+   "aliases": [
+    "Performance efficiency"
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:44.670055Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "extensibility",
+   "title": "Extensibility",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Extensibility, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "requires extensibility, scalability, adaptability, and interoperability",
+     "start": 14981,
+     "end": 15052
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:47.447882Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "scalability",
+   "title": "Scalability",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Scalability, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "requires extensibility, scalability, adaptability, and interoperability",
+     "start": 14981,
+     "end": 15052
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:49.581277Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "adaptability",
+   "title": "Adaptability",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Adaptability, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "requires extensibility, scalability, adaptability, and interoperability",
+     "start": 14981,
+     "end": 15052
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:50.548053Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "interoperability",
+   "title": "Interoperability",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Interoperability, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "requires extensibility, scalability, adaptability, and interoperability",
+     "start": 14981,
+     "end": 15052
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:51.428925Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "feasibility",
+   "title": "Feasibility",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Feasibility, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "requires feasibility and simplicity",
+     "start": 15083,
+     "end": 15118
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:52.191725Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "simplicity",
+   "title": "Simplicity",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Simplicity, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "requires feasibility and simplicity",
+     "start": 15083,
+     "end": 15118
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:53.205810Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "maintainability",
+   "title": "Maintainability",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Maintainability, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "requires maintainability, testability and deployability",
+     "start": 15143,
+     "end": 15198
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:54.193732Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "deployability",
+   "title": "Deployability",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Deployability, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "requires maintainability, testability and deployability",
+     "start": 15143,
+     "end": 15198
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:54.876069Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "reliability",
+   "title": "Reliability",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Reliability, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "runtime non-functional requirements such as reliability, operability, performance efficiency, security, compatibility",
+     "start": 15834,
+     "end": 15951
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:56.143363Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "operability",
+   "title": "Operability",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Operability, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "runtime non-functional requirements such as reliability, operability, performance efficiency, security, compatibility",
+     "start": 15834,
+     "end": 15951
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:56.788195Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "compatibility",
+   "title": "Compatibility",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Compatibility, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "runtime non-functional requirements such as reliability, operability, performance efficiency, security, compatibility",
+     "start": 15834,
+     "end": 15951
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:57.490533Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "transferability",
+   "title": "Transferability",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Transferability, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "development-time of non-functional requirements such as maintainability and transferability",
+     "start": 15993,
+     "end": 16084
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:58.597476Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "backward-compatibility",
+   "title": "Backward compatibility",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Backward compatibility, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "quality attributes such as fault-tolerance, backward compatibility, extensibility, reliability, maintainability, availability, security, usability",
+     "start": 8041,
+     "end": 8187
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:06:00.155527Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "usability",
+   "title": "Usability",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Usability, named as an architectural characteristic (quality attribute) a system may be required to have.",
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "evidence": [
+    {
+     "quote": "quality attributes such as fault-tolerance, backward compatibility, extensibility, reliability, maintainability, availability, security, usability",
+     "start": 8041,
+     "end": 8187
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:06:36.475793Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "high-customer-satisfaction",
+   "title": "High customer satisfaction",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "A business requirement given as an example, which calls for availability, fault tolerance, security, testability, recoverability, agility and performance.",
+   "aliases": [
+    "Customer satisfaction"
+   ],
+   "acceptable_classes": [
+    "motivation.requirement",
+    "motivation.driver"
+   ],
+   "evidence": [
+    {
+     "quote": "Having a high customer satisfactions requires availability",
+     "start": 14787,
+     "end": 14845
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:06:41.576292Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "mergers-and-acquisitions",
+   "title": "Mergers and acquisitions",
+   "class": "motivation.driver",
+   "tier": "supporting",
+   "description": "A business requirement given as an example, which calls for extensibility, scalability, adaptability and interoperability.",
+   "aliases": [
+    "M&A"
+   ],
+   "acceptable_classes": [
+    "motivation.goal",
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "Doing mergers and acquisitions (M&A) requires extensibility",
+     "start": 14944,
+     "end": 15003
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:06:46.869682Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "constrained-budget-and-time",
+   "title": "Constrained budget and time",
+   "class": "motivation.constraint",
+   "tier": "supporting",
+   "description": "A business requirement given as an example, which calls for feasibility and simplicity.",
+   "acceptable_classes": [
+    "motivation.driver",
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "Constrained budget and time requires feasibility and simplicity",
+     "start": 15055,
+     "end": 15118
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:06:50.829083Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "faster-time-to-market",
+   "title": "Faster time-to-market",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "A business requirement given as an example, which calls for maintainability, testability and deployability.",
+   "aliases": [
+    "Time to market"
+   ],
+   "acceptable_classes": [
+    "motivation.requirement",
+    "motivation.driver"
+   ],
+   "evidence": [
+    {
+     "quote": "Faster time-to-market requires maintainability, testability and deployability.",
+     "start": 15121,
+     "end": 15199
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:06:57.403524Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "key": "locality-criterion",
+   "title": "Locality Criterion",
+   "class": "motivation.meaning",
+   "tier": "supporting",
+   "description": "A statement about design is architectural (non-local) if and only if a program satisfying it can be expanded into one that does not.",
+   "aliases": [
+    "Intension/Locality Hypothesis"
+   ],
+   "acceptable_classes": [
+    "motivation.principle"
+   ],
+   "evidence": [
+    {
+     "quote": "a statement about software design is non-local (architectural) if and only if a program that satisfies it can be expanded into a program that does not.",
+     "start": 26161,
+     "end": 26312
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:02.197882Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  }
+ ],
+ "relationships": [
+  {
+   "source": "software-architecture",
+   "predicate": "composes",
+   "target": "architectural-analysis",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "There are four core activities in software architecture design.",
+     "start": 15201,
+     "end": 15264
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:07.105595Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "software-architect",
+   "predicate": "assigned-to",
+   "target": "architectural-analysis",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "These supporting activities assist a software architect to carry out analysis, synthesis, evaluation, and evolution.",
+     "start": 18280,
+     "end": 18396
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:34.924301Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "software-architecture",
+   "predicate": "composes",
+   "target": "architectural-synthesis",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "There are four core activities in software architecture design.",
+     "start": 15201,
+     "end": 15264
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:39.041502Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "software-architect",
+   "predicate": "assigned-to",
+   "target": "architectural-synthesis",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "These supporting activities assist a software architect to carry out analysis, synthesis, evaluation, and evolution.",
+     "start": 18280,
+     "end": 18396
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:41.846767Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "software-architecture",
+   "predicate": "composes",
+   "target": "architecture-evaluation",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "There are four core activities in software architecture design.",
+     "start": 15201,
+     "end": 15264
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:43.367757Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "software-architect",
+   "predicate": "assigned-to",
+   "target": "architecture-evaluation",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "These supporting activities assist a software architect to carry out analysis, synthesis, evaluation, and evolution.",
+     "start": 18280,
+     "end": 18396
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:44.591987Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "software-architecture",
+   "predicate": "composes",
+   "target": "architecture-evolution",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "There are four core activities in software architecture design.",
+     "start": 15201,
+     "end": 15264
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:45.809788Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "software-architect",
+   "predicate": "assigned-to",
+   "target": "architecture-evolution",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "These supporting activities assist a software architect to carry out analysis, synthesis, evaluation, and evolution.",
+     "start": 18280,
+     "end": 18396
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:47.002746Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "software-architecture",
+   "predicate": "composes",
+   "target": "knowledge-management-and-communication",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "They include knowledge management and communication, design reasoning and decision-making, and documentation.",
+     "start": 18023,
+     "end": 18132
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:51.468203Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "software-architect",
+   "predicate": "assigned-to",
+   "target": "knowledge-management-and-communication",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "an architect has to gather knowledge, make decisions, and document during the analysis phase",
+     "start": 18411,
+     "end": 18503
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:53.816498Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "software-architecture",
+   "predicate": "composes",
+   "target": "design-reasoning-and-decision-making",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "They include knowledge management and communication, design reasoning and decision-making, and documentation.",
+     "start": 18023,
+     "end": 18132
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:55.417327Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "software-architect",
+   "predicate": "assigned-to",
+   "target": "design-reasoning-and-decision-making",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "an architect has to gather knowledge, make decisions, and document during the analysis phase",
+     "start": 18411,
+     "end": 18503
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:56.694284Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "software-architecture",
+   "predicate": "composes",
+   "target": "documentation",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "They include knowledge management and communication, design reasoning and decision-making, and documentation.",
+     "start": 18023,
+     "end": 18132
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:58.278108Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "software-architect",
+   "predicate": "assigned-to",
+   "target": "documentation",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "an architect has to gather knowledge, make decisions, and document during the analysis phase",
+     "start": 18411,
+     "end": 18503
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:59.618100Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "documentation",
+   "predicate": "accesses",
+   "target": "architectural-views",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "System design is described using several views",
+     "start": 20438,
+     "end": 20484
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:00.539202Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "architectural-violations",
+   "predicate": "influence",
+   "target": "architecture-erosion",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Software architecture erosion occurs due to various reasons, such as",
+     "start": 23537,
+     "end": 23605
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:01.440907Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "technical-debt",
+   "predicate": "influence",
+   "target": "architecture-erosion",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Software architecture erosion occurs due to various reasons, such as",
+     "start": 23537,
+     "end": 23605
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:02.674761Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "knowledge-vaporization",
+   "predicate": "influence",
+   "target": "architecture-erosion",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Software architecture erosion occurs due to various reasons, such as",
+     "start": 23537,
+     "end": 23605
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:03.460420Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "availability",
+   "predicate": "realizes",
+   "target": "high-customer-satisfaction",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Having a high customer satisfactions requires availability, fault tolerance, security, testability, recoverability, agility and performance in the system.",
+     "start": 14787,
+     "end": 14941
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:04.205989Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "fault-tolerance",
+   "predicate": "realizes",
+   "target": "high-customer-satisfaction",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Having a high customer satisfactions requires availability, fault tolerance, security, testability, recoverability, agility and performance in the system.",
+     "start": 14787,
+     "end": 14941
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:05.060653Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "security",
+   "predicate": "realizes",
+   "target": "high-customer-satisfaction",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Having a high customer satisfactions requires availability, fault tolerance, security, testability, recoverability, agility and performance in the system.",
+     "start": 14787,
+     "end": 14941
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:05.960214Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "testability",
+   "predicate": "realizes",
+   "target": "high-customer-satisfaction",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Having a high customer satisfactions requires availability, fault tolerance, security, testability, recoverability, agility and performance in the system.",
+     "start": 14787,
+     "end": 14941
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:06.833009Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "recoverability",
+   "predicate": "realizes",
+   "target": "high-customer-satisfaction",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Having a high customer satisfactions requires availability, fault tolerance, security, testability, recoverability, agility and performance in the system.",
+     "start": 14787,
+     "end": 14941
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:10.978553Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "agility",
+   "predicate": "realizes",
+   "target": "high-customer-satisfaction",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Having a high customer satisfactions requires availability, fault tolerance, security, testability, recoverability, agility and performance in the system.",
+     "start": 14787,
+     "end": 14941
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:13.416594Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "performance",
+   "predicate": "realizes",
+   "target": "high-customer-satisfaction",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Having a high customer satisfactions requires availability, fault tolerance, security, testability, recoverability, agility and performance in the system.",
+     "start": 14787,
+     "end": 14941
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:14.805438Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "mergers-and-acquisitions",
+   "predicate": "influence",
+   "target": "extensibility",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Doing mergers and acquisitions (M&A) requires extensibility, scalability, adaptability, and interoperability",
+     "start": 14944,
+     "end": 15052
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:15.931161Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "mergers-and-acquisitions",
+   "predicate": "influence",
+   "target": "scalability",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Doing mergers and acquisitions (M&A) requires extensibility, scalability, adaptability, and interoperability",
+     "start": 14944,
+     "end": 15052
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:17.016224Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "mergers-and-acquisitions",
+   "predicate": "influence",
+   "target": "adaptability",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Doing mergers and acquisitions (M&A) requires extensibility, scalability, adaptability, and interoperability",
+     "start": 14944,
+     "end": 15052
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:18.178725Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "mergers-and-acquisitions",
+   "predicate": "influence",
+   "target": "interoperability",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Doing mergers and acquisitions (M&A) requires extensibility, scalability, adaptability, and interoperability",
+     "start": 14944,
+     "end": 15052
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:20.252336Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "constrained-budget-and-time",
+   "predicate": "constrains",
+   "target": "feasibility",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Constrained budget and time requires feasibility and simplicity",
+     "start": 15055,
+     "end": 15118
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:21.711397Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "constrained-budget-and-time",
+   "predicate": "constrains",
+   "target": "simplicity",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Constrained budget and time requires feasibility and simplicity",
+     "start": 15055,
+     "end": 15118
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:23.369747Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "maintainability",
+   "predicate": "realizes",
+   "target": "faster-time-to-market",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Faster time-to-market requires maintainability, testability and deployability.",
+     "start": 15121,
+     "end": 15199
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:25.482069Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "testability",
+   "predicate": "realizes",
+   "target": "faster-time-to-market",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Faster time-to-market requires maintainability, testability and deployability.",
+     "start": 15121,
+     "end": 15199
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:28.104275Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "deployability",
+   "predicate": "realizes",
+   "target": "faster-time-to-market",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Faster time-to-market requires maintainability, testability and deployability.",
+     "start": 15121,
+     "end": 15199
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:31.768155Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "business-managers",
+   "predicate": "associated-with",
+   "target": "multitude-of-stakeholders",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "software systems have to cater to a variety of stakeholders such as business managers, owners, users, and operators.",
+     "start": 6893,
+     "end": 7009
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:34.018406Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "owners",
+   "predicate": "associated-with",
+   "target": "multitude-of-stakeholders",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "software systems have to cater to a variety of stakeholders such as business managers, owners, users, and operators.",
+     "start": 6893,
+     "end": 7009
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:35.464227Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "users",
+   "predicate": "associated-with",
+   "target": "multitude-of-stakeholders",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "software systems have to cater to a variety of stakeholders such as business managers, owners, users, and operators.",
+     "start": 6893,
+     "end": 7009
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:36.652433Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "operators",
+   "predicate": "associated-with",
+   "target": "multitude-of-stakeholders",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "software systems have to cater to a variety of stakeholders such as business managers, owners, users, and operators.",
+     "start": 6893,
+     "end": 7009
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:37.537899Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "architectural-analysis",
+   "predicate": "flows-to",
+   "target": "architectural-synthesis",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Given the architecturally significant requirements determined by the analysis",
+     "start": 16541,
+     "end": 16618
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:38.468835Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "architecture-evaluation",
+   "predicate": "flows-to",
+   "target": "architectural-synthesis",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "the results of any evaluation activities, the design is created and improved.",
+     "start": 16656,
+     "end": 16733
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:39.261743Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "forgotten-decisions",
+   "predicate": "influence",
+   "target": "single-decision-record",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "To address these challenges, architects typically provide both technical and business justifications",
+     "start": 6060,
+     "end": 6160
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:10:51.944815Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "growing-complexity",
+   "predicate": "influence",
+   "target": "fitness-functions",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Software architecture tends to become more complex over time. Software architects should use \"fitness functions\" to continuously keep the architecture in check.",
+     "start": 2242,
+     "end": 2402
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:10:53.843322Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  },
+  {
+   "source": "agile-proponents",
+   "predicate": "associated-with",
+   "target": "big-design-up-front",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "There are also concerns that software architecture leads to too much big design up front, especially among proponents of agile software development.",
+     "start": 22563,
+     "end": 22711
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:10:55.290566Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
+  }
+ ],
+ "excluded": [
+  {
+   "label": "Circuit Breaker",
+   "reason": "no DR class fits: a named architecture pattern given as an example; a reusable solution is not an element of one system, and security.countermeasure covers only security threats."
+  },
+  {
+   "label": "Client–server style",
+   "reason": "no DR class fits: a named architecture style that any system may adopt; DR has no class for a style or pattern as such (only for the elements a system built in it has, or a Principle where an organisation adopts it, which the text does not do), and the document uses it only as an example in the Locality Criterion."
+  },
+  {
+   "label": "Distributed architecture",
+   "reason": "no DR class fits: a named architecture style that any system may adopt; DR has no class for a style or pattern as such (only for the elements a system built in it has, or a Principle where an organisation adopts it, which the text does not do), and the document names it as an example without defining it."
+  },
+  {
+   "label": "Monolith",
+   "reason": "no DR class fits: a named architecture style that any system may adopt; DR has no class for a style or pattern as such (only for the elements a system built in it has, or a Principle where an organisation adopts it, which the text does not do), and the document names it as an example without defining it."
+  },
+  {
+   "label": "Hexagonal architecture",
+   "reason": "no DR class fits: a named architecture style that any system may adopt; DR has no class for a style or pattern as such (only for the elements a system built in it has, or a Principle where an organisation adopts it, which the text does not do), and the document names it as an example without defining it."
+  },
+  {
+   "label": "Event-Driven Architecture",
+   "reason": "no DR class fits: a named architecture style that any system may adopt; DR has no class for a style or pattern as such (only for the elements a system built in it has, or a Principle where an organisation adopts it, which the text does not do), and the document names it as an example without defining it."
+  },
+  {
+   "label": "Microservices",
+   "reason": "no DR class fits: a named architecture style that any system may adopt; DR has no class for a style or pattern as such (only for the elements a system built in it has, or a Principle where an organisation adopts it, which the text does not do), and the document names it as an example without defining it."
+  },
+  {
+   "label": "Layered Architecture",
+   "reason": "no DR class fits: a named architecture style that any system may adopt; DR has no class for a style or pattern as such (only for the elements a system built in it has, or a Principle where an organisation adopts it, which the text does not do), and the document names it as an example without defining it."
+  },
+  {
+   "label": "Architectural tactic / Reference architecture",
+   "reason": "Listed only as terms for recurring solutions, with no statement of what they are; no DR class fits a kind of reusable solution."
+  },
+  {
+   "label": "Components / Connectors",
+   "reason": "no DR class fits: the kinds of element an architecture is made of, named at the meta level; not a component or interface of a described system."
+  },
+  {
+   "label": "Quanta",
+   "reason": "no DR class fits: a defined term for the smallest meaningful deployable unit, a meta-level concept inside one stage of the right-sizing cycle, not a unit of a described system."
+  },
+  {
+   "label": "Stages of the right-sizing cycle (partitioning strategy, identify components, assign requirements, analyse roles and responsibilities, evaluate characteristics, restructure components)",
+   "reason": "Steps of the iterative right-sizing approach, which is the individual; DR has no step type for a business process and the text does not name them."
+  },
+  {
+   "label": "Architecture description languages",
+   "reason": "A named method, model or notation cited as an example or as prior art, not described here; no DR class fits a named technique."
+  },
+  {
+   "label": "Fitness function (as a thing)",
+   "reason": "no DR class fits an automated architecture check outside the testing-coverage types; the statement that architects should use them is the principle 'Use fitness functions to keep the architecture in check'."
+  },
+  {
+   "label": "Erosion detection approaches (consistency-based, evolution-based, defect-based, decision-based)",
+   "reason": "no DR class fits: categories of detection approach, named without saying what each is."
+  },
+  {
+   "label": "Erosion measures (enforcing architectural rules, code reviews, automated testing, refactoring, redesign, documentation updates; conformance checks, static code analysis tools)",
+   "reason": "no DR class fits: practices and tools that prevent or repair a non-security risk, named in passing; security.countermeasure is recorded against security threats."
+  },
+  {
+   "label": "Static program analysis / Software intelligence",
+   "reason": "A practice and a field named in passing in the recovery section."
+  },
+  {
+   "label": "Mozilla Web browser / Netscape",
+   "reason": "A historical case told as an example of erosion; not part of what the document describes."
+  },
+  {
+   "label": "IEEE 1471-2000 / ISO/IEC 42010:2007 / ISO/IEC/IEEE 42010:2011 / ISO/IEC 15288 / ISO/IEC 12207 / ISO/IEC 25010:2011",
+   "reason": "Standards cited as history or as the source of a list; none is stated as a constraint adopted here, and no DR class fits a cited standard."
+  },
+  {
+   "label": "Edsger Dijkstra, David Parnas, Mary Shaw, David Garlan, Fred Brooks, Melvin Conway, Neal Ford, Mark Richards, Perry and Wolf, Kruchten",
+   "reason": "Named people; out by rule 1."
+  },
+  {
+   "label": "The Mythical Man-Month / Software Architecture: Perspectives on an Emerging Discipline / Documenting Software Architectures: Views and Beyond / SARA Report / Architecture Reviews: Practice and Experience / IEEE Software",
+   "reason": "Books and publications; citations are out by rule 1."
+  },
+  {
+   "label": "Carnegie Mellon / University of California, Irvine's Institute for Software Research / IEEE / ISO",
+   "reason": "Organisations named only in the history of the field."
+  },
+  {
+   "label": "Software application design / Detailed design",
+   "reason": "The neighbouring kind of design that architecture is contrasted with; named to draw the line, not described."
+  },
+  {
+   "label": "Computer architecture",
+   "reason": "A different kind of architecture defined for contrast under 'Other types of architecture'; not part of software architecture or of what it works with."
+  },
+  {
+   "label": "Systems architecture",
+   "reason": "A different kind of architecture defined for contrast under 'Other types of architecture'; not part of software architecture or of what it works with."
+  },
+  {
+   "label": "Enterprise architecture",
+   "reason": "A different kind of architecture defined for contrast under 'Other types of architecture'; not part of software architecture or of what it works with."
+  },
+  {
+   "label": "Solution architecture",
+   "reason": "A different kind of architecture defined for contrast under 'Other types of architecture'; not part of software architecture or of what it works with."
+  },
+  {
+   "label": "TOGAF / Zachman Framework",
+   "reason": "Enterprise architecture frameworks named as examples in the contrasting definition of enterprise architecture."
+  },
+  {
+   "label": "Business layer / Application (information) layer / Technology layer",
+   "reason": "Layers that enterprise architecture frameworks distinguish; part of the contrasting definition, not of software architecture."
+  },
+  {
+   "label": "Wiki / Email",
+   "reason": "Generic tools named as where a decision record may be kept or how decisions get communicated; no specific system."
+  },
+  {
+   "label": "Chain of intentionality",
+   "reason": "A phrase for the continuum from intentions to details; a figure of speech, not a defined element."
+  },
+  {
+   "label": "C4 Model",
+   "reason": "no DR class fits a published method as such: it would be a BusinessProcess only where the document describes its steps and result (as it does for Architectural Kata and the right-sizing cycle), and here it is only named with a one-line characterisation."
+  },
+  {
+   "label": "Architecture Tradeoff Analysis Method (ATAM)",
+   "reason": "no DR class fits a published method as such: it would be a BusinessProcess only where the document describes its steps and result (as it does for Architectural Kata and the right-sizing cycle), and here it is only named as an evaluation technique."
+  },
+  {
+   "label": "TARA",
+   "reason": "no DR class fits a published method as such: it would be a BusinessProcess only where the document describes its steps and result (as it does for Architectural Kata and the right-sizing cycle), and here it is only named as an evaluation technique."
+  },
+  {
+   "label": "4+1 architectural view model",
+   "reason": "no DR class fits a published method as such: it would be a BusinessProcess only where the document describes its steps and result (as it does for Architectural Kata and the right-sizing cycle), and here it is only named as an example view model."
+  },
+  {
+   "label": "Twin Peaks model",
+   "reason": "no DR class fits a published method as such: it would be a BusinessProcess only where the document describes its steps and result (as it does for Architectural Kata and the right-sizing cycle), and here it is only named as an approach."
+  },
+  {
+   "label": "DSDM and its Foundations phase",
+   "reason": "no DR class fits a published method as such: it would be a BusinessProcess only where the document describes its steps and result (as it does for Architectural Kata and the right-sizing cycle), and here it is only named as an agile method."
+  },
+  {
+   "label": "Jackson Structured Programming",
+   "reason": "no DR class fits a published method as such: it would be a BusinessProcess only where the document describes its steps and result (as it does for Architectural Kata and the right-sizing cycle), and here it is only named as a classic design approach."
+  },
+  {
+   "label": "Agile software development",
+   "reason": "no DR class fits a development methodology; named only as the camp whose proponents hold the big-design-up-front concern (the proponents are kept as a stakeholder)."
+  },
+  {
+   "label": "Stakeholders (generic)",
+   "reason": "The generic term for every party with a concern, the Stakeholder class itself; the kinds the text names (business managers, owners, users, operators) are kept."
+  },
+  {
+   "label": "Architectural characteristics / quality attributes / non-functional requirements",
+   "reason": "The category, not a requirement: DR expresses it as Requirement with requirement_type non-functional or quality, and the individual quality attributes the text names are kept as requirements."
+  },
+  {
+   "label": "Functional requirements, architecturally significant requirements, business requirements",
+   "reason": "Categories of requirement named as inputs and outputs of analysis, not individual requirements; DR has no class for a set of requirements (business requirements the text gives as examples are kept individually)."
+  },
+  {
+   "label": "Legal, social, financial, competitive and technology concerns",
+   "reason": "Categories of environmental context listed as inputs to analysis, not individual drivers."
+  },
+  {
+   "label": "Analysis paralysis",
+   "reason": "Named as the consequence of the decision-avoidance anti-pattern; folded into it."
+  },
+  {
+   "label": "Serverless architecture / Function as a Service (FaaS) / cloud service providers",
+   "reason": "A different kind of architecture defined for contrast under 'Other types of architecture', with its parts; not part of software architecture or of what it works with."
+  },
+  {
+   "label": "Examples of supporting activities (searching for design patterns, prototyping, writing a specification, documenting views, ...)",
+   "reason": "Examples illustrating the supporting activities, not separate elements."
+  }
+ ]
+}

@@ -1,0 +1,2468 @@
+{
+ "format": "extraction-benchmark/1",
+ "document": {
+  "id": "microservices",
+  "title": "Microservices",
+  "perspective": "pattern trade-offs",
+  "source_url": "https://en.wikipedia.org/wiki/Microservices",
+  "revision": "1388182481",
+  "retrieved": "2026-12-05",
+  "license": "CC BY-SA 4.0",
+  "attribution": "Wikipedia contributors. Adapted: converted from the rendered HTML; navigation, infoboxes, figures, footnote markers and the See also, References, Further reading and External links sections removed.",
+  "dataset": {
+   "identifier": "bench-microservices",
+   "title": "Benchmark: Microservices (Wikipedia)"
+  }
+ },
+ "taxonomy": {
+  "identifier": "dr_spec",
+  "reference_source": "documentation_robotics",
+  "spec_version": "0.11.0",
+  "source_commit": "a06f0564a1a32dda9837e6b8053b619bc98ea22b"
+ },
+ "individuals": [
+  {
+   "key": "microservices-architecture",
+   "title": "Microservices architecture",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "The architectural style the document defines: an application organized as a collection of loosely coupled, fine-grained services that communicate through lightweight protocols.",
+   "aliases": [
+    "Microservice architecture",
+    "microservices approach",
+    "microservices-based architecture",
+    "microservice-based architecture"
+   ],
+   "data": {},
+   "evidence": [
+    {
+     "quote": "a **microservice** architecture is an architectural pattern that organizes an application into a collection of loosely coupled, fine-grained services that communicate through lightweight protocols",
+     "start": 42,
+     "end": 238
+    },
+    {
+     "quote": "There is no single, universally agreed-upon definition of microservices.",
+     "start": 603,
+     "end": 675
+    }
+   ],
+   "acceptable_classes": [
+    "motivation.principle"
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:11:04.872232Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "microservice",
+   "title": "Microservice",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "One of the small, independently deployable services an application is decomposed into, designed around a specific business capability and run in its own process.",
+   "aliases": [
+    "microservices",
+    "service",
+    "services",
+    "service instance"
+   ],
+   "data": {
+    "type": "service-component"
+   },
+   "evidence": [
+    {
+     "quote": "each service designed around a specific business capability",
+     "start": 749,
+     "end": 808
+    },
+    {
+     "quote": "microservices are implemented and deployed independently of each other, i.e. they run within independent processes",
+     "start": 8487,
+     "end": 8601
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:11:59.819782Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "monolithic-application",
+   "title": "Monolithic application",
+   "class": "application.applicationcomponent",
+   "tier": "supporting",
+   "description": "The single application, deployed and scaled as a whole, that the microservices style is contrasted with.",
+   "aliases": [
+    "monolith",
+    "monoliths",
+    "monolithic architecture",
+    "monolithic approach",
+    "monolithic service",
+    "monolithic software application"
+   ],
+   "acceptable_classes": [
+    "motivation.principle"
+   ],
+   "evidence": [
+    {
+     "quote": "In the monolithic approach, an application supporting three functions would have to be scaled in its entirety even if only one of these functions had a resource constraint.",
+     "start": 1839,
+     "end": 2011
+    },
+    {
+     "quote": "teams working on monoliths need to synchronize to deploy together",
+     "start": 10098,
+     "end": 10163
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:12:01.937732Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "business-capability-services",
+   "title": "Design each service around a business capability",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "Each service is designed around one specific business capability, with a focus on modularity.",
+   "evidence": [
+    {
+     "quote": "they are generally characterized by a focus on modularity, with each service designed around a specific business capability",
+     "start": 685,
+     "end": 808
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:12:36.918112Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "loose-coupling",
+   "title": "Loosely coupled services",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "Services are loosely coupled to one another.",
+   "aliases": [
+    "loose coupling",
+    "loosely coupled"
+   ],
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "These services are loosely coupled, independently deployable, and often developed and scaled separately",
+     "start": 810,
+     "end": 913
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:12:37.737736Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "independent-deployability",
+   "title": "Independently deployable services",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "Each service can be deployed, and is often developed and scaled, separately from the others.",
+   "aliases": [
+    "independent deployment",
+    "independently deployable",
+    "avoid coordinating deployments"
+   ],
+   "acceptable_classes": [
+    "motivation.requirement",
+    "motivation.goal"
+   ],
+   "evidence": [
+    {
+     "quote": "microservices can be deployed independently from the rest of the application",
+     "start": 10014,
+     "end": 10090
+    },
+    {
+     "quote": "To avoid having to coordinate deployments across different microservices",
+     "start": 15950,
+     "end": 16022
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:12:39.434612Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "domain-driven-design",
+   "title": "Domain-driven design",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "The design approach, closely associated with microservices, whose bounded contexts are mapped to services.",
+   "aliases": [
+    "DDD"
+   ],
+   "evidence": [
+    {
+     "quote": "Microservices architecture is closely associated with principles such as domain-driven design",
+     "start": 985,
+     "end": 1078
+    },
+    {
+     "quote": "domain-driven design (DDD)",
+     "start": 7124,
+     "end": 7150
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:12:42.255071Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "decentralized-data-governance",
+   "title": "Decentralization of data and governance",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "Data and governance are decentralized across the services rather than held centrally.",
+   "aliases": [
+    "decentralized data",
+    "decentralized governance"
+   ],
+   "evidence": [
+    {
+     "quote": "decentralization of data and governance",
+     "start": 1080,
+     "end": 1119
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:12:46.218684Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "technology-heterogeneity",
+   "title": "Use different technologies for individual services",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "Each service may use the technologies, languages and infrastructure that best meet its own requirements.",
+   "aliases": [
+    "polyglot services"
+   ],
+   "evidence": [
+    {
+     "quote": "the flexibility to use different technologies for individual services to best meet their requirements",
+     "start": 1125,
+     "end": 1226
+    },
+    {
+     "quote": "Computer microservices can be implemented in different programming languages and might use different infrastructures.",
+     "start": 16542,
+     "end": 16659
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:12:51.606301Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "share-nothing",
+   "title": "Share-nothing architecture",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "Ideally microservices share nothing with one another.",
+   "aliases": [
+    "share-nothing"
+   ],
+   "data": {
+    "category": "architecture"
+   },
+   "evidence": [
+    {
+     "quote": "Ideally, microservices follow a \"share-nothing\" architecture.",
+     "start": 15063,
+     "end": 15124
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:13:00.450996Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "bounded-context-per-service",
+   "title": "Implement each bounded context as a single microservice",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "The one-to-one mapping of bounded contexts to microservices, held to be typically ideal because it keeps boundaries clear and coupling low.",
+   "aliases": [
+    "one-to-one relationship"
+   ],
+   "evidence": [
+    {
+     "quote": "A one-to-one relationship, where each bounded context is implemented as a single microservice, is typically ideal as it maintains clear boundaries, reduces coupling, and enables independent deployment and scaling.",
+     "start": 7418,
+     "end": 7631
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:13:17.220063Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "per-service-characteristics",
+   "title": "Each microservice has its own architectural characteristics",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "Architectural characteristics are set for each microservice, not uniformly for the whole distributed system.",
+   "evidence": [
+    {
+     "quote": "each microservice should have its own architectural characteristics (a.k.a. non functional requirements), and architects should not define uniform characteristics for the entire distributed system",
+     "start": 15751,
+     "end": 15947
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:13:23.631766Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "stable-interfaces",
+   "title": "Keep microservice interfaces stable and backwards-compatible",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "Interfaces are kept stable and evolve only by backwards-compatible changes, so deployments need not be coordinated.",
+   "evidence": [
+    {
+     "quote": "keeping the interfaces of microservices stable and making backwards-compatible changes as interfaces evolve",
+     "start": 16044,
+     "end": 16151
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:13:25.421425Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "consumer-driven-contract-testing",
+   "title": "Consumer-driven contract testing",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "The testing practice proposed for microservices in place of traditional end-to-end testing.",
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "data": {},
+   "evidence": [
+    {
+     "quote": "proposes consumer-driven contract testing as a better alternative to traditional end-to-end testing in the context of microservices",
+     "start": 16220,
+     "end": 16351
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:14:09.254261Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "hateoas",
+   "title": "Hypermedia as the engine of application state",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "An organizing principle applied to reduce the impact of the added complexity.",
+   "aliases": [
+    "HATEOAS"
+   ],
+   "evidence": [
+    {
+     "quote": "hypermedia as the engine of application state (HATEOAS)",
+     "start": 12628,
+     "end": 12683
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:14:23.203550Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "interface-documentation",
+   "title": "Interface and data model documentation",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "Documenting interfaces and data models (captured via Swagger), one of the organizing principles applied to reduce the added complexity.",
+   "aliases": [],
+   "data": {},
+   "evidence": [
+    {
+     "quote": "interface and data model documentation captured via Swagger",
+     "start": 12685,
+     "end": 12744
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:14:39.477292Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "migrate-code-before-data",
+   "title": "Migrate application code first, data later",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "The iterative migration approach: move application code first while new microservices still rely on the monolithic database, then decouple the data.",
+   "evidence": [
+    {
+     "quote": "an iterative approach can be helpful where application code is migrated first, with new microservices temporarily relying on the existing monolithic database",
+     "start": 13067,
+     "end": 13224
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:14:46.905184Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "push-data-to-reporting",
+   "title": "Push data asynchronously to the reporting service",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "Databases push the data a reporting service needs to it asynchronously, instead of the reporting service pulling it.",
+   "evidence": [
+    {
+     "quote": "A possible alternative to this approach is for databases to asynchronously push the necessary data to the reporting service instead of the reporting service pulling it.",
+     "start": 14457,
+     "end": 14625
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:14:54.624438Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "continuous-delivery-devops",
+   "title": "Decentralized continuous delivery and DevOps with holistic service monitoring",
+   "class": "motivation.requirement",
+   "tier": "core",
+   "description": "What the large number of services makes necessary to develop, maintain and operate such applications effectively.",
+   "aliases": [
+    "continuous delivery",
+    "DevOps",
+    "holistic service monitoring"
+   ],
+   "acceptable_classes": [
+    "motivation.principle"
+   ],
+   "evidence": [
+    {
+     "quote": "decentralized continuous delivery and DevOps with holistic service monitoring are necessary to effectively develop, maintain, and operate such applications",
+     "start": 1556,
+     "end": 1711
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:14:58.600089Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "monitoring-fault-tolerance-need",
+   "title": "Robust monitoring and fault tolerance mechanisms",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "The need for robust monitoring and fault tolerance mechanisms that the style brings.",
+   "acceptable_classes": [
+    "motivation.assessment"
+   ],
+   "evidence": [
+    {
+     "quote": "the need for robust monitoring and fault tolerance mechanisms",
+     "start": 2318,
+     "end": 2379
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:15:05.271786Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "observability",
+   "title": "Observability of systems composed of microservices",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "Being able to observe a system made of many microservices.",
+   "aliases": [
+    "observability"
+   ],
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "to ensure the observability of systems composed of microservices",
+     "start": 16458,
+     "end": 16522
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:15:09.634208Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "system-wide-resilience",
+   "title": "System-wide resilience",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "Limiting the impact of localized failures on the whole system, the intent of replicating microservices across cells.",
+   "aliases": [
+    "resilience"
+   ],
+   "acceptable_classes": [
+    "motivation.outcome"
+   ],
+   "evidence": [
+    {
+     "quote": "This approach is intended to improve system-wide resilience by limiting the impact of localized failures.",
+     "start": 2975,
+     "end": 3080
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:15:12.268559Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "benefit-modularity",
+   "title": "Modularity",
+   "class": "motivation.value",
+   "tier": "core",
+   "description": "The application becomes easier to understand, develop and test, and more resilient to architecture erosion.",
+   "acceptable_classes": [
+    "motivation.goal",
+    "motivation.outcome"
+   ],
+   "evidence": [
+    {
+     "quote": "- Modularity: This makes the application easier to understand, develop, test, and become more resilient to architecture erosion.",
+     "start": 8247,
+     "end": 8375
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:15:13.535081Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "benefit-scalability",
+   "title": "Scalability",
+   "class": "motivation.value",
+   "tier": "core",
+   "description": "Each microservice can be monitored and scaled on its own, so only the service under load is scaled out.",
+   "aliases": [
+    "independent scalability",
+    "independent scaling"
+   ],
+   "acceptable_classes": [
+    "motivation.goal",
+    "motivation.outcome"
+   ],
+   "evidence": [
+    {
+     "quote": "- Scalability: Since microservices are implemented and deployed independently of each other, i.e. they run within independent processes, they can be monitored and scaled independently.",
+     "start": 8466,
+     "end": 8650
+    },
+    {
+     "quote": "the individual microservices can be individually scaled",
+     "start": 1782,
+     "end": 1837
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:15:15.533231Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "benefit-legacy-integration",
+   "title": "Integration of heterogeneous and legacy systems",
+   "class": "motivation.value",
+   "tier": "core",
+   "description": "Microservices are a viable means of modernizing an existing monolithic application incrementally.",
+   "aliases": [
+    "software modernization",
+    "modernizing legacy applications"
+   ],
+   "acceptable_classes": [
+    "motivation.goal",
+    "motivation.outcome"
+   ],
+   "evidence": [
+    {
+     "quote": "- Integration of heterogeneous and legacy systems: microservices are considered a viable means for modernizing existing monolithic software application.",
+     "start": 8651,
+     "end": 8803
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:15:27.932823Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "benefit-distributed-development",
+   "title": "Distributed development",
+   "class": "motivation.value",
+   "tier": "core",
+   "description": "Development is parallelized: small autonomous teams develop, deploy and scale their own services independently.",
+   "acceptable_classes": [
+    "motivation.goal",
+    "motivation.outcome"
+   ],
+   "evidence": [
+    {
+     "quote": "- Distributed development: it parallelizes development by enabling small autonomous teams to develop, deploy and scale their respective services independently.",
+     "start": 9073,
+     "end": 9232
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:15:30.537770Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "benefit-cost-optimization",
+   "title": "Resource and cost optimization",
+   "class": "motivation.value",
+   "tier": "supporting",
+   "description": "Scaling out only the microservice whose function is resource constrained saves resources and cost.",
+   "acceptable_classes": [
+    "motivation.goal",
+    "motivation.outcome"
+   ],
+   "data": {
+    "value_type": "financial"
+   },
+   "evidence": [
+    {
+     "quote": "thus providing resource and cost optimization benefits",
+     "start": 2128,
+     "end": 2182
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:15:39.405446Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "added-complexity",
+   "title": "Added complexity of a distributed system",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "The style introduces additional complexity and new problems (latency, message format design, backup/availability/consistency, load balancing, fault tolerance), making the initial implementation harder than a monolith.",
+   "aliases": [
+    "additional complexity",
+    "Complexities"
+   ],
+   "evidence": [
+    {
+     "quote": "it introduces additional complexity, particularly in managing distributed systems and inter-service communication, making the initial implementation more challenging compared to a monolithic architecture",
+     "start": 382,
+     "end": 585
+    },
+    {
+     "quote": "The architecture introduces additional complexity and new problems to deal with, such as latency, message format design, backup/availability/consistency (BAC), load balancing and fault tolerance.",
+     "start": 11872,
+     "end": 12067
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:16:24.267464Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "operational-complexity",
+   "title": "Operational complexity",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "A monolith's complexity does not disappear when it is re-implemented as microservices; part of it becomes operational complexity.",
+   "aliases": [
+    "increased operational complexity"
+   ],
+   "evidence": [
+    {
+     "quote": "The complexity of a monolithic application does not disappear if it is re-implemented as a set of microservices. Some of the complexity gets translated into operational complexity.",
+     "start": 12121,
+     "end": 12301
+    },
+    {
+     "quote": "increased operational complexity",
+     "start": 2263,
+     "end": 2295
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:16:27.579715Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "interface-points-complexity",
+   "title": "More interface points increase architectural complexity",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "An application made of microservices has more interface points to its ecosystem, which increases architectural complexity.",
+   "aliases": [
+    "architectural complexity"
+   ],
+   "evidence": [
+    {
+     "quote": "an application made up of any number of microservices has a larger number of interface points to access its respective ecosystem, which increases the architectural complexity",
+     "start": 12413,
+     "end": 12587
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:16:32.485914Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "inter-service-call-cost",
+   "title": "Inter-service calls cost more than in-process calls",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "Calls between services over a network cost more in network latency and message processing time than in-process calls inside a monolith.",
+   "aliases": [
+    "network latency",
+    "increased network traffic and slower performance"
+   ],
+   "evidence": [
+    {
+     "quote": "- Inter-service calls over a network have a higher cost in terms of network latency and message processing time than in-process calls within a monolithic service process.",
+     "start": 9578,
+     "end": 9748
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:16:36.298473Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "information-barriers",
+   "title": "Services form information barriers",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "Services form barriers to information.",
+   "evidence": [
+    {
+     "quote": "- Services form information barriers.",
+     "start": 9540,
+     "end": 9577
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:16:41.211747Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "testing-deployment-complicated",
+   "title": "Testing and deployment can be complicated",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "Testing and deploying a microservices application can be complicated.",
+   "evidence": [
+    {
+     "quote": "- Testing and deployment can be complicated.",
+     "start": 9749,
+     "end": 9793
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:16:44.536958Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "moving-responsibilities",
+   "title": "Moving responsibilities between services is more difficult",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "Moving a responsibility to another service may mean communication between teams, a rewrite in another language or fitting a different infrastructure.",
+   "evidence": [
+    {
+     "quote": "- Moving responsibilities between services is more difficult.",
+     "start": 9794,
+     "end": 9855
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:16:48.218817Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "too-many-services",
+   "title": "Structuring by service size can lead to too many services",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "Treating the size of services as the primary structuring mechanism can produce too many services where internal modularization would be simpler.",
+   "evidence": [
+    {
+     "quote": "- Viewing the size of services as the primary structuring mechanism can lead to too many services when the alternative of internal modularization may lead to a simpler design.",
+     "start": 10165,
+     "end": 10340
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:17:05.525377Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "no-two-phase-commit",
+   "title": "Data consistency without two-phase commit is awkward",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "Two-phase commits are regarded as an anti-pattern because they couple the participants, but without them every transaction participant must implement workarounds to keep data consistent.",
+   "aliases": [
+    "two-phase commit",
+    "Two-phased commits"
+   ],
+   "acceptable_classes": [
+    "motivation.principle",
+    "motivation.constraint"
+   ],
+   "evidence": [
+    {
+     "quote": "- Two-phased commits are regarded as an anti-pattern in microservices-based architectures, resulting in a tighter coupling of all the participants within the transaction.",
+     "start": 10456,
+     "end": 10626
+    },
+    {
+     "quote": "the lack of this technology causes awkward dances which have to be implemented by all the transaction participants in order to maintain data consistency",
+     "start": 10636,
+     "end": 10788
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:17:16.051296Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "mixed-technology-support",
+   "title": "Many services built with different tools are harder to develop and support",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "Developing and supporting many services is harder when they use different tools and technologies, especially when engineers move between projects often.",
+   "evidence": [
+    {
+     "quote": "- Development and support of many services are more challenging if they are built with different tools and technologies",
+     "start": 10790,
+     "end": 10909
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:17:25.852879Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "http-unsuitable",
+   "title": "HTTP is unsuitable for internal microservices",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "HTTP, the protocol typically used, was designed for public-facing services and does not suit internal microservices that must be highly reliable.",
+   "evidence": [
+    {
+     "quote": "- The protocol typically used with microservices (HTTP) was designed for public-facing services, and as such is unsuitable for working internal microservices that often must be impeccably reliable.",
+     "start": 10988,
+     "end": 11185
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:17:43.308227Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "functional-decomposition-weakness",
+   "title": "Functional decomposition does not handle requirement changes",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "The decomposition methodology often used, functional decomposition, does not cope with changing requirements while still adding the complexity of services.",
+   "evidence": [
+    {
+     "quote": "the decomposition methodology often uses functional decomposition, which does not handle changes in the requirements while still adding the complexity of services",
+     "start": 11225,
+     "end": 11387
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:17:47.236671Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "no-sound-definition",
+   "title": "The concept of microservice is misleading",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "The concept is called misleading: there are only services, and nothing defines when a service starts or stops being a microservice.",
+   "evidence": [
+    {
+     "quote": "- The very concept of microservice is misleading since there are only services. There is no sound definition of when a service starts or stops being a microservice.",
+     "start": 11389,
+     "end": 11553
+    },
+    {
+     "quote": "There is no single, universally agreed-upon definition of microservices.",
+     "start": 603,
+     "end": 675
+    }
+   ],
+   "aliases": [
+    "No sound definition of a microservice"
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:18:02.871553Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "data-aggregation",
+   "title": "Data aggregation",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "A full view of the working system requires extracting data sets from the microservices' repositories and aggregating them into a single schema, for example for operational reports.",
+   "evidence": [
+    {
+     "quote": "- Data aggregation. In order to have a full view of a working system, it is required to extract data sets from the microservices repositories and aggregate them into a single schema.",
+     "start": 11554,
+     "end": 11736
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:18:05.418036Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "fine-grained-tradeoff",
+   "title": "Very fine-grained microservices trade performance and reliability for ease of testing and deployment",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "Very fine-grained services are easier to test and deploy independently but perform worse and are less reliable overall, because of more interservice communication and more complex choreography.",
+   "aliases": [
+    "fine-grained microservices"
+   ],
+   "evidence": [
+    {
+     "quote": "Very fine-grained microservices are typically easier to test and deploy independently, but they often experience lower performance and reduced overall reliability due to increased interservice communication and more complex service choreography.",
+     "start": 6209,
+     "end": 6454
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:18:16.252027Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "coarse-grained-tradeoff",
+   "title": "Coarse-grained services trade ease of testing and deployment for robustness and reliability",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "Coarse-grained services are more robust and reliable but harder to test and deploy, because a change touches a broader functional scope.",
+   "aliases": [
+    "coarse-grained services"
+   ],
+   "evidence": [
+    {
+     "quote": "They generally provide higher robustness and reliability by minimizing communication overhead and coordination complexity, but they are more challenging to test and deploy because modifications affect a broader functional scope.",
+     "start": 6516,
+     "end": 6744
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:18:19.866694Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "fallacies-of-distributed-computing",
+   "title": "Fallacies of distributed computing",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "A series of misconceptions that microservices are susceptible to and that can cause significant development and deployment issues.",
+   "evidence": [
+    {
+     "quote": "Microservices are susceptible to the fallacies of distributed computing – a series of misconceptions that can lead to significant issues in software development and deployment.",
+     "start": 14856,
+     "end": 15032
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:18:33.732890Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "code-sharing-challenge",
+   "title": "Code must sometimes be shared across services",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "In practice microservices architectures meet situations where code has to be shared across services, against the share-nothing ideal.",
+   "aliases": [
+    "Code sharing challenges"
+   ],
+   "evidence": [
+    {
+     "quote": "in practice, microservices architectures often encounter situations where code must be shared across services",
+     "start": 15134,
+     "end": 15243
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:18:39.738986Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "data-driven-migration-antipattern",
+   "title": "Data-driven migration antipattern",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "Prioritizing data migration when moving from a monolith to microservices.",
+   "evidence": [
+    {
+     "quote": "The \"data-driven migration antipattern\", coined by Mark Richards, highlights the challenges of prioritizing data migration during the transition from a monolithic to a microservices architecture.",
+     "start": 12842,
+     "end": 13037
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:18:52.163829Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "timeout-antipattern",
+   "title": "Timeout antipattern",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "The difficulty of setting timeouts in distributed systems: short ones fail legitimate requests, long ones give slow error responses.",
+   "evidence": [
+    {
+     "quote": "The \"timeout antipattern\", coined by Mark Richards, describes the challenges of setting timeout values in distributed systems.",
+     "start": 13469,
+     "end": 13595
+    },
+    {
+     "quote": "Short timeouts may fail legitimate requests prematurely, leading to complex workarounds, while long timeouts can result in slow error responses and poor user experiences.",
+     "start": 13596,
+     "end": 13766
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:18:57.741921Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "reach-in-reporting-antipattern",
+   "title": "Reach-in reporting antipattern",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "A reporting service retrieving microservices' data either breaks their bounded contexts, makes the data less timely, or both.",
+   "evidence": [
+    {
+     "quote": "Mark Richards refers to this as the \"reach-in reporting antipattern\".",
+     "start": 14387,
+     "end": 14456
+    },
+    {
+     "quote": "retrieving data for a reporting service can either break the bounded contexts of microservices, reduce the timeliness of the data, or both",
+     "start": 14127,
+     "end": 14265
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:02.788171Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "integrator-factors",
+   "title": "Integrator factors",
+   "class": "motivation.driver",
+   "tier": "core",
+   "description": "Forces such as shared transactions or tightly coupled processes that favour combining services.",
+   "evidence": [
+    {
+     "quote": "Integrator factors, such as shared transactions or tightly coupled processes, favor combining services",
+     "start": 5555,
+     "end": 5657
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:06.631440Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "disintegrator-factors",
+   "title": "Disintegrator factors",
+   "class": "motivation.driver",
+   "tier": "core",
+   "description": "Forces such as fault tolerance or independent scalability that encourage splitting services.",
+   "evidence": [
+    {
+     "quote": "disintegrator factors, such as fault tolerance or independent scalability, encourage splitting services to meet operational and architectural goals",
+     "start": 5665,
+     "end": 5812
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:08.493299Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "granularity-by-business-drivers",
+   "title": "Service granularity is determined by business drivers",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "The right granularity follows from the business drivers, to which architectural characteristics are then aligned.",
+   "aliases": [],
+   "data": {},
+   "evidence": [
+    {
+     "quote": "The appropriate level of service granularity is determined by business drivers.",
+     "start": 6745,
+     "end": 6824
+    },
+    {
+     "quote": "Architectural decisions commonly begin with identifying these drivers and then aligning architectural characteristics such as performance, scalability, reliability, or deployment flexibility to support them.",
+     "start": 6825,
+     "end": 7032
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:13.091591Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "architects",
+   "title": "Architect",
+   "class": "business.businessrole",
+   "tier": "supporting",
+   "description": "Those who, with developers, determine service granularity and define architectural characteristics.",
+   "aliases": [
+    "architects"
+   ],
+   "acceptable_classes": [
+    "motivation.stakeholder"
+   ],
+   "evidence": [
+    {
+     "quote": "often requires iterative collaboration between architects and developers",
+     "start": 5244,
+     "end": 5316
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:21.235951Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "developers",
+   "title": "Developer",
+   "class": "business.businessrole",
+   "tier": "supporting",
+   "description": "Those who work with architects to determine service granularity.",
+   "aliases": [
+    "developers",
+    "engineers"
+   ],
+   "acceptable_classes": [
+    "motivation.stakeholder"
+   ],
+   "evidence": [
+    {
+     "quote": "often requires iterative collaboration between architects and developers",
+     "start": 5244,
+     "end": 5316
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:23.287059Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "determining-granularity",
+   "title": "Determining service granularity",
+   "class": "business.businessinteraction",
+   "acceptable_classes": [
+    "business.businessprocess"
+   ],
+   "tier": "supporting",
+   "description": "The iterative collaboration between architects and developers that evaluates requirements, responsibilities and architectural characteristics to settle service granularity.",
+   "aliases": [],
+   "data": {},
+   "evidence": [
+    {
+     "quote": "Determining the appropriate level of (micro)service granularity in a microservices architecture often requires iterative collaboration between architects and developers.",
+     "start": 5148,
+     "end": 5317
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:29.999906Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "autonomous-teams",
+   "title": "Small autonomous teams",
+   "class": "business.businessrole",
+   "tier": "supporting",
+   "description": "The teams that each develop, deploy and scale their own services independently.",
+   "aliases": [
+    "teams"
+   ],
+   "acceptable_classes": [
+    "business.businessactor",
+    "motivation.stakeholder"
+   ],
+   "evidence": [
+    {
+     "quote": "enabling small autonomous teams to develop, deploy and scale their respective services independently",
+     "start": 9131,
+     "end": 9231
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:47.504213Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "cell-based-architecture",
+   "title": "Cell-based architecture",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "A distributed computing design in which computational resources are organized into self-contained units called cells.",
+   "data": {},
+   "evidence": [
+    {
+     "quote": "Cell-based architecture is a distributed computing design in which computational resources are organized into self-contained units called cells.",
+     "start": 2427,
+     "end": 2571
+    }
+   ],
+   "acceptable_classes": [
+    "motivation.principle"
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:16.557051Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "cell",
+   "title": "Cell",
+   "class": "application.applicationcollaboration",
+   "tier": "core",
+   "description": "A self-contained, autonomous unit of multiple microservices that handles a subset of requests independently.",
+   "aliases": [
+    "cells"
+   ],
+   "acceptable_classes": [
+    "technology.technologycollaboration"
+   ],
+   "evidence": [
+    {
+     "quote": "A cell typically consists of multiple microservices and functions as an autonomous unit.",
+     "start": 2703,
+     "end": 2791
+    },
+    {
+     "quote": "Each cell operates independently, handling a subset of requests while maintaining scalability, fault isolation, and availability.",
+     "start": 2572,
+     "end": 2701
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:12:13.078715Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "circuit-breaker",
+   "title": "Circuit breaker",
+   "class": "technology.technologyfunction",
+   "tier": "core",
+   "description": "A mechanism that watches service health and cuts off failing services or cells, mitigating cascading failures and redirecting traffic.",
+   "aliases": [
+    "circuit breakers",
+    "circuit breaker pattern",
+    "inter-cell circuit breakers"
+   ],
+   "acceptable_classes": [
+    "application.applicationfunction"
+   ],
+   "evidence": [
+    {
+     "quote": "Within a cell, circuit breakers may be used to mitigate cascading failures among microservices, while inter-cell circuit breakers can isolate failing cells and redirect traffic to those that remain operational.",
+     "start": 3158,
+     "end": 3368
+    },
+    {
+     "quote": "The circuit breaker pattern can address these issues by monitoring service health through mechanisms such as heartbeats, \"synthetic transactions\", or real-time usage monitoring.",
+     "start": 13767,
+     "end": 13944
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:21:24.043460Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "reporting-service",
+   "title": "Reporting service",
+   "class": "application.applicationcomponent",
+   "tier": "supporting",
+   "description": "A service that reports on data held by the microservices.",
+   "evidence": [
+    {
+     "quote": "retrieving data for a reporting service",
+     "start": 14127,
+     "end": 14166
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:21:33.553394Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "log-aggregation",
+   "title": "Log aggregation",
+   "class": "technology.technologyservice",
+   "tier": "supporting",
+   "description": "Aggregating the logs of the services, suggested for observability.",
+   "acceptable_classes": [
+    "technology.technologyfunction",
+    "motivation.principle"
+   ],
+   "evidence": [
+    {
+     "quote": "the use of log aggregation and metrics aggregation as well as distributed tracing tools",
+     "start": 16370,
+     "end": 16457
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:21:38.826161Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "metrics-aggregation",
+   "title": "Metrics aggregation",
+   "class": "technology.technologyservice",
+   "tier": "supporting",
+   "description": "Aggregating the metrics of the services, suggested for observability.",
+   "acceptable_classes": [
+    "technology.technologyfunction",
+    "motivation.principle"
+   ],
+   "evidence": [
+    {
+     "quote": "metrics aggregation",
+     "start": 16401,
+     "end": 16420
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:21:41.068404Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "distributed-tracing",
+   "title": "Distributed tracing",
+   "class": "technology.technologyservice",
+   "tier": "supporting",
+   "description": "Tracing requests across services with distributed tracing tools, suggested for observability.",
+   "aliases": [
+    "distributed tracing tools"
+   ],
+   "acceptable_classes": [
+    "technology.technologyfunction",
+    "technology.systemsoftware",
+    "motivation.principle"
+   ],
+   "evidence": [
+    {
+     "quote": "distributed tracing tools",
+     "start": 16432,
+     "end": 16457
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:21:43.309343Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "swagger",
+   "title": "Swagger",
+   "class": "technology.systemsoftware",
+   "tier": "supporting",
+   "description": "The tool with which interface and data model documentation is captured.",
+   "evidence": [
+    {
+     "quote": "interface and data model documentation captured via Swagger",
+     "start": 12685,
+     "end": 12744
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:21:48.832599Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "service-mesh",
+   "title": "Service mesh",
+   "class": "technology.technologycollaboration",
+   "tier": "core",
+   "description": "An arrangement in which every service instance is paired with a sidecar proxy that handles its communication with other instances.",
+   "evidence": [
+    {
+     "quote": "In a service mesh, each service instance is paired with an instance of a reverse proxy server, called a service proxy, sidecar proxy, or sidecar.",
+     "start": 17191,
+     "end": 17336
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:21:54.840544Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "sidecar-proxy",
+   "title": "Sidecar proxy",
+   "class": "technology.systemsoftware",
+   "tier": "core",
+   "description": "The reverse proxy server paired with each service instance, responsible for its communication with other service instances.",
+   "aliases": [
+    "service proxy",
+    "sidecar",
+    "service proxies",
+    "reverse proxy server"
+   ],
+   "evidence": [
+    {
+     "quote": "an instance of a reverse proxy server, called a service proxy, sidecar proxy, or sidecar",
+     "start": 17247,
+     "end": 17335
+    },
+    {
+     "quote": "The service proxies are responsible for communication with other service instances",
+     "start": 17504,
+     "end": 17586
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:07.134571Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "container",
+   "title": "Container",
+   "class": "technology.node",
+   "tier": "supporting",
+   "description": "The container a service instance and its sidecar proxy share.",
+   "aliases": [
+    "containers"
+   ],
+   "data": {
+    "node_type": "container"
+   },
+   "evidence": [
+    {
+     "quote": "The service instance and sidecar proxy share a container",
+     "start": 17337,
+     "end": 17393
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:19.852475Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "kubernetes",
+   "title": "Kubernetes",
+   "class": "technology.systemsoftware",
+   "tier": "supporting",
+   "description": "A container orchestration tool named as an example of what manages the containers.",
+   "evidence": [
+    {
+     "quote": "a container orchestration tool such as Kubernetes, Docker Swarm, or DC/OS",
+     "start": 17429,
+     "end": 17502
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:23.120935Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "docker-swarm",
+   "title": "Docker Swarm",
+   "class": "technology.systemsoftware",
+   "tier": "supporting",
+   "description": "A container orchestration tool named as an example of what manages the containers.",
+   "evidence": [
+    {
+     "quote": "a container orchestration tool such as Kubernetes, Docker Swarm, or DC/OS",
+     "start": 17429,
+     "end": 17502
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:25.031146Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "dcos",
+   "title": "DC/OS",
+   "class": "technology.systemsoftware",
+   "tier": "supporting",
+   "description": "A container orchestration tool named as an example of what manages the containers.",
+   "evidence": [
+    {
+     "quote": "a container orchestration tool such as Kubernetes, Docker Swarm, or DC/OS",
+     "start": 17429,
+     "end": 17502
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:26.992156Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "service-discovery",
+   "title": "Service discovery",
+   "class": "technology.technologyfunction",
+   "tier": "supporting",
+   "description": "Finding service instances; a capability the service proxies can support.",
+   "aliases": [
+    "service (instance) discovery",
+    "service instance discovery"
+   ],
+   "acceptable_classes": [
+    "technology.technologyservice"
+   ],
+   "evidence": [
+    {
+     "quote": "can support capabilities such as service (instance) discovery, load balancing, authentication and authorization, secure communications, and others",
+     "start": 17591,
+     "end": 17737
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:31.938620Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "load-balancing",
+   "title": "Load balancing",
+   "class": "technology.technologyfunction",
+   "tier": "supporting",
+   "description": "Spreading requests over service instances; a capability the service proxies can support.",
+   "acceptable_classes": [
+    "technology.technologyservice"
+   ],
+   "evidence": [
+    {
+     "quote": "can support capabilities such as service (instance) discovery, load balancing, authentication and authorization, secure communications, and others",
+     "start": 17591,
+     "end": 17737
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:33.961306Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "authn-authz",
+   "title": "Authentication and authorization",
+   "class": "technology.technologyfunction",
+   "tier": "supporting",
+   "description": "Authenticating and authorizing calls between services; a capability the service proxies can support.",
+   "acceptable_classes": [
+    "technology.technologyservice",
+    "security.countermeasure"
+   ],
+   "evidence": [
+    {
+     "quote": "can support capabilities such as service (instance) discovery, load balancing, authentication and authorization, secure communications, and others",
+     "start": 17591,
+     "end": 17737
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:36.323893Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "key": "secure-communications",
+   "title": "Secure communications",
+   "class": "technology.technologyfunction",
+   "tier": "supporting",
+   "description": "Securing the traffic between services; a capability the service proxies can support.",
+   "acceptable_classes": [
+    "technology.technologyservice",
+    "security.countermeasure"
+   ],
+   "evidence": [
+    {
+     "quote": "can support capabilities such as service (instance) discovery, load balancing, authentication and authorization, secure communications, and others",
+     "start": 17591,
+     "end": 17737
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:37.395486Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  }
+ ],
+ "relationships": [
+  {
+   "source": "cell",
+   "predicate": "aggregates",
+   "target": "microservice",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "A cell typically consists of multiple microservices",
+     "start": 2703,
+     "end": 2754
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:41.537489Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "service-mesh",
+   "predicate": "aggregates",
+   "target": "sidecar-proxy",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "In a service mesh, each service instance is paired with an instance of a reverse proxy server",
+     "start": 17191,
+     "end": 17284
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:49.189322Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "sidecar-proxy",
+   "predicate": "serves",
+   "target": "microservice",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "The service proxies are responsible for communication with other service instances",
+     "start": 17504,
+     "end": 17586
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:23:00.241806Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "sidecar-proxy",
+   "predicate": "assigned-to",
+   "target": "service-discovery",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "can support capabilities such as service (instance) discovery, load balancing, authentication and authorization, secure communications, and others",
+     "start": 17591,
+     "end": 17737
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:23:06.648841Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "sidecar-proxy",
+   "predicate": "assigned-to",
+   "target": "load-balancing",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "can support capabilities such as service (instance) discovery, load balancing, authentication and authorization, secure communications, and others",
+     "start": 17591,
+     "end": 17737
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:23:08.439029Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "sidecar-proxy",
+   "predicate": "assigned-to",
+   "target": "authn-authz",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "can support capabilities such as service (instance) discovery, load balancing, authentication and authorization, secure communications, and others",
+     "start": 17591,
+     "end": 17737
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:23:12.022041Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "sidecar-proxy",
+   "predicate": "assigned-to",
+   "target": "secure-communications",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "can support capabilities such as service (instance) discovery, load balancing, authentication and authorization, secure communications, and others",
+     "start": 17591,
+     "end": 17737
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:23:12.886144Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "container",
+   "predicate": "composes",
+   "target": "sidecar-proxy",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "The service instance and sidecar proxy share a container",
+     "start": 17337,
+     "end": 17393
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:24:20.045634Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "container",
+   "predicate": "serves",
+   "target": "microservice",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "The service instance and sidecar proxy share a container",
+     "start": 17337,
+     "end": 17393
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:24:27.668845Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "microservices-architecture",
+   "predicate": "associated-with",
+   "target": "benefit-modularity",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "The benefit of decomposing an application into different smaller services are numerous:",
+     "start": 8158,
+     "end": 8245
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:24:36.610012Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "microservices-architecture",
+   "predicate": "associated-with",
+   "target": "benefit-scalability",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "The benefit of decomposing an application into different smaller services are numerous:",
+     "start": 8158,
+     "end": 8245
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:24:39.447256Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "microservices-architecture",
+   "predicate": "associated-with",
+   "target": "benefit-legacy-integration",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "The benefit of decomposing an application into different smaller services are numerous:",
+     "start": 8158,
+     "end": 8245
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:24:41.761872Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "microservices-architecture",
+   "predicate": "associated-with",
+   "target": "benefit-distributed-development",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "The benefit of decomposing an application into different smaller services are numerous:",
+     "start": 8158,
+     "end": 8245
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:24:43.027346Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "microservices-architecture",
+   "predicate": "associated-with",
+   "target": "continuous-delivery-devops",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "because of the large number (when compared to monolithic application implementations) of services, decentralized continuous delivery and DevOps with holistic service monitoring are necessary",
+     "start": 1457,
+     "end": 1647
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:24:46.689677Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "cell-based-architecture",
+   "predicate": "associated-with",
+   "target": "system-wide-resilience",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "This approach is intended to improve system-wide resilience",
+     "start": 2975,
+     "end": 3034
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:24:48.606646Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "hateoas",
+   "predicate": "influence",
+   "target": "interface-points-complexity",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "have been applied to reduce the impact of such additional complexity",
+     "start": 12752,
+     "end": 12820
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:25:25.791351Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "stable-interfaces",
+   "predicate": "influence",
+   "target": "independent-deployability",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "To avoid having to coordinate deployments across different microservices, Sam Newman suggests keeping the interfaces of microservices stable",
+     "start": 15950,
+     "end": 16090
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:25:34.646379Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "log-aggregation",
+   "predicate": "realizes",
+   "target": "observability",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "He also suggests the use of log aggregation and metrics aggregation as well as distributed tracing tools to ensure the observability of systems composed of microservices.",
+     "start": 16353,
+     "end": 16523
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:04.466097Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "metrics-aggregation",
+   "predicate": "realizes",
+   "target": "observability",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "He also suggests the use of log aggregation and metrics aggregation as well as distributed tracing tools to ensure the observability of systems composed of microservices.",
+     "start": 16353,
+     "end": 16523
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:08.025293Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "distributed-tracing",
+   "predicate": "realizes",
+   "target": "observability",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "He also suggests the use of log aggregation and metrics aggregation as well as distributed tracing tools to ensure the observability of systems composed of microservices.",
+     "start": 16353,
+     "end": 16523
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:08.562898Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "microservices-architecture",
+   "predicate": "associated-with",
+   "target": "domain-driven-design",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Microservices architecture is closely associated with principles such as domain-driven design, decentralization of data and governance, and the flexibility to use different technologies for individual services",
+     "start": 985,
+     "end": 1194
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:12.586432Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "microservices-architecture",
+   "predicate": "associated-with",
+   "target": "decentralized-data-governance",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Microservices architecture is closely associated with principles such as domain-driven design, decentralization of data and governance, and the flexibility to use different technologies for individual services",
+     "start": 985,
+     "end": 1194
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:16.065396Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "microservices-architecture",
+   "predicate": "associated-with",
+   "target": "technology-heterogeneity",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Microservices architecture is closely associated with principles such as domain-driven design, decentralization of data and governance, and the flexibility to use different technologies for individual services",
+     "start": 985,
+     "end": 1194
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:18.412085Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "microservices-architecture",
+   "predicate": "associated-with",
+   "target": "business-capability-services",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "they are generally characterized by a focus on modularity, with each service designed around a specific business capability",
+     "start": 685,
+     "end": 808
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:21.527184Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "microservices-architecture",
+   "predicate": "associated-with",
+   "target": "loose-coupling",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "These services are loosely coupled, independently deployable, and often developed and scaled separately",
+     "start": 810,
+     "end": 913
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:24.449110Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "microservices-architecture",
+   "predicate": "associated-with",
+   "target": "independent-deployability",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "These services are loosely coupled, independently deployable, and often developed and scaled separately",
+     "start": 810,
+     "end": 913
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:26.148956Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "microservices-architecture",
+   "predicate": "associated-with",
+   "target": "benefit-cost-optimization",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "With microservices, only the microservice supporting the function with resource constraints needs to be scaled out, thus providing resource and cost optimization benefits.",
+     "start": 2012,
+     "end": 2183
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:27.514180Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "interface-documentation",
+   "predicate": "influence",
+   "target": "interface-points-complexity",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "have been applied to reduce the impact of such additional complexity",
+     "start": 12752,
+     "end": 12820
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:35.552713Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "swagger",
+   "predicate": "satisfies",
+   "target": "interface-documentation",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "interface and data model documentation captured via Swagger",
+     "start": 12685,
+     "end": 12744
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:36.785393Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "architects",
+   "predicate": "assigned-to",
+   "target": "determining-granularity",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "often requires iterative collaboration between architects and developers",
+     "start": 5244,
+     "end": 5316
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:37.994133Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "developers",
+   "predicate": "assigned-to",
+   "target": "determining-granularity",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "often requires iterative collaboration between architects and developers",
+     "start": 5244,
+     "end": 5316
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:38.868374Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "data-driven-migration-antipattern",
+   "predicate": "associated-with",
+   "target": "migrate-code-before-data",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "To address this antipattern, an iterative approach can be helpful where application code is migrated first",
+     "start": 13038,
+     "end": 13144
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:25:04.911617Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "reach-in-reporting-antipattern",
+   "predicate": "associated-with",
+   "target": "push-data-to-reporting",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "A possible alternative to this approach is for databases to asynchronously push the necessary data to the reporting service",
+     "start": 14457,
+     "end": 14580
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:25:10.512650Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  }
+ ],
+ "excluded": [
+  {
+   "label": "Bounded context",
+   "reason": "no DR class fits: a domain-driven-design boundary within which a domain model is consistent and valid. DR has no class for a modelling boundary; motivation.meaning would record only the borrowed DDD term's definition, not the boundary a service maps to. The rule for mapping it to services is modelled."
+  },
+  {
+   "label": "Service granularity / Microservice granularity",
+   "reason": "no DR class fits: a design dimension (how large a service is), not a goal, rule or finding. The findings about fine- and coarse-grained services and the factors that decide it are modelled."
+  },
+  {
+   "label": "Fitness functions",
+   "reason": "no DR class fits: an automated check that continuously measures a system quality to validate architectural decisions. The testing layer models input-coverage, and apm.metricinstrument a telemetry instrument with a name and definition; the text names no particular measure."
+  },
+  {
+   "label": "Architectural characteristics / non-functional requirements (performance, scalability, reliability, deployment flexibility)",
+   "reason": "no DR class fits the category: a generic term for quality attributes with examples; no particular required quality is stated for a system, so there is no motivation.requirement to record."
+  },
+  {
+   "label": "HTTP / RESTful HTTP / messaging / GraphQL",
+   "reason": "no DR class fits: communication protocols named as technology choices. DR records a protocol only as an attribute of an interface, and the text describes no particular interface. The finding that HTTP is unsuitable is modelled."
+  },
+  {
+   "label": "Synchronous / asynchronous / UI integration",
+   "reason": "no DR class fits: styles of communication between services named as choices, with no particular interaction described."
+  },
+  {
+   "label": "Lightweight protocols / inter-service communication",
+   "reason": "Part of the definition of the style, not a separate named element; no particular interaction or interface is described."
+  },
+  {
+   "label": "Eclipse MicroProfile",
+   "reason": "no DR class fits: a published specification for developing microservices, named in one sentence with nothing said of what it specifies; it is not installed platform software (technology.systemsoftware) and DR has no class for a standard or specification."
+  },
+  {
+   "label": "Eclipse Foundation",
+   "reason": "Named only as the publisher of the MicroProfile specification."
+  },
+  {
+   "label": "Cloud-native applications / serverless computing / lightweight container deployment via OS-level virtualization",
+   "reason": "no DR class fits: kinds of application and deployment model the style is commonly adopted for; context of adoption, not elements of what is described."
+  },
+  {
+   "label": "One-to-many and many-to-one mappings of bounded contexts to microservices",
+   "reason": "Alternatives the text says may also be appropriate, listed without prescribing either."
+  },
+  {
+   "label": "Shared libraries (e.g. a security library) / replicating stable modules / consolidating microservices into a single service",
+   "reason": "Approaches to code sharing listed as options with trade-offs, none prescribed; the challenge they answer is modelled."
+  },
+  {
+   "label": "Latency / message format design / backup/availability/consistency (BAC) / fault tolerance as problems",
+   "reason": "Examples listed inside the added-complexity finding, which is modelled once."
+  },
+  {
+   "label": "Functional decomposition",
+   "reason": "no DR class fits: a decomposition method, named only in the criticism of it, which is modelled."
+  },
+  {
+   "label": "Internal modularization",
+   "reason": "Named in passing as the alternative to many services."
+  },
+  {
+   "label": "Service choreography",
+   "reason": "Named in passing as a source of complexity in fine-grained services."
+  },
+  {
+   "label": "Heartbeats / synthetic transactions / real-time usage monitoring",
+   "reason": "Examples of how a circuit breaker monitors service health, named in passing."
+  },
+  {
+   "label": "Traditional end-to-end testing",
+   "reason": "Named only as what consumer-driven contract testing replaces."
+  },
+  {
+   "label": "Continuous integration, continuous delivery and deployment",
+   "reason": "Covered by the requirement for decentralized continuous delivery and DevOps; the second mention only says the style facilitates them."
+  },
+  {
+   "label": "Monolithic database / microservices' own databases",
+   "reason": "Named in passing in the migration approach, which is modelled as a principle; no particular database is described."
+  },
+  {
+   "label": "Modularity, scalability and adaptability (lead sentence) / flexibility and agility",
+   "reason": "Summary of the benefits the Benefits section lists, which are modelled there; adaptability, flexibility and agility are not described further."
+  },
+  {
+   "label": "Dexter research project / Hewlett Packard Labs / resource-oriented computing (ROC) / REST-services / Micro-Web-Services",
+   "reason": "History and prior art."
+  },
+  {
+   "label": "Web Services Edge conference",
+   "reason": "History: where a 2005 presentation was given."
+  },
+  {
+   "label": "Peter Rodgers / Alistair Cockburn / Fowler / Neal Ford / Mark Richards / Sam Newman",
+   "reason": "Named people: authors of the cited ideas."
+  },
+  {
+   "label": "Fundamentals of Software Architecture (2020) / Building Microservices (2015)",
+   "reason": "Named books: citations."
+  },
+  {
+   "label": "Experience reports of companies replacing software with microservices",
+   "reason": "Unnamed third-party reports; evidence for a benefit, not an element."
+  },
+  {
+   "label": "Hexagonal architecture",
+   "reason": "History and prior art (Cockburn, 2005); also no DR class fits: a named software design pattern used with microservices is a reusable solution template, not a component, a normative principle the text adopts, or a term the document defines for its own subject."
+  },
+  {
+   "label": "Business drivers",
+   "reason": "Generic category with no particular driver named; the principle that service granularity is determined by business drivers is modelled."
+  },
+  {
+   "label": "Container orchestration tool",
+   "reason": "Generic category; its named examples (Kubernetes, Docker Swarm, DC/OS) are kept."
+  },
+  {
+   "label": "Fault isolation / redundancy (as design priorities of cell-based architecture)",
+   "reason": "Qualities named in passing as priorities of systems that adopt cells; the stated goal, system-wide resilience, is modelled."
+  }
+ ]
+}

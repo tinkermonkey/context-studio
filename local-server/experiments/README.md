@@ -77,7 +77,7 @@ A configuration's stage prompts are the ones sent, so a prompt-only variant is a
 `default`, which says nothing about being the default. With no flags the target is the type's
 default implementation, with the configuration its recordings were made with, so
 `python scripts/benchmark_replay.py` replays `single_call`. To replay another, name it:
-`--implementation find_then_type` (prints `dev typed F1 0.446, found F1 0.527`). Two-pass
+`--implementation find_then_type` (prints `dev typed F1 0.367, found F1 0.418` on the ten documents since 2026-12-13; 0.446 and 0.527 on the first three). Two-pass
 (`default`) has no recordings since its Gemini ones were dropped with OpenRouter (#2037; they
 scored dev typed F1 0.101, found F1 0.400). The
 refinement loop has no backlog for `single_call`: name `find_then_type` to run it.
@@ -218,6 +218,8 @@ dev typed F1 0.446.
 The other two documents are unchanged. The failure counts below are from the model-made gold.
 
 **Re-scored 2026-12-04 against the person-checked `gitlab_architecture` and `wikimedia_enterprise` gold, from the same recordings:** `gitlab_architecture` is unchanged; `wikimedia_enterprise` (holdout) is found F1 0.516, typed F1 0.484, recall 0.490 (core 0.658), precision 0.545, type accuracy 0.938, relationship recall 0.036.
+
+**Re-scored 2026-12-13 on the ten-document benchmark (#1968)**, with one recording per new document: dev found F1 0.418, typed F1 0.367; holdout (`microservices`, `activitypub`) typed F1 0.219. Per document and for `single_call`: [the ten-document benchmark](../../documentation/extraction/experiments/2026-12-05-ten-document-benchmark.md).
 
 Dev failure counts: 18 core and 67 supporting individuals missed, 15 mistyped, 93 spurious, 9
 known distractors extracted, 109 relationships missed. Against the baseline above, the gain is in
@@ -366,8 +368,9 @@ another's. What a change could move (`RECORDED_TARGETS`, `TRIPLE_CORPUS_TARGET`)
 script too, checked by its mechanics test against what the Python scripts pin, so an incumbent
 measurement that leaves one out of its baseline stops the iteration.
 
-1. **Evaluate** — runs Loop B for the target and reads the incumbent's benchmark measures (dev:
-   `edit_check`, `gitlab_architecture`; holdout: `wikimedia_enterprise`), its failure counts, and
+1. **Evaluate** — runs Loop B for the target and reads the incumbent's benchmark measures (dev and
+   holdout documents as `_harness/benchmark.py` lists them: since #1968 eight and two, the holdout
+   `microservices` and `activitypub`), its failure counts, and
    the triple corpus's guard measure from the benchmark report's `guard` object. It also takes the
    baseline of everything else a change could move: every other recorded benchmark target
    (`benchmark_replay.py --all`) and the triple corpus's measure when it is not the target's guard

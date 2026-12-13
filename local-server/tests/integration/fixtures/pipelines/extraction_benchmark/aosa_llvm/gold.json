@@ -1,0 +1,3209 @@
+{
+ "format": "extraction-benchmark/1",
+ "document": {
+  "id": "aosa_llvm",
+  "title": "LLVM",
+  "perspective": "patterns applied",
+  "source_url": "https://aosabook.org/en/v1/llvm.html",
+  "revision": "The Architecture of Open Source Applications, Volume 1 (2011)",
+  "retrieved": "2026-12-05",
+  "license": "CC BY 3.0",
+  "attribution": "Chris Lattner, \"LLVM\", in The Architecture of Open Source Applications, Volume 1, edited by Amy Brown and Greg Wilson, https://aosabook.org/en/v1/llvm.html, licensed under CC BY 3.0. Adapted: converted from HTML; footnote and citation markers, figures and the book's navigation removed.",
+  "dataset": {
+   "identifier": "bench-aosa-llvm",
+   "title": "Benchmark: LLVM (AOSA)"
+  }
+ },
+ "taxonomy": {
+  "identifier": "dr_spec",
+  "reference_source": "documentation_robotics",
+  "spec_version": "0.11.0",
+  "source_commit": "a06f0564a1a32dda9837e6b8053b619bc98ea22b"
+ },
+ "individuals": [
+  {
+   "key": "llvm",
+   "title": "LLVM",
+   "class": "application.applicationcollaboration",
+   "tier": "core",
+   "description": "The LLVM umbrella project: a collection of reusable compiler libraries and the low-level toolchain components built from them.",
+   "aliases": [
+    "LLVM Project",
+    "LLVM project",
+    "LLVM libraries"
+   ],
+   "acceptable_classes": [
+    "application.applicationcomponent",
+    "business.product"
+   ],
+   "evidence": [
+    {
+     "quote": "LLVM, an umbrella project that hosts and develops a set of close-knit low-level toolchain components",
+     "start": 87,
+     "end": 187
+    },
+    {
+     "quote": "LLVM is an infrastructure, a collection of useful compiler technology that can be brought to bear on specific problems",
+     "start": 19410,
+     "end": 19528
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:51:22.672062Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "clang",
+   "title": "Clang",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "LLVM's C/C++/Objective-C compiler, a client of the LLVM libraries.",
+   "aliases": [
+    "Clang compiler",
+    "Clang C compiler"
+   ],
+   "data": {
+    "type": "internal"
+   },
+   "evidence": [
+    {
+     "quote": "the Clang compiler, a C/C++/Objective-C compiler which provides a number of benefits over the GCC compiler",
+     "start": 505,
+     "end": 611
+    },
+    {
+     "quote": "the client of the libraries (e.g., the Clang C compiler)",
+     "start": 24945,
+     "end": 25001
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:51:27.857583Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "front-end",
+   "title": "Front end",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "The part of an LLVM-based compiler that parses, validates and diagnoses the input code and translates it into LLVM IR.",
+   "aliases": [
+    "front end",
+    "LLVM front end",
+    "front ends"
+   ],
+   "acceptable_classes": [
+    "application.applicationfunction"
+   ],
+   "evidence": [
+    {
+     "quote": "a front end is responsible for parsing, validating and diagnosing errors in the input code, then translating the parsed code into LLVM IR",
+     "start": 16675,
+     "end": 16812
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:53:06.261667Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "optimizer",
+   "title": "LLVM optimizer",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "The library of analysis and transformation passes that reads LLVM IR and emits improved LLVM IR.",
+   "aliases": [
+    "optimizer",
+    "LLVM Optimizer"
+   ],
+   "data": {
+    "type": "internal"
+   },
+   "evidence": [
+    {
+     "quote": "it reads LLVM IR in, chews on it a bit, then emits LLVM IR which hopefully will execute faster",
+     "start": 19759,
+     "end": 19853
+    },
+    {
+     "quote": "the LLVM optimizer provides dozens of different passes, each of which are written in a similar style",
+     "start": 21241,
+     "end": 21341
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:51:54.311251Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "code-generator",
+   "title": "LLVM code generator",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "The retargetable back end that transforms LLVM IR into target-specific machine code.",
+   "aliases": [
+    "code generator",
+    "back end",
+    "LLVM's code generator",
+    "Retargetable LLVM Code Generator"
+   ],
+   "data": {
+    "type": "internal"
+   },
+   "evidence": [
+    {
+     "quote": "The LLVM code generator is responsible for transforming LLVM IR into target specific machine code.",
+     "start": 25388,
+     "end": 25486
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:51:59.473999Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "pass-manager",
+   "title": "PassManager",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "Runs a series of passes, using their declared dependencies to satisfy them and to optimize pass execution.",
+   "aliases": [
+    "LLVM PassManager",
+    "LLVM pass manager",
+    "pass manager"
+   ],
+   "data": {
+    "type": "internal"
+   },
+   "evidence": [
+    {
+     "quote": "the LLVM PassManager uses the explicit dependency information to satisfy these dependencies and optimize the execution of passes",
+     "start": 21808,
+     "end": 21936
+    },
+    {
+     "quote": "the PassManager itself doesn't know anything about the internals of the passes",
+     "start": 22981,
+     "end": 23059
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:52:07.653933Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "pass-pipeline",
+   "title": "Optimization pass pipeline",
+   "class": "application.applicationprocess",
+   "tier": "supporting",
+   "description": "The optimizer's organization as a pipeline of distinct passes, each run in turn on the input.",
+   "aliases": [
+    "modular pass pipeline",
+    "pass pipeline",
+    "pass subsystem"
+   ],
+   "acceptable_classes": [
+    "application.applicationcollaboration",
+    "application.applicationcomponent"
+   ],
+   "evidence": [
+    {
+     "quote": "the optimizer is organized as a pipeline of distinct optimization passes each of which is run on the input and has a chance to do something",
+     "start": 19892,
+     "end": 20031
+    },
+    {
+     "quote": "The modular pass pipeline, for example, exists to make it easier to isolate passes",
+     "start": 39607,
+     "end": 39689
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:52:11.503057Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "pass-class",
+   "title": "Pass",
+   "class": "application.applicationcomponent",
+   "tier": "supporting",
+   "description": "The C++ base class every LLVM pass derives from.",
+   "aliases": [
+    "Pass class",
+    "LLVM pass"
+   ],
+   "acceptable_classes": [
+    "application.applicationinterface",
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "Each LLVM pass is written as a C++ class that derives (indirectly) from the `Pass` class.",
+     "start": 20402,
+     "end": 20491
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:53:11.026416Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "inliner",
+   "title": "Inliner",
+   "class": "application.applicationcomponent",
+   "tier": "supporting",
+   "description": "An optimization pass that substitutes the body of a function into its call sites.",
+   "aliases": [
+    "inlining"
+   ],
+   "acceptable_classes": [
+    "application.applicationfunction"
+   ],
+   "evidence": [
+    {
+     "quote": "the inliner (which substitutes the body of a function into call sites)",
+     "start": 20063,
+     "end": 20133
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:53:15.433030Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "expression-reassociation",
+   "title": "Expression reassociation",
+   "class": "application.applicationcomponent",
+   "tier": "supporting",
+   "description": "An optimization pass named as a common example.",
+   "acceptable_classes": [
+    "application.applicationfunction"
+   ],
+   "evidence": [
+    {
+     "quote": "expression reassociation",
+     "start": 20135,
+     "end": 20159
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:53:56.934421Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "licm",
+   "title": "Loop invariant code motion",
+   "class": "application.applicationcomponent",
+   "tier": "supporting",
+   "description": "An optimization pass named as a common example.",
+   "acceptable_classes": [
+    "application.applicationfunction"
+   ],
+   "evidence": [
+    {
+     "quote": "loop invariant code motion",
+     "start": 20161,
+     "end": 20187
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:54:06.528436Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "constprop",
+   "title": "constprop",
+   "class": "application.applicationcomponent",
+   "tier": "supporting",
+   "description": "The constant propagation pass, which folds constant expressions such as an add of 4 and 5.",
+   "aliases": [
+    "constant propagation pass",
+    "constant propagation"
+   ],
+   "acceptable_classes": [
+    "application.applicationfunction"
+   ],
+   "evidence": [
+    {
+     "quote": "checks to see that the constant propagation pass is working with add instructions",
+     "start": 35645,
+     "end": 35726
+    },
+    {
+     "quote": "the `constprop` pass is folding the `add` of 4 and 5 into 9",
+     "start": 36343,
+     "end": 36402
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:54:39.277052Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "instsimplify-interface",
+   "title": "Instruction simplification interface",
+   "class": "application.applicationinterface",
+   "tier": "supporting",
+   "description": "The utility interface for peephole simplification of instructions that higher-level transformations call.",
+   "aliases": [
+    "instruction simplification"
+   ],
+   "acceptable_classes": [
+    "application.applicationservice",
+    "application.applicationfunction"
+   ],
+   "evidence": [
+    {
+     "quote": "LLVM provides an instruction simplification interface that is used as utilities by various other higher level transformations",
+     "start": 14575,
+     "end": 14700
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:54:43.732640Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "simplify-instruction",
+   "title": "SimplifyInstruction",
+   "class": "application.applicationfunction",
+   "tier": "supporting",
+   "description": "A dispatcher that switches on the instruction opcode and calls the per-opcode simplification helper.",
+   "evidence": [
+    {
+     "quote": "The caller of this function (`SimplifyInstruction`) is a dispatcher that does a switch on the instruction opcode, dispatching to the per-opcode helper functions.",
+     "start": 15924,
+     "end": 16085
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T16:52:53.391079Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "simplify-sub-inst",
+   "title": "SimplifySubInst",
+   "class": "application.applicationfunction",
+   "tier": "supporting",
+   "description": "The helper function that simplifies integer subtract instructions by matching arithmetic identities.",
+   "evidence": [
+    {
+     "quote": "These particular transformations are in the `SimplifySubInst` function",
+     "start": 14702,
+     "end": 14772
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T20:16:16.657313Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "match",
+   "title": "match",
+   "class": "application.applicationfunction",
+   "tier": "supporting",
+   "description": "The match function and m_ predicates, which give declarative pattern matching over LLVM IR.",
+   "aliases": [
+    "match function",
+    "m_ functions"
+   ],
+   "evidence": [
+    {
+     "quote": "The `match` function and the `m_` functions allow us to perform declarative pattern matching operations on LLVM IR code.",
+     "start": 15532,
+     "end": 15652
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-11T15:53:36.176514Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "replace-all-uses-with",
+   "title": "replaceAllUsesWith",
+   "class": "application.applicationfunction",
+   "tier": "supporting",
+   "description": "The method that updates every use of a simplifiable operation with its simpler form.",
+   "evidence": [
+    {
+     "quote": "it uses the `replaceAllUsesWith` method to update anything in the code using the simplifiable operation with the simpler form",
+     "start": 16466,
+     "end": 16591
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-11T15:55:37.863455Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "llvm-ir",
+   "title": "LLVM IR",
+   "class": "application.dataobject",
+   "tier": "core",
+   "description": "The LLVM Intermediate Representation: the strongly typed, RISC-like virtual instruction set in which the compiler represents code.",
+   "aliases": [
+    "LLVM Intermediate Representation",
+    "LLVM Intermediate Representation (IR)",
+    "IR",
+    "intermediate representation"
+   ],
+   "acceptable_classes": [
+    "application.applicationinterface"
+   ],
+   "evidence": [
+    {
+     "quote": "the LLVM Intermediate Representation (IR), which is the form it uses to represent code in the compiler",
+     "start": 10413,
+     "end": 10515
+    },
+    {
+     "quote": "LLVM IR is a low-level RISC-like virtual instruction set",
+     "start": 11749,
+     "end": 11805
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-11T15:55:44.824368Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "ast",
+   "title": "Abstract Syntax Tree",
+   "class": "application.dataobject",
+   "tier": "supporting",
+   "description": "The language-specific tree a front end builds to represent the parsed input before converting it to LLVM IR.",
+   "aliases": [
+    "AST"
+   ],
+   "evidence": [
+    {
+     "quote": "builds a language-specific Abstract Syntax Tree (AST) to represent the input code",
+     "start": 2884,
+     "end": 2965
+    },
+    {
+     "quote": "usually, but not always, by building an AST and then converting the AST to LLVM IR",
+     "start": 16814,
+     "end": 16896
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-11T15:55:56.310651Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "ll-file",
+   "title": ".ll file",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "The textual form of LLVM IR, held in a .ll file.",
+   "aliases": [
+    "textual format",
+    "textual form of LLVM IR",
+    "LLVM IR text"
+   ],
+   "acceptable_classes": [
+    "application.dataobject",
+    "business.representation"
+   ],
+   "data": {
+    "artifact_type": "file"
+   },
+   "evidence": [
+    {
+     "quote": "here is a simple example of a `.ll` file",
+     "start": 11013,
+     "end": 11053
+    },
+    {
+     "quote": "the textual format above",
+     "start": 12768,
+     "end": 12792
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-11T15:56:27.928247Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "bitcode",
+   "title": "LLVM bitcode",
+   "class": "technology.artifact",
+   "tier": "core",
+   "description": "The dense on-disk binary form of LLVM IR, held in .bc files.",
+   "aliases": [
+    "bitcode",
+    ".bc file",
+    "bitcode format",
+    "bitcode files"
+   ],
+   "acceptable_classes": [
+    "application.dataobject",
+    "business.representation"
+   ],
+   "data": {
+    "artifact_type": "file"
+   },
+   "evidence": [
+    {
+     "quote": "an efficient and dense on-disk binary \"bitcode\" format",
+     "start": 12878,
+     "end": 12932
+    },
+    {
+     "quote": "LLVM IR can be efficiently (de)serialized to/from a binary format known as LLVM bitcode",
+     "start": 31827,
+     "end": 31914
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-11T15:56:43.233706Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "instruction-selection",
+   "title": "Instruction selection",
+   "class": "application.applicationfunction",
+   "tier": "supporting",
+   "description": "The code generation pass that forms target instructions by pattern matching on the input IR.",
+   "acceptable_classes": [
+    "application.applicationcomponent"
+   ],
+   "evidence": [
+    {
+     "quote": "instruction selection, register allocation, scheduling, code layout optimization, and assembly emission",
+     "start": 26067,
+     "end": 26170
+    },
+    {
+     "quote": "This one definition is enough for instruction selection to form this instruction by pattern matching on the input IR code for the compiler.",
+     "start": 29692,
+     "end": 29831
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-12T11:29:54.203234Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "register-allocation",
+   "title": "Register allocation",
+   "class": "application.applicationfunction",
+   "tier": "supporting",
+   "description": "The code generation pass that assigns values to a target's registers.",
+   "aliases": [
+    "register allocator",
+    "shared register allocator"
+   ],
+   "acceptable_classes": [
+    "application.applicationcomponent"
+   ],
+   "evidence": [
+    {
+     "quote": "register allocation",
+     "start": 3704,
+     "end": 3723
+    },
+    {
+     "quote": "a shared register allocator needs to know the register file of each target and the constraints that exist between instructions and their register operands",
+     "start": 27276,
+     "end": 27430
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-12T11:31:44.663150Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "scheduling",
+   "title": "Scheduling",
+   "class": "application.applicationfunction",
+   "tier": "supporting",
+   "description": "The code generation pass that orders instructions.",
+   "aliases": [
+    "instruction scheduling",
+    "scheduler"
+   ],
+   "acceptable_classes": [
+    "application.applicationcomponent"
+   ],
+   "evidence": [
+    {
+     "quote": "scheduling, code layout optimization, and assembly emission",
+     "start": 26111,
+     "end": 26170
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-12T11:31:46.734698Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "code-layout",
+   "title": "Code layout optimization",
+   "class": "application.applicationfunction",
+   "tier": "supporting",
+   "description": "A code generation pass.",
+   "acceptable_classes": [
+    "application.applicationcomponent"
+   ],
+   "evidence": [
+    {
+     "quote": "code layout optimization",
+     "start": 26123,
+     "end": 26147
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-12T11:31:50.678093Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "assembly-emission",
+   "title": "Assembly emission",
+   "class": "application.applicationfunction",
+   "tier": "supporting",
+   "description": "The code generation pass that emits assembly.",
+   "acceptable_classes": [
+    "application.applicationcomponent"
+   ],
+   "evidence": [
+    {
+     "quote": "assembly emission",
+     "start": 26153,
+     "end": 26170
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-12T11:31:55.350652Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "x86-backend",
+   "title": "x86 back end",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "The code generator target for x86, with its own scheduler choice, a custom x87 pass and a target description.",
+   "aliases": [
+    "x86 target",
+    "x86 Target Definition"
+   ],
+   "data": {
+    "type": "internal"
+   },
+   "evidence": [
+    {
+     "quote": "the x86 back end uses a register-pressure-reducing scheduler since it has very few registers",
+     "start": 26416,
+     "end": 26508
+    },
+    {
+     "quote": "the x86 back end defines a register class that holds all of its 32-bit registers named \"GR32\"",
+     "start": 27863,
+     "end": 27956
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-12T11:32:14.508624Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "powerpc-backend",
+   "title": "PowerPC back end",
+   "class": "application.applicationcomponent",
+   "tier": "supporting",
+   "description": "The code generator target for PowerPC.",
+   "data": {
+    "type": "internal"
+   },
+   "evidence": [
+    {
+     "quote": "the PowerPC back end uses a latency optimizing scheduler since it has many of them",
+     "start": 26514,
+     "end": 26596
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-12T11:32:16.804679Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "arm-backend",
+   "title": "ARM back end",
+   "class": "application.applicationcomponent",
+   "tier": "supporting",
+   "description": "The code generator target for ARM.",
+   "data": {
+    "type": "internal"
+   },
+   "evidence": [
+    {
+     "quote": "the ARM back end uses a custom pass to place constant pool islands inside functions where needed",
+     "start": 26678,
+     "end": 26774
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-12T11:32:18.242924Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "register-pressure-scheduler",
+   "title": "Register-pressure-reducing scheduler",
+   "class": "application.applicationfunction",
+   "tier": "supporting",
+   "description": "The scheduler the x86 back end uses because it has very few registers.",
+   "acceptable_classes": [
+    "application.applicationcomponent"
+   ],
+   "evidence": [
+    {
+     "quote": "the x86 back end uses a register-pressure-reducing scheduler since it has very few registers",
+     "start": 26416,
+     "end": 26508
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-12T11:32:24.237191Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "latency-scheduler",
+   "title": "Latency optimizing scheduler",
+   "class": "application.applicationfunction",
+   "tier": "supporting",
+   "description": "The scheduler the PowerPC back end uses because it has many registers.",
+   "acceptable_classes": [
+    "application.applicationcomponent"
+   ],
+   "evidence": [
+    {
+     "quote": "the PowerPC back end uses a latency optimizing scheduler since it has many of them",
+     "start": 26514,
+     "end": 26596
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-12T11:32:26.328893Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "constant-pool-islands-pass",
+   "title": "Constant pool islands pass",
+   "class": "application.applicationfunction",
+   "tier": "supporting",
+   "description": "Custom ARM target pass that places constant pool islands inside functions where needed.",
+   "acceptable_classes": [
+    "application.applicationcomponent"
+   ],
+   "evidence": [
+    {
+     "quote": "the ARM back end uses a custom pass to place constant pool islands inside functions where needed",
+     "start": 26678,
+     "end": 26774
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-12T11:32:28.848748Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "x86-floating-point",
+   "title": "X86FloatingPoint.cpp",
+   "class": "application.applicationcomponent",
+   "tier": "supporting",
+   "description": "The x86 target's custom pass, written in C++, that handles the x87 floating point stack.",
+   "aliases": [
+    "X86FloatingPoint"
+   ],
+   "acceptable_classes": [
+    "technology.artifact",
+    "application.applicationfunction"
+   ],
+   "evidence": [
+    {
+     "quote": "`X86FloatingPoint.cpp`, which handles the x87 floating point stack",
+     "start": 31023,
+     "end": 31089
+    },
+    {
+     "quote": "The x86 back end uses a custom pass to handle the x87 floating point stack",
+     "start": 26598,
+     "end": 26672
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-12T11:32:55.326188Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "target-description",
+   "title": "Target description",
+   "class": "technology.artifact",
+   "tier": "core",
+   "description": "A target's declarative description of its registers and instructions, written as a set of .td files and processed by tblgen.",
+   "aliases": [
+    ".td files",
+    "target description files",
+    "LLVM Target Description Files",
+    ".td file"
+   ],
+   "acceptable_classes": [
+    "application.dataobject"
+   ],
+   "data": {
+    "artifact_type": "file"
+   },
+   "evidence": [
+    {
+     "quote": "each target to provide a target description in a declarative domain-specific language (a set of `.td` files) processed by the tblgen tool",
+     "start": 27463,
+     "end": 27600
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-12T11:33:08.080875Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "tblgen",
+   "title": "tblgen",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "The tool that processes target description files and derives information the common code generator uses.",
+   "aliases": [
+    "tblgen tool"
+   ],
+   "data": {
+    "type": "internal"
+   },
+   "evidence": [
+    {
+     "quote": "processed by the tblgen tool",
+     "start": 27572,
+     "end": 27600
+    },
+    {
+     "quote": "the common LLVM code can do a lot with information derived from it (by the `tblgen` tool)",
+     "start": 29601,
+     "end": 29690
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:52:20.524400Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "x86-assembler",
+   "title": "x86 assembler",
+   "class": "application.applicationcomponent",
+   "tier": "supporting",
+   "description": "A stand-alone x86 assembler generated from the target description.",
+   "aliases": [
+    "assembler"
+   ],
+   "evidence": [
+    {
+     "quote": "a stand-alone x86 assembler (which is a drop-in replacement for the \"gas\" GNU assembler)",
+     "start": 30088,
+     "end": 30176
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:52:46.514957Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "disassemblers",
+   "title": "LLVM disassemblers",
+   "class": "application.applicationcomponent",
+   "tier": "supporting",
+   "description": "Disassemblers generated from the target descriptions.",
+   "aliases": [
+    "disassemblers",
+    "disassembler"
+   ],
+   "evidence": [
+    {
+     "quote": "disassemblers from the target description",
+     "start": 30181,
+     "end": 30222
+    },
+    {
+     "quote": "uses the LLVM disassemblers",
+     "start": 41695,
+     "end": 41722
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:52:50.933740Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "llvm-jit",
+   "title": "LLVM JIT",
+   "class": "application.applicationcomponent",
+   "tier": "supporting",
+   "description": "LLVM's Just-In-Time compiler.",
+   "aliases": [
+    "JIT",
+    "the JIT",
+    "JIT compilation"
+   ],
+   "acceptable_classes": [
+    "product.softwarecapability"
+   ],
+   "evidence": [
+    {
+     "quote": "uses the LLVM JIT to translate these into target code",
+     "start": 41640,
+     "end": 41693
+    },
+    {
+     "quote": "just because LLVM provides JIT compilation capabilities, it doesn't mean that every client uses it",
+     "start": 25230,
+     "end": 25328
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:52:54.152917Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "llvm-as",
+   "title": "llvm-as",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "The tool that assembles a textual .ll file into a .bc bitcode file.",
+   "data": {
+    "type": "internal"
+   },
+   "evidence": [
+    {
+     "quote": "`llvm-as` assembles the textual `.ll` file into a `.bc` file containing the bitcode goop",
+     "start": 13022,
+     "end": 13110
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:53:00.596245Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "llvm-dis",
+   "title": "llvm-dis",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "The tool that turns a .bc bitcode file into a textual .ll file.",
+   "data": {
+    "type": "internal"
+   },
+   "evidence": [
+    {
+     "quote": "`llvm-dis` turns a `.bc` file into a `.ll` file",
+     "start": 13115,
+     "end": 13162
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:53:10.863455Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "opt",
+   "title": "opt",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "A command line wrapper around the pass manager that links in the standard passes and can load plugins with others.",
+   "aliases": [
+    "opt program",
+    "opt command"
+   ],
+   "data": {
+    "type": "internal"
+   },
+   "evidence": [
+    {
+     "quote": "The `opt` program is a simple wrapper around the LLVM pass manager, which links in all the standard passes (and can dynamically load plugins containing other passes) and exposes them through to the command line.",
+     "start": 35988,
+     "end": 36199
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:53:19.303841Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "filecheck",
+   "title": "FileCheck",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "A command line tool that verifies its standard input matches a series of CHECK directives.",
+   "aliases": [
+    "FileCheck tool"
+   ],
+   "data": {
+    "type": "internal"
+   },
+   "evidence": [
+    {
+     "quote": "The `FileCheck` tool verifies that its standard input matches a series of `CHECK` directives.",
+     "start": 36200,
+     "end": 36293
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:53:27.642801Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "bugpoint",
+   "title": "BugPoint",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "The tool that automatically reduces a failing input to a small test case and finds the pass or component at fault.",
+   "aliases": [
+    "LLVM BugPoint",
+    "LLVM BugPoint tool"
+   ],
+   "data": {
+    "type": "internal"
+   },
+   "evidence": [
+    {
+     "quote": "The LLVM BugPoint tool uses the IR serialization and modular design of LLVM to automate this process.",
+     "start": 37538,
+     "end": 37639
+    },
+    {
+     "quote": "BugPoint reduces the input to a small test case and determines which optimizer is at fault",
+     "start": 37761,
+     "end": 37851
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:53:31.267475Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "lldb",
+   "title": "LLDB",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "The debugger built by reusing Clang's parsers, the LLVM JIT, the LLVM disassemblers and LLVM targets.",
+   "aliases": [
+    "LLDB debugger"
+   ],
+   "evidence": [
+    {
+     "quote": "The new LLDB debugger is a great example of this: it uses the C/C++/Objective-C parsers from Clang to parse expressions",
+     "start": 41519,
+     "end": 41638
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:53:38.991599Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "c-wrappers",
+   "title": "C wrappers",
+   "class": "application.applicationinterface",
+   "tier": "core",
+   "description": "Stable C wrappers over many popular LLVM APIs, for external clients and bindings for other languages.",
+   "aliases": [
+    "C API",
+    "C APIs"
+   ],
+   "acceptable_classes": [
+    "application.applicationservice"
+   ],
+   "evidence": [
+    {
+     "quote": "we provide C wrappers for many popular APIs (which are intended to be extremely stable)",
+     "start": 40380,
+     "end": 40467
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:53:42.103571Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "cpp-apis",
+   "title": "C++ APIs",
+   "class": "application.applicationinterface",
+   "tier": "supporting",
+   "description": "LLVM's C++ programming interfaces, which change without regard for backwards compatibility.",
+   "aliases": [
+    "APIs"
+   ],
+   "acceptable_classes": [
+    "application.applicationservice"
+   ],
+   "evidence": [
+    {
+     "quote": "cause substantial churn to the C++ APIs",
+     "start": 40110,
+     "end": 40149
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:53:46.008622Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "archive-libraries",
+   "title": "Archive libraries",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "The archive libraries (.a files on Unix) into which the compiled passes are built and from which clients link only what they use.",
+   "aliases": [
+    ".a files",
+    ".a archive libraries"
+   ],
+   "data": {
+    "artifact_type": "library"
+   },
+   "evidence": [
+    {
+     "quote": "which are then built into a series of archive libraries (`.a` files on Unix systems)",
+     "start": 21398,
+     "end": 21482
+    },
+    {
+     "quote": "the optimizers live in `.a` archive libraries",
+     "start": 23677,
+     "end": 23722
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:56:07.232289Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "linker",
+   "title": "Linker",
+   "class": "application.applicationcomponent",
+   "tier": "supporting",
+   "description": "The system linker, which at link time detects bitcode in object files and runs the LLVM optimizer over the whole program.",
+   "evidence": [
+    {
+     "quote": "the linker detects that it has LLVM bitcode in the `.o` files instead of native object files",
+     "start": 32916,
+     "end": 33008
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:57:03.669827Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "constprop-test",
+   "title": "Constant propagation test case",
+   "class": "testing.testcasesketch",
+   "tier": "supporting",
+   "description": "A test that runs an add of two constants through opt with constprop and checks the result with FileCheck.",
+   "aliases": [
+    "constprop test"
+   ],
+   "evidence": [
+    {
+     "quote": "Here is a simple test case that checks to see that the constant propagation pass is working with add instructions",
+     "start": 35613,
+     "end": 35726
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T14:10:16.061531Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "lto",
+   "title": "Link-Time Optimization",
+   "class": "product.softwarecapability",
+   "tier": "core",
+   "description": "Optimizing across translation units by emitting bitcode into object files and delaying code generation to link time.",
+   "aliases": [
+    "LTO",
+    "Link-Time Optimization (LTO)",
+    "link-time optimization"
+   ],
+   "acceptable_classes": [
+    "product.feature"
+   ],
+   "evidence": [
+    {
+     "quote": "Link-Time Optimization (LTO) addresses the problem where the compiler traditionally only sees one translation unit",
+     "start": 32276,
+     "end": 32390
+    },
+    {
+     "quote": "LLVM compilers like Clang support this with the `-flto` or `-O4` command line option.",
+     "start": 32520,
+     "end": 32605
+    }
+   ],
+   "data": {
+    "status": "delivered"
+   },
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:46:17.763880Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "install-time-optimization",
+   "title": "Install-time optimization",
+   "class": "product.softwarecapability",
+   "tier": "core",
+   "description": "Delaying code generation to install time, when the specifics of the target device are known.",
+   "aliases": [
+    "Install-Time Optimization"
+   ],
+   "acceptable_classes": [
+    "product.feature"
+   ],
+   "evidence": [
+    {
+     "quote": "Install-time optimization is the idea of delaying code generation even later than link time, all the way to install time",
+     "start": 33677,
+     "end": 33797
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:46:21.545536Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "retargetability",
+   "title": "Retargetability",
+   "class": "product.softwarecapability",
+   "tier": "supporting",
+   "description": "The ability to support many source languages and targets by pairing any front end with any back end over a common representation.",
+   "aliases": [
+    "Retargetablity"
+   ],
+   "acceptable_classes": [
+    "motivation.value"
+   ],
+   "evidence": [
+    {
+     "quote": "Another advantage of the three-phase design (which follows directly from retargetability)",
+     "start": 4800,
+     "end": 4889
+    },
+    {
+     "quote": "Figure 11.2: Retargetablity",
+     "start": 4392,
+     "end": 4419
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:46:30.201808Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "unit-testing-optimizer",
+   "title": "Unit testing the optimizer",
+   "class": "product.softwarecapability",
+   "tier": "core",
+   "description": "Testing one optimization pass in isolation by loading textual LLVM IR, running exactly that pass and checking the output.",
+   "aliases": [
+    "focused regression tests"
+   ],
+   "data": {
+    "status": "delivered"
+   },
+   "evidence": [
+    {
+     "quote": "Unit Testing the Optimizer",
+     "start": 34348,
+     "end": 34374
+    },
+    {
+     "quote": "the LLVM test suite has highly focused regression tests that can load LLVM IR from disk, run it through exactly one optimization pass, and verify the expected behavior",
+     "start": 35332,
+     "end": 35499
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:46:45.831096Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "broader-community",
+   "title": "Larger community of contributors",
+   "class": "motivation.value",
+   "tier": "supporting",
+   "description": "Serving many languages and targets draws on a larger community of contributors, which improves the compiler.",
+   "evidence": [
+    {
+     "quote": "For an open source project, this means that there is a larger community of potential contributors to draw from",
+     "start": 5018,
+     "end": 5128
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:46:53.613801Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "separated-skills",
+   "title": "Front-end and back-end skills kept separate",
+   "class": "motivation.value",
+   "tier": "supporting",
+   "description": "Different skills are needed for front ends and for the optimizer and back end, so separating them eases contribution.",
+   "evidence": [
+    {
+     "quote": "the skills required to implement a front end are different than those required for the optimizer and back end",
+     "start": 5669,
+     "end": 5778
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:46:57.669672Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "link-only-used",
+   "title": "Only the passes used are linked in",
+   "class": "motivation.value",
+   "tier": "supporting",
+   "description": "Clients link in only the optimization passes they actually use, so simple clients are not punished by LLVM's breadth.",
+   "acceptable_classes": [
+    "product.softwarecapability"
+   ],
+   "evidence": [
+    {
+     "quote": "only the optimization passes *that are actually used* are linked into the end application, not the entire LLVM optimizer",
+     "start": 23724,
+     "end": 23844
+    },
+    {
+     "quote": "without punishing clients of the libraries that just want to do simple things",
+     "start": 24360,
+     "end": 24437
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:47:11.230124Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "target-author",
+   "title": "Target author",
+   "class": "business.businessrole",
+   "tier": "core",
+   "description": "Whoever writes a code generator target: chooses among default passes, overrides them and writes target-specific ones.",
+   "aliases": [
+    "target authors"
+   ],
+   "acceptable_classes": [
+    "motivation.stakeholder",
+    "product.persona"
+   ],
+   "evidence": [
+    {
+     "quote": "The target author is then given the opportunity to choose among the default passes, override the defaults and implement completely custom target-specific passes as required.",
+     "start": 26229,
+     "end": 26402
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:49:10.812041Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "library-client",
+   "title": "Client of the LLVM libraries",
+   "class": "business.businessrole",
+   "tier": "supporting",
+   "description": "Whoever builds a tool on the LLVM libraries and decides how to put the pieces to use.",
+   "aliases": [
+    "clients of the LLVM libraries",
+    "clients of the libraries",
+    "external clients",
+    "clients",
+    "client"
+   ],
+   "acceptable_classes": [
+    "motivation.stakeholder",
+    "product.persona"
+   ],
+   "evidence": [
+    {
+     "quote": "It is up to the designer of the client of the libraries (e.g., the Clang C compiler) to decide how to put the pieces to best use.",
+     "start": 24917,
+     "end": 25046
+    },
+    {
+     "quote": "To make life easier for external clients",
+     "start": 40292,
+     "end": 40332
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:49:15.407701Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "apple-opengl",
+   "title": "Apple OpenGL stack",
+   "class": "technology.systemsoftware",
+   "tier": "supporting",
+   "description": "Apple's OpenGL stack, whose runtime specialization engine LLVM replaced.",
+   "aliases": [
+    "Apple's OpenGL stack"
+   ],
+   "acceptable_classes": [
+    "business.product"
+   ],
+   "evidence": [
+    {
+     "quote": "the runtime specialization engine in Apple's OpenGL stack",
+     "start": 2281,
+     "end": 2338
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:55:23.007940Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "adobe-after-effects",
+   "title": "Adobe After Effects",
+   "class": "technology.systemsoftware",
+   "tier": "supporting",
+   "description": "Adobe's product whose image processing library LLVM replaced.",
+   "aliases": [
+    "After Effects"
+   ],
+   "acceptable_classes": [
+    "business.product"
+   ],
+   "evidence": [
+    {
+     "quote": "the image processing library in Adobe's After Effects product",
+     "start": 2343,
+     "end": 2404
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:55:15.194501Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "opencl",
+   "title": "OpenCL",
+   "class": "technology.systemsoftware",
+   "tier": "supporting",
+   "description": "The GPU programming language and runtime, a new product created with LLVM.",
+   "acceptable_classes": [
+    "business.product"
+   ],
+   "evidence": [
+    {
+     "quote": "the OpenCL GPU programming language and runtime",
+     "start": 2516,
+     "end": 2563
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T11:55:44.447293Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "three-phase-design",
+   "title": "Three-phase design",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "The classical compiler design of a front end, an optimizer and a back end around a common code representation, which LLVM implements.",
+   "aliases": [
+    "three phase design",
+    "three-phase compiler design",
+    "Three-Phase Design",
+    "classical design"
+   ],
+   "data": {
+    "category": "architecture"
+   },
+   "evidence": [
+    {
+     "quote": "the three phase design whose major components are the front end, the optimizer and the back end",
+     "start": 2711,
+     "end": 2806
+    },
+    {
+     "quote": "This is a very straightforward implementation of the three-phase design",
+     "start": 17094,
+     "end": 17165
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:47:20.564636Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "library-based-design",
+   "title": "Library-based design",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "LLVM is built as a set of reusable libraries with well-defined interfaces, not as a monolithic compiler.",
+   "aliases": [
+    "LLVM is a Collection of Libraries",
+    "modular design",
+    "modularity",
+    "set of libraries",
+    "Modular Design"
+   ],
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "data": {
+    "category": "architecture"
+   },
+   "evidence": [
+    {
+     "quote": "LLVM was designed as a set of reusable libraries with well-defined interfaces",
+     "start": 739,
+     "end": 816
+    },
+    {
+     "quote": "it is designed as a set of libraries, rather than as a monolithic command line compiler like GCC or an opaque virtual machine",
+     "start": 19245,
+     "end": 19370
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:47:24.919378Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "ir-complete-representation",
+   "title": "LLVM IR is a complete code representation",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "LLVM IR must be well specified, self-contained and the only interface to the optimizer.",
+   "aliases": [
+    "Complete Code Representation"
+   ],
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "LLVM IR is both well specified and the *only* interface to the optimizer",
+     "start": 17424,
+     "end": 17496
+    },
+    {
+     "quote": "LLVM IR is a Complete Code Representation",
+     "start": 17366,
+     "end": 17407
+    }
+   ],
+   "data": {
+    "category": "architecture"
+   },
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:47:40.148043Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "ir-first-class-language",
+   "title": "LLVM IR is a first class language",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "LLVM IR is itself defined as a first class language with well-defined semantics.",
+   "acceptable_classes": [
+    "motivation.principle"
+   ],
+   "evidence": [
+    {
+     "quote": "it is itself defined as a first class language with well-defined semantics",
+     "start": 10914,
+     "end": 10988
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:47:49.099904Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "goal-runtime-opt",
+   "title": "Support lightweight runtime optimizations",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "A goal LLVM IR was designed for: lightweight optimizations at run time.",
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "supporting lightweight runtime optimizations",
+     "start": 10698,
+     "end": 10742
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:47:52.941097Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "goal-ipo",
+   "title": "Support interprocedural optimizations",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "A goal LLVM IR was designed for: optimizations across function boundaries.",
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "cross-function/interprocedural optimizations",
+     "start": 10744,
+     "end": 10788
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:48:04.755213Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "goal-whole-program",
+   "title": "Support whole program analysis",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "A goal LLVM IR was designed for: analysis of the whole program.",
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "whole program analysis",
+     "start": 10790,
+     "end": 10812
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:48:07.605200Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "goal-restructuring",
+   "title": "Support aggressive restructuring transformations",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "A goal LLVM IR was designed for: transformations that restructure code aggressively.",
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "aggressive restructuring transformations",
+     "start": 10818,
+     "end": 10858
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:48:10.547863Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "ir-serve-both-ends",
+   "title": "IR is easy to generate and expressive enough to optimize",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "The intermediate representation has to be easy for a front end to generate and expressive enough for important optimizations on real targets.",
+   "acceptable_classes": [
+    "motivation.goal"
+   ],
+   "evidence": [
+    {
+     "quote": "it has to be designed to be easy for a front end to generate and be expressive enough to allow important optimizations to be performed for real targets",
+     "start": 13486,
+     "end": 13637
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:48:22.894336Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "unix-tool-compatibility",
+   "title": "Compatible with existing Unix tools",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "LLVM's toolchain components are designed to be compatible with the tools typically used on Unix systems.",
+   "acceptable_classes": [
+    "motivation.constraint",
+    "motivation.goal"
+   ],
+   "evidence": [
+    {
+     "quote": "which are designed to be compatible with existing tools typically used on Unix systems",
+     "start": 236,
+     "end": 322
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:48:32.290622Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "loosely-coupled-passes",
+   "title": "Passes are loosely coupled",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "Passes stand on their own or explicitly declare their dependencies on other passes.",
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "the passes are as loosely coupled as possible: they are expected to stand on their own, or explicitly declare their dependencies among other passes",
+     "start": 21567,
+     "end": 21714
+    }
+   ],
+   "data": {
+    "category": "architecture"
+   },
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:48:34.632558Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "client-decides-policy",
+   "title": "Client decides the policies",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "LLVM provides functionality and lets the client decide most of the policies on how to use it.",
+   "evidence": [
+    {
+     "quote": "LLVM provides functionality, but lets the client decide most of the *policies* on how to use it",
+     "start": 31654,
+     "end": 31749
+    }
+   ],
+   "data": {
+    "category": "architecture"
+   },
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:48:37.693051Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "share-codegen-across-targets",
+   "title": "Share code generation algorithms across targets",
+   "class": "motivation.principle",
+   "tier": "core",
+   "description": "Code generators for different targets share algorithms wherever possible; target authors mix and match shared passes with custom ones.",
+   "aliases": [
+    "mix and match approach",
+    "\"mix and match\" approach"
+   ],
+   "evidence": [
+    {
+     "quote": "the algorithms used should be shared wherever possible",
+     "start": 25888,
+     "end": 25942
+    },
+    {
+     "quote": "The \"mix and match\" approach allows target authors to choose what makes sense for their architecture and permits a large amount of code reuse across different targets.",
+     "start": 26961,
+     "end": 27128
+    }
+   ],
+   "data": {
+    "category": "architecture"
+   },
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:48:50.396046Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "single-source-of-truth",
+   "title": "Target information generated from one truth",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "Many pieces of target information are generated from the same declarative description.",
+   "evidence": [
+    {
+     "quote": "having multiple pieces of information generated from the same \"truth\" is good for other reasons",
+     "start": 30327,
+     "end": 30422
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:49:21.804706Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "reconsider-decisions",
+   "title": "Reconsider previous decisions without regard for backwards compatibility",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "LLVM stays nimble by reconsidering earlier decisions and changing APIs widely, without worrying about backwards compatibility.",
+   "aliases": [
+    "willingness to reevaluate previous decisions"
+   ],
+   "data": {
+    "category": "development"
+   },
+   "evidence": [
+    {
+     "quote": "our willingness to reconsider previous decisions and make widespread changes to APIs without worrying about backwards compatibility",
+     "start": 39876,
+     "end": 40007
+    }
+   ],
+   "acceptable_classes": [
+    "motivation.constraint"
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:49:59.042753Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "not-right-first-try",
+   "title": "We would not get everything right on the first try",
+   "class": "motivation.driver",
+   "tier": "supporting",
+   "description": "The expectation that early implementations would need replacing, which motivated LLVM's modularity.",
+   "acceptable_classes": [
+    "motivation.assessment"
+   ],
+   "evidence": [
+    {
+     "quote": "It was a self-defense mechanism: it was obvious that we wouldn't get everything right on the first try.",
+     "start": 39503,
+     "end": 39606
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:50:12.656955Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "read-old-files",
+   "title": "New versions read old .ll and .bc files",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "New versions of LLVM aim to keep reading old .ll and .bc files.",
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "new versions of LLVM aim to continue reading old `.ll` and `.bc` files",
+     "start": 40472,
+     "end": 40542
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:50:19.942480Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "more-modular",
+   "title": "Make LLVM more modular and easier to subset",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "A stated future direction: more modular, easier to subset.",
+   "evidence": [
+    {
+     "quote": "we would like to continue making LLVM more modular and easier to subset",
+     "start": 40562,
+     "end": 40633
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:50:25.096051Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "subset-codegen",
+   "title": "Build the code generator without unused features",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "It should be possible to build the code generator without inline assembly, exception handling or debug information support when they are not needed.",
+   "acceptable_classes": [
+    "motivation.goal"
+   ],
+   "evidence": [
+    {
+     "quote": "it should be possible to build the code generator without linking in support for these features",
+     "start": 40888,
+     "end": 40983
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:50:31.918123Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "better-generated-code",
+   "title": "Improve the quality of generated code",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "Continuously improving the code the optimizer and code generator produce.",
+   "evidence": [
+    {
+     "quote": "We are also continuously improving the quality of code generated by the optimizer and code generator",
+     "start": 40985,
+     "end": 41085
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:50:40.088211Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "ir-features",
+   "title": "Add IR features for new language and target constructs",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "Add IR features to better support new language and target constructs.",
+   "evidence": [
+    {
+     "quote": "adding IR features to better support new language and target constructs",
+     "start": 41087,
+     "end": 41158
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:50:46.428776Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "language-specific-opts",
+   "title": "Support high-level language-specific optimizations",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "Add better support for high-level language-specific optimizations in LLVM.",
+   "evidence": [
+    {
+     "quote": "adding better support for performing high-level language-specific optimizations in LLVM",
+     "start": 41164,
+     "end": 41251
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:50:54.543300Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "more-in-td",
+   "title": "Express more of a target in the .td files",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "Increase how much of a target can be expressed declaratively in the .td files.",
+   "evidence": [
+    {
+     "quote": "it becomes more and more important to increase the amount of the target that can be expressed in the `.td` file",
+     "start": 31131,
+     "end": 31242
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:51:02.446320Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "keep-getting-better",
+   "title": "Keep getting better over time",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "The goal is not perfection but continued improvement.",
+   "evidence": [
+    {
+     "quote": "the goal isn't to be perfect, it is to keep getting better over time",
+     "start": 42359,
+     "end": 42427
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:51:05.002713Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "codegen-too-monolithic",
+   "title": "Code generator is still too monolithic",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "LLVM cannot yet be subset by feature: the code generator is too monolithic.",
+   "data": {
+    "assessment_type": "gap"
+   },
+   "evidence": [
+    {
+     "quote": "the code generator is still too monolithic: it isn't currently possible to subset LLVM based on features",
+     "start": 40648,
+     "end": 40752
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:51:10.255926Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "bugpoint-needs-rewrite",
+   "title": "BugPoint would benefit from a rewrite",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "BugPoint has accreted features without a consistent design or owner.",
+   "evidence": [
+    {
+     "quote": "BugPoint isn't perfect, and would benefit from a rewrite",
+     "start": 39042,
+     "end": 39098
+    },
+    {
+     "quote": "accreting new features (such as JIT debugging) without a consistent design or owner",
+     "start": 39273,
+     "end": 39356
+    }
+   ],
+   "data": {
+    "assessment_type": "gap"
+   },
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:51:14.992574Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "calcification-risk",
+   "title": "Risk that LLVM becomes less nimble as it ages",
+   "class": "motivation.driver",
+   "tier": "supporting",
+   "description": "The ever-present risk that LLVM will become less nimble and more calcified as it ages.",
+   "evidence": [
+    {
+     "quote": "the ever-present risk that LLVM will become less nimble and more calcified as it ages",
+     "start": 42059,
+     "end": 42144
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:51:46.979060Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "key": "common-infrastructure",
+   "title": "LLVM is a common infrastructure for many languages",
+   "class": "motivation.outcome",
+   "tier": "supporting",
+   "description": "LLVM is now used as common infrastructure to implement a broad variety of statically and runtime compiled languages.",
+   "acceptable_classes": [
+    "motivation.assessment"
+   ],
+   "data": {
+    "status": "achieved"
+   },
+   "evidence": [
+    {
+     "quote": "LLVM is now used as a common infrastructure to implement a broad variety of statically and runtime compiled languages",
+     "start": 1947,
+     "end": 2064
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:51:54.036963Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  }
+ ],
+ "relationships": [
+  {
+   "source": "llvm",
+   "predicate": "aggregates",
+   "target": "clang",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "known for some of its great tools (e.g., the Clang compiler",
+     "start": 464,
+     "end": 523
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:52:11.928272Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "llvm",
+   "predicate": "aggregates",
+   "target": "llvm-as",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "The LLVM Project also provides tools to convert the on-disk format from text to binary",
+     "start": 12934,
+     "end": 13020
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:52:16.503616Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "llvm",
+   "predicate": "aggregates",
+   "target": "llvm-dis",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "The LLVM Project also provides tools to convert the on-disk format from text to binary",
+     "start": 12934,
+     "end": 13020
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:52:18.106926Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "llvm",
+   "predicate": "aggregates",
+   "target": "bugpoint",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "The LLVM BugPoint tool",
+     "start": 37538,
+     "end": 37560
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:52:19.874249Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "llvm",
+   "predicate": "provides",
+   "target": "c-wrappers",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "we provide C wrappers for many popular APIs",
+     "start": 40380,
+     "end": 40423
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:52:22.935363Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "c-wrappers",
+   "predicate": "serves",
+   "target": "library-client",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "To make life easier for external clients (and to support bindings for other languages), we provide C wrappers for many popular APIs",
+     "start": 40292,
+     "end": 40423
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:52:33.975168Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "front-end",
+   "predicate": "accesses",
+   "target": "llvm-ir",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "translating the parsed code into LLVM IR",
+     "start": 16772,
+     "end": 16812
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:53:18.755190Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "optimizer",
+   "predicate": "accesses",
+   "target": "llvm-ir",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "it reads LLVM IR in, chews on it a bit, then emits LLVM IR",
+     "start": 19759,
+     "end": 19817
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:53:29.371995Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "code-generator",
+   "predicate": "accesses",
+   "target": "llvm-ir",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "The LLVM code generator is responsible for transforming LLVM IR into target specific machine code.",
+     "start": 25388,
+     "end": 25486
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:53:35.888445Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "optimizer",
+   "predicate": "assigned-to",
+   "target": "pass-pipeline",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "the optimizer is organized as a pipeline of distinct optimization passes",
+     "start": 19892,
+     "end": 19964
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:54:07.833251Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "optimizer",
+   "predicate": "composes",
+   "target": "inliner",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Common examples of passes are the inliner (which substitutes the body of a function into call sites), expression reassociation, loop invariant code motion, etc.",
+     "start": 20033,
+     "end": 20193
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:54:12.935084Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "code-generator",
+   "predicate": "assigned-to",
+   "target": "instruction-selection",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "LLVM's code generator splits the code generation problem into individual passes—instruction selection, register allocation, scheduling, code layout optimization, and assembly emission",
+     "start": 25987,
+     "end": 26170
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:54:18.904423Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "code-generator",
+   "predicate": "assigned-to",
+   "target": "register-allocation",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "LLVM's code generator splits the code generation problem into individual passes—instruction selection, register allocation, scheduling, code layout optimization, and assembly emission",
+     "start": 25987,
+     "end": 26170
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:54:41.593824Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "code-generator",
+   "predicate": "assigned-to",
+   "target": "scheduling",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "LLVM's code generator splits the code generation problem into individual passes—instruction selection, register allocation, scheduling, code layout optimization, and assembly emission",
+     "start": 25987,
+     "end": 26170
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:54:48.093544Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "code-generator",
+   "predicate": "assigned-to",
+   "target": "code-layout",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "LLVM's code generator splits the code generation problem into individual passes—instruction selection, register allocation, scheduling, code layout optimization, and assembly emission",
+     "start": 25987,
+     "end": 26170
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:54:50.252822Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "code-generator",
+   "predicate": "assigned-to",
+   "target": "assembly-emission",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "LLVM's code generator splits the code generation problem into individual passes—instruction selection, register allocation, scheduling, code layout optimization, and assembly emission",
+     "start": 25987,
+     "end": 26170
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:54:51.707846Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "clang",
+   "predicate": "uses",
+   "target": "optimizer",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "at -O3 it runs a series of 67 passes in its optimizer",
+     "start": 20329,
+     "end": 20382
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:55:02.544800Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "opt",
+   "predicate": "uses",
+   "target": "pass-manager",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "The `opt` program is a simple wrapper around the LLVM pass manager",
+     "start": 35988,
+     "end": 36054
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:55:14.384345Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "x86-backend",
+   "predicate": "uses",
+   "target": "x86-floating-point",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "The x86 back end uses a custom pass to handle the x87 floating point stack",
+     "start": 26598,
+     "end": 26672
+    },
+    {
+     "quote": "`X86FloatingPoint.cpp`, which handles the x87 floating point stack",
+     "start": 31023,
+     "end": 31089
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:55:30.496159Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "lldb",
+   "predicate": "uses",
+   "target": "clang",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "it uses the C/C++/Objective-C parsers from Clang to parse expressions",
+     "start": 41569,
+     "end": 41638
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:55:35.811226Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "lldb",
+   "predicate": "uses",
+   "target": "llvm-jit",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "uses the LLVM JIT to translate these into target code",
+     "start": 41640,
+     "end": 41693
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:55:38.532133Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "lldb",
+   "predicate": "uses",
+   "target": "disassemblers",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "uses the LLVM disassemblers",
+     "start": 41695,
+     "end": 41722
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T12:55:41.015222Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "simplify-instruction",
+   "predicate": "depends-on",
+   "target": "simplify-sub-inst",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "The caller of this function (`SimplifyInstruction`) is a dispatcher that does a switch on the instruction opcode, dispatching to the per-opcode helper functions.",
+     "start": 15924,
+     "end": 16085
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T14:08:55.936791Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "match",
+   "predicate": "accesses",
+   "target": "llvm-ir",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "perform declarative pattern matching operations on LLVM IR code",
+     "start": 15588,
+     "end": 15651
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T14:09:07.239498Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "constprop-test",
+   "predicate": "tests",
+   "target": "constprop",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "this simple test is verifying that the `constprop` pass is folding the `add` of 4 and 5 into 9",
+     "start": 36308,
+     "end": 36402
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T14:10:22.713813Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "not-right-first-try",
+   "predicate": "influence",
+   "target": "library-based-design",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "LLVM's modularity wasn't originally designed to directly achieve any of the goals described here. It was a self-defense mechanism: it was obvious that we wouldn't get everything right on the first try.",
+     "start": 39405,
+     "end": 39606
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T14:56:07.978270Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "codegen-too-monolithic",
+   "predicate": "influence",
+   "target": "more-modular",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "we would like to continue making LLVM more modular and easier to subset. For example, the code generator is still too monolithic",
+     "start": 40562,
+     "end": 40690
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T14:56:13.636050Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "optimizer",
+   "predicate": "composes",
+   "target": "expression-reassociation",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Common examples of passes are the inliner (which substitutes the body of a function into call sites), expression reassociation, loop invariant code motion, etc.",
+     "start": 20033,
+     "end": 20193
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:11:01.601746Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "optimizer",
+   "predicate": "composes",
+   "target": "licm",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Common examples of passes are the inliner (which substitutes the body of a function into call sites), expression reassociation, loop invariant code motion, etc.",
+     "start": 20033,
+     "end": 20193
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:11:04.722413Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "llvm",
+   "predicate": "aggregates",
+   "target": "optimizer",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "In LLVM (as in many other compilers) the optimizer is organized as a pipeline of distinct optimization passes",
+     "start": 19855,
+     "end": 19964
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:11:06.275218Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "llvm",
+   "predicate": "aggregates",
+   "target": "code-generator",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "The LLVM code generator is responsible for transforming LLVM IR into target specific machine code.",
+     "start": 25388,
+     "end": 25486
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:11:09.266928Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "pass-manager",
+   "predicate": "assigned-to",
+   "target": "pass-pipeline",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "When given a series of passes to run, the LLVM PassManager uses the explicit dependency information to satisfy these dependencies and optimize the execution of passes.",
+     "start": 21770,
+     "end": 21937
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:11:10.934204Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "front-end",
+   "predicate": "accesses",
+   "target": "ast",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "usually, but not always, by building an AST and then converting the AST to LLVM IR",
+     "start": 16814,
+     "end": 16896
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:11:12.447222Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "bugpoint",
+   "predicate": "accesses",
+   "target": "llvm-ir",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Because it knows the structure of LLVM IR, BugPoint does not waste time generating invalid IR",
+     "start": 38056,
+     "end": 38149
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:11:13.953957Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "target-description",
+   "predicate": "realizes",
+   "target": "x86-assembler",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "These capabilities allow the x86 target to support generating a stand-alone x86 assembler",
+     "start": 30026,
+     "end": 30115
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:11:25.552424Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "target-description",
+   "predicate": "realizes",
+   "target": "disassemblers",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "and disassemblers from the target description",
+     "start": 30177,
+     "end": 30222
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:11:26.804731Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "x86-backend",
+   "predicate": "assigned-to",
+   "target": "register-pressure-scheduler",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "the x86 back end uses a register-pressure-reducing scheduler",
+     "start": 26416,
+     "end": 26476
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:11:28.808310Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "powerpc-backend",
+   "predicate": "assigned-to",
+   "target": "latency-scheduler",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "the PowerPC back end uses a latency optimizing scheduler",
+     "start": 26514,
+     "end": 26570
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:11:30.951410Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "arm-backend",
+   "predicate": "assigned-to",
+   "target": "constant-pool-islands-pass",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "the ARM back end uses a custom pass to place constant pool islands",
+     "start": 26678,
+     "end": 26744
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:11:32.484054Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "broader-community",
+   "predicate": "associated-with",
+   "target": "three-phase-design",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Another advantage of the three-phase design (which follows directly from retargetability)",
+     "start": 4800,
+     "end": 4889
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:11:33.551981Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "separated-skills",
+   "predicate": "associated-with",
+   "target": "three-phase-design",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "A final major win of the three-phase design is that the skills required to implement a front end are different",
+     "start": 5617,
+     "end": 5727
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:11:34.780292Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "link-only-used",
+   "predicate": "associated-with",
+   "target": "library-based-design",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "This is where the power of the library-based design of LLVM comes into play.",
+     "start": 24138,
+     "end": 24214
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:11:35.765903Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  },
+  {
+   "source": "subset-codegen",
+   "predicate": "realizes",
+   "target": "more-modular",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "it should be possible to build the code generator without linking in support for these features",
+     "start": 40888,
+     "end": 40983
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:11:37.407238Z",
+    "proposal": "2387530c-fa2a-49c7-9c9a-27fbdc7b83bf"
+   }
+  }
+ ],
+ "excluded": [
+  {
+   "label": "GCC / GIMPLE / GIMPLE Tuples / RTL / GCC test suite",
+   "reason": "Prior art: another compiler the document compares LLVM with, and its internals; not part of LLVM or something it works with."
+  },
+  {
+   "label": "Java Virtual Machine (JVM) / .NET virtual machines / Java bytecode / LLJVM",
+   "reason": "Prior art: other implementations of the three-phase model, described for contrast."
+  },
+  {
+   "label": "Free Pascal / FreeBASIC / Glasgow Haskell Compiler (GHC) / Intel ICC Compiler / Open64",
+   "reason": "Prior art: other compilers named for comparison."
+  },
+  {
+   "label": "Perl / Python / Ruby / Java / Scheme / Haskell / D / Algol / BASIC / Fortran / Ada / Objective Caml / C++",
+   "reason": "Programming languages named as examples of what compilers implement, or (C++) the language LLVM is written in; a programming language is not an element of the system."
+  },
+  {
+   "label": "Translate to C code",
+   "reason": "Prior art: a way other language implementations reuse compiler technology."
+  },
+  {
+   "label": "GCC's layering problems and leaky abstractions / global variables / weakly enforced invariants",
+   "reason": "Findings about prior art (GCC), not about LLVM."
+  },
+  {
+   "label": "Chris Lattner",
+   "reason": "The author; a named person."
+  },
+  {
+   "label": "in-memory data structure",
+   "reason": "One of the three forms of LLVM IR; it is LLVM IR as the optimizer holds it, so it is folded into LLVM IR."
+  },
+  {
+   "label": "i32 / add / call / ret / three address form / type system / labels / temporaries",
+   "reason": "Properties and instructions of LLVM IR given to characterise it; LLVM IR is the element."
+  },
+  {
+   "label": "add1 / add2 / @test / %tmp1 / Op0 / Op1",
+   "reason": "Names inside the example code listings."
+  },
+  {
+   "label": "m_Specific / m_Zero / m_Mul / m_ConstantInt",
+   "reason": "Individual predicates of the match helpers, shown in a listing; 'match' (with the m_ functions) is the element."
+  },
+  {
+   "label": "Hello / createHelloPass / FunctionPass / runOnFunction",
+   "reason": "A simplified example pass written to show how a pass is declared."
+  },
+  {
+   "label": "PassA / PassB / PassC / PassD / XYZ image processing system",
+   "reason": "A hypothetical client and passes used to illustrate linking."
+  },
+  {
+   "label": "alias analysis / memory optimization / dead code elimination / constant folding",
+   "reason": "Kinds of optimization named in passing (alias analysis and memory optimization only in the hypothetical image-processing example), not as named LLVM passes."
+  },
+  {
+   "label": "GR32 / NOT32r / RegisterClass / EAX ... R13D",
+   "reason": "Example definitions inside a .td file; the target description is the element."
+  },
+  {
+   "label": "x87 floating point stack / x86 family / PowerPC / ARM",
+   "reason": "Processor architectures and features; the back ends for them are the elements."
+  },
+  {
+   "label": "gas GNU assembler",
+   "reason": "Prior art that the generated x86 assembler replaces."
+  },
+  {
+   "label": "-O0 / -O3 / -O4 / -flto / -constprop / -S",
+   "reason": "Command line flags; the feature or pass they select is the element."
+  },
+  {
+   "label": ".o files / native object file / .c file / .cpp file / executable / dynamic library",
+   "reason": "Generic build inputs and outputs named in passing."
+  },
+  {
+   "label": "RUN line / CHECK directives",
+   "reason": "Syntax of the example test case."
+  },
+  {
+   "label": "delta debugging / \"delta\" command line tool",
+   "reason": "Prior art BugPoint's technique is compared with."
+  },
+  {
+   "label": "Unix pipes / Unix systems / operating system",
+   "reason": "Environment named in passing."
+  },
+  {
+   "label": "DWARF debug information",
+   "reason": "Named only in describing GCC's code generator."
+  },
+  {
+   "label": "LLVM 2.8 / GCC 4.4 / GCC 4.5 / December 2000 / 2002",
+   "reason": "Versions and dates."
+  },
+  {
+   "label": "front-end person / front-end authors / front-end implementers / programmers / contributors",
+   "reason": "Roles named in the discussion of compilers in general and of GCC, not as roles in LLVM."
+  },
+  {
+   "label": "Figure 11.1 - Figure 11.7",
+   "reason": "Figure captions; the figures were removed."
+  },
+  {
+   "label": "Three-part structure of an optimization (look for a pattern, verify, transform)",
+   "reason": "A general explanation of how compiler optimizations work; no DR class fits: it is a description of a technique, not a principle LLVM adopts or a process of one component."
+  },
+  {
+   "label": "peephole transformations / arithmetic identities",
+   "reason": "The kind of transformation the instruction simplification interface performs; the interface is the element."
+  },
+  {
+   "label": "Automatic test case reduction / choosing when and where each phase runs",
+   "reason": "Section headings: the first is what BugPoint does (BugPoint is the element), the second groups link-time and install-time optimization (both included)."
+  },
+  {
+   "label": "JIT debugging",
+   "reason": "A BugPoint feature named only as an example of accreted features."
+  },
+  {
+   "label": "LLVM targets",
+   "reason": "Named once as something LLDB uses to handle calling conventions; the individual back ends are the elements."
+  },
+  {
+   "label": "LLVM test suite",
+   "reason": "no DR class fits: a body of regression test files is not a TestCoverageModel (a coverage specification for one application, a test plan) nor a single TestCaseSketch, and Artifact would describe its files rather than the suite; the capability it gives (unit testing the optimizer) and its one example test are included."
+  },
+  {
+   "label": "front-end author / front-end person / front-end implementers",
+   "reason": "Named in the discussion of three-phase compilers in general and of GCC, not as a role in LLVM (unlike target authors)."
+  }
+ ]
+}
