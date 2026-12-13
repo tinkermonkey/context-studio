@@ -47,37 +47,12 @@
      "start": 2175,
      "end": 2207
     }
-   ]
-  },
-  {
-   "key": "c2s-protocol",
-   "title": "Client to server protocol",
-   "class": "application.applicationinteraction",
-   "tier": "core",
-   "description": "The protocol (the \"Social API\") by which a client acts on behalf of a user, by posting activities to the actor's outbox and reading the inbox.",
-   "aliases": [
-    "Social API",
-    "client to server API",
-    "client-to-server protocol",
-    "Client to Server Interactions",
-    "client to server communication"
    ],
-   "acceptable_classes": [
-    "application.applicationinterface",
-    "application.applicationservice"
-   ],
-   "evidence": [
-    {
-     "quote": "This protocol permits a client to act *on behalf* of a user.",
-     "start": 10716,
-     "end": 10776
-    },
-    {
-     "quote": "It provides a client to server API for creating, updating and deleting content",
-     "start": 305,
-     "end": 383
-    }
-   ]
+   "checked": {
+    "by": "user",
+    "at": "2026-12-05T13:13:24.753159Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "federation-protocol",
@@ -108,7 +83,12 @@
      "start": 2211,
      "end": 2303
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-05T13:16:35.186290Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "activitystreams",
@@ -136,7 +116,12 @@
      "start": 257,
      "end": 303
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-05T13:16:58.141246Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "ap-context",
@@ -162,7 +147,12 @@
      "start": 12676,
      "end": 12758
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-05T13:17:01.970470Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "client",
@@ -190,7 +180,12 @@
      "start": 35147,
      "end": 35219
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-05T13:17:25.496877Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "server",
@@ -213,7 +208,12 @@
      "start": 11516,
      "end": 11634
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-05T13:17:30.448749Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "federated-server",
@@ -240,7 +240,12 @@
      "start": 44875,
      "end": 44989
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-05T13:17:35.158404Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "user",
@@ -267,7 +272,12 @@
      "start": 2911,
      "end": 2996
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:39:56.081756Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "implementers",
@@ -293,7 +303,12 @@
      "start": 62499,
      "end": 62583
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:46:03.127439Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "swwg",
@@ -318,7 +333,12 @@
      "start": 9981,
      "end": 10081
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:46:17.988349Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "swcg",
@@ -340,7 +360,12 @@
      "start": 45248,
      "end": 45343
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:46:23.560350Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "w3c",
@@ -358,7 +383,12 @@
      "end": 1362
     }
    ],
-   "aliases": []
+   "aliases": [],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:46:26.577680Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "object",
@@ -385,7 +415,12 @@
      "start": 15139,
      "end": 15181
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:46:39.721031Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "actor",
@@ -415,7 +450,12 @@
      "start": 20686,
      "end": 20804
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:46:57.460701Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "activity",
@@ -441,7 +481,12 @@
      "start": 6309,
      "end": 6434
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:47:08.926794Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "collection",
@@ -468,7 +513,12 @@
      "start": 12227,
      "end": 12355
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:47:22.042584Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "orderedcollection",
@@ -487,7 +537,12 @@
      "start": 25618,
      "end": 25705
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:47:28.981602Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "tombstone",
@@ -505,7 +560,12 @@
      "start": 41713,
      "end": 41855
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:47:43.396359Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "prop-id",
@@ -524,7 +584,12 @@
      "start": 15188,
      "end": 15300
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:47:49.416822Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "prop-type",
@@ -538,7 +603,12 @@
      "start": 15309,
      "end": 15332
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:47:52.378266Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "prop-source",
@@ -560,7 +630,12 @@
      "start": 16945,
      "end": 17052
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:47:56.139672Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "prop-streams",
@@ -574,7 +649,12 @@
      "start": 22252,
      "end": 22313
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:14.905847Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "prop-preferredusername",
@@ -588,7 +668,12 @@
      "start": 22335,
      "end": 22423
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:18.446310Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "prop-endpoints",
@@ -608,7 +693,12 @@
      "start": 22437,
      "end": 22590
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:26.376408Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "prop-url",
@@ -622,7 +712,12 @@
      "start": 24720,
      "end": 24796
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:30.352223Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "prop-name",
@@ -636,7 +731,12 @@
      "start": 24805,
      "end": 24861
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:31.484844Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "prop-summary",
@@ -650,7 +750,12 @@
      "start": 24873,
      "end": 24925
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:32.845230Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "prop-icon",
@@ -664,7 +769,12 @@
      "start": 24934,
      "end": 25042
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:34.315957Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "prop-bto",
@@ -683,7 +793,12 @@
      "start": 64878,
      "end": 64974
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:35.949569Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "prop-bcc",
@@ -702,7 +817,12 @@
      "start": 64720,
      "end": 64772
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:37.227046Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "inbox",
@@ -739,7 +859,12 @@
      "start": 27137,
      "end": 27200
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:43.826331Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "outbox",
@@ -776,7 +901,12 @@
      "start": 26389,
      "end": 26449
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:46.197350Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "sharedinbox",
@@ -807,18 +937,22 @@
      "start": 30184,
      "end": 30291
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:48.421050Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "proxyurl",
    "title": "proxyUrl",
-   "class": "application.applicationinterface",
+   "class": "data-model.schemaproperty",
    "tier": "core",
    "description": "Endpoint through which an actor's clients fetch remote objects that need authentication.",
    "acceptable_classes": [
     "api.pathitem",
-    "api.operation",
-    "data-model.schemaproperty"
+    "api.operation"
    ],
    "evidence": [
     {
@@ -826,18 +960,22 @@
      "start": 22796,
      "end": 22914
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:50:11.476239Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "oauth-authz-endpoint",
    "title": "oauthAuthorizationEndpoint",
-   "class": "application.applicationinterface",
+   "class": "data-model.schemaproperty",
    "tier": "core",
    "description": "Endpoint where a browser-authenticated user obtains a new OAuth 2.0 authorization grant.",
    "acceptable_classes": [
     "api.pathitem",
-    "api.oauthflow",
-    "data-model.schemaproperty"
+    "api.oauthflow"
    ],
    "evidence": [
     {
@@ -845,18 +983,22 @@
      "start": 23205,
      "end": 23309
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:50:24.679187Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "oauth-token-endpoint",
    "title": "oauthTokenEndpoint",
-   "class": "application.applicationinterface",
+   "class": "data-model.schemaproperty",
    "tier": "core",
    "description": "Endpoint where a client acquires an OAuth 2.0 access token.",
    "acceptable_classes": [
     "api.pathitem",
-    "api.oauthflow",
-    "data-model.schemaproperty"
+    "api.oauthflow"
    ],
    "evidence": [
     {
@@ -864,17 +1006,21 @@
      "start": 23441,
      "end": 23516
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:50:35.079062Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "provideclientkey",
    "title": "provideClientKey",
-   "class": "application.applicationinterface",
+   "class": "data-model.schemaproperty",
    "tier": "core",
    "description": "Endpoint where browser-authenticated users authorize a client's public key for client to server interactions.",
    "acceptable_classes": [
-    "api.pathitem",
-    "data-model.schemaproperty"
+    "api.pathitem"
    ],
    "evidence": [
     {
@@ -882,17 +1028,21 @@
      "start": 23637,
      "end": 23773
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:50:40.245349Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "signclientkey",
    "title": "signClientKey",
-   "class": "application.applicationinterface",
+   "class": "data-model.schemaproperty",
    "tier": "core",
    "description": "Endpoint where a client key is signed by the actor's key, for a time window, to act for the actor with foreign servers.",
    "acceptable_classes": [
-    "api.pathitem",
-    "data-model.schemaproperty"
+    "api.pathitem"
    ],
    "evidence": [
     {
@@ -900,7 +1050,12 @@
      "start": 23891,
      "end": 24059
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:50:50.288676Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "followers",
@@ -929,7 +1084,12 @@
      "start": 21267,
      "end": 21374
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:54:09.242853Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "following",
@@ -957,7 +1117,12 @@
      "start": 21141,
      "end": 21253
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:54:05.484757Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "liked",
@@ -985,7 +1150,12 @@
      "start": 21441,
      "end": 21539
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:53:55.570321Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "likes",
@@ -1007,7 +1177,12 @@
      "start": 30936,
      "end": 31042
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:54:33.522573Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "shares",
@@ -1030,7 +1205,12 @@
      "start": 31813,
      "end": 31923
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:54:37.815218Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "public",
@@ -1063,7 +1243,12 @@
      "start": 29955,
      "end": 30053
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:54:40.293038Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "op-post-outbox",
@@ -1089,7 +1274,12 @@
      "start": 32400,
      "end": 32528
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:54:47.570986Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "op-get-inbox",
@@ -1106,7 +1296,12 @@
      "start": 4959,
      "end": 5083
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:54:49.950977Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "op-post-inbox",
@@ -1128,7 +1323,12 @@
      "start": 49296,
      "end": 49433
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:00.594992Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "op-get-outbox",
@@ -1145,7 +1345,12 @@
      "start": 5165,
      "end": 5326
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:05.811625Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "op-get-object",
@@ -1166,7 +1371,12 @@
      "start": 15362,
      "end": 15461
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:13.731443Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "mt-ldjson",
@@ -1186,7 +1396,12 @@
      "start": 15594,
      "end": 15736
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:19.607462Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "mt-activityjson",
@@ -1208,7 +1423,12 @@
      "start": 45951,
      "end": 46054
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:22.910306Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "hdr-location",
@@ -1225,7 +1445,12 @@
      "start": 34012,
      "end": 34064
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:26.792068Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "resp-201",
@@ -1239,7 +1464,12 @@
      "start": 33925,
      "end": 33972
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:29.335665Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "resp-405",
@@ -1258,7 +1488,12 @@
      "start": 28053,
      "end": 28147
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:30.835506Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "resp-403",
@@ -1272,7 +1507,12 @@
      "start": 16545,
      "end": 16632
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:32.554223Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "resp-404",
@@ -1291,7 +1531,12 @@
      "start": 42021,
      "end": 42064
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:34.194335Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "resp-410",
@@ -1305,7 +1550,12 @@
      "start": 41892,
      "end": 42019
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:35.781480Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "oauth-bearer",
@@ -1328,7 +1578,12 @@
      "start": 23097,
      "end": 23203
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:44.991451Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "ld-http-signatures",
@@ -1346,7 +1601,12 @@
      "start": 23538,
      "end": 23635
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:53.100610Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "http-signatures",
@@ -1363,7 +1623,12 @@
      "start": 23538,
      "end": 23635
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:55.801571Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "create",
@@ -1390,7 +1655,12 @@
      "start": 54663,
      "end": 54740
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:01.466325Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "update",
@@ -1417,7 +1687,12 @@
      "start": 55040,
      "end": 55168
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:06.909543Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "delete",
@@ -1439,7 +1714,12 @@
      "start": 41613,
      "end": 41680
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:14.906337Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "follow",
@@ -1466,7 +1746,12 @@
      "start": 28652,
      "end": 28731
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:18.466930Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "add",
@@ -1488,7 +1773,12 @@
      "start": 42717,
      "end": 42861
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:19.802076Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "remove",
@@ -1510,7 +1800,12 @@
      "start": 43128,
      "end": 43279
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:21.184106Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "like",
@@ -1532,7 +1827,12 @@
      "start": 43548,
      "end": 43609
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:22.542688Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "block",
@@ -1554,7 +1854,12 @@
      "start": 43769,
      "end": 43981
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:24.009339Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "undo",
@@ -1581,7 +1886,12 @@
      "start": 59898,
      "end": 59974
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:27.517319Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "accept",
@@ -1603,7 +1913,12 @@
      "start": 57834,
      "end": 58021
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:28.945082Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "reject",
@@ -1625,7 +1940,12 @@
      "start": 58244,
      "end": 58417
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:30.079528Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "announce",
@@ -1655,7 +1975,12 @@
      "start": 59753,
      "end": 59872
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:31.845875Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "delivery",
@@ -1683,7 +2008,12 @@
      "start": 46400,
      "end": 46465
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:33.654706Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "inbox-forwarding",
@@ -1706,7 +2036,12 @@
      "start": 52174,
      "end": 52311
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:35.492755Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "shared-inbox-delivery",
@@ -1733,7 +2068,12 @@
      "start": 53647,
      "end": 53727
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:37.111059Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "id-normalization",
@@ -1751,7 +2091,12 @@
      "start": 19582,
      "end": 19650
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:38.864550Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "create-wrapping",
@@ -1777,7 +2122,12 @@
      "start": 6183,
      "end": 6306
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:02:14.143959Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "partial-updates",
@@ -1797,7 +2147,12 @@
      "start": 40783,
      "end": 40971
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:02:25.367964Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "client-addressing",
@@ -1819,7 +2174,12 @@
      "start": 35800,
      "end": 35870
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:02:52.403503Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "media-upload",
@@ -1842,7 +2202,12 @@
      "start": 45051,
      "end": 45247
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:02:58.394277Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-unique-ids",
@@ -1861,7 +2226,12 @@
      "start": 14792,
      "end": 14927
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:03:04.492310Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-as-representation",
@@ -1875,7 +2245,12 @@
      "start": 15594,
      "end": 15736
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:03:06.560826Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-actor-inbox-outbox",
@@ -1889,7 +2264,12 @@
      "start": 20686,
      "end": 20804
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:03:11.935329Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-reverse-chron",
@@ -1903,7 +2283,12 @@
      "start": 25618,
      "end": 25705
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:03:23.132613Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-inbox-dedupe",
@@ -1922,7 +2307,12 @@
      "start": 27822,
      "end": 27942
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:03:38.348149Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-filter-by-permission",
@@ -1941,7 +2331,12 @@
      "start": 26526,
      "end": 26609
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:04:03.078654Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-no-deliver-public",
@@ -1955,7 +2350,12 @@
      "start": 30054,
      "end": 30174
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:04:13.124556Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-public-accessible",
@@ -1969,7 +2369,12 @@
      "start": 29955,
      "end": 30053
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:04:33.539743Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-outbox-auth",
@@ -1983,7 +2388,12 @@
      "start": 32836,
      "end": 32932
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:04:48.058210Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-ignore-client-id",
@@ -1997,7 +2407,12 @@
      "start": 33793,
      "end": 33924
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:05:06.328985Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-strip-bto-bcc",
@@ -2011,7 +2426,12 @@
      "start": 34191,
      "end": 34438
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:05:38.019593Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-http-caching",
@@ -2025,7 +2445,12 @@
      "start": 34949,
      "end": 35118
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:05:44.502823Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-object-property",
@@ -2044,7 +2469,12 @@
      "start": 47220,
      "end": 47370
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:06:47.219505Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-copy-recipients",
@@ -2063,7 +2493,12 @@
      "start": 39147,
      "end": 39290
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:06:55.478086Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-undo-same-actor",
@@ -2077,7 +2512,12 @@
      "start": 44386,
      "end": 44466
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:07:06.820897Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-no-deliver-block",
@@ -2091,7 +2531,12 @@
      "start": 44082,
      "end": 44146
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:07:19.424567Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-deref-collections",
@@ -2110,7 +2555,12 @@
      "start": 48521,
      "end": 48643
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:07:28.472309Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-dedupe-recipients",
@@ -2124,7 +2574,12 @@
      "start": 48645,
      "end": 48698
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:07:32.589172Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-exclude-own-actor",
@@ -2138,7 +2593,12 @@
      "start": 48699,
      "end": 48819
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:07:50.769360Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-async-retry",
@@ -2152,7 +2612,12 @@
      "start": 49700,
      "end": 49834
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:08:08.118157Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-sharedinbox-still-deliver",
@@ -2166,7 +2631,12 @@
      "start": 54403,
      "end": 54554
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:08:12.761737Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-sharedinbox-public-only",
@@ -2180,7 +2650,12 @@
      "start": 24337,
      "end": 24453
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:12:25.973635Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-update-authorized",
@@ -2198,7 +2673,12 @@
      "start": 55366,
      "end": 55470
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:12:29.034603Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "r-reject-no-follower",
@@ -2217,7 +2697,12 @@
      "start": 58418,
      "end": 58495
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:12:32.574453Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "g-low-effort",
@@ -2235,7 +2720,12 @@
      "start": 11077,
      "end": 11232
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:15:01.351098Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "v-decentralized-web",
@@ -2252,7 +2742,12 @@
      "start": 2748,
      "end": 2804
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:15:06.950878Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "v-cross-site-clients",
@@ -2269,7 +2764,12 @@
      "start": 2810,
      "end": 2907
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:15:16.870181Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "g-international",
@@ -2290,7 +2790,12 @@
      "start": 60283,
      "end": 60359
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:15:23.704446Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "g-decentralized-sharing",
@@ -2304,7 +2809,12 @@
      "start": 2254,
      "end": 2303
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:15:28.854160Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "g-known-network",
@@ -2318,7 +2828,12 @@
      "start": 53544,
      "end": 53646
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:15:53.652851Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "a-ghost-replies",
@@ -2339,7 +2854,12 @@
      "start": 51404,
      "end": 51526
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:11:59.368222Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "d-delivery-volume",
@@ -2356,7 +2876,12 @@
      "start": 53430,
      "end": 53543
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:12:09.264653Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "a-no-auth-mechanism",
@@ -2377,7 +2902,12 @@
      "start": 60962,
      "end": 61072
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:12:15.530317Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "a-no-remote-deletion",
@@ -2391,7 +2921,12 @@
      "start": 55968,
      "end": 56077
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:11:09.704939Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "t-content-spoofing",
@@ -2413,7 +2948,12 @@
      "start": 13951,
      "end": 14029
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:16:14.663839Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "t-localhost",
@@ -2427,7 +2967,12 @@
      "start": 61909,
      "end": 62083
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:16:24.658965Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "t-uri-schemes",
@@ -2444,7 +2989,12 @@
      "start": 62346,
      "end": 62498
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:16:40.013488Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "t-recursive-objects",
@@ -2461,7 +3011,12 @@
      "start": 62852,
      "end": 62935
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:16:43.567575Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "t-spam",
@@ -2475,7 +3030,12 @@
      "start": 62951,
      "end": 63029
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:16:50.618725Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "t-federation-dos",
@@ -2489,7 +3049,12 @@
      "start": 63284,
      "end": 63385
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:16:55.140958Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "t-client-dos",
@@ -2503,7 +3068,12 @@
      "start": 63818,
      "end": 63904
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:16:58.542210Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "t-response-dos",
@@ -2522,7 +3092,12 @@
      "start": 64348,
      "end": 64404
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:17:08.415101Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "t-xss",
@@ -2539,7 +3114,12 @@
      "start": 64630,
      "end": 64669
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:17:12.632178Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "c-verification",
@@ -2567,7 +3147,12 @@
      "start": 13819,
      "end": 13948
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:17:55.429281Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "c-localhost-option",
@@ -2587,7 +3172,12 @@
      "start": 62194,
      "end": 62257
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:09.165082Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "c-scheme-whitelist",
@@ -2607,7 +3197,12 @@
      "start": 62589,
      "end": 62666
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:12.364755Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "c-recursion-limit",
@@ -2627,7 +3222,12 @@
      "start": 62696,
      "end": 62851
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:17.363740Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "c-spam-filter",
@@ -2650,7 +3250,12 @@
      "start": 63105,
      "end": 63243
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:19.731074Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "c-federation-ratelimit",
@@ -2671,7 +3276,12 @@
      "start": 63386,
      "end": 63459
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:25.871979Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "c-backoff",
@@ -2694,7 +3304,12 @@
      "start": 63571,
      "end": 63698
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:28.377191Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "c-c2s-ratelimit",
@@ -2715,7 +3330,12 @@
      "start": 63739,
      "end": 63787
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:33.202122Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "c-page-size",
@@ -2735,7 +3355,12 @@
      "start": 64170,
      "end": 64255
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:35.773432Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "c-client-response-limit",
@@ -2755,7 +3380,12 @@
      "start": 64257,
      "end": 64347
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:39.437239Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "c-sanitize",
@@ -2778,7 +3408,12 @@
      "start": 64487,
      "end": 64670
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:42.551838Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "key": "c-hide-bto-bcc",
@@ -2799,7 +3434,12 @@
      "start": 64976,
      "end": 65035
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:54.081929Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   }
  ],
  "relationships": [
@@ -2814,7 +3454,12 @@
      "start": 5086,
      "end": 5162
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:19:03.284710Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "op-get-outbox",
@@ -2827,7 +3472,12 @@
      "start": 5165,
      "end": 5234
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:19:05.708908Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "op-get-inbox",
@@ -2840,7 +3490,12 @@
      "start": 4959,
      "end": 5015
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:19:07.121250Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "op-post-inbox",
@@ -2853,7 +3508,12 @@
      "start": 4840,
      "end": 4894
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:19:10.243523Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "op-post-outbox",
@@ -2866,7 +3526,12 @@
      "start": 32836,
      "end": 32932
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:20:04.118376Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "resp-201",
@@ -2879,7 +3544,12 @@
      "start": 34012,
      "end": 34064
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:20:13.360912Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "object",
@@ -2892,7 +3562,12 @@
      "start": 15139,
      "end": 15181
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:43.237654Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "object",
@@ -2905,7 +3580,12 @@
      "start": 15139,
      "end": 15181
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:43.407483Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "object",
@@ -2918,7 +3598,12 @@
      "start": 16876,
      "end": 16944
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:43.589761Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "actor",
@@ -2931,7 +3616,12 @@
      "start": 22171,
      "end": 22240
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:43.768028Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "actor",
@@ -2944,7 +3634,12 @@
      "start": 22171,
      "end": 22240
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:44.187538Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "actor",
@@ -2957,7 +3652,12 @@
      "start": 22171,
      "end": 22240
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:44.367972Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "actor",
@@ -2970,7 +3670,12 @@
      "start": 24505,
      "end": 24578
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:44.553747Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "actor",
@@ -2983,7 +3688,12 @@
      "start": 24505,
      "end": 24578
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:44.735851Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "actor",
@@ -2996,7 +3706,12 @@
      "start": 24505,
      "end": 24578
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:44.914612Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "actor",
@@ -3009,7 +3724,12 @@
      "start": 24505,
      "end": 24578
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:45.100448Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "collection",
@@ -3022,7 +3742,12 @@
      "start": 12299,
      "end": 12354
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:45.285166Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "actor",
@@ -3035,7 +3760,12 @@
      "start": 19329,
      "end": 19387
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:45.460989Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "client",
@@ -3048,7 +3778,12 @@
      "start": 35147,
      "end": 35219
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:45.656196Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "server",
@@ -3061,7 +3796,12 @@
      "start": 38828,
      "end": 38907
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:45.822980Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "federated-server",
@@ -3074,7 +3814,12 @@
      "start": 52174,
      "end": 52311
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:45.998658Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "federated-server",
@@ -3087,7 +3832,12 @@
      "start": 44875,
      "end": 44989
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:46.178317Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "activity",
@@ -3100,7 +3850,12 @@
      "start": 46851,
      "end": 46947
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:46.354436Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "c-verification",
@@ -3113,7 +3868,12 @@
      "start": 12896,
      "end": 12981
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:46.712782Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "c-localhost-option",
@@ -3126,7 +3886,12 @@
      "start": 62194,
      "end": 62257
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:46.883327Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "c-scheme-whitelist",
@@ -3139,7 +3904,12 @@
      "start": 62589,
      "end": 62666
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:47.050877Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "c-recursion-limit",
@@ -3152,7 +3922,12 @@
      "start": 62852,
      "end": 62935
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:47.225268Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "c-spam-filter",
@@ -3165,7 +3940,12 @@
      "start": 63105,
      "end": 63243
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:47.398701Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "c-federation-ratelimit",
@@ -3178,7 +3958,12 @@
      "start": 63386,
      "end": 63459
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:47.569502Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "c-c2s-ratelimit",
@@ -3191,7 +3976,12 @@
      "start": 63818,
      "end": 63904
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:47.731971Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "c-page-size",
@@ -3204,7 +3994,12 @@
      "start": 64093,
      "end": 64256
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:47.910414Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "c-client-response-limit",
@@ -3217,7 +4012,12 @@
      "start": 64257,
      "end": 64404
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:48.079803Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "c-sanitize",
@@ -3230,7 +4030,12 @@
      "start": 64576,
      "end": 64669
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:48.241449Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "federated-server",
@@ -3243,7 +4048,12 @@
      "start": 27944,
      "end": 28052
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:48.413808Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "op-post-outbox",
@@ -3256,7 +4066,12 @@
      "start": 33793,
      "end": 33924
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:48.572833Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "client",
@@ -3269,7 +4084,12 @@
      "start": 19860,
      "end": 19930
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:48.730790Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "c-backoff",
@@ -3282,7 +4102,12 @@
      "start": 63571,
      "end": 63698
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:48.886780Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   },
   {
    "source": "c-c2s-ratelimit",
@@ -3295,7 +4120,12 @@
      "start": 63908,
      "end": 64038
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:49.225737Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
   }
  ],
  "excluded": [
@@ -3434,6 +4264,10 @@
   {
    "label": "Adding a submitted activity to the outbox; federated servers delivering every activity posted to the outbox",
    "reason": "What the outbox and Delivery are, stated as MUSTs; recorded on Outbox, Delivery and the Federated Server assigned to it rather than as separate requirements (rule 4)."
+  },
+  {
+   "label": "Client to server protocol",
+   "reason": "A client to server protocol is a class of interaction, this statement is still describing ActivityPub not a separate thing."
   }
  ]
 }
