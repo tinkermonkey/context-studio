@@ -1200,3 +1200,107 @@ testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle:
     created_at: 2026-12-12T11:27:59.625Z
     updated_at: 2026-12-12T11:27:59.625Z
     version: 1
+testing.testcasesketch.flagging-a-schema-change-records-a-claim-linked-from-the-decision:
+  id: d29a33e0-14a1-4ed9-968f-b03b01a32c54
+  path: testing.testcasesketch.flagging-a-schema-change-records-a-claim-linked-from-the-decision
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Flagging a schema change records a claim linked from the decision
+  description: "Unit (tests/unit/domain/versioning/test_schema_change_flag.py) and integration (tests/integration/versioning/test_schema_change_flag.py): apply and reject with annotations {schema_change} record the decision, a claim keyed decision:<id>#schema (reviewer when a person decided or flagged it; an agent decision or flag makes an agent claim naming the agent) with note ref decision:<id> and the decision's reason as its note, the affected ids (unknown ones in unresolved_refs) and proposed_change, and annotations.schema_change with the claim id and intended class; the element is still applied or rejected; flagging a decided operation later links it, keeping the tier; flagging again replaces the text on the same claim; an undecided operation is 409, an unknown one 422, an unknown proposal 404. Carried forward: decided again after a reopen, the new decision keeps the flag; a new flag given with the new decision wins."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/versioning/test_schema_change_flag.py
+        symbol: TestFlagWithTheDecision
+      - file: local-server/tests/integration/versioning/test_schema_change_flag.py
+        symbol: TestRoute
+  metadata:
+    created_at: 2026-12-13T15:22:15.067Z
+    updated_at: 2026-12-13T15:22:15.067Z
+    version: 1
+testing.testcasesketch.a-re-split-of-a-decisions-reason-keeps-its-schema-change-claim:
+  id: 7cfaa678-6b38-461b-a4c8-01b59e920473
+  path: testing.testcasesketch.a-re-split-of-a-decisions-reason-keeps-its-schema-change-claim
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: A re-split of a decision's reason keeps its schema-change claim
+  description: Retiring a flagged decision's reason claims (ClaimService.retire_note_claims, as a notes_to_claims re-split does) leaves the decision:<id>#schema claim in place, with its note text, on the fake and on SQLite.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/versioning/test_schema_change_flag.py
+        symbol: TestReSplit
+      - file: local-server/tests/integration/versioning/test_schema_change_flag.py
+        symbol: test_a_re_split_of_the_reason_keeps_the_schema_change
+  metadata:
+    created_at: 2026-12-13T15:22:15.067Z
+    updated_at: 2026-12-13T15:22:15.067Z
+    version: 1
+testing.testcasesketch.flag-schema-change-over-mcp-flags-a-decided-operation:
+  id: 70958fb2-cfcb-4cd8-ba02-1dccf0c7b42a
+  path: testing.testcasesketch.flag-schema-change-over-mcp-flags-a-decided-operation
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: flag_schema_change over MCP flags a decided operation
+  description: "Integration: FlagSchemaChangeTool with proposal id, seq, text, affected names and intended class records an agent claim naming the agent it is given, else mcp (unknown names unresolved) and returns the link; an undecided operation is an error outcome saying it is not decided; an unknown seq is an argument error."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/versioning/test_schema_change_flag.py
+        symbol: TestTool
+  metadata:
+    created_at: 2026-12-13T15:22:15.067Z
+    updated_at: 2026-12-13T15:22:15.067Z
+    version: 1
+testing.testcasesketch.write-gold-carries-schema-changes-and-scoring-counts-them-apart:
+  id: 65e4d535-9890-4ba6-936e-e39f4cad513f
+  path: testing.testcasesketch.write-gold-carries-schema-changes-and-scoring-counts-them-apart
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Write-gold carries schema changes and scoring counts them apart
+  description: "tests/unit/scripts/test_extraction_benchmark_gold_check.py: rewrite_gold writes schema_change {text, claim_key, intended_class} on an applied individual, an applied relationship and a rejected individual's excluded entry, and keeps an earlier one a later review doesn't repeat; validate_gold refuses one without text; score() counts schema_dependent, schema_dependent_found and schema_dependent_typed without changing the main scores."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/scripts/test_extraction_benchmark_gold_check.py
+        symbol: TestSchemaChange
+  metadata:
+    created_at: 2026-12-13T15:22:15.067Z
+    updated_at: 2026-12-13T15:22:15.067Z
+    version: 1
+testing.testcasesketch.schema-needs-to-change-from-the-review-inspector:
+  id: d6432c75-f7a1-436a-bdcf-8319788088e4
+  path: testing.testcasesketch.schema-needs-to-change-from-the-review-inspector
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Schema needs to change from the Review inspector
+  description: "Vitest (SchemaChangeFlag.test.tsx): the action on an unflagged decision; a flagged one shows its text, intended class and a link to its claim on the Claims page with how to close a mistaken flag; the form needs the text and the error clears as it is typed; it posts flag-schema-change with the names split and closes; the server's refusal is shown."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/__tests__/SchemaChangeFlag.test.tsx
+        symbol: SchemaChangeFlag
+  metadata:
+    created_at: 2026-12-13T15:22:15.067Z
+    updated_at: 2026-12-13T15:22:15.067Z
+    version: 1

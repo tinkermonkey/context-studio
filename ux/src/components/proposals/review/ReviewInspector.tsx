@@ -66,7 +66,8 @@ import {
 import { LitmusAdvice, litmusSuggestion } from "./LitmusAdvice";
 import { LitmusChange } from "./LitmusChange";
 import type { ReviewSchema } from "./reviewSchema";
-import type { GoldDraft, Tier } from "./goldModel";
+import type { GoldDraft, SchemaChangeLink, Tier } from "./goldModel";
+import { SchemaChangeFlag } from "./SchemaChangeFlag";
 import {
   END_REJECTED_REASON,
   carriedBySplit,
@@ -135,6 +136,12 @@ export interface ReviewInspectorProps {
   decidedBy?: string;
   /** The proposal was reverted: what it applied reads as reverted. */
   reverted?: boolean;
+  /**
+   * A decided operation's schema finding (#2131): the proposal to record it
+   * on, and the flag its decision already links. Absent where it can't be
+   * flagged (undecided, or the proposal was reverted).
+   */
+  schemaChange?: { proposalId: string; link?: SchemaChangeLink };
   /** Open one of the operation's long text changes in the wide diff (#1661). */
   onWide?: (field: string) => void;
   /** A relationship type's operation (#1662): its decision, triple editor and questions. */
@@ -520,6 +527,7 @@ export function ReviewInspector({
   staleCause,
   decidedBy,
   reverted = false,
+  schemaChange,
   onWide,
   type,
   operations,
@@ -1086,6 +1094,16 @@ export function ReviewInspector({
                 : "Changing it reopens this relationship."}
           </span>
         </>
+      )}
+      {schemaChange && !reverted && (
+        <SchemaChangeFlag
+          key={schemaChange.link?.claim_id ?? "none"}
+          proposalId={schemaChange.proposalId}
+          taxonomyId={taxonomyId}
+          operationId={operation.id}
+          link={schemaChange.link}
+          busy={busy}
+        />
       )}
     </Block>
   );

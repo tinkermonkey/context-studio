@@ -8247,6 +8247,67 @@
         }
       }
     },
+    "/api/proposals/{proposal_id}/operations/{operation_id}/schema-change": {
+      "post": {
+        "tags": [
+          "proposals"
+        ],
+        "summary": "Flag Schema Change",
+        "description": "Flag that the schema needs to change on an operation already decided (#2131).\n\nRecords a reviewer claim (a person flags it here; agents use the MCP tool)\non the taxonomy (key decision:<decision id>#schema)\nand links it from the decision's annotations (schema_change), with the\nintended typing. The decision stands: the element stays applied or\nrejected under today's schema. Flagging again replaces the claim's text and\nthe link. A mistaken flag is closed by judging its claim \"not a defect\".\nTo flag while deciding, give schema_change in the apply or reject\nannotations instead.",
+        "operationId": "flag_schema_change_api_proposals__proposal_id__operations__operation_id__schema_change_post",
+        "parameters": [
+          {
+            "name": "proposal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Proposal Id"
+            }
+          },
+          {
+            "name": "operation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Operation Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SchemaChangeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoldDecisionResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Change proposal not found"
+          },
+          "409": {
+            "description": "The operation is not decided yet: apply or reject it first"
+          },
+          "422": {
+            "description": "The operation is not in the proposal, or the request is invalid"
+          }
+        }
+      }
+    },
     "/api/proposals/{proposal_id}/reversal": {
       "post": {
         "tags": [
@@ -17233,7 +17294,7 @@
               }
             ],
             "title": "Annotations",
-            "description": "What the reviewer noted for gold: {tier?, also_defensible?: [class id]}; null when nothing was noted"
+            "description": "What the reviewer noted for gold: {tier?, also_defensible?: [class id], schema_change?: {claim_id, claim_key, text, intended_class?} (the reviewer claim that the schema needs to change, #2131)}; null when nothing was noted"
           },
           "comparison": {
             "anyOf": [
@@ -25043,6 +25104,17 @@
             ],
             "title": "Also Defensible",
             "description": "Classes of the taxonomy that would also be right for it, by id"
+          },
+          "schema_change": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SchemaChangeRequest"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The schema needs to change for it (#2131): recorded as a reviewer claim linked from the decision; the element is still applied or rejected as decided"
           }
         },
         "additionalProperties": false,
@@ -25833,6 +25905,55 @@
         ],
         "title": "SchemaAttributeCandidate",
         "description": "Candidate attribute from schema extraction: a measurement or other value\ndescribing the instances of a class (an existing class or a class candidate)."
+      },
+      "SchemaChangeRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Text",
+            "description": "What needs to change, in the reviewer's words"
+          },
+          "affected_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Affected Ids",
+            "description": "The classes, predicates or attributes it names, by id or identifier (\"<class identifier>.<attribute identifier>\" for an attribute); one that matches nothing in the taxonomy is kept as unresolved"
+          },
+          "proposed_change": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposed Change",
+            "description": "The change it suggests, if it suggests one"
+          },
+          "intended_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intended Class",
+            "description": "How the element would be typed once the change lands: a class by name, which may not exist yet"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "SchemaChangeRequest",
+        "description": "A reviewer's finding that the schema needs to change for an element (#2131).\n\nThe element is still decided under today's schema; this is recorded as a\nreviewer claim on the taxonomy, linked from the decision."
       },
       "SchemaClassCandidate": {
         "properties": {

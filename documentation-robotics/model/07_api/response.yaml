@@ -1470,7 +1470,7 @@ api.response.gold-decision-response:
   type: response
   layer_id: api
   name: GoldDecisionResponse
-  description: One reviewer or policy decision on a proposal operation (gold), returned in a paged list and the JSONL export; carries the origin (pipeline, version, model) of the proposal it decides.
+  description: One reviewer or policy decision on a proposal operation (gold), returned in a paged list and the JSONL export; carries the origin (pipeline, version, model) of the proposal it decides, and its annotations, with schema_change {claim_id, claim_key, text, intended_class} when the review flagged one (#2131).
   attributes:
     description: One reviewer or policy decision on a proposal operation (gold)
   source_reference:

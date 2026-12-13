@@ -1,0 +1,15 @@
+id: changeset-1797177528256-zkj854ug1
+name: schema-change-claim-source
+description: |-
+  A schema-change claim's note source follows who flagged it (#2131, claims rule of 2026-12-05): a person's flag or decision makes a reviewer claim, an agent's (the MCP tool, or a decision decided_by an agent source) an agent claim with note_agent naming the agent.
+
+  **In scope:** `application.applicationfunction.schema-change-flag`, `application.applicationcomponent.proposal-chat-tools`, `application.applicationservice.proposal-service`, `motivation.requirement.a-review-can-conclude-the-schema-needs-to-change`, `product.feature.schema-change-as-a-review-outcome`, `data-model.objectschema.proposal-decision-entity`, and the two test sketches.
+
+  **Done when:** the descriptions say whose claim it is, and tests cover a person's and an agent's flag.
+created: 2026-12-13T15:58:48.283Z
+modified: 2026-12-13T15:59:13.579Z
+status: committed
+baseSnapshot: v2:sha256:63b648e4923d23060825aa36e29861fa5c4bc88babc4444a8b4b0e0a709cc21a
+origin:
+  kind: plan
+purpose: plan

@@ -211,7 +211,7 @@ application.applicationprocess.notes-to-claims-pipeline:
   type: applicationprocess
   layer_id: application
   name: Notes To Claims Pipeline
-  description: 'Splits notes into claims against the taxonomy and stores them. Entity names resolve through claim ref resolution; category hints come from the run''s configuration, whose default is the neutral category set. Scope proposal_id reads a proposal''s op:<operation id> notes, decision:<decision id> reasons and (#2024) its advocates'' oppose and concern opinions as opinion:<opinion id> notes (support and no view are skipped; stale ones stay, so amending an operation leaves its claims in place): source agent, naming "<advocate name> v<persona version>"; the note text the rationale, its subject the operation''s target (the taxonomy for an opinion on the whole proposal); the splitter is shown the entities cited and the operation''s target, and the suggested change, and a claim it names no entity for is about the cited ones. A client''s note (scope notes) may be an agent''s too, with the agent named. Each note is stored once (#2028). A re-split supersedes the claims it no longer produces instead of deleting them (#2028).'
+  description: 'Splits notes into claims against the taxonomy and stores them. Entity names resolve through claim ref resolution; category hints come from the run''s configuration, whose default is the neutral category set. Scope proposal_id reads a proposal''s op:<operation id> notes, decision:<decision id> reasons and (#2024) its advocates'' oppose and concern opinions as opinion:<opinion id> notes (support and no view are skipped; stale ones stay, so amending an operation leaves its claims in place): source agent, naming "<advocate name> v<persona version>"; the note text the rationale, its subject the operation''s target (the taxonomy for an opinion on the whole proposal); the splitter is shown the entities cited and the operation''s target, and the suggested change, and a claim it names no entity for is about the cited ones. A client''s note (scope notes) may be an agent''s too, with the agent named. Each note is stored once (#2028). A re-split supersedes the claims it no longer produces instead of deleting them (#2028). A decision''s schema-change claim (key decision:<id>#schema, #2131) is not split from the reason and a re-split of the reason leaves it alone.'
   source_reference:
     provenance: extracted
     locations:
@@ -309,4 +309,36 @@ application.applicationprocess.litmus-drafting-pipeline:
   metadata:
     created_at: 2026-12-05T01:11:35.083Z
     updated_at: 2026-12-05T01:11:35.083Z
+    version: 1
+application.applicationprocess.benchmark-gold-write-back:
+  id: b689fa98-c3b2-452d-9000-7b08be5836bb
+  path: application.applicationprocess.benchmark-gold-write-back
+  spec_node_id: application.applicationprocess
+  type: applicationprocess
+  layer_id: application
+  name: Benchmark Gold Write-Back
+  description: "scripts/extraction_benchmark.py write-gold: reads a gold-check proposal's decisions and rewrites the document's gold.json (rewrite_gold), then validates it (validate_gold in tests/integration/pipelines/_harness/benchmark.py) and restores the file if it is invalid; score compares a proposal's predictions with the gold. #2131: a decision with annotations.schema_change writes schema_change {claim_key, text, intended_class} on its gold item, and score reports schema-dependent items as their own count."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/extraction_benchmark.py
+        symbol: cmd_write_gold
+  accepted_gaps:
+    - direction: outgoing
+      predicate: realizes
+      other_spec_node_id: application.applicationservice
+      reason: A developer script (scripts/extraction_benchmark.py) run from the command line against the REST API; it offers no service of its own.
+      decided_by: agent
+      decided_at: 2026-12-13T15:23:24.816Z
+      changeset: changeset-1797175284212-ywm1n66d1
+    - direction: incoming
+      predicate: serves
+      other_spec_node_id: application.applicationservice
+      reason: The script calls the running server over HTTP (proposals and gold endpoints), not an in-process application service.
+      decided_by: agent
+      decided_at: 2026-12-13T15:23:27.085Z
+      changeset: changeset-1797175284212-ywm1n66d1
+  metadata:
+    created_at: 2026-12-13T15:23:01.570Z
+    updated_at: 2026-12-13T15:23:01.570Z
     version: 1

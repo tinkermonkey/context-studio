@@ -190,6 +190,34 @@ export function annotationOf(
   };
 }
 
+/**
+ * A decision's link to the review's finding that the schema needs to change
+ * (#2131): the reviewer claim it is, what needs to change, and how the element
+ * would be typed once it has.
+ */
+export interface SchemaChangeLink {
+  claim_id: string;
+  claim_key: string;
+  text: string;
+  intended_class?: string;
+}
+
+/** The schema change a decision's annotations link, when they link one. */
+export function schemaChangeOf(
+  annotations: Record<string, unknown> | null | undefined,
+): SchemaChangeLink | undefined {
+  const link = asRecord(annotations?.schema_change);
+  if (!link || typeof link.claim_id !== "string" || typeof link.text !== "string") {
+    return undefined;
+  }
+  return {
+    claim_id: link.claim_id,
+    claim_key: typeof link.claim_key === "string" ? link.claim_key : "",
+    text: link.text,
+    ...(typeof link.intended_class === "string" ? { intended_class: link.intended_class } : {}),
+  };
+}
+
 // ==================== The Gold page ====================
 
 export type GoldStatus = "model-made" | "checked";

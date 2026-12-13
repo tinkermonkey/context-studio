@@ -1,0 +1,14 @@
+id: changeset-1797176822003-wztodmimg
+name: schema-change-review-outcome-as-built
+description: "As-built record of #2131 (a review can conclude the schema needs to change), extracted from the code since origin/main to verify the plan `schema-change-review-outcome`. A verification record, never landed."
+created: 2026-12-13T15:47:02.017Z
+modified: 2026-12-13T15:52:26.705Z
+status: recorded
+baseSnapshot: v2:sha256:af74d6fec84dd3b99a2623a6419e42085bf5cf37d5b10b00746604bdcbab620e
+origin:
+  kind: plan
+purpose: verification
+verifies: changeset-1797175284212-ywm1n66d1
+scope:
+  since: origin/main
+  codeCommit: 279b225c37631316a19d35edc46bb9140aebb4f0
