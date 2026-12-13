@@ -810,12 +810,21 @@ body.dark-canvas .gt-chip.irrelevant {
 .graph-node-inspector__actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
   padding: 10px 14px;
   border-bottom: 1px solid rgb(var(--canvas-border));
 }
+.graph-node-inspector__summary {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
 .graph-node-inspector__count {
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 11px;
   color: rgb(var(--canvas-fg-3));
