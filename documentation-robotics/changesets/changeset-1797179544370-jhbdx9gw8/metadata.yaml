@@ -1,0 +1,13 @@
+id: changeset-1797179544370-jhbdx9gw8
+name: asbuilt-2137-split-after-decision
+description: "As-built record of #2137 (split an element after it has been decided), verifying the 2137-split-after-decision plan."
+created: 2026-12-13T16:32:24.382Z
+status: staged
+baseSnapshot: v2:sha256:dd661b8c58819a4be1a930a8c5c229329904da4e1ccfea6a97db9d257eeb48cb
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797178881543-2dfm302ly
+scope:
+  since: origin/main
+  codeCommit: 4187b5be7ebeecbafacae458701d50b2bba19c5d
