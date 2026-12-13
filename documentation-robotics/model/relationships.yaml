@@ -16863,6 +16863,12 @@
   targetLayer: ux
   category: structural
 - source: testing.testcasesketch.dashboard-empty-state-keeps-the-welcome-without-an-offer-when-no-dataset-is-for-users
+  target: ux.actioncomponent.all-demo-datasets-button
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.dashboard-empty-state-keeps-the-welcome-without-an-offer-when-no-dataset-is-for-users
   target: ux.librarycomponent.demo-dataset-list
   predicate: tests
   layer: testing
@@ -16882,6 +16888,12 @@
   category: structural
 - source: testing.testcasesketch.dashboard-empty-state-loads-the-offered-dataset-from-the-empty-state
   target: ux.subview.dashboard-empty-state
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.dashboard-empty-state-offers-the-demo-datasets-for-users-not-the-developer-ones-1939
+  target: ux.actioncomponent.all-demo-datasets-button
   predicate: tests
   layer: testing
   targetLayer: ux
@@ -18481,6 +18493,17 @@
   layer: ux
   targetLayer: api
   category: structural
+- source: ux.actioncomponent.all-demo-datasets-button
+  target: ux.view.demo-dataset-picker
+  predicate: navigates-to
+  layer: ux
+  category: structural
+- source: ux.actioncomponent.all-demo-datasets-button
+  target: motivation.requirement.first-run-offers-user-demo-datasets
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
 - source: ux.actioncomponent.bulk-select
   target: ux.dataconfig.use-apply-change-proposal
   predicate: binds-to
@@ -19947,6 +19970,11 @@
   layer: ux
   category: structural
 - source: ux.subview.dashboard-empty-state
+  target: ux.actioncomponent.all-demo-datasets-button
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.subview.dashboard-empty-state
   target: ux.librarycomponent.demo-dataset-list
   predicate: composes
   layer: ux
@@ -20037,17 +20065,7 @@
   layer: ux
   category: structural
 - source: ux.subview.hierarchy-tree
-  target: ux.dataconfig.use-demo-datasets
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.hierarchy-tree
   target: ux.dataconfig.use-individuals
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.hierarchy-tree
-  target: ux.dataconfig.use-load-demo-dataset
   predicate: binds-to
   layer: ux
   category: structural
