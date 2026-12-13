@@ -46,7 +46,12 @@
      "start": 444,
      "end": 546
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:40:28.876000Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "faster-development",
@@ -63,7 +68,12 @@
      "start": 2212,
      "end": 2307
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:40:40.180450Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "fewer-hidden-issues",
@@ -77,7 +87,12 @@
      "start": 2578,
      "end": 2633
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:40:42.042444Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "code-readability",
@@ -94,7 +109,12 @@
      "start": 2639,
      "end": 2700
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:40:45.149900Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "general-solutions",
@@ -111,7 +131,12 @@
      "start": 2785,
      "end": 2912
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:40:50.329467Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "flexibility",
@@ -125,7 +150,12 @@
      "start": 19734,
      "end": 19765
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:40:53.055538Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "hidden-issues-in-new-code",
@@ -147,7 +177,12 @@
      "start": 2426,
      "end": 2577
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:41:17.430154Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "design-techniques-hard-to-generalize",
@@ -164,7 +199,12 @@
      "start": 2703,
      "end": 2784
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:41:30.266718Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "mutable-state-functional-languages",
@@ -178,7 +218,12 @@
      "start": 734,
      "end": 821
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:41:44.192357Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "oo-patterns-non-oo-languages",
@@ -192,7 +237,12 @@
      "start": 958,
      "end": 1045
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:41:47.104010Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "missing-language-feature",
@@ -214,7 +264,12 @@
      "start": 822,
      "end": 952
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:41:59.655401Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "inappropriate-use-complexity",
@@ -231,7 +286,12 @@
      "start": 19226,
      "end": 19294
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:42:09.915712Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "programmed-anew",
@@ -250,7 +310,12 @@
      "start": 19387,
      "end": 19473
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:42:13.854940Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "indirection-cost",
@@ -270,7 +335,12 @@
      "start": 19767,
      "end": 19905
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:42:18.145992Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "no-standard-format",
@@ -287,7 +357,12 @@
      "start": 16687,
      "end": 16755
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:42:27.789409Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "pattern-documentation",
@@ -308,7 +383,12 @@
      "start": 16503,
      "end": 16686
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:42:56.063129Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "design-patterns-documentation-format",
@@ -336,7 +416,12 @@
      "start": 17185,
      "end": 17220
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:43:00.513045Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "key": "software-design-pattern",
@@ -359,184 +444,50 @@
      "start": 27,
      "end": 129
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:44:16.171275Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
-   "key": "design-motif",
-   "title": "Design motif",
+   "key": "a-design-pattern-is-not-a-rigid-structure-to-be-copied-directly-into-source-code",
+   "title": "A design pattern is not a rigid structure to be copied directly into source code.",
    "class": "motivation.meaning",
-   "tier": "core",
-   "description": "The set of program constituents and their relationships that a pattern describes and a developer adapts to a codebase.",
-   "aliases": [
-    "Prototypical micro-architecture",
-    "Motif"
-   ],
+   "tier": "supporting",
+   "description": "",
    "evidence": [
     {
-     "quote": "A pattern describes a *design motif*, also known as a *prototypical micro-architecture*, as a set of program constituents (e.g., classes, methods...) and their relationships.",
-     "start": 3514,
-     "end": 3688
+     "quote": "A design pattern is not a rigid structure to be copied directly into source code.",
+     "start": 130,
+     "end": 211
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:44:30.489932Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
-   "key": "object-oriented-design-pattern",
-   "title": "Object-oriented design pattern",
+   "key": "it-is-a-description-of-and-a-template-for-solving-a-particular-type-of-problem-that-can-be-used-in-many-different-contexts",
+   "title": "it is a description of and a template for solving a particular type of problem that can be used in many different contexts",
    "class": "motivation.meaning",
    "tier": "core",
-   "description": "A design pattern that shows relationships and interactions between classes or objects without fixing the final application classes or objects.",
-   "aliases": [
-    "Object-oriented design patterns",
-    "Object-oriented patterns"
-   ],
+   "description": "",
    "evidence": [
     {
-     "quote": "Object-oriented design patterns typically show relationships and interactions between classes or objects, without specifying the final application classes or objects that are involved.",
-     "start": 549,
-     "end": 733
+     "quote": "it is a description of and a template for solving a particular type of problem that can be used in many different contexts",
+     "start": 220,
+     "end": 342
     }
-   ]
-  },
-  {
-   "key": "creational-pattern",
-   "title": "Creational pattern",
-   "class": "motivation.meaning",
-   "tier": "core",
-   "description": "A kind of design pattern that creates objects.",
-   "aliases": [
-    "Creational patterns"
    ],
-   "evidence": [
-    {
-     "quote": "A creational pattern creates objects.",
-     "start": 4976,
-     "end": 5013
-    }
-   ]
-  },
-  {
-   "key": "structural-pattern",
-   "title": "Structural pattern",
-   "class": "motivation.meaning",
-   "tier": "core",
-   "description": "A kind of design pattern that organizes classes and objects into larger structures providing new functionality.",
-   "aliases": [
-    "Structural patterns"
-   ],
-   "evidence": [
-    {
-     "quote": "A structural pattern organizes classes and objects to form larger structures that provide new functionality.",
-     "start": 6974,
-     "end": 7082
-    }
-   ]
-  },
-  {
-   "key": "behavioral-pattern",
-   "title": "Behavioral pattern",
-   "class": "motivation.meaning",
-   "tier": "core",
-   "description": "A kind of design pattern that describes collaboration between objects.",
-   "aliases": [
-    "Behavioral patterns"
-   ],
-   "evidence": [
-    {
-     "quote": "A behavioral pattern describes collaboration between objects.",
-     "start": 9236,
-     "end": 9297
-    }
-   ]
-  },
-  {
-   "key": "concurrency-pattern",
-   "title": "Concurrency pattern",
-   "class": "motivation.meaning",
-   "tier": "core",
-   "description": "A kind of design pattern that supports concurrent processing.",
-   "aliases": [
-    "Concurrency patterns"
-   ],
-   "evidence": [
-    {
-     "quote": "A concurrency pattern supports concurrent processing.",
-     "start": 12531,
-     "end": 12584
-    }
-   ]
-  },
-  {
-   "key": "componentization",
-   "title": "Componentization",
-   "class": "motivation.meaning",
-   "tier": "core",
-   "description": "Using generic programming to turn patterns into reusable components, so a pattern need not be programmed anew in each application.",
-   "acceptable_classes": [
-    "motivation.principle"
-   ],
-   "evidence": [
-    {
-     "quote": "researchers have worked to use generic programming facilities to turn patterns into components, in a process called *componentization*.",
-     "start": 19475,
-     "end": 19610
-    }
-   ]
-  },
-  {
-   "key": "architecture-pattern",
-   "title": "Software architecture pattern",
-   "class": "motivation.meaning",
-   "tier": "core",
-   "description": "A related concept: a reusable, proven solution to a recurring system-level problem, at a higher level of abstraction than design patterns.",
-   "aliases": [
-    "Architectural pattern",
-    "Architectural patterns",
-    "Software architecture patterns"
-   ],
-   "evidence": [
-    {
-     "quote": "A reusable, proven solution to a recurring problem at the system level, addressing concerns related to the overall structure, component interactions, and quality attributes of the system.",
-     "start": 20047,
-     "end": 20234
-    }
-   ]
-  },
-  {
-   "key": "architecture-style",
-   "title": "Software architecture style",
-   "class": "motivation.meaning",
-   "tier": "core",
-   "description": "A related concept: the most coarse-grained structural organization of a system, saying how components are organized, how they interact and what constrains them.",
-   "aliases": [
-    "Architecture style",
-    "Architecture styles",
-    "Architectural styles"
-   ],
-   "evidence": [
-    {
-     "quote": "A high-level, structural organization that defines the overall system organization, specifying how components are organized, how they interact, and the constraints on those interactions.",
-     "start": 20593,
-     "end": 20779
-    }
-   ]
-  },
-  {
-   "key": "implementation-pattern",
-   "title": "Implementation pattern",
-   "class": "motivation.meaning",
-   "tier": "core",
-   "description": "A related concept: a programming idiom, often limited to one class, that introduces no abstraction and is usually specific to one language.",
-   "aliases": [
-    "Implementation patterns",
-    "Programming idiom"
-   ],
-   "evidence": [
-    {
-     "quote": "Iglberger (2022) defines an implementation pattern as a programming idiom which does not introduce an abstraction, and so which resides at the level of implementation details.",
-     "start": 21324,
-     "end": 21499
-    }
-   ]
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:45:06.743827Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   }
  ],
  "relationships": [
@@ -551,7 +502,12 @@
      "start": 2578,
      "end": 2633
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:49:09.409846Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "source": "general-solutions",
@@ -564,7 +520,12 @@
      "start": 2785,
      "end": 2912
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:49:25.208012Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "source": "design-patterns-documentation-format",
@@ -577,7 +538,12 @@
      "start": 17020,
      "end": 17184
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:50:00.146069Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "source": "software-design-pattern",
@@ -590,7 +556,12 @@
      "start": 2212,
      "end": 2307
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:50:06.215629Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "source": "software-design-pattern",
@@ -603,7 +574,12 @@
      "start": 2578,
      "end": 2633
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:50:07.807704Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "source": "software-design-pattern",
@@ -616,7 +592,12 @@
      "start": 2639,
      "end": 2700
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:50:13.289191Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "source": "software-design-pattern",
@@ -629,7 +610,12 @@
      "start": 2785,
      "end": 2912
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:50:14.770939Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   },
   {
    "source": "software-design-pattern",
@@ -642,20 +628,12 @@
      "start": 19734,
      "end": 19829
     }
-   ]
-  },
-  {
-   "source": "design-motif",
-   "predicate": "associated-with",
-   "target": "developer",
-   "tier": "supporting",
-   "evidence": [
-    {
-     "quote": "A developer adapts the motif to their codebase to solve the problem described by the pattern.",
-     "start": 3689,
-     "end": 3782
-    }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:50:17.166315Z",
+    "proposal": "7fab3f05-3645-458c-a7b6-c33b79a55aab"
+   }
   }
  ],
  "excluded": [
@@ -726,6 +704,46 @@
   {
    "label": "End users should create their own programs / Formalization of design patterns languished",
    "reason": "A cited argument about architecture and end-user programming, and a remark on the history of the idea; not statements about design patterns as the document defines them."
+  },
+  {
+   "label": "Design motif",
+   "reason": "This is a schema gap"
+  },
+  {
+   "label": "Object-oriented design pattern",
+   "reason": "This is a schema gap"
+  },
+  {
+   "label": "Creational pattern",
+   "reason": "This is a schema gap"
+  },
+  {
+   "label": "Structural pattern",
+   "reason": "This is a schema gap"
+  },
+  {
+   "label": "Behavioral pattern",
+   "reason": "This is a schema gap"
+  },
+  {
+   "label": "Concurrency pattern",
+   "reason": "This is a schema gap"
+  },
+  {
+   "label": "Componentization",
+   "reason": "This is a schema gap"
+  },
+  {
+   "label": "Software architecture pattern",
+   "reason": "This is a schema gap"
+  },
+  {
+   "label": "Software architecture style",
+   "reason": "This is a schema gap"
+  },
+  {
+   "label": "Implementation pattern",
+   "reason": "This is a schema gap"
   }
  ]
 }
