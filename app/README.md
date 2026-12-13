@@ -18,7 +18,7 @@ Start-up timings (`setup`, `server-spawned`, `ready-line`, `healthy`, `ui-loaded
 The shell runs what it finds in `payload/` (copied into the app bundle as `Contents/Resources/payload/`). `app/build_payload.sh` builds `app/payload/` (git-ignored except `.gitkeep`; Apple silicon macOS, needs network and `ux/node_modules`):
 
 ```text
-payload/python/bin/python3        relocatable CPython (python-build-standalone, pinned and checked by digest) with the packages of local-server/requirements-runtime.txt
+payload/python/bin/python3        relocatable CPython (python-build-standalone, pinned and checked by digest) with the packages of local-server/requirements-runtime.txt, each at the version in local-server/constraints.txt
 payload/server/desktop_entry.py   the server: local-server's code, migrations, pipeline configs and data files
 payload/ui/                       the same-origin UI build (npm run build:desktop in ux/)
 payload/model/                    the sentence-transformer model, loaded from disk and never downloaded
@@ -30,6 +30,12 @@ The shell starts the server with
 payload/python/bin/python3 -I -B payload/server/desktop_entry.py \
   --data-dir D --log-dir L --ui-dir payload/ui --model-dir payload/model --exit-on-stdin-eof
 ```
+
+### The pinned packages
+
+`local-server/constraints.txt` pins every package, direct and transitive, to one version: the versions CI runs the tests on and the ones the payload ships. `build_payload.sh` and both CI installs pass it to pip with `-c`, so a package that is newer on build day does not get into the app. It is resolved for Python 3.14 across platforms (uv's `--universal`), so the one file serves this macOS arm64 build and the Linux CI runners: packages only Linux needs (CUDA wheels for PyTorch) carry an environment marker and are skipped here.
+
+To move to newer releases, run `local-server/scripts/refresh_constraints.sh` (`--keep` re-pins only what a requirements file changed), run the unit tests, rebuild the payload and run `app/check_payload.py`, then commit the file. A unit test (`tests/unit/test_requirements_runtime.py`) fails when a requirement is not pinned in it.
 
 `python3 app/check_payload.py` runs a built payload the way the shell does and checks the ready line, `runtime.json`, the served UI, health, the offline embedding model and a clean stop.
 

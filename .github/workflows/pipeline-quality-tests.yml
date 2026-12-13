@@ -25,14 +25,17 @@ jobs:
       with:
         python-version: '3.14'
         cache: 'pip'
-        cache-dependency-path: 'local-server/requirements.txt'
+        cache-dependency-path: |
+          local-server/requirements.txt
+          local-server/requirements-dev.txt
+          local-server/constraints.txt
 
     - name: Install dependencies
       working-directory: local-server
       run: |
         python -m pip install --upgrade pip
-        pip install -r requirements.txt
-        pip install -r requirements-dev.txt
+        pip install -c constraints.txt -r requirements.txt
+        pip install -c constraints.txt -r requirements-dev.txt
 
     - name: Pre-cache embedding model
       working-directory: local-server

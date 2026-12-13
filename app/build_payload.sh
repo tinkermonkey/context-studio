@@ -50,9 +50,10 @@ tar -xzf "$CACHE/$PBS_ARCHIVE" -C "$PAYLOAD"
 PY="$PAYLOAD/python/bin/python3"
 "$PY" -VV
 
-# 2. The runtime dependencies (local-server/requirements-runtime.txt).
+# 2. The runtime dependencies (local-server/requirements-runtime.txt), every package at the
+#    version in local-server/constraints.txt: the versions the tests run.
 "$PY" -m pip install --quiet --no-cache-dir --disable-pip-version-check --no-compile \
-  -r "$REPO/local-server/requirements-runtime.txt"
+  -c "$REPO/local-server/constraints.txt" -r "$REPO/local-server/requirements-runtime.txt"
 SITE="$("$PY" -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"
 PYLIB="$(dirname "$SITE")"
 
