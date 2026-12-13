@@ -182,12 +182,20 @@ class OnnxEmbedding:
     def _model_dir(self) -> Path:
         """The folder holding the model's files: model_path, else the hub's cached copy."""
         if self.model_path:
-            return Path(self.model_path)
-        return Path(
-            snapshot_download(
-                f"sentence-transformers/{self.model_name}", allow_patterns=MODEL_FILES
+            model_dir = Path(self.model_path)
+        else:
+            model_dir = Path(
+                snapshot_download(
+                    f"sentence-transformers/{self.model_name}", allow_patterns=MODEL_FILES
+                )
             )
-        )
+        if not (model_dir / ONNX_FILE).is_file():
+            # e.g. a cache a sentence-transformers install left, which has no ONNX export
+            raise RuntimeError(
+                f"{model_dir / ONNX_FILE} is missing: fetch the model's ONNX export once with "
+                "network access"
+            )
+        return model_dir
 
     def _encode(self, model: _LoadedModel, texts: list[str]) -> np.ndarray:
         """
@@ -268,9 +276,9 @@ class OnnxEmbedding:
             span.set_attribute("embedding.text_count", len(texts))
 
             try:
-                model = self._ensure_model_loaded()
                 if not texts:
                     return []
+                model = self._ensure_model_loaded()
                 return [vector.tolist() for vector in self._encode(model, texts)]
             except Exception as e:
                 span.set_status(Status(StatusCode.ERROR))

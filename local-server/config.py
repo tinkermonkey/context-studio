@@ -541,6 +541,13 @@ class EmbeddingConfig(BaseModel):
             "similarity, for tests and the E2E back end"
         ),
     )
+
+    @field_validator("provider", mode="before")
+    @classmethod
+    def _read_the_name_before_onnx(cls, value: Any) -> Any:
+        """A config.json saved before the model ran on ONNX says 'sentence_transformer'."""
+        return "onnx" if value == "sentence_transformer" else value
+
     model_path: Optional[str] = Field(
         default=None,
         description=(

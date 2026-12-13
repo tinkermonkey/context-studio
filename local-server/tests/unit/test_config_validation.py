@@ -420,6 +420,10 @@ class TestEmbeddingConfig:
         settings = Settings.model_validate({"embedding": {"provider": "fake"}})
         assert settings.embedding.provider == EmbeddingProvider.FAKE
 
+    def test_reads_the_name_a_saved_config_used_before_onnx(self) -> None:
+        settings = Settings.model_validate({"embedding": {"provider": "sentence_transformer"}})
+        assert settings.embedding.provider == EmbeddingProvider.ONNX
+
     def test_rejects_unknown_provider(self) -> None:
         with pytest.raises(ValidationError):
             Settings.model_validate({"embedding": {"provider": "word2vec"}})

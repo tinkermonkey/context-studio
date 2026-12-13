@@ -198,7 +198,7 @@ test_baseline_predicate_management
 
 **What these prove:** The existing system works end-to-end through the HTTP API with real database, real embeddings, and real event processing. This is the regression gate for every subsequent phase.
 
-**External services used:** Embedding model only (local SentenceTransformer). No LLM or reference APIs needed.
+**External services used:** Embedding model only (local ONNX model). No LLM or reference APIs needed.
 
 ---
 

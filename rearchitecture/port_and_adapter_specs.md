@@ -842,7 +842,7 @@ async def lifespan(app: FastAPI):
     pipeline_repo = SQLitePipelineRepository(config.operations_db_path)
 
     # Embedding
-    embedding_svc = SentenceTransformerEmbedding(model_name="all-MiniLM-L12-v2")
+    embedding_svc = OnnxEmbedding(model_name="all-MiniLM-L12-v2")
 
     # LLM
     openai = OpenAIProvider(config.llm.openai_api_key)

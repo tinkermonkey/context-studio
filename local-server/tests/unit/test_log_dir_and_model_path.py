@@ -45,24 +45,39 @@ class TestModelPath:
         assert EmbeddingConfig().model_path is None
 
     def test_a_model_path_is_loaded_from_disk_instead_of_by_name(
-        self, monkeypatch: pytest.MonkeyPatch
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
     ) -> None:
         download = MagicMock()
         monkeypatch.setattr(onnx_embedding, "snapshot_download", download)
+        (tmp_path / "onnx").mkdir()
+        (tmp_path / onnx_embedding.ONNX_FILE).write_bytes(b"")
 
-        service = OnnxEmbedding(model_path="/bundle/models/all-MiniLM-L12-v2")
+        service = OnnxEmbedding(model_path=str(tmp_path))
 
-        assert service._model_dir() == Path("/bundle/models/all-MiniLM-L12-v2")
+        assert service._model_dir() == tmp_path
         assert service.model_name == "all-MiniLM-L12-v2"
         download.assert_not_called()
 
     def test_with_no_model_path_the_model_files_come_from_the_hub_by_name(
-        self, monkeypatch: pytest.MonkeyPatch
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
     ) -> None:
-        download = MagicMock(return_value="/hub/cache/all-MiniLM-L12-v2")
+        (tmp_path / "onnx").mkdir()
+        (tmp_path / onnx_embedding.ONNX_FILE).write_bytes(b"")
+        download = MagicMock(return_value=str(tmp_path))
         monkeypatch.setattr(onnx_embedding, "snapshot_download", download)
 
-        assert OnnxEmbedding()._model_dir() == Path("/hub/cache/all-MiniLM-L12-v2")
+        assert OnnxEmbedding()._model_dir() == tmp_path
         download.assert_called_once_with(
             "sentence-transformers/all-MiniLM-L12-v2", allow_patterns=onnx_embedding.MODEL_FILES
         )
+
+    def test_a_folder_without_the_onnx_export_says_how_to_fetch_it(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
+        # What a sentence-transformers install left in the hub cache: the model, no ONNX file
+        monkeypatch.setattr(
+            onnx_embedding, "snapshot_download", MagicMock(return_value=str(tmp_path))
+        )
+
+        with pytest.raises(RuntimeError, match="fetch the model's ONNX export"):
+            OnnxEmbedding()._model_dir()
