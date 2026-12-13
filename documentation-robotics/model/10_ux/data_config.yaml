@@ -3381,3 +3381,23 @@ ux.dataconfig.use-flag-schema-change:
     created_at: 2026-12-13T15:22:15.066Z
     updated_at: 2026-12-13T15:22:15.066Z
     version: 1
+ux.dataconfig.use-schema-graph-view:
+  id: b8d1ddf5-16d0-4bbb-bdd9-071105e7ac60
+  path: ux.dataconfig.use-schema-graph-view
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useSchemaGraphView
+  description: GET /api/graph/schema-view.
+  attributes:
+    source: api
+    target: api.operation.get-schema-graph-view
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/graph/index.ts
+        symbol: useSchemaGraphView
+  metadata:
+    created_at: 2026-12-13T19:17:43.323Z
+    updated_at: 2026-12-13T19:17:43.323Z
+    version: 1

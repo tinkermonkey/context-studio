@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797190410177-p23zhp4jj",
+  "changesetName": "1319-schema-graph-view-as-built",
+  "gitHead": "cfa5727280d246c708a7fe05a2e2b7bc1f0d50b7",
+  "since": "4fdb47d5",
+  "layers": null,
+  "writtenAt": "2026-12-13T19:47:31.947Z",
+  "staged": [
+    {
+      "id": "api.operation.get-schema-graph-view",
+      "file": "local-server/adapters/web/graph_routes.py",
+      "symbol": "get_schema_graph_view",
+      "name": "Get Schema Graph View",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.dataconfig.use-schema-graph-view",
+      "file": "ux/src/api/hooks/graph/index.ts",
+      "symbol": "useSchemaGraphView",
+      "name": "useSchemaGraphView",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.subview.class-open-properties",
+      "file": "ux/src/components/graph/ClassOpenProperties.tsx",
+      "symbol": "ClassOpenProperties",
+      "name": "ClassOpenProperties",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.subview.schema-graph-toolbar",
+      "file": "ux/src/components/graph/SchemaGraphToolbar.tsx",
+      "symbol": "SchemaGraphToolbar",
+      "name": "SchemaGraphToolbar",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.view.schema-graph-page",
+      "file": "ux/src/routes/app/graph/schema.tsx",
+      "symbol": "SchemaGraphPage",
+      "name": "Schema Graph Page",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "navigation.route.schema-graph-route",
+      "file": "ux/src/routes/app/graph/schema.tsx",
+      "symbol": "Route",
+      "name": "Schema Graph Route",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

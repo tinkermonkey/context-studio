@@ -1,0 +1,14 @@
+id: changeset-1797190410177-p23zhp4jj
+name: 1319-schema-graph-view-as-built
+description: "As-built verification record for #1319 (schema graph view), extracted from the branch's diff since 4fdb47d5."
+created: 2026-12-13T19:33:30.190Z
+modified: 2026-12-13T19:51:40.640Z
+status: recorded
+baseSnapshot: v2:sha256:6a21afb21947f9ca11ccbe0bd0948037576d275fe24a8fefb70fcc6efc88a2a8
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797189437934-roodlyaqt
+scope:
+  since: 4fdb47d5
+  codeCommit: e86681861323320dc2fa8481a737c8671597be41

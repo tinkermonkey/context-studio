@@ -2292,6 +2292,23 @@
   layer: api
   targetLayer: application
   category: structural
+- source: api.operation.get-schema-graph-view
+  target: api.responses.get-schema-graph-view-responses
+  predicate: composes
+  layer: api
+  category: structural
+- source: api.operation.get-schema-graph-view
+  target: product.feature.schema-graph-view
+  predicate: exposes
+  layer: api
+  targetLayer: product
+  category: structural
+- source: api.operation.get-schema-graph-view
+  target: application.applicationservice.graph-analysis-service
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
 - source: api.operation.get-schema-grounding-candidates
   target: api.responses.get-schema-grounding-candidates-responses
   predicate: composes
@@ -4524,6 +4541,11 @@
   category: structural
 - source: api.responses.get-schema-extraction-candidates-responses
   target: api.response.candidate-item
+  predicate: composes
+  layer: api
+  category: structural
+- source: api.responses.get-schema-graph-view-responses
+  target: api.response.graph-view-response
   predicate: composes
   layer: api
   category: structural
@@ -13241,6 +13263,11 @@
   layer: navigation
   targetLayer: ux
   category: structural
+- source: navigation.route.graph-route
+  target: navigation.route.schema-graph-route
+  predicate: navigates-to
+  layer: navigation
+  category: structural
 - source: navigation.route.grounding-workflows-route
   target: ux.view.grounding-workflows-view
   predicate: maps-to
@@ -13363,6 +13390,17 @@
   predicate: maps-to
   layer: navigation
   targetLayer: ux
+  category: structural
+- source: navigation.route.schema-graph-route
+  target: ux.view.schema-graph-view
+  predicate: maps-to
+  layer: navigation
+  targetLayer: ux
+  category: structural
+- source: navigation.route.schema-graph-route
+  target: navigation.route.graph-route
+  predicate: navigates-to
+  layer: navigation
   category: structural
 - source: navigation.route.settings-route
   target: ux.view.settings-view
@@ -14351,6 +14389,21 @@
   layer: product
   category: structural
 - source: product.feature.schema-change-as-a-review-outcome
+  target: product.persona.ontology-curator
+  predicate: serves
+  layer: product
+  category: structural
+- source: product.feature.schema-graph-view
+  target: product.softwarecapability.graph-exploration
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.schema-graph-view
+  target: product.milestone.n-0-2-0-desktop-app-ready-to-distribute
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: product.feature.schema-graph-view
   target: product.persona.ontology-curator
   predicate: serves
   layer: product
@@ -17855,6 +17908,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcoveragetarget.graph-analysis
+  target: ux.view.schema-graph-view
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcoveragetarget.interchange-integration-tests
   target: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
   predicate: composes
@@ -19411,6 +19470,12 @@
   layer: ux
   targetLayer: api
   category: structural
+- source: ux.dataconfig.use-schema-graph-view
+  target: api.response.graph-view-response
+  predicate: maps-to
+  layer: ux
+  targetLayer: api
+  category: structural
 - source: ux.dataconfig.use-scheme
   target: api.response.concept-scheme-response
   predicate: maps-to
@@ -19816,6 +19881,11 @@
   category: structural
 - source: ux.subview.claim-inspector
   target: ux.dataconfig.use-set-claim-verdict
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.subview.class-open-properties
+  target: ux.dataconfig.use-properties
   predicate: binds-to
   layer: ux
   category: structural
@@ -22629,6 +22699,37 @@
   category: structural
 - source: ux.view.run-wizard-view
   target: product.feature.pipeline-run-wizard
+  predicate: realizes
+  layer: ux
+  targetLayer: product
+  category: structural
+- source: ux.view.schema-graph-view
+  target: ux.dataconfig.use-schema-graph-view
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.view.schema-graph-view
+  target: ux.subview.class-open-properties
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.schema-graph-view
+  target: ux.subview.graph-canvas
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.schema-graph-view
+  target: ux.subview.graph-node-inspector
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.schema-graph-view
+  target: ux.subview.schema-graph-toolbar
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.schema-graph-view
+  target: product.feature.schema-graph-view
   predicate: realizes
   layer: ux
   targetLayer: product

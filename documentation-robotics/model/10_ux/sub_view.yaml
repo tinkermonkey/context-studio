@@ -119,7 +119,7 @@ ux.subview.graph-canvas:
   type: subview
   layer_id: ux
   name: Graph Canvas
-  description: Interactive ontology graph (Heimdall GraphCanvas) with layers and layouts. Organic, clustered and orthogonal are Heimdall layout engines; Layered is Heimdall's layer-lanes layout (one lane per layer in legend colors, links categorized cross-layer or within-layer, reach highlighting on the selected node).
+  description: Interactive ontology graph (Heimdall GraphCanvas) with layers and layouts, shared by the data graph and the schema graph. Layered mode is Heimdall's layer-lanes layout; the schema graph styles its property and subclass-of links by category.
   source_reference:
     provenance: manual
     locations:
@@ -193,7 +193,7 @@ ux.subview.graph-node-inspector:
   type: subview
   layer_id: ux
   name: Graph Node Inspector
-  description: "Inspector for the selected graph node: its metadata and relationships, a Focus neighborhood button, and an Open page link to the node's class or individual page."
+  description: "Inspector for the selected graph node: its metadata and relationships, an Open page link to the node's class or individual, and, where the page offers focus mode (the data graph), a Focus neighborhood button. Shared by the data graph and the schema graph."
   source_reference:
     provenance: extracted
     locations:
@@ -900,4 +900,42 @@ ux.subview.graph-layer-toolbar:
   metadata:
     created_at: 2026-12-13T17:45:18.512Z
     updated_at: 2026-12-13T17:45:18.512Z
+    version: 1
+ux.subview.schema-graph-toolbar:
+  id: f6f92924-f0b6-4d7e-be09-e78f83b93bdf
+  path: ux.subview.schema-graph-toolbar
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Schema Graph Toolbar
+  description: "Filter toolbar of the schema graph: searchable Taxonomy and Schemes selectors (Heimdall FilterDropdown), the layout, and the visible class and edge counts."
+  attributes:
+    title: Schema graph filters
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/graph/SchemaGraphToolbar.tsx
+        symbol: SchemaGraphToolbar
+  metadata:
+    created_at: 2026-12-13T19:17:35.802Z
+    updated_at: 2026-12-13T19:17:35.802Z
+    version: 1
+ux.subview.class-open-properties:
+  id: 6cfa42b2-cdf6-4ad7-924e-8d13c0ca922f
+  path: ux.subview.class-open-properties
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Class Open Properties
+  description: "In the schema graph's inspector: the property definitions the selected class is the domain of that have no range class, so the graph draws no edge for them."
+  attributes:
+    title: Properties with no range class
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/graph/ClassOpenProperties.tsx
+        symbol: ClassOpenProperties
+  metadata:
+    created_at: 2026-12-13T19:17:35.802Z
+    updated_at: 2026-12-13T19:17:35.802Z
     version: 1

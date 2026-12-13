@@ -263,8 +263,8 @@ ux.view.graph-view:
   spec_node_id: ux.view
   type: view
   layer_id: ux
-  name: Graph View
-  description: Graph view of the ontology (Heimdall GraphCanvas), with searchable Layers and Classes selectors in its filter toolbar.
+  name: Data Graph View
+  description: 'Data graph: the schema plus the chosen dataset''s individuals (Heimdall GraphCanvas), with searchable Layers and Classes selectors in its filter toolbar. Titled "Data graph"; the schema alone is the schema graph (ux.view.schema-graph-view).'
   attributes:
     type: page
     routable: true
@@ -1174,4 +1174,24 @@ ux.view.review-value-view:
   metadata:
     created_at: 2026-12-04T21:40:57.736Z
     updated_at: 2026-12-04T21:40:57.736Z
+    version: 1
+ux.view.schema-graph-view:
+  id: 3d4435f6-a5a0-4644-bce5-08a9f0370a71
+  path: ux.view.schema-graph-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Schema Graph View
+  description: "Schema graph: the chosen taxonomy's classes in concept-scheme lanes (Heimdall layer-lanes on the data graph's canvas), with property-definition and subclass-of edges, a taxonomy and scheme toolbar, and a node inspector."
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/routes/app/graph/schema.tsx
+        symbol: SchemaGraphPage
+  metadata:
+    created_at: 2026-12-13T19:17:35.802Z
+    updated_at: 2026-12-13T19:17:35.802Z
     version: 1
