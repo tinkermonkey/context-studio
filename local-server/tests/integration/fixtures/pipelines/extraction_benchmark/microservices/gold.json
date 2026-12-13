@@ -48,7 +48,12 @@
    ],
    "acceptable_classes": [
     "motivation.principle"
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:11:04.872232Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "microservice",
@@ -76,7 +81,12 @@
      "start": 8487,
      "end": 8601
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:11:59.819782Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "monolithic-application",
@@ -106,7 +116,12 @@
      "start": 10098,
      "end": 10163
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:12:01.937732Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "business-capability-services",
@@ -120,7 +135,12 @@
      "start": 685,
      "end": 808
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:12:36.918112Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "loose-coupling",
@@ -141,7 +161,12 @@
      "start": 810,
      "end": 913
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:12:37.737736Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "independent-deployability",
@@ -169,7 +194,12 @@
      "start": 15950,
      "end": 16022
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:12:39.434612Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "domain-driven-design",
@@ -191,7 +221,12 @@
      "start": 7124,
      "end": 7150
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:12:42.255071Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "decentralized-data-governance",
@@ -209,7 +244,12 @@
      "start": 1080,
      "end": 1119
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:12:46.218684Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "technology-heterogeneity",
@@ -231,7 +271,12 @@
      "start": 16542,
      "end": 16659
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:12:51.606301Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "share-nothing",
@@ -251,7 +296,12 @@
      "start": 15063,
      "end": 15124
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:13:00.450996Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "bounded-context-per-service",
@@ -268,7 +318,12 @@
      "start": 7418,
      "end": 7631
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:13:17.220063Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "per-service-characteristics",
@@ -282,7 +337,12 @@
      "start": 15751,
      "end": 15947
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:13:23.631766Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "stable-interfaces",
@@ -296,7 +356,12 @@
      "start": 16044,
      "end": 16151
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:13:25.421425Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "consumer-driven-contract-testing",
@@ -314,7 +379,12 @@
      "start": 16220,
      "end": 16351
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:14:09.254261Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "hateoas",
@@ -331,7 +401,12 @@
      "start": 12628,
      "end": 12683
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:14:23.203550Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "interface-documentation",
@@ -347,7 +422,12 @@
      "start": 12685,
      "end": 12744
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:14:39.477292Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "migrate-code-before-data",
@@ -361,7 +441,12 @@
      "start": 13067,
      "end": 13224
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:14:46.905184Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "push-data-to-reporting",
@@ -375,7 +460,12 @@
      "start": 14457,
      "end": 14625
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:14:54.624438Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "continuous-delivery-devops",
@@ -397,7 +487,12 @@
      "start": 1556,
      "end": 1711
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:14:58.600089Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "monitoring-fault-tolerance-need",
@@ -414,7 +509,12 @@
      "start": 2318,
      "end": 2379
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:15:05.271786Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "observability",
@@ -434,7 +534,12 @@
      "start": 16458,
      "end": 16522
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:15:09.634208Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "system-wide-resilience",
@@ -454,7 +559,12 @@
      "start": 2975,
      "end": 3080
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:15:12.268559Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "benefit-modularity",
@@ -472,7 +582,12 @@
      "start": 8247,
      "end": 8375
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:15:13.535081Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "benefit-scalability",
@@ -499,7 +614,12 @@
      "start": 1782,
      "end": 1837
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:15:15.533231Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "benefit-legacy-integration",
@@ -521,7 +641,12 @@
      "start": 8651,
      "end": 8803
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:15:27.932823Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "benefit-distributed-development",
@@ -539,7 +664,12 @@
      "start": 9073,
      "end": 9232
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:15:30.537770Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "benefit-cost-optimization",
@@ -560,7 +690,12 @@
      "start": 2128,
      "end": 2182
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:15:39.405446Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "added-complexity",
@@ -583,7 +718,12 @@
      "start": 11872,
      "end": 12067
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:16:24.267464Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "operational-complexity",
@@ -605,7 +745,12 @@
      "start": 2263,
      "end": 2295
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:16:27.579715Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "interface-points-complexity",
@@ -622,7 +767,12 @@
      "start": 12413,
      "end": 12587
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:16:32.485914Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "inter-service-call-cost",
@@ -640,7 +790,12 @@
      "start": 9578,
      "end": 9748
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:16:36.298473Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "information-barriers",
@@ -654,7 +809,12 @@
      "start": 9540,
      "end": 9577
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:16:41.211747Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "testing-deployment-complicated",
@@ -668,7 +828,12 @@
      "start": 9749,
      "end": 9793
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:16:44.536958Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "moving-responsibilities",
@@ -682,7 +847,12 @@
      "start": 9794,
      "end": 9855
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:16:48.218817Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "too-many-services",
@@ -696,7 +866,12 @@
      "start": 10165,
      "end": 10340
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:17:05.525377Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "no-two-phase-commit",
@@ -723,7 +898,12 @@
      "start": 10636,
      "end": 10788
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:17:16.051296Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "mixed-technology-support",
@@ -737,7 +917,12 @@
      "start": 10790,
      "end": 10909
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:17:25.852879Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "http-unsuitable",
@@ -751,7 +936,12 @@
      "start": 10988,
      "end": 11185
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:17:43.308227Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "functional-decomposition-weakness",
@@ -765,7 +955,12 @@
      "start": 11225,
      "end": 11387
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:17:47.236671Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "no-sound-definition",
@@ -787,7 +982,12 @@
    ],
    "aliases": [
     "No sound definition of a microservice"
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:18:02.871553Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "data-aggregation",
@@ -801,7 +1001,12 @@
      "start": 11554,
      "end": 11736
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:18:05.418036Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "fine-grained-tradeoff",
@@ -818,7 +1023,12 @@
      "start": 6209,
      "end": 6454
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:18:16.252027Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "coarse-grained-tradeoff",
@@ -835,12 +1045,17 @@
      "start": 6516,
      "end": 6744
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:18:19.866694Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "fallacies-of-distributed-computing",
    "title": "Fallacies of distributed computing",
-   "class": "motivation.assessment",
+   "class": "motivation.meaning",
    "tier": "core",
    "description": "A series of misconceptions that microservices are susceptible to and that can cause significant development and deployment issues.",
    "evidence": [
@@ -849,7 +1064,12 @@
      "start": 14856,
      "end": 15032
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:18:33.732890Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "code-sharing-challenge",
@@ -866,12 +1086,17 @@
      "start": 15134,
      "end": 15243
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:18:39.738986Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "data-driven-migration-antipattern",
    "title": "Data-driven migration antipattern",
-   "class": "motivation.assessment",
+   "class": "motivation.meaning",
    "tier": "core",
    "description": "Prioritizing data migration when moving from a monolith to microservices.",
    "evidence": [
@@ -880,12 +1105,17 @@
      "start": 12842,
      "end": 13037
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:18:52.163829Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "timeout-antipattern",
    "title": "Timeout antipattern",
-   "class": "motivation.assessment",
+   "class": "motivation.meaning",
    "tier": "core",
    "description": "The difficulty of setting timeouts in distributed systems: short ones fail legitimate requests, long ones give slow error responses.",
    "evidence": [
@@ -899,12 +1129,17 @@
      "start": 13596,
      "end": 13766
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:18:57.741921Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "reach-in-reporting-antipattern",
    "title": "Reach-in reporting antipattern",
-   "class": "motivation.assessment",
+   "class": "motivation.meaning",
    "tier": "core",
    "description": "A reporting service retrieving microservices' data either breaks their bounded contexts, makes the data less timely, or both.",
    "evidence": [
@@ -918,7 +1153,12 @@
      "start": 14127,
      "end": 14265
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:02.788171Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "integrator-factors",
@@ -932,7 +1172,12 @@
      "start": 5555,
      "end": 5657
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:06.631440Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "disintegrator-factors",
@@ -946,7 +1191,12 @@
      "start": 5665,
      "end": 5812
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:08.493299Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "granularity-by-business-drivers",
@@ -967,7 +1217,12 @@
      "start": 6825,
      "end": 7032
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:13.091591Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "architects",
@@ -987,7 +1242,12 @@
      "start": 5244,
      "end": 5316
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:21.235951Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "developers",
@@ -1008,7 +1268,12 @@
      "start": 5244,
      "end": 5316
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:23.287059Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "determining-granularity",
@@ -1027,7 +1292,12 @@
      "start": 5148,
      "end": 5317
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:29.999906Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "autonomous-teams",
@@ -1048,7 +1318,12 @@
      "start": 9131,
      "end": 9231
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:47.504213Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "cell-based-architecture",
@@ -1066,7 +1341,12 @@
    ],
    "acceptable_classes": [
     "motivation.principle"
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:19:16.557051Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "cell",
@@ -1091,7 +1371,12 @@
      "start": 2572,
      "end": 2701
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:12:13.078715Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "circuit-breaker",
@@ -1118,7 +1403,12 @@
      "start": 13767,
      "end": 13944
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:21:24.043460Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "reporting-service",
@@ -1132,7 +1422,12 @@
      "start": 14127,
      "end": 14166
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:21:33.553394Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "log-aggregation",
@@ -1150,7 +1445,12 @@
      "start": 16370,
      "end": 16457
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:21:38.826161Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "metrics-aggregation",
@@ -1168,7 +1468,12 @@
      "start": 16401,
      "end": 16420
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:21:41.068404Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "distributed-tracing",
@@ -1190,7 +1495,12 @@
      "start": 16432,
      "end": 16457
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:21:43.309343Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "swagger",
@@ -1204,7 +1514,12 @@
      "start": 12685,
      "end": 12744
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:21:48.832599Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "service-mesh",
@@ -1218,7 +1533,12 @@
      "start": 17191,
      "end": 17336
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:21:54.840544Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "sidecar-proxy",
@@ -1243,7 +1563,12 @@
      "start": 17504,
      "end": 17586
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:07.134571Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "container",
@@ -1263,7 +1588,12 @@
      "start": 17337,
      "end": 17393
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:19.852475Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "kubernetes",
@@ -1277,7 +1607,12 @@
      "start": 17429,
      "end": 17502
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:23.120935Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "docker-swarm",
@@ -1291,7 +1626,12 @@
      "start": 17429,
      "end": 17502
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:25.031146Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "dcos",
@@ -1305,7 +1645,12 @@
      "start": 17429,
      "end": 17502
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:26.992156Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "service-discovery",
@@ -1326,7 +1671,12 @@
      "start": 17591,
      "end": 17737
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:31.938620Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "load-balancing",
@@ -1343,7 +1693,12 @@
      "start": 17591,
      "end": 17737
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:33.961306Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "authn-authz",
@@ -1361,7 +1716,12 @@
      "start": 17591,
      "end": 17737
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:36.323893Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "key": "secure-communications",
@@ -1379,7 +1739,12 @@
      "start": 17591,
      "end": 17737
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:37.395486Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   }
  ],
  "relationships": [
@@ -1394,7 +1759,12 @@
      "start": 2703,
      "end": 2754
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:41.537489Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "service-mesh",
@@ -1407,7 +1777,12 @@
      "start": 17191,
      "end": 17284
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:22:49.189322Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "sidecar-proxy",
@@ -1420,7 +1795,12 @@
      "start": 17504,
      "end": 17586
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:23:00.241806Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "sidecar-proxy",
@@ -1433,7 +1813,12 @@
      "start": 17591,
      "end": 17737
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:23:06.648841Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "sidecar-proxy",
@@ -1446,7 +1831,12 @@
      "start": 17591,
      "end": 17737
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:23:08.439029Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "sidecar-proxy",
@@ -1459,7 +1849,12 @@
      "start": 17591,
      "end": 17737
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:23:12.022041Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "sidecar-proxy",
@@ -1472,7 +1867,12 @@
      "start": 17591,
      "end": 17737
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:23:12.886144Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "container",
@@ -1485,7 +1885,12 @@
      "start": 17337,
      "end": 17393
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:24:20.045634Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "container",
@@ -1498,7 +1903,12 @@
      "start": 17337,
      "end": 17393
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:24:27.668845Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "microservices-architecture",
@@ -1511,7 +1921,12 @@
      "start": 8158,
      "end": 8245
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:24:36.610012Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "microservices-architecture",
@@ -1524,7 +1939,12 @@
      "start": 8158,
      "end": 8245
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:24:39.447256Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "microservices-architecture",
@@ -1537,7 +1957,12 @@
      "start": 8158,
      "end": 8245
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:24:41.761872Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "microservices-architecture",
@@ -1550,7 +1975,12 @@
      "start": 8158,
      "end": 8245
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:24:43.027346Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "microservices-architecture",
@@ -1563,7 +1993,12 @@
      "start": 1457,
      "end": 1647
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:24:46.689677Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "cell-based-architecture",
@@ -1576,33 +2011,12 @@
      "start": 2975,
      "end": 3034
     }
-   ]
-  },
-  {
-   "source": "data-driven-migration-antipattern",
-   "predicate": "influence",
-   "target": "migrate-code-before-data",
-   "tier": "core",
-   "evidence": [
-    {
-     "quote": "To address this antipattern, an iterative approach can be helpful where application code is migrated first",
-     "start": 13038,
-     "end": 13144
-    }
-   ]
-  },
-  {
-   "source": "reach-in-reporting-antipattern",
-   "predicate": "influence",
-   "target": "push-data-to-reporting",
-   "tier": "core",
-   "evidence": [
-    {
-     "quote": "A possible alternative to this approach is for databases to asynchronously push the necessary data to the reporting service",
-     "start": 14457,
-     "end": 14580
-    }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:24:48.606646Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "hateoas",
@@ -1615,7 +2029,12 @@
      "start": 12752,
      "end": 12820
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:25:25.791351Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "stable-interfaces",
@@ -1628,7 +2047,12 @@
      "start": 15950,
      "end": 16090
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:25:34.646379Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "log-aggregation",
@@ -1641,7 +2065,12 @@
      "start": 16353,
      "end": 16523
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:04.466097Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "metrics-aggregation",
@@ -1654,7 +2083,12 @@
      "start": 16353,
      "end": 16523
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:08.025293Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "distributed-tracing",
@@ -1667,7 +2101,12 @@
      "start": 16353,
      "end": 16523
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:08.562898Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "microservices-architecture",
@@ -1680,7 +2119,12 @@
      "start": 985,
      "end": 1194
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:12.586432Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "microservices-architecture",
@@ -1693,7 +2137,12 @@
      "start": 985,
      "end": 1194
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:16.065396Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "microservices-architecture",
@@ -1706,7 +2155,12 @@
      "start": 985,
      "end": 1194
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:18.412085Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "microservices-architecture",
@@ -1719,7 +2173,12 @@
      "start": 685,
      "end": 808
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:21.527184Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "microservices-architecture",
@@ -1732,7 +2191,12 @@
      "start": 810,
      "end": 913
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:24.449110Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "microservices-architecture",
@@ -1745,7 +2209,12 @@
      "start": 810,
      "end": 913
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:26.148956Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "microservices-architecture",
@@ -1758,7 +2227,12 @@
      "start": 2012,
      "end": 2183
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:27.514180Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "interface-documentation",
@@ -1771,7 +2245,12 @@
      "start": 12752,
      "end": 12820
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:35.552713Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "swagger",
@@ -1784,7 +2263,12 @@
      "start": 12685,
      "end": 12744
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:36.785393Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "architects",
@@ -1797,7 +2281,12 @@
      "start": 5244,
      "end": 5316
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:37.994133Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   },
   {
    "source": "developers",
@@ -1810,7 +2299,48 @@
      "start": 5244,
      "end": 5316
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:26:38.868374Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "data-driven-migration-antipattern",
+   "predicate": "associated-with",
+   "target": "migrate-code-before-data",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "To address this antipattern, an iterative approach can be helpful where application code is migrated first",
+     "start": 13038,
+     "end": 13144
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:25:04.911617Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
+  },
+  {
+   "source": "reach-in-reporting-antipattern",
+   "predicate": "associated-with",
+   "target": "push-data-to-reporting",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "A possible alternative to this approach is for databases to asynchronously push the necessary data to the reporting service",
+     "start": 14457,
+     "end": 14580
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:25:10.512650Z",
+    "proposal": "93f0f4e4-5bc4-4452-bbf2-db95b9c43aa1"
+   }
   }
  ],
  "excluded": [
