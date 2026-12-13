@@ -13425,6 +13425,11 @@
   layer: product
   category: structural
 - source: product.milestone.advocates-review-proposals
+  target: product.milestone.n-0-2-0-desktop-app-ready-to-distribute
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.advocates-review-proposals
   target: product.milestone.notarized-public-release
   predicate: precedes
   layer: product
@@ -13527,7 +13532,17 @@
   layer: product
   category: structural
 - source: product.milestone.context-studio-holds-nothing-dr-specific
+  target: product.milestone.n-0-2-0-desktop-app-ready-to-distribute
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.context-studio-holds-nothing-dr-specific
   target: product.milestone.notarized-public-release
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.context-studios-own-tests-and-tooling-run-clean
+  target: product.milestone.n-0-2-0-desktop-app-ready-to-distribute
   predicate: precedes
   layer: product
   category: structural
@@ -13552,6 +13567,16 @@
   layer: product
   category: structural
 - source: product.milestone.mapping-fixes-are-guided-not-just-blocked
+  target: product.milestone.n-0-2-0-desktop-app-ready-to-distribute
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.mapping-fixes-are-guided-not-just-blocked
+  target: product.milestone.notarized-public-release
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.n-0-2-0-desktop-app-ready-to-distribute
   target: product.milestone.notarized-public-release
   predicate: precedes
   layer: product
@@ -14732,6 +14757,11 @@
   layer: technology
   category: structural
 - source: technology.artifact.desktop-runtime-payload
+  target: technology.artifact.dependency-constraints
+  predicate: depends-on
+  layer: technology
+  category: structural
+- source: technology.artifact.desktop-runtime-payload
   target: technology.artifact.runtime-requirements
   predicate: depends-on
   layer: technology
@@ -15296,6 +15326,11 @@
   layer: technology
   category: structural
 - source: technology.technologyprocess.build-desktop-payload
+  target: technology.artifact.dependency-constraints
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.build-desktop-payload
   target: technology.artifact.desktop-runtime-payload
   predicate: accesses
   layer: technology
@@ -15342,6 +15377,16 @@
   predicate: satisfies
   layer: technology
   targetLayer: motivation
+  category: structural
+- source: technology.technologyprocess.refresh-dependency-constraints
+  target: technology.artifact.dependency-constraints
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.refresh-dependency-constraints
+  target: technology.artifact.runtime-requirements
+  predicate: accesses
+  layer: technology
   category: structural
 - source: technology.technologyservice.desktop-application-runtime
   target: motivation.goal.packaged-desktop-application
