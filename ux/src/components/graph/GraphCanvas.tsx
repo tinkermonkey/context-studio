@@ -3,6 +3,7 @@ import {
   GraphCanvas,
   GraphEdgeShape,
   GraphNode,
+  type BuildLayeredIndexOptions,
   type GraphCanvasProps,
   type GraphNodeData,
   type GraphEdgeData,
@@ -10,12 +11,11 @@ import {
 import type { GraphViewEdge, GraphViewLayer, GraphViewNode } from "@/api/hooks/graph";
 import {
   HEIMDALL_LAYOUT,
+  LAYER_PALETTE_SIZE,
   isCrossLayer,
   layerColorKey,
   layerIndexById,
-  layeredLayout,
   type GraphLayoutMode,
-  type LayerHeader,
 } from "./graphLayers";
 import "@/design-system/graph.css";
 
@@ -33,6 +33,15 @@ interface GraphCanvasComponentProps {
 const KIND_BADGE: Record<GraphViewNode["node_type"], string> = {
   class: "C",
   individual: "I",
+};
+
+const CROSS_LAYER = "cross-layer";
+const WITHIN_LAYER = "within-layer";
+
+/** The layer-lanes layout colors links by category; these match the legend's line swatches. */
+const LINK_STYLES = {
+  [CROSS_LAYER]: { color: "rgb(var(--accent-primary))", dash: "" },
+  [WITHIN_LAYER]: { color: "rgb(var(--canvas-fg-3))", dash: "" },
 };
 
 /** Edge labels sit on the canvas; long predicates (e.g. "layer.type verb layer.type") would bury the nodes. */
@@ -66,6 +75,7 @@ export const GraphCanvasComponent = ({
   onNodeSelect,
   emptyText = "No nodes match the current filters.",
 }: GraphCanvasComponentProps) => {
+  const lanes = layout === "layered";
   const indexById = useMemo(() => layerIndexById(layers), [layers]);
   const nodeById = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
   const colorFor = useCallback(
@@ -74,39 +84,21 @@ export const GraphCanvasComponent = ({
     [indexById],
   );
 
-  const layered = useMemo(
-    () => (layout === "layered" ? layeredLayout(nodes, layers) : null),
-    [layout, nodes, layers],
-  );
-
-  const headerById = useMemo(
-    () => new Map<string, LayerHeader>((layered?.headers ?? []).map((h) => [h.id, h])),
-    [layered],
-  );
-
-  const heimdallNodes: GraphNodeData[] = useMemo(() => {
-    const result: GraphNodeData[] = nodes.map((node) => {
-      const position = layered?.positions.get(node.id);
-      return {
+  const heimdallNodes: GraphNodeData[] = useMemo(
+    () =>
+      nodes.map((node) => ({
         id: node.id,
         label: node.label,
         kind: KIND_BADGE[node.node_type],
         domainColor: colorFor(node.concept_scheme_id),
-        ...(position ? { x: position.x, y: position.y } : {}),
-      };
-    });
-    for (const header of layered?.headers ?? []) {
-      result.push({
-        id: header.id,
-        label: header.title,
-        domainColor: colorFor(header.layerId),
-        x: header.x,
-        y: header.y,
-      });
-    }
-    return result;
-  }, [nodes, layered, colorFor]);
+        // The layer-lanes layout reads each node's layer from here.
+        attributes: { layer: node.concept_scheme_id ?? "" },
+      })),
+    [nodes, colorFor],
+  );
 
+  // The other engines would spread nodes apart to fit every edge label, so only the lanes
+  // layout gets labels in its edge data; it draws them for the links in focus.
   const heimdallEdges: GraphEdgeData[] = useMemo(
     () =>
       edges.map((edge) => ({
@@ -114,8 +106,16 @@ export const GraphCanvasComponent = ({
         sourceId: edge.source,
         targetId: edge.target,
         variant: isCrossLayer(edge, nodeById) ? "hot" : "default",
+        ...(lanes
+          ? {
+              label: truncateLabel(edge.predicate),
+              attributes: {
+                category: isCrossLayer(edge, nodeById) ? CROSS_LAYER : WITHIN_LAYER,
+              },
+            }
+          : {}),
       })),
-    [edges, nodeById],
+    [edges, nodeById, lanes],
   );
 
   const labelByEdgeId = useMemo(
@@ -145,21 +145,6 @@ export const GraphCanvasComponent = ({
 
   const renderNode = useCallback<NonNullable<GraphCanvasProps["renderNode"]>>(
     (data, selected, _hierarchy, props) => {
-      const header = headerById.get(data.id);
-      if (header) {
-        return (
-          <div
-            className="graph-layer-header"
-            data-domain={data.domainColor}
-            data-testid={`graph-layer-header-${header.layerId || "none"}`}
-            data-no-drag
-          >
-            <span className="graph-layer-header__swatch" aria-hidden="true" />
-            <span className="graph-layer-header__title">{header.title}</span>
-            <span className="graph-layer-header__count">{header.count}</span>
-          </div>
-        );
-      }
       const node = nodeById.get(data.id);
       const classNames = [
         node ? `graph-node--${node.node_type}` : "",
@@ -180,7 +165,7 @@ export const GraphCanvasComponent = ({
         />
       );
     },
-    [headerById, nodeById, focusNodeId],
+    [nodeById, focusNodeId],
   );
 
   // Heimdall fits the viewport only after its first layout; remount when the node set changes.
@@ -197,6 +182,29 @@ export const GraphCanvasComponent = ({
       .filter((layer) => counts.has(layer.id))
       .map((layer) => ({ layer, count: counts.get(layer.id) ?? 0 }));
   }, [nodes, layers]);
+
+  // Lane order and colors follow the legend: layers in view order, each in its stable palette color.
+  const layering = useMemo<BuildLayeredIndexOptions>(
+    () => ({
+      layerBy: "layer",
+      missingValue: "layer",
+      missingLayerLabel: "No layer",
+      linkCategoryBy: "category",
+      categoryOrder: [CROSS_LAYER, WITHIN_LAYER],
+      layers: legendLayers.map(({ layer }) => ({
+        id: layer.id,
+        label: layer.title,
+        color: `rgb(var(--graph-layer-${(indexById.get(layer.id) ?? 0) % LAYER_PALETTE_SIZE}))`,
+      })),
+    }),
+    [legendLayers, indexById],
+  );
+
+  // The lanes layout keeps the selection itself; hand it ours.
+  const layeredGraphOptions = useMemo(
+    () => ({ selectedId: selectedNodeId ?? null, linkStyles: LINK_STYLES }),
+    [selectedNodeId],
+  );
 
   const crossLayerCount = heimdallEdges.filter((e) => e.variant === "hot").length;
 
@@ -281,7 +289,9 @@ export const GraphCanvasComponent = ({
             selectedNodeId={selectedNodeId}
             onNodeSelect={onNodeSelect}
             renderNode={renderNode}
-            renderEdge={renderEdge}
+            renderEdge={lanes ? undefined : renderEdge}
+            layering={lanes ? layering : undefined}
+            layeredGraphOptions={lanes ? layeredGraphOptions : undefined}
             fitView
             className="graph-canvas__surface"
           />

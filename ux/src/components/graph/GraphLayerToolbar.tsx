@@ -156,7 +156,14 @@ export function GraphLayerToolbar({
         </div>
       ) : (
         <>
-          <FilterDropdown value={filter.layerIds} onChange={handleLayersChange}>
+          <FilterDropdown
+            searchable
+            searchAriaLabel="Search layers"
+            searchPlaceholder="Search layers"
+            emptyMessage="No layers match."
+            value={filter.layerIds}
+            onChange={handleLayersChange}
+          >
             <FilterDropdown.Trigger
               label="LAYERS"
               summary={summarize(filter.layerIds, layerTitleById, "None")}
@@ -182,6 +189,10 @@ export function GraphLayerToolbar({
           </FilterDropdown>
 
           <FilterDropdown
+            searchable
+            searchAriaLabel="Search classes"
+            searchPlaceholder="Search classes"
+            emptyMessage="No classes match."
             value={filter.classIds}
             onChange={(classIds) => onFilterChange({ ...filter, classIds })}
           >

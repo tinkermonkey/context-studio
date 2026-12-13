@@ -118,10 +118,7 @@ body.dark-canvas .graph-edge-label.is-hot text {
 }
 
 /* ============ Nodes ============ */
-/* Heimdall's GraphNode carries the base node styling. Never take .graph-node out of flow
-   (e.g. position: absolute): GraphCanvas measures each node inside an inline-block wrapper,
-   and an out-of-flow node collapses that wrapper to 0x0, so the layout and edge endpoints
-   fall back to a default box that doesn't match the rendered node. */
+/* Heimdall's GraphNode carries the base node styling. */
 
 /* ============ Floating legend (top-left) ============ */
 .graph-legend {
@@ -696,7 +693,7 @@ body.dark-canvas .gt-chip.irrelevant {
 }
 
 /* Layer colors: any element tagged data-domain="layer-N" (Heimdall GraphNode,
-   GraphInspector relationship targets, layer headers, legend dots) gets
+   GraphInspector relationship targets, legend dots) gets
    --graph-layer-color; the rules below paint the relevant swatch with it. */
 [data-domain="layer-0"] {
   --graph-layer-color: var(--graph-layer-0);
@@ -736,23 +733,13 @@ body.dark-canvas .gt-chip.irrelevant {
 }
 .graph-node[data-domain^="layer-"] .graph-node__swatch,
 .graph-inspector__rel-target[data-domain^="layer-"] .graph-inspector__rel-swatch,
-.graph-layer-header[data-domain^="layer-"] .graph-layer-header__swatch,
 .graph-legend-bar__dot[data-domain^="layer-"] {
   background: rgb(var(--graph-layer-color));
 }
 
-/* Cap label width so nodes fit the layered grid (LAYERED_CELL_WIDTH in graphLayers.ts) */
+/* Cap label width so long labels don't stretch a node */
 .graph-canvas-shell .graph-node {
   max-width: 152px;
-  /* Work around two GraphCanvas measurement quirks (Heimdall 0.9.5, tinkermonkey/heimdall#331):
-     - it measures each node inside an inline-block wrapper, so an inline-flex node adds the
-       line-height strut (a 24px box for a 20px node) and edges stop short of its bottom edge;
-       block-level flex keeps the box at the node's height.
-     - it rounds the measured width to a whole pixel (offsetWidth), so the node's box can be a
-       fraction of a pixel narrower than its label; max-content keeps the label whole instead
-       of ellipsizing it. */
-  display: flex;
-  width: max-content;
 }
 
 /* Class vs individual: individuals get a dashed border and a highlighted badge */
@@ -767,36 +754,6 @@ body.dark-canvas .gt-chip.irrelevant {
 .graph-node.graph-node--focus {
   border-color: rgb(var(--accent-primary-deep));
   border-width: 2px;
-}
-
-/* Layer band header, rendered as a pinned, non-interactive canvas node */
-.graph-layer-header {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgb(var(--canvas-bg-2));
-  border: 1px solid rgb(var(--canvas-border));
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgb(var(--canvas-fg-2));
-  white-space: nowrap;
-  cursor: default;
-}
-.graph-layer-header__swatch {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: rgb(var(--canvas-fg-3));
-  flex: none;
-}
-.graph-layer-header__count {
-  color: rgb(var(--canvas-fg-3));
-  font-weight: 500;
 }
 
 /* Inspector */
