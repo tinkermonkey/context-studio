@@ -197,7 +197,9 @@ In review:
 - **Split** an element that names several: each part is added as a new individual and the
   element is excluded as split. When a part keeps the element's title (or an alias), the element
   stays as that part instead (it was right, only incomplete): it takes the part's class and title,
-  is marked checked, and is not excluded; only the other parts are added.
+  is marked checked, and is not excluded; only the other parts are added. Its relationships take
+  the verdict on the copy carried to that part; one carried only to other parts is removed, and
+  write-gold notes it so you can add it to them by hand.
 - **Add** what the text says and gold lacks: a new individual with the selected passage as its
   evidence and the tier noted (supporting when none is), marked checked.
 - Relationships: accepted ones are marked checked (and take a tier noted on them), rejected ones
