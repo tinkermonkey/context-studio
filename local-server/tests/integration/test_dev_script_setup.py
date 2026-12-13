@@ -198,7 +198,30 @@ def test_setup_keeps_a_venv_of_its_own_and_says_so(repos, tools):
     result = setup(worktree, tools, "--backend-only")
     assert result.returncode == 0, result.stderr
     assert "its own venv, kept" in result.stdout
-    assert tools.uv_lines() == []
+    # Nothing is rebuilt; the requirements are installed again, which is a no-op when they match.
+    (install,) = tools.uv_lines()
+    assert install.startswith("pip install")
+
+
+def test_setup_installs_requirements_a_kept_venv_lacks_and_stops_when_that_fails(repos, tools):
+    _, worktree = repos
+    running_python_venv(worktree / "local-server" / ".venv")
+    tools.fail_marker.with_name("uv-fails-install").write_text("")
+    result = setup(worktree, tools, "--backend-only")
+    assert result.returncode != 0
+    assert "installing the requirements into local-server/.venv failed" in result.stderr
+    assert (worktree / "local-server" / ".venv" / "bin" / "python").exists(), "the venv is kept"
+
+
+def test_setup_keeps_a_venv_of_its_own_when_uv_is_missing_and_says_it_did_not_check(
+    repos, tmp_path
+):
+    _, worktree = repos
+    running_python_venv(worktree / "local-server" / ".venv")
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)}
+    result = run("./dev.sh", "--worktree", "--setup", "--backend-only", cwd=worktree, env=env)
+    assert result.returncode == 0, result.stderr
+    assert "not checked against requirements.txt" in result.stdout
 
 
 def test_setup_refuses_a_venv_on_another_python(repos, tools):

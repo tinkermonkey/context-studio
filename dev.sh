@@ -32,7 +32,9 @@
 #                                           package from the main checkout when it holds this
 #                                           package-lock.json, else npm ci). Enough for tests and
 #                                           the E2E harness. Says what each one is and checks it:
-#                                           a venv on another Python stops it, a node_modules
+#                                           a venv on another Python stops it, a kept venv gets
+#                                           the requirements installed again (a no-op when they
+#                                           match), a node_modules
 #                                           that is not what package-lock.json pins is
 #                                           reinstalled, and a venv that is still the link an
 #                                           older version made to the main checkout's is
@@ -220,11 +222,16 @@ build_worktree_venv() {
   uv venv -q --seed --managed-python --python "$version" "$venv" \
     || fail "uv could not make a Python $version venv for local-server/.venv; check the network, or run: uv python install $version"
   record_link local-server/.venv
-  if ! uv pip install -q --python "$venv/bin/python" -c "$SERVER_DIR/constraints.txt" \
-    -r "$SERVER_DIR/requirements.txt" -r "$SERVER_DIR/requirements-dev.txt"; then
-    rm -rf "$venv"
-    fail "installing the requirements failed; removed the partial local-server/.venv"
-  fi
+  install_requirements || { rm -rf "$venv"; fail "installing the requirements failed; removed the partial local-server/.venv"; }
+}
+
+# Install requirements.txt and requirements-dev.txt under constraints.txt into
+# the worktree's venv. uv leaves what already matches alone, so on a venv that is
+# up to date this does nothing, and one left behind by a rebase onto new
+# requirements gets what it lacks.
+install_requirements() {
+  uv pip install -q --python "$SERVER_DIR/.venv/bin/python" -c "$SERVER_DIR/constraints.txt" \
+    -r "$SERVER_DIR/requirements.txt" -r "$SERVER_DIR/requirements-dev.txt"
 }
 
 # Say what local-server/.venv is, and make it this worktree's own.
@@ -237,7 +244,14 @@ setup_venv() {
     rm "$venv"
     build_worktree_venv
   elif [[ -d "$venv" ]]; then
+    check_venv_python "$venv" "$SERVER_DIR"
     echo "    local-server/.venv: its own venv, kept$(is_recorded local-server/.venv && echo " (built by an earlier run)")"
+    if command -v uv >/dev/null 2>&1; then
+      install_requirements || fail "installing the requirements into local-server/.venv failed; the venv is kept as it was"
+    else
+      echo "    local-server/.venv: uv is not installed, so its packages were not checked against requirements.txt"
+    fi
+    return 0
   else
     build_worktree_venv
   fi
