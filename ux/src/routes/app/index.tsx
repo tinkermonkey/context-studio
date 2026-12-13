@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   StatTile,
@@ -20,6 +21,9 @@ import { useChanges } from "@/api/hooks/versioning";
 import { SMALL_SET_LIMIT } from "@/api/config";
 import { DatasetSelect } from "@/components/datasets/DatasetSelect";
 import { useDatasetScope } from "@/hooks/useDatasetScope";
+import { useDemoDatasets } from "@/api/hooks/admin/useDemoDataset";
+import { DemoDatasetList } from "@/components/demo/DemoDatasetList";
+import { DemoDatasetPicker } from "@/components/demo/DemoDatasetPicker";
 
 export const Route = createFileRoute("/app/")({
   component: Dashboard,
@@ -59,17 +63,41 @@ function entityTypeToKind(entityType: string): { kind: string; kindLabel: string
 
 function EmptyState() {
   const navigate = useNavigate();
+  const [pickerOpen, setPickerOpen] = useState(false);
+  // The first run offers the demo datasets meant for users; the picker has every one.
+  const { data: datasets, isError: datasetsError } = useDemoDatasets();
+  const forUsers = datasets?.filter((dataset) => dataset.audience === "users") ?? [];
   return (
-    <div className="empty-state">
+    <div className="empty-state" data-testid="dashboard-empty-state">
       <Icon name="schema" size={48} />
       <div className="empty-state-content">
         <div className="empty-state-title">Welcome to Context Studio</div>
-        <div className="empty-state-description">Start building your knowledge graph</div>
+        <div className="empty-state-description">
+          {forUsers.length > 0
+            ? "Start with a demo dataset, or build your own knowledge graph"
+            : "Start building your knowledge graph"}
+        </div>
       </div>
-      <div
-        className="row"
-        style={{ gap: "var(--space-3)", flexWrap: "wrap", justifyContent: "center" }}
-      >
+      {forUsers.length > 0 && (
+        <section
+          className="demo-dataset-offer"
+          aria-label="Demo datasets"
+          data-testid="dashboard-demo-offer"
+        >
+          <DemoDatasetList datasets={forUsers} />
+        </section>
+      )}
+      <div className="row empty-state-actions">
+        {/* The picker shows its own error when the list fails to load */}
+        {(datasetsError || (datasets && datasets.length > forUsers.length)) && (
+          <Button
+            variant="ghost"
+            onClick={() => setPickerOpen(true)}
+            data-testid="dashboard-all-demo-datasets"
+          >
+            <Icon name="data" size={14} /> All demo datasets
+          </Button>
+        )}
         <Button variant="ghost" onClick={() => navigate({ to: "/app/schema/taxonomies" })}>
           <Icon name="plus" size={14} /> Create taxonomy
         </Button>
@@ -77,6 +105,7 @@ function EmptyState() {
           <Icon name="link" size={14} /> Import data
         </Button>
       </div>
+      <DemoDatasetPicker open={pickerOpen} onClose={() => setPickerOpen(false)} />
     </div>
   );
 }

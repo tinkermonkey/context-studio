@@ -7844,6 +7844,12 @@ export interface components {
        * @description Number of classes the dataset will materialize
        */
       class_count: number;
+      /**
+       * Audience
+       * @description Who the dataset is for: the app's first run offers the datasets for 'users'; 'developers' datasets are listed in the picker only
+       * @enum {string}
+       */
+      audience: "users" | "developers";
     };
     /**
      * DemoDatasetLoadResponse

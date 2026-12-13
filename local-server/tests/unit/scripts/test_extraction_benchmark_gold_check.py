@@ -198,8 +198,10 @@ class TestCheckOperations:
             "tier": "core",
         }
 
-    def test_the_holdout_document_is_the_holdout_split(self):
-        assert split_of("wikimedia_enterprise") == "holdout"
+    def test_the_holdout_documents_are_the_holdout_split(self):
+        assert split_of("microservices") == "holdout"
+        assert split_of("activitypub") == "holdout"
+        assert split_of("wikimedia_enterprise") == "dev"
         assert split_of("edit_check") == "dev"
 
 

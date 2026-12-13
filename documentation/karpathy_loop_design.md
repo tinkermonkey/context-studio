@@ -26,7 +26,7 @@ This document specifies an automated experimentation loop — a "Karpathy loop" 
 
 - **Claude Code executes the experiments.** Code changes, prompt changes, and knob-space changes are proposed and implemented by Claude Code — as sub-agents or a Workflow — not by a bespoke AutoML system. The loop infrastructure's job is to give those agents a trustworthy signal, an isolated place to work, and a gate they cannot argue with.
 
-**Exit criterion ("good enough for POC"):** floors on the benchmark's holdout document, on its typed measures (an individual counts when it is found and given the gold type or an acceptable one) — typed precision ≥ 0.60, typed recall ≥ 0.50, typed F1 ≥ 0.50. The same floors were first set on the triple corpus's strict metrics, and were met there in 2026-07.
+**Exit criterion ("good enough for POC"):** floors on the benchmark's holdout documents, on their mean typed measures (an individual counts when it is found and given the gold type or an acceptable one) — typed precision ≥ 0.60, typed recall ≥ 0.50, typed F1 ≥ 0.50. The same floors were first set on the triple corpus's strict metrics, and were met there in 2026-07.
 
 ## 2. Definitions
 
@@ -70,13 +70,7 @@ The scored split is **DR-grounded only** (see `karpathy_loop_dr_ontology_design.
 
 ### 3.4 The extraction benchmark (Loop C's objective)
 
-`local-server/tests/integration/fixtures/pipelines/extraction_benchmark/` holds three documents that describe software from different points of view, each with a `gold.json`: every individual a careful modeller finds in it, typed against the DR schema, with the passages that evidence it (its README says how they were made and what the fields mean).
-
-| document | perspective | individuals (core) | role |
-|---|---|---|---|
-| `gitlab_architecture` | engineering | 122 (63) | dev |
-| `edit_check` | product | 76 (42) | dev |
-| `wikimedia_enterprise` | platform | 99 (38) | holdout |
+`local-server/tests/integration/fixtures/pipelines/extraction_benchmark/` holds ten documents that describe software from different points of view, each with a `gold.json` checked by a person: every individual a careful modeller finds in it, typed against the DR schema, with the passages that evidence it (its README lists them and says how they were made and what the fields mean). Since 2026-12-13 (#1968) eight are dev and two, `microservices` and `activitypub`, are the holdout; the holdout measures are the two documents' means. Until then there were three, with `wikimedia_enterprise` (now dev) the holdout.
 
 A run is scored on the individuals that would reach the review queue (`_harness/benchmark.py`):
 
@@ -155,7 +149,7 @@ One iteration refines one implementation, measured with one of its configuration
 
 - **Record.** Once every decision's git step is done, one record step writes the iteration down (§8 "The record"): the ledger entries, the campaign's experiment page and, on a merged accept, a lead line on the current-state page (a lead: no number there moves), committed together on the loop branch. When the loop stops before deciding anything, the same step records the stop on the campaign's page.
 
-- **Stop check.** Stop when: the holdout document's typed floors are met (success); or K = 3 consecutive iterations produce no accepted change (plateau — escalate to human); or the backlog is exhausted; or the cost budget is exhausted; or a change was accepted and awaits promotion to `main`.
+- **Stop check.** Stop when: the holdout documents' typed floors are met (success); or K = 3 consecutive iterations produce no accepted change (plateau — escalate to human); or the backlog is exhausted; or the cost budget is exhausted; or a change was accepted and awaits promotion to `main`.
 
 ### 4.4 Orchestration in Claude Code
 
@@ -185,7 +179,7 @@ Loop C maps directly onto Claude Code's multi-agent primitives; no new orchestra
 
 ## 6. Accept gate and guardrails
 
-An experiment is **accepted** iff it improves the benchmark's dev documents and collapses neither the holdout document nor (where it applies) the triple corpus. The margins are per implementation (`GATE_MARGINS` in the workflow), because they have to sit above what re-recording the same implementation moves the score, and that is a property of the implementation and its model:
+An experiment is **accepted** iff it improves the benchmark's dev documents and collapses neither the holdout documents nor (where it applies) the triple corpus. The margins are per implementation (`GATE_MARGINS` in the workflow), because they have to sit above what re-recording the same implementation moves the score, and that is a property of the implementation and its model:
 
 | implementation | ε | holdout slack | guard | status | from |
 |---|---|---|---|---|---|
@@ -213,7 +207,7 @@ So when `find_then_type` is refined by a change to a shared part, `default`'s be
 The gate reads the benchmark's found F1 (coverage) and typed F1 (exactness) where the original formulation further below, written for the triple corpus, says soft-F1 and strict-F1; the reasoning is unchanged. Scores are compared in whole ten-thousandths, so a gain of exactly ε is never "more than ε":
 
 - **Improvement (benchmark dev):** found F1 improves by more than ε and typed F1 does not regress at all (coverage-driven), **or** typed F1 improves by more than ε and found F1 dips by at most `coverageSlack` = 0.05 (exactness-driven). ε is the implementation's (table above), not the triple corpus's 0.005: every experiment that changes a prompt re-records.
-- **No holdout collapse:** typed F1 on the holdout document ≥ incumbent − the implementation's holdout slack. One document is a noisy veto: a rejection on this ground alone deserves a human look before the hypothesis is written off.
+- **No holdout collapse:** mean typed F1 on the holdout documents ≥ incumbent − the implementation's holdout slack. Two documents are still a noisy veto: a rejection on this ground alone deserves a human look before the hypothesis is written off.
 - **Guard:** where it applies (above), the triple corpus's dev strict-F1 for the `default` variant ≥ incumbent − 0.02 (`guardSlack`).
 - **Integrity:** the diff touches none of the frozen paths: `tests/integration/pipelines/_harness/`, `tests/integration/fixtures/pipelines/extraction_benchmark/`, `tests/integration/fixtures/pipelines/individual_extraction/`, `tests/integration/fixtures/dr_spec/`, `scripts/quality_tournament.py`, `scripts/benchmark_replay.py`, `scripts/extraction_benchmark.py`, `experiments/ledger.jsonl`, `documentation/extraction/` (the record people read: an experimenter never writes the record of its own experiment), and what says which orchestrator and model a target runs: `local-server/configs/`, `domain/pipelines/registry.py`, `domain/pipelines/individual_extraction/bootstrap.py`, `domain/pipelines/individual_extraction/configurations/`; no cassette file is deleted; and no prompt or code change names a benchmark document.
 - **Health:** the tests for what the change touched pass, and the domain-purity check passes (`scripts/check_domain_imports.py`). The full backend suite runs in CI when the change is promoted to `main`.
@@ -309,7 +303,9 @@ Tried in those scratch runs and not in the backlog: whole class definitions in t
 
 **Re-scored 2026-12-04 against the person-checked `gitlab_architecture` and `wikimedia_enterprise` gold,** also a ledger baseline reset: the dev scores are unchanged, the holdout typed F1 is `find_then_type` 0.484 (was 0.481) and `default` 0.157 (was 0.156).
 
-Accept gates compare against these.
+**Re-scored 2026-12-13 on the ten-document benchmark (#1968),** every gold file checked by a person, eight documents dev and `microservices` and `activitypub` holdout; also a ledger baseline reset ([the ten-document benchmark](extraction/experiments/2026-12-05-ten-document-benchmark.md), one take per new document): `find_then_type` dev found F1 0.418, typed F1 0.367, holdout typed F1 0.219. `default` has no recordings since #2037.
+
+Accept gates compare against the latest of these.
 
 Found while building the benchmark, not loop hypotheses: a response the provider errors on part-way (OpenRouter `finish_reason: "error"`) or cuts at the output-token limit (then a fixed 8,000; since PR #1598 the configuration's) fails to parse and is treated as a chunk with no individuals, with only a warning (it happened on the first recording: a chunk that yields about 30 individuals came back empty); the merge key drops corporate suffixes, so "Wikimedia Enterprise" (the product) and "Wikimedia Enterprise LLC" (the legal entity) would merge into one individual; and applying a proposal re-reads all its operations for each one applied, so a 2,000-operation proposal (a schema bundle) takes minutes.
 

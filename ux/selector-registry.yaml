@@ -1022,16 +1022,16 @@ selectors:
     component: components/demo/DemoDatasetPicker.tsx
     description: Root container of the demo dataset picker drawer
   - selector: demo-dataset-card-*
-    component: components/demo/DemoDatasetPicker.tsx
+    component: components/demo/DemoDatasetList.tsx
     description: Card for an individual demo dataset, suffixed by dataset name
   - selector: demo-dataset-load-*
-    component: components/demo/DemoDatasetPicker.tsx
+    component: components/demo/DemoDatasetList.tsx
     description: Load button on a demo dataset card, suffixed by dataset name
   - selector: demo-dataset-meta-*
-    component: components/demo/DemoDatasetPicker.tsx
+    component: components/demo/DemoDatasetList.tsx
     description: Metadata line on a demo dataset card, suffixed by dataset name
   - selector: demo-dataset-error-*
-    component: components/demo/DemoDatasetPicker.tsx
+    component: components/demo/DemoDatasetList.tsx
     description: Inline error shown on a demo dataset card when load fails (e.g. 409)
   - selector: demo-dataset-loading
     component: components/demo/DemoDatasetPicker.tsx
@@ -4951,3 +4951,15 @@ selectors:
   - selector: "schema-graph-shell"
     component: "src/routes/app/graph/schema.tsx"
     description: "Schema graph split pane: canvas and inspector (#1319)"
+  - selector: "demo-dataset-audience-*"
+    component: "src/components/demo/DemoDatasetList.tsx"
+    description: "'For developers' chip on a demo dataset not offered on first run (#1939)"
+  - selector: "dashboard-all-demo-datasets"
+    component: "src/routes/app/index.tsx"
+    description: "Opens the demo dataset picker with every dataset, developer ones included (#1939)"
+  - selector: "dashboard-empty-state"
+    component: "src/routes/app/index.tsx"
+    description: "An empty workspace's Dashboard: welcome, demo dataset offer and start actions"
+  - selector: "dashboard-demo-offer"
+    component: "src/routes/app/index.tsx"
+    description: "The demo datasets for users that an empty Dashboard offers to load (#1939)"

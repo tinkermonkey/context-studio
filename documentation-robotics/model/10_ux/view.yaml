@@ -284,7 +284,7 @@ ux.view.dashboard-view:
   type: view
   layer_id: ux
   name: Dashboard View
-  description: "Workspace dashboard: stats, trends, recent activity and quick access."
+  description: "Workspace dashboard: stats, trends, recent activity and quick access; an empty workspace shows the empty state, which offers the demo datasets for users."
   attributes:
     type: page
     routable: true
@@ -588,7 +588,7 @@ ux.view.settings-view:
   type: view
   layer_id: ux
   name: Settings View
-  description: Configuration sections, LLM provider key fields (saved to the llm section; applied at restart), MCP connection details and demo datasets.
+  description: Configuration sections, LLM provider key fields (saved to the llm section; applied at restart) and MCP connection details.
   attributes:
     type: page
     routable: true
@@ -1194,4 +1194,24 @@ ux.view.schema-graph-view:
   metadata:
     created_at: 2026-12-13T19:17:35.802Z
     updated_at: 2026-12-13T19:17:35.802Z
+    version: 1
+ux.view.demo-dataset-picker:
+  id: 923a10d5-105e-4eaa-8bd8-d8f9c25a950d
+  path: ux.view.demo-dataset-picker
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Demo Dataset Picker
+  description: Drawer listing every demo dataset with its counts and a Load button; datasets for developers carry a 'For developers' chip. Opened from the Dashboard's empty state and from an empty hierarchy tree.
+  attributes:
+    type: drawer
+    routable: false
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/demo/DemoDatasetPicker.tsx
+        symbol: DemoDatasetPicker
+  metadata:
+    created_at: 2026-12-13T19:14:19.847Z
+    updated_at: 2026-12-13T19:14:19.847Z
     version: 1

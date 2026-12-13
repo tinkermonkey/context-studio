@@ -125,7 +125,7 @@ product.feature.demo-dataset-loader:
   type: feature
   layer_id: product
   name: Demo Dataset Loader
-  description: Load a demo dataset (Software Architecture, or the Documentation Robotics spec taxonomy) from an empty Dashboard, with the starter advocates seated on the panels of the taxonomies it loads.
+  description: "Load a demo dataset (Software Architecture, or the Documentation Robotics spec taxonomy) with the starter advocates seated on the panels of the taxonomies it loads. Each dataset has an audience: an empty Dashboard offers the datasets for users (Software Architecture), and the demo dataset picker lists every one, developer datasets marked."
   attributes:
     priority: low
     status: delivered

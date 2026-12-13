@@ -1,0 +1,2970 @@
+{
+ "format": "extraction-benchmark/1",
+ "document": {
+  "id": "mastodon_scaling",
+  "title": "Mastodon: Scaling up your server",
+  "perspective": "operations",
+  "source_url": "https://docs.joinmastodon.org/admin/scaling/",
+  "revision": "mastodon/documentation@f80217f166f0cce87c84dba2b89a3cb293d3d64b content/en/admin/scaling.md",
+  "retrieved": "2026-12-05",
+  "license": "CC BY-SA 4.0",
+  "attribution": "Mastodon documentation contributors (github.com/mastodon/documentation). The site states CC BY-SA 4.0; the repository's LICENSE file is GFDL 1.3. Adapted: the upstream markdown with front matter, link targets and site shortcodes removed.",
+  "dataset": {
+   "identifier": "bench-mastodon-scaling",
+   "title": "Benchmark: Mastodon scaling"
+  }
+ },
+ "taxonomy": {
+  "identifier": "dr_spec",
+  "reference_source": "documentation_robotics",
+  "spec_version": "0.11.0",
+  "source_commit": "a06f0564a1a32dda9837e6b8053b619bc98ea22b"
+ },
+ "individuals": [
+  {
+   "key": "mastodon",
+   "title": "Mastodon",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "The Mastodon server application as a whole: the web, streaming and background processes an administrator runs and scales.",
+   "aliases": [
+    "Mastodon instance",
+    "Mastodon server"
+   ],
+   "acceptable_classes": [
+    "application.applicationcollaboration",
+    "business.product"
+   ],
+   "evidence": [
+    {
+     "quote": "Mastodon has three types of processes:",
+     "start": 51,
+     "end": 89
+    },
+    {
+     "quote": "Redis is a critical part of a Mastodon instance's operation",
+     "start": 16761,
+     "end": 16820
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:27:38.919987Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "web-process",
+   "title": "Web process",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "The Mastodon web process, served by Puma, which answers short-lived HTTP requests for most of the application.",
+   "aliases": [
+    "Web",
+    "Web (Puma)",
+    "web/Puma",
+    "Web/Puma",
+    "web processes",
+    "Web API"
+   ],
+   "acceptable_classes": [
+    "technology.systemsoftware"
+   ],
+   "evidence": [
+    {
+     "quote": "The web process serves short-lived HTTP requests for most of the application.",
+     "start": 171,
+     "end": 248
+    },
+    {
+     "quote": "provision multiple web/Puma servers behind one of these virtual load balancers",
+     "start": 21212,
+     "end": 21290
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:27:55.401475Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "puma",
+   "title": "Puma",
+   "class": "technology.systemsoftware",
+   "tier": "supporting",
+   "description": "The third-party web server that runs the Mastodon web process with a number of worker processes and threads.",
+   "evidence": [
+    {
+     "quote": "- Web (Puma)",
+     "start": 91,
+     "end": 103
+    },
+    {
+     "quote": "the number of connections open is equal to the total threads in Puma, Sidekiq, and the streaming API combined",
+     "start": 8567,
+     "end": 8676
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:27:57.886700Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "streaming-api",
+   "title": "Streaming API",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "The Mastodon streaming server: a separate process that holds long-lived HTTP and WebSocket connections over which clients receive real-time updates.",
+   "aliases": [
+    "streaming server",
+    "Mastodon streaming server",
+    "streaming API server",
+    "streaming server instance"
+   ],
+   "acceptable_classes": [
+    "application.applicationinterface",
+    "application.applicationservice"
+   ],
+   "evidence": [
+    {
+     "quote": "The streaming API handles long-lived HTTP and WebSocket connections, through which clients receive real-time updates.",
+     "start": 842,
+     "end": 959
+    },
+    {
+     "quote": "One process of the streaming server can handle a reasonably high number of connections and throughput",
+     "start": 1676,
+     "end": 1777
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:27:59.965868Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "sidekiq",
+   "title": "Sidekiq",
+   "class": "technology.systemsoftware",
+   "tier": "core",
+   "description": "The third-party background job processor Mastodon delegates tasks to; one process with a configurable number of threads, working through prioritised queues.",
+   "aliases": [
+    "Background processing (Sidekiq)",
+    "Background processing",
+    "Sidekiq process",
+    "Sidekiq processes"
+   ],
+   "acceptable_classes": [
+    "application.applicationcomponent"
+   ],
+   "evidence": [
+    {
+     "quote": "Sidekiq is a single process, with a configurable number of threads.",
+     "start": 5422,
+     "end": 5489
+    },
+    {
+     "quote": "Many tasks in Mastodon are delegated to background processing to ensure the HTTP requests are fast",
+     "start": 5242,
+     "end": 5340
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:28:03.483288Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "queue-default",
+   "title": "default queue",
+   "class": "data-store.collection",
+   "tier": "core",
+   "description": "Sidekiq queue. Holds all tasks that affect local users; the most important queue.",
+   "aliases": [
+    "default",
+    "`default` queue"
+   ],
+   "acceptable_classes": [
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "All tasks that affect local users.",
+     "start": 6609,
+     "end": 6643
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:28:30.944722Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "queue-push",
+   "title": "push queue",
+   "class": "data-store.collection",
+   "tier": "core",
+   "description": "Sidekiq queue. Holds deliveries of payloads to other servers.",
+   "aliases": [
+    "push",
+    "`push` queue"
+   ],
+   "acceptable_classes": [
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "Delivery of payloads to other servers.",
+     "start": 6654,
+     "end": 6692
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:28:36.729489Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "queue-ingress",
+   "title": "ingress queue",
+   "class": "data-store.collection",
+   "tier": "core",
+   "description": "Sidekiq queue. Holds incoming remote activities, at lower priority than the default queue.",
+   "aliases": [
+    "ingress",
+    "`ingress` queue"
+   ],
+   "acceptable_classes": [
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "Incoming remote activities.",
+     "start": 6706,
+     "end": 6733
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:28:47.212017Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "queue-mailers",
+   "title": "mailers queue",
+   "class": "data-store.collection",
+   "tier": "core",
+   "description": "Sidekiq queue. Holds e-mail deliveries.",
+   "aliases": [
+    "mailers",
+    "`mailers` queue"
+   ],
+   "acceptable_classes": [
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "Delivery of e-mails.",
+     "start": 6859,
+     "end": 6879
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:28:58.772398Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "queue-pull",
+   "title": "pull queue",
+   "class": "data-store.collection",
+   "tier": "core",
+   "description": "Sidekiq queue. Holds lower priority tasks such as imports, backups, resolving threads, deleting users and forwarding replies.",
+   "aliases": [
+    "pull",
+    "`pull` queue"
+   ],
+   "acceptable_classes": [
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "Lower priority tasks, such as handling imports, backups, resolving threads, deleting users, forwarding replies.",
+     "start": 6890,
+     "end": 7001
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:29:01.238473Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "queue-scheduler",
+   "title": "scheduler queue",
+   "class": "data-store.collection",
+   "tier": "core",
+   "description": "Sidekiq queue. Holds cron-style jobs such as refreshing trending hashtags and cleaning up logs; must run in only one Sidekiq process.",
+   "aliases": [
+    "scheduler",
+    "`scheduler` queue"
+   ],
+   "acceptable_classes": [
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "Handling cron jobs, such as refreshing trending hashtags and cleaning up logs.",
+     "start": 7017,
+     "end": 7095
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:29:02.863564Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "queue-fasp",
+   "title": "fasp queue",
+   "class": "data-store.collection",
+   "tier": "core",
+   "description": "Sidekiq queue. Holds management of FASP interactions with servers that provide external services.",
+   "aliases": [
+    "`fasp` queue"
+   ],
+   "acceptable_classes": [
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "interactions with servers providing external services.",
+     "start": 7183,
+     "end": 7237
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:29:04.426295Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "postgresql",
+   "title": "PostgreSQL",
+   "class": "technology.systemsoftware",
+   "tier": "core",
+   "description": "The database server Mastodon stores its data in; each process thread holds a connection to it, and its connection limit is what PgBouncer relieves.",
+   "aliases": [
+    "PostgreSQL server",
+    "PostgreSQL servers"
+   ],
+   "data": {
+    "software_type": "dbms"
+   },
+   "evidence": [
+    {
+     "quote": "If you start running out of available PostgreSQL connections (the default is 100) then you may find PgBouncer to be a good solution.",
+     "start": 8167,
+     "end": 8299
+    },
+    {
+     "quote": "the more database connections will be consumed on PostgreSQL",
+     "start": 3332,
+     "end": 3392
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:29:06.395861Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "primary-db",
+   "title": "mastodon_production",
+   "class": "data-store.database",
+   "tier": "supporting",
+   "description": "The primary (master) PostgreSQL database of a Mastodon server, named mastodon_production in the examples; it takes all writes and must never be lost.",
+   "aliases": [
+    "PostgreSQL database",
+    "master database",
+    "primary",
+    "underlying PostgreSQL database",
+    "Mastodon production database"
+   ],
+   "acceptable_classes": [
+    "technology.systemsoftware"
+   ],
+   "data": {
+    "engine": "PostgreSQL"
+   },
+   "evidence": [
+    {
+     "quote": "unlike the loss of the PostgreSQL database - never lose that!",
+     "start": 13937,
+     "end": 13998
+    },
+    {
+     "quote": "so that writes go to the master database, while reads go to the replica",
+     "start": 19535,
+     "end": 19606
+    },
+    {
+     "quote": "Add a line under `databases` listing the PostgreSQL databases you want to connect to.",
+     "start": 10511,
+     "end": 10596
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:30:35.947369Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "read-replica",
+   "title": "Read replica",
+   "class": "data-store.database",
+   "tier": "core",
+   "description": "A read-only PostgreSQL replica kept by hot streaming replication, to which Mastodon can send some read queries to take load off the primary.",
+   "aliases": [
+    "Read-replicas",
+    "read-only replica",
+    "replica",
+    "replica server",
+    "replica database",
+    "hot streaming replication"
+   ],
+   "acceptable_classes": [
+    "technology.node",
+    "technology.systemsoftware"
+   ],
+   "data": {
+    "engine": "PostgreSQL",
+    "deployment_model": "REPLICATED"
+   },
+   "evidence": [
+    {
+     "quote": "To reduce the load on your PostgreSQL server, you may wish to set up hot streaming replication (read replica).",
+     "start": 17883,
+     "end": 17993
+    },
+    {
+     "quote": "some queries will be directed to your read-only replica, when possible",
+     "start": 18189,
+     "end": 18259
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:30:53.451148Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "pgbouncer",
+   "title": "PgBouncer",
+   "class": "technology.systemsoftware",
+   "tier": "core",
+   "description": "A third-party connection pooler placed between Mastodon and PostgreSQL, run in transaction pooling mode, for when PostgreSQL connections run out.",
+   "data": {
+    "software_type": "middleware"
+   },
+   "evidence": [
+    {
+     "quote": "If you start running out of available PostgreSQL connections (the default is 100) then you may find PgBouncer to be a good solution.",
+     "start": 8167,
+     "end": 8299
+    },
+    {
+     "quote": "The `listen_addr` and `listen_port` tell PgBouncer which address/port to accept connections.",
+     "start": 10856,
+     "end": 10948
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:30:55.677070Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "pgbouncer-ini",
+   "title": "pgbouncer.ini",
+   "class": "technology.artifact",
+   "tier": "core",
+   "description": "PgBouncer's configuration file: the databases it connects to, its listen address and port, authentication type, admin users, pooling mode and pool sizes.",
+   "aliases": [
+    "/etc/pgbouncer/pgbouncer.ini"
+   ],
+   "data": {
+    "artifact_type": "configuration"
+   },
+   "evidence": [
+    {
+     "quote": "Edit `/etc/pgbouncer/pgbouncer.ini`",
+     "start": 10474,
+     "end": 10509
+    },
+    {
+     "quote": "As long as you specify a user/password in `pgbouncer.ini` later",
+     "start": 9399,
+     "end": 9462
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:30:58.742766Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "userlist-txt",
+   "title": "userlist.txt",
+   "class": "technology.artifact",
+   "tier": "core",
+   "description": "PgBouncer's file of users and md5 password hashes that may connect to it.",
+   "aliases": [
+    "/etc/pgbouncer/userlist.txt"
+   ],
+   "data": {
+    "artifact_type": "configuration"
+   },
+   "evidence": [
+    {
+     "quote": "Edit `/etc/pgbouncer/userlist.txt`",
+     "start": 9363,
+     "end": 9397
+    },
+    {
+     "quote": "the values in `userlist.txt` do _not_ have to correspond to real PostgreSQL roles",
+     "start": 9464,
+     "end": 9545
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:31:05.554622Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "pgbouncer-md5-auth",
+   "title": "PgBouncer md5 authentication",
+   "class": "security.authenticationconfig",
+   "tier": "supporting",
+   "description": "PgBouncer is set to authenticate clients with md5 password hashes listed in userlist.txt.",
+   "aliases": [
+    "md5 scheme",
+    "auth_type = md5"
+   ],
+   "evidence": [
+    {
+     "quote": "Put `md5` as the `auth_type` (assuming you’re using the md5 format in `userlist.txt`):",
+     "start": 11028,
+     "end": 11114
+    },
+    {
+     "quote": "Here we’re using the md5 scheme",
+     "start": 9769,
+     "end": 9800
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:33:52.177637Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "mastodon-db-user",
+   "title": "mastodon database user",
+   "class": "security.actor",
+   "tier": "supporting",
+   "description": "The PostgreSQL user account Mastodon connects as, also listed in PgBouncer's userlist.",
+   "aliases": [
+    "mastodon user",
+    "`mastodon` user"
+   ],
+   "data": {
+    "type": "service"
+   },
+   "evidence": [
+    {
+     "quote": "if your `mastodon` user in PostgreSQL is set up without a password, you will need to set a password",
+     "start": 8979,
+     "end": 9078
+    },
+    {
+     "quote": "Add the `mastodon` user to the `userlist.txt`:",
+     "start": 9659,
+     "end": 9705
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:33:57.668191Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "pgbouncer-admin-user",
+   "title": "pgbouncer admin user",
+   "class": "security.actor",
+   "tier": "supporting",
+   "description": "An admin account defined in PgBouncer's userlist for logging in to the PgBouncer admin database.",
+   "aliases": [
+    "pgbouncer user",
+    "`pgbouncer` admin user",
+    "PgBouncer admin user"
+   ],
+   "evidence": [
+    {
+     "quote": "You’ll also want to create a `pgbouncer` admin user to log in to the PgBouncer admin database.",
+     "start": 10150,
+     "end": 10244
+    },
+    {
+     "quote": "Make sure the `pgbouncer` user is an admin:",
+     "start": 11144,
+     "end": 11187
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:00.288387Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "pghero",
+   "title": "PgHero",
+   "class": "technology.systemsoftware",
+   "tier": "core",
+   "description": "The database monitoring tool linked from Mastodon's Administration view, which shows current PostgreSQL connection usage and query stats.",
+   "acceptable_classes": [
+    "application.applicationcomponent",
+    "apm.dashboard"
+   ],
+   "evidence": [
+    {
+     "quote": "can monitor the current usage of PostgreSQL connections through the PgHero link in the Administration view",
+     "start": 8448,
+     "end": 8554
+    },
+    {
+     "quote": "To enable \"Query Stats\" in PgHero",
+     "start": 8679,
+     "end": 8712
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:03.306452Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "administration-view",
+   "title": "Administration view",
+   "class": "ux.view",
+   "tier": "supporting",
+   "description": "The administration area of Mastodon's web interface, which holds the PgHero link and the Content retention settings.",
+   "aliases": [
+    "Administration"
+   ],
+   "acceptable_classes": [
+    "product.feature"
+   ],
+   "evidence": [
+    {
+     "quote": "through the PgHero link in the Administration view",
+     "start": 8504,
+     "end": 8554
+    },
+    {
+     "quote": "review the settings under **Administration** > **Content retention**",
+     "start": 22175,
+     "end": 22243
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:16.088525Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "devops-permission",
+   "title": "DevOps permission",
+   "class": "security.permission",
+   "tier": "supporting",
+   "description": "The Mastodon permission that lets a user role monitor PostgreSQL connection usage through PgHero.",
+   "aliases": [
+    "DevOps",
+    "`DevOps` permissions",
+    "DevOps permissions"
+   ],
+   "acceptable_classes": [
+    "security.role"
+   ],
+   "evidence": [
+    {
+     "quote": "User roles with `DevOps` permissions in Mastodon can monitor the current usage of PostgreSQL connections",
+     "start": 8399,
+     "end": 8503
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:22.439449Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "redis",
+   "title": "Redis",
+   "class": "technology.systemsoftware",
+   "tier": "core",
+   "description": "The in-memory data store used throughout Mastodon: it backs home and list feeds, Sidekiq queues and the streaming API, and serves as a volatile cache.",
+   "aliases": [
+    "Redis instance",
+    "Redis instances"
+   ],
+   "evidence": [
+    {
+     "quote": "Redis is used widely throughout the application, but some uses are more important than others.",
+     "start": 13659,
+     "end": 13753
+    },
+    {
+     "quote": "Redis is also used for volatile caching.",
+     "start": 14002,
+     "end": 14042
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:26.745720Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "home-feeds",
+   "title": "Home feeds",
+   "class": "data-store.collection",
+   "tier": "supporting",
+   "description": "Users' home feeds, kept in Redis as data that should not be lost.",
+   "acceptable_classes": [
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "Home feeds, list feeds, and Sidekiq queues as well as the streaming API are backed by Redis",
+     "start": 13754,
+     "end": 13845
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:30.722091Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "list-feeds",
+   "title": "List feeds",
+   "class": "data-store.collection",
+   "tier": "supporting",
+   "description": "Users' list feeds, kept in Redis as data that should not be lost.",
+   "acceptable_classes": [
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "Home feeds, list feeds, and Sidekiq queues as well as the streaming API are backed by Redis",
+     "start": 13754,
+     "end": 13845
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:31.956370Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "cache-redis",
+   "title": "Cache Redis database",
+   "class": "data-store.database",
+   "tier": "core",
+   "description": "A separate Redis database given only to caching, configured with the CACHE_REDIS_ variables; it may skip saving to disk and evict keys.",
+   "aliases": [
+    "Separate Redis for cache",
+    "Redis database for caching",
+    "separate Redis database for caching",
+    "cache"
+   ],
+   "acceptable_classes": [
+    "technology.systemsoftware"
+   ],
+   "data": {
+    "engine": "Redis"
+   },
+   "evidence": [
+    {
+     "quote": "you can allocate a separate Redis database specifically for caching",
+     "start": 14130,
+     "end": 14197
+    },
+    {
+     "quote": "When configuring the Redis database for caching, it is possible to disable background saving to disk",
+     "start": 14418,
+     "end": 14518
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:37.097604Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "sidekiq-redis",
+   "title": "Sidekiq Redis instance",
+   "class": "data-store.database",
+   "tier": "core",
+   "description": "A separate Redis instance given only to Sidekiq's locks and queues, configured with the SIDEKIQ_REDIS_ variables.",
+   "aliases": [
+    "Separate Redis for Sidekiq",
+    "separate Redis instance for Sidekiq",
+    "redis-sidekiq",
+    "new Redis instance"
+   ],
+   "acceptable_classes": [
+    "technology.systemsoftware"
+   ],
+   "data": {
+    "engine": "Redis"
+   },
+   "evidence": [
+    {
+     "quote": "some instances may benefit from having a separate Redis instance for Sidekiq",
+     "start": 14948,
+     "end": 15024
+    },
+    {
+     "quote": "Make a copy of the Redis configuration file for the new Sidekiq Redis instance:",
+     "start": 15755,
+     "end": 15834
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:43.266899Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "redis-sentinel",
+   "title": "Redis Sentinel",
+   "class": "technology.systemsoftware",
+   "tier": "core",
+   "description": "Redis's high-availability companion: it tracks the Redis instances and directs clients to a new primary when the current one goes down.",
+   "aliases": [
+    "Sentinel",
+    "sentinels",
+    "Redis sentinel"
+   ],
+   "evidence": [
+    {
+     "quote": "Redis Sentinel can be used to track your Redis instances and automatically direct clients to a new primary if one goes down",
+     "start": 17031,
+     "end": 17154
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:46.753844Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "nginx",
+   "title": "nginx",
+   "class": "technology.systemsoftware",
+   "tier": "core",
+   "description": "The web server used to load balance traffic across several streaming server processes.",
+   "evidence": [
+    {
+     "quote": "and then using nginx to load balance traffic to each of those instances",
+     "start": 1923,
+     "end": 1994
+    },
+    {
+     "quote": "An example nginx configuration to route traffic to three different processes",
+     "start": 3456,
+     "end": 3532
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:48.384042Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "prometheus",
+   "title": "Prometheus",
+   "class": "technology.systemsoftware",
+   "tier": "supporting",
+   "description": "The monitoring system the streaming server's metrics endpoint is meant for.",
+   "acceptable_classes": [
+    "technology.technologyservice"
+   ],
+   "evidence": [
+    {
+     "quote": "Note that for Prometheus-based monitoring you should monitor each individual streaming server instance",
+     "start": 3006,
+     "end": 3108
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:50.318064Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "systemd",
+   "title": "systemd",
+   "class": "technology.systemsoftware",
+   "tier": "supporting",
+   "description": "The service manager whose unit files start the Mastodon, PgBouncer and Redis processes.",
+   "evidence": [
+    {
+     "quote": "If you're using the distributed systemd files, then you can start up multiple streaming servers",
+     "start": 3759,
+     "end": 3854
+    },
+    {
+     "quote": "creating multiple systemd services for Sidekiq with different arguments",
+     "start": 7816,
+     "end": 7887
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:56.164188Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "mastodon-systemd-units",
+   "title": "Mastodon systemd service files",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "The systemd unit files distributed with Mastodon, used to start its streaming, web and Sidekiq processes.",
+   "aliases": [
+    "distributed systemd files",
+    "mastodon-streaming@.service",
+    "mastodon-web.service"
+   ],
+   "data": {
+    "artifact_type": "configuration"
+   },
+   "evidence": [
+    {
+     "quote": "If you're using the distributed systemd files, then you can start up multiple streaming servers",
+     "start": 3759,
+     "end": 3854
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:03.935630Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "makara",
+   "title": "Makara",
+   "class": "technology.systemsoftware",
+   "tier": "core",
+   "description": "A third-party database driver used on Mastodon 4.1 and earlier to send writes to the master database and reads to the replica.",
+   "aliases": [
+    "Makara driver",
+    "postgresql_makara"
+   ],
+   "acceptable_classes": [
+    "technology.artifact"
+   ],
+   "evidence": [
+    {
+     "quote": "Use the Makara driver in the web and Sidekiq processes, so that writes go to the master database, while reads go to the replica.",
+     "start": 19479,
+     "end": 19607
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:07.941750Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "rails",
+   "title": "Rails",
+   "class": "technology.systemsoftware",
+   "tier": "supporting",
+   "description": "The framework Mastodon is built on; its built-in replica support is what directs queries to a read replica.",
+   "aliases": [
+    "Ruby on Rails"
+   ],
+   "evidence": [
+    {
+     "quote": "using Rails's built-in replica support",
+     "start": 18261,
+     "end": 18299
+    }
+   ],
+   "acceptable_classes": [
+    "technology.artifact"
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:11.621304Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "replica-support",
+   "title": "Built-in read replica support",
+   "class": "product.softwarecapability",
+   "tier": "core",
+   "description": "From version 4.2 Mastodon itself can direct some queries to a read-only replica, and stops when the replica lags more than a few seconds.",
+   "aliases": [
+    "built-in replica support",
+    "replica support"
+   ],
+   "acceptable_classes": [
+    "product.feature",
+    "application.applicationfunction"
+   ],
+   "evidence": [
+    {
+     "quote": "Mastodon has built-in replica support starting with version 4.2.",
+     "start": 18047,
+     "end": 18111
+    },
+    {
+     "quote": "If your replica is lagging behind for more than a few seconds, then the app will stop sending it queries until it catches up.",
+     "start": 18301,
+     "end": 18426
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:23.221029Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "mastodon-4-2",
+   "title": "Mastodon 4.2",
+   "class": "product.milestone",
+   "tier": "supporting",
+   "description": "The Mastodon release from which built-in read replica support is available.",
+   "aliases": [
+    "version 4.2",
+    "Mastodon >= 4.2"
+   ],
+   "evidence": [
+    {
+     "quote": "Mastodon has built-in replica support starting with version 4.2.",
+     "start": 18047,
+     "end": 18111
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:26.249863Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "metrics-endpoint",
+   "title": "Streaming Prometheus metrics endpoint",
+   "class": "apm.exporterconfig",
+   "tier": "core",
+   "description": "The /metrics endpoint each streaming server exposes with Prometheus metrics about its current load.",
+   "aliases": [
+    "/metrics",
+    "Prometheus endpoint",
+    "`/metrics`"
+   ],
+   "acceptable_classes": [
+    "application.applicationinterface",
+    "api.operation",
+    "technology.technologyinterface"
+   ],
+   "data": {
+    "type": "prometheus",
+    "endpoint": "/metrics"
+   },
+   "evidence": [
+    {
+     "quote": "The streaming server also exposes a Prometheus endpoint on `/metrics` with a lot of metrics",
+     "start": 2181,
+     "end": 2272
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:43.735828Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "metric-connected-clients",
+   "title": "mastodon_streaming_connected_clients",
+   "class": "apm.metricinstrument",
+   "tier": "core",
+   "description": "Number of clients connected to a streaming server, tagged by client type.",
+   "evidence": [
+    {
+     "quote": "`mastodon_streaming_connected_clients`: This is the number of connected clients, tagged by client type (websocket or eventsource)",
+     "start": 2373,
+     "end": 2502
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:47.346149Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "metric-connected-channels",
+   "title": "mastodon_streaming_connected_channels",
+   "class": "apm.metricinstrument",
+   "tier": "core",
+   "description": "Number of channels currently subscribed on a streaming server.",
+   "evidence": [
+    {
+     "quote": "`mastodon_streaming_connected_channels`: This is the number of \"channels\" that are currently subscribed",
+     "start": 2505,
+     "end": 2608
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:48.524698Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "metric-messages-sent-total",
+   "title": "mastodon_streaming_messages_sent_total",
+   "class": "apm.metricinstrument",
+   "tier": "core",
+   "description": "Total messages a streaming server has sent to clients since its last restart.",
+   "evidence": [
+    {
+     "quote": "`mastodon_streaming_messages_sent_total`: This is the total number of messages sent to clients since last restart.",
+     "start": 2723,
+     "end": 2837
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:49.309176Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "metric-redis-messages-received-total",
+   "title": "mastodon_streaming_redis_messages_received_total",
+   "class": "apm.metricinstrument",
+   "tier": "core",
+   "description": "Number of messages a streaming server has received from Redis pubsub.",
+   "evidence": [
+    {
+     "quote": "`mastodon_streaming_redis_messages_received_total`: This is the number of messages received from Redis pubsub",
+     "start": 2840,
+     "end": 2949
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:49.986128Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "health-web",
+   "title": "/health",
+   "class": "api.operation",
+   "tier": "core",
+   "description": "The health check endpoint of the web process, which returns HTTP 200 and the text OK; for load balancers and monitoring tools.",
+   "aliases": [
+    "Web health endpoint",
+    "Web/Puma health endpoint",
+    "`/health`"
+   ],
+   "acceptable_classes": [
+    "api.pathitem",
+    "technology.technologyinterface"
+   ],
+   "data": {
+    "http_path": "/health"
+   },
+   "evidence": [
+    {
+     "quote": "- **Web/Puma:** `/health`",
+     "start": 21824,
+     "end": 21849
+    },
+    {
+     "quote": "These endpoints should both return an HTTP status code of 200, and the text `OK` as a result.",
+     "start": 21899,
+     "end": 21992
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:51.884200Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "health-streaming",
+   "title": "/api/v1/streaming/health",
+   "class": "api.operation",
+   "tier": "core",
+   "description": "The health check endpoint of the streaming API, which returns HTTP 200 and the text OK.",
+   "aliases": [
+    "Streaming health endpoint",
+    "Streaming API health endpoint",
+    "`/api/v1/streaming/health`"
+   ],
+   "acceptable_classes": [
+    "api.pathitem",
+    "technology.technologyinterface"
+   ],
+   "data": {
+    "http_path": "/api/v1/streaming/health"
+   },
+   "evidence": [
+    {
+     "quote": "- **Streaming API:** `/api/v1/streaming/health`",
+     "start": 21850,
+     "end": 21897
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:57.031646Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "instance-endpoint",
+   "title": "Instance endpoint",
+   "class": "api.operation",
+   "tier": "supporting",
+   "description": "The Web API endpoint from which client applications are expected to read the streaming URL.",
+   "acceptable_classes": [
+    "api.pathitem",
+    "application.applicationinterface"
+   ],
+   "evidence": [
+    {
+     "quote": "this also requires applications to correctly request the streaming URL from the instance endpoint",
+     "start": 1506,
+     "end": 1603
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:59.230627Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "load-balancer",
+   "title": "Web load balancer",
+   "class": "technology.technologyservice",
+   "tier": "core",
+   "description": "A cloud provider's virtual load balancer that spreads traffic over several web/Puma servers behind one public IP address and checks their health.",
+   "aliases": [
+    "load balancer",
+    "virtual load balancer",
+    "virtual load balancers",
+    "virtual load balancing solutions"
+   ],
+   "acceptable_classes": [
+    "technology.node",
+    "technology.systemsoftware"
+   ],
+   "evidence": [
+    {
+     "quote": "offer virtual load balancing solutions that distribute network traffic across multiple servers, but provide a single public IP address",
+     "start": 21048,
+     "end": 21182
+    },
+    {
+     "quote": "provision multiple web/Puma servers behind one of these virtual load balancers",
+     "start": 21212,
+     "end": 21290
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:38:15.451849Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "content-retention",
+   "title": "Content retention settings",
+   "class": "product.feature",
+   "tier": "supporting",
+   "description": "The administration settings that limit how long cached remote media and user archives are kept, enforced by a scheduled cleanup task.",
+   "aliases": [
+    "Content retention",
+    "User-generated content retention"
+   ],
+   "acceptable_classes": [
+    "ux.view",
+    "product.softwarecapability"
+   ],
+   "evidence": [
+    {
+     "quote": "review the settings under **Administration** > **Content retention** and set them to values appropriate for your server and users",
+     "start": 22175,
+     "end": 22304
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:38:20.287769Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "media-cache-retention",
+   "title": "Media cache retention",
+   "class": "product.feature",
+   "tier": "core",
+   "description": "The setting for how long media from remote users stays cached on the server.",
+   "aliases": [
+    "media cache retention setting"
+   ],
+   "acceptable_classes": [
+    "data-store.retentionpolicy"
+   ],
+   "evidence": [
+    {
+     "quote": "The media cache retention setting controls how long media from remote users is cached on your server",
+     "start": 22419,
+     "end": 22519
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:38:22.587956Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "user-archive-retention",
+   "title": "User archive retention period",
+   "class": "product.feature",
+   "tier": "core",
+   "description": "The setting for how long backups generated by the server's own users are kept.",
+   "aliases": [
+    "user archive retention"
+   ],
+   "acceptable_classes": [
+    "data-store.retentionpolicy"
+   ],
+   "evidence": [
+    {
+     "quote": "The user archive retention period controls how long backups generated by your own users are kept",
+     "start": 22522,
+     "end": 22618
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:38:25.549231Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "cleanup-task",
+   "title": "Content cleanup task",
+   "class": "application.applicationprocess",
+   "tier": "supporting",
+   "description": "The task that removes content past its retention period; it runs from the background job scheduler without manual triggering.",
+   "aliases": [
+    "cleanup task"
+   ],
+   "acceptable_classes": [
+    "application.applicationfunction",
+    "technology.technologyprocess"
+   ],
+   "evidence": [
+    {
+     "quote": "The cleanup task runs via the background job scheduler, and does not need manual triggering or cron settings.",
+     "start": 22306,
+     "end": 22415
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:38:31.812094Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "db-migrate",
+   "title": "db:migrate",
+   "class": "application.applicationprocess",
+   "tier": "supporting",
+   "description": "The Rails database migration task, which has to connect to PostgreSQL directly because it cannot run through PgBouncer.",
+   "aliases": [
+    "`db:migrate` tasks",
+    "db:migrate tasks",
+    "database migrations",
+    "rails db:migrate"
+   ],
+   "acceptable_classes": [
+    "technology.technologyprocess"
+   ],
+   "evidence": [
+    {
+     "quote": "You cannot use PgBouncer to perform `db:migrate` tasks, but this is easy to work around.",
+     "start": 12950,
+     "end": 13038
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:38:33.473156Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "sidekiq-yml",
+   "title": "config/sidekiq.yml",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "The file holding Sidekiq's default queues and their priorities.",
+   "aliases": [
+    "sidekiq.yml"
+   ],
+   "data": {
+    "artifact_type": "configuration"
+   },
+   "evidence": [
+    {
+     "quote": "The default queues and their priorities are stored in config/sidekiq.yml",
+     "start": 7239,
+     "end": 7311
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:38:35.914301Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "env-production",
+   "title": ".env.production",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "Mastodon's environment file, where the database, Redis and other variables are set.",
+   "aliases": [
+    "environment file",
+    "`.env.production`"
+   ],
+   "data": {
+    "artifact_type": "configuration"
+   },
+   "evidence": [
+    {
+     "quote": "In your `.env.production` file, first off make sure that this is set:",
+     "start": 12537,
+     "end": 12606
+    },
+    {
+     "quote": "In the environment file, you can specify `SIDEKIQ_REDIS_URL`",
+     "start": 15027,
+     "end": 15087
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:38:58.642950Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "database-yml",
+   "title": "config/database.yml",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "The Rails database configuration file; on Mastodon 4.1 and earlier the web processes need a separate copy that uses Makara.",
+   "aliases": [
+    "database.yml"
+   ],
+   "data": {
+    "artifact_type": "configuration"
+   },
+   "evidence": [
+    {
+     "quote": "You will have to use a separate `config/database.yml` file for the web processes",
+     "start": 19758,
+     "end": 19838
+    },
+    {
+     "quote": "Make sure the sidekiq processes run with the stock `config/database.yml`",
+     "start": 20852,
+     "end": 20924
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:39:04.439784Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "redis-sidekiq-service",
+   "title": "redis-sidekiq.service",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "A copy of the default Redis systemd unit that starts the separate Redis instance for Sidekiq.",
+   "aliases": [
+    "/etc/systemd/system/redis-sidekiq.service"
+   ],
+   "data": {
+    "artifact_type": "configuration"
+   },
+   "evidence": [
+    {
+     "quote": "In the `redis-sidekiq.service` file, change the following values:",
+     "start": 15466,
+     "end": 15531
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:39:14.217647Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "redis-sidekiq-conf",
+   "title": "redis-sidekiq.conf",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "A copy of the Redis configuration file with the port, pid file, log file and data directory of the Sidekiq Redis instance.",
+   "aliases": [
+    "/etc/redis/redis-sidekiq.conf"
+   ],
+   "data": {
+    "artifact_type": "configuration"
+   },
+   "evidence": [
+    {
+     "quote": "In this `redis-sidekiq.conf` file, change the following values:",
+     "start": 15904,
+     "end": 15967
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:39:16.582833Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "local-users",
+   "title": "Local users",
+   "class": "business.businessrole",
+   "tier": "supporting",
+   "description": "People with accounts on this server, whose experience decides which queues matter most.",
+   "aliases": [
+    "local users",
+    "your own users",
+    "end-user"
+   ],
+   "acceptable_classes": [
+    "product.persona",
+    "security.actor",
+    "motivation.stakeholder"
+   ],
+   "evidence": [
+    {
+     "quote": "how much it would impact the user experience of your server’s local users if the queue wasn’t working",
+     "start": 6430,
+     "end": 6531
+    },
+    {
+     "quote": "so that local users still see their posts when the server is under load",
+     "start": 6773,
+     "end": 6844
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:39:26.048284Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "other-servers",
+   "title": "Other servers",
+   "class": "application.applicationcomponent",
+   "tier": "supporting",
+   "description": "Remote servers that this server delivers payloads to and receives activities from.",
+   "aliases": [
+    "other servers",
+    "remote servers"
+   ],
+   "acceptable_classes": [
+    "business.businessactor",
+    "security.actor"
+   ],
+   "data": {
+    "type": "external"
+   },
+   "evidence": [
+    {
+     "quote": "Delivery of payloads to other servers.",
+     "start": 6654,
+     "end": 6692
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:39:36.153250Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "fasp",
+   "title": "Fediverse Auxiliary Service Provider",
+   "class": "application.applicationcomponent",
+   "tier": "supporting",
+   "description": "Fediverse Auxiliary Service Providers: servers that provide external services to a Mastodon server.",
+   "aliases": [
+    "FASP",
+    "Fediverse Auxiliary Service Providers",
+    "FASP servers"
+   ],
+   "acceptable_classes": [
+    "business.businessrole",
+    "business.businessactor",
+    "technology.technologyservice"
+   ],
+   "data": {
+    "type": "external"
+   },
+   "evidence": [
+    {
+     "quote": "Management of <abbr title=\"Fediverse Auxiliary Service Provider\">FASP</abbr> interactions with servers providing external services.",
+     "start": 7106,
+     "end": 7237
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:39:38.843368Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "c-scheduler-once",
+   "title": "The scheduler queue runs in only one Sidekiq process",
+   "class": "motivation.constraint",
+   "tier": "supporting",
+   "description": "However many Sidekiq processes run, the scheduler queue must be served by only one of them at a time.",
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "data": {
+    "constraint_type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "however the `scheduler` queue should never be run in more than one Sidekiq process at a time",
+     "start": 7999,
+     "end": 8091
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:39:58.929060Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "c-transaction-pooling",
+   "title": "PgBouncer must use transaction pooling",
+   "class": "motivation.constraint",
+   "tier": "supporting",
+   "description": "Mastodon needs PgBouncer's transaction-based pooling mode, not the default session mode.",
+   "aliases": [
+    "Transaction pooling",
+    "transaction-based pooling mode"
+   ],
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "data": {
+    "constraint_type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "Mastodon requires a different pooling mode than the default session-based one. Specifically, it needs a transaction-based pooling mode.",
+     "start": 11225,
+     "end": 11360
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:40:02.226418Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "c-no-prepared-statements",
+   "title": "No prepared statements with transaction pooling",
+   "class": "motivation.constraint",
+   "tier": "supporting",
+   "description": "With transaction-based pooling Mastodon cannot use prepared statements, so PREPARED_STATEMENTS must be false.",
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "data": {
+    "constraint_type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "Since we’re using transaction-based pooling, we can’t use prepared statements.",
+     "start": 12647,
+     "end": 12725
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:40:09.713996Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "c-no-migrate-via-pgbouncer",
+   "title": "Migrations cannot run through PgBouncer",
+   "class": "motivation.constraint",
+   "tier": "supporting",
+   "description": "db:migrate tasks cannot be performed through PgBouncer and must connect to PostgreSQL directly.",
+   "acceptable_classes": [
+    "motivation.requirement",
+    "motivation.assessment"
+   ],
+   "data": {
+    "constraint_type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "You cannot use PgBouncer to perform `db:migrate` tasks",
+     "start": 12950,
+     "end": 13004
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:40:12.277606Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "c-sidekiq-no-replica",
+   "title": "No read replicas for Sidekiq on Mastodon 4.1 and earlier",
+   "class": "motivation.constraint",
+   "tier": "supporting",
+   "description": "Before 4.2, Sidekiq processes must run with the stock database configuration, because using read replicas there leads to failing jobs and data loss.",
+   "acceptable_classes": [
+    "motivation.requirement",
+    "motivation.assessment"
+   ],
+   "data": {
+    "constraint_type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "Read replicas are currently not supported for the Sidekiq processes, and using them will lead to failing jobs and data loss.",
+     "start": 19632,
+     "end": 19756
+    },
+    {
+     "quote": "Make sure the sidekiq processes run with the stock `config/database.yml` to avoid failing jobs and data loss!",
+     "start": 20852,
+     "end": 20961
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:15.865685Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "r-db-pool",
+   "title": "DB_POOL at least equal to the number of Sidekiq threads",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Each Sidekiq thread needs a database connection, so the pool size must be at least the thread count.",
+   "acceptable_classes": [
+    "motivation.constraint"
+   ],
+   "evidence": [
+    {
+     "quote": "which should be set to a value at least equal to the number of threads",
+     "start": 6250,
+     "end": 6320
+    }
+   ],
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:28.698311Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "r-lb-health",
+   "title": "The load balancer must monitor the health of the web nodes",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "A load balancer has to be configured to check the health of the backend web/Puma nodes, so that traffic is not sent to an unresponsive service.",
+   "acceptable_classes": [
+    "motivation.constraint"
+   ],
+   "evidence": [
+    {
+     "quote": "you need to configure your load balancer to monitor the health of the backend web/Puma nodes, otherwise you may send traffic to a service that is not responsive",
+     "start": 21593,
+     "end": 21753
+    }
+   ],
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:31.886732Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "r-monitor-each-streaming",
+   "title": "Monitor each streaming server instance, not the nginx endpoint",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Prometheus should scrape every streaming server instance itself, since requests through nginx reach an arbitrary instance.",
+   "acceptable_classes": [
+    "motivation.constraint",
+    "motivation.principle"
+   ],
+   "evidence": [
+    {
+     "quote": "for Prometheus-based monitoring you should monitor each individual streaming server instance (not the nginx endpoint)",
+     "start": 3016,
+     "end": 3133
+    }
+   ],
+   "data": {
+    "requirement_type": "non-functional"
+   },
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:40.243668Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "r-clients-request-streaming-url",
+   "title": "Clients request the streaming URL from the instance endpoint",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "With the streaming API on its own subdomain, client applications must read the streaming URL from the instance endpoint instead of assuming the web host.",
+   "acceptable_classes": [
+    "motivation.constraint"
+   ],
+   "data": {
+    "requirement_type": "functional"
+   },
+   "evidence": [
+    {
+     "quote": "this also requires applications to correctly request the streaming URL from the instance endpoint",
+     "start": 1506,
+     "end": 1603
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:44.920090Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "g-fast-http",
+   "title": "Keep HTTP requests fast",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "Tasks are handed to background processing so that HTTP requests stay fast and aborted requests do not affect the tasks.",
+   "acceptable_classes": [
+    "motivation.requirement",
+    "motivation.driver"
+   ],
+   "evidence": [
+    {
+     "quote": "to ensure the HTTP requests are fast, and to prevent HTTP request aborts from affecting the execution of those tasks",
+     "start": 5304,
+     "end": 5420
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:47.825915Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "g-reduce-pg-load",
+   "title": "Reduce the load on the PostgreSQL server",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "The reason to set up a read replica.",
+   "acceptable_classes": [
+    "motivation.driver",
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "To reduce the load on your PostgreSQL server",
+     "start": 17883,
+     "end": 17927
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:53.001619Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "r-never-lose-postgresql",
+   "title": "Never lose the PostgreSQL database",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Losing Redis data can be survived, but the PostgreSQL database must never be lost.",
+   "acceptable_classes": [
+    "motivation.principle",
+    "motivation.assessment"
+   ],
+   "evidence": [
+    {
+     "quote": "unlike the loss of the PostgreSQL database - never lose that!",
+     "start": 13937,
+     "end": 13998
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:56.142684Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "g-redis-ha",
+   "title": "High availability for Redis",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "Redis should survive the loss of an instance, which Redis Sentinel provides.",
+   "aliases": [
+    "High Availability"
+   ],
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "## Redis Sentinel for High Availability",
+     "start": 16706,
+     "end": 16745
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:57.888400Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "a-redis-spof",
+   "title": "A single Redis instance going down can bring Mastodon down",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "By default a deployment has one Redis instance, and its failure can take the whole Mastodon instance down.",
+   "acceptable_classes": [
+    "motivation.driver",
+    "security.threat"
+   ],
+   "data": {
+    "assessment_type": "risk"
+   },
+   "evidence": [
+    {
+     "quote": "However if that instance goes down it can bring the entire Mastodon instance down as well.",
+     "start": 16921,
+     "end": 17011
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:42:02.202116Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "g-stored-assets",
+   "title": "Prevent runaway growth of stored assets",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "The reason to set the content retention settings.",
+   "acceptable_classes": [
+    "motivation.driver",
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "To prevent runaway growth of stored assets",
+     "start": 22131,
+     "end": 22173
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:42:05.446311Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "a-processes-over-threads",
+   "title": "More processes beat more threads for throughput",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "For web throughput, running more processes is better than running more threads.",
+   "acceptable_classes": [
+    "motivation.principle"
+   ],
+   "evidence": [
+    {
+     "quote": "In terms of throughput, more processes are better than more threads.",
+     "start": 753,
+     "end": 821
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:42:09.497358Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "a-connections-follow-threads",
+   "title": "Database connections grow with threads and processes",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "Open PostgreSQL connections equal the total threads of Puma, Sidekiq and the streaming API, so each added streaming process consumes more of them.",
+   "evidence": [
+    {
+     "quote": "Generally, the number of connections open is equal to the total threads in Puma, Sidekiq, and the streaming API combined.",
+     "start": 8556,
+     "end": 8677
+    },
+    {
+     "quote": "The more streaming server processes that you run, the more database connections will be consumed on PostgreSQL",
+     "start": 3282,
+     "end": 3392
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:42:10.820522Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "key": "a-queue-delays",
+   "title": "An overfilled queue delays the queues after it",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "Because Sidekiq checks queues in order, an overfilled first queue delays tasks in the others.",
+   "data": {
+    "assessment_type": "risk"
+   },
+   "evidence": [
+    {
+     "quote": "if the first queue is overfilled, tasks in the other queues may experience delays",
+     "start": 7621,
+     "end": 7702
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:42:12.128001Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  }
+ ],
+ "relationships": [
+  {
+   "source": "mastodon",
+   "predicate": "composes",
+   "target": "web-process",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Mastodon has three types of processes:",
+     "start": 51,
+     "end": 89
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:41.156972Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "mastodon",
+   "predicate": "composes",
+   "target": "streaming-api",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Mastodon has three types of processes:",
+     "start": 51,
+     "end": 89
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:41.281446Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "puma",
+   "predicate": "serves",
+   "target": "web-process",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "- Web (Puma)",
+     "start": 91,
+     "end": 103
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:41.465629Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "redis",
+   "predicate": "serves",
+   "target": "streaming-api",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Home feeds, list feeds, and Sidekiq queues as well as the streaming API are backed by Redis",
+     "start": 13754,
+     "end": 13845
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:41.616103Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "sidekiq",
+   "predicate": "depends-on",
+   "target": "redis",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Redis is used in Sidekiq to keep track of its locks and queue.",
+     "start": 14827,
+     "end": 14889
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:41.767590Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "postgresql",
+   "predicate": "serves",
+   "target": "streaming-api",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "The more streaming server processes that you run, the more database connections will be consumed on PostgreSQL",
+     "start": 3282,
+     "end": 3392
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:41.925305Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "pgbouncer",
+   "predicate": "depends-on",
+   "target": "postgresql",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Here we’ll just have PgBouncer use the same username/password and database name to connect to the underlying PostgreSQL database",
+     "start": 10597,
+     "end": 10725
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:42.081576Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "nginx",
+   "predicate": "serves",
+   "target": "streaming-api",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "and then using nginx to load balance traffic to each of those instances",
+     "start": 1923,
+     "end": 1994
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:42.242118Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "redis-sentinel",
+   "predicate": "depends-on",
+   "target": "redis",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Redis Sentinel can be used to track your Redis instances and automatically direct clients to a new primary if one goes down",
+     "start": 17031,
+     "end": 17154
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:42.393234Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "cache-redis",
+   "predicate": "depends-on",
+   "target": "redis",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "you can allocate a separate Redis database specifically for caching",
+     "start": 14130,
+     "end": 14197
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:42.550153Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "sidekiq-redis",
+   "predicate": "depends-on",
+   "target": "redis",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "some instances may benefit from having a separate Redis instance for Sidekiq",
+     "start": 14948,
+     "end": 15024
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:42.699693Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "read-replica",
+   "predicate": "replicates",
+   "target": "primary-db",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "so that writes go to the master database, while reads go to the replica",
+     "start": 19535,
+     "end": 19606
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:42.849043Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "primary-db",
+   "predicate": "depends-on",
+   "target": "postgresql",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Add a line under `databases` listing the PostgreSQL databases you want to connect to.",
+     "start": 10511,
+     "end": 10596
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:42.995918Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "pgbouncer",
+   "predicate": "accesses",
+   "target": "pgbouncer-ini",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "The `listen_addr` and `listen_port` tell PgBouncer which address/port to accept connections.",
+     "start": 10856,
+     "end": 10948
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:43.153646Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "pgbouncer",
+   "predicate": "accesses",
+   "target": "userlist-txt",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Put `md5` as the `auth_type` (assuming you’re using the md5 format in `userlist.txt`):",
+     "start": 11028,
+     "end": 11114
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:43.318873Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "sidekiq",
+   "predicate": "accesses",
+   "target": "sidekiq-yml",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "The default queues and their priorities are stored in config/sidekiq.yml",
+     "start": 7239,
+     "end": 7311
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:43.473888Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "load-balancer",
+   "predicate": "serves",
+   "target": "web-process",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "provision multiple web/Puma servers behind one of these virtual load balancers",
+     "start": 21212,
+     "end": 21290
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:43.650137Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "makara",
+   "predicate": "serves",
+   "target": "web-process",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Use the Makara driver in the web and Sidekiq processes",
+     "start": 19479,
+     "end": 19533
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:43.819128Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "metric-connected-clients",
+   "predicate": "monitors",
+   "target": "streaming-api",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "with a lot of metrics to help you understand the current load on your Mastodon streaming server, some key metrics are:",
+     "start": 2251,
+     "end": 2369
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:44.201668Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "metric-connected-clients",
+   "predicate": "flows-to",
+   "target": "metrics-endpoint",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "The streaming server also exposes a Prometheus endpoint on `/metrics` with a lot of metrics",
+     "start": 2181,
+     "end": 2272
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:44.364951Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "metric-connected-channels",
+   "predicate": "monitors",
+   "target": "streaming-api",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "with a lot of metrics to help you understand the current load on your Mastodon streaming server, some key metrics are:",
+     "start": 2251,
+     "end": 2369
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:44.528030Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "metric-connected-channels",
+   "predicate": "flows-to",
+   "target": "metrics-endpoint",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "The streaming server also exposes a Prometheus endpoint on `/metrics` with a lot of metrics",
+     "start": 2181,
+     "end": 2272
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:44.687264Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "metric-messages-sent-total",
+   "predicate": "monitors",
+   "target": "streaming-api",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "with a lot of metrics to help you understand the current load on your Mastodon streaming server, some key metrics are:",
+     "start": 2251,
+     "end": 2369
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:44.847658Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "metric-messages-sent-total",
+   "predicate": "flows-to",
+   "target": "metrics-endpoint",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "The streaming server also exposes a Prometheus endpoint on `/metrics` with a lot of metrics",
+     "start": 2181,
+     "end": 2272
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:44.999416Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "metric-redis-messages-received-total",
+   "predicate": "monitors",
+   "target": "streaming-api",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "with a lot of metrics to help you understand the current load on your Mastodon streaming server, some key metrics are:",
+     "start": 2251,
+     "end": 2369
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:45.149648Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "metric-redis-messages-received-total",
+   "predicate": "flows-to",
+   "target": "metrics-endpoint",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "The streaming server also exposes a Prometheus endpoint on `/metrics` with a lot of metrics",
+     "start": 2181,
+     "end": 2272
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:45.284233Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "a-redis-spof",
+   "predicate": "influence",
+   "target": "g-redis-ha",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "To alleviate this, Redis Sentinel can be used to track your Redis instances",
+     "start": 17012,
+     "end": 17087
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:45.439425Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "redis",
+   "predicate": "serves",
+   "target": "mastodon",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Redis is used widely throughout the application, but some uses are more important than others.",
+     "start": 13659,
+     "end": 13753
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:45.596194Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "postgresql",
+   "predicate": "serves",
+   "target": "web-process",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Generally, the number of connections open is equal to the total threads in Puma, Sidekiq, and the streaming API combined.",
+     "start": 8556,
+     "end": 8677
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:45.752640Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "sidekiq",
+   "predicate": "depends-on",
+   "target": "postgresql",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "It is important to note that each thread requires a database connection",
+     "start": 6065,
+     "end": 6136
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:45.906490Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "pghero",
+   "predicate": "depends-on",
+   "target": "postgresql",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "can monitor the current usage of PostgreSQL connections through the PgHero link",
+     "start": 8448,
+     "end": 8527
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:46.064964Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "pgbouncer",
+   "predicate": "serves",
+   "target": "mastodon",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Next up, configure Mastodon to use port 6432 (PgBouncer) instead of 5432 (PostgreSQL)",
+     "start": 12727,
+     "end": 12812
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:46.227640Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "rails",
+   "predicate": "serves",
+   "target": "mastodon",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "some queries will be directed to your read-only replica, when possible, using Rails's built-in replica support",
+     "start": 18189,
+     "end": 18299
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:46.374820Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "health-web",
+   "predicate": "serves",
+   "target": "web-process",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "- **Web/Puma:** `/health`",
+     "start": 21824,
+     "end": 21849
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:46.549563Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "health-streaming",
+   "predicate": "serves",
+   "target": "streaming-api",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "- **Streaming API:** `/api/v1/streaming/health`",
+     "start": 21850,
+     "end": 21897
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:46.702814Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "replica-support",
+   "predicate": "scheduled-for",
+   "target": "mastodon-4-2",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Mastodon has built-in replica support starting with version 4.2.",
+     "start": 18047,
+     "end": 18111
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:46.870252Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "systemd",
+   "predicate": "accesses",
+   "target": "mastodon-systemd-units",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "If you're using the distributed systemd files, then you can start up multiple streaming servers",
+     "start": 3759,
+     "end": 3854
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:47.019971Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "pgbouncer-md5-auth",
+   "predicate": "authenticates",
+   "target": "mastodon-db-user",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Add the `mastodon` user to the `userlist.txt`:",
+     "start": 9659,
+     "end": 9705
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:47.383703Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  },
+  {
+   "source": "pgbouncer-md5-auth",
+   "predicate": "authenticates",
+   "target": "pgbouncer-admin-user",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "You’ll also want to create a `pgbouncer` admin user to log in to the PgBouncer admin database.",
+     "start": 10150,
+     "end": 10244
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:47.545878Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
+  }
+ ],
+ "excluded": [
+  {
+   "label": "WEB_CONCURRENCY / MAX_THREADS / STREAMING_API_BASE_URL / PORT / BIND / SOCKET / DB_POOL / PREPARED_STATEMENTS / DB_HOST / DB_USER / DB_NAME / DB_PASS / DB_PORT / RAILS_ENV",
+   "reason": "no DR class fits: a named environment variable is a runtime configuration setting of a process. DR has configuration files (technology.artifact) and telemetry or security configs, but no type for one named setting; technology.artifact needs a file, and an attribute of the component has no slot for it. The files that hold them (.env.production) are captured."
+  },
+  {
+   "label": "CACHE_REDIS_URL / CACHE_REDIS_HOST / CACHE_REDIS_PORT / SIDEKIQ_REDIS_URL / SIDEKIQ_REDIS_HOST / SIDEKIQ_REDIS_PORT / REDIS_SENTINEL_MASTER and the sentinel list variable",
+   "reason": "no DR class fits: environment variables again (Redis connection settings); the stores they point at are captured as databases."
+  },
+  {
+   "label": "REPLICA_DB_HOST / REPLICA_DB_PORT / REPLICA_DB_NAME / REPLICA_DB_USER / REPLICA_DB_PASS / REPLICA_PREPARED_STATEMENTS / REPLICA_DB_TASKS / REPLICA_DATABASE_URL",
+   "reason": "no DR class fits: environment variables again (replica connection settings); the replica and the capability they configure are captured."
+  },
+  {
+   "label": "listen_addr / listen_port / auth_type / admin_users / pool_mode / max_client_conn / default_pool_size",
+   "reason": "no DR class fits: keys inside pgbouncer.ini, single configuration settings below the file, which is captured as the artifact."
+  },
+  {
+   "label": "sidekiq -c / sidekiq -q / least_conn / fail_timeout / port 6479 / pidfile / logfile / dir / ExecStart / PIDFile / ReadWritePaths / Alias",
+   "reason": "Command-line arguments and example configuration lines; settings of the software they belong to, not elements."
+  },
+  {
+   "label": "STREAMING_CLUSTER_NUM / streaming clustering / Node.js",
+   "reason": "Describes previous versions of Mastodon: the variable was removed, and Node.js is named only as what load balanced the old cluster workers (history, rule 1)."
+  },
+  {
+   "label": "port 4000 / 4001 / 4002 / 5432 / 6432",
+   "reason": "Listening ports are attributes of their component."
+  },
+  {
+   "label": "mastodon-streaming@4000.service / mastodon-streaming / pgbouncer (systemd unit) / redis.service / redis.conf",
+   "reason": "systemd unit names and default files named in example commands or as templates to copy; the distributed Mastodon unit files are captured as one artifact."
+  },
+  {
+   "label": "psql / md5sum / md5 / apt / bundle exec / systemctl / tail / RELOAD / ALTER USER",
+   "reason": "Command-line tools and statements used in the example commands."
+  },
+  {
+   "label": "/var/log/postgresql/pgbouncer.log / redis-server-sidekiq.log / redis-server-sidekiq.pid / /var/lib/redis-sidekiq",
+   "reason": "Log files, pid files and a data directory named in example configuration: operational paths, not elements."
+  },
+  {
+   "label": "PgBouncer admin database (pgbouncer)",
+   "reason": "PgBouncer's virtual admin console, named only as where the admin user logs in."
+  },
+  {
+   "label": "Debian / Ubuntu / macOS / OpenBSD",
+   "reason": "Operating systems named only to qualify install and hashing commands."
+  },
+  {
+   "label": "DigitalOcean / AWS / Hetzner",
+   "reason": "Named only as examples of cloud providers that offer load balancers."
+  },
+  {
+   "label": "locks",
+   "reason": "Named in passing as something Redis keeps for Sidekiq; home and list feeds and the Sidekiq queues are captured."
+  },
+  {
+   "label": "Redis pubsub",
+   "reason": "Named only inside the definition of a metric."
+  },
+  {
+   "label": "connection pooling / load balancing / volatile caching / background saving to disk / key eviction policy / maximum memory limit",
+   "reason": "What a piece of software does or a way of configuring it; the software is the element. The rule that Mastodon needs transaction pooling is captured as a constraint."
+  },
+  {
+   "label": "websocket / eventsource / HTTP and WebSocket connections",
+   "reason": "Connection types the streaming API serves: attributes of that component."
+  },
+  {
+   "label": "clients / applications",
+   "reason": "Client software of the users, outside the system and not named."
+  },
+  {
+   "label": "third-party monitoring/alerting utility",
+   "reason": "An unnamed kind of tool that could use the health endpoints."
+  },
+  {
+   "label": "Mastodon <= 4.1",
+   "reason": "A version boundary heading the legacy replica procedure; only 4.2, the release that delivers built-in replica support, is captured as a milestone."
+  },
+  {
+   "label": "query stats guide / Using Redis as an LRU cache / Redis sentinel documentation / Makara documentation / replication guide",
+   "reason": "Link text pointing to other documentation."
+  },
+  {
+   "label": "threads max out CPU, processes max out RAM / 800-1200 streaming connections for 50,000 accounts",
+   "reason": "Background on how threads and processes use resources, and an illustrative sizing example (\"For example\"); neither is stated as a goal, requirement or finding about this system. The throughput judgement and the connection-count finding beside them are captured."
+  },
+  {
+   "label": "trending hashtags / imports / backups / e-mails / posts / remote activities / payloads",
+   "reason": "Examples of work the queues carry, given inside the queue definitions."
+  },
+  {
+   "label": "remote users",
+   "reason": "Named once to define the media cache; people on other servers, covered by 'Other servers'."
+  },
+  {
+   "label": "background job scheduler",
+   "reason": "Named once as what runs the cleanup task; the text does not say which component it is (Sidekiq's scheduler queue is captured)."
+  },
+  {
+   "label": "Query Stats",
+   "reason": "A feature of PgHero (third-party software) named only in a setup note."
+  },
+  {
+   "label": "user roles",
+   "reason": "Mastodon's role system named in general; the DevOps permission is captured."
+  },
+  {
+   "label": "replica lag cutoff",
+   "reason": "Behaviour of built-in replica support, taken from its description (rule 4)."
+  }
+ ]
+}

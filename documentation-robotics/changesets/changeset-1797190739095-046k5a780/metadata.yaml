@@ -1,0 +1,18 @@
+id: changeset-1797190739095-046k5a780
+name: close-model-gaps-pr-2157
+description: |-
+  Close model gaps found reviewing PR #2157 (#1939, demo dataset audiences).
+
+  The Dashboard's empty state gained an "All demo datasets" button that opens the demo dataset picker, but the model has no path from the empty state to `ux.view.demo-dataset-picker` (the picker has no incoming open/navigate link at all).
+
+  **In scope:**
+  - `ux.actioncomponent.all-demo-datasets-button` (new): composed by `ux.subview.dashboard-empty-state`, navigates-to `ux.view.demo-dataset-picker`
+
+  **Done when:** the empty state reaches the picker through the button in the model, and changeset_brief shows no unwired expected links.
+created: 2026-12-13T19:38:59.111Z
+modified: 2026-12-13T19:42:45.899Z
+status: committed
+baseSnapshot: v2:sha256:db85a5c80fca1909044d11a493a94a20755afa06004cc4008816d4e469a268a2
+origin:
+  kind: plan
+purpose: plan

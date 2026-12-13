@@ -1346,3 +1346,18 @@ motivation.requirement.proposal-authors-delete-or-move-by-filter:
     created_at: 2026-12-13T16:46:35.770Z
     updated_at: 2026-12-13T16:46:35.770Z
     version: 1
+motivation.requirement.first-run-offers-user-demo-datasets:
+  id: b5a3c60a-7369-4419-b05b-cec1e16425ca
+  path: motivation.requirement.first-run-offers-user-demo-datasets
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: First Run Offers User Demo Datasets
+  description: "#1939: demo data ships from the repo under local-server/datafiles/ and loads through the admin demo datasets, so a fresh workspace reaches the demo state from those files alone, with no copied database. Each demo dataset has an audience: users or developers. The app's first run (the Dashboard's empty state) offers the users' datasets; developer datasets stay in the demo dataset picker. Owner, 2026-12-13: software-architecture is for users, dr-spec for developers."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-13T19:14:02.852Z
+    updated_at: 2026-12-13T19:14:02.852Z
+    version: 1

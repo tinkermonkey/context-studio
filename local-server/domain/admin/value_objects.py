@@ -74,6 +74,13 @@ class ComponentStatus:
     details: str = ""
 
 
+class DemoDatasetAudience(str, Enum):
+    """Who a demo dataset is for: the app's first run offers the datasets for users."""
+
+    USERS = "users"
+    DEVELOPERS = "developers"
+
+
 def _make_empty_mapping_proxy() -> MappingProxyType:
     """Create an empty MappingProxyType for default factory."""
     return MappingProxyType({})
@@ -91,6 +98,7 @@ class DemoDatasetDescriptor:
         paper_count: Number of paper fixtures that back the canon.
         taxonomy_count: Number of top-level taxonomies the dataset will create.
         class_count: Number of classes the dataset will materialize.
+        audience: Who the dataset is for; the first run offers the datasets for users.
     """
 
     name: str
@@ -99,6 +107,7 @@ class DemoDatasetDescriptor:
     paper_count: int
     taxonomy_count: int
     class_count: int
+    audience: DemoDatasetAudience
 
 
 @dataclass(frozen=True)

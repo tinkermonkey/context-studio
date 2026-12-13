@@ -52,8 +52,18 @@ TIERS = ("core", "supporting")
 SCHEMA_CHANGE_KEY = "schema_change"
 SCHEMA_CHANGE_FIELDS = frozenset({"text", "claim_key", "intended_class"})
 # Which documents a refinement loop optimises on, and which only vetoes (never selects).
-DEV_DOCUMENTS = ("edit_check", "gitlab_architecture")
-HOLDOUT_DOCUMENTS = ("wikimedia_enterprise",)
+# wikimedia_enterprise was the holdout until 2026-12-05 (#1968); it had been used in prompt work.
+DEV_DOCUMENTS = (
+    "aosa_llvm",
+    "edit_check",
+    "gitlab_architecture",
+    "mastodon_overview",
+    "mastodon_scaling",
+    "software_architecture",
+    "software_design_pattern",
+    "wikimedia_enterprise",
+)
+HOLDOUT_DOCUMENTS = ("activitypub", "microservices")
 # The layer whose individuals are statements rather than named things.
 STATEMENT_LAYER = "motivation"
 # Share of the shorter passage two passages must have in common to be the same passage.

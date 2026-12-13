@@ -65,7 +65,8 @@
     "Rails",
     "Rails application",
     "core Rails Application",
-    "GitLab web app"
+    "GitLab web app",
+    "GitLab Rails application"
    ],
    "data": {
     "type": "internal"
@@ -755,7 +756,8 @@
    "tier": "supporting",
    "description": "Internal API operation GitLab Shell calls to check whether the user may perform the requested Git action.",
    "aliases": [
-    "/api/internal/allowed"
+    "/api/internal/allowed",
+    "Internal API allowed endpoint"
    ],
    "evidence": [
     {
@@ -1071,7 +1073,8 @@
    "tier": "core",
    "description": "The persistent relational database for application metadata and user information.",
    "aliases": [
-    "Postgres"
+    "Postgres",
+    "PostgreSQL (Praefect)"
    ],
    "acceptable_classes": [
     "data-store.database"
@@ -1417,7 +1420,10 @@
     "by": "user",
     "at": "2026-12-04T17:44:34.341839Z",
     "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
-   }
+   },
+   "aliases": [
+    "Log responsibly"
+   ]
   },
   {
    "key": "ssh-server",
@@ -1522,7 +1528,8 @@
    "description": "The Git program itself, run on the server by Gitaly and on the client by users.",
    "aliases": [
     "Git on server",
-    "Git on client"
+    "Git on client",
+    "git_json.log"
    ],
    "evidence": [
     {
@@ -1802,7 +1809,8 @@
    "description": "The HTTP and HTTPS entry point on TCP 80 and 443 that browsers, Git clients, Runner and Geo connect to.",
    "aliases": [
     "HTTP/HTTPS",
-    "TCP 80, 443"
+    "TCP 80, 443",
+    "Web HTTP Requests interface"
    ],
    "data": {
     "protocol": "https"
@@ -2188,7 +2196,9 @@
    "title": "Community Edition",
    "aliases": [
     "CE",
-    "Community Edition (CE)"
+    "Community Edition (CE)",
+    "GitLab Community Edition (CE)",
+    "GitLab Community Edition"
    ],
    "class": "business.product",
    "tier": "core",
@@ -2214,7 +2224,9 @@
    "title": "Enterprise Edition",
    "aliases": [
     "EE",
-    "Enterprise Edition (EE)"
+    "Enterprise Edition (EE)",
+    "GitLab Enterprise Edition (EE)",
+    "GitLab Enterprise Edition"
    ],
    "class": "business.product",
    "tier": "core",
@@ -2658,7 +2670,10 @@
     "by": "user",
     "at": "2026-12-04T17:48:42.408722Z",
     "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
-   }
+   },
+   "aliases": [
+    "Systems administrators and GitLab Support Engineers"
+   ]
   },
   {
    "key": "distribution-team",
@@ -2884,7 +2899,8 @@
    "tier": "supporting",
    "description": "Praefect's own PostgreSQL database (component diagram only).",
    "aliases": [
-    "PraefectPGSQL"
+    "PraefectPGSQL",
+    "Praefect PostgreSQL"
    ],
    "acceptable_classes": [
     "technology.systemsoftware"
@@ -2931,7 +2947,8 @@
    "tier": "core",
    "description": "Services that share state exchange it through APIs rather than files, so components work on both Linux packages and Kubernetes.",
    "aliases": [
-    "API-first"
+    "API-first",
+    "Exchange information through APIs, not files"
    ],
    "data": {
     "category": "architecture"
@@ -3102,6 +3119,560 @@
     "by": "user",
     "at": "2026-12-04T17:50:43.878568Z",
     "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
+  },
+  {
+   "key": "gitlab-public-directory",
+   "title": "gitlab/public directory",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Workhorse accesses the `gitlab/public` directory, bypassing the\nPuma application server to serve static pages",
+     "start": 1721,
+     "end": 1830
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:14:43.103930Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "be-specific-about-components-when-troubleshooting",
+   "title": "Be specific about components when troubleshooting",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "When troubleshooting or debugging, be as specific as possible as to which component you are referencing.",
+     "start": 21318,
+     "end": 21422
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:15:26.370685Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "git-http-ssh-requests",
+   "title": "Git HTTP/SSH requests",
+   "class": "application.applicationinterface",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Git HTTP/SSH Requests (Pushing/Pulling Git Data)",
+     "start": 34320,
+     "end": 34368
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:17:28.470003Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "gitlab-log-directory",
+   "title": "GitLab log directory",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "`/home/git/gitlab/log/` usually contains `application.log`, `production.log`, `sidekiq.log`, `puma.stdout.log`, `git_json.log`, and `puma.stderr.log`.",
+     "start": 42851,
+     "end": 43001
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:18:08.325965Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "add-gitlab-yml-settings-to-omnibus-charts-and-gdk",
+   "title": "Add gitlab.yml settings to Omnibus, Charts and GDK",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "When adding a setting to `gitlab.yml`:\n\n1. Ensure that it is also\n   added to Omnibus.",
+     "start": 44753,
+     "end": 44839
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:18:23.688396Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "faster-request-response-cycle",
+   "title": "Faster request/response cycle",
+   "class": "motivation.value",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Background jobs allow GitLab to provide a faster request/response cycle by moving work into the background.",
+     "start": 33207,
+     "end": 33314
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:26:52.544865Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "git-http-ssh-requests-interface",
+   "title": "Git HTTP/SSH Requests interface",
+   "class": "application.applicationinterface",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Git HTTP/SSH Requests (Pushing/Pulling Git Data)",
+     "start": 34320,
+     "end": 34368
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:27:44.234102Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "never-manually-edit-ssh-keys-file",
+   "title": "Never manually edit SSH keys file",
+   "class": "motivation.constraint",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "The file in that location should never be manually edited.",
+     "start": 2540,
+     "end": 2598
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:29:18.887998Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   },
+   "aliases": [
+    "SSH keys file must never be manually edited"
+   ]
+  },
+  {
+   "key": "var-log-apache2",
+   "title": "/var/log/apache2/",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "`/var/log/apache2/` contains error and output logs (on Ubuntu).",
+     "start": 43264,
+     "end": 43327
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:31:10.991504Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "auth-log",
+   "title": "auth.log",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "`/var/log/auth.log` auth log (on Ubuntu).",
+     "start": 43071,
+     "end": 43112
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:31:15.252552Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "bare-repositories-directory",
+   "title": "Bare repositories directory",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "The bare repositories are located in `/home/git/repositories`.",
+     "start": 40549,
+     "end": 40611
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:31:23.717129Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "carefully-consider-shared-state-between-services",
+   "title": "Carefully consider shared state between services",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "In other words, the shared state between services needs to be carefully considered when",
+     "start": 3931,
+     "end": 4018
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:29:33.457508Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "distributed-tracing-configuration",
+   "title": "Distributed Tracing configuration",
+   "class": "apm.traceconfiguration",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Distributed Tracing configuration",
+     "start": 44144,
+     "end": 44177
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:31:30.864858Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "gitaly-api",
+   "title": "Gitaly API",
+   "class": "application.applicationinterface",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Gitaly executes Git operations from GitLab Shell and the GitLab web app, and provides an API to the",
+     "start": 2833,
+     "end": 2932
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:32:01.150619Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "gitlab-configuration-directory",
+   "title": "GitLab configuration directory",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "GitLab has configuration files located in `/home/git/gitlab/config/*`.",
+     "start": 43549,
+     "end": 43619
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:37:32.409198Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "gitlab-operates-under-a-single-codebase",
+   "title": "GitLab operates under a single codebase",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "The EE repository has been archived. GitLab now operates under a single codebase.",
+     "start": 187,
+     "end": 268
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:29:40.725841Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "gitlab-requires-s3-compatible-object-storage",
+   "title": "GitLab requires S3-compatible object storage",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "GitLab requires an S3-compatible object storage for storing data such as CI artifacts, LFS objects, uploads, and container registry images.",
+     "start": 28579,
+     "end": 28718
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:19:53.268608Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "gitlab-check-rake-task",
+   "title": "gitlab:check Rake task",
+   "class": "application.applicationfunction",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "bundle exec rake gitlab:check RAILS_ENV=production",
+     "start": 45278,
+     "end": 45328
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:34:07.715391Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "gitlab-env-info-rake-task",
+   "title": "gitlab:env:info Rake task",
+   "class": "application.applicationfunction",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "bundle exec rake gitlab:env:info RAILS_ENV=production",
+     "start": 45224,
+     "end": 45277
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:34:19.161124Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "postgresql-init-script",
+   "title": "PostgreSQL init script",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "$ /etc/init.d/postgresql",
+     "start": 42651,
+     "end": 42675
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:36:28.205547Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "propagate-gitlab-yml-settings-to-all-deployment-methods",
+   "title": "Propagate gitlab.yml settings to all deployment methods",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "When adding a setting to `gitlab.yml`:",
+     "start": 44753,
+     "end": 44791
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:29:56.566779Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "puma-stderr-log",
+   "title": "puma.stderr.log",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "`git_json.log`, and `puma.stderr.log`.",
+     "start": 42963,
+     "end": 43001
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:36:00.008672Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "puma-stdout-log",
+   "title": "puma.stdout.log",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "`puma.stdout.log`, `git_json.log`, and `puma.stderr.log`.",
+     "start": 42944,
+     "end": 43001
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:35:58.028189Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "require-s3-compatible-object-storage",
+   "title": "Require S3-compatible object storage",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "GitLab requires an S3-compatible object storage for storing data such as CI artifacts, LFS objects, uploads, and container registry images.",
+     "start": 28579,
+     "end": 28718
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:30:07.211904Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "secure-auth-log",
+   "title": "secure auth log",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "`/var/log/secure` auth log (on RHEL).",
+     "start": 43115,
+     "end": 43152
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:35:55.583779Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "smarthttpservice-inforefsuploadpack",
+   "title": "SmartHTTPService.InfoRefsUploadPack",
+   "class": "application.applicationservice",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Workhorse->>+Gitaly: SmartHTTPService.InfoRefsUploadPack request",
+     "start": 36142,
+     "end": 36206
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:34:37.723474Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "smarthttpservice-postuploadpack",
+   "title": "SmartHTTPService.PostUploadPack",
+   "class": "application.applicationservice",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Workhorse->>+Gitaly: SmartHTTPService.PostUploadPack request",
+     "start": 36704,
+     "end": 36764
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:34:45.594545Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "ssh-daemon-init-script",
+   "title": "SSH daemon init script",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "SSH daemon:\n\n```plaintext\n/etc/init.d/sshd",
+     "start": 42186,
+     "end": 42228
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:35:38.047236Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+   }
+  },
+  {
+   "key": "sshservice-sshuploadpack",
+   "title": "SSHService.SSHUploadPack",
+   "class": "application.applicationservice",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "GitLab Shell->>+Gitaly: SSHService.SSHUploadPack request",
+     "start": 38699,
+     "end": 38755
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:35:01.309401Z",
+    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
    }
   }
  ],
@@ -4693,6 +5264,14 @@
   {
    "label": "Project page / Configuration",
    "reason": "Link lists repeated under every component heading (boilerplate); the installation methods they name (Omnibus, Charts, GDK) are captured once as artifacts."
+  },
+  {
+   "label": "Gitaly handles all Git access",
+   "reason": "Duplicate"
+  },
+  {
+   "label": "Puma is the default web server",
+   "reason": "This is a statement of relationship"
   }
  ]
 }

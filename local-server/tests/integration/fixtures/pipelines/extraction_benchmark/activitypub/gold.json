@@ -1,0 +1,4273 @@
+{
+ "format": "extraction-benchmark/1",
+ "document": {
+  "id": "activitypub",
+  "title": "ActivityPub",
+  "perspective": "protocol specification",
+  "source_url": "https://www.w3.org/TR/2018/REC-activitypub-20180123/",
+  "revision": "W3C Recommendation 23 January 2018",
+  "retrieved": "2026-12-05",
+  "license": "W3C Software and Document License (2015)",
+  "attribution": "This document includes material copied from or derived from ActivityPub, W3C Recommendation 23 January 2018, https://www.w3.org/TR/2018/REC-activitypub-20180123/. Copyright © 2018 W3C® (MIT, ERCIM, Keio, Beihang). Adapted: converted from HTML; the editors and authors list, table of contents, acknowledgements and references removed. See NOTICE.md.",
+  "dataset": {
+   "identifier": "bench-activitypub",
+   "title": "Benchmark: ActivityPub (W3C)"
+  }
+ },
+ "taxonomy": {
+  "identifier": "dr_spec",
+  "reference_source": "documentation_robotics",
+  "spec_version": "0.11.0",
+  "source_commit": "a06f0564a1a32dda9837e6b8053b619bc98ea22b"
+ },
+ "individuals": [
+  {
+   "key": "activitypub",
+   "title": "ActivityPub",
+   "class": "application.applicationinteraction",
+   "tier": "core",
+   "description": "The decentralized social networking protocol the document specifies: a client to server API and a server to server federation protocol over ActivityStreams 2.0.",
+   "aliases": [
+    "ActivityPub protocol",
+    "ActivityPub specification"
+   ],
+   "acceptable_classes": [
+    "application.applicationservice",
+    "application.applicationinterface",
+    "business.product"
+   ],
+   "evidence": [
+    {
+     "quote": "The ActivityPub protocol is a decentralized social networking protocol based upon the ActivityStreams 2.0 data format.",
+     "start": 186,
+     "end": 304
+    },
+    {
+     "quote": "ActivityPub provides two layers:",
+     "start": 2175,
+     "end": 2207
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-05T13:13:24.753159Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "federation-protocol",
+   "title": "Federation Protocol",
+   "class": "application.applicationinteraction",
+   "tier": "core",
+   "description": "The server to server protocol that distributes activities between actors on different servers by posting them to inboxes.",
+   "aliases": [
+    "Server to server protocol",
+    "server to server federation protocol",
+    "federated server to server API",
+    "server-to-server protocol",
+    "Server to Server Interactions",
+    "federation"
+   ],
+   "acceptable_classes": [
+    "application.applicationinterface",
+    "application.applicationservice"
+   ],
+   "evidence": [
+    {
+     "quote": "This protocol is used to distribute activities between actors on different servers, tying them into the same social graph.",
+     "start": 10953,
+     "end": 11075
+    },
+    {
+     "quote": "**A server to server federation protocol** (so decentralized websites can share information)",
+     "start": 2211,
+     "end": 2303
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-05T13:16:35.186290Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "activitystreams",
+   "title": "ActivityStreams 2.0",
+   "class": "data-model.jsonschema",
+   "tier": "core",
+   "description": "The data format and vocabulary ActivityPub is built on: it defines objects, activities, collections and their properties.",
+   "aliases": [
+    "ActivityStreams",
+    "Activity Vocabulary",
+    "Activity-Vocabulary"
+   ],
+   "acceptable_classes": [
+    "business.representation",
+    "technology.artifact"
+   ],
+   "evidence": [
+    {
+     "quote": "ActivityPub uses ActivityStreams for its vocabulary.",
+     "start": 3917,
+     "end": 3969
+    },
+    {
+     "quote": "based upon the ActivityStreams 2.0 data format",
+     "start": 257,
+     "end": 303
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-05T13:16:58.141246Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "ap-context",
+   "title": "ActivityPub JSON-LD context",
+   "class": "data-model.jsonschema",
+   "tier": "core",
+   "description": "The JSON-LD context document at https://www.w3.org/ns/activitystreams that provides the terms ActivityPub adds to ActivityStreams.",
+   "aliases": [
+    "ActivityPub context",
+    "ActivityStreams JSON-LD context"
+   ],
+   "acceptable_classes": [
+    "technology.artifact"
+   ],
+   "evidence": [
+    {
+     "quote": "These terms are provided in the ActivityPub JSON-LD context at `https://www.w3.org/ns/activitystreams`.",
+     "start": 12572,
+     "end": 12675
+    },
+    {
+     "quote": "Implementers *SHOULD* include the ActivityPub context in their object definitions.",
+     "start": 12676,
+     "end": 12758
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-05T13:17:01.970470Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "client",
+   "title": "Client",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "Software that acts on behalf of a user in the client to server protocol; a conformant Client implements the whole client portion of it.",
+   "aliases": [
+    "ActivityPub conformant Client",
+    "clients",
+    "API client"
+   ],
+   "acceptable_classes": [
+    "business.businessrole",
+    "security.actor"
+   ],
+   "evidence": [
+    {
+     "quote": "This designation applies to any implementation of the entirety of the client portion of the client to server protocol.",
+     "start": 11364,
+     "end": 11482
+    },
+    {
+     "quote": "**Clients** are responsible for addressing new Activities appropriately.",
+     "start": 35147,
+     "end": 35219
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-05T13:17:25.496877Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "server",
+   "title": "Server",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "Software hosting actors and their inboxes and outboxes; a conformant Server implements the whole server portion of the client to server protocol.",
+   "aliases": [
+    "ActivityPub conformant Server",
+    "servers",
+    "ActivityPub server"
+   ],
+   "acceptable_classes": [
+    "business.businessrole",
+    "security.actor"
+   ],
+   "evidence": [
+    {
+     "quote": "This designation applies to any implementation of the entirety of the server portion of the client to server protocol.",
+     "start": 11516,
+     "end": 11634
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-05T13:17:30.448749Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "federated-server",
+   "title": "Federated Server",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "A server that implements the whole federation protocol and so delivers activities to, and receives them from, other servers.",
+   "aliases": [
+    "ActivityPub conformant Federated Server",
+    "federated servers"
+   ],
+   "acceptable_classes": [
+    "business.businessrole",
+    "security.actor"
+   ],
+   "evidence": [
+    {
+     "quote": "This designation applies to any implementation of the entirety of the federation protocols.",
+     "start": 11678,
+     "end": 11769
+    },
+    {
+     "quote": "Federated servers *MUST* perform delivery on all Activities posted to the **outbox** according to outbox delivery.",
+     "start": 44875,
+     "end": 44989
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-05T13:17:35.158404Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "user",
+   "title": "User",
+   "class": "business.businessrole",
+   "tier": "core",
+   "description": "Whoever holds accounts on servers and communicates through ActivityPub: real-world people, bots and other automated processes.",
+   "aliases": [
+    "users"
+   ],
+   "acceptable_classes": [
+    "security.actor",
+    "product.persona",
+    "motivation.stakeholder"
+   ],
+   "evidence": [
+    {
+     "quote": "so users, including real-world users, bots, and other automated processes, can communicate with ActivityPub using their accounts on servers",
+     "start": 2339,
+     "end": 2478
+    },
+    {
+     "quote": "In ActivityPub, a user is represented by \"actors\" via the user's accounts on servers.",
+     "start": 2911,
+     "end": 2996
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:39:56.081756Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "implementers",
+   "title": "Implementers",
+   "class": "motivation.stakeholder",
+   "tier": "supporting",
+   "description": "The authors of ActivityPub clients and servers, to whom the specification addresses its requirements and advice.",
+   "aliases": [
+    "implementors",
+    "Client and server authors"
+   ],
+   "acceptable_classes": [
+    "business.businessrole"
+   ],
+   "evidence": [
+    {
+     "quote": "Implementers *SHOULD* include the ActivityPub context in their object definitions.",
+     "start": 12676,
+     "end": 12758
+    },
+    {
+     "quote": "Client and server authors should carefully check how their libraries handle requests",
+     "start": 62499,
+     "end": 62583
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:46:03.127439Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "swwg",
+   "title": "Social Web Working Group",
+   "class": "business.businessactor",
+   "tier": "supporting",
+   "description": "The W3C working group that produced ActivityPub and published it as a Recommendation.",
+   "aliases": [
+    "Working Group"
+   ],
+   "acceptable_classes": [
+    "motivation.stakeholder"
+   ],
+   "evidence": [
+    {
+     "quote": "This document was published by the Social Web Working Group as a Recommendation.",
+     "start": 790,
+     "end": 870
+    },
+    {
+     "quote": "ActivityPub is one of several related specifications being produced by the Social Web Working Group.",
+     "start": 9981,
+     "end": 10081
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:46:17.988349Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "swcg",
+   "title": "Social Web Community Group",
+   "class": "business.businessactor",
+   "tier": "supporting",
+   "description": "The community group that discusses reports on the specification and refines follow-on work such as media upload.",
+   "acceptable_classes": [
+    "motivation.stakeholder"
+   ],
+   "evidence": [
+    {
+     "quote": "These will be discussed by the Social Web Community Group and considered in any future versions of this specification.",
+     "start": 1011,
+     "end": 1129
+    },
+    {
+     "quote": "The Social Web Community Group is refining the protocol in the ActivityPub Media Upload report.",
+     "start": 45248,
+     "end": 45343
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:46:23.560350Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "w3c",
+   "title": "W3C",
+   "class": "business.businessactor",
+   "tier": "supporting",
+   "description": "The standards body whose members reviewed the document and whose Director endorsed it as a Recommendation.",
+   "acceptable_classes": [
+    "motivation.stakeholder"
+   ],
+   "evidence": [
+    {
+     "quote": "This document has been reviewed by W3C Members, by software developers, and by other W3C groups and interested parties, and is endorsed by the Director as a W3C Recommendation.",
+     "start": 1186,
+     "end": 1362
+    }
+   ],
+   "aliases": [],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:46:26.577680Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "object",
+   "title": "Object",
+   "class": "data-model.objectschema",
+   "tier": "core",
+   "description": "The core ActivityStreams type: everything distributed by ActivityPub is an object with an id and a type.",
+   "aliases": [
+    "Objects",
+    "ActivityStreams object"
+   ],
+   "acceptable_classes": [
+    "application.dataobject",
+    "business.businessobject"
+   ],
+   "evidence": [
+    {
+     "quote": "Objects are the core concept around which both ActivityStreams and ActivityPub are built.",
+     "start": 12137,
+     "end": 12226
+    },
+    {
+     "quote": "All objects have the following properties:",
+     "start": 15139,
+     "end": 15181
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:46:39.721031Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "actor",
+   "title": "Actor",
+   "class": "data-model.objectschema",
+   "tier": "core",
+   "description": "The object that represents a user on a server; it carries the inbox, outbox and collection properties.",
+   "aliases": [
+    "Actors",
+    "Actor objects",
+    "ActivityPub actors",
+    "actor's profile"
+   ],
+   "acceptable_classes": [
+    "application.dataobject",
+    "business.businessobject",
+    "security.actor"
+   ],
+   "evidence": [
+    {
+     "quote": "In ActivityPub, a user is represented by \"actors\" via the user's accounts on servers.",
+     "start": 2911,
+     "end": 2996
+    },
+    {
+     "quote": "Actor objects *MUST* have, in addition to the properties mandated by 3.1 Object Identifiers, the following properties:",
+     "start": 20686,
+     "end": 20804
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:46:57.460701Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "activity",
+   "title": "Activity",
+   "class": "application.applicationevent",
+   "tier": "core",
+   "description": "An ActivityStreams object recording that an actor did something to an object; activities are what clients post and servers deliver, and they carry side effects.",
+   "aliases": [
+    "Activities"
+   ],
+   "acceptable_classes": [
+    "data-model.objectschema",
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "Activities as defined by ActivityStreams are the core mechanism for creating, modifying and sharing content within the social graph.",
+     "start": 32156,
+     "end": 32288
+    },
+    {
+     "quote": "Activities sent around in ActivityPub generally follow the pattern of some activity by some actor being taken on some object.",
+     "start": 6309,
+     "end": 6434
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:47:08.926794Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "collection",
+   "title": "Collection",
+   "class": "data-model.objectschema",
+   "tier": "core",
+   "description": "The ActivityStreams type for a set of objects; ActivityPub defines several collections with special behaviour.",
+   "aliases": [
+    "Collections"
+   ],
+   "acceptable_classes": [
+    "application.dataobject",
+    "business.businessobject",
+    "data-store.collection"
+   ],
+   "evidence": [
+    {
+     "quote": "ActivityStreams defines the collection concept; ActivityPub defines several collections with special behavior.",
+     "start": 25233,
+     "end": 25343
+    },
+    {
+     "quote": "Objects are often wrapped in Activities and are contained in streams of Collections, which are themselves subclasses of Objects.",
+     "start": 12227,
+     "end": 12355
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:47:22.042584Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "orderedcollection",
+   "title": "OrderedCollection",
+   "class": "data-model.objectschema",
+   "tier": "core",
+   "description": "The ordered collection type, always presented in reverse chronological order; the inbox and outbox must be of this type.",
+   "acceptable_classes": [
+    "application.dataobject",
+    "business.businessobject",
+    "data-store.collection"
+   ],
+   "evidence": [
+    {
+     "quote": "An `OrderedCollection` *MUST* be presented consistently in reverse chronological order.",
+     "start": 25618,
+     "end": 25705
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:47:28.981602Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "tombstone",
+   "title": "Tombstone",
+   "class": "data-model.objectschema",
+   "tier": "supporting",
+   "description": "The object a server may put in place of a deleted object.",
+   "acceptable_classes": [
+    "application.dataobject",
+    "business.businessobject"
+   ],
+   "evidence": [
+    {
+     "quote": "the server *MAY* replace the `object` with a `Tombstone` of the object that will be displayed in activities which reference the deleted object",
+     "start": 41713,
+     "end": 41855
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:47:43.396359Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "prop-id",
+   "title": "id",
+   "class": "data-model.schemaproperty",
+   "tier": "core",
+   "description": "Every object's unique global identifier: a publicly dereferencable URI, or null for an anonymous object.",
+   "aliases": [
+    "Object identifier",
+    "object ID",
+    "Object Identifiers"
+   ],
+   "evidence": [
+    {
+     "quote": "The object's unique global identifier (unless the object is transient, in which case the `id` *MAY* be omitted).",
+     "start": 15188,
+     "end": 15300
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:47:49.416822Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "prop-type",
+   "title": "type",
+   "class": "data-model.schemaproperty",
+   "tier": "core",
+   "description": "The property giving the type of an object.",
+   "evidence": [
+    {
+     "quote": "The type of the object.",
+     "start": 15309,
+     "end": 15332
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:47:52.378266Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "prop-source",
+   "title": "source",
+   "class": "data-model.schemaproperty",
+   "tier": "core",
+   "description": "The property ActivityPub adds to Object to carry the source the content markup was derived from, with its own content and mediaType.",
+   "aliases": [
+    "source property"
+   ],
+   "evidence": [
+    {
+     "quote": "ActivityPub extends the `Object` by supplying the `source` property.",
+     "start": 16876,
+     "end": 16944
+    },
+    {
+     "quote": "The `source` property is intended to convey some sort of source from which the `content` markup was derived",
+     "start": 16945,
+     "end": 17052
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:47:56.139672Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "prop-streams",
+   "title": "streams",
+   "class": "data-model.schemaproperty",
+   "tier": "core",
+   "description": "Optional actor property listing supplementary collections of interest.",
+   "evidence": [
+    {
+     "quote": "A list of supplementary Collections which may be of interest.",
+     "start": 22252,
+     "end": 22313
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:14.905847Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "prop-preferredusername",
+   "title": "preferredUsername",
+   "class": "data-model.schemaproperty",
+   "tier": "core",
+   "description": "Optional actor property: a short username with no uniqueness guarantee.",
+   "evidence": [
+    {
+     "quote": "A short username which may be used to refer to the actor, with no uniqueness guarantees.",
+     "start": 22335,
+     "end": 22423
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:18.446310Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "prop-endpoints",
+   "title": "endpoints",
+   "class": "data-model.schemaproperty",
+   "tier": "core",
+   "description": "Optional actor property: a JSON object mapping additional, typically server-wide, endpoints.",
+   "aliases": [
+    "endpoints mapping"
+   ],
+   "acceptable_classes": [
+    "data-model.objectschema"
+   ],
+   "evidence": [
+    {
+     "quote": "A json object which maps additional (typically server/domain-wide) endpoints which may be useful either for this actor or someone referencing this actor.",
+     "start": 22437,
+     "end": 22590
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:26.376408Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "prop-url",
+   "title": "url",
+   "class": "data-model.schemaproperty",
+   "tier": "supporting",
+   "description": "ActivityStreams property used on actors for a link to the profile web page.",
+   "evidence": [
+    {
+     "quote": "A link to the actor's \"profile web page\", if not equal to the value of `id`.",
+     "start": 24720,
+     "end": 24796
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:30.352223Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "prop-name",
+   "title": "name",
+   "class": "data-model.schemaproperty",
+   "tier": "supporting",
+   "description": "ActivityStreams property used on actors for the preferred nickname or display name.",
+   "evidence": [
+    {
+     "quote": "The preferred \"nickname\" or \"display name\" of the actor.",
+     "start": 24805,
+     "end": 24861
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:31.484844Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "prop-summary",
+   "title": "summary",
+   "class": "data-model.schemaproperty",
+   "tier": "supporting",
+   "description": "ActivityStreams property used on actors for a short bio.",
+   "evidence": [
+    {
+     "quote": "A quick summary or bio by the user about themselves.",
+     "start": 24873,
+     "end": 24925
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:32.845230Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "prop-icon",
+   "title": "icon",
+   "class": "data-model.schemaproperty",
+   "tier": "supporting",
+   "description": "ActivityStreams property used on actors for the profile picture.",
+   "evidence": [
+    {
+     "quote": "A link to an image or an Image object which represents the user's profile picture (this may be a thumbnail).",
+     "start": 24934,
+     "end": 25042
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:34.315957Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "prop-bto",
+   "title": "bto",
+   "class": "data-model.schemaproperty",
+   "tier": "core",
+   "description": "Blind audience property: used to work out recipients, removed before delivery and not displayed.",
+   "evidence": [
+    {
+     "quote": "The server *MUST* remove the `bto` and/or `bcc` properties, if they exist, from the ActivityStreams object before delivery",
+     "start": 34191,
+     "end": 34313
+    },
+    {
+     "quote": "`bto` and `bcc` are only intended to be known/seen by the original author of the object/activity",
+     "start": 64878,
+     "end": 64974
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:35.949569Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "prop-bcc",
+   "title": "bcc",
+   "class": "data-model.schemaproperty",
+   "tier": "core",
+   "description": "Blind audience property: used to work out recipients, removed before delivery and not displayed.",
+   "evidence": [
+    {
+     "quote": "but *MUST* utilize the addressing originally stored on the `bto` / `bcc` properties for determining recipients in delivery",
+     "start": 34315,
+     "end": 34437
+    },
+    {
+     "quote": "`bto` and `bcc` already must be removed for delivery",
+     "start": 64720,
+     "end": 64772
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:37.227046Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "inbox",
+   "title": "Inbox",
+   "class": "application.applicationinterface",
+   "tier": "core",
+   "description": "An actor's endpoint and ordered collection of everything it has received: read with GET by the owner's client, posted to by federated servers.",
+   "aliases": [
+    "inbox",
+    "inbox endpoint",
+    "inbox stream"
+   ],
+   "acceptable_classes": [
+    "api.pathitem",
+    "data-store.collection",
+    "business.businessobject"
+   ],
+   "data": {
+    "protocol": "HTTP"
+   },
+   "evidence": [
+    {
+     "quote": "**An `inbox`:** How they get messages from the world",
+     "start": 3086,
+     "end": 3138
+    },
+    {
+     "quote": "A reference to an ActivityStreams `OrderedCollection` comprised of all the messages received by the actor; see 5.2 Inbox.",
+     "start": 20814,
+     "end": 20935
+    },
+    {
+     "quote": "The inbox stream contains all activities received by the actor.",
+     "start": 27137,
+     "end": 27200
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:43.826331Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "outbox",
+   "title": "Outbox",
+   "class": "application.applicationinterface",
+   "tier": "core",
+   "description": "An actor's endpoint and ordered collection of everything it has published: clients POST activities to it, others GET from it.",
+   "aliases": [
+    "outbox",
+    "outbox stream",
+    "outbox collection"
+   ],
+   "acceptable_classes": [
+    "api.pathitem",
+    "data-store.collection",
+    "business.businessobject"
+   ],
+   "data": {
+    "protocol": "HTTP"
+   },
+   "evidence": [
+    {
+     "quote": "**An `outbox`:** How they send messages to others",
+     "start": 3141,
+     "end": 3190
+    },
+    {
+     "quote": "An ActivityStreams `OrderedCollection` comprised of all the messages produced by the actor; see 5.1 Outbox.",
+     "start": 20946,
+     "end": 21053
+    },
+    {
+     "quote": "The outbox stream contains activities the user has published",
+     "start": 26389,
+     "end": 26449
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:46.197350Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "sharedinbox",
+   "title": "sharedInbox",
+   "class": "application.applicationinterface",
+   "tier": "core",
+   "description": "Optional server-wide endpoint for wide delivery of public and followers-addressed activities, also readable as a collection of public objects.",
+   "aliases": [
+    "Shared Inbox",
+    "sharedInbox endpoint"
+   ],
+   "acceptable_classes": [
+    "api.pathitem",
+    "data-store.collection",
+    "data-model.schemaproperty"
+   ],
+   "data": {
+    "protocol": "HTTP"
+   },
+   "evidence": [
+    {
+     "quote": "An optional endpoint used for wide delivery of publicly addressed activities and activities sent to followers.",
+     "start": 24076,
+     "end": 24186
+    },
+    {
+     "quote": "actors *MAY* have a `sharedInbox` endpoint which is available for efficient shared delivery of public posts",
+     "start": 30184,
+     "end": 30291
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:49:48.421050Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "proxyurl",
+   "title": "proxyUrl",
+   "class": "data-model.schemaproperty",
+   "tier": "core",
+   "description": "Endpoint through which an actor's clients fetch remote objects that need authentication.",
+   "acceptable_classes": [
+    "api.pathitem",
+    "api.operation"
+   ],
+   "evidence": [
+    {
+     "quote": "Endpoint URI so this actor's clients may access remote ActivityStreams objects which require authentication to access.",
+     "start": 22796,
+     "end": 22914
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:50:11.476239Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "oauth-authz-endpoint",
+   "title": "oauthAuthorizationEndpoint",
+   "class": "data-model.schemaproperty",
+   "tier": "core",
+   "description": "Endpoint where a browser-authenticated user obtains a new OAuth 2.0 authorization grant.",
+   "acceptable_classes": [
+    "api.pathitem",
+    "api.oauthflow"
+   ],
+   "evidence": [
+    {
+     "quote": "this endpoint specifies a URI at which a browser-authenticated user may obtain a new authorization grant",
+     "start": 23205,
+     "end": 23309
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:50:24.679187Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "oauth-token-endpoint",
+   "title": "oauthTokenEndpoint",
+   "class": "data-model.schemaproperty",
+   "tier": "core",
+   "description": "Endpoint where a client acquires an OAuth 2.0 access token.",
+   "acceptable_classes": [
+    "api.pathitem",
+    "api.oauthflow"
+   ],
+   "evidence": [
+    {
+     "quote": "this endpoint specifies a URI at which a client may acquire an access token",
+     "start": 23441,
+     "end": 23516
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:50:35.079062Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "provideclientkey",
+   "title": "provideClientKey",
+   "class": "data-model.schemaproperty",
+   "tier": "core",
+   "description": "Endpoint where browser-authenticated users authorize a client's public key for client to server interactions.",
+   "acceptable_classes": [
+    "api.pathitem"
+   ],
+   "evidence": [
+    {
+     "quote": "this endpoint specifies a URI at which browser-authenticated users may authorize a client's public key for client to server interactions",
+     "start": 23637,
+     "end": 23773
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:50:40.245349Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "signclientkey",
+   "title": "signClientKey",
+   "class": "data-model.schemaproperty",
+   "tier": "core",
+   "description": "Endpoint where a client key is signed by the actor's key, for a time window, to act for the actor with foreign servers.",
+   "acceptable_classes": [
+    "api.pathitem"
+   ],
+   "evidence": [
+    {
+     "quote": "this endpoint specifies a URI at which a client key may be signed by the actor's key for a time window to act on behalf of the actor in interacting with foreign servers",
+     "start": 23891,
+     "end": 24059
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:50:50.288676Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "followers",
+   "title": "Followers collection",
+   "class": "data-store.collection",
+   "tier": "core",
+   "description": "The collection of actors that follow an actor; the default target for delivering notifications.",
+   "aliases": [
+    "followers",
+    "Followers Collection",
+    "followers list"
+   ],
+   "acceptable_classes": [
+    "business.businessobject",
+    "application.dataobject",
+    "data-model.objectschema"
+   ],
+   "evidence": [
+    {
+     "quote": "This is a list of everyone who has sent a Follow activity for the actor, added as a side effect.",
+     "start": 28231,
+     "end": 28327
+    },
+    {
+     "quote": "A link to an ActivityStreams collection of the actors that follow this actor; see 5.3 Followers Collection.",
+     "start": 21267,
+     "end": 21374
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:54:09.242853Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "following",
+   "title": "Following collection",
+   "class": "data-store.collection",
+   "tier": "core",
+   "description": "The collection of actors that an actor follows.",
+   "aliases": [
+    "following",
+    "Following Collection"
+   ],
+   "acceptable_classes": [
+    "business.businessobject",
+    "application.dataobject",
+    "data-model.objectschema"
+   ],
+   "evidence": [
+    {
+     "quote": "This is a list of everybody that the actor has followed, added as a side effect.",
+     "start": 28912,
+     "end": 28992
+    },
+    {
+     "quote": "A link to an ActivityStreams collection of the actors that this actor is following; see 5.4 Following Collection",
+     "start": 21141,
+     "end": 21253
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:54:05.484757Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "liked",
+   "title": "Liked collection",
+   "class": "data-store.collection",
+   "tier": "core",
+   "description": "The collection of objects an actor has liked.",
+   "aliases": [
+    "liked",
+    "Liked Collection"
+   ],
+   "acceptable_classes": [
+    "business.businessobject",
+    "application.dataobject",
+    "data-model.objectschema"
+   ],
+   "evidence": [
+    {
+     "quote": "This is a list of every object from all of the actor's `Like` activities, added as a side effect.",
+     "start": 29262,
+     "end": 29359
+    },
+    {
+     "quote": "A link to an ActivityStreams collection of objects this actor has liked; see 5.5 Liked Collection.",
+     "start": 21441,
+     "end": 21539
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:53:55.570321Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "likes",
+   "title": "Likes collection",
+   "class": "data-store.collection",
+   "tier": "core",
+   "description": "An object's collection of the Like activities that reference it.",
+   "aliases": [
+    "Likes Collection"
+   ],
+   "acceptable_classes": [
+    "business.businessobject",
+    "application.dataobject",
+    "data-model.objectschema"
+   ],
+   "evidence": [
+    {
+     "quote": "This is a list of all `Like` activities with this object as the `object` property, added as a side effect.",
+     "start": 30936,
+     "end": 31042
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:54:33.522573Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "shares",
+   "title": "Shares collection",
+   "class": "data-store.collection",
+   "tier": "core",
+   "description": "An object's collection of the Announce activities that reference it.",
+   "aliases": [
+    "shares",
+    "Shares Collection"
+   ],
+   "acceptable_classes": [
+    "business.businessobject",
+    "application.dataobject",
+    "data-model.objectschema"
+   ],
+   "evidence": [
+    {
+     "quote": "This is a list of all `Announce` activities with this object as the `object` property, added as a side effect.",
+     "start": 31813,
+     "end": 31923
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:54:37.815218Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "public",
+   "title": "Public collection",
+   "class": "data-store.collection",
+   "tier": "core",
+   "description": "The special collection, identified by https://www.w3.org/ns/activitystreams#Public, that activities are addressed to in order to be readable by anyone; it cannot receive deliveries.",
+   "aliases": [
+    "Public",
+    "as:Public",
+    "Public special collection",
+    "special Public group",
+    "Public Addressing",
+    "\"public\" collection"
+   ],
+   "acceptable_classes": [
+    "business.businessobject",
+    "application.dataobject",
+    "data-model.objectschema",
+    "security.actor"
+   ],
+   "evidence": [
+    {
+     "quote": "Activities may additionally be addressed to the special \"public\" collection, with the identifier `https://www.w3.org/ns/activitystreams#Public`",
+     "start": 29637,
+     "end": 29780
+    },
+    {
+     "quote": "Activities addressed to this special URI shall be accessible to all users, without authentication.",
+     "start": 29955,
+     "end": 30053
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:54:40.293038Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "op-post-outbox",
+   "title": "POST to outbox",
+   "class": "api.operation",
+   "tier": "core",
+   "description": "A client submits an activity, or a bare object, to the actor's outbox.",
+   "aliases": [
+    "Submitting an Activity to the Outbox",
+    "POST /outbox/"
+   ],
+   "data": {
+    "http_method": "POST"
+   },
+   "evidence": [
+    {
+     "quote": "You can POST to your outbox to send messages to the world (client-to-server)",
+     "start": 5086,
+     "end": 5162
+    },
+    {
+     "quote": "clients *MUST* discover the URL of the actor's outbox from their profile and then *MUST* make an HTTP `POST` request to this URL",
+     "start": 32400,
+     "end": 32528
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:54:47.570986Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "op-get-inbox",
+   "title": "GET from inbox",
+   "class": "api.operation",
+   "tier": "core",
+   "description": "A client reads the actor's latest received messages.",
+   "data": {
+    "http_method": "GET"
+   },
+   "evidence": [
+    {
+     "quote": "You can GET from your inbox to read your latest messages (client-to-server; this is like reading your social network stream)",
+     "start": 4959,
+     "end": 5083
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:54:49.950977Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "op-post-inbox",
+   "title": "POST to inbox",
+   "class": "api.operation",
+   "tier": "core",
+   "description": "A federated server delivers an activity to an actor on another server.",
+   "data": {
+    "http_method": "POST"
+   },
+   "evidence": [
+    {
+     "quote": "You can POST to someone's inbox to send them a message (server-to-server / federation only... this *is* federation!)",
+     "start": 4840,
+     "end": 4956
+    },
+    {
+     "quote": "An HTTP POST request (with authorization of the submitting user) is then made to the inbox, with the Activity as the body of the request.",
+     "start": 49296,
+     "end": 49433
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:00.594992Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "op-get-outbox",
+   "title": "GET from outbox",
+   "class": "api.operation",
+   "tier": "core",
+   "description": "Anyone reads the messages an actor has posted, as far as they are authorized to see them.",
+   "data": {
+    "http_method": "GET"
+   },
+   "evidence": [
+    {
+     "quote": "You can GET from someone's outbox to see what messages they've posted (or at least the ones you're authorized to see). (client-to-server and/or server-to-server)",
+     "start": 5165,
+     "end": 5326
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:05.811625Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "op-get-object",
+   "title": "Retrieving objects",
+   "class": "api.operation",
+   "tier": "core",
+   "description": "HTTP GET on an object's id returns its ActivityStreams representation.",
+   "aliases": [
+    "Retrieve object",
+    "GET object"
+   ],
+   "data": {
+    "http_method": "GET"
+   },
+   "evidence": [
+    {
+     "quote": "The HTTP GET method may be dereferenced against an object's `id` property to retrieve the activity.",
+     "start": 15362,
+     "end": 15461
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:13.731443Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "mt-ldjson",
+   "title": "application/ld+json; profile=\"https://www.w3.org/ns/activitystreams\"",
+   "class": "api.mediatype",
+   "tier": "core",
+   "description": "The media type every ActivityPub request and response body must be available in.",
+   "aliases": [
+    "application/ld+json"
+   ],
+   "data": {
+    "content_type": "application/ld+json; profile=\"https://www.w3.org/ns/activitystreams\""
+   },
+   "evidence": [
+    {
+     "quote": "*MUST* present the ActivityStreams object representation in response to `application/ld+json; profile=\"https://www.w3.org/ns/activitystreams\"`",
+     "start": 15594,
+     "end": 15736
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:19.607462Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "mt-activityjson",
+   "title": "application/activity+json",
+   "class": "api.mediatype",
+   "tier": "core",
+   "description": "The media type servers should, or may, treat as equivalent to the ld+json one.",
+   "data": {
+    "content_type": "application/activity+json"
+   },
+   "evidence": [
+    {
+     "quote": "*SHOULD* also present the ActivityStreams representation in response to `application/activity+json` as well",
+     "start": 15742,
+     "end": 15849
+    },
+    {
+     "quote": "Servers *SHOULD* interpret a Content-Type or Accept header of `application/activity+json` as equivalent",
+     "start": 45951,
+     "end": 46054
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:22.910306Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "hdr-location",
+   "title": "Location header",
+   "class": "api.header",
+   "tier": "supporting",
+   "description": "The response header carrying the new id of a submitted activity.",
+   "aliases": [
+    "Location"
+   ],
+   "evidence": [
+    {
+     "quote": "*MUST* include the new `id` in the `Location` header",
+     "start": 34012,
+     "end": 34064
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:26.792068Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "resp-201",
+   "title": "201 Created",
+   "class": "api.response",
+   "tier": "supporting",
+   "description": "The response to an activity accepted by the outbox.",
+   "evidence": [
+    {
+     "quote": "Servers *MUST* return a `201 Created` HTTP code",
+     "start": 33925,
+     "end": 33972
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:29.335665Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "resp-405",
+   "title": "405 Method Not Allowed",
+   "class": "api.response",
+   "tier": "supporting",
+   "description": "The response of a server that does not implement the side of the protocol a POST needs.",
+   "evidence": [
+    {
+     "quote": "Attempts to submit objects to servers not implementing client to server support *SHOULD* result in a `405 Method Not Allowed` response.",
+     "start": 34812,
+     "end": 34947
+    },
+    {
+     "quote": "Non-federated servers *SHOULD* return a 405 Method Not Allowed upon receipt of a POST request.",
+     "start": 28053,
+     "end": 28147
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:30.835506Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "resp-403",
+   "title": "403 Forbidden",
+   "class": "api.response",
+   "tier": "supporting",
+   "description": "The response to a request that fails authorization where the object's existence is private.",
+   "evidence": [
+    {
+     "quote": "or the 403 Forbidden error code where the existence of the object is considered private",
+     "start": 16545,
+     "end": 16632
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:32.554223Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "resp-404",
+   "title": "404 Not Found",
+   "class": "api.response",
+   "tier": "supporting",
+   "description": "The response for a private target a server will not disclose, or a deleted object with no Tombstone.",
+   "evidence": [
+    {
+     "quote": "*MAY* instead respond with a status code of 404 Not Found",
+     "start": 16717,
+     "end": 16774
+    },
+    {
+     "quote": "otherwise respond with a HTTP 404 Not Found",
+     "start": 42021,
+     "end": 42064
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:34.194335Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "resp-410",
+   "title": "410 Gone",
+   "class": "api.response",
+   "tier": "supporting",
+   "description": "The response for a deleted object when a Tombstone is returned as the body.",
+   "evidence": [
+    {
+     "quote": "the server *SHOULD* respond with either the HTTP 410 Gone status code if a `Tombstone` object is presented as the response body",
+     "start": 41892,
+     "end": 42019
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:35.781480Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "oauth-bearer",
+   "title": "OAuth 2.0 bearer tokens",
+   "class": "api.securityscheme",
+   "tier": "supporting",
+   "description": "One possible way to authenticate client to server interactions.",
+   "aliases": [
+    "OAuth 2.0"
+   ],
+   "acceptable_classes": [
+    "security.authenticationconfig"
+   ],
+   "data": {
+    "type": "oauth2"
+   },
+   "evidence": [
+    {
+     "quote": "If OAuth 2.0 bearer tokens RFC6749 RFC6750 are being used for authenticating client to server interactions",
+     "start": 23097,
+     "end": 23203
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:44.991451Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "ld-http-signatures",
+   "title": "Linked Data Signatures",
+   "class": "api.securityscheme",
+   "tier": "supporting",
+   "description": "A signature mechanism that, with HTTP Signatures, may be used to authenticate and authorize clients for client to server interactions.",
+   "aliases": [],
+   "acceptable_classes": [
+    "security.authenticationconfig"
+   ],
+   "evidence": [
+    {
+     "quote": "If Linked Data Signatures and HTTP Signatures are being used for authentication and authorization",
+     "start": 23538,
+     "end": 23635
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:53.100610Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "http-signatures",
+   "title": "HTTP Signatures",
+   "class": "api.securityscheme",
+   "tier": "supporting",
+   "description": "A request-signing mechanism that, with Linked Data Signatures, may be used for authentication and authorization.",
+   "acceptable_classes": [
+    "security.authenticationconfig"
+   ],
+   "evidence": [
+    {
+     "quote": "If Linked Data Signatures and HTTP Signatures are being used for authentication and authorization",
+     "start": 23538,
+     "end": 23635
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:55:55.801571Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "create",
+   "title": "Create activity",
+   "class": "application.applicationevent",
+   "tier": "core",
+   "description": "Posts a new object; the embedded object is created.",
+   "aliases": [
+    "Create",
+    "Create Activity"
+   ],
+   "acceptable_classes": [
+    "data-model.objectschema",
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "The `Create` activity is used when posting a new object.",
+     "start": 37781,
+     "end": 37837
+    },
+    {
+     "quote": "Receiving a `Create` activity in an `inbox` has surprisingly few side effects",
+     "start": 54663,
+     "end": 54740
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:01.466325Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "update",
+   "title": "Update activity",
+   "class": "application.applicationevent",
+   "tier": "core",
+   "description": "Updates an existing object: partially from a client, as a complete replacement between servers.",
+   "aliases": [
+    "Update",
+    "Update Activity"
+   ],
+   "acceptable_classes": [
+    "data-model.objectschema",
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "The `Update` activity is used when updating an already existing object.",
+     "start": 40497,
+     "end": 40568
+    },
+    {
+     "quote": "For server to server interactions, an `Update` activity means that the receiving server *SHOULD* update its copy of the `object`",
+     "start": 55040,
+     "end": 55168
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:06.909543Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "delete",
+   "title": "Delete activity",
+   "class": "application.applicationevent",
+   "tier": "core",
+   "description": "Deletes an existing object, which the server may replace with a Tombstone.",
+   "aliases": [
+    "Delete",
+    "Delete Activity"
+   ],
+   "acceptable_classes": [
+    "data-model.objectschema",
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "The `Delete` activity is used to delete an already existing object.",
+     "start": 41613,
+     "end": 41680
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:14.906337Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "follow",
+   "title": "Follow activity",
+   "class": "application.applicationevent",
+   "tier": "core",
+   "description": "Subscribes the actor to the activities of another actor, once accepted.",
+   "aliases": [
+    "Follow",
+    "Follow Activity"
+   ],
+   "acceptable_classes": [
+    "data-model.objectschema",
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "The `Follow` activity is used to subscribe to the activities of another actor.",
+     "start": 42372,
+     "end": 42450
+    },
+    {
+     "quote": "The follow activity generally is a request to see the objects an actor creates.",
+     "start": 28652,
+     "end": 28731
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:18.466930Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "add",
+   "title": "Add activity",
+   "class": "application.applicationevent",
+   "tier": "core",
+   "description": "Adds the object to the collection named in target.",
+   "aliases": [
+    "Add",
+    "Add Activity"
+   ],
+   "acceptable_classes": [
+    "data-model.objectschema",
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "Upon receipt of an `Add` activity into the **outbox**, the server *SHOULD* add the `object` to the collection specified in the `target` property",
+     "start": 42717,
+     "end": 42861
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:19.802076Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "remove",
+   "title": "Remove activity",
+   "class": "application.applicationevent",
+   "tier": "core",
+   "description": "Removes the object from the collection named in target.",
+   "aliases": [
+    "Remove",
+    "Remove Activity"
+   ],
+   "acceptable_classes": [
+    "data-model.objectschema",
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "Upon receipt of a `Remove` activity into the **outbox**, the server *SHOULD* remove the `object` from the collection specified in the `target` property",
+     "start": 43128,
+     "end": 43279
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:21.184106Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "like",
+   "title": "Like activity",
+   "class": "application.applicationevent",
+   "tier": "core",
+   "description": "Says the actor likes the object; adds to the liked and likes collections.",
+   "aliases": [
+    "Like",
+    "Like Activity"
+   ],
+   "acceptable_classes": [
+    "data-model.objectschema",
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "The `Like` activity indicates the `actor` likes the `object`.",
+     "start": 43548,
+     "end": 43609
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:22.542688Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "block",
+   "title": "Block activity",
+   "class": "application.applicationevent",
+   "tier": "core",
+   "description": "Says the actor does not want another actor to interact with what it posts.",
+   "aliases": [
+    "Block",
+    "Block Activity"
+   ],
+   "acceptable_classes": [
+    "data-model.objectschema",
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "The `Block` activity is used to indicate that the posting actor does not want another actor (defined in the `object` property) to be able to interact with objects posted by the actor posting the `Block` activity.",
+     "start": 43769,
+     "end": 43981
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:24.009339Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "undo",
+   "title": "Undo activity",
+   "class": "application.applicationevent",
+   "tier": "core",
+   "description": "Undoes a previous activity by the same actor and its side effects.",
+   "aliases": [
+    "Undo",
+    "Undo Activity"
+   ],
+   "acceptable_classes": [
+    "data-model.objectschema",
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "The `Undo` activity is used to undo a previous activity.",
+     "start": 44172,
+     "end": 44228
+    },
+    {
+     "quote": "The `Undo` activity is used to undo the side effects of previous activities.",
+     "start": 59898,
+     "end": 59974
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:27.517319Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "accept",
+   "title": "Accept activity",
+   "class": "application.applicationevent",
+   "tier": "core",
+   "description": "Accepts an activity; accepting a Follow adds the actor to the Following collection of the follower.",
+   "aliases": [
+    "Accept",
+    "Accept Activity"
+   ],
+   "acceptable_classes": [
+    "data-model.objectschema",
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "If the `object` of an `Accept` received to an **inbox** is a `Follow` activity previously sent by the receiver, the server *SHOULD* add the `actor` to the receiver's Following Collection.",
+     "start": 57834,
+     "end": 58021
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:28.945082Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "reject",
+   "title": "Reject activity",
+   "class": "application.applicationevent",
+   "tier": "core",
+   "description": "Rejects an activity; a rejected Follow is not added to the collections.",
+   "aliases": [
+    "Reject",
+    "Reject Activity"
+   ],
+   "acceptable_classes": [
+    "data-model.objectschema",
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "If the `object` of a `Reject` received to an **inbox** is a `Follow` activity previously sent by the receiver, this means the recipient did not approve the `Follow` request.",
+     "start": 58244,
+     "end": 58417
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:30.079528Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "announce",
+   "title": "Announce activity",
+   "class": "application.applicationevent",
+   "tier": "core",
+   "description": "Shares an object; adds to the object's shares collection.",
+   "aliases": [
+    "Announce",
+    "Announce Activity (sharing)",
+    "sharing",
+    "reposting",
+    "boosting"
+   ],
+   "acceptable_classes": [
+    "data-model.objectschema",
+    "application.dataobject"
+   ],
+   "evidence": [
+    {
+     "quote": "Upon receipt of an `Announce` activity in an **inbox**, a server *SHOULD* increment the object's count of shares by adding the received activity to the `shares` collection if this collection is present.",
+     "start": 59543,
+     "end": 59745
+    },
+    {
+     "quote": "The `Announce` activity is effectively what is known as \"sharing\", \"reposting\", or \"boosting\" in other social networks.",
+     "start": 59753,
+     "end": 59872
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:31.845875Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "delivery",
+   "title": "Delivery",
+   "class": "application.applicationprocess",
+   "tier": "core",
+   "description": "How a federated server gets an activity to its targets: work out the recipients from the audience fields, look up their inboxes and POST the activity to each.",
+   "aliases": [
+    "delivery",
+    "outbox delivery",
+    "targeting and delivery"
+   ],
+   "acceptable_classes": [
+    "application.applicationinteraction",
+    "application.applicationfunction"
+   ],
+   "evidence": [
+    {
+     "quote": "An activity is delivered to its targets (which are actors) by first looking up the targets' inboxes and then posting the activity to those inboxes.",
+     "start": 47888,
+     "end": 48035
+    },
+    {
+     "quote": "then the Activity is inserted into the actor's *inbox* (delivery)",
+     "start": 46400,
+     "end": 46465
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:33.654706Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "inbox-forwarding",
+   "title": "Forwarding from Inbox",
+   "class": "application.applicationfunction",
+   "tier": "core",
+   "description": "A server forwards an activity received in an inbox to local collections the origin could not deliver to, under three conditions.",
+   "aliases": [
+    "inbox forwarding",
+    "inbox delivery",
+    "Forwarding"
+   ],
+   "acceptable_classes": [
+    "application.applicationprocess",
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "When Activities are received in the inbox, the server needs to forward these to recipients that the origin was unable to deliver them to.",
+     "start": 52174,
+     "end": 52311
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:35.492755Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "shared-inbox-delivery",
+   "title": "Shared Inbox Delivery",
+   "class": "application.applicationfunction",
+   "tier": "core",
+   "description": "Optional mechanism: deliver once to a sharedInbox instead of to each follower on the same server, and deliver public objects to all known sharedInbox endpoints.",
+   "aliases": [
+    "shared delivery",
+    "sharedInbox mechanism"
+   ],
+   "acceptable_classes": [
+    "application.applicationprocess",
+    "product.softwarecapability"
+   ],
+   "evidence": [
+    {
+     "quote": "a server *MAY* reduce the number of receiving actors delivered to by identifying all followers which share the same sharedInbox who would otherwise be individual recipients and instead deliver objects to said `sharedInbox`",
+     "start": 53801,
+     "end": 54023
+    },
+    {
+     "quote": "Thus ActivityPub provides an optional mechanism for serving these two use cases.",
+     "start": 53647,
+     "end": 53727
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:37.111059Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "id-normalization",
+   "title": "ID normalization",
+   "class": "application.applicationprocess",
+   "tier": "core",
+   "description": "The steps for turning an actor ID typed into a user interface into a URI to dereference.",
+   "acceptable_classes": [
+    "application.applicationfunction",
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "For this purpose, ID normalization *SHOULD* be performed as follows:",
+     "start": 19582,
+     "end": 19650
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T13:57:38.864550Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "create-wrapping",
+   "title": "Object creation without a Create Activity",
+   "class": "application.applicationfunction",
+   "tier": "core",
+   "description": "The server accepts a bare object posted to the outbox and wraps it in a Create activity.",
+   "aliases": [
+    "Create wrapping"
+   ],
+   "acceptable_classes": [
+    "motivation.requirement",
+    "application.applicationprocess"
+   ],
+   "evidence": [
+    {
+     "quote": "The server then *MUST* attach this object as the `object` of a Create Activity.",
+     "start": 38828,
+     "end": 38907
+    },
+    {
+     "quote": "the server recognizes that this is an object being newly created, and does the courtesy of wrapping it in a Create activity",
+     "start": 6183,
+     "end": 6306
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:02:14.143959Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "partial-updates",
+   "title": "Partial Updates",
+   "class": "application.applicationfunction",
+   "tier": "core",
+   "description": "For client to server updates, each supplied top-level key replaces the stored value and null removes the field.",
+   "aliases": [
+    "partial update"
+   ],
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "For client to server interactions, updates are partial; rather than updating the document all at once, any key value pair supplied is used to replace the existing value with the new value.",
+     "start": 40783,
+     "end": 40971
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:02:25.367964Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "client-addressing",
+   "title": "Client Addressing",
+   "class": "application.applicationfunction",
+   "tier": "core",
+   "description": "The client's work of addressing a new activity, including adding the actors and audiences of the objects it refers to.",
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "**Clients** are responsible for addressing new Activities appropriately.",
+     "start": 35147,
+     "end": 35219
+    },
+    {
+     "quote": "add these to the `to` or `cc` fields of the new Activity being created",
+     "start": 35800,
+     "end": 35870
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:02:52.403503Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "media-upload",
+   "title": "Uploading Media",
+   "class": "product.softwarecapability",
+   "tier": "supporting",
+   "description": "Uploading images, video and other binary documents to reference in activities; allowed, but its mechanism is out of scope for this version.",
+   "aliases": [
+    "Media upload"
+   ],
+   "acceptable_classes": [
+    "product.feature"
+   ],
+   "data": {
+    "status": "proposed"
+   },
+   "evidence": [
+    {
+     "quote": "Servers *MAY* support uploading document types to be referenced in activites, such as images, video or other binary data, but the precise mechanism is out of scope for this version of ActivityPub.",
+     "start": 45051,
+     "end": 45247
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:02:58.394277Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-unique-ids",
+   "title": "Distributed objects have unique global identifiers",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Every object the protocol distributes has a unique global id unless it is intentionally transient.",
+   "evidence": [
+    {
+     "quote": "all objects distributed by the ActivityPub protocol *MUST* have unique global identifiers, unless they are intentionally transient",
+     "start": 14169,
+     "end": 14299
+    },
+    {
+     "quote": "Identifiers *MUST* be provided for activities posted in server to server communication, unless the activity is intentionally transient.",
+     "start": 14792,
+     "end": 14927
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:03:04.492310Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-as-representation",
+   "title": "Serve the ActivityStreams representation for the ld+json media type",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Servers must return the ActivityStreams representation when asked for the ld+json media type.",
+   "evidence": [
+    {
+     "quote": "*MUST* present the ActivityStreams object representation in response to `application/ld+json; profile=\"https://www.w3.org/ns/activitystreams\"`",
+     "start": 15594,
+     "end": 15736
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:03:06.560826Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-actor-inbox-outbox",
+   "title": "Actor objects have an inbox and an outbox",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Every actor object must carry inbox and outbox properties.",
+   "evidence": [
+    {
+     "quote": "Actor objects *MUST* have, in addition to the properties mandated by 3.1 Object Identifiers, the following properties:",
+     "start": 20686,
+     "end": 20804
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:03:11.935329Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-reverse-chron",
+   "title": "Ordered collections are in reverse chronological order",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "An OrderedCollection is always presented newest first.",
+   "evidence": [
+    {
+     "quote": "An `OrderedCollection` *MUST* be presented consistently in reverse chronological order.",
+     "start": 25618,
+     "end": 25705
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:03:23.132613Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-inbox-dedupe",
+   "title": "De-duplicate activities returned by the inbox",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "The server drops activities already seen, comparing their ids.",
+   "evidence": [
+    {
+     "quote": "The server *MUST* perform de-duplication of activities returned by the inbox.",
+     "start": 27542,
+     "end": 27619
+    },
+    {
+     "quote": "Such deduplication *MUST* be performed by comparing the `id` of the activities and dropping any activities already seen.",
+     "start": 27822,
+     "end": 27942
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:03:38.348149Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-filter-by-permission",
+   "title": "Filter inbox and outbox contents by the requester's permissions",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "What a reader sees of an inbox or outbox depends on what they may access; without authorization, the public posts.",
+   "evidence": [
+    {
+     "quote": "The server *SHOULD* filter content according to the requester's permission.",
+     "start": 27201,
+     "end": 27276
+    },
+    {
+     "quote": "the contents of the outbox are filtered by the permissions of the person reading it",
+     "start": 26526,
+     "end": 26609
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:04:03.078654Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-no-deliver-public",
+   "title": "Do not deliver to the public collection",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "The public collection cannot receive activities, so nothing is delivered to it.",
+   "evidence": [
+    {
+     "quote": "Implementations *MUST NOT* deliver to the \"public\" special collection; it is not capable of receiving actual activities.",
+     "start": 30054,
+     "end": 30174
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:04:13.124556Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-public-accessible",
+   "title": "Publicly addressed activities are readable without authentication",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Activities addressed to the Public collection are accessible to all users.",
+   "evidence": [
+    {
+     "quote": "Activities addressed to this special URI shall be accessible to all users, without authentication.",
+     "start": 29955,
+     "end": 30053
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:04:33.539743Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-outbox-auth",
+   "title": "Outbox submissions are authenticated as the outbox's user",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "A POST to the outbox carries the credentials of the user the outbox belongs to.",
+   "evidence": [
+    {
+     "quote": "The request *MUST* be authenticated with the credentials of the user to whom the outbox belongs.",
+     "start": 32836,
+     "end": 32932
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:04:48.058210Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-ignore-client-id",
+   "title": "Servers assign the id of a submitted activity",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "A client-supplied id is ignored and a new one generated.",
+   "evidence": [
+    {
+     "quote": "If an Activity is submitted with a value in the `id` property, servers *MUST* ignore this and generate a new `id` for the Activity.",
+     "start": 33793,
+     "end": 33924
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:05:06.328985Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-strip-bto-bcc",
+   "title": "Remove bto and bcc before delivery",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "The blind audience properties are removed before delivery but still used to work out the recipients.",
+   "evidence": [
+    {
+     "quote": "The server *MUST* remove the `bto` and/or `bcc` properties, if they exist, from the ActivityStreams object before delivery, but *MUST* utilize the addressing originally stored on the `bto` / `bcc` properties for determining recipients in delivery.",
+     "start": 34191,
+     "end": 34438
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:05:38.019593Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-http-caching",
+   "title": "Respect HTTP caching",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Clients and servers should respect HTTP caching mechanisms where appropriate.",
+   "evidence": [
+    {
+     "quote": "HTTP caching mechanisms RFC7234 *SHOULD* be respected when appropriate, both in clients receiving responses from servers as well as servers sending responses to clients.",
+     "start": 34949,
+     "end": 35118
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:05:44.502823Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-object-property",
+   "title": "Listed activities carry an object, and Add and Remove a target",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Create, Update, Delete, Follow, Add, Remove, Like, Block and Undo must have an object property; Add and Remove also a target.",
+   "evidence": [
+    {
+     "quote": "Clients submitting the following activities to an `outbox` *MUST* provide the `object` property in the activity: `Create`, `Update`, `Delete`, `Follow`, `Add`, `Remove`, `Like`, `Block`, `Undo`.",
+     "start": 37429,
+     "end": 37623
+    },
+    {
+     "quote": "Servers performing delivery to the `inbox` or `sharedInbox` properties of actors on other servers *MUST* provide the `object` property in the activity",
+     "start": 47220,
+     "end": 47370
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:06:47.219505Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-copy-recipients",
+   "title": "Keep the addressing of a Create and its object the same",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "The server copies recipients between a Create activity and its object on first distribution.",
+   "evidence": [
+    {
+     "quote": "a server *SHOULD* copy any recipients of the Create activity to its `object` upon initial distribution, and likewise with copying recipients from the `object` to the wrapping Create activity",
+     "start": 38185,
+     "end": 38375
+    },
+    {
+     "quote": "Any `to`, `bto`, `cc`, `bcc`, and `audience` properties specified on the object *MUST* be copied over to the new Create activity by the server.",
+     "start": 39147,
+     "end": 39290
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:06:55.478086Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-undo-same-actor",
+   "title": "An Undo has the same actor as the activity it undoes",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Only the actor of an activity can undo it.",
+   "evidence": [
+    {
+     "quote": "The undo activity and the activity being undone *MUST* both have the same actor.",
+     "start": 44386,
+     "end": 44466
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:07:06.820897Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-no-deliver-block",
+   "title": "Do not deliver Block activities to the blocked actor",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "A Block is not sent to its object.",
+   "evidence": [
+    {
+     "quote": "Servers *SHOULD NOT* deliver Block Activities to their `object`.",
+     "start": 44082,
+     "end": 44146
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:07:19.424567Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-deref-collections",
+   "title": "Dereference recipient collections, to a limited depth",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "A collection among the recipients is dereferenced to find each member's inbox, with a limit on layers of indirection.",
+   "evidence": [
+    {
+     "quote": "then the server *MUST* dereference the collection (with the user's credentials) and discover inboxes for each item in the collection",
+     "start": 48387,
+     "end": 48519
+    },
+    {
+     "quote": "Servers *MUST* limit the number of layers of indirections through collections which will be performed, which *MAY* be one.",
+     "start": 48521,
+     "end": 48643
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:07:28.472309Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-dedupe-recipients",
+   "title": "De-duplicate the final recipient list",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "No recipient is delivered to twice.",
+   "evidence": [
+    {
+     "quote": "Servers *MUST* de-duplicate the final recipient list.",
+     "start": 48645,
+     "end": 48698
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:07:32.589172Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-exclude-own-actor",
+   "title": "Do not deliver an activity to its own actor",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "The actor of an activity is taken out of its recipients.",
+   "evidence": [
+    {
+     "quote": "Servers *MUST* also exclude actors from the list which are the same as the `actor` of the Activity being notified about.",
+     "start": 48699,
+     "end": 48819
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:07:50.769360Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-async-retry",
+   "title": "Deliver asynchronously and retry on network errors",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Delivery to another server should not block and should be retried when the network fails.",
+   "evidence": [
+    {
+     "quote": "delivery *SHOULD* be performed asynchronously, and *SHOULD* additionally retry delivery to recipients if it fails due to network error",
+     "start": 49700,
+     "end": 49834
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:08:08.118157Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-sharedinbox-still-deliver",
+   "title": "Still deliver to recipients without a sharedInbox",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "Using shared inboxes does not excuse delivery to addressees that have none.",
+   "evidence": [
+    {
+     "quote": "*MUST* still deliver to actors and collections otherwise addressed (through `to`, `bto`, `cc`, `bcc`, and `audience`) which do not have a `sharedInbox`",
+     "start": 54403,
+     "end": 54554
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:08:12.761737Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-sharedinbox-public-only",
+   "title": "Reading a sharedInbox shows only public objects",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "A sharedInbox read as a collection must not present objects not addressed to Public.",
+   "evidence": [
+    {
+     "quote": "Reading from the `sharedInbox` endpoint *MUST NOT* present objects which are not addressed to the `Public` endpoint.",
+     "start": 24337,
+     "end": 24453
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:12:25.973635Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-update-authorized",
+   "title": "Check that an Update is authorized to modify its object",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "A receiving server verifies an Update, at minimum by checking it and its object share an origin.",
+   "acceptable_classes": [
+    "security.policyrule",
+    "security.countermeasure"
+   ],
+   "evidence": [
+    {
+     "quote": "The receiving server *MUST* take care to be sure that the `Update` is authorized to modify its `object`.",
+     "start": 55366,
+     "end": 55470
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:12:29.034603Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "r-reject-no-follower",
+   "title": "A rejected Follow adds nobody to the Followers or Following collections",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "On a Reject the server must not add the actor to either collection.",
+   "evidence": [
+    {
+     "quote": "In the case of a `Reject`, the server *MUST NOT* add the actor to the object actor's Followers Collection.",
+     "start": 56893,
+     "end": 56999
+    },
+    {
+     "quote": "The server *MUST NOT* add the `actor` to the receiver's Following Collection.",
+     "start": 58418,
+     "end": 58495
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:12:32.574453Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "g-low-effort",
+   "title": "Implementing one protocol makes the other little extra effort",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "The specification is designed so that an implementation of either protocol can add the other cheaply.",
+   "acceptable_classes": [
+    "motivation.principle",
+    "motivation.requirement"
+   ],
+   "evidence": [
+    {
+     "quote": "The ActivityPub specification is designed so that once either of these protocols are implemented, supporting the other is of very little additional effort.",
+     "start": 11077,
+     "end": 11232
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:15:01.351098Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "v-decentralized-web",
+   "title": "Being part of the decentralized social web",
+   "class": "motivation.value",
+   "tier": "supporting",
+   "description": "The benefit to a website of implementing the federation protocol.",
+   "acceptable_classes": [
+    "motivation.goal"
+   ],
+   "evidence": [
+    {
+     "quote": "making your website part of the decentralized social web",
+     "start": 2748,
+     "end": 2804
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:15:06.950878Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "v-cross-site-clients",
+   "title": "Clients and client libraries that work across social websites",
+   "class": "motivation.value",
+   "tier": "supporting",
+   "description": "The benefit of implementing the client to server protocol.",
+   "acceptable_classes": [
+    "motivation.goal"
+   ],
+   "evidence": [
+    {
+     "quote": "being able to use clients and client libraries that work across a wide variety of social websites",
+     "start": 2810,
+     "end": 2907
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:15:16.870181Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "g-international",
+   "title": "Building an international base of users",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "The reason the specification asks for ActivityStreams internationalization tooling to be used wherever possible.",
+   "aliases": [
+    "Internationalization"
+   ],
+   "acceptable_classes": [
+    "motivation.driver",
+    "motivation.value"
+   ],
+   "evidence": [
+    {
+     "quote": "Building an international base of users is important in a federated network.",
+     "start": 60283,
+     "end": 60359
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:15:23.704446Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "g-decentralized-sharing",
+   "title": "Decentralized websites share information",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "The federation protocol exists so decentralized websites can share information.",
+   "evidence": [
+    {
+     "quote": "(so decentralized websites can share information)",
+     "start": 2254,
+     "end": 2303
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:15:28.854160Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "g-known-network",
+   "title": "Display public messages of the known network",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "Some servers want to show all messages posted publicly across the known network.",
+   "evidence": [
+    {
+     "quote": "Some servers would also like to display a list of all messages posted publicly to the \"known network\".",
+     "start": 53544,
+     "end": 53646
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:15:53.652851Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "a-ghost-replies",
+   "title": "Ghost replies problem",
+   "class": "motivation.driver",
+   "tier": "core",
+   "description": "Followers see a reply to a message they never received, because the replier's server could not deliver to a followers collection it cannot read.",
+   "aliases": [
+    "\"ghost replies\" problem",
+    "ghost replies"
+   ],
+   "acceptable_classes": [
+    "motivation.assessment"
+   ],
+   "evidence": [
+    {
+     "quote": "The following section is to mitigate the \"ghost replies\" problem which occasionally causes problems on federated networks.",
+     "start": 51404,
+     "end": 51526
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:11:59.368222Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "d-delivery-volume",
+   "title": "Overwhelming delivery volume",
+   "class": "motivation.driver",
+   "tier": "supporting",
+   "description": "For servers hosting many actors, delivering to every follower can mean an overwhelming number of messages.",
+   "acceptable_classes": [
+    "motivation.assessment"
+   ],
+   "evidence": [
+    {
+     "quote": "For servers hosting many actors, delivery to all followers can result in an overwhelming number of messages sent.",
+     "start": 53430,
+     "end": 53543
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:12:09.264653Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "a-no-auth-mechanism",
+   "title": "No agreed authentication mechanism at standardization",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "When the specification was standardized there was no strongly agreed mechanism for authenticating clients to servers or servers to each other.",
+   "acceptable_classes": [
+    "motivation.driver",
+    "motivation.constraint"
+   ],
+   "data": {
+    "assessment_type": "gap"
+   },
+   "evidence": [
+    {
+     "quote": "Unfortunately at the time of standardization, there are no strongly agreed upon mechanisms for authentication.",
+     "start": 60962,
+     "end": 61072
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:12:15.530317Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "a-no-remote-deletion",
+   "title": "Remote deletion cannot be enforced",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "Once an activity reaches a remote server, nothing in the protocol can enforce deletion of its copy.",
+   "evidence": [
+    {
+     "quote": "there is nothing in the ActivityPub protocol that can *enforce* remote deletion of an object's representation",
+     "start": 55968,
+     "end": 56077
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:11:09.704939Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "t-content-spoofing",
+   "title": "Content spoofing",
+   "class": "security.threat",
+   "tier": "core",
+   "description": "An actor submits content that misrepresents an object as posted by someone else.",
+   "aliases": [
+    "content spoofing attacks"
+   ],
+   "evidence": [
+    {
+     "quote": "Servers *SHOULD* validate the content they receive to avoid content spoofing attacks.",
+     "start": 12896,
+     "end": 12981
+    },
+    {
+     "quote": "In this example, Mallory could be spoofing an object allegedly posted by Alice",
+     "start": 13951,
+     "end": 14029
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:16:14.663839Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "t-localhost",
+   "title": "Accessing localhost URIs",
+   "class": "security.threat",
+   "tier": "core",
+   "description": "Requests to localhost URIs from a production client or server may reach resources assumed to be protected.",
+   "evidence": [
+    {
+     "quote": "Making requests to URIs on localhost which do not require authorization may unintentionally access or modify resources assumed to be protected to be usable by localhost-only.",
+     "start": 61909,
+     "end": 62083
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:16:24.658965Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "t-uri-schemes",
+   "title": "Undesirable URI schemes",
+   "class": "security.threat",
+   "tier": "supporting",
+   "description": "Fetching libraries may follow schemes such as file that should not be dereferenced.",
+   "aliases": [
+    "URI Schemes"
+   ],
+   "evidence": [
+    {
+     "quote": "Some libraries which handle fetching requests at various URI schemes may try to be smart and reference schemes which may be undesirable, such as `file`.",
+     "start": 62346,
+     "end": 62498
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:16:40.013488Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "t-recursive-objects",
+   "title": "Denial of service through recursive objects",
+   "class": "security.threat",
+   "tier": "supporting",
+   "description": "Objects with deep or recursive references can exhaust a server that resolves them without a limit.",
+   "aliases": [
+    "Recursive Objects"
+   ],
+   "evidence": [
+    {
+     "quote": "Failure to properly do so may result in denial-of-service security vulnerabilities.",
+     "start": 62852,
+     "end": 62935
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:16:43.567575Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "t-spam",
+   "title": "Spam",
+   "class": "security.threat",
+   "tier": "core",
+   "description": "Unwanted content from local untrusted users and remote users.",
+   "evidence": [
+    {
+     "quote": "Spam is a problem in any network, perhaps especially so in federated networks.",
+     "start": 62951,
+     "end": 63029
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:16:50.618725Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "t-federation-dos",
+   "title": "Federation denial-of-service",
+   "class": "security.threat",
+   "tier": "core",
+   "description": "Denial-of-service attacks from other federated servers.",
+   "evidence": [
+    {
+     "quote": "Servers should implement protections against denial-of-service attacks from other, federated servers.",
+     "start": 63284,
+     "end": 63385
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:16:55.140958Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "t-client-dos",
+   "title": "Denial of service by malicious clients",
+   "class": "security.threat",
+   "tier": "supporting",
+   "description": "Clients flooding a server with submissions.",
+   "evidence": [
+    {
+     "quote": "It prevents malicious clients from conducting denial-of-service attacks on the server.",
+     "start": 63818,
+     "end": 63904
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:16:58.542210Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "t-response-dos",
+   "title": "Client-to-server response denial-of-service",
+   "class": "security.threat",
+   "tier": "core",
+   "description": "A client overloaded by oversized collections returned by a server, including a malicious or compromised one.",
+   "evidence": [
+    {
+     "quote": "In order to prevent a client from being overloaded by oversized Collections",
+     "start": 64093,
+     "end": 64168
+    },
+    {
+     "quote": "in case they connect to malicious or compromised servers",
+     "start": 64348,
+     "end": 64404
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:17:08.415101Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "t-xss",
+   "title": "Cross site scripting",
+   "class": "security.threat",
+   "tier": "supporting",
+   "description": "Markup in activity fields executing in a browser that renders it.",
+   "aliases": [
+    "cross site scripting attacks"
+   ],
+   "evidence": [
+    {
+     "quote": "to prevent cross site scripting attacks",
+     "start": 64630,
+     "end": 64669
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:17:12.632178Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "c-verification",
+   "title": "Verification",
+   "class": "security.countermeasure",
+   "tier": "core",
+   "description": "Servers do not trust submitted or relayed content: they verify that content was posted by the actor it claims and that the actor may update what it claims to.",
+   "aliases": [
+    "content validation"
+   ],
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "data": {
+    "type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "Servers should not trust client submitted content, and federated servers also should not trust content received from a server other than the content's origin without some form of verification.",
+     "start": 61243,
+     "end": 61435
+    },
+    {
+     "quote": "it should dereference the `id` both to ensure that it exists and is a valid object, and that it is not misrepresenting the object",
+     "start": 13819,
+     "end": 13948
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:17:55.429281Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "c-localhost-option",
+   "title": "Localhost requests as a configuration option, off by default",
+   "class": "security.countermeasure",
+   "tier": "supporting",
+   "description": "Requests to localhost are allowed only behind a configuration option that defaults to off.",
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "data": {
+    "type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "consider making it a configuration option which defaults to off",
+     "start": 62194,
+     "end": 62257
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:09.165082Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "c-scheme-whitelist",
+   "title": "Whitelist of safe URI schemes",
+   "class": "security.countermeasure",
+   "tier": "supporting",
+   "description": "Only schemes such as http and https are dereferenced.",
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "data": {
+    "type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "potentially whitelist only certain safe URI types, such as `http` and `https`",
+     "start": 62589,
+     "end": 62666
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:12.364755Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "c-recursion-limit",
+   "title": "Recursion limit when resolving objects",
+   "class": "security.countermeasure",
+   "tier": "supporting",
+   "description": "Servers cap how deep they recurse through referenced objects.",
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "data": {
+    "type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "Servers should set a limit on how deep to recurse while resolving objects, or otherwise specially handle ActivityStreams objects with recursive references.",
+     "start": 62696,
+     "end": 62851
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:17.363740Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "c-spam-filter",
+   "title": "Spam filter",
+   "class": "security.countermeasure",
+   "tier": "supporting",
+   "description": "Servers filter incoming content from local untrusted users and remote users.",
+   "aliases": [
+    "spam filtering"
+   ],
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "data": {
+    "type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "it is recommended that servers filter incoming content both by local untrusted users and any remote users through some sort of spam filter",
+     "start": 63105,
+     "end": 63243
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:19.731074Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "c-federation-ratelimit",
+   "title": "Rate limiting of federated servers",
+   "class": "security.countermeasure",
+   "tier": "supporting",
+   "description": "Servers protect themselves against other servers with some kind of rate limiting, especially around activities with side effects.",
+   "acceptable_classes": [
+    "motivation.requirement",
+    "api.ratelimit"
+   ],
+   "data": {
+    "type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "This can be done using, for example, some kind of ratelimiting mechanism.",
+     "start": 63386,
+     "end": 63459
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:25.871979Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "c-backoff",
+   "title": "Exponential backoff",
+   "class": "security.countermeasure",
+   "tier": "supporting",
+   "description": "A delivering server avoids overloading other servers by backing off exponentially.",
+   "aliases": [
+    "exponential backoff strategy"
+   ],
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "data": {
+    "type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "Servers *SHOULD* also take care not to overload servers with submissions, for example by using an exponential backoff strategy.",
+     "start": 63571,
+     "end": 63698
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:28.377191Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "c-c2s-ratelimit",
+   "title": "Client-to-server ratelimiting",
+   "class": "security.countermeasure",
+   "tier": "core",
+   "description": "Servers rate limit submissions from API clients.",
+   "acceptable_classes": [
+    "api.ratelimit",
+    "motivation.requirement"
+   ],
+   "data": {
+    "type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "Servers should ratelimit API client submissions.",
+     "start": 63739,
+     "end": 63787
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:33.202122Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "c-page-size",
+   "title": "Limit the size of collection pages",
+   "class": "security.countermeasure",
+   "tier": "supporting",
+   "description": "Servers limit the size of the collection pages they return to clients.",
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "data": {
+    "type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "servers should take care to limit the size of Collection pages they return to clients",
+     "start": 64170,
+     "end": 64255
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:35.773432Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "c-client-response-limit",
+   "title": "Client limit on response size",
+   "class": "security.countermeasure",
+   "tier": "supporting",
+   "description": "Clients limit the responses they will handle, for example by timing out.",
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "data": {
+    "type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "Clients should still be prepared to limit the size of responses they are willing to handle",
+     "start": 64257,
+     "end": 64347
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:39.437239Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "c-sanitize",
+   "title": "Sanitizing Content",
+   "class": "security.countermeasure",
+   "tier": "core",
+   "description": "Fields containing markup are sanitized before being rendered in a browser.",
+   "aliases": [
+    "content sanitization"
+   ],
+   "acceptable_classes": [
+    "motivation.requirement"
+   ],
+   "data": {
+    "type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "Any activity field being rendered for browsers (or other rich text enabled applications) should take care to sanitize fields containing markup to prevent cross site scripting attacks.",
+     "start": 64487,
+     "end": 64670
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:42.551838Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "key": "c-hide-bto-bcc",
+   "title": "Not displaying bto and bcc properties",
+   "class": "security.countermeasure",
+   "tier": "core",
+   "description": "Servers omit bto and bcc when displaying an object, as they are meant only for its author.",
+   "acceptable_classes": [
+    "motivation.requirement",
+    "security.fieldaccesscontrol"
+   ],
+   "data": {
+    "type": "technical"
+   },
+   "evidence": [
+    {
+     "quote": "servers should omit these properties during display as well",
+     "start": 64976,
+     "end": 65035
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:18:54.081929Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  }
+ ],
+ "relationships": [
+  {
+   "source": "op-post-outbox",
+   "predicate": "uses",
+   "target": "outbox",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "You can POST to your outbox to send messages to the world (client-to-server)",
+     "start": 5086,
+     "end": 5162
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:19:03.284710Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "op-get-outbox",
+   "predicate": "uses",
+   "target": "outbox",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "You can GET from someone's outbox to see what messages they've posted",
+     "start": 5165,
+     "end": 5234
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:19:05.708908Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "op-get-inbox",
+   "predicate": "uses",
+   "target": "inbox",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "You can GET from your inbox to read your latest messages",
+     "start": 4959,
+     "end": 5015
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:19:07.121250Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "op-post-inbox",
+   "predicate": "uses",
+   "target": "inbox",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "You can POST to someone's inbox to send them a message",
+     "start": 4840,
+     "end": 4894
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:19:10.243523Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "op-post-outbox",
+   "predicate": "satisfies",
+   "target": "r-outbox-auth",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "The request *MUST* be authenticated with the credentials of the user to whom the outbox belongs.",
+     "start": 32836,
+     "end": 32932
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:20:04.118376Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "resp-201",
+   "predicate": "composes",
+   "target": "hdr-location",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "*MUST* include the new `id` in the `Location` header",
+     "start": 34012,
+     "end": 34064
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:20:13.360912Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "object",
+   "predicate": "composes",
+   "target": "prop-id",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "All objects have the following properties:",
+     "start": 15139,
+     "end": 15181
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:43.237654Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "object",
+   "predicate": "composes",
+   "target": "prop-type",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "All objects have the following properties:",
+     "start": 15139,
+     "end": 15181
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:43.407483Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "object",
+   "predicate": "composes",
+   "target": "prop-source",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "ActivityPub extends the `Object` by supplying the `source` property.",
+     "start": 16876,
+     "end": 16944
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:43.589761Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "actor",
+   "predicate": "composes",
+   "target": "prop-streams",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Implementations *MAY*, in addition, provide the following properties:",
+     "start": 22171,
+     "end": 22240
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:43.768028Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "actor",
+   "predicate": "composes",
+   "target": "prop-preferredusername",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Implementations *MAY*, in addition, provide the following properties:",
+     "start": 22171,
+     "end": 22240
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:44.187538Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "actor",
+   "predicate": "composes",
+   "target": "prop-endpoints",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Implementations *MAY*, in addition, provide the following properties:",
+     "start": 22171,
+     "end": 22240
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:44.367972Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "actor",
+   "predicate": "composes",
+   "target": "prop-url",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "any applicable ActivityStreams property may be used on ActivityPub Actors",
+     "start": 24505,
+     "end": 24578
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:44.553747Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "actor",
+   "predicate": "composes",
+   "target": "prop-name",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "any applicable ActivityStreams property may be used on ActivityPub Actors",
+     "start": 24505,
+     "end": 24578
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:44.735851Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "actor",
+   "predicate": "composes",
+   "target": "prop-summary",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "any applicable ActivityStreams property may be used on ActivityPub Actors",
+     "start": 24505,
+     "end": 24578
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:44.914612Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "actor",
+   "predicate": "composes",
+   "target": "prop-icon",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "any applicable ActivityStreams property may be used on ActivityPub Actors",
+     "start": 24505,
+     "end": 24578
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:45.100448Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "collection",
+   "predicate": "specializes",
+   "target": "object",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Collections, which are themselves subclasses of Objects",
+     "start": 12299,
+     "end": 12354
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:45.285166Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "actor",
+   "predicate": "specializes",
+   "target": "object",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Actors are retrieved like any other Object in ActivityPub.",
+     "start": 19329,
+     "end": 19387
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:45.460989Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "client",
+   "predicate": "assigned-to",
+   "target": "client-addressing",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "**Clients** are responsible for addressing new Activities appropriately.",
+     "start": 35147,
+     "end": 35219
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:45.656196Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "server",
+   "predicate": "assigned-to",
+   "target": "create-wrapping",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "The server then *MUST* attach this object as the `object` of a Create Activity.",
+     "start": 38828,
+     "end": 38907
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:45.822980Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "federated-server",
+   "predicate": "assigned-to",
+   "target": "inbox-forwarding",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "When Activities are received in the inbox, the server needs to forward these to recipients that the origin was unable to deliver them to.",
+     "start": 52174,
+     "end": 52311
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:45.998658Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "federated-server",
+   "predicate": "assigned-to",
+   "target": "delivery",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Federated servers *MUST* perform delivery on all Activities posted to the **outbox** according to outbox delivery.",
+     "start": 44875,
+     "end": 44989
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:46.178317Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "activity",
+   "predicate": "triggers",
+   "target": "delivery",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "an Activity being created in an actor's outbox with their Followers Collection as the recipient.",
+     "start": 46851,
+     "end": 46947
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:46.354436Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "c-verification",
+   "predicate": "mitigates",
+   "target": "t-content-spoofing",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Servers *SHOULD* validate the content they receive to avoid content spoofing attacks.",
+     "start": 12896,
+     "end": 12981
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:46.712782Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "c-localhost-option",
+   "predicate": "mitigates",
+   "target": "t-localhost",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "consider making it a configuration option which defaults to off",
+     "start": 62194,
+     "end": 62257
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:46.883327Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "c-scheme-whitelist",
+   "predicate": "mitigates",
+   "target": "t-uri-schemes",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "potentially whitelist only certain safe URI types, such as `http` and `https`",
+     "start": 62589,
+     "end": 62666
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:47.050877Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "c-recursion-limit",
+   "predicate": "mitigates",
+   "target": "t-recursive-objects",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Failure to properly do so may result in denial-of-service security vulnerabilities.",
+     "start": 62852,
+     "end": 62935
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:47.225268Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "c-spam-filter",
+   "predicate": "mitigates",
+   "target": "t-spam",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "it is recommended that servers filter incoming content both by local untrusted users and any remote users through some sort of spam filter",
+     "start": 63105,
+     "end": 63243
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:47.398701Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "c-federation-ratelimit",
+   "predicate": "mitigates",
+   "target": "t-federation-dos",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "This can be done using, for example, some kind of ratelimiting mechanism.",
+     "start": 63386,
+     "end": 63459
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:47.569502Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "c-c2s-ratelimit",
+   "predicate": "mitigates",
+   "target": "t-client-dos",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "It prevents malicious clients from conducting denial-of-service attacks on the server.",
+     "start": 63818,
+     "end": 63904
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:47.731971Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "c-page-size",
+   "predicate": "mitigates",
+   "target": "t-response-dos",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "In order to prevent a client from being overloaded by oversized Collections, servers should take care to limit the size of Collection pages they return to clients.",
+     "start": 64093,
+     "end": 64256
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:47.910414Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "c-client-response-limit",
+   "predicate": "mitigates",
+   "target": "t-response-dos",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Clients should still be prepared to limit the size of responses they are willing to handle in case they connect to malicious or compromised servers",
+     "start": 64257,
+     "end": 64404
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:48.079803Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "c-sanitize",
+   "predicate": "mitigates",
+   "target": "t-xss",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "should take care to sanitize fields containing markup to prevent cross site scripting attacks",
+     "start": 64576,
+     "end": 64669
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:48.241449Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "federated-server",
+   "predicate": "provides",
+   "target": "inbox",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "The inboxes of actors on federated servers accepts HTTP POST requests, with behaviour described in Delivery.",
+     "start": 27944,
+     "end": 28052
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:48.413808Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "op-post-outbox",
+   "predicate": "satisfies",
+   "target": "r-ignore-client-id",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "If an Activity is submitted with a value in the `id` property, servers *MUST* ignore this and generate a new `id` for the Activity.",
+     "start": 33793,
+     "end": 33924
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:48.572833Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "client",
+   "predicate": "assigned-to",
+   "target": "id-normalization",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "clients *MAY* attempt to provide a default scheme, preferably `https`.",
+     "start": 19860,
+     "end": 19930
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:48.730790Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "c-backoff",
+   "predicate": "mitigates",
+   "target": "t-federation-dos",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Servers *SHOULD* also take care not to overload servers with submissions, for example by using an exponential backoff strategy.",
+     "start": 63571,
+     "end": 63698
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:48.886780Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  },
+  {
+   "source": "c-c2s-ratelimit",
+   "predicate": "mitigates",
+   "target": "t-federation-dos",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "It ensures that the server will not distribute so many activities that it triggers another server's denial-of-service protections.",
+     "start": 63908,
+     "end": 64038
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:21:49.225737Z",
+    "proposal": "32ac78f4-b781-46e4-919c-2c9a9723f149"
+   }
+  }
+ ],
+ "excluded": [
+  {
+   "label": "JSON-LD",
+   "reason": "No DR class fits: a serialization and extension standard the data format rests on; DR has no type for a standard or format that is not a schema document, a product run on a node, or a form shown to people. The ActivityPub JSON-LD context, a document, is included."
+  },
+  {
+   "label": "Linked Data Notifications",
+   "reason": "No DR class fits: a related specification whose inbox property and delivery overlap with ActivityPub; the note says it is not required reading."
+  },
+  {
+   "label": "Micropub / Social-Web-Protocols",
+   "reason": "Related specifications named as alternative approaches and an overview; citations."
+  },
+  {
+   "label": "RFC2119 / RFC7231 / RFC7234 / RFC6749 / RFC6750",
+   "reason": "Cited standards. What ActivityPub takes from them is captured (the caching requirement, OAuth 2.0 bearer tokens)."
+  },
+  {
+   "label": "HTTP / HTTPS / HTTP content negotiation",
+   "reason": "The transport the whole protocol assumes; named throughout but never described as a part. It is the protocol value of the interfaces."
+  },
+  {
+   "label": "Alyssa P. Hacker / Ben Bitdiddle / Mallory / Alice / Chris / Amy / Evan / kenzoishii",
+   "reason": "Fictional people in the examples."
+  },
+  {
+   "label": "social.example / chatty.example / dustycloud.org / rhiaro.co.uk / example.com",
+   "reason": "Hosts in the examples."
+  },
+  {
+   "label": "Note / Person / Article / Profile / Offer / Image",
+   "reason": "ActivityStreams types that appear only in examples or after \"for example\"; ActivityPub gives them no behaviour. Tombstone is included because the Delete behaviour uses it."
+  },
+  {
+   "label": "Emacs client / Org mode / text/x-org / text/markdown / morph",
+   "reason": "Details of the worked examples."
+  },
+  {
+   "label": "to / cc / audience / target / attributedTo / inReplyTo / tag / content / mediaType / published / @language",
+   "reason": "ActivityStreams properties the document uses in its rules but does not define (the object and actor properties of an activity likewise). bto and bcc are included because the document gives them rules of their own."
+  },
+  {
+   "label": "x-www-form-urlencoded id parameter",
+   "reason": "A detail of how the proxyUrl endpoint is called."
+  },
+  {
+   "label": "Accept header / Content-Type header / Authorization header",
+   "reason": "Request headers named only to carry the media type and the credentials; the media types, the operations and the authentication requirement are the elements."
+  },
+  {
+   "label": "The actor properties that name the collections and endpoints",
+   "reason": "The actor properties that point at the collections and endpoints; each is one element with the thing it points at (the property name is an alias)."
+  },
+  {
+   "label": "transient objects / anonymous objects",
+   "reason": "No DR class fits: kinds of object defined by a condition on their id (omitted or null); a qualification inside the identifier rules, not a type of its own."
+  },
+  {
+   "label": "side effects",
+   "reason": "The document's word for what a server does on receiving each activity; the behaviour is described under each activity."
+  },
+  {
+   "label": "social graph / social stream / known network / decentralized social web",
+   "reason": "Loose terms for the network of actors; not defined."
+  },
+  {
+   "label": "origin server / sending server / receiving server / remote server / non-federated server",
+   "reason": "Roles a server plays in one exchange, not separate elements. Federated Server is the conformance class."
+  },
+  {
+   "label": "mobile phone application / phone, desktop or web application / real-world users / bots / automated processes",
+   "reason": "Examples of clients and of the kinds of user; Client and User are the elements."
+  },
+  {
+   "label": "SQL-style databases / incrementing integer identifier / insertion time timestamp",
+   "reason": "Examples in a note that leaves collection ordering to the implementation."
+  },
+  {
+   "label": "ActivityStreams paging / natural language support / Core Classes / Actor Types / Inverse Activities",
+   "reason": "Parts of ActivityStreams named as pointers."
+  },
+  {
+   "label": "W3C Recommendation 23 January 2018",
+   "reason": "The document's publication status and date: an attribute of the specification rather than a milestone with scope scheduled against it."
+  },
+  {
+   "label": "Issue tracker / implementation report / W3C technical reports index / list of patent disclosures",
+   "reason": "Link text in the status boilerplate."
+  },
+  {
+   "label": "Director / W3C Members / W3C Internationalization group",
+   "reason": "Named in passing in the boilerplate and as a source of guidance."
+  },
+  {
+   "label": "ActivityPub Media Upload report / Authentication and Authorization best practices report",
+   "reason": "Community Group reports cited as pointers."
+  },
+  {
+   "label": "MAY / MUST / MUST NOT / SHOULD / SHOULD NOT; normative and non-normative sections",
+   "reason": "The specification's conformance vocabulary."
+  },
+  {
+   "label": "Authentication and Authorization (B.1)",
+   "reason": "The section states only that authentication has two purposes and that no mechanism is agreed; that finding is the assessment. No mechanism is fixed, so there is no authentication configuration to model."
+  },
+  {
+   "label": "checking signatures",
+   "reason": "Named as a better verification mechanism \"if available\"; not specified."
+  },
+  {
+   "label": "W3C Patent Policy / 1 March 2017 W3C Process Document / W3C liability, trademark and document license rules",
+   "reason": "Status boilerplate: rules that govern how the specification document is produced and licensed, not restrictions on the protocol or its implementations, so not constraints on the solution space."
+  },
+  {
+   "label": "JSON",
+   "reason": "No DR class fits: the plain data format ActivityStreams documents can be read as; DR has no type for a general serialization format."
+  },
+  {
+   "label": "Account",
+   "reason": "The user's account on a server, named only as what an actor represents; Actor and User are the elements."
+  },
+  {
+   "label": "Outbox Delivery Requirements for Server to Server (7.1.1)",
+   "reason": "Restates that delivery targets are the audience fields of the activity, for activities posted to the outbox; recorded on Delivery."
+  },
+  {
+   "label": "Removing followers unreachable for an extended period",
+   "reason": "Implementation advice in a note, left to the delivering server's discretion."
+  },
+  {
+   "label": "Warning when the source format is not understood",
+   "reason": "Advice to clients in a non-normative note."
+  },
+  {
+   "label": "Adding a submitted activity to the outbox; federated servers delivering every activity posted to the outbox",
+   "reason": "What the outbox and Delivery are, stated as MUSTs; recorded on Outbox, Delivery and the Federated Server assigned to it rather than as separate requirements (rule 4)."
+  },
+  {
+   "label": "Client to server protocol",
+   "reason": "A client to server protocol is a class of interaction, this statement is still describing ActivityPub not a separate thing."
+  }
+ ]
+}

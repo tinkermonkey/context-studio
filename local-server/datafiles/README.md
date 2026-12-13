@@ -1,6 +1,13 @@
 # Data files
 
-Data that ships with the back end. Nothing here is loaded on first start: the demo datasets are loaded when a person asks, from the admin demo datasets (`GET /api/v1/admin/demo-datasets`, `POST /api/v1/admin/demo-datasets/{name}/load`). The loader is `adapters/demo/canon_loader.py`.
+Data that ships with the back end. Every demo dataset lives here, so a fresh workspace reaches the demo state from these files alone, with no copied database. Nothing is loaded on first start: the demo datasets are loaded when a person asks, from the admin demo datasets (`GET /api/v1/admin/demo-datasets`, `POST /api/v1/admin/demo-datasets/{name}/load`). The loader is `adapters/demo/canon_loader.py`.
+
+Each dataset has an audience in the loader's registry. An empty workspace's Dashboard offers the datasets for users, and the demo dataset picker lists every one, with the datasets for developers marked:
+
+| Dataset | Audience |
+|---|---|
+| `software-architecture` | users: offered on first run |
+| `dr-spec` | developers: in the picker only |
 
 | File | What it is |
 |---|---|

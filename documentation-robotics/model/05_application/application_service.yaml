@@ -640,7 +640,7 @@ application.applicationservice.demo-dataset-loader:
   type: applicationservice
   layer_id: application
   name: DemoDatasetLoader
-  description: "Hexagonal port: discovers and loads pre-curated demo datasets."
+  description: "Hexagonal port: discovers and loads pre-curated demo datasets. A dataset's descriptor carries its audience (users or developers)."
   attributes:
     serviceType: synchronous
   source_reference:

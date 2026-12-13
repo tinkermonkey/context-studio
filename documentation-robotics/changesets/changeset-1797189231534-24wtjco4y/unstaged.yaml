@@ -1,0 +1,6 @@
+- {"sequence":1,"removedAt":10,"change":{"type":"add","elementId":"ux.subview.demo-dataset-picker","layerName":"ux","after":{"id":"ee15c67e-d1c1-49a2-ab7f-f0b8ea5564b1","path":"ux.subview.demo-dataset-picker","spec_node_id":"ux.subview","type":"subview","layer_id":"ux","name":"Demo Dataset Picker","description":"Drawer listing every demo dataset with its counts and a Load button; datasets for developers carry a 'For developers' chip.","metadata":{"created_at":"2026-12-13T19:14:02.852Z","updated_at":"2026-12-13T19:14:02.852Z","version":1}},"timestamp":"2026-12-13T19:14:02.887Z"}}
+#
+- {"sequence":8,"removedAt":11,"change":{"type":"relationship-add","elementId":"ux.subview.demo-dataset-picker::binds-to::ux.dataconfig.use-demo-datasets","layerName":"ux","after":{"source":"ux.subview.demo-dataset-picker","target":"ux.dataconfig.use-demo-datasets","predicate":"binds-to","layer":"ux","category":"structural"},"timestamp":"2026-12-13T19:14:02.887Z"}}
+#
+- {"sequence":9,"removedAt":12,"change":{"type":"relationship-add","elementId":"ux.subview.demo-dataset-picker::binds-to::ux.dataconfig.use-load-demo-dataset","layerName":"ux","after":{"source":"ux.subview.demo-dataset-picker","target":"ux.dataconfig.use-load-demo-dataset","predicate":"binds-to","layer":"ux","category":"structural"},"timestamp":"2026-12-13T19:14:02.887Z"}}
+#

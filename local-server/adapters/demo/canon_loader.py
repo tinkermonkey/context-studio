@@ -48,7 +48,7 @@ from domain.admin.exceptions import (
     DemoDatasetMalformedError,
     DemoDatasetNotFoundError,
 )
-from domain.admin.value_objects import DemoDatasetDescriptor, LoadResult
+from domain.admin.value_objects import DemoDatasetAudience, DemoDatasetDescriptor, LoadResult
 from domain.advocacy.services import AdvocateService
 from domain.interchange.bundle import BundleError
 from domain.ontology.entities import (
@@ -74,13 +74,15 @@ logger = get_logger(__name__)
 
 # Hand-maintained registry of demo datasets. Explicit beats clever: adding a
 # dataset requires an entry here AND its files (a directory under canon_root, or
-# bundle files under bundle_root). `panels` names the starter advocates seated
-# on each taxonomy the dataset loads, by taxonomy identifier, beside
-# EVERY_PANEL.
+# bundle files under bundle_root). `audience` says who it is for: the app's
+# first run offers the datasets for users; the picker lists every one.
+# `panels` names the starter advocates seated on each taxonomy the dataset
+# loads, by taxonomy identifier, beside EVERY_PANEL.
 _DATASETS: dict[str, dict[str, Any]] = {
     "software-architecture": {
         "kind": "canon",
         "directory": "software_architecture",
+        "audience": DemoDatasetAudience.USERS,
         "title": "Software Architecture",
         "description": (
             "A curated taxonomy of software-architecture concepts drawn from "
@@ -97,6 +99,7 @@ _DATASETS: dict[str, dict[str, Any]] = {
         "kind": "bundle",
         # In load order: the dr_spec bundle's mapping reads it as c4
         "bundles": ["c4.bundle.json", "dr_spec.bundle.json"],
+        "audience": DemoDatasetAudience.DEVELOPERS,
         "title": "Documentation Robotics spec",
         "description": (
             "The Documentation Robotics specification's taxonomy: the element and "
@@ -299,6 +302,7 @@ class CanonDemoDatasetLoader:
             paper_count=len(list(dataset_dir.glob("paper_*.json"))),
             taxonomy_count=len(canon.get("taxonomies", [])),
             class_count=len(canon.get("class_hierarchy", [])),
+            audience=meta["audience"],
         )
 
     def _bundle_descriptor(self, name: str, meta: dict[str, Any]) -> DemoDatasetDescriptor | None:
@@ -325,6 +329,7 @@ class CanonDemoDatasetLoader:
             paper_count=0,
             taxonomy_count=len(bundles),
             class_count=sum(len(bundle.get("classes", [])) for bundle in bundles),
+            audience=meta["audience"],
         )
 
     # ------------------------------------------------------------------ #
