@@ -1,0 +1,10 @@
+id: changeset-1797181783914-zkofnq17y
+name: reconcile-after-2138
+description: "Extend the #2140 reconcile over PRs 2142 (inputs and checkboxes on both canvases) and 2138 (one duplicate workflow in review), merged into main after 7e0cd47f, so the model counts as matching the code at the new main."
+created: 2026-12-13T17:09:43.929Z
+modified: 2026-12-13T17:11:34.733Z
+status: committed
+baseSnapshot: v2:sha256:56e2eddc1baa99d21a48256b9970eac5fcc40f59b6e73c59df1eee893b136bb6
+origin:
+  kind: extract
+purpose: reconcile

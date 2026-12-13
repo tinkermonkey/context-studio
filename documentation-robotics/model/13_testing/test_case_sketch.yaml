@@ -88,7 +88,7 @@ testing.testcasesketch.not-an-element-opens-the-reason-step:
     provenance: extracted
     locations:
       - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
-        symbol: "opens the reason step on Not an element: prompt, highlight, focus, nothing sent"
+        symbol: "the review page > opens the reason step on Not an element: prompt, highlight, focus, nothing sent"
   metadata:
     created_at: 2026-11-24T12:33:48.269Z
     updated_at: 2026-11-24T12:33:48.269Z
@@ -127,7 +127,7 @@ testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-
     provenance: extracted
     locations:
       - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
-        symbol: a relationship's ends on a fresh extraction (#1673)
+        symbol: a relationship's ends on a fresh extraction (#1673) > finds this proposal's pending elements, and won't accept until the one picked applies
   metadata:
     created_at: 2026-11-24T13:18:56.353Z
     updated_at: 2026-11-24T13:18:56.353Z
