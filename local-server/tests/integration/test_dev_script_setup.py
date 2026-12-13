@@ -1,5 +1,12 @@
-"""Drive `dev.sh --worktree --setup` against a scratch repo and worktree."""
+"""Drive `dev.sh --worktree` against a scratch repo and worktree.
 
+Most tests put a fake `uv` and a fake `npm` first on PATH: they record their
+calls and make a venv whose python is this test's own interpreter, so the tests
+need no network and no managed Python. One test uses the real uv.
+"""
+
+import json
+import os
 import shutil
 import subprocess
 import sys
@@ -14,8 +21,17 @@ pytestmark = pytest.mark.skipif(
     reason="dev.sh needs bash, git and curl",
 )
 
-# The version this test runs on: dev.sh can find it (through uv or on PATH).
+# The version this test runs on, which the scratch repos pin.
 RUNNING_PYTHON = f"{sys.version_info.major}.{sys.version_info.minor}"
+
+LOCKFILE = {
+    "packages": {
+        "": {},
+        "node_modules/react": {"version": "19.0.0"},
+        "node_modules/@scope/pkg": {"version": "2.1.0"},
+        "node_modules/fsevents": {"version": "2.3.3", "optional": True},
+    }
+}
 
 
 def run(
@@ -33,7 +49,7 @@ def make_repos(tmp_path: Path, pinned: str) -> tuple[Path, Path]:
     for name in ("requirements.txt", "requirements-dev.txt", "constraints.txt"):
         (main / "local-server" / name).write_text("")
     (main / "local-server" / ".python-version").write_text(f"{pinned}\n")
-    (main / "ux" / "package-lock.json").write_text("{}")
+    (main / "ux" / "package-lock.json").write_text(json.dumps(LOCKFILE))
     shutil.copy(DEV_SH, main / "dev.sh")
     run("git", "init", "-q", "-b", "main", cwd=main)
     run("git", "add", ".", cwd=main)
@@ -50,6 +66,76 @@ def repos(tmp_path: Path) -> tuple[Path, Path]:
     return make_repos(tmp_path, RUNNING_PYTHON)
 
 
+def fake_venv(venv: Path, script: str) -> None:
+    """A venv whose bin/python is a shell script."""
+    (venv / "bin").mkdir(parents=True)
+    python = venv / "bin" / "python"
+    python.write_text(f"#!/bin/sh\n{script}\n")
+    python.chmod(0o755)
+
+
+def running_python_venv(venv: Path) -> None:
+    """A venv whose python is the interpreter running this test."""
+    fake_venv(venv, f'exec {sys.executable} "$@"')
+
+
+def executable(path: Path, text: str) -> None:
+    path.write_text(text)
+    path.chmod(0o755)
+
+
+class Tools:
+    """A bin directory with a fake uv and npm, and the environment that puts it first on PATH."""
+
+    def __init__(self, tmp_path: Path, *, uv: bool = True, npm: bool = True):
+        self.bin = tmp_path / "bin"
+        self.bin.mkdir()
+        self.uv_calls = tmp_path / "uv-calls"
+        self.npm_calls = tmp_path / "npm-calls"
+        self.fail_marker = tmp_path / "uv-fails"
+        self.env = {"PATH": f"{self.bin}:/usr/bin:/bin:/usr/local/bin", "HOME": str(tmp_path)}
+        if uv:
+            # `uv venv ... <path>` makes a venv running this test's Python; the
+            # marker files make the venv or the install fail.
+            executable(
+                self.bin / "uv",
+                f"""#!/bin/sh
+echo "$@" >> {self.uv_calls}
+case "$1" in
+  venv)
+    [ -e {self.fail_marker}-venv ] && exit 1
+    for last; do :; done
+    mkdir -p "$last/bin"
+    printf '#!/bin/sh\\nexec {sys.executable} "$@"\\n' > "$last/bin/python"
+    chmod +x "$last/bin/python"
+    ;;
+  pip)
+    [ -e {self.fail_marker}-install ] && exit 1
+    ;;
+esac
+exit 0
+""",
+            )
+        if npm:
+            executable(self.bin / "npm", f'#!/bin/sh\necho "$@" >> {self.npm_calls}\n')
+
+    def uv_lines(self) -> list[str]:
+        return self.uv_calls.read_text().splitlines() if self.uv_calls.exists() else []
+
+    @property
+    def npm_ran(self) -> bool:
+        return self.npm_calls.exists()
+
+
+@pytest.fixture
+def tools(tmp_path: Path) -> Tools:
+    return Tools(tmp_path)
+
+
+def setup(worktree: Path, tools: Tools, *args: str) -> "subprocess.CompletedProcess[str]":
+    return run("./dev.sh", "--worktree", "--setup", *args, cwd=worktree, env=tools.env)
+
+
 def venv_python_version(venv: Path) -> str:
     """The major.minor version the venv's interpreter runs."""
     result = run(
@@ -61,124 +147,371 @@ def venv_python_version(venv: Path) -> str:
     return result.stdout.strip()
 
 
-def test_setup_builds_the_venv_once_in_main_and_links_it(repos):
+# --- the worktree's own venv (#2159) -------------------------------------------------------
+
+
+def test_setup_builds_the_worktrees_own_venv_with_uv_and_the_constraints(repos, tools):
     main, worktree = repos
-    result = run("./dev.sh", "--worktree", "--setup", "--backend-only", cwd=worktree)
+    result = setup(worktree, tools, "--backend-only")
     assert result.returncode == 0, result.stderr
-    link = worktree / "local-server" / ".venv"
-    assert link.is_symlink()
-    assert link.resolve() == (main / "local-server" / ".venv").resolve()
-    assert venv_python_version(main / "local-server" / ".venv") == RUNNING_PYTHON
-
-
-def test_setup_names_what_to_install_when_the_pinned_python_is_missing(tmp_path):
-    main, worktree = make_repos(tmp_path, "3.99")
-    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)}
-    result = run("./dev.sh", "--worktree", "--setup", "--backend-only", cwd=worktree, env=env)
-    assert result.returncode != 0
-    assert "Python 3.99" in result.stderr
-    assert "uv python install 3.99" in result.stderr
+    venv = worktree / "local-server" / ".venv"
+    assert venv.is_dir() and not venv.is_symlink()
     assert not (main / "local-server" / ".venv").exists()
+    create, install = tools.uv_lines()
+    assert create == f"venv -q --seed --managed-python --python {RUNNING_PYTHON} {venv}"
+    server = worktree / "local-server"
+    assert install == (
+        f"pip install -q --python {venv}/bin/python -c {server}/constraints.txt"
+        f" -r {server}/requirements.txt -r {server}/requirements-dev.txt"
+    )
+    assert "building its own" in result.stdout
 
 
-def fake_venv(venv: Path, script: str) -> None:
-    """A venv whose bin/python is a shell script."""
-    (venv / "bin").mkdir(parents=True)
-    python = venv / "bin" / "python"
-    python.write_text(f"#!/bin/sh\n{script}\n")
-    python.chmod(0o755)
-
-
-def test_setup_refuses_a_venv_on_another_python(repos):
+def test_setup_leaves_the_main_checkouts_venv_alone(repos, tools):
     main, worktree = repos
-    fake_venv(main / "local-server" / ".venv", "echo 3.1")
-    result = run("./dev.sh", "--worktree", "--setup", "--backend-only", cwd=worktree)
+    main_venv = main / "local-server" / ".venv"
+    fake_venv(main_venv, "echo 3.1")
+    before = (main_venv / "bin" / "python").read_text()
+    result = setup(worktree, tools, "--backend-only")
+    assert result.returncode == 0, result.stderr
+    assert (main_venv / "bin" / "python").read_text() == before
+    assert not (worktree / "local-server" / ".venv").is_symlink()
+
+
+def test_setup_replaces_the_link_an_earlier_version_made(repos, tools):
+    main, worktree = repos
+    main_venv = main / "local-server" / ".venv"
+    running_python_venv(main_venv)
+    (worktree / "local-server" / ".venv").symlink_to(main_venv)
+    result = setup(worktree, tools, "--backend-only")
+    assert result.returncode == 0, result.stderr
+    venv = worktree / "local-server" / ".venv"
+    assert venv.is_dir() and not venv.is_symlink()
+    assert (main_venv / "bin" / "python").exists(), "the main checkout's venv must survive"
+    assert "a link to" in result.stdout and "replacing it" in result.stdout
+    assert len(tools.uv_lines()) == 2
+
+
+def test_setup_keeps_a_venv_of_its_own_and_says_so(repos, tools):
+    _, worktree = repos
+    running_python_venv(worktree / "local-server" / ".venv")
+    result = setup(worktree, tools, "--backend-only")
+    assert result.returncode == 0, result.stderr
+    assert "its own venv, kept" in result.stdout
+    assert tools.uv_lines() == []
+
+
+def test_setup_refuses_a_venv_on_another_python(repos, tools):
+    _, worktree = repos
+    fake_venv(worktree / "local-server" / ".venv", "echo 3.1")
+    result = setup(worktree, tools, "--backend-only")
     assert result.returncode != 0
     assert (
         f"runs Python 3.1, but local-server/.python-version pins {RUNNING_PYTHON}" in result.stderr
     )
-    assert str((main / "local-server" / ".venv").resolve()) in result.stderr
+    assert str((worktree / "local-server" / ".venv").resolve()) in result.stderr
 
 
-def test_setup_refuses_a_venv_whose_python_is_gone(repos):
-    main, worktree = repos
-    fake_venv(main / "local-server" / ".venv", "exit 1")
-    result = run("./dev.sh", "--worktree", "--setup", "--backend-only", cwd=worktree)
+def test_setup_refuses_a_venv_whose_python_is_gone(repos, tools):
+    _, worktree = repos
+    fake_venv(worktree / "local-server" / ".venv", "exit 1")
+    result = setup(worktree, tools, "--backend-only")
     assert result.returncode != 0
     assert "no working Python" in result.stderr
 
 
-def test_backend_only_skips_node_modules(repos):
+def test_setup_names_what_to_install_when_uv_cannot_make_the_pinned_python(tmp_path):
+    main, worktree = make_repos(tmp_path, "3.99")
+    tools = Tools(tmp_path)
+    tools.fail_marker.with_name("uv-fails-venv").write_text("")
+    result = setup(worktree, tools, "--backend-only")
+    assert result.returncode != 0
+    assert "Python 3.99" in result.stderr
+    assert "uv python install 3.99" in result.stderr
+    assert not (worktree / "local-server" / ".venv").exists()
+
+
+def test_setup_names_how_to_install_uv_when_it_is_missing(repos, tmp_path):
     _, worktree = repos
+    tools = Tools(tmp_path, uv=False)
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)}
+    result = run("./dev.sh", "--worktree", "--setup", "--backend-only", cwd=worktree, env=env)
+    assert result.returncode != 0
+    assert "missing uv" in result.stderr
+    assert "https://docs.astral.sh/uv/" in result.stderr
+    assert not (worktree / "local-server" / ".venv").exists()
+    assert tools.uv_lines() == []
+
+
+def test_setup_removes_the_partial_venv_when_the_install_fails(repos, tools):
+    _, worktree = repos
+    tools.fail_marker.with_name("uv-fails-install").write_text("")
+    result = setup(worktree, tools, "--backend-only")
+    assert result.returncode != 0
+    assert "removed the partial local-server/.venv" in result.stderr
+    assert not (worktree / "local-server" / ".venv").exists()
+
+
+def test_setup_stops_before_installing_when_disk_is_full(repos, tools):
+    _, worktree = repos
+    executable(
+        tools.bin / "df",
+        "#!/bin/sh\necho 'Filesystem 1024-blocks Used Available Capacity Mounted'\n"
+        "echo '/dev/x 100 99 1 99% /'\n",
+    )
+    result = setup(worktree, tools, "--backend-only")
+    assert result.returncode != 0
+    assert "free" in result.stderr
+    assert not (worktree / "local-server" / ".venv").exists()
+    assert tools.uv_lines() == []
+
+
+def test_teardown_removes_the_venv_setup_built(repos, tools):
+    _, worktree = repos
+    assert setup(worktree, tools, "--backend-only").returncode == 0
+    result = run("./dev.sh", "--worktree", "--teardown", cwd=worktree, env=tools.env)
+    assert result.returncode == 0, result.stderr
+    assert not (worktree / "local-server" / ".venv").exists()
+    assert not (worktree / ".qa-instance").exists()
+
+
+def test_stop_keeps_the_venv(repos, tools):
+    _, worktree = repos
+    assert setup(worktree, tools, "--backend-only").returncode == 0
+    result = run("./dev.sh", "--worktree", "--stop", cwd=worktree, env=tools.env)
+    assert result.returncode == 0, result.stderr
+    assert (worktree / "local-server" / ".venv" / "bin" / "python").exists()
+    assert "kept the venv" in result.stdout
+
+
+@pytest.mark.skipif(not shutil.which("uv"), reason="needs the real uv")
+def test_setup_builds_a_working_venv_with_the_real_uv(repos):
+    _, worktree = repos
+    found = run("uv", "python", "find", "--managed-python", RUNNING_PYTHON, cwd=worktree)
+    if found.returncode != 0:
+        pytest.skip(f"uv has no managed Python {RUNNING_PYTHON} installed")
     result = run("./dev.sh", "--worktree", "--setup", "--backend-only", cwd=worktree)
+    assert result.returncode == 0, result.stderr
+    venv = worktree / "local-server" / ".venv"
+    assert not venv.is_symlink()
+    assert venv_python_version(venv) == RUNNING_PYTHON
+
+
+def test_backend_only_skips_node_modules(repos, tools):
+    _, worktree = repos
+    result = setup(worktree, tools, "--backend-only")
     assert result.returncode == 0, result.stderr
     assert not (worktree / "ux" / "node_modules").exists()
 
 
-def test_setup_stops_before_installing_when_disk_is_full(repos, tmp_path):
-    main, worktree = repos
-    fake_bin = tmp_path / "bin"
-    fake_bin.mkdir()
-    df = fake_bin / "df"
-    df.write_text(
-        "#!/bin/sh\necho 'Filesystem 1024-blocks Used Available Capacity Mounted'\necho '/dev/x 100 99 1 99% /'\n"
-    )
-    df.chmod(0o755)
-    env = {"PATH": f"{fake_bin}:/usr/bin:/bin:/usr/local/bin", "HOME": str(tmp_path)}
-    result = run("./dev.sh", "--worktree", "--setup", "--backend-only", cwd=worktree, env=env)
-    assert result.returncode != 0
-    assert "free" in result.stderr
-    assert not (main / "local-server" / ".venv").exists()
-    assert not (worktree / "local-server" / ".venv").exists()
-
-
-def test_backend_only_needs_setup(repos):
+def test_backend_only_needs_setup(repos, tools):
     _, worktree = repos
-    result = run("./dev.sh", "--worktree", "--backend-only", cwd=worktree)
+    result = run("./dev.sh", "--worktree", "--backend-only", cwd=worktree, env=tools.env)
     assert result.returncode != 0
     assert "--setup" in result.stderr
 
 
-def setup_with_main_node_modules(repos, tmp_path: Path, packages: dict[str, bool]):
-    """Run --setup with a fake `npm` and a main node_modules holding `packages`.
+# --- node_modules checked against the lockfile (#2160) --------------------------------------
 
-    `packages` maps a package name to whether it has a file in it (False leaves an
-    empty folder, as a half-finished install does). The main checkout's install is
-    marked finished with .package-lock.json. Returns the result and whether `npm ci`
-    ran."""
+
+def install_record(node_modules: Path, versions: dict[str, str]) -> None:
+    """The .package-lock.json npm writes last, listing what it installed."""
+    node_modules.mkdir(parents=True, exist_ok=True)
+    packages = {f"node_modules/{name}": {"version": v} for name, v in versions.items()}
+    (node_modules / ".package-lock.json").write_text(json.dumps({"packages": packages}))
+    for name in versions:
+        (node_modules / name).mkdir(parents=True, exist_ok=True)
+        (node_modules / name / "package.json").write_text("{}")
+
+
+CURRENT = {"react": "19.0.0", "@scope/pkg": "2.1.0"}
+STALE = {"react": "18.3.1", "@scope/pkg": "2.1.0"}
+
+
+def setup_with_venv(repos, tools: Tools) -> "subprocess.CompletedProcess[str]":
+    """Run --setup in a worktree that already has its venv (so only node_modules is in play)."""
+    running_python_venv(repos[1] / "local-server" / ".venv")
+    return setup(repos[1], tools)
+
+
+def test_setup_links_a_finished_node_modules_that_matches_the_lockfile(repos, tools):
     main, worktree = repos
-    nm = main / "ux" / "node_modules"
-    nm.mkdir()
-    (nm / ".package-lock.json").write_text("{}")
-    for name, filled in packages.items():
-        (nm / name).mkdir(parents=True)
-        if filled:
-            (nm / name / "package.json").write_text("{}")
-    (main / "local-server" / ".venv").mkdir()
-    fake_bin = tmp_path / "bin"
-    fake_bin.mkdir()
-    npm = fake_bin / "npm"
-    npm.write_text(f'#!/bin/sh\necho "$@" >> {tmp_path}/npm-calls\n')
-    npm.chmod(0o755)
-    env = {"PATH": f"{fake_bin}:/usr/bin:/bin:/usr/local/bin", "HOME": str(tmp_path)}
-    # Reuse the venv the setup would otherwise build: a fake one running the test's Python.
-    fake_venv(main / "local-server" / ".venv", f'exec {sys.executable} "$@"')
-    result = run("./dev.sh", "--worktree", "--setup", cwd=worktree, env=env)
-    return result, (tmp_path / "npm-calls").exists()
-
-
-def test_setup_links_a_finished_node_modules(repos, tmp_path):
-    result, npm_ran = setup_with_main_node_modules(repos, tmp_path, {"react": True})
+    install_record(main / "ux" / "node_modules", CURRENT)
+    result = setup_with_venv(repos, tools)
     assert result.returncode == 0, result.stderr
-    assert not npm_ran
-    assert (repos[1] / "ux" / "node_modules" / "react").is_symlink()
+    assert not tools.npm_ran
+    assert (worktree / "ux" / "node_modules" / "react").is_symlink()
+    assert "linked per package to the main checkout's" in result.stdout
 
 
-def test_setup_runs_npm_ci_when_the_main_node_modules_is_half_installed(repos, tmp_path):
-    result, npm_ran = setup_with_main_node_modules(
-        repos, tmp_path, {"react": True, "@babel/code-frame": False}
+def test_setup_runs_npm_ci_when_the_main_node_modules_is_half_installed(repos, tools):
+    main, worktree = repos
+    install_record(main / "ux" / "node_modules", CURRENT)
+    (main / "ux" / "node_modules" / "@babel" / "code-frame").mkdir(parents=True)
+    result = setup_with_venv(repos, tools)
+    assert result.returncode == 0, result.stderr
+    assert tools.npm_ran
+    assert not (worktree / "ux" / "node_modules" / "react").is_symlink()
+
+
+def test_setup_runs_npm_ci_when_the_main_node_modules_is_stale(repos, tools):
+    main, worktree = repos
+    install_record(main / "ux" / "node_modules", STALE)
+    result = setup_with_venv(repos, tools)
+    assert result.returncode == 0, result.stderr
+    assert tools.npm_ran
+    assert not (worktree / "ux" / "node_modules" / "react").is_symlink()
+
+
+def test_setup_says_a_real_node_modules_matches_and_keeps_it(repos, tools):
+    _, worktree = repos
+    install_record(worktree / "ux" / "node_modules", CURRENT)
+    result = setup_with_venv(repos, tools)
+    assert result.returncode == 0, result.stderr
+    assert "ux/node_modules: a real directory, matches package-lock.json, kept" in result.stdout
+    assert not tools.npm_ran
+
+
+def test_setup_catches_a_stale_real_node_modules_and_reinstalls(repos, tools):
+    _, worktree = repos
+    install_record(worktree / "ux" / "node_modules", STALE)
+    result = setup_with_venv(repos, tools)
+    assert result.returncode == 0, result.stderr
+    assert "a real directory, does not match package-lock.json" in result.stdout
+    assert "node_modules/react is 18.3.1, package-lock.json pins 19.0.0" in result.stdout
+    assert "linked by an earlier run" not in result.stdout
+    assert tools.npm_ran
+    assert not (worktree / "ux" / "node_modules" / "react").exists()
+
+
+def test_setup_catches_a_node_modules_missing_a_pinned_package(repos, tools):
+    _, worktree = repos
+    install_record(worktree / "ux" / "node_modules", {"react": "19.0.0"})
+    result = setup_with_venv(repos, tools)
+    assert "node_modules/@scope/pkg is not installed" in result.stdout
+    assert tools.npm_ran
+
+
+def test_setup_catches_a_node_modules_with_no_install_record(repos, tools):
+    _, worktree = repos
+    (worktree / "ux" / "node_modules" / "react").mkdir(parents=True)
+    result = setup_with_venv(repos, tools)
+    assert "no .package-lock.json" in result.stdout
+    assert tools.npm_ran
+
+
+def test_setup_says_a_node_modules_link_is_a_link_and_replaces_it_when_stale(repos, tools):
+    main, worktree = repos
+    main_nm = main / "ux" / "node_modules"
+    install_record(main_nm, STALE)
+    (worktree / "ux" / "node_modules").symlink_to(main_nm)
+    result = setup_with_venv(repos, tools)
+    assert result.returncode == 0, result.stderr
+    assert f"a link to {main_nm}" in result.stdout
+    assert tools.npm_ran
+    assert (main_nm / "react" / "package.json").exists(), "the main checkout's install must survive"
+    assert not (worktree / "ux" / "node_modules").is_symlink()
+
+
+def test_setup_replaces_per_package_links_that_went_stale(repos, tools):
+    main, worktree = repos
+    main_nm = main / "ux" / "node_modules"
+    install_record(main_nm, CURRENT)
+    assert setup_with_venv(repos, tools).returncode == 0
+    assert (worktree / "ux" / "node_modules" / "react").is_symlink()
+    install_record(main_nm, STALE)  # the main checkout moves on to other versions
+    (worktree / "ux" / "node_modules" / ".package-lock.json").unlink()
+    (worktree / "ux" / "node_modules" / ".package-lock.json").symlink_to(
+        main_nm / ".package-lock.json"
     )
+    result = setup(worktree, tools)
+    assert "a folder of per-package links to the main checkout" in result.stdout
+    assert "does not match package-lock.json" in result.stdout
+    assert tools.npm_ran
+    assert (main_nm / "react" / "package.json").exists()
+
+
+def test_setup_says_per_package_links_still_match(repos, tools):
+    main, worktree = repos
+    install_record(main / "ux" / "node_modules", CURRENT)
+    assert setup_with_venv(repos, tools).returncode == 0
+    result = setup(worktree, tools)
     assert result.returncode == 0, result.stderr
-    assert npm_ran
-    assert "half-installed" in result.stdout
-    assert not (repos[1] / "ux" / "node_modules" / "react").is_symlink()
+    assert "a folder of per-package links to the main checkout" in result.stdout
+    assert "matches package-lock.json, kept" in result.stdout
+    assert not tools.npm_ran
+
+
+def test_setup_names_npm_when_node_modules_needs_installing_and_npm_is_missing(repos, tmp_path):
+    _, worktree = repos
+    tools = Tools(tmp_path, npm=False)
+    install_record(worktree / "ux" / "node_modules", STALE)
+    result = setup_with_venv(repos, tools)
+    assert result.returncode != 0
+    assert "missing npm" in result.stderr
+
+
+# --- --from-workspace with no workspace database, and a failed start (#2162) ----------------
+
+
+def start_ready_worktree(repos, tools: Tools) -> None:
+    """A worktree with a venv and a matching node_modules (with a vite), so a start gets to its databases."""
+    main, worktree = repos
+    nm = worktree / "ux" / "node_modules"
+    install_record(nm, CURRENT)
+    (nm / ".bin").mkdir()
+    executable(nm / ".bin" / "vite", "#!/bin/sh\nexit 0\n")
+    running_python_venv(worktree / "local-server" / ".venv")
+
+
+def start(worktree: Path, tools: Tools, *args: str) -> "subprocess.CompletedProcess[str]":
+    return run("./dev.sh", "--worktree", *args, cwd=worktree, env=tools.env)
+
+
+def instance_files(worktree: Path) -> list[str]:
+    """What is left in .qa-instance/ (nothing, or only the record of what setup made)."""
+    state_dir = worktree / ".qa-instance"
+    return sorted(p.name for p in state_dir.iterdir()) if state_dir.exists() else []
+
+
+@pytest.mark.skipif(not shutil.which("sqlite3"), reason="--from-workspace needs sqlite3")
+def test_from_workspace_without_a_database_says_so_and_leaves_nothing_behind(repos, tools):
+    _, worktree = repos
+    start_ready_worktree(repos, tools)
+    result = start(worktree, tools, "--from-workspace")
+    assert result.returncode != 0
+    assert "the main checkout has no local.db" in result.stderr
+    assert "./dev.sh --worktree for fresh databases" in result.stderr
+    assert instance_files(worktree) in ([], ["links"])
+    # The next run is not refused on what this one left.
+    again = start(worktree, tools, "--from-workspace")
+    assert "left from an earlier instance" not in again.stderr
+    assert "the main checkout has no local.db" in again.stderr
+
+
+@pytest.mark.skipif(not shutil.which("sqlite3"), reason="--from-workspace needs sqlite3")
+def test_a_failed_start_removes_the_instance_files_and_keeps_the_setup(repos, tools):
+    main, worktree = repos
+    start_ready_worktree(repos, tools)
+    # A workspace database to copy; the scratch repo has no migrations script, so the start fails after the copy.
+    run("sqlite3", str(main / "local-server" / "local.db"), "create table t (a);", cwd=main)
+    result = start(worktree, tools, "--from-workspace")
+    assert result.returncode != 0
+    assert "migration failed" in result.stderr
+    assert instance_files(worktree) in ([], ["links"])
+    assert (worktree / "local-server" / ".venv" / "bin" / "python").exists()
+    assert (worktree / "ux" / "node_modules").is_dir()
+    again = start(worktree, tools, "--from-workspace")
+    assert "left from an earlier instance" not in again.stderr
+    assert "migration failed" in again.stderr
+
+
+def test_a_start_refused_for_an_earlier_instance_keeps_that_instance(repos, tools):
+    _, worktree = repos
+    state_dir = worktree / ".qa-instance"
+    state_dir.mkdir()
+    (state_dir / "state").write_text("BACKEND_PORT=8010\n")
+    result = start(worktree, tools)
+    assert result.returncode != 0
+    assert "left from an earlier instance" in result.stderr
+    assert (state_dir / "state").exists()
