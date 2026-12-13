@@ -1,0 +1,17 @@
+id: changeset-1797177947704-2s406vc0n
+name: one-duplicate-workflow
+description: |-
+  Review has one duplicate workflow (#2135): the "Possible duplicate" alert goes, and the individuals found since a create was proposed (`possible_duplicates`, from `application.applicationfunction.possible-duplicate-finder`) join extraction's matches in the card's near-match choice, each saying how it matched and where it came from. write-gold writes a create applied as any matched individual as an alias of that individual's gold key, never a new gold individual.
+
+  **In scope:**
+  - `ux.actioncomponent.use-possible-duplicate`: removed
+  - `ux.actioncomponent.near-match-choice`: offers extraction's matches plus the late ones (how matched, landed when, from which proposal), and the clashing individual for a create that failed on its title; bulk accept holds a create with a late match like any near match
+  - `product.workflowstep.write-the-gold-back`: a matched create (offered alternative or found since, any operation order) becomes an alias of that gold individual; a checked gold element applied as another gold individual merges into it
+
+  **Done when:** the alert is gone, its matches are chosen through the near-match choice (failed clashes too), bulk accept leaves them for the reviewer, and write-gold writes every match as an alias, each with tests.
+created: 2026-12-13T16:05:47.717Z
+status: staged
+baseSnapshot: v2:sha256:dd661b8c58819a4be1a930a8c5c229329904da4e1ccfea6a97db9d257eeb48cb
+origin:
+  kind: plan
+purpose: plan

@@ -711,6 +711,70 @@ def test_an_applied_relationship_takes_its_tier_annotation():
     assert result["relationships"][1]["checked"] == CHECKED
 
 
+class TestAcceptedAsAnotherGoldIndividual:
+    """#2135: a gold element accepted as another gold individual merges into it."""
+
+    def _decide_all(self, proposal, matched_seq=None, as_entity=None):
+        decisions = []
+        for operation in proposal["operations"]:
+            if operation["kind"] != "individual":
+                continue
+            decisions.append(decide(proposal, operation["seq"], "applied"))
+            if operation["seq"] == matched_seq:
+                operation.update(result_entity_id=as_entity, matched=True)
+            else:
+                operation["result_entity_id"] = f"ent:{operation['ref']}"
+        return decisions
+
+    def _seq(self, proposal, ref):
+        return next(o["seq"] for o in proposal["operations"] if o.get("ref") == ref)
+
+    def test_its_names_become_aliases_and_its_relationships_move(self):
+        gold = gold_file()
+        proposal = proposal_of(gold)
+        # Reference Check was accepted as Editors, an element decided after it
+        decisions = self._decide_all(
+            proposal, self._seq(proposal, "reference-check"), "ent:editors"
+        )
+        for operation in proposal["operations"]:
+            if operation["kind"] == "relationship":
+                decisions.append(decide(proposal, operation["seq"], "applied"))
+
+        result = rewrite_gold(gold, proposal, decisions, CLASS_REF)
+
+        individuals = by_key(result.gold)
+        assert "reference-check" not in individuals
+        assert individuals["editors"]["aliases"] == ["Reference Check"]
+        triples = [(r["source"], r["predicate"], r["target"]) for r in result.gold["relationships"]]
+        assert triples == [("editors", "realizes", "edit-check"), ("editors", "uses", "edit-check")]
+        assert all(r["checked"] == CHECKED for r in result.gold["relationships"])
+
+    def test_a_relationship_whose_ends_merge_into_one_is_dropped_and_noted(self):
+        gold = gold_file()
+        proposal = proposal_of(gold)
+        decisions = self._decide_all(
+            proposal, self._seq(proposal, "reference-check"), "ent:edit-check"
+        )
+
+        result = rewrite_gold(gold, proposal, decisions, CLASS_REF)
+
+        assert by_key(result.gold)["edit-check"]["aliases"] == ["Edit check", "Reference Check"]
+        assert [r["source"] for r in result.gold["relationships"]] == ["editors"]
+        assert any("merged into one individual" in note for note in result.notes)
+
+    def test_accepted_as_an_individual_found_by_its_gold_name(self):
+        gold = gold_file()
+        proposal = proposal_of(gold)
+        decisions = self._decide_all(proposal, self._seq(proposal, "editors"), "ent-landed")
+
+        result = rewrite_gold(
+            gold, proposal, decisions, CLASS_REF, gold_keys={"ent-landed": "reference-check"}
+        )
+
+        assert "editors" not in by_key(result.gold)
+        assert by_key(result.gold)["reference-check"]["aliases"] == ["Editors"]
+
+
 class TestEditedRelationships:
     """A relationship accepted with another type or end replaces the gold one."""
 

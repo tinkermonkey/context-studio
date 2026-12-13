@@ -272,6 +272,140 @@ describe("a near match", () => {
   });
 });
 
+describe("a near match's card (#2135)", () => {
+  it("opens on hover with the individual's classes, description and relationships", async () => {
+    const user = userEvent.setup();
+    renderPage("op-fridge");
+    const radio = await screen.findByRole("radio", { name: "LLM Provider Router" });
+    await user.hover(radio.closest("label")!);
+    const card = await screen.findByTestId("near-match-card-ind-1");
+    expect(card).toHaveClass("near-match-card");
+    expect(screen.getByTestId("near-match-card")).toHaveAttribute("role", "tooltip");
+    expect(within(card).getByTestId("near-match-card-classes")).toHaveTextContent(
+      "ApplicationComponent",
+    );
+    expect(await within(card).findByText("Routes completion requests")).toBeInTheDocument();
+    expect(await within(card).findByText("realizes Pipeline API")).toHaveClass(
+      "near-match-card__relationship",
+    );
+    expect(radio.getAttribute("aria-describedby")).toContain(
+      screen.getByTestId("near-match-card").id,
+    );
+    await user.unhover(radio.closest("label")!);
+    await waitFor(() =>
+      expect(screen.queryByTestId("near-match-card-ind-1")).not.toBeInTheDocument(),
+    );
+  });
+
+  it("opens on keyboard focus too", async () => {
+    const user = userEvent.setup();
+    renderPage("op-fridge");
+    const radio = await screen.findByRole("radio", { name: "LLM Provider Router" });
+    radio.focus();
+    expect(await screen.findByTestId("near-match-card-ind-1")).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByTestId("near-match-card-ind-1")).not.toBeInTheDocument();
+  });
+
+  it("has no card for Create new", async () => {
+    const user = userEvent.setup();
+    renderPage("op-fridge");
+    const radio = await screen.findByRole("radio", { name: "Create new: Whirlpool WRF555SDFZ" });
+    await user.hover(radio.closest("label")!);
+    expect(screen.queryByTestId("near-match-card")).not.toBeInTheDocument();
+  });
+});
+
+describe("a near match found since it was proposed (#2135: one duplicate workflow)", () => {
+  const late = {
+    individual_id: "ind-late",
+    title: "LED lamp",
+    class_ids: ["class-1"],
+    class_titles: ["Component"],
+    matched_by: "key" as const,
+    similarity: null,
+    same_class: true,
+    offered: false,
+    created_at: "2026-12-08T11:50:00Z",
+    proposal_id: "prop-landed",
+    proposal_title: "First extraction",
+  };
+  const withLate = (extra: Record<string, unknown> = {}) => {
+    const light = proposal.operations.find((o) => o.id === "op-plain")!;
+    Object.assign(light, { possible_duplicates: [late], ...extra });
+  };
+
+  it("is offered in the near-match choice with how it matched and where it came from", async () => {
+    withLate();
+    renderPage("op-plain");
+    const group = await screen.findByRole("group", { name: "Already in dataset default?" });
+    expect(within(group).getByRole("radio", { name: "LED lamp" })).toBeChecked();
+    expect(
+      within(group).getByText(
+        "found since: same name once case, plurals and suffixes are ignored, in Component",
+      ),
+    ).toHaveClass("op-near-match__detail");
+    const origin = screen.getByTestId("operation-near-match-origin-ind-late");
+    expect(origin).toHaveClass("op-near-match__origin");
+    expect(origin).toHaveTextContent("from proposal First extraction");
+    expect(within(origin).getByRole("link", { name: "First extraction" })).toBeInTheDocument();
+    // One workflow: the separate alert is gone.
+    expect(screen.queryByTestId("review-possible-duplicates")).not.toBeInTheDocument();
+  });
+
+  it("has a card too, with how it matched and where it landed from", async () => {
+    const user = userEvent.setup();
+    withLate();
+    renderPage("op-plain");
+    const radio = await screen.findByRole("radio", { name: "LED lamp" });
+    await user.hover(radio.closest("label")!);
+    const card = await screen.findByTestId("near-match-card-ind-late");
+    expect(within(card).getByTestId("near-match-card-classes")).toHaveTextContent("Component");
+    expect(
+      within(card).getByText("same name once case, plurals and suffixes are ignored, in Component"),
+    ).toBeInTheDocument();
+    expect(within(card).getByText(/from proposal First extraction/)).toBeInTheDocument();
+  });
+
+  it("applies the create as that individual when chosen", async () => {
+    const user = userEvent.setup();
+    withLate();
+    renderPage("op-plain");
+    await user.click(await screen.findByRole("button", { name: "Correct: use existing" }));
+    await waitFor(() => expect(applies).toHaveLength(1));
+    expect(applies[0].chosen_alternatives).toEqual({
+      "op-plain": { kind: "existing", entity_id: "ind-late" },
+    });
+  });
+
+  it("offers a create that failed on a title clash the clashing individual, chosen", async () => {
+    const user = userEvent.setup();
+    withLate({
+      status: "failed",
+      reason: "duplicate title",
+      possible_duplicates: [
+        {
+          ...late,
+          individual_id: "ind-other",
+          title: "LED",
+          matched_by: "similarity",
+          similarity: 0.8,
+        },
+        { ...late, individual_id: "ind-clash", title: "LED light", matched_by: "title" },
+      ],
+    });
+    renderPage("op-plain");
+    const group = await screen.findByRole("group", { name: "Already in dataset default?" });
+    expect(within(group).getByRole("radio", { name: "LED light" })).toBeChecked();
+    expect(within(group).getByText("found since: same title, in Component")).toBeInTheDocument();
+    await user.click(screen.getByTestId("review-correct"));
+    await waitFor(() => expect(applies).toHaveLength(1));
+    expect(applies[0].chosen_alternatives).toEqual({
+      "op-plain": { kind: "existing", entity_id: "ind-clash" },
+    });
+  });
+});
+
 describe("a relationship create's ends", () => {
   it("names both ends, which are this proposal's creates", async () => {
     renderPage("op-uses");

@@ -4078,22 +4078,25 @@ selectors:
     description: "Decision: a relationship create whose end is an undecided (or rejected) create in the proposal; Accept is disabled"
   - selector: operation-near-match
     component: src/components/proposals/SourcePassage.tsx
-    description: 'Decision: "Already in dataset …?" radio group of a near match (each existing individual with its similarity, or Create new)'
+    description: 'Decision: "Already in dataset …?" radio group of a near match (each existing individual: the ones extraction offered with their similarity, ones found since with how they matched and where they came from; or Create new)'
   - selector: operation-near-match-option-*
     component: src/components/proposals/SourcePassage.tsx
     description: 'Near-match choice: one option by existing individual id, or "new" for Create new'
-  - selector: review-possible-duplicates
-    component: src/components/proposals/review/PossibleDuplicates.tsx
-    description: '"Possible duplicate" callout (#2067) on an individual create awaiting its decision (pending or failed) that matches individuals already in the dataset as it is now: each match, why it matched and where it came from; evidence only'
-  - selector: review-possible-duplicate-*
-    component: src/components/proposals/review/PossibleDuplicates.tsx
-    description: "One possible duplicate, by existing individual id (its title, how it matched, the origin line, the use button)"
-  - selector: review-possible-duplicate-origin-*
-    component: src/components/proposals/review/PossibleDuplicates.tsx
-    description: '"landed 10m ago from proposal <link>" for a possible duplicate, by individual id; the link opens that proposal'
-  - selector: review-use-possible-duplicate-*
-    component: src/components/proposals/review/PossibleDuplicates.tsx
-    description: '"Use this one" (or "Use the existing one" on an exact title clash that failed the create), by individual id: applies the create as that individual with chosen_alternatives, so relationships follow it'
+  - selector: near-match-card
+    component: src/components/proposals/SourcePassage.tsx
+    description: "The hover overlay (role=tooltip, .definition-overlay) a near-match candidate opens on hover or keyboard focus (#2135); the radio's aria-describedby names it"
+  - selector: near-match-card-*
+    component: src/components/proposals/NearMatchCard.tsx
+    description: "A near-match candidate's card, by individual id: title, classes, description, other names, how it matched, where it landed from, and a few of its relationships"
+  - selector: near-match-card-classes
+    component: src/components/proposals/NearMatchCard.tsx
+    description: "The candidate's class titles in its card (.near-match-card__class each)"
+  - selector: near-match-card-relationships
+    component: src/components/proposals/NearMatchCard.tsx
+    description: "A few of the candidate's relationships in its card (predicate and other end), with and more when there are others"
+  - selector: operation-near-match-origin-*
+    component: src/components/proposals/SourcePassage.tsx
+    description: '"landed 10m ago from proposal <link>" under a near match found since the create was proposed (#2135), by individual id; the link opens that proposal'
   - selector: operation-near-match-chip-*
     component: src/components/proposals/review/RowFlags.tsx
     description: 'Operations table status cell: "near match" on an individual create with alternatives, "used existing" once it applied as one'

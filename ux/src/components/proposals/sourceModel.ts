@@ -183,12 +183,63 @@ export function placePassage(passage: SourcePassage, source?: PassageSource): Pl
 
 export type Alternative = NonNullable<ProposedOperation["alternatives"]>[number];
 
-/** An individual create's near matches, most alike first. */
-export function nearMatchesOf(operation: ProposedOperation): Alternative[] {
+/** An individual in the dataset an awaiting create may duplicate, as the server finds it now. */
+export type PossibleDuplicate = NonNullable<ProposedOperation["possible_duplicates"]>[number];
+
+/**
+ * A near match: an individual already in the dataset the create may be. `found`
+ * says how the duplicate finder matched it and where it came from, when it
+ * flagged it (always, for one that landed since the create was proposed).
+ */
+export type NearMatch = Alternative & { found?: PossibleDuplicate };
+
+/**
+ * An individual create's near matches (#2135, one workflow): the ones
+ * extraction offered, most alike first, then the ones found since it was
+ * proposed (its possible_duplicates not already offered: individuals that
+ * landed since, often earlier in the same review, or the one a failed create
+ * clashed with on its title).
+ */
+export function nearMatchesOf(operation: ProposedOperation): NearMatch[] {
   if (operation.op !== "create" || operation.kind !== "individual") return [];
-  return (operation.alternatives ?? [])
+  const flags = operation.possible_duplicates ?? [];
+  const foundOf = new Map(flags.map((flag) => [flag.individual_id, flag]));
+  const offered: NearMatch[] = (operation.alternatives ?? [])
     .filter((a) => a.kind === "existing")
-    .sort((a, b) => (b.similarity ?? 0) - (a.similarity ?? 0));
+    .sort((a, b) => (b.similarity ?? 0) - (a.similarity ?? 0))
+    .map((a) => (foundOf.has(a.entity_id) ? { ...a, found: foundOf.get(a.entity_id) } : a));
+  const ids = new Set(offered.map((a) => a.entity_id));
+  const late: NearMatch[] = flags
+    .filter((flag) => !ids.has(flag.individual_id))
+    .map((flag) => ({
+      kind: "existing",
+      entity_id: flag.individual_id,
+      title: flag.title,
+      similarity: flag.similarity ?? null,
+      found: flag,
+    }));
+  return [...offered, ...late];
+}
+
+/** How the duplicate finder matched an individual, in a reviewer's words. */
+export function matchText(flag: PossibleDuplicate): string {
+  const classes = flag.class_titles.join(", ");
+  if (flag.matched_by === "title") {
+    return flag.same_class
+      ? `same title, in ${classes}`
+      : `same title, but in ${classes}: another class`;
+  }
+  if (flag.matched_by === "key")
+    return `same name once case, plurals and suffixes are ignored, in ${classes}`;
+  return `similar title (similarity ${(flag.similarity ?? 0).toFixed(2)}), in ${classes}`;
+}
+
+/** A failed create's clash: the individual with its exact title in one of its classes. */
+export function titleClashOf(operation: ProposedOperation): NearMatch | undefined {
+  if (operation.status !== "failed") return undefined;
+  return nearMatchesOf(operation).find(
+    (match) => match.found?.matched_by === "title" && match.found.same_class,
+  );
 }
 
 /** An individual create that may be an individual already in the dataset. */
@@ -342,9 +393,16 @@ export function matchedAlternative(operation: ProposedOperation): Alternative | 
 export type NearMatchChoice = string;
 export const CREATE_NEW: NearMatchChoice = "new";
 
-/** The choice a near match opens on: the most alike individual that still exists. */
+/**
+ * The choice a near match opens on: for a create that failed on a title clash,
+ * the individual it clashed with; else the most alike individual that still exists.
+ */
 export function defaultNearMatchChoice(operation: ProposedOperation): NearMatchChoice {
-  return nearMatchesOf(operation).find((a) => a.title)?.entity_id ?? CREATE_NEW;
+  return (
+    titleClashOf(operation)?.entity_id ??
+    nearMatchesOf(operation).find((a) => a.title)?.entity_id ??
+    CREATE_NEW
+  );
 }
 
 /** The `chosen_alternatives` entry a choice sends; none for creating a new individual. */
