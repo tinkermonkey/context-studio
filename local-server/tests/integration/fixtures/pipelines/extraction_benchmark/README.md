@@ -5,7 +5,7 @@
 Extractions of ten prose documents against the Documentation Robotics (DR) schema, drafted and
 checked by models (see "How they were made"). The first three were then checked by a person on the
 Review page's gold mode: `edit_check` on 2026-11-18, `gitlab_architecture` and `wikimedia_enterprise`
-on 2026-12-04. The seven added on 2026-12-05 (#1968) are model-made until a person checks them.
+on 2026-12-04, `aosa_llvm` on 2026-12-08. The other six added on 2026-12-05 (#1968) are model-made until a person checks them.
 They are the baseline the individual-extraction pipelines are scored against: each `gold.json`
 holds every individual a careful modeller finds in its `source.md`, typed against DR, with the
 passages that evidence it.
@@ -25,7 +25,7 @@ reach the review queue.
 | `wikimedia_enterprise` | dev | platform | [Wikimedia Enterprise](https://meta.wikimedia.org/wiki/Wikimedia_Enterprise), Meta-Wiki | CC BY-SA 4.0 | 98 (38) | 55 |
 | `software_design_pattern` | dev | patterns | [Software design pattern](https://en.wikipedia.org/wiki/Software_design_pattern), Wikipedia | CC BY-SA 4.0 | 28 (21) | 9 |
 | `software_architecture` | dev | patterns | [Software architecture](https://en.wikipedia.org/wiki/Software_architecture), Wikipedia | CC BY-SA 4.0 | 86 (40) | 45 |
-| `aosa_llvm` | dev | patterns applied | [LLVM](https://aosabook.org/en/v1/llvm.html), Chris Lattner, *The Architecture of Open Source Applications* | CC BY 3.0 | 89 (26) | 45 |
+| `aosa_llvm` | dev | patterns applied | [LLVM](https://aosabook.org/en/v1/llvm.html), Chris Lattner, *The Architecture of Open Source Applications* | CC BY 3.0 | 89 (26) | 43 |
 | `mastodon_overview` | dev | engineering | [Mastodon: Technical overview](https://docs.joinmastodon.org/dev/overview/) | CC BY-SA 4.0 | 20 (13) | 8 |
 | `mastodon_scaling` | dev | operations | [Mastodon: Scaling up your server](https://docs.joinmastodon.org/admin/scaling/) | CC BY-SA 4.0 | 78 (34) | 39 |
 | `microservices` | holdout | pattern trade-offs | [Microservices](https://en.wikipedia.org/wiki/Microservices), Wikipedia | CC BY-SA 4.0 | 73 (40) | 33 |
