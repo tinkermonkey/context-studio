@@ -6089,6 +6089,12 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.proposal-chat-tools
+  target: data-model.objectschema.bulk-draft
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationcomponent.proposal-chat-tools
   target: data-model.objectschema.operation-draft
   predicate: accesses
   layer: application
@@ -6132,6 +6138,12 @@
   category: structural
 - source: application.applicationcomponent.proposal-chat-tools
   target: motivation.requirement.a-proposal-operation-never-drops-a-key-silently
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationcomponent.proposal-chat-tools
+  target: motivation.requirement.proposal-authors-delete-or-move-by-filter
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -7169,6 +7181,12 @@
   predicate: satisfies
   layer: application
   targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.bulk-operation-expansion
+  target: data-model.objectschema.bulk-draft
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
   category: structural
 - source: application.applicationfunction.bulk-operation-expansion
   target: application.applicationservice.proposal-service
@@ -10957,6 +10975,24 @@
   category: structural
 - source: data-model.objectschema.benchmark-gold-schema-change
   target: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
+  predicate: satisfies
+  layer: data-model
+  targetLayer: motivation
+  category: structural
+- source: data-model.objectschema.bulk-draft
+  target: api.requestbody.bulk-filter-request
+  predicate: maps-to
+  layer: data-model
+  targetLayer: api
+  category: structural
+- source: data-model.objectschema.bulk-draft
+  target: api.response.bulk-filter-response
+  predicate: maps-to
+  layer: data-model
+  targetLayer: api
+  category: structural
+- source: data-model.objectschema.bulk-draft
+  target: motivation.requirement.proposal-authors-delete-or-move-by-filter
   predicate: satisfies
   layer: data-model
   targetLayer: motivation

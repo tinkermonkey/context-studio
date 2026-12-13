@@ -532,6 +532,8 @@ api.requestbody.change-proposal-create-request:
     locations:
       - file: local-server/adapters/web/schemas/proposals.py
         symbol: ChangeProposalCreateRequest
+      - file: local-server/adapters/web/schemas/proposals.py
+        symbol: BulkFilterRequest
   metadata:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
@@ -843,6 +845,8 @@ api.requestbody.proposal-amend-request:
     locations:
       - file: local-server/adapters/web/schemas/proposals.py
         symbol: ChangeProposalAmendRequest
+      - file: local-server/adapters/web/schemas/proposals.py
+        symbol: BulkFilterRequest
   metadata:
     created_at: 2026-11-24T12:39:53.769Z
     updated_at: 2026-11-24T12:39:53.769Z
@@ -914,4 +918,21 @@ api.requestbody.schema-change-request:
   metadata:
     created_at: 2026-12-13T15:22:15.063Z
     updated_at: 2026-12-13T15:22:15.063Z
+    version: 1
+api.requestbody.bulk-filter-request:
+  id: aa1e6d3f-3bc8-464f-b441-720ad83545c0
+  path: api.requestbody.bulk-filter-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: BulkFilterRequest
+  description: "One bulk filter on create (bulk) or amend (add_bulk) of a change proposal: op delete or move, class_id, to_class_id for a move, rationale."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/schemas/proposals.py
+        symbol: BulkFilterRequest
+  metadata:
+    created_at: 2026-12-13T17:47:13.057Z
+    updated_at: 2026-12-13T17:47:13.057Z
     version: 1
