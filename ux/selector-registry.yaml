@@ -1151,6 +1151,9 @@ selectors:
   - selector: node-inspector-focus-button
     component: components/graph/GraphNodeInspector.tsx
     description: Button that focuses the graph on the selected node's neighborhood
+  - selector: node-inspector-open-page-link
+    component: components/graph/GraphNodeInspector.tsx
+    description: Link from the selected class or individual node to its entity page (#1320)
   - selector: graph-metrics-panel
     component: components/graph/MetricsPanel.tsx
     description: Graph metrics panel showing analytics and statistics

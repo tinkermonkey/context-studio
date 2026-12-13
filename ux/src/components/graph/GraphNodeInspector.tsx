@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Crosshair } from "lucide-react";
+import { Crosshair, ArrowUpRight } from "lucide-react";
 import {
   Button,
   GraphInspector,
@@ -7,7 +7,15 @@ import {
   type RelationshipLink,
 } from "@tinkermonkey/heimdall-ui";
 import type { GraphView } from "@/api/hooks/graph";
+import { EntityLink } from "@/components/entity/EntityLink";
+import type { EntityKind } from "@/lib/entityPaths";
 import { layerColorKey, layerIndexById } from "./graphLayers";
+
+/** The entity page each node type opens; a node type with no page gets no link. */
+const PAGE_KIND_BY_NODE_TYPE: Record<string, EntityKind> = {
+  class: "class",
+  individual: "individual",
+};
 
 interface GraphNodeInspectorProps {
   view: GraphView;
@@ -22,7 +30,8 @@ interface GraphNodeInspectorProps {
 /**
  * Inspector for the selected graph node: class, layer, taxonomy, description
  * and every relationship (predicate + other endpoint). Relationship endpoints
- * are clickable and re-focus the graph on that node.
+ * are clickable and re-focus the graph on that node; "Open page" goes to the
+ * node's own class or individual page.
  */
 export function GraphNodeInspector({
   view,
@@ -41,6 +50,7 @@ export function GraphNodeInspector({
   );
 
   const node = nodeId ? nodeById.get(nodeId) : undefined;
+  const pageKind = node ? PAGE_KIND_BY_NODE_TYPE[node.node_type] : undefined;
 
   const metadata: GraphNodeMetadata | null = useMemo(() => {
     if (!node) return null;
@@ -94,12 +104,25 @@ export function GraphNodeInspector({
     >
       {node && (
         <div className="graph-node-inspector__actions">
-          <span
-            className="graph-node-inspector__count"
-            data-testid="node-inspector-relationship-count"
-          >
-            {relationships.length} relationship{relationships.length === 1 ? "" : "s"}
-          </span>
+          <div className="graph-node-inspector__summary">
+            <span
+              className="graph-node-inspector__count"
+              data-testid="node-inspector-relationship-count"
+            >
+              {relationships.length} relationship{relationships.length === 1 ? "" : "s"}
+            </span>
+            {pageKind && (
+              <EntityLink
+                kind={pageKind}
+                id={node.id}
+                className="btn btn--secondary btn--sm"
+                data-testid="node-inspector-open-page-link"
+              >
+                <ArrowUpRight size={14} aria-hidden="true" />
+                Open page
+              </EntityLink>
+            )}
+          </div>
           <Button
             variant={isFocused ? "secondary" : "primary"}
             size="sm"
