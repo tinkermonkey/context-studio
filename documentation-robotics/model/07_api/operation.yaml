@@ -4444,7 +4444,7 @@ api.operation.get-review-value:
     provenance: extracted
     locations:
       - file: local-server/adapters/web/review_value_routes.py
-        symbol: GET /review-value
+        symbol: get_review_value
   metadata:
     created_at: 2026-12-04T21:40:57.735Z
     updated_at: 2026-12-04T21:40:57.735Z

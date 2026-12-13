@@ -1301,24 +1301,6 @@ api.response.proposal-comparison-response:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
-api.response.recognition-preview-response:
-  id: 6135a995-d81f-4831-a3ef-fd328c90537a
-  path: api.response.recognition-preview-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: RecognitionPreviewResponse
-  attributes:
-    description: RecognitionPreviewResponse
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/extraction.py
-        symbol: RecognitionPreviewResponse
-  metadata:
-    created_at: 2026-11-19T15:15:02.501Z
-    updated_at: 2026-11-19T15:15:02.501Z
-    version: 1
 api.response.resume-batch-response:
   id: a86f4a1a-27ac-44f8-b9ac-e39c41a9044e
   path: api.response.resume-batch-response
