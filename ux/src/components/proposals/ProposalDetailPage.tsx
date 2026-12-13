@@ -106,7 +106,7 @@ import { useReviewClock } from "./review/useReviewClock";
 import { useReviewKeys, ignoresKeys } from "./review/useReviewKeys";
 import { railMarkTarget, useSourcePane } from "./review/useSourcePane";
 import { sourcePassagesOf } from "./sourceModel";
-import { HOLDOUT_NOTE, SPLIT_CHIP, goldCheckOf } from "./review/goldModel";
+import { HOLDOUT_NOTE, SPLIT_CHIP, goldCheckOf, schemaChangeOf } from "./review/goldModel";
 import { ReviewInspector } from "./review/ReviewInspector";
 import {
   IndividualCard,
@@ -286,6 +286,8 @@ export function ProposalDetailPage({
     !!selectedOperationId && operations.some((o) => o.id === selectedOperationId);
   const selectedId = routeSelects ? selectedOperationId : autoSelectedId;
   const selectedOperation = operations.find((o) => o.id === selectedId);
+  // Its standing decision, when it has one: who decided it, and its schema finding (#2131).
+  const selectedDecision = decisions?.find((d) => d.operation_id === selectedId);
   // The selection the URL names: a click on it changes nothing (an auto-selected row's
   // click still puts it in the URL).
   const routeSelectedRef = useRef<string | undefined>(undefined);
@@ -1323,10 +1325,12 @@ export function ProposalDetailPage({
               decidedBy={
                 reverted
                   ? undefined
-                  : decidedByLabel(
-                      decisions?.find((d) => d.operation_id === selectedOperation.id)?.decided_by,
-                      decisions?.find((d) => d.operation_id === selectedOperation.id)?.decided_at,
-                    )
+                  : decidedByLabel(selectedDecision?.decided_by, selectedDecision?.decided_at)
+              }
+              schemaChange={
+                selectedDecision && !reverted
+                  ? { proposalId: id, link: schemaChangeOf(selectedDecision.annotations) }
+                  : undefined
               }
               type={typeOf(selectedOperation)}
               opinions={opinionsOf.get(selectedOperation.id)}

@@ -47,6 +47,7 @@ from adapters.web.schemas.proposals import (
     ProposedOperationRequest,
     ReviewAnnotationRequest,
     ReviewWhyRequest,
+    SchemaChangeRequest,
     SplitIndividualRequest,
     proposal_summary,
 )
@@ -63,7 +64,7 @@ from domain.versioning.exceptions import (
     RevertConflictError,
     RevertRefusedError,
 )
-from domain.versioning.gold import DecisionFilter, DecisionKind
+from domain.versioning.gold import DecisionFilter, DecisionKind, SchemaChange
 from domain.versioning.proposal_document import (
     PROPOSAL_DOCUMENT_FORMAT,
     ProposalDocumentError,
@@ -1022,6 +1023,45 @@ async def reopen_operations(
     def run() -> ChangeProposalResponse:
         proposal = service.reopen(proposal_id, request.operation_ids)
         return proposal_response(service, proposal)
+
+    try:
+        return await run_sync_in_executor(run)
+    except Exception as exc:
+        raise _http_error(exc, unknown_ids_are_invalid=True) from exc
+
+
+@router.post(
+    "/proposals/{proposal_id}/operations/{operation_id}/schema-change",
+    response_model=GoldDecisionResponse,
+    responses={
+        **_NOT_FOUND,
+        409: {"description": "The operation is not decided yet: apply or reject it first"},
+        422: {"description": "The operation is not in the proposal, or the request is invalid"},
+    },
+)
+async def flag_schema_change(
+    proposal_id: str,
+    operation_id: str,
+    request: SchemaChangeRequest,
+    service: ProposalService = Depends(get_proposal_service),
+) -> GoldDecisionResponse:
+    """
+    Flag that the schema needs to change on an operation already decided (#2131).
+
+    Records a reviewer claim on the taxonomy (key decision:<decision id>#schema)
+    and links it from the decision's annotations (schema_change), with the
+    intended typing. The decision stands: the element stays applied or
+    rejected under today's schema. Flagging again replaces the claim's text and
+    the link. A mistaken flag is closed by judging its claim "not a defect".
+    To flag while deciding, give schema_change in the apply or reject
+    annotations instead.
+    """
+
+    def run() -> GoldDecisionResponse:
+        change = SchemaChange.from_json(request.model_dump(exclude_none=True))
+        return GoldDecisionResponse.from_domain(
+            service.flag_schema_change(proposal_id, operation_id, change)
+        )
 
     try:
         return await run_sync_in_executor(run)

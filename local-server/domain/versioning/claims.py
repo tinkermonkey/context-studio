@@ -27,6 +27,26 @@ if TYPE_CHECKING:
     # The port module imports the entities below
     from domain.versioning.ports import ClaimRepository
 
+# The refs of the notes a proposal gives: a maintainer's note on an operation,
+# a reviewer's decision reason and an advocate's opinion
+OPERATION_NOTE_PREFIX = "op:"
+DECISION_NOTE_PREFIX = "decision:"
+OPINION_NOTE_PREFIX = "opinion:"
+# A decision's schema-change claim (#2131) is keyed "decision:<id>#schema": it
+# is not split from the decision's reason, so a re-split never retires it
+SCHEMA_CHANGE_KEY_SUFFIX = "#schema"
+
+
+def decision_note_ref(decision_id: str) -> str:
+    """The note ref of a decision's reason (and of its schema-change claim)."""
+    return f"{DECISION_NOTE_PREFIX}{decision_id}"
+
+
+def schema_change_key(decision_id: str) -> str:
+    """The key of the claim that the schema needs to change, flagged on a decision."""
+    return f"{decision_note_ref(decision_id)}{SCHEMA_CHANGE_KEY_SUFFIX}"
+
+
 # Severity and fix scope are DR's four-level scores, 0 to 3.
 #   severity:  0 cosmetic, 1 minor, 2 significant, 3 blocking
 #   fix_scope: 0 wording, 1 additive, 2 breaking, 3 roadmap
@@ -434,7 +454,8 @@ class ClaimService:
         superseded_by: Optional[str] = None,
     ) -> RetiredClaims:
         """
-        Retire a note's current claims, except those whose keys are in keep_keys.
+        Retire a note's current claims, except those whose keys are in keep_keys
+        and a decision's schema-change claim (#2131), which no split produces.
 
         A re-split submits its claims first and then retires the keys it no
         longer produced, so a claim it keeps (same key, same text) keeps its
@@ -446,7 +467,10 @@ class ClaimService:
             EntityNotFoundError: If the taxonomy doesn't exist
         """
         self._require_taxonomy(taxonomy_id)
-        return self._claims.retire_for_note(taxonomy_id, note_ref, keep_keys, superseded_by)
+        kept = list(keep_keys)
+        if note_ref.startswith(DECISION_NOTE_PREFIX):
+            kept.append(f"{note_ref}{SCHEMA_CHANGE_KEY_SUFFIX}")
+        return self._claims.retire_for_note(taxonomy_id, note_ref, kept, superseded_by)
 
     def in_taxonomy(self, taxonomy_id: str, ids: set[str]) -> set[str]:
         """

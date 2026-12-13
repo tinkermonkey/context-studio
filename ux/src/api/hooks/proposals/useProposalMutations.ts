@@ -10,6 +10,7 @@ import {
   type ChangeProposalReopenRequest,
   type ProposedOperationRequest,
   type RuleFixesRequest,
+  type SchemaChangeRequest,
   type ReviewWhyRequest,
   type SplitIndividualRequest,
 } from "@/api/services/proposals";
@@ -280,6 +281,30 @@ export function useProposeReversal() {
       if (error instanceof ApiError && error.status === 409) {
         queryClient.invalidateQueries({ queryKey: QUERY_KEYS.changeProposal(id) });
       }
+    },
+  });
+}
+
+/**
+ * Flag that the schema needs to change for a decided operation (#2131). The
+ * decision stands; its record now links the reviewer claim, listed on the
+ * Claims page.
+ */
+export function useFlagSchemaChange() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      operationId,
+      data,
+    }: {
+      id: string;
+      operationId: string;
+      data: SchemaChangeRequest;
+    }) => proposalsService.flagSchemaChange(id, operationId, data),
+    onSuccess: (_decision, { id }) => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.changeProposalDecisions(id) });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.claimsRoot });
     },
   });
 }

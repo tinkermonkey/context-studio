@@ -170,6 +170,14 @@
     gap: 10px;
   }
 
+  /* SCHEMA NEEDS TO CHANGE (#2131): a decided element's flag, and its form. */
+  .review-schema-change {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
   .review-why__class {
     display: flex;
     flex-direction: column;

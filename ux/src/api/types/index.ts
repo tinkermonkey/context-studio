@@ -4156,6 +4156,34 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/proposals/{proposal_id}/operations/{operation_id}/schema-change": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Flag Schema Change
+     * @description Flag that the schema needs to change on an operation already decided (#2131).
+     *
+     *     Records a reviewer claim on the taxonomy (key decision:<decision id>#schema)
+     *     and links it from the decision's annotations (schema_change), with the
+     *     intended typing. The decision stands: the element stays applied or
+     *     rejected under today's schema. Flagging again replaces the claim's text and
+     *     the link. A mistaken flag is closed by judging its claim "not a defect".
+     *     To flag while deciding, give schema_change in the apply or reject
+     *     annotations instead.
+     */
+    post: operations["flag_schema_change_api_proposals__proposal_id__operations__operation_id__schema_change_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/proposals/{proposal_id}/reversal": {
     parameters: {
       query?: never;
@@ -8249,7 +8277,7 @@ export interface components {
       superseded_by?: string | null;
       /**
        * Annotations
-       * @description What the reviewer noted for gold: {tier?, also_defensible?: [class id]}; null when nothing was noted
+       * @description What the reviewer noted for gold: {tier?, also_defensible?: [class id], schema_change?: {claim_id, claim_key, text, intended_class?} (the reviewer claim that the schema needs to change, #2131)}; null when nothing was noted
        */
       annotations?: {
         [key: string]: unknown;
@@ -12607,6 +12635,8 @@ export interface components {
        * @description Classes of the taxonomy that would also be right for it, by id
        */
       also_defensible?: string[] | null;
+      /** @description The schema needs to change for it (#2131): recorded as a reviewer claim linked from the decision; the element is still applied or rejected as decided */
+      schema_change?: components["schemas"]["SchemaChangeRequest"] | null;
     };
     /**
      * ReviewValueFigures
@@ -13098,6 +13128,35 @@ export interface components {
        * @description Its unit, such as "V" or "%"
        */
       unit?: string | null;
+    };
+    /**
+     * SchemaChangeRequest
+     * @description A reviewer's finding that the schema needs to change for an element (#2131).
+     *
+     *     The element is still decided under today's schema; this is recorded as a
+     *     reviewer claim on the taxonomy, linked from the decision.
+     */
+    SchemaChangeRequest: {
+      /**
+       * Text
+       * @description What needs to change, in the reviewer's words
+       */
+      text: string;
+      /**
+       * Affected Ids
+       * @description The classes, predicates or attributes it names, by id or identifier ("<class identifier>.<attribute identifier>" for an attribute); one that matches nothing in the taxonomy is kept as unresolved
+       */
+      affected_ids?: string[];
+      /**
+       * Proposed Change
+       * @description The change it suggests, if it suggests one
+       */
+      proposed_change?: string | null;
+      /**
+       * Intended Class
+       * @description How the element would be typed once the change lands: a class by name, which may not exist yet
+       */
+      intended_class?: string | null;
     };
     /**
      * SchemaClassCandidate
@@ -19522,6 +19581,54 @@ export interface operations {
         };
       };
       /** @description An operation id is not in the proposal, or is not an individual or relationship create */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  flag_schema_change_api_proposals__proposal_id__operations__operation_id__schema_change_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        proposal_id: string;
+        operation_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SchemaChangeRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["GoldDecisionResponse"];
+        };
+      };
+      /** @description Change proposal not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The operation is not decided yet: apply or reject it first */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The operation is not in the proposal, or the request is invalid */
       422: {
         headers: {
           [name: string]: unknown;

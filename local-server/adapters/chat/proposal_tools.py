@@ -5,9 +5,10 @@ taxonomy, then follow them.
 An agent proposes; a person reviews. These tools can only make and read change
 proposals. Accepting, rejecting, applying or reverting operations, and setting a
 taxonomy's approval policy or mirrored flag, are a person's decisions in the app
-and are never offered as tools. The one exception is `mark_proposal_landed`, MCP
-only: a client mirroring a taxonomy reports that it wrote a decided proposal into
-its source, which decides nothing.
+and are never offered as tools. Two exceptions, MCP only, decide nothing:
+`mark_proposal_landed` (a client mirroring a taxonomy reports that it wrote a
+decided proposal into its source) and `flag_schema_change` (a reviewer working
+through an agent records that a decided element needs the schema to change).
 
 `build_proposal_tools` is instantiated once per caller with its ProposalSource
 (chat or MCP). Every result names its proposals with kind "proposal", so chat
@@ -60,6 +61,7 @@ from domain.versioning.proposals import (
     ProposalSource,
     ProposalStatus,
 )
+from domain.versioning.gold import SCHEMA_CHANGE, SchemaChange
 from domain.versioning.provenance import MAX_OFFSET
 
 _logger = logging.getLogger(__name__)
@@ -1393,6 +1395,82 @@ class MarkProposalLandedTool(_ProposalTool):
         return ToolOutcome(
             content=dumps(_proposal_summary(proposal)),
             summary=f"Proposal marked landed: {proposal.title}",
+            entities=(proposal_ref(proposal),),
+        )
+
+
+class FlagSchemaChangeTool(_ProposalTool):
+    """A reviewer records that the schema needs to change for a decided operation (#2131)."""
+
+    name = "flag_schema_change"
+    description = (
+        "Record a review's finding that the schema needs to change for an operation"
+        " already decided (applied or rejected): what needs to change, the classes,"
+        " predicates or attributes it names, the change it suggests, and how the"
+        " element would be typed once it lands (intended_class, a class by name that"
+        " may not exist yet). The decision stands: the element stays decided under"
+        " today's schema. The finding becomes a reviewer claim on the taxonomy (see"
+        " list_claims), linked from the decision, and write-gold carries it into gold."
+        " Flagging the same operation again replaces it. A mistaken flag is closed by"
+        " judging its claim 'not a defect', which is kept as the outcome."
+    )
+    input_schema = {
+        "type": "object",
+        "properties": {
+            "id": {"type": "string", "description": "The proposal's id"},
+            "seq": {"type": "integer", "description": "The decided operation's seq"},
+            "text": {"type": "string", "description": "What needs to change, and why"},
+            "affected": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Classes, predicates or attributes it names, by id or identifier",
+            },
+            "proposed_change": {"type": "string", "description": "The change it suggests"},
+            "intended_class": {
+                "type": "string",
+                "description": "How the element would be typed once the change lands",
+            },
+        },
+        "required": ["id", "seq", "text"],
+        "additionalProperties": False,
+    }
+
+    def run(self, args: dict[str, Any]) -> ToolOutcome:
+        proposal_id = required_str(args, "id")
+        seq = args.get("seq")
+        if isinstance(seq, bool) or not isinstance(seq, int):
+            raise ToolArgumentError("'seq' must be an integer: the decided operation's seq")
+        affected = args.get("affected") or []
+        if not isinstance(affected, list):
+            raise ToolArgumentError("'affected' must be a list of ids or identifiers")
+        try:
+            change = SchemaChange.from_json(
+                {
+                    "text": args.get("text"),
+                    "affected_ids": affected,
+                    "proposed_change": optional_str(args, "proposed_change"),
+                    "intended_class": optional_str(args, "intended_class"),
+                }
+            )
+        except ValueError as exc:
+            raise ToolArgumentError(str(exc)) from None
+        try:
+            proposal = self._service.get(proposal_id)
+        except ChangeProposalNotFoundError as exc:
+            return error_outcome(str(exc), "Proposal not found")
+        operation = next((o for o in proposal.operations if o.seq == seq), None)
+        if operation is None:
+            raise ToolArgumentError(f"proposal {proposal_id} has no operation with seq {seq}")
+        try:
+            decision = self._service.flag_schema_change(proposal_id, operation.id, change)
+        except ChangeProposalStateError as exc:
+            return error_outcome(str(exc), "Schema change not recorded")
+        except ValueError as exc:
+            raise ToolArgumentError(str(exc)) from None
+        link = (decision.annotations or {}).get(SCHEMA_CHANGE, {})
+        return ToolOutcome(
+            content=dumps({"proposal_id": proposal.id, "seq": seq, "schema_change": link}),
+            summary=f"Schema change recorded on seq {seq} of {proposal.title}",
             entities=(proposal_ref(proposal),),
         )
 

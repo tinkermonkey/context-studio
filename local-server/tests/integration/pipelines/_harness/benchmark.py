@@ -46,6 +46,11 @@ BENCHMARK_DIR = (
 SCHEMA_BUNDLE = "dr_spec.bundle.json.xz"
 
 TIERS = ("core", "supporting")
+# A gold item's record that a review found the schema needs to change for it
+# (#2131), as write-gold writes it from the decision: what needs to change, the
+# claim that keeps it in the workspace, and how it would be typed once it has.
+SCHEMA_CHANGE_KEY = "schema_change"
+SCHEMA_CHANGE_FIELDS = frozenset({"text", "claim_key", "intended_class"})
 # Which documents a refinement loop optimises on, and which only vetoes (never selects).
 DEV_DOCUMENTS = ("edit_check", "gitlab_architecture")
 HOLDOUT_DOCUMENTS = ("wikimedia_enterprise",)
@@ -125,6 +130,9 @@ class GoldIndividual:
     acceptable: frozenset[str] = frozenset()
     aliases: tuple[str, ...] = ()
     evidence: tuple[Passage, ...] = ()
+    # A review found the schema needs to change for it (#2131): it is typed by
+    # today's schema, which may not fit it
+    schema_dependent: bool = False
 
     @property
     def layer(self) -> str:
@@ -150,6 +158,7 @@ class GoldRelationship:
     predicate: str
     target: str
     tier: str = "core"
+    schema_dependent: bool = False
 
 
 @dataclass(frozen=True)
@@ -204,11 +213,18 @@ def load_gold(document_id: str, directory: Path = BENCHMARK_DIR) -> Gold:
                 acceptable=frozenset(item.get("acceptable_classes", ())),
                 aliases=tuple(item.get("aliases", ())),
                 evidence=tuple(_passage(e) for e in item.get("evidence", ())),
+                schema_dependent=SCHEMA_CHANGE_KEY in item,
             )
             for item in data["individuals"]
         ),
         relationships=tuple(
-            GoldRelationship(r["source"], r["predicate"], r["target"], r.get("tier", "core"))
+            GoldRelationship(
+                r["source"],
+                r["predicate"],
+                r["target"],
+                r.get("tier", "core"),
+                schema_dependent=SCHEMA_CHANGE_KEY in r,
+            )
             for r in data["relationships"]
         ),
         excluded=frozenset(
@@ -299,6 +315,19 @@ def validate_gold(document_id: str, directory: Path = BENCHMARK_DIR) -> list[str
         ):
             problems.append(f"{owner}: checked needs by and at")
 
+    def check_schema_change(owner: str, item: Mapping[str, Any]) -> None:
+        """A review's finding that the schema needs to change, when there is one: {text, ...}."""
+        if SCHEMA_CHANGE_KEY not in item:
+            return
+        change = item[SCHEMA_CHANGE_KEY]
+        if not isinstance(change, Mapping) or not isinstance(change.get("text"), str):
+            problems.append(f"{owner}: schema_change needs text")
+        elif set(change) - SCHEMA_CHANGE_FIELDS:
+            problems.append(
+                f"{owner}: schema_change has keys it doesn't take: "
+                f"{sorted(set(change) - SCHEMA_CHANGE_FIELDS)}"
+            )
+
     class_of: dict[str, str] = {}
     for item in data["individuals"]:
         key = item["key"]
@@ -319,6 +348,7 @@ def validate_gold(document_id: str, directory: Path = BENCHMARK_DIR) -> list[str
                 problems.append(f"{key}: {name}={value!r} is not one of {allowed}")
         check_evidence(key, item.get("evidence", ()))
         check_checked(key, item)
+        check_schema_change(key, item)
     titles = Counter(name_key(item["title"]) for item in data["individuals"])
     problems += [f"duplicate title {title!r}" for title, count in titles.items() if count > 1]
     # A name two individuals share can only ever find the first of them
@@ -330,6 +360,7 @@ def validate_gold(document_id: str, directory: Path = BENCHMARK_DIR) -> list[str
                 problems.append(f"{item['key']}: name {name!r} is also a name of {other}")
     names = set(owner_of)
     for entry in data.get("excluded", ()):
+        check_schema_change(f"excluded {entry['label']!r}", entry)
         for part in str(entry["label"]).split(" / "):
             if name_key(part) in names:
                 problems.append(f"excluded label {part!r} is also the name of an individual")
@@ -346,6 +377,7 @@ def validate_gold(document_id: str, directory: Path = BENCHMARK_DIR) -> list[str
             problems.append(f"{label}: not a relationship type of the schema")
         check_evidence(label, rel.get("evidence", ()))
         check_checked(label, rel)
+        check_schema_change(label, rel)
     return problems
 
 
@@ -438,7 +470,7 @@ class BenchmarkScore:
     metrics: dict[str, float]
     counts: dict[str, int]
     by_layer: dict[str, dict[str, float]]
-    missed: list[dict[str, str]]
+    missed: list[dict[str, Any]]
     mistyped: list[dict[str, Any]]
     spurious: list[dict[str, Any]]
     duplicates: list[str]
@@ -638,6 +670,7 @@ def score(
 
     core = [g for g in gold.individuals if g.tier == "core"]
     typed_keys = {matches[i].key for i in typed}
+    schema_dependent = [g for g in gold.individuals if g.schema_dependent]
     metrics = {
         "recall": _ratio(len(found), len(gold.individuals)),
         "recall_core": _ratio(sum(1 for g in core if g.key in found), len(core)),
@@ -719,10 +752,24 @@ def score(
             "distinct_relationships": distinct,
             "resolved_relationships": len(resolved),
             "correct_relationships": correct,
+            # Gold typed by today's schema where a review found it needs to change
+            # (#2131), counted apart so a mistype there reads as the schema's gap
+            "schema_dependent": len(schema_dependent),
+            "schema_dependent_found": sum(1 for g in schema_dependent if g.key in found),
+            "schema_dependent_typed": sum(1 for g in schema_dependent if g.key in typed_keys),
+            "schema_dependent_relationships": sum(
+                1 for r in gold.relationships if r.schema_dependent
+            ),
         },
         by_layer=by_layer,
         missed=[
-            {"key": g.key, "title": g.title, "class": g.class_ref, "tier": g.tier}
+            {
+                "key": g.key,
+                "title": g.title,
+                "class": g.class_ref,
+                "tier": g.tier,
+                **({"schema_dependent": True} if g.schema_dependent else {}),
+            }
             for g in gold.individuals
             if g.key not in found
         ],
@@ -732,6 +779,7 @@ def score(
                 "title": predicted[i].title,
                 "gold": g.class_ref,
                 "predicted": list(dict.fromkeys(ref for p in standing[i] for ref in p.class_refs)),
+                **({"schema_dependent": True} if g.schema_dependent else {}),
             }
             for i, g in matches.items()
             if i not in typed

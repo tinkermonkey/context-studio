@@ -29,7 +29,10 @@ from scripts.extraction_benchmark import (
 from tests.integration.pipelines._harness.benchmark import (
     BENCHMARK_DIR,
     SCHEMA_BUNDLE,
+    Predicted,
     benchmark_documents,
+    load_gold,
+    score,
     validate_gold,
 )
 
@@ -830,3 +833,91 @@ class TestCheckDocument:
 
         message = str(raised.value)
         assert "seq 1 applied" in message and "Revert proposal proposal-1" in message
+
+
+class TestSchemaChange:
+    """#2131: a review that found the schema needs to change is kept with the gold."""
+
+    LINK = {
+        "claim_id": "claim-1",
+        "claim_key": "decision:d-1#schema",
+        "text": "Editors are a role, not an actor",
+        "intended_class": "business.businessrole",
+    }
+    WRITTEN = {
+        "text": "Editors are a role, not an actor",
+        "claim_key": "decision:d-1#schema",
+        "intended_class": "business.businessrole",
+    }
+
+    def test_an_applied_individual_keeps_it(self):
+        gold = gold_file()
+        proposal = proposal_of(gold)
+        decision = decide(proposal, 3, "applied", annotations={"schema_change": self.LINK})
+
+        item = by_key(rewrite(gold, proposal, [decision], CLASS_REF))["editors"]
+
+        assert item["schema_change"] == self.WRITTEN
+        assert item["class"] == "business.businessactor"
+
+    def test_a_rejected_individual_is_excluded_with_it(self):
+        gold = gold_file()
+        proposal = proposal_of(gold)
+        decision = decide(
+            proposal, 3, "rejected", reason="No fit", annotations={"schema_change": self.LINK}
+        )
+
+        rewritten = rewrite(gold, proposal, [decision], CLASS_REF)
+
+        assert rewritten["excluded"][-1] == {
+            "label": "Editors",
+            "reason": "No fit",
+            "schema_change": self.WRITTEN,
+        }
+
+    def test_an_applied_relationship_keeps_it(self):
+        gold = gold_file()
+        proposal = proposal_of(gold)
+        uses = [o["seq"] for o in proposal["operations"] if o["kind"] == "relationship"][1]
+        decision = decide(proposal, uses, "applied", annotations={"schema_change": self.LINK})
+
+        result = rewrite(gold, proposal, [decision], CLASS_REF)
+
+        assert result["relationships"][1]["schema_change"] == self.WRITTEN
+
+    def test_a_review_without_one_leaves_an_earlier_one(self):
+        gold = gold_file()
+        gold["individuals"][2]["schema_change"] = self.WRITTEN
+        proposal = proposal_of(gold)
+
+        item = by_key(rewrite(gold, proposal, [decide(proposal, 3, "applied")], CLASS_REF))[
+            "editors"
+        ]
+
+        assert item["schema_change"] == self.WRITTEN
+
+
+def test_a_schema_change_is_validated_and_counted_apart(tmp_path):
+    """#2131: validate checks a schema_change's shape; the score counts those items apart."""
+    document = "edit_check"
+    shutil.copy(BENCHMARK_DIR / SCHEMA_BUNDLE, tmp_path / SCHEMA_BUNDLE)
+    folder = tmp_path / document
+    folder.mkdir()
+    shutil.copy(BENCHMARK_DIR / document / "source.md", folder / "source.md")
+    gold = json.loads((BENCHMARK_DIR / document / "gold.json").read_text(encoding="utf-8"))
+    first, second = gold["individuals"][:2]
+    first["schema_change"] = {"text": "Needs a new class", "intended_class": "product.x"}
+    second["schema_change"] = {"intended_class": "product.y"}
+    (folder / "gold.json").write_text(gold_text(gold), encoding="utf-8")
+
+    assert validate_gold(document, tmp_path) == [f"{second['key']}: schema_change needs text"]
+
+    del second["schema_change"]
+    (folder / "gold.json").write_text(gold_text(gold), encoding="utf-8")
+    loaded = load_gold(document, tmp_path)
+    found = Predicted(first["title"], ("nothing.at-all",))
+
+    counts = score(loaded, [found]).counts
+
+    assert (counts["schema_dependent"], counts["schema_dependent_found"]) == (1, 1)
+    assert counts["schema_dependent_typed"] == 0

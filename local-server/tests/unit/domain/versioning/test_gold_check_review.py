@@ -153,7 +153,7 @@ class TestAnnotations:
         ("annotation", "message"),
         [
             ({"tier": "central"}, "tier must be one of"),
-            ({"rank": 1}, "takes only tier and also_defensible"),
+            ({"rank": 1}, "takes only tier, also_defensible and"),
             ({"also_defensible": "room"}, "must be a list"),
             ({"also_defensible": ["nope"]}, "not classes of the taxonomy"),
             ("core", "must be an object"),
