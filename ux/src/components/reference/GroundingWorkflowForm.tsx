@@ -160,15 +160,7 @@ export function GroundingWorkflowForm({ onSubmit, isLoading }: GroundingWorkflow
               setSourceError(undefined);
             }}
             onBlur={() => validateSource(source)}
-            style={{
-              width: "100%",
-              padding: "var(--space-2) var(--space-3)",
-              border: "1px solid rgb(var(--canvas-fg-4))",
-              borderRadius: "var(--radius-sm)",
-              backgroundColor: "var(--canvas-bg)",
-              color: "rgb(var(--canvas-fg-1))",
-              fontSize: "inherit",
-            }}
+            className="input"
             data-testid="workflow-source-select"
           >
             <option value="">Select a source...</option>

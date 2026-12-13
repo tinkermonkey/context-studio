@@ -103,6 +103,14 @@ describe("GroundingWorkflowForm", () => {
     expect(mockOnSubmit).not.toHaveBeenCalled();
   });
 
+  it("styles the source select with the shared input class, not an inline colour", () => {
+    render(<GroundingWorkflowForm onSubmit={mockOnSubmit} />);
+
+    const sourceSelect = screen.getByTestId("workflow-source-select");
+    expect(sourceSelect).toHaveClass("input");
+    expect(sourceSelect).not.toHaveAttribute("style");
+  });
+
   it("shows scope error when submitting without selecting classes", async () => {
     const user = userEvent.setup();
     render(<GroundingWorkflowForm onSubmit={mockOnSubmit} />);
