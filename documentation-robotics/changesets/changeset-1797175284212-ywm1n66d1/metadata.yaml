@@ -1,0 +1,20 @@
+id: changeset-1797175284212-ywm1n66d1
+name: schema-change-review-outcome
+description: |-
+  #2131: a review can conclude that the schema needs to change. Flagging an operation records a reviewer claim on the taxonomy straight away (note ref `decision:<id>`, key `decision:<id>#schema`), linked from the decision beside its tier and also-defensible annotations with the intended typing; the element itself is still decided under today's schema (best fit or reject, owner decision 2026-12-13). The flag is shown where review happens (Review page and gold mode), offered over REST and MCP, and carried into benchmark gold, where scoring counts schema-dependent items apart. Nothing DR-specific.
+
+  **In scope:**
+  - `application.applicationservice.proposal-service` (annotation `schema_change` at apply/reject, and a flag on an already decided operation), `application.applicationservice.claim-service` (a re-split never retires the schema-change claim), `application.applicationprocess.notes-to-claims-pipeline`
+  - `data-model.objectschema.proposal-decision-entity` and a new schema-change annotation shape
+  - REST: apply/reject annotations, a new flag-schema-change operation, `api.response.gold-decision-response`
+  - MCP: `flag_schema_change` in `application.applicationcomponent.proposal-chat-tools`
+  - UX: a "Schema needs to change" action and form in `ux.subview.review-inspector` (review and gold mode)
+  - Benchmark: `write-gold` writes `schema_change` per flagged item; scoring reports schema-dependent items as their own count
+
+  **Done when:** a reviewer (UI or MCP) can flag an operation, the claim appears on the Claims page and follows triage/verdict/resolution, the decision shows the link and intended typing, a re-split of the decision's reason leaves the claim alone, and write-gold plus score carry and count the flagged items.
+created: 2026-12-13T15:21:24.233Z
+status: staged
+baseSnapshot: v2:sha256:af74d6fec84dd3b99a2623a6419e42085bf5cf37d5b10b00746604bdcbab620e
+origin:
+  kind: plan
+purpose: plan
