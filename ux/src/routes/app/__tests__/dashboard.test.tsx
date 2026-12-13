@@ -14,6 +14,27 @@ const HEALTH = {
   uptime_seconds: 3600,
 };
 
+const DEMO_DATASETS = [
+  {
+    name: "software-architecture",
+    title: "Software Architecture",
+    description: "A curated taxonomy of software-architecture concepts.",
+    paper_count: 15,
+    taxonomy_count: 1,
+    class_count: 60,
+    audience: "users",
+  },
+  {
+    name: "dr-spec",
+    title: "Documentation Robotics spec",
+    description: "The DR specification's taxonomy.",
+    paper_count: 0,
+    taxonomy_count: 2,
+    class_count: 202,
+    audience: "developers",
+  },
+];
+
 /**
  * Register handlers for every endpoint the Dashboard fetches. The test server
  * runs with onUnhandledRequest:"error", so each request must be mocked. The
@@ -38,6 +59,7 @@ function baseHandlers(overrides: ReturnType<typeof http.get>[] = []) {
     http.get("*/api/individuals", () => HttpResponse.json({ items: [], total: 0, offset: 0 })),
     http.get("*/api/v1/versioning/changes", () => HttpResponse.json({ events: [], total: 0 })),
     http.get("*/api/datasets", () => HttpResponse.json([])),
+    http.get("*/api/v1/admin/demo-datasets", () => HttpResponse.json(DEMO_DATASETS)),
   ];
 }
 
@@ -82,6 +104,100 @@ describe("Dashboard", () => {
         expect(screen.getByText("Start building your knowledge graph")).toBeInTheDocument();
         expect(screen.getByRole("button", { name: /Create taxonomy/i })).toBeInTheDocument();
       });
+    });
+
+    it("offers the demo datasets for users, not the developer ones (#1939)", async () => {
+      server.use(...baseHandlers());
+
+      render(<Dashboard />);
+
+      const offer = await screen.findByTestId("dashboard-demo-offer");
+      expect(offer).toHaveClass("demo-dataset-offer");
+      expect(offer).toHaveAttribute("aria-label", "Demo datasets");
+      expect(within(offer).getByTestId("demo-dataset-card-software-architecture")).toHaveClass(
+        "demo-dataset-card",
+      );
+      expect(
+        within(offer).getByRole("button", { name: "Load Software Architecture" }),
+      ).toBeInTheDocument();
+      expect(within(offer).queryByTestId("demo-dataset-card-dr-spec")).not.toBeInTheDocument();
+      // Every dataset, developer ones included, is one click away
+      expect(screen.getByTestId("dashboard-all-demo-datasets")).toBeInTheDocument();
+    });
+
+    it("loads the offered dataset from the empty state", async () => {
+      let loaded: string | undefined;
+      server.use(
+        ...baseHandlers([
+          // Once the dataset is in, the workspace has a taxonomy
+          http.get("*/api/taxonomies", () =>
+            HttpResponse.json(
+              loaded
+                ? { items: [{ id: "t-1", title: "Software Architecture" }], total: 1, offset: 0 }
+                : { items: [], total: 0, offset: 0 },
+            ),
+          ),
+          http.post("*/api/v1/admin/demo-datasets/:name/load", ({ params }) => {
+            loaded = params.name as string;
+            return HttpResponse.json(
+              {
+                dataset_name: loaded,
+                source_run_id: "demo:software-architecture:1",
+                taxonomies: 1,
+                concept_schemes: 4,
+                classes: 60,
+                property_definitions: 0,
+                individuals: 0,
+                relationships: 0,
+                external_references: 0,
+                advocates: 1,
+              },
+              { status: 201 },
+            );
+          }),
+        ]),
+      );
+
+      render(<Dashboard />);
+
+      const load = await screen.findByRole("button", { name: "Load Software Architecture" });
+      load.click();
+      await waitFor(() => expect(loaded).toBe("software-architecture"));
+      // The Dashboard refreshes and leaves the empty state
+      await waitFor(() =>
+        expect(screen.queryByTestId("dashboard-empty-state")).not.toBeInTheDocument(),
+      );
+    });
+
+    it("keeps the welcome without an offer when no dataset is for users", async () => {
+      server.use(
+        ...baseHandlers([
+          http.get("*/api/v1/admin/demo-datasets", () =>
+            HttpResponse.json(DEMO_DATASETS.filter((d) => d.audience === "developers")),
+          ),
+        ]),
+      );
+
+      render(<Dashboard />);
+
+      expect(await screen.findByTestId("dashboard-all-demo-datasets")).toBeInTheDocument();
+      expect(screen.getByText("Start building your knowledge graph")).toBeInTheDocument();
+      expect(screen.queryByTestId("dashboard-demo-offer")).not.toBeInTheDocument();
+    });
+
+    it("still opens the picker when the demo dataset list fails to load", async () => {
+      server.use(
+        ...baseHandlers([
+          http.get("*/api/v1/admin/demo-datasets", () =>
+            HttpResponse.json({ detail: "boom" }, { status: 500 }),
+          ),
+        ]),
+      );
+
+      render(<Dashboard />);
+
+      expect(await screen.findByTestId("dashboard-all-demo-datasets")).toBeInTheDocument();
+      expect(screen.queryByTestId("dashboard-demo-offer")).not.toBeInTheDocument();
     });
   });
 

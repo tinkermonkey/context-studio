@@ -234,6 +234,13 @@ class DemoDatasetDescriptorResponse(BaseModel):
     paper_count: int = Field(..., description="Number of source paper fixtures backing the canon")
     taxonomy_count: int = Field(..., description="Number of taxonomies the dataset will create")
     class_count: int = Field(..., description="Number of classes the dataset will materialize")
+    audience: Literal["users", "developers"] = Field(
+        ...,
+        description=(
+            "Who the dataset is for: the app's first run offers the datasets for "
+            "'users'; 'developers' datasets are listed in the picker only"
+        ),
+    )
 
     model_config = ConfigDict(from_attributes=True)
 

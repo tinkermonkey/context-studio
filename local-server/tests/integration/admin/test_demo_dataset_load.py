@@ -90,6 +90,14 @@ class TestListDemoDatasets:
         assert software_arch["taxonomy_count"] >= 1
         assert software_arch["class_count"] >= 20
 
+    def test_each_dataset_says_who_it_is_for(self, client):
+        """The first run offers the datasets for users; dr-spec is for developers (#1939)."""
+        response = client.get("/api/v1/admin/demo-datasets")
+        assert response.status_code == 200
+        audiences = {entry["name"]: entry["audience"] for entry in response.json()}
+        assert audiences["software-architecture"] == "users"
+        assert set(audiences.values()) <= {"users", "developers"}
+
 
 class TestLoadDemoDataset:
     """Tests for POST /api/v1/admin/demo-datasets/{name}/load."""

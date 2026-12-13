@@ -1073,6 +1073,7 @@ api.response.demo-dataset-descriptor-response:
   type: response
   layer_id: api
   name: DemoDatasetDescriptorResponse
+  description: "A demo dataset's name, title, description, counts and audience ('users': offered on first run; 'developers': in the picker only)."
   attributes:
     description: DemoDatasetDescriptorResponse
   source_reference:

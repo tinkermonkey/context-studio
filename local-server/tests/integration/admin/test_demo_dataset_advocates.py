@@ -34,6 +34,7 @@ from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalReposi
 from adapters.persistence.sqlite.transaction import SharedSessionFactory, SqliteTransactionScope
 from adapters.web.admin_routes import router
 from domain.admin.demo_dataset_service import LoadDemoDataset
+from domain.admin.value_objects import DemoDatasetAudience
 from domain.admin.exceptions import (
     DemoDatasetAlreadyLoadedError,
     DemoDatasetMalformedError,
@@ -115,6 +116,8 @@ def test_dr_spec_dataset_is_listed_with_its_bundles(world):
     assert dr.taxonomy_count == 2
     assert dr.class_count == 197 + 5
     assert dr.paper_count == 0
+    # Developer-only: the first run doesn't offer it (#1939)
+    assert dr.audience is DemoDatasetAudience.DEVELOPERS
 
 
 def test_a_fresh_workspace_has_no_advocates(world):
