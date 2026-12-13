@@ -1,6 +1,6 @@
 # Extraction pipelines: current state
 
-**As of 2026-12-08.** This is the single place that says what the extraction pipelines are, how good they are, and what is undecided. Experiments and their results are in [experiments/](experiments/README.md). When something here changes, update this page in the same pull request.
+**As of 2026-12-13.** This is the single place that says what the extraction pipelines are, how good they are, and what is undecided. Experiments and their results are in [experiments/](experiments/README.md). When something here changes, update this page in the same pull request.
 
 ## The task
 
@@ -55,8 +55,8 @@ python scripts/benchmark_relationships.py report                 # the relations
 
 How much to trust it:
 
-- **The gold was drafted by models and then checked by a person.** It was drafted by Claude Fable 5.2 from the DR definitions, re-extracted blind by a second model pass and adjudicated by a model; a person then checked every element on the Review page's gold mode (`edit_check` on 2026-11-18, `gitlab_architecture` and `wikimedia_enterprise` on 2026-12-04). The drafting may still favour approaches that, like it, read whole documents with full definitions, and the person confirmed the model's reading more often than they changed it (see below).
-- **It is still small:** ten documents, 803 gold individuals, 67 of the 193 classes represented. The seven documents added on 2026-12-05 are model-made gold until a person checks them. The numbers below were measured on the first three documents, with `wikimedia_enterprise` as the holdout.
+- **The gold was drafted by models and then checked by a person.** It was drafted by Claude Fable 5.2 from the DR definitions, re-extracted blind by a second model pass and adjudicated by a model; a person then checked every element on the Review page's gold mode (`edit_check` on 2026-11-18, `gitlab_architecture` and `wikimedia_enterprise` on 2026-12-04, the other seven by 2026-12-13), and the spurious items the recorded runs proposed for `gitlab_architecture` and `wikimedia_enterprise` (2026-12-13). The drafting may still favour approaches that, like it, read whole documents with full definitions, and the person confirmed the model's reading more often than they changed it (see below).
+- **It is still small:** ten documents, 849 gold individuals (376 core) and 395 relationships, 68 of the 193 classes represented. The tables below were measured on the first three documents, with `wikimedia_enterprise` as the holdout, except the ten-document scores, which are one take each.
 - **Noise threshold: 0.08 typed F1.** A smaller difference between two approaches is not a result. `find_then_type` typed F1 ranges 0.395-0.446 on dev and 0.396-0.484 on the holdout over three takes, and the independent review put the threshold for a real difference at about 0.08. This is the one place the threshold is stated; the [rules for recording an experiment](experiments/README.md#recording-an-experiment) refer to it.
 
 To have a person check a gold file and write the verdicts back (`extraction_benchmark.py check`, review, `write-gold`, re-score), see "Checking the gold" in the [benchmark README](../../local-server/tests/integration/fixtures/pipelines/extraction_benchmark/README.md). What the recorded runs extract that matches nothing in gold (their spurious items) is checked the same way, with `check --spurious` (#1982; "Checking the spurious items" there).
@@ -67,7 +67,9 @@ An older corpus of short test passages (`fixtures/pipelines/individual_extractio
 
 ## Best current numbers
 
-Three takes per arm, mean typed F1, from the [head-to-head](experiments/2026-11-15-head-to-head.md) unless noted.
+**On all ten documents** ([the ten-document benchmark](experiments/2026-12-05-ten-document-benchmark.md), one take each, the pinned scores since 2026-12-13): `single_call` typed F1 0.574 dev, 0.581 holdout, relationship recall 0.286 / 0.107; `find_then_type` 0.367 dev, 0.219 holdout, relationship recall 0.064 / 0.000. `find_then_type` proposes nothing on `software_design_pattern`. These are not comparable with the three-document numbers below.
+
+On the first three documents: three takes per arm, mean typed F1, from the [head-to-head](experiments/2026-11-15-head-to-head.md) unless noted.
 
 | approach | typed F1 dev | typed F1 holdout | relationship recall dev / holdout | cost per document |
 |---|---|---|---|---|

@@ -3,11 +3,11 @@
 > **Current state of the extraction pipelines:** [`documentation/extraction/README.md`](../../../../../../documentation/extraction/README.md). Experiments and results: [`documentation/extraction/experiments/`](../../../../../../documentation/extraction/experiments/README.md).
 
 Extractions of ten prose documents against the Documentation Robotics (DR) schema, drafted and
-checked by models (see "How they were made"). The first three were then checked by a person on the
+checked by models (see "How they were made"). Every one was then checked by a person on the
 Review page's gold mode: `edit_check` on 2026-11-18, `gitlab_architecture` and `wikimedia_enterprise`
-on 2026-12-04. Of the seven added on 2026-12-05 (#1968), `aosa_llvm`, `activitypub`,
-`mastodon_overview` and `mastodon_scaling` were checked by a person by 2026-12-08; the other three
-are model-made until a person checks them.
+on 2026-12-04, and the seven added on 2026-12-05 (#1968) between 2026-12-05 and 2026-12-13. The
+spurious items the recorded runs proposed for `gitlab_architecture` and `wikimedia_enterprise` were
+checked too (2026-12-13, see "Checking the spurious items").
 They are the baseline the individual-extraction pipelines are scored against: each `gold.json`
 holds every individual a careful modeller finds in its `source.md`, typed against DR, with the
 passages that evidence it.
@@ -22,11 +22,11 @@ reach the review queue.
 
 | id | split | perspective | source | licence | individuals (core) | relationships |
 |---|---|---|---|---|---|---|
-| `gitlab_architecture` | dev | engineering | [GitLab architecture overview](https://docs.gitlab.com/development/architecture/) | CC BY-SA 4.0 | 122 (63) | 83 |
+| `gitlab_architecture` | dev | engineering | [GitLab architecture overview](https://docs.gitlab.com/development/architecture/) | CC BY-SA 4.0 | 151 (63) | 83 |
 | `edit_check` | dev | product | [Edit check](https://www.mediawiki.org/wiki/Edit_check), MediaWiki.org | CC BY-SA 4.0 | 73 (39) | 45 |
-| `wikimedia_enterprise` | dev | platform | [Wikimedia Enterprise](https://meta.wikimedia.org/wiki/Wikimedia_Enterprise), Meta-Wiki | CC BY-SA 4.0 | 98 (38) | 55 |
-| `software_design_pattern` | dev | patterns | [Software design pattern](https://en.wikipedia.org/wiki/Software_design_pattern), Wikipedia | CC BY-SA 4.0 | 28 (21) | 9 |
-| `software_architecture` | dev | patterns | [Software architecture](https://en.wikipedia.org/wiki/Software_architecture), Wikipedia | CC BY-SA 4.0 | 86 (40) | 45 |
+| `wikimedia_enterprise` | dev | platform | [Wikimedia Enterprise](https://meta.wikimedia.org/wiki/Wikimedia_Enterprise), Meta-Wiki | CC BY-SA 4.0 | 124 (38) | 55 |
+| `software_design_pattern` | dev | patterns | [Software design pattern](https://en.wikipedia.org/wiki/Software_design_pattern), Wikipedia | CC BY-SA 4.0 | 20 (12) | 8 |
+| `software_architecture` | dev | patterns | [Software architecture](https://en.wikipedia.org/wiki/Software_architecture), Wikipedia | CC BY-SA 4.0 | 86 (40) | 43 |
 | `aosa_llvm` | dev | patterns applied | [LLVM](https://aosabook.org/en/v1/llvm.html), Chris Lattner, *The Architecture of Open Source Applications* | CC BY 3.0 | 89 (26) | 43 |
 | `mastodon_overview` | dev | engineering | [Mastodon: Technical overview](https://docs.joinmastodon.org/dev/overview/) | CC BY-SA 4.0 | 20 (13) | 8 |
 | `mastodon_scaling` | dev | operations | [Mastodon: Scaling up your server](https://docs.joinmastodon.org/admin/scaling/) | CC BY-SA 4.0 | 78 (34) | 39 |
@@ -55,7 +55,8 @@ Wikipedia's *Architectural pattern* article, the one first picked, has been a re
 The documents cover four kinds of writing: patterns in the abstract (design patterns, software
 architecture), patterns applied to one project (LLVM), the merits of one pattern against another
 (microservices), and one system in detail as a related pair (Mastodon's documentation and the
-ActivityPub protocol it implements). Together they use 67 of DR's 193 classes, most in the
+ActivityPub protocol it implements). Together they use 68 of DR's 193 classes (849 individuals, 376 of them core, and 395
+relationships), most in the
 motivation, application, technology and business layers, with smaller amounts of api, security,
 ux, apm, data-model, data-store and product. Navigation has no coverage and testing almost none;
 DR extracts those from code.
@@ -148,7 +149,7 @@ The person changed little. In `gitlab_architecture` one individual got another c
 `wikimedia_enterprise` three individuals were excluded, one item was split in two and a relationship
 went with the excluded ones. Every individual and relationship now carries a `checked` mark.
 
-Four of the seven added on 2026-12-05 were checked the same way by 2026-12-08:
+The seven added on 2026-12-05 were checked the same way:
 
 - `aosa_llvm`: five individuals got another class. The three graphics and media products LLVM is
   built into (Apple's OpenGL stack, Adobe After Effects, OpenCL) became
@@ -163,6 +164,23 @@ Four of the seven added on 2026-12-05 were checked the same way by 2026-12-08:
 - `mastodon_overview`: the development, production and test environments became
   `technology.node` rather than configuration artifacts.
 - `mastodon_scaling`: accepted as drafted.
+- `software_architecture`: "Last responsible moment" became `motivation.driver`, two items were
+  retitled (the old titles kept as aliases), and the two links from delaying decisions to the
+  principles that answer it were rejected.
+- `software_design_pattern`: the ten pattern categories typed `motivation.meaning` (creational,
+  structural, behavioral, concurrency patterns and the like) were excluded as a schema gap, and the
+  reviewer added two `motivation.meaning` individuals for what a design pattern is. 20 individuals
+  remain, from 28.
+- `microservices` (holdout): six individuals edited, the counts unchanged.
+
+On 2026-12-13 the spurious items of `gitlab_architecture` and `wikimedia_enterprise` were checked
+(see "Checking the spurious items"). Of 45 and 46 candidates, 14 and 15 were another name for a
+gold element and became its aliases, 29 and 26 became new supporting individuals, and 2 and 5 were
+excluded. The new individuals are mostly the small things a careful first reading skips (log files,
+init scripts, Rake tasks, the policy lines of the Wikimedia page). A few of them read as near
+duplicates of each other (two requirements for S3-compatible object storage; three constraints
+that the business model must not conflict with Wikimedia's values). They were accepted as separate
+individuals, so a run that finds one of a pair is scored as missing the other.
 
 They are a careful reading, not a ruling: where a run's "spurious" prediction turns out to be
 something the document does say, fix the gold file (and note it in the commit) rather than tune a
