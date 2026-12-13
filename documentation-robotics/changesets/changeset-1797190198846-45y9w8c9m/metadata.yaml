@@ -1,0 +1,14 @@
+id: changeset-1797190198846-45y9w8c9m
+name: 1939-first-run-offers-demo-datasets-as-built
+description: "Verification record for 1939-first-run-offers-demo-datasets: what the branch built, read from the code."
+created: 2026-12-13T19:29:58.860Z
+modified: 2026-12-13T19:33:09.431Z
+status: recorded
+baseSnapshot: v2:sha256:6a21afb21947f9ca11ccbe0bd0948037576d275fe24a8fefb70fcc6efc88a2a8
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797189231534-24wtjco4y
+scope:
+  since: main
+  codeCommit: a825ccc20ff6a76a4366847c4c1e4ac0b856d45b

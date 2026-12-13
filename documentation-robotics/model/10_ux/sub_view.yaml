@@ -901,3 +901,20 @@ ux.subview.graph-layer-toolbar:
     created_at: 2026-12-13T17:45:18.512Z
     updated_at: 2026-12-13T17:45:18.512Z
     version: 1
+ux.subview.dashboard-empty-state:
+  id: 092ee211-a548-4d7f-962a-e38b45f6a1bc
+  path: ux.subview.dashboard-empty-state
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Dashboard Empty State
+  description: "What an empty workspace's Dashboard shows: a welcome, the demo datasets for users, each with a Load button, a link to every demo dataset (the picker), and create-taxonomy and import-data actions."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/routes/app/index.tsx
+        symbol: EmptyState
+  metadata:
+    created_at: 2026-12-13T19:14:02.852Z
+    updated_at: 2026-12-13T19:14:02.852Z
+    version: 1

@@ -190,3 +190,22 @@ ux.librarycomponent.side-by-side-diff:
     created_at: 2026-11-19T17:00:51.603Z
     updated_at: 2026-11-19T17:00:51.603Z
     version: 1
+ux.librarycomponent.demo-dataset-list:
+  id: 0555a532-c561-4bb6-8510-ed28b66dcdd5
+  path: ux.librarycomponent.demo-dataset-list
+  spec_node_id: ux.librarycomponent
+  type: librarycomponent
+  layer_id: ux
+  name: DemoDatasetList
+  description: Demo datasets as cards, each with a Load button. A dataset for developers carries a "For developers" chip. Used by the picker drawer and the Dashboard's empty state.
+  attributes:
+    type: display
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/demo/DemoDatasetList.tsx
+        symbol: DemoDatasetList
+  metadata:
+    created_at: 2026-12-13T19:32:49.225Z
+    updated_at: 2026-12-13T19:32:49.225Z
+    version: 1
