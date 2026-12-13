@@ -484,6 +484,7 @@ data-store.collection.proposal-operations:
     locations:
       - file: local-server/adapters/persistence/sqlite/models.py
         symbol: ProposalOperation
+      - file: local-server/adapters/persistence/sqlite/versions/6eea03ea0e88_add_bulk_to_proposal_operations_1468.py
   metadata:
     created_at: 2026-11-19T14:55:18.999Z
     updated_at: 2026-11-19T14:55:18.999Z

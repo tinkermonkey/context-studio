@@ -1,0 +1,15 @@
+id: changeset-1797183921168-w3nabj562
+name: close-model-gaps-pr-2149
+description: |-
+  Close the model gaps found reviewing PR #2149 (bulk proposal operations, #1468): the create/amend request and response shapes, the bulk filter types, the chat tools, the review list grouping and the new migration.
+
+  **In scope:** `api.requestbody` / `api.response` for proposal create, amend and read; `data-model.objectschema.bulk-draft`; `application.applicationcomponent.proposal-chat-tools`; `ux.subview.review-elements-pane`; `data-store.collection.proposal-operations`.
+
+  **Done when:** each of those names `bulk` / `add_bulk` and cites the code that holds it.
+created: 2026-12-13T17:45:21.242Z
+modified: 2026-12-13T17:48:12.373Z
+status: committed
+baseSnapshot: v2:sha256:937d564449c9f9f35189a04e504bba6f3539613725c56f04fa3145b2bf9e5410
+origin:
+  kind: plan
+purpose: plan

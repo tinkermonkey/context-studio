@@ -89,12 +89,12 @@ function serve({ breaks = true }: { breaks?: boolean } = {}) {
   const previews: ChangeProposalCreateRequest[] = [];
   const created: ChangeProposalCreateRequest[] = [];
   const dryRun = (request: ChangeProposalCreateRequest) => {
-    const fixed = request.operations.some((o) => o.seq === 0);
+    const fixed = request.operations?.some((o) => o.seq === 0);
     return createChangeProposal({
       id: "preview",
       taxonomy_id: "tax-1",
       title: request.title,
-      operations: request.operations.map((o: NewProposedOperationRequest) =>
+      operations: request.operations?.map((o: NewProposedOperationRequest) =>
         createProposedOperation({
           id: `op-${o.seq}`,
           seq: o.seq ?? undefined,
@@ -324,7 +324,7 @@ describe("AttributeRemovals", () => {
       "and clears the default, done.",
     );
     await waitFor(() =>
-      expect(previews[0].operations[0].fields).toEqual({
+      expect(previews[0].operations![0].fields).toEqual({
         allowed_values: ["open"],
         default_value: null,
       }),

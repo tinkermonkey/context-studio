@@ -670,7 +670,7 @@ data-model.objectschema.proposed-operation:
   type: objectschema
   layer_id: data-model
   name: Proposed Operation
-  description: "ProposedOperation: one proposed change (create, update or delete of an entity), with its status and decision. Status pending, applied, rejected, failed, or withdrawn (removed by its proposer, or its proposal withdrawn: not a decision). amended_at and amendments record changes its proposer made while it was pending. A restore create names a free target id (the deleted entity's snapshot id), so a reversal recreates it with its old id; a rejection carries a RejectionReason code (incorrect, keep_current and outdated added). An update may carry text_edits (anchored edits of description, vision or standard_reference, by field): fields then holds the text they resolved to and base the text they were resolved against, both rewritten to what was applied when accepted. resolves_claim_ids (#2022): the claims it resolves once applied."
+  description: "ProposedOperation: one proposed change (create, update or delete of an entity), with its status and decision. Status pending, applied, rejected, failed, or withdrawn (removed by its proposer, or its proposal withdrawn: not a decision). amended_at and amendments record changes its proposer made while it was pending. A restore create names a free target id (the deleted entity's snapshot id), so a reversal recreates it with its old id; a rejection carries a RejectionReason code (incorrect, keep_current and outdated added). An update may carry text_edits (anchored edits of description, vision or standard_reference, by field): fields then holds the text they resolved to and base the text they were resolved against, both rewritten to what was applied when accepted. resolves_claim_ids (#2022): the claims it resolves once applied. bulk (#1468): an individual delete or class_ids update that a bulk filter expanded into carries the filter ({op, class_id, to_class_id, dataset_id}); review groups operations with the same filter under one header."
   attributes:
     type: object
   source_reference:
@@ -1419,4 +1419,26 @@ data-model.objectschema.benchmark-gold-schema-change:
   metadata:
     created_at: 2026-12-13T15:22:15.063Z
     updated_at: 2026-12-13T15:22:15.063Z
+    version: 1
+data-model.objectschema.bulk-draft:
+  id: c101b0cb-5cee-4ac0-8c4f-58945bb85ace
+  path: data-model.objectschema.bulk-draft
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Bulk Draft
+  description: "A bulk filter a proposal author writes (#1468): op delete or move, the class whose direct individuals it covers, the destination class of a move, and an optional rationale. ProposalService expands it into ordinary individual operations when the proposal is written; each expanded operation keeps the filter (op, class_id, to_class_id, dataset_id) in its bulk field."
+  attributes:
+    type: object
+    required:
+      - op
+      - class_id
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposals.py
+        symbol: BulkDraft
+  metadata:
+    created_at: 2026-12-13T17:47:13.057Z
+    updated_at: 2026-12-13T17:47:13.057Z
     version: 1

@@ -185,6 +185,12 @@
   layer: api
   targetLayer: motivation
   category: structural
+- source: api.operation.amend-proposal
+  target: motivation.requirement.proposal-authors-delete-or-move-by-filter
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
+  category: structural
 - source: api.operation.analyze-text
   target: api.requestbody.analyze-text-request
   predicate: composes
@@ -703,6 +709,12 @@
   category: structural
 - source: api.operation.create-proposal
   target: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
+  category: structural
+- source: api.operation.create-proposal
+  target: motivation.requirement.proposal-authors-delete-or-move-by-filter
   predicate: satisfies
   layer: api
   targetLayer: motivation
@@ -6072,6 +6084,12 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.proposal-chat-tools
+  target: data-model.objectschema.bulk-draft
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationcomponent.proposal-chat-tools
   target: data-model.objectschema.operation-draft
   predicate: accesses
   layer: application
@@ -6115,6 +6133,12 @@
   category: structural
 - source: application.applicationcomponent.proposal-chat-tools
   target: motivation.requirement.a-proposal-operation-never-drops-a-key-silently
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationcomponent.proposal-chat-tools
+  target: motivation.requirement.proposal-authors-delete-or-move-by-filter
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -7149,6 +7173,23 @@
   category: structural
 - source: application.applicationfunction.boilerplate-section-skip
   target: motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.bulk-operation-expansion
+  target: data-model.objectschema.bulk-draft
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.bulk-operation-expansion
+  target: application.applicationservice.proposal-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.bulk-operation-expansion
+  target: motivation.requirement.proposal-authors-delete-or-move-by-filter
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -9809,6 +9850,12 @@
   targetLayer: motivation
   category: structural
 - source: application.applicationservice.proposal-service
+  target: motivation.requirement.proposal-authors-delete-or-move-by-filter
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.proposal-service
   target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   predicate: satisfies
   layer: application
@@ -9855,6 +9902,11 @@
   category: structural
 - source: application.applicationservice.proposal-service
   target: application.applicationfunction.anchored-text-edits
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: application.applicationfunction.bulk-operation-expansion
   predicate: serves
   layer: application
   category: structural
@@ -10922,6 +10974,24 @@
   layer: data-model
   targetLayer: motivation
   category: structural
+- source: data-model.objectschema.bulk-draft
+  target: api.requestbody.bulk-filter-request
+  predicate: maps-to
+  layer: data-model
+  targetLayer: api
+  category: structural
+- source: data-model.objectschema.bulk-draft
+  target: api.response.bulk-filter-response
+  predicate: maps-to
+  layer: data-model
+  targetLayer: api
+  category: structural
+- source: data-model.objectschema.bulk-draft
+  target: motivation.requirement.proposal-authors-delete-or-move-by-filter
+  predicate: satisfies
+  layer: data-model
+  targetLayer: motivation
+  category: structural
 - source: data-model.objectschema.change-event
   target: data-store.collection.change-events
   predicate: maps-to
@@ -11954,6 +12024,11 @@
   layer: data-store
   category: structural
 - source: data-store.collection.proposal-operations
+  target: data-store.field.bulk
+  predicate: composes
+  layer: data-store
+  category: structural
+- source: data-store.collection.proposal-operations
   target: data-store.field.resolves-claim-ids
   predicate: composes
   layer: data-store
@@ -12840,6 +12915,11 @@
   category: structural
 - source: motivation.requirement.predicates-carry-inverse-and-owl-characteristics
   target: motivation.goal.ontology-workbench-for-client-projects
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.proposal-authors-delete-or-move-by-filter
+  target: motivation.principle.agents-propose-and-people-decide
   predicate: realizes
   layer: motivation
   category: structural
@@ -14028,6 +14108,12 @@
   category: structural
 - source: product.feature.proposal-review-page
   target: motivation.requirement.focus-by-folding-panes-to-rails
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.feature.proposal-review-page
+  target: motivation.requirement.proposal-authors-delete-or-move-by-filter
   predicate: satisfies
   layer: product
   targetLayer: motivation

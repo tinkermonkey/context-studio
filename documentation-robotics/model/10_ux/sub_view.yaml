@@ -480,6 +480,8 @@ ux.subview.review-elements-pane:
     locations:
       - file: ux/src/components/proposals/review/ReviewElementsPane.tsx
         symbol: ReviewElementsPane
+      - file: ux/src/components/proposals/review/reviewList.ts
+        symbol: listSections
   metadata:
     created_at: 2026-11-19T17:00:51.603Z
     updated_at: 2026-11-19T17:00:51.603Z

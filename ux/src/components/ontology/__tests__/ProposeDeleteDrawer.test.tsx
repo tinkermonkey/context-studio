@@ -112,12 +112,12 @@ const mapping: Mapping = {
 
 /** The server's dry run: the delete is fixed once the request holds a fix at seq 0. */
 function dryRun(request: ChangeProposalCreateRequest) {
-  const fixed = request.operations.some((o) => o.seq === 0);
+  const fixed = request.operations?.some((o) => o.seq === 0);
   return createChangeProposal({
     id: "preview",
     taxonomy_id: "tax-1",
     title: request.title,
-    operations: request.operations.map((o: NewProposedOperationRequest) =>
+    operations: request.operations?.map((o: NewProposedOperationRequest) =>
       createProposedOperation({
         id: `op-${o.seq}`,
         seq: o.seq ?? undefined,
@@ -185,11 +185,11 @@ describe("ProposeDeleteDrawer", () => {
     expect(screen.getByTestId("propose-delete-summary")).toHaveTextContent(
       "the proposal arrives unblocked",
     );
-    expect(previews.at(-1)?.operations.map((o) => o.seq)).toEqual([1, 0]);
+    expect(previews.at(-1)?.operations?.map((o) => o.seq)).toEqual([1, 0]);
 
     await user.click(screen.getByTestId("review-blocked-fix-0-undo"));
     expect(await screen.findByTestId("review-blocked-fix-0-remove")).toBeInTheDocument();
-    expect(previews.at(-1)?.operations.map((o) => o.seq)).toEqual([1]);
+    expect(previews.at(-1)?.operations?.map((o) => o.seq)).toEqual([1]);
   });
 
   it("proposes the delete with the chosen fixes at their seqs", async () => {
@@ -291,7 +291,7 @@ describe("ProposeDeleteDrawer", () => {
       http.post("*/api/proposals", async ({ request }) => {
         const body = (await request.json()) as ChangeProposalCreateRequest;
         previews.push(body);
-        return body.operations.some((o) => o.seq === 0)
+        return body.operations?.some((o) => o.seq === 0)
           ? HttpResponse.json(
               {
                 detail: {
@@ -312,7 +312,7 @@ describe("ProposeDeleteDrawer", () => {
     );
     await user.click(screen.getByTestId("propose-delete-clear-fixes"));
     expect(await screen.findByTestId("review-blocked-fix-0-remove")).toBeInTheDocument();
-    expect(previews.at(-1)?.operations.map((o) => o.seq)).toEqual([1]);
+    expect(previews.at(-1)?.operations?.map((o) => o.seq)).toEqual([1]);
   });
 
   it("renders nothing without a target", () => {

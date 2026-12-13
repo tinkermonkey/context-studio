@@ -1,0 +1,27 @@
+id: changeset-1797180391891-klo9uzrhh
+name: proposal-bulk-operations
+description: |-
+  Proposal authors delete or move every individual of a class with one filter (#1468, milestone 0.2.0), instead of one operation per individual.
+
+  **Decisions (owner, 2026-12-13):** a bulk move swaps class X for Y in each matching individual's `class_ids` (expands to individual updates); the filter matches X's direct members only, optionally within a dataset; it expands into ordinary delete/update operations when the proposal is written (propose/amend), the set frozen then, later changes failing stale as today; review shows the expanded list under one group header; the 500-operation cap applies after expansion and over it the error points to the bundle import; an explicit operation on a target the filter covers is refused as a conflict.
+
+  **Design (after pressure-test with changeset_brief, changeset_impact and the architect agent):**
+  - Each expanded operation carries only the filter in a nullable JSON `bulk` column ({op, class_id, to_class_id, dataset_id}); titles and group size are derived at response time, so amend/remove can't leave them stale. (Changed from the first plan, which stored titles and a count.)
+  - Expansion lives in a small `domain/versioning/bulk.py` over the ontology port; propose and amend call it; seqs go after the max over all existing seqs (withdrawn included) and this call's own.
+  - The overlap check also covers kept operations on amend. The 500 cap counts live operations after expansion.
+
+  **In scope:**
+  - `motivation.requirement.proposal-authors-delete-or-move-by-filter`
+  - `application.applicationfunction.bulk-operation-expansion` in `ProposalService` (propose, amend)
+  - `data-store.field.bulk` and `data-model.objectschema.proposed-operation`
+  - create/amend proposal API, the propose_changes and amend_proposal tools
+  - review list groups expanded operations under one header
+
+  **Done when:** tests cover expansion, cap, overlap, amend and the review grouping, and a bulk filter's review shows its expanded list under one header.
+created: 2026-12-13T16:46:31.908Z
+modified: 2026-12-13T17:05:48.877Z
+status: committed
+baseSnapshot: v2:sha256:1221b53baeab3d89a11c8824c3a58f0c9903b7c2b36601fa8ef5eaddfa6403cb
+origin:
+  kind: plan
+purpose: plan

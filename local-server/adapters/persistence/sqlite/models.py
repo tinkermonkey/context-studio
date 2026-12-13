@@ -1888,6 +1888,8 @@ class ProposalOperation(Base):
         split_from: Made by a reviewer's split (#1679): a part's, the individual
             create it was split from; a carried relationship's, the relationship
             create it copies; null otherwise
+        bulk: JSON, the bulk filter an individual delete or class_ids update was
+            expanded from (#1468); null for an operation written one by one
     """
 
     __tablename__ = "proposal_operations"
@@ -1954,6 +1956,13 @@ class ProposalOperation(Base):
         doc="Ids of the claims the operation resolves once it applies (#2022)",
     )
     split_from: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    bulk: Mapped[Any] = mapped_column(
+        JSON,
+        nullable=True,
+        doc="The bulk filter an individual delete or class_ids update was expanded from"
+        " ({op, class_id, to_class_id, dataset_id}); null for an operation written one by one"
+        " (#1468)",
+    )
 
     __table_args__ = (UniqueConstraint("proposal_id", "seq", name="uq_proposal_operation_seq"),)
 

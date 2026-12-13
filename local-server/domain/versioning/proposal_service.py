@@ -82,6 +82,7 @@ from domain.ontology.value_objects import (
     validate_identifier,
     validate_predicate_identifier,
 )
+from domain.versioning import bulk as bulk_filters
 from domain.versioning.approval_policy import auto_apply_ids
 from domain.versioning.claim_refs import EntityRefResolver
 from domain.versioning.claims import (
@@ -123,9 +124,11 @@ from domain.versioning.in_use import (
     reverses,
 )
 from domain.versioning.proposals import (
+    MAX_OPERATIONS,
     ORIGIN,
     TYPE_KEY_FIELDS,
     AlternativeKind,
+    BulkDraft,
     ChangeProposal,
     ChangeScope,
     CopyDecision,
@@ -697,6 +700,11 @@ class _ApplyFailed(Exception):
         super().__init__(self.reason)
 
 
+def _is_seq(value: Any) -> bool:
+    """Whether a draft's seq is a whole number (bool is not one)."""
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
 def _is_ref(value: Any) -> bool:
     return isinstance(value, str) and value.startswith(_REF_PREFIX) and len(value) > 1
 
@@ -1019,6 +1027,7 @@ class ProposalService:
         dataset_id: str | None = None,
         review_only: bool = False,
         supersedes: Sequence[str] = (),
+        bulk: Sequence[BulkDraft] = (),
     ) -> ChangeProposal:
         """
         Validate and store a proposal; every operation starts pending.
@@ -1053,6 +1062,12 @@ class ProposalService:
             supersedes: Open proposals on the same taxonomy this one replaces:
                 once it is stored each is withdrawn (`withdraw`), linked to it
                 as superseded (#1624)
+            bulk: Filters that delete or move every individual of a class in
+                the proposal's dataset (#1468). Each is expanded here into
+                ordinary individual operations, numbered after the explicit
+                ones, and the set is frozen: the cap on operations counts them,
+                and an explicit operation on an individual a filter covers is
+                refused (conflicting_op)
 
         Returns:
             The stored proposal, with any auto-applied outcomes (with dry_run,
@@ -1074,6 +1089,7 @@ class ProposalService:
                 client_metadata=client_metadata,
                 dataset_id=dataset_id,
                 review_only=review_only,
+                bulk=bulk,
             )
         errors: list[OperationError] = []
         taxonomy = self._repo.get_taxonomy(taxonomy_id)
@@ -1081,7 +1097,7 @@ class ProposalService:
             errors.append(OperationError(None, "taxonomy_not_found", f"No taxonomy {taxonomy_id}"))
         elif source_revision is None:
             source_revision = taxonomy.source_revision
-        if not operations:
+        if not operations and not bulk:
             errors.append(
                 OperationError(None, "invalid", "A proposal needs at least one operation")
             )
@@ -1099,15 +1115,19 @@ class ProposalService:
         errors += self._client_metadata_errors(taxonomy_id, client_metadata)
         errors += self._supersedes_errors(taxonomy_id, supersedes)
 
-        if taxonomy is not None and any(
-            str(getattr(d.kind, "value", d.kind)) in _DATA_KINDS for d in operations
+        if taxonomy is not None and (
+            bulk or any(str(getattr(d.kind, "value", d.kind)) in _DATA_KINDS for d in operations)
         ):
             try:
                 dataset_id = self._proposal_dataset(taxonomy_id, dataset_id, dry_run)
             except _Invalid as exc:
                 errors.append(OperationError(None, exc.code, exc.message))
+                # Without its dataset a filter would match individuals of every dataset
+                bulk = ()
         else:
             dataset_id = None
+        if bulk and taxonomy is not None:
+            operations = self._with_bulk(taxonomy_id, dataset_id, operations, bulk, errors)
 
         built: list[ProposedOperation] = []
         refs: dict[str, OperationKind] = {}
@@ -1371,6 +1391,129 @@ class ProposalService:
             raise _Invalid("dataset_required", str(exc)) from exc
         except (DatasetMismatchError, EntityNotFoundError) as exc:
             raise _Invalid("dataset_not_found", str(exc)) from exc
+
+    # --------------------------------------------------------------- bulk filters
+
+    def _with_bulk(
+        self,
+        taxonomy_id: str,
+        dataset_id: str | None,
+        operations: Sequence[OperationDraft],
+        bulk: Sequence[BulkDraft],
+        errors: list[OperationError],
+    ) -> list[OperationDraft]:
+        """
+        The proposal's explicit operations and what its bulk filters expand
+        into (#1468), numbered after the highest explicit seq. An explicit
+        operation on an individual a filter covers is refused and left out;
+        past MAX_OPERATIONS nothing is expanded.
+        """
+        first_seq = 1 + max((d.seq for d in operations if _is_seq(d.seq)), default=0)
+        expanded, covered = self._expand_bulk(taxonomy_id, dataset_id, bulk, first_seq, errors)
+        kept = []
+        for draft in operations:
+            covering = self._covering(draft.target_id, draft.fields, covered)
+            if covering is None:
+                kept.append(draft)
+            else:
+                errors.append(OperationError(draft.seq, "conflicting_op", covering))
+        if expanded and len(operations) + len(expanded) > MAX_OPERATIONS:
+            errors.append(self._too_many(len(operations) + len(expanded)))
+            return kept
+        return [*kept, *expanded]
+
+    @staticmethod
+    def _too_many(total: int) -> OperationError:
+        error = bulk_filters.too_many(total)
+        return OperationError(None, error.code, error.message)
+
+    def _expand_bulk(
+        self,
+        taxonomy_id: str,
+        dataset_id: str | None,
+        bulk: Sequence[BulkDraft],
+        first_seq: int,
+        errors: list[OperationError],
+    ) -> tuple[list[OperationDraft], dict[str, str]]:
+        """
+        The operations the bulk filters stand for, numbered from first_seq, and
+        the individuals they cover (id -> the filter that does). A filter that
+        can't be expanded, or that matches individuals an earlier one does,
+        adds its error and expands into nothing.
+        """
+        expanded: list[OperationDraft] = []
+        covered: dict[str, str] = {}
+        for index, draft in enumerate(bulk):
+            label = f"bulk[{index}]"
+            try:
+                bulk_filters.checked_action(draft)
+                class_title = self._bulk_class(taxonomy_id, draft.class_id)
+                to_title = (
+                    self._bulk_class(taxonomy_id, draft.to_class_id, destination=True)
+                    if draft.to_class_id
+                    else None
+                )
+                members = self._repo.list_individuals(
+                    class_id=draft.class_id, limit=None, dataset_id=dataset_id
+                )
+                drafts = bulk_filters.expand(
+                    draft, members, dataset_id, first_seq + len(expanded), class_title, to_title
+                )
+            except (bulk_filters.BulkError, _Invalid) as exc:
+                errors.append(OperationError(None, exc.code, f"{label}: {exc.message}"))
+                continue
+            what = f"{label} ({drafts[0].bulk['op']} every individual of {class_title})"  # type: ignore[index]  # expand sets it
+            twice = [d.target_id for d in drafts if d.target_id in covered]
+            if twice:
+                errors.append(
+                    OperationError(
+                        None,
+                        "conflicting_op",
+                        f"{what} also matches {len(twice)} individuals that {covered[twice[0]]}"
+                        f" covers, such as {twice[0]}; one filter changes each individual",
+                    )
+                )
+                continue
+            covered.update({str(d.target_id): what for d in drafts})
+            expanded += drafts
+        if expanded and expanded[-1].seq > MAX_SEQ:
+            errors.append(
+                OperationError(
+                    None,
+                    "invalid",
+                    f"The bulk filters would number their operations past seq {MAX_SEQ}",
+                )
+            )
+            return [], covered
+        return expanded, covered
+
+    def _bulk_class(self, taxonomy_id: str, class_id: str, destination: bool = False) -> str:
+        """The title of a class of the taxonomy a filter names; a move's destination isn't derived."""
+        cls = self._repo.get_class(class_id)
+        if cls is None or cls.taxonomy_id != taxonomy_id:
+            raise _Invalid("endpoint_not_found", f"{class_id} is not a class of the taxonomy")
+        if destination and cls.derived:
+            raise _Invalid(
+                "derived_class",
+                f"Class '{cls.title}' is derived: its individuals are computed, not moved into it",
+            )
+        return cls.title
+
+    @staticmethod
+    def _covering(target_id: Any, fields: Any, covered: Mapping[str, str]) -> str | None:
+        """
+        Why an explicit operation on this target (or the individuals a merge
+        names) can't stand beside the bulk filters: one covers it. None when
+        none does.
+        """
+        merged = fields.get("merged_ids") if isinstance(fields, dict) else None
+        for entity_id in (target_id, *(merged if isinstance(merged, list) else ())):
+            if isinstance(entity_id, str) and entity_id in covered:
+                return (
+                    f"{entity_id} is covered by {covered[entity_id]}: leave it to the filter,"
+                    " or narrow the filter"
+                )
+        return None
 
     def _check_dataset(self, operation: ProposedOperation, dataset_id: str | None) -> None:
         """
@@ -1737,6 +1880,7 @@ class ProposalService:
                 probability=probability,
                 alternatives=_alternatives(draft.alternatives),
                 resolves_claim_ids=_claim_ids(draft.resolves_claim_ids),
+                bulk=dict(draft.bulk) if draft.bulk else None,
             )
             # A rename's identifier is checked as a create's is (a predicate's
             # with the catalog, in _check_predicate_op)
@@ -4021,6 +4165,28 @@ class ProposalService:
             )
             return {}
 
+    def bulk_class_titles(self, proposal: ChangeProposal) -> dict[str, str]:
+        """
+        The title now of each class a bulk filter of the proposal names, by id
+        (a deleted class is left out). Never raises: it only informs.
+        """
+        titles: dict[str, str] = {}
+        looked_up: set[str] = set()
+        try:
+            for operation in proposal.operations:
+                if operation.bulk is None:
+                    continue
+                for key in ("class_id", "to_class_id"):
+                    class_id = operation.bulk.get(key)
+                    if class_id and class_id not in looked_up:
+                        looked_up.add(class_id)
+                        cls = self._repo.get_class(class_id)
+                        if cls is not None:
+                            titles[class_id] = cls.title
+        except Exception:  # noqa: BLE001 - titles are for display
+            _logger.warning("Could not read the classes of proposal %s's bulk filters", proposal.id)
+        return titles
+
     def merged_titles(self, proposal: ChangeProposal) -> dict[str, str]:
         """
         The title of each individual a merge of the proposal names, by id: the
@@ -5231,6 +5397,7 @@ class ProposalService:
         dry_run: bool = False,
         title: str | None = None,
         rationale: str | None = None,
+        add_bulk: Sequence[BulkDraft] = (),
     ) -> ChangeProposal:
         """
         Change an open proposal in place, as its proposer (#1624): replace
@@ -5252,6 +5419,11 @@ class ProposalService:
             title: Its new title (None: kept); never blank
             rationale: Its new rationale as a whole (None: kept; blank: cleared).
                 Neither is a change to review: no operation goes back to pending
+            add_bulk: Bulk filters to add (#1468), expanded as in propose into
+                operations numbered after every seq the proposal has; the cap
+                counts the proposal's operations after expansion, and an
+                explicit operation (new or kept) on an individual a filter
+                covers is refused
 
         Raises:
             ChangeProposalNotFoundError: If the proposal does not exist
@@ -5266,7 +5438,7 @@ class ProposalService:
                     " proposal can be amended"
                 )
             amended, changed = self._amended(
-                proposal, replace, add, remove, dry_run, title, rationale
+                proposal, replace, add, remove, dry_run, title, rationale, add_bulk
             )
             if dry_run:
                 return amended
@@ -5289,6 +5461,58 @@ class ProposalService:
                     self._sources.delete_for_proposal(proposal.id)
         return self._auto_apply(self._get(proposal_id), only=changed)
 
+    def _amend_bulk(
+        self,
+        proposal: ChangeProposal,
+        dataset_id: str | None,
+        replace: Sequence[OperationDraft],
+        add: Sequence[OperationDraft],
+        removed: set[int],
+        add_bulk: Sequence[BulkDraft],
+    ) -> list[OperationDraft]:
+        """
+        What an amendment's bulk filters expand into, after the seqs the
+        proposal has (withdrawn ones too) and the amendment's own. Refused
+        with every problem found when a filter can't be expanded, the proposal
+        would pass MAX_OPERATIONS, or an operation that stays or is added
+        names an individual a filter covers.
+        """
+        errors: list[OperationError] = []
+        changed = [*replace, *add]
+        first_seq = 1 + max(
+            [*(o.seq for o in proposal.operations), *(d.seq for d in changed if _is_seq(d.seq))],
+            default=0,
+        )
+        expanded, covered = self._expand_bulk(
+            proposal.taxonomy_id, dataset_id, add_bulk, first_seq, errors
+        )
+        replaced = {d.seq for d in replace}
+        kept = [
+            o
+            for o in proposal.operations
+            if o.seq not in removed
+            and o.seq not in replaced
+            and o.status is not OperationStatus.WITHDRAWN
+        ]
+        for draft in changed:
+            why = self._covering(draft.target_id, draft.fields, covered)
+            if why is not None:
+                errors.append(OperationError(draft.seq, "conflicting_op", why))
+        for operation in kept:
+            why = (
+                None
+                if operation.decided
+                else self._covering(operation.target_id, operation.fields, covered)
+            )
+            if why is not None:
+                errors.append(OperationError(operation.seq, "conflicting_op", why))
+        total = len(kept) + len(changed) + len(expanded)
+        if expanded and total > MAX_OPERATIONS:
+            errors.append(self._too_many(total))
+        if errors:
+            raise ProposalValidationError(errors)
+        return expanded
+
     def _amended(
         self,
         proposal: ChangeProposal,
@@ -5298,15 +5522,17 @@ class ProposalService:
         dry_run: bool = False,
         title: str | None = None,
         rationale: str | None = None,
+        add_bulk: Sequence[BulkDraft] = (),
     ) -> tuple[ChangeProposal, set[str]]:
         """The proposal as the amendment leaves it, and the ids of the operations it changed."""
         errors: list[OperationError] = []
-        if not (replace or add or remove or title is not None or rationale is not None):
+        if not (replace or add or remove or add_bulk or title is not None or rationale is not None):
             errors.append(
                 OperationError(
                     None,
                     "invalid",
-                    "An amendment needs at least one of title, rationale, replace, add or remove",
+                    "An amendment needs at least one of title, rationale, replace, add,"
+                    " add_bulk or remove",
                 )
             )
         if title is not None and not title.strip():
@@ -5362,14 +5588,21 @@ class ProposalService:
         taxonomy_id = proposal.taxonomy_id
         dataset_id = proposal.dataset_id
         drafts = [*replace, *add]
-        if dataset_id is None and any(
-            str(getattr(d.kind, "value", d.kind)) in _DATA_KINDS for d in drafts
+        if dataset_id is None and (
+            add_bulk or any(str(getattr(d.kind, "value", d.kind)) in _DATA_KINDS for d in drafts)
         ):
             # A schema-only proposal taking its first data operation: resolved as propose does
             try:
                 dataset_id = self._proposal_dataset(taxonomy_id, None, dry_run)
             except _Invalid as exc:
                 raise ProposalValidationError([OperationError(None, exc.code, exc.message)])
+        if add_bulk:
+            added.update(
+                {
+                    d.seq: d
+                    for d in self._amend_bulk(proposal, dataset_id, replace, add, removed, add_bulk)
+                }
+            )
         for seq in sorted((set(by_seq) - removed) | set(added)):
             draft = replaced.get(seq) or added.get(seq)
             if draft is None:
@@ -5423,6 +5656,11 @@ class ProposalService:
                 continue
             partner, why = conflict
             if seq in changed_seqs:
+                # A filter can't leave an individual out, so what a person already
+                # decided on it doesn't conflict with the operation the filter made
+                decided = by_seq.get(partner)
+                if operation.bulk and decided is not None and decided.decided:
+                    continue
                 errors.append(OperationError(seq, "conflicting_op", why))
             elif partner in changed_seqs:
                 errors.append(
