@@ -24,6 +24,7 @@ import { AppTitle } from '@tinkermonkey/heimdall-ui'
 | `title` | `string` | required | Application name |
 | `version` | `string` | — | Mono version tag below the name |
 | `collapsed` | `boolean` | `false` | Hides name and version; mark only |
+| `mark` | `ReactNode` | amber mark | The app's own logo, drawn in the 28 px mark slot (collapsed or not); an `img` or `svg` child fills it |
 | `action` | `ReactNode` | — | Trailing control, e.g. a collapse toggle |
 | `aria-label` | `string` | `` `${title} ${version}` `` | Accessible label; `title` alone without `version` |
 | `role` | `AriaRole` | `'banner'` | Landmark role of the root |
@@ -57,7 +58,7 @@ import { AppTitle } from '@tinkermonkey/heimdall-ui'
 
 ### Gotchas
 
-- The mark is a fixed CSS amber gradient; there is no prop for a custom logo.
+- The mark is the amber gradient unless `mark` is given. The slot is decorative (`aria-hidden`), so `title` names the app; a `mark` is clipped to the 28 px slot, and an `img`/`svg` child is scaled to fit it.
 - `version` is rendered uppercase by CSS (`v0.9.0` displays as `V0.9.0`).
 - `collapsed` hides the text and centers the mark; `action` still renders.
 - The root has `role="banner"`. Next to a `Titlebar` (also `banner`) the page has two banner landmarks; pass `role` to change one.
@@ -311,7 +312,7 @@ import { ShellLayout } from '@tinkermonkey/heimdall-ui'
 ### Gotchas
 
 - The root is `height: 100vh; overflow: hidden`. `<main>` is the scroll container; do not add another page-level scroller. To embed the shell in a smaller box, override the height with `className` or `style`.
-- The canvas already has padding (`22px 26px 32px`, `18px 20px 28px` at ≤1024px, `14px 16px 24px` at ≤640px) and an 8px top-left radius. Do not add outer padding or a `<main>` of your own.
+- The canvas already has padding (`22px 26px 32px`, `18px 20px 28px` at ≤1024px, `14px 16px 24px` at ≤640px) and an 8px top-left radius. Do not add outer padding or a `<main>` of your own. The canvas is `position: relative` and the one scroller, so an absolutely positioned element in a page is positioned against it and scrolls with it; the document itself never scrolls.
 - A region renders only when its config object is passed and `hide` is not `true`; `hide` is stripped before props reach the child. Topbar actions go in the `children` key of the `topbar` config.
 - `appTitle` with a sidebar becomes the sidebar's header (it overrides `sidebar.appTitle`), the collapse toggle moves into its action slot, and its `collapsed` follows the sidebar. Without a sidebar it renders on its own at the left of the main row, beside the topbar and canvas.
 - ShellLayout holds no collapse state. Pass `collapsed` and `onCollapse` in the `sidebar` config, or the toggle does nothing.
