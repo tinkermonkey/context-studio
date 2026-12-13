@@ -217,10 +217,16 @@ product.workflowstep.write-the-gold-back:
   type: workflowstep
   layer_id: product
   name: Write the Gold Back
+  description: "extraction_benchmark.py write-gold writes the checked proposal's decisions into the document's gold file. A create applied as an existing individual, whether an offered near match or one found since (#2135: landed earlier in the review, or made by another candidate, in any operation order), becomes an alias of that individual's gold key, never a new gold individual; a gold element applied as another gold individual merges into it (its names become aliases, its relationships move to it)."
   attributes:
     sequence: 3
     action: Export the gold and replay the benchmark
     outcome: Pipelines are re-scored on checked gold
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/extraction_benchmark.py
+        symbol: rewrite_gold
   metadata:
     created_at: 2026-11-19T16:21:41.309Z
     updated_at: 2026-11-19T16:21:41.309Z

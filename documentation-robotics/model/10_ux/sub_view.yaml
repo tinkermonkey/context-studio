@@ -855,3 +855,22 @@ ux.subview.schema-change-form:
     created_at: 2026-12-13T15:22:15.066Z
     updated_at: 2026-12-13T15:22:15.066Z
     version: 1
+ux.subview.near-match-card:
+  id: d40a315a-42ab-421d-addf-2eb3fd63d3d1
+  path: ux.subview.near-match-card
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Near Match Card
+  description: "The card a near-match candidate opens on hover or keyboard focus, beside the review inspector: the individual's title, classes, description, other names, how it matched, where it landed from and a few of its relationships, so a reviewer need not guess which individual a candidate is."
+  attributes:
+    title: Near match card
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/NearMatchCard.tsx
+        symbol: NearMatchCard
+  metadata:
+    created_at: 2026-12-13T16:33:18.009Z
+    updated_at: 2026-12-13T16:33:18.009Z
+    version: 1
