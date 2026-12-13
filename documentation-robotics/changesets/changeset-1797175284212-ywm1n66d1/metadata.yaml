@@ -13,7 +13,8 @@ description: |-
 
   **Done when:** a reviewer (UI or MCP) can flag an operation, the claim appears on the Claims page and follows triage/verdict/resolution, the decision shows the link and intended typing, a re-split of the decision's reason leaves the claim alone, and write-gold plus score carry and count the flagged items.
 created: 2026-12-13T15:21:24.233Z
-status: staged
+modified: 2026-12-13T15:52:26.642Z
+status: committed
 baseSnapshot: v2:sha256:af74d6fec84dd3b99a2623a6419e42085bf5cf37d5b10b00746604bdcbab620e
 origin:
   kind: plan

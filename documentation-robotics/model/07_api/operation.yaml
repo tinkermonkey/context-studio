@@ -4579,3 +4579,24 @@ api.operation.agree-with-claim:
     created_at: 2026-12-05T13:11:08.312Z
     updated_at: 2026-12-05T13:11:08.312Z
     version: 1
+api.operation.flag-schema-change:
+  id: 4e2e3fb1-f3d3-41cd-850e-4ec6090618ef
+  path: api.operation.flag-schema-change
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Flag Schema Change
+  description: "POST /api/proposals/{proposal_id}/operations/{operation_id}/schema-change: flag that the schema needs to change on an operation already decided (applied, applied with edits or rejected); the body is the schema-change annotation (text, affected_ids, proposed_change, intended_class). Answers the decision as GoldDecisionResponse. 404 for no proposal, 422 for an operation not in it or no text, 409 for an operation with no standing decision (decide it first)."
+  attributes:
+    operationId: flag_schema_change
+    summary: Flag that the schema needs to change on a decided operation
+    tags: proposals
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+        symbol: flag_schema_change
+  metadata:
+    created_at: 2026-12-13T15:22:15.063Z
+    updated_at: 2026-12-13T15:22:15.063Z
+    version: 1

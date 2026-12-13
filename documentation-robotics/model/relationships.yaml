@@ -250,6 +250,12 @@
   targetLayer: product
   category: structural
 - source: api.operation.apply-proposal
+  target: product.feature.schema-change-as-a-review-outcome
+  predicate: exposes
+  layer: api
+  targetLayer: product
+  category: structural
+- source: api.operation.apply-proposal
   target: application.applicationservice.proposal-service
   predicate: references
   layer: api
@@ -1176,6 +1182,40 @@
   predicate: references
   layer: api
   targetLayer: application
+  category: structural
+- source: api.operation.flag-schema-change
+  target: api.requestbody.schema-change-request
+  predicate: composes
+  layer: api
+  category: structural
+- source: api.operation.flag-schema-change
+  target: api.responses.flag-schema-change-responses
+  predicate: composes
+  layer: api
+  category: structural
+- source: api.operation.flag-schema-change
+  target: product.feature.schema-change-as-a-review-outcome
+  predicate: exposes
+  layer: api
+  targetLayer: product
+  category: structural
+- source: api.operation.flag-schema-change
+  target: application.applicationservice.proposal-service
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.flag-schema-change
+  target: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
+  category: structural
+- source: api.operation.flag-schema-change
+  target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
   category: structural
 - source: api.operation.get-advocate
   target: product.feature.advocate-hit-rate
@@ -3454,6 +3494,12 @@
   category: structural
 - source: api.operation.reject-proposal
   target: product.feature.proposal-queue-and-detail
+  predicate: exposes
+  layer: api
+  targetLayer: product
+  category: structural
+- source: api.operation.reject-proposal
+  target: product.feature.schema-change-as-a-review-outcome
   predicate: exposes
   layer: api
   targetLayer: product
@@ -6106,6 +6152,12 @@
   targetLayer: data-model
   category: structural
 - source: application.applicationcomponent.sqlite-change-proposal-repository
+  target: data-model.objectschema.schema-change-annotation
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationcomponent.sqlite-change-proposal-repository
   target: data-store.collection.proposal-decisions
   predicate: accesses
   layer: application
@@ -7173,6 +7225,46 @@
   layer: application
   targetLayer: motivation
   category: structural
+- source: application.applicationfunction.schema-change-flag
+  target: data-model.objectschema.claim-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.schema-change-flag
+  target: data-model.objectschema.schema-change-annotation
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.schema-change-flag
+  target: data-store.collection.proposal-decisions
+  predicate: accesses
+  layer: application
+  targetLayer: data-store
+  category: structural
+- source: application.applicationfunction.schema-change-flag
+  target: application.applicationfunction.claim-ref-resolution
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.schema-change-flag
+  target: application.applicationservice.proposal-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.schema-change-flag
+  target: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.schema-change-flag
+  target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
 - source: application.applicationfunction.schema-connection-refinement-apply
   target: application.applicationservice.proposal-service
   predicate: realizes
@@ -7317,6 +7409,30 @@
   layer: application
   targetLayer: motivation
   category: structural
+- source: application.applicationprocess.benchmark-gold-write-back
+  target: data-model.objectschema.benchmark-gold-schema-change
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationprocess.benchmark-gold-write-back
+  target: data-model.objectschema.proposal-decision-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationprocess.benchmark-gold-write-back
+  target: business.businessprocess.check-benchmark-gold
+  predicate: realizes
+  layer: application
+  targetLayer: business
+  category: structural
+- source: application.applicationprocess.benchmark-gold-write-back
+  target: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
 - source: application.applicationprocess.claim-triage-pipeline
   target: application.applicationfunction.evidence-pack-building
   predicate: depends-on
@@ -7455,6 +7571,12 @@
   category: structural
 - source: application.applicationprocess.notes-to-claims-pipeline
   target: motivation.requirement.a-claim-never-loses-a-judgment
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationprocess.notes-to-claims-pipeline
+  target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -7762,6 +7884,12 @@
   targetLayer: data-model
   category: structural
 - source: application.applicationservice.change-proposal-repository
+  target: data-model.objectschema.schema-change-annotation
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.change-proposal-repository
   target: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
   predicate: satisfies
   layer: application
@@ -7944,6 +8072,12 @@
   targetLayer: product
   category: structural
 - source: application.applicationservice.claim-service
+  target: product.feature.schema-change-as-a-review-outcome
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.claim-service
   target: product.softwarecapability.claims-triage
   predicate: realizes
   layer: application
@@ -7951,6 +8085,12 @@
   category: structural
 - source: application.applicationservice.claim-service
   target: motivation.requirement.a-claim-never-loses-a-judgment
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.claim-service
+  target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -7968,6 +8108,11 @@
   category: structural
 - source: application.applicationservice.claim-service
   target: application.applicationcomponent.claims-file-importer
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.claim-service
+  target: application.applicationfunction.schema-change-flag
   predicate: serves
   layer: application
   category: structural
@@ -8953,6 +9098,12 @@
   targetLayer: product
   category: structural
 - source: application.applicationservice.proposal-service
+  target: product.feature.schema-change-as-a-review-outcome
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.proposal-service
   target: product.softwarecapability.proposal-review-and-apply
   predicate: realizes
   layer: application
@@ -8960,6 +9111,12 @@
   category: structural
 - source: application.applicationservice.proposal-service
   target: motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -8984,6 +9141,12 @@
   category: structural
 - source: application.applicationservice.proposal-service
   target: motivation.requirement.a-required-attribute-on-a-new-class-is-additive
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -9072,6 +9235,11 @@
   layer: application
   category: structural
 - source: application.applicationservice.proposal-service
+  target: application.applicationcomponent.proposal-chat-tools
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.proposal-service
   target: application.applicationfunction.anchored-text-edits
   predicate: serves
   layer: application
@@ -9103,6 +9271,11 @@
   category: structural
 - source: application.applicationservice.proposal-service
   target: application.applicationfunction.proposal-withdrawal
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: application.applicationfunction.schema-change-flag
   predicate: serves
   layer: application
   category: structural
@@ -9616,6 +9789,12 @@
   predicate: realizes
   layer: business
   category: structural
+- source: business.businessprocess.check-benchmark-gold
+  target: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
+  predicate: satisfies
+  layer: business
+  targetLayer: motivation
+  category: structural
 - source: business.businessprocess.client-round-trip
   target: business.businessobject.change-proposal
   predicate: accesses
@@ -9727,6 +9906,12 @@
   category: structural
 - source: business.businessprocess.triage-claims
   target: motivation.requirement.a-claim-never-loses-a-judgment
+  predicate: satisfies
+  layer: business
+  targetLayer: motivation
+  category: structural
+- source: business.businessprocess.triage-claims
+  target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
   predicate: satisfies
   layer: business
   targetLayer: motivation
@@ -10074,6 +10259,17 @@
   predicate: maps-to
   layer: data-model
   targetLayer: data-store
+  category: structural
+- source: data-model.objectschema.benchmark-gold-schema-change
+  target: data-model.objectschema.schema-change-annotation
+  predicate: references
+  layer: data-model
+  category: structural
+- source: data-model.objectschema.benchmark-gold-schema-change
+  target: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
+  predicate: satisfies
+  layer: data-model
+  targetLayer: motivation
   category: structural
 - source: data-model.objectschema.change-event
   target: data-store.collection.change-events
@@ -10567,6 +10763,11 @@
   targetLayer: data-store
   category: structural
 - source: data-model.objectschema.proposal-decision-entity
+  target: data-model.objectschema.schema-change-annotation
+  predicate: references
+  layer: data-model
+  category: structural
+- source: data-model.objectschema.proposal-decision-entity
   target: motivation.requirement.reason-codes-for-every-reject
   predicate: satisfies
   layer: data-model
@@ -10665,6 +10866,35 @@
   predicate: maps-to
   layer: data-model
   targetLayer: api
+  category: structural
+- source: data-model.objectschema.schema-change-annotation
+  target: api.requestbody.schema-change-request
+  predicate: maps-to
+  layer: data-model
+  targetLayer: api
+  category: structural
+- source: data-model.objectschema.schema-change-annotation
+  target: api.response.gold-decision-response
+  predicate: maps-to
+  layer: data-model
+  targetLayer: api
+  category: structural
+- source: data-model.objectschema.schema-change-annotation
+  target: data-store.collection.proposal-decisions
+  predicate: maps-to
+  layer: data-model
+  targetLayer: data-store
+  category: structural
+- source: data-model.objectschema.schema-change-annotation
+  target: data-model.objectschema.claim-entity
+  predicate: references
+  layer: data-model
+  category: structural
+- source: data-model.objectschema.schema-change-annotation
+  target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
+  predicate: satisfies
+  layer: data-model
+  targetLayer: motivation
   category: structural
 - source: data-model.objectschema.source-entity
   target: data-store.collection.sources
@@ -11707,6 +11937,11 @@
   predicate: realizes
   layer: motivation
   category: structural
+- source: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
+  target: motivation.goal.every-decision-becomes-data
+  predicate: realizes
+  layer: motivation
+  category: structural
 - source: motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits
   target: motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale
   predicate: aggregates
@@ -11759,6 +11994,11 @@
   category: structural
 - source: motivation.requirement.a-required-attribute-on-a-new-class-is-additive
   target: motivation.principle.agents-propose-and-people-decide
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
+  target: motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
   predicate: realizes
   layer: motivation
   category: structural
@@ -13321,6 +13561,43 @@
   predicate: serves
   layer: product
   category: structural
+- source: product.feature.schema-change-as-a-review-outcome
+  target: product.softwarecapability.claims-triage
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.schema-change-as-a-review-outcome
+  target: product.softwarecapability.extraction-benchmarking
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.schema-change-as-a-review-outcome
+  target: product.softwarecapability.proposal-review-and-apply
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.schema-change-as-a-review-outcome
+  target: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.feature.schema-change-as-a-review-outcome
+  target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.feature.schema-change-as-a-review-outcome
+  target: product.milestone.extraction-you-can-trust-on-real-documents
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: product.feature.schema-change-as-a-review-outcome
+  target: product.persona.ontology-curator
+  predicate: serves
+  layer: product
+  category: structural
 - source: product.feature.source-citations-on-entity-pages
   target: motivation.value.every-fact-is-traceable
   predicate: delivers
@@ -13566,6 +13843,12 @@
   predicate: precedes
   layer: product
   category: structural
+- source: product.milestone.extraction-you-can-trust-on-real-documents
+  target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
 - source: product.milestone.mapping-fixes-are-guided-not-just-blocked
   target: product.milestone.n-0-2-0-desktop-app-ready-to-distribute
   predicate: precedes
@@ -13738,6 +14021,12 @@
 - source: product.softwarecapability.desktop-application-packaging
   target: motivation.goal.packaged-desktop-application
   predicate: supports
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.softwarecapability.extraction-benchmarking
+  target: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
+  predicate: satisfies
   layer: product
   targetLayer: motivation
   category: structural
@@ -15488,6 +15777,30 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.a-re-split-of-a-decisions-reason-keeps-its-schema-change-claim
+  target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.a-re-split-of-a-decisions-reason-keeps-its-schema-change-claim
+  target: application.applicationprocess.notes-to-claims-pipeline
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.a-re-split-of-a-decisions-reason-keeps-its-schema-change-claim
+  target: application.applicationservice.claim-service
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.a-re-split-of-a-decisions-reason-keeps-its-schema-change-claim
+  target: product.feature.schema-change-as-a-review-outcome
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
 - source: testing.testcasesketch.a-second-open-reversal-is-refused
   target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   predicate: satisfies
@@ -15733,6 +16046,42 @@
   predicate: tests
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.flag-schema-change-over-mcp-flags-a-decided-operation
+  target: application.applicationcomponent.proposal-chat-tools
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.flag-schema-change-over-mcp-flags-a-decided-operation
+  target: product.feature.schema-change-as-a-review-outcome
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: testing.testcasesketch.flagging-a-schema-change-records-a-claim-linked-from-the-decision
+  target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.flagging-a-schema-change-records-a-claim-linked-from-the-decision
+  target: api.operation.flag-schema-change
+  predicate: tests
+  layer: testing
+  targetLayer: api
+  category: structural
+- source: testing.testcasesketch.flagging-a-schema-change-records-a-claim-linked-from-the-decision
+  target: application.applicationfunction.schema-change-flag
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.flagging-a-schema-change-records-a-claim-linked-from-the-decision
+  target: product.feature.schema-change-as-a-review-outcome
+  predicate: tests
+  layer: testing
+  targetLayer: product
   category: structural
 - source: testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves
   target: motivation.requirement.review-columns-go-full-screen-together
@@ -15980,6 +16329,30 @@
   layer: testing
   targetLayer: product
   category: structural
+- source: testing.testcasesketch.schema-needs-to-change-from-the-review-inspector
+  target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.schema-needs-to-change-from-the-review-inspector
+  target: ux.actioncomponent.schema-needs-to-change
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.schema-needs-to-change-from-the-review-inspector
+  target: ux.subview.review-inspector
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.schema-needs-to-change-from-the-review-inspector
+  target: ux.subview.schema-change-form
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.seeded-errors-are-built-and-scored-offline
   target: motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance
   predicate: satisfies
@@ -16123,6 +16496,24 @@
   predicate: tests
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.write-gold-carries-schema-changes-and-scoring-counts-them-apart
+  target: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.write-gold-carries-schema-changes-and-scoring-counts-them-apart
+  target: application.applicationprocess.benchmark-gold-write-back
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.write-gold-carries-schema-changes-and-scoring-counts-them-apart
+  target: product.feature.schema-change-as-a-review-outcome
+  predicate: tests
+  layer: testing
+  targetLayer: product
   category: structural
 - source: testing.testcoveragemodel.context-studio-backend-test-coverage-model
   target: testing.inputspacepartition.entity-node-type-discriminator
@@ -16717,6 +17108,12 @@
   targetLayer: ux
   category: structural
 - source: testing.testcoveragetarget.one-review-page
+  target: ux.subview.schema-change-form
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.one-review-page
   target: ux.view.proposal-detail-view
   predicate: covers
   layer: testing
@@ -17160,6 +17557,23 @@
   predicate: satisfies
   layer: ux
   targetLayer: motivation
+  category: structural
+- source: ux.actioncomponent.schema-needs-to-change
+  target: ux.dataconfig.use-flag-schema-change
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.actioncomponent.schema-needs-to-change
+  target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.actioncomponent.schema-needs-to-change
+  target: api.operation.flag-schema-change
+  predicate: triggers
+  layer: ux
+  targetLayer: api
   category: structural
 - source: ux.actioncomponent.wide-diff-button
   target: ux.dataconfig.use-inspector-model
@@ -17702,6 +18116,12 @@
   category: structural
 - source: ux.dataconfig.use-extraction-run
   target: api.response.pipeline-run-response
+  predicate: maps-to
+  layer: ux
+  targetLayer: api
+  category: structural
+- source: ux.dataconfig.use-flag-schema-change
+  target: api.requestbody.schema-change-request
   predicate: maps-to
   layer: ux
   targetLayer: api
@@ -18747,6 +19167,16 @@
   category: structural
 - source: ux.subview.review-inspector
   target: ux.dataconfig.use-taxonomies-by-ids
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.subview.review-inspector
+  target: ux.actioncomponent.schema-needs-to-change
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.subview.schema-change-form
+  target: ux.dataconfig.use-flag-schema-change
   predicate: binds-to
   layer: ux
   category: structural
@@ -20756,6 +21186,11 @@
   layer: ux
   category: structural
 - source: ux.view.proposal-detail-view
+  target: ux.subview.schema-change-form
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.proposal-detail-view
   target: product.feature.apply-failures-point-to-the-fix
   predicate: realizes
   layer: ux
@@ -20793,6 +21228,12 @@
   category: structural
 - source: ux.view.proposal-detail-view
   target: product.feature.reversal-proposals
+  predicate: realizes
+  layer: ux
+  targetLayer: product
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: product.feature.schema-change-as-a-review-outcome
   predicate: realizes
   layer: ux
   targetLayer: product
