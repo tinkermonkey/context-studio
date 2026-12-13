@@ -1,0 +1,15 @@
+id: changeset-1797175924306-02vklmh6d
+name: graph-inspector-opens-entity-pages
+description: |-
+  The graph inspector links the selected class or individual node to its entity page (#1320).
+
+  **In scope:** `ux.subview.graph-node-inspector` — an "Open page" link in its actions row beside "Focus neighborhood", to the class page (`ux.view.class-detail-view`) or individual page (`ux.view.individual-detail-view`). The spec gives a SubView no relationship to a View, so the link is described on the element, not wired.
+
+  **Done when:** the inspector description says it links class and individual nodes to their pages; the model matches the code at PR time. Property nodes get no link (no property pages).
+created: 2026-12-13T15:32:04.318Z
+modified: 2026-12-13T15:37:09.574Z
+status: committed
+baseSnapshot: v2:sha256:af74d6fec84dd3b99a2623a6419e42085bf5cf37d5b10b00746604bdcbab620e
+origin:
+  kind: plan
+purpose: plan

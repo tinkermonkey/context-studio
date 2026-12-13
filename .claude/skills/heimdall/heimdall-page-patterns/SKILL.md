@@ -83,6 +83,7 @@ import { FilterBar } from '@tinkermonkey/heimdall-ui'
 | `onFilterRemove` | `(filterId: string) => void` | — | Called when a chip's × is clicked |
 | `onClearAll` | `() => void` | — | Called when "Clear all" is clicked |
 | `searchPlaceholder` | `string` | `'Search...'` | Search input placeholder |
+| `searchAriaLabel` | `string` | `'Search'` | Accessible name of the search input (name it for the list it filters, e.g. `"Search entities"`) |
 | `children` | `ReactNode` | — | Inline controls beside the search input |
 | `showingCount` | `number` | — | Shown count for caption (needs `totalCount`) |
 | `totalCount` | `number` | — | Total count for caption (needs `showingCount`) |
@@ -137,6 +138,7 @@ const [filters, setFilters] = useState<FilterChip[]>([
 
 ### Gotchas
 
+- Name the search input with `searchAriaLabel`, not `aria-label`: `aria-label` and the other remaining props go to the root `<div>`, which has no role, so they do not name the input.
 - The search is controlled when `value` is defined, uncontrolled otherwise. "Clear all" resets the internal search text only in uncontrolled mode; in controlled mode clear `value` yourself in `onClearAll`.
 - The chip row (and with it "Clear all") renders only when `filters` is non-empty. "Clear all" additionally requires `onClearAll`.
 - Each chip's × button always renders; without `onFilterRemove` it does nothing.

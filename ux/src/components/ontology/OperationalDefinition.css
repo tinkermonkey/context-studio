@@ -12,10 +12,9 @@
     gap: var(--space-2);
   }
 
-  /* The drawer's text color is the shell's; the headings need the canvas's in both modes. */
+  /* The section's headings are a step heavier than the drawer's other labels. */
   .class-definition__group > .form-group-label,
   .class-definition > .editable-field .form-group-label {
-    color: rgb(var(--canvas-fg-1));
     font-weight: 500;
   }
 

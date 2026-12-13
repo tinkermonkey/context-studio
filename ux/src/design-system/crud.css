@@ -826,9 +826,12 @@
   gap: var(--space-3);
 }
 
+/* Labels sit on the canvas (drawers, modals, graph panels), not the shell the
+   inherited colour belongs to, so they take the canvas's text colour in both modes. */
 .form-group-label {
   display: block;
   font-size: var(--text-sm);
+  color: rgb(var(--canvas-fg-1));
   margin-bottom: 4px;
 }
 
