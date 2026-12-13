@@ -10,7 +10,7 @@ Pipelines, the in-app chat and agents connected over MCP all suggest changes. Ev
 
 ## Install and start
 
-You need Python 3.14, Node.js 24, and an Anthropic API key. Anthropic is the only LLM provider; the default decision model, which claim triage and reflection use, runs on Cloudflare Workers AI when you give it an account under `decision_models` in `config.json`, and falls back to Claude otherwise.
+You need Python 3.14, Node.js 24, and an Anthropic API key. Claude runs the pipelines and the chat. The decision model that claim triage and reflection use can run on Cloudflare Workers AI if you give it an account under `decision_models` in `config.json`; without one it falls back to Claude.
 
 ```bash
 # Back end
