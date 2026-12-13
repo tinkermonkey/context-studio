@@ -537,7 +537,7 @@ api.response.reference-search-response-schema:
   type: response
   layer_id: api
   name: ReferenceSearchResponseSchema
-  description: Response containing paginated external reference search results with total count
+  description: Response containing external reference search results with total count; sources_failed lists each source that failed or timed out with the reason, and the other sources' results still come back.
   attributes:
     description: API response schema for reference  search  response
   source_reference:
@@ -556,7 +556,7 @@ api.response.reference-relations-response-schema:
   type: response
   layer_id: api
   name: ReferenceRelationsResponseSchema
-  description: Response containing typed relations for a concept from external knowledge sources
+  description: Response containing typed relations for a concept from external knowledge sources; sources_failed lists each source that failed or timed out with the reason, and the other sources' relations still come back.
   attributes:
     description: API response schema for reference  relations  response
   source_reference:

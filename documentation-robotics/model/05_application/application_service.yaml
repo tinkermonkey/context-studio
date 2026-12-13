@@ -847,7 +847,7 @@ application.applicationservice.grounding-adapter-port:
   type: applicationservice
   layer_id: application
   name: GroundingAdapterPort
-  description: "Hexagonal port: external knowledge-source adapter used by the grounding orchestrator."
+  description: "Hexagonal port: external knowledge-source adapter used by the grounding orchestrator. query_sources answers the candidates and the sources that failed with their reasons (GroundingQueryResult)."
   attributes:
     serviceType: asynchronous
   source_reference:
@@ -1113,7 +1113,7 @@ application.applicationservice.reference-source:
   type: applicationservice
   layer_id: application
   name: ReferenceSource
-  description: "Hexagonal port: an external reference knowledge source (search, relations, availability)."
+  description: "Hexagonal port: an external reference knowledge source (search, relations, availability). An empty result means the source answered with no match; a source that cannot be queried raises, so callers can tell the two apart."
   attributes:
     serviceType: synchronous
   source_reference:

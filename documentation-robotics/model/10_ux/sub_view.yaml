@@ -398,7 +398,7 @@ ux.subview.grounding-review:
   type: subview
   layer_id: ux
   name: Grounding Review
-  description: Review a grounding run's candidates.
+  description: Review a grounding run's candidates. Names each reference source that failed during the run, with its reason, above the candidates; when no candidates came back and some sources failed, the empty message says only the sources that answered had none.
   source_reference:
     provenance: extracted
     locations:
