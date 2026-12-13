@@ -3220,6 +3220,28 @@
         }
       }
     },
+    "/api/graph/schema-view": {
+      "get": {
+        "tags": [
+          "graph"
+        ],
+        "summary": "Get Schema Graph View",
+        "description": "Get the graph view of the schema alone, for the schema graph.\n\nReturns every taxonomy, every concept scheme (rendered as a layer), every class with\nits layer, and the schema (property definition domain -> range) and subclass_of edges.\nNo individuals or asserted relationships.\n\nArgs:\n    service: GraphAnalysisService from dependency injection\n\nReturns:\n    GraphViewResponse with taxonomies, layers, class nodes and schema edges\n\nRaises:\n    HTTPException: 422 if a graph error occurs, 500 on unexpected errors",
+        "operationId": "get_schema_graph_view_api_graph_schema_view_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphViewResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/graph/metrics": {
       "get": {
         "tags": [

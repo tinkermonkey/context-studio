@@ -95,6 +95,7 @@ export const QUERY_KEYS = {
   graph: ["graph"] as const,
   graphMetrics: (datasetId?: string) => ["graph", "metrics", datasetId ?? null] as const,
   graphView: (datasetId?: string) => ["graph", "view", datasetId ?? null] as const,
+  graphSchemaView: ["graph", "schema-view"] as const,
   graphPath: (sourceId: string, targetId: string, datasetId?: string) =>
     ["graph", "path", sourceId, targetId, datasetId ?? null] as const,
   // Extraction

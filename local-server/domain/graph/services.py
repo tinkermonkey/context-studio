@@ -310,7 +310,24 @@ class GraphAnalysisService:
             GraphView with taxonomies, layers, nodes and edges
         """
         entities, relationships = self._scoped_data(dataset_id)
+        return self._build_view(entities, relationships)
 
+    def get_schema_view(self) -> GraphView:
+        """
+        Build the graph view of the schema alone, for the schema graph.
+
+        As get_graph_view, without individuals or asserted relationships:
+        nodes are classes, layers are concept schemes, and edges are schema
+        edges (property definition domain -> range) and class -> parent class.
+
+        Returns:
+            GraphView with taxonomies, layers, class nodes and schema edges
+        """
+        entities, _ = self._repository.get_all_entities_and_relationships()
+        return self._build_view([e for e in entities if not isinstance(e, Individual)], [])
+
+    def _build_view(self, entities: list[Any], relationships: list[Any]) -> GraphView:
+        """Label entities and relationships into a GraphView (see get_graph_view)."""
         taxonomies = [e for e in entities if isinstance(e, Taxonomy)]
         schemes = [e for e in entities if isinstance(e, ConceptScheme)]
         classes = [e for e in entities if isinstance(e, Class)]
