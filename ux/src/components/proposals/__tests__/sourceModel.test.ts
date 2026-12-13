@@ -242,6 +242,20 @@ describe("near matches found since a create was proposed (#2135)", () => {
     expect(defaultNearMatchChoice(late)).toBe("ind-late");
   });
 
+  it("opens on Create new when the only late match is in another class", () => {
+    const other = found({ same_class: false, class_titles: ["Room"] });
+    const late = { ...plain, possible_duplicates: [other] };
+    expect(isNearMatch(late)).toBe(true);
+    expect(nearMatchesOf(late).map((a) => a.entity_id)).toEqual(["ind-late"]);
+    expect(defaultNearMatchChoice(late)).toBe(CREATE_NEW);
+    // A same-class late match after it is chosen instead
+    const both = {
+      ...plain,
+      possible_duplicates: [other, found({ individual_id: "ind-same" })],
+    };
+    expect(defaultNearMatchChoice(both)).toBe("ind-same");
+  });
+
   it("is held by a bulk accept like extraction's near matches", () => {
     const late = { ...plain, possible_duplicates: [found()] };
     expect([...nearMatchHeldIds([late, filter])]).toEqual(["op-plain"]);

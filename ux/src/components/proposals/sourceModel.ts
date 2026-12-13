@@ -395,12 +395,17 @@ export const CREATE_NEW: NearMatchChoice = "new";
 
 /**
  * The choice a near match opens on: for a create that failed on a title clash,
- * the individual it clashed with; else the most alike individual that still exists.
+ * the individual it clashed with; else the most alike individual that still
+ * exists, among extraction's near matches and the ones found since in one of
+ * the create's classes. A match found since only in another class is offered
+ * but not chosen for the reviewer: it opens on Create new.
  */
 export function defaultNearMatchChoice(operation: ProposedOperation): NearMatchChoice {
+  const choosable = (match: NearMatch) =>
+    !match.found || match.found.offered || match.found.same_class;
   return (
     titleClashOf(operation)?.entity_id ??
-    nearMatchesOf(operation).find((a) => a.title)?.entity_id ??
+    nearMatchesOf(operation).find((a) => a.title && choosable(a))?.entity_id ??
     CREATE_NEW
   );
 }
