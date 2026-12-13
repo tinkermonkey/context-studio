@@ -360,6 +360,34 @@ class TestWriteGoldCandidates:
         assert result.gold["excluded"] == gold_file()["excluded"]
         assert any("'Puma / Unicorn' is not excluded" in note for note in result.notes)
 
+    @pytest.mark.parametrize(
+        ("titles", "excluded"),
+        [(["Puma", "Puma worker"], False), (["Puma server", "Puma worker"], True)],
+    )
+    def test_split_it_is_excluded_unless_a_part_keeps_its_title(self, titles, excluded):
+        # #2139: a part keeping the title is the candidate, added as the reviewer added it
+        proposal = candidates_proposal()
+        candidate = next(o for o in proposal["operations"] if o["seq"] == 2)
+        decisions = [decide(proposal, 2, "rejected", reason_code="split")]
+        for seq, title in enumerate(titles, start=10):
+            proposal["operations"].append(
+                {
+                    **candidate,
+                    "id": f"op-{seq}",
+                    "seq": seq,
+                    "ref": f"part-{seq}",
+                    "added_by_reviewer": True,
+                    "split_from": candidate["id"],
+                    "fields": {**candidate["fields"], "title": title},
+                }
+            )
+            decisions.append(decide(proposal, seq, "applied"))
+
+        result = rewrite(gold_file(), proposal, decisions)
+
+        assert ("Puma" in {e["label"] for e in result["excluded"]}) is excluded
+        assert [i["title"] for i in result["individuals"][1:]] == titles
+
     def test_accepted_as_a_gold_individual_no_longer_in_the_file_is_noted(self):
         proposal = candidates_proposal()
         decision = decide(proposal, 1, "applied", result_entity_id="ent-gitaly")

@@ -430,12 +430,14 @@ class TestVerdicts:
         assert rewrite(gold, proposal, [decision], CLASS_REF) == gold
 
 
-def split(proposal, seq, titles, part_fields=None):
+def split(proposal, seq, titles, part_fields=None, carry=None):
     """
     Split the element at `seq` into parts with these titles, as the review does:
-    it is rejected with reason_code split and each part is added and applied;
-    its relationships are carried to the parts with no decision of their own.
-    Returns the decisions.
+    it is rejected with reason_code split and each part is added and applied.
+    Each relationship naming it is rejected with reason_code split and no
+    decision, and carried to the parts `carry` gives it (relationship seq ->
+    part indexes; every part by default) as pending copies. Returns the
+    decisions.
     """
     element = next(o for o in proposal["operations"] if o["seq"] == seq)
     named = f"${element['ref']}"
@@ -449,31 +451,70 @@ def split(proposal, seq, titles, part_fields=None):
         )
     ]
     last = max(o["seq"] for o in proposal["operations"])
+    parts = []
     for title in titles:
         last += 1
-        proposal["operations"].append(
-            {
-                "id": f"op-{last}",
-                "seq": last,
-                "op": "create",
-                "kind": "individual",
-                "status": "applied",
-                "added_by_reviewer": True,
-                "split_from": element["id"],
-                "ref": f"{element['ref']}_part{last}",
-                "fields": {
-                    "title": title,
-                    "class_ids": element["fields"]["class_ids"],
-                    **(part_fields or {}),
-                },
-                "evidence": element["evidence"],
-            }
-        )
+        part = {
+            "id": f"op-{last}",
+            "seq": last,
+            "op": "create",
+            "kind": "individual",
+            "status": "applied",
+            "added_by_reviewer": True,
+            "split_from": element["id"],
+            "ref": f"{element['ref']}_part{last}",
+            "fields": {
+                "title": title,
+                "class_ids": element["fields"]["class_ids"],
+                **(part_fields or {}),
+            },
+            "evidence": element["evidence"],
+        }
+        proposal["operations"].append(part)
+        parts.append(part)
         decisions.append({**decide(proposal, last, "applied"), "added": True})
-    for relationship in proposal["operations"]:
-        if relationship["kind"] == "relationship" and named in relationship["fields"].values():
-            relationship.update(status="rejected", reason_code="split")
+    relationships = [
+        o
+        for o in proposal["operations"]
+        if o["kind"] == "relationship"
+        and o["status"] == "pending"
+        and named in o["fields"].values()
+    ]
+    for relationship in relationships:
+        relationship.update(status="rejected", reason_code="split")
+        for index in (carry or {}).get(relationship["seq"], range(len(parts))):
+            last += 1
+            fields = {
+                name: f"${parts[index]['ref']}" if value == named else value
+                for name, value in relationship["fields"].items()
+            }
+            proposal["operations"].append(
+                {
+                    **relationship,
+                    "id": f"op-{last}",
+                    "seq": last,
+                    "status": "pending",
+                    "reason_code": None,
+                    "split_from": relationship["id"],
+                    "fields": fields,
+                }
+            )
     return decisions
+
+
+def copy_seq(proposal, seq, part_title):
+    """The seq of the copy of relationship `seq` carried to the part with this title."""
+    part = next(
+        o
+        for o in proposal["operations"]
+        if o.get("split_from") and o["fields"].get("title") == part_title
+    )
+    original = next(o for o in proposal["operations"] if o["seq"] == seq)
+    return next(
+        o["seq"]
+        for o in proposal["operations"]
+        if o.get("split_from") == original["id"] and f"${part['ref']}" in o["fields"].values()
+    )
 
 
 class TestSplitPartKeepsTheTitle:
@@ -542,6 +583,77 @@ class TestSplitPartKeepsTheTitle:
             "label": "Edit Check",
             "reason": "split into Desktop Edit Check; Paste Check",
         }
+
+    def test_a_relationship_takes_the_verdict_on_its_copy_to_the_part(self):
+        gold = gold_file()
+        proposal = proposal_of(gold)
+        decisions = split(proposal, 1, ["Edit Check", "Paste Check"])
+        realizes, uses = (
+            o["seq"]
+            for o in proposal["operations"]
+            if o["kind"] == "relationship" and o["status"] == "rejected"
+        )
+        decisions += [
+            decide(proposal, copy_seq(proposal, realizes, "Edit Check"), "rejected"),
+            decide(proposal, copy_seq(proposal, uses, "Edit Check"), "applied"),
+        ]
+
+        result = rewrite(gold, proposal, decisions, CLASS_REF)
+
+        assert [(r["source"], r["predicate"], r["target"]) for r in result["relationships"]] == [
+            ("editors", "uses", "edit-check")
+        ]
+        assert result["relationships"][0]["checked"] == CHECKED
+
+    def test_a_relationship_carried_only_to_another_part_is_removed(self):
+        gold = gold_file()
+        proposal = proposal_of(gold)
+        uses = next(
+            o["seq"]
+            for o in proposal["operations"]
+            if o["kind"] == "relationship" and o["fields"].get("source_id") == "$editors"
+        )
+        decisions = split(proposal, 1, ["Edit Check", "Paste Check"], carry={uses: [1]})
+
+        written = rewrite_gold(gold, proposal, decisions, CLASS_REF)
+
+        assert [r["source"] for r in written.gold["relationships"]] == ["reference-check"]
+        assert any("carried only to other parts" in n for n in written.notes)
+
+    def test_a_part_taking_an_alias_is_added_and_the_alias_dropped(self):
+        gold = gold_file()
+        gold["individuals"][0]["aliases"].append("Check on edit")
+        proposal = proposal_of(gold)
+
+        written = rewrite_gold(
+            gold, proposal, split(proposal, 1, ["Check on edit", "Edit Check"]), CLASS_REF
+        )
+
+        items = by_key(written.gold)
+        # The title is kept over an alias, whatever the order of the parts.
+        assert items["edit-check"]["title"] == "Edit Check"
+        assert items["edit-check"]["aliases"] == ["Edit check"]
+        assert written.gold["individuals"][-1]["title"] == "Check on edit"
+        assert any("Check on edit" in n for n in written.notes)
+
+    def test_a_part_split_again_keeps_the_title_through_it(self):
+        gold = gold_file()
+        proposal = proposal_of(gold)
+        decisions = split(proposal, 1, ["Edit and Paste Check", "Undo Check"])
+        both = next(
+            o["seq"]
+            for o in proposal["operations"]
+            if o["fields"].get("title") == "Edit and Paste Check"
+        )
+        decisions = [d for d in decisions if d["seq"] != both]
+        decisions += split(proposal, both, ["Edit Check", "Paste Check"])
+
+        result = rewrite(gold, proposal, decisions, CLASS_REF)
+
+        assert by_key(result)["edit-check"]["checked"] == CHECKED
+        assert result["excluded"] == gold["excluded"]
+        assert [i["title"] for i in result["individuals"][3:]] == ["Undo Check", "Paste Check"]
+        assert len(result["relationships"]) == 2
 
     def test_written_again_it_changes_nothing_more(self):
         gold = gold_file()
