@@ -23,7 +23,7 @@ concurrency:
 
 env:
   GUIDE_DIR: documentation/field-guide
-  HEIMDALL_VERSION: 0.19.1
+  HEIMDALL_VERSION: 0.24.1
 
 jobs:
   deploy:

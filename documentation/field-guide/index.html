@@ -589,14 +589,14 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
 
   <div class="box">
     <div class="box-item"><span class="eyebrow">The app</span><p><a href="#schema">Schema</a>, <a href="#data">Data</a>, <a href="#proposals">Proposals</a>, <a href="#claims">Claims</a>, <a href="#proposals">Advocates</a>, <a href="#sources">Sources</a>, <a href="#pipelines">Pipelines</a> and the <a href="#explore">Graph view</a>, at <code class="inline">localhost:3100</code>.</p></div>
-    <div class="box-item"><span class="eyebrow">The MCP server</span><p><a href="#agents">39 tools and 3 kinds of resource</a> at <code class="inline">:8000/mcp</code>, for Claude Code and client projects.</p></div>
+    <div class="box-item"><span class="eyebrow">The MCP server</span><p><a href="#agents">36 tools and 3 kinds of resource</a> at <code class="inline">:8000/mcp</code>, for Claude Code and client projects.</p></div>
     <div class="box-item"><span class="eyebrow">The chat assistant</span><p><a href="#explore">⌘J anywhere</a>. The same tools as MCP, inside the app.</p></div>
     <div class="box-item"><span class="eyebrow">The source</span><p><a href="https://github.com/tinkermonkey/context-studio" target="_blank" rel="noopener">tinkermonkey/context-studio</a>: FastAPI and SQLite back end, React front end built on <a href="https://github.com/tinkermonkey/heimdall" target="_blank" rel="noopener">Heimdall</a>.</p></div>
   </div>
 
   <div class="grid-4">
     <div class="stat" style="--bar: var(--d-amber)"><span class="label">Review queue</span><span class="num">1</span><span class="note">Every change from every source goes through it</span></div>
-    <div class="stat" style="--bar: var(--d-indigo)"><span class="label">MCP tools</span><span class="num">39</span><span class="note">Read, propose, extract, run, triage, advise</span></div>
+    <div class="stat" style="--bar: var(--d-indigo)"><span class="label">MCP tools</span><span class="num">36</span><span class="note">Read, propose, extract, run, triage, advise</span></div>
     <div class="stat" style="--bar: var(--d-violet)"><span class="label">Pipeline types</span><span class="num">10</span><span class="note">Extraction, refinement, reflection, triage, advocates, litmus tests</span></div>
     <div class="stat" style="--bar: var(--d-emerald)"><span class="label">Proposal sources</span><span class="num">5</span><span class="note">Pipeline, MCP, chat, bundle import, user</span></div>
   </div>
@@ -1567,14 +1567,14 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
   <p class="small muted">The <a href="https://github.com/tinkermonkey/context-studio#connect-an-agent" target="_blank" rel="noopener">README's MCP section</a> covers setup. The token is generated on first start and saved as <code class="inline">mcp.auth_token</code> in <code class="inline">config.json</code>. Configuration › Integrations shows it and the full command. To rotate it, clear the value and restart. The MCP server only starts when the API listens on loopback.</p>
 
   <section class="section">
-    <div class="section-head"><div class="eyebrow">Tool catalog</div><h2>39 tools, 3 kinds of resource</h2><p>Results end with links to the matching page in the app. Unknown arguments are refused with the list of valid ones.</p></div>
+    <div class="section-head"><div class="eyebrow">Tool catalog</div><h2>36 tools, 3 kinds of resource</h2><p>Results end with links to the matching page in the app. Unknown arguments are refused with the list of valid ones.</p></div>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Group</th><th>Tools</th><th>For</th></tr></thead>
         <tbody>
           <tr><td>Read</td><td><code>list_taxonomies</code> <code>list_datasets</code> <code>search_entities</code> <code>get_entity</code> <code>list_children</code> <code>list_relationships</code> <code>list_relationship_types</code> <code>list_predicates</code> <code>get_neighbors</code> <code>find_path</code></td><td>Grounding: look things up instead of guessing</td></tr>
           <tr><td>Mappings and litmus tests</td><td><code>list_mappings</code> <code>get_mapping</code> <code>check_mapping</code> <code>list_litmus_tests</code> <code>get_litmus_test</code></td><td>How one taxonomy reads as another; what separates near neighbours</td></tr>
-          <tr><td>Propose</td><td><code>propose_changes</code> <code>amend_proposal</code> <code>withdraw_proposal</code> <code>get_proposal</code> <code>list_proposals</code></td><td>Suggest changes, revise or withdraw your own, follow their review</td></tr>
+          <tr><td>Propose</td><td><code>propose_changes</code> <code>amend_proposal</code> <code>withdraw_proposal</code> <code>get_proposal</code> <code>list_proposals</code> <code>flag_schema_change</code></td><td>Suggest changes, revise or withdraw your own, follow their review; record that a decided operation needs a schema change</td></tr>
           <tr><td>Advocates</td><td><code>list_advocates</code> <code>ask_advocates</code> <code>get_opinions</code></td><td>Ask a taxonomy's panel about a proposal; read the advice</td></tr>
           <tr><td>Sources</td><td><code>add_source</code> <code>list_sources</code> <code>get_source</code> <code>extract_source</code></td><td>Grow a dataset from documents</td></tr>
           <tr><td>Runs</td><td><code>run_refinement</code> <code>get_run</code></td><td>Start refinement pipelines in the background</td></tr>
