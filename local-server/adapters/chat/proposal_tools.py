@@ -1400,7 +1400,7 @@ class MarkProposalLandedTool(_ProposalTool):
 
 
 class FlagSchemaChangeTool(_ProposalTool):
-    """A reviewer records that the schema needs to change for a decided operation (#2131)."""
+    """An agent records that the schema needs to change for a decided operation (#2131)."""
 
     name = "flag_schema_change"
     description = (
@@ -1409,8 +1409,9 @@ class FlagSchemaChangeTool(_ProposalTool):
         " predicates or attributes it names, the change it suggests, and how the"
         " element would be typed once it lands (intended_class, a class by name that"
         " may not exist yet). The decision stands: the element stays decided under"
-        " today's schema. The finding becomes a reviewer claim on the taxonomy (see"
-        " list_claims), linked from the decision, and write-gold carries it into gold."
+        " today's schema. The finding becomes your claim on the taxonomy (note_source"
+        " agent, note_agent the agent you name; see list_claims), linked from the"
+        " decision, and write-gold carries it into gold."
         " Flagging the same operation again replaces it. A mistaken flag is closed by"
         " judging its claim 'not a defect', which is kept as the outcome."
     )
@@ -1429,6 +1430,13 @@ class FlagSchemaChangeTool(_ProposalTool):
             "intended_class": {
                 "type": "string",
                 "description": "How the element would be typed once the change lands",
+            },
+            "agent": {
+                "type": "string",
+                "description": (
+                    "Who you are (your client's name, e.g. Claude Code): the claim's"
+                    " note_agent. Defaults to the connection (mcp)"
+                ),
             },
         },
         "required": ["id", "seq", "text"],
@@ -1462,7 +1470,12 @@ class FlagSchemaChangeTool(_ProposalTool):
         if operation is None:
             raise ToolArgumentError(f"proposal {proposal_id} has no operation with seq {seq}")
         try:
-            decision = self._service.flag_schema_change(proposal_id, operation.id, change)
+            decision = self._service.flag_schema_change(
+                proposal_id,
+                operation.id,
+                change,
+                flagged_by=optional_str(args, "agent") or self._source.value,
+            )
         except ChangeProposalStateError as exc:
             return error_outcome(str(exc), "Schema change not recorded")
         except ValueError as exc:

@@ -1048,7 +1048,8 @@ async def flag_schema_change(
     """
     Flag that the schema needs to change on an operation already decided (#2131).
 
-    Records a reviewer claim on the taxonomy (key decision:<decision id>#schema)
+    Records a reviewer claim (a person flags it here; agents use the MCP tool)
+    on the taxonomy (key decision:<decision id>#schema)
     and links it from the decision's annotations (schema_change), with the
     intended typing. The decision stands: the element stays applied or
     rejected under today's schema. Flagging again replaces the claim's text and

@@ -225,3 +225,47 @@ class TestReSplit:
         )
 
         assert len(schema_claims(claims, graph)) == 1
+
+
+class TestWhoseClaim:
+    """The claim's note source follows who flagged it: a person or an agent."""
+
+    def test_an_agent_decision_makes_an_agent_claim_naming_it(
+        self, service, graph, proposals, claims
+    ):
+        proposal, op = propose_study(service, graph)
+
+        service.apply(
+            proposal.id,
+            [op.id],
+            decided_by="mcp",
+            annotations={op.id: {SCHEMA_CHANGE: CHANGE}},
+        )
+
+        [claim] = schema_claims(claims, graph)
+        assert claim.note_source is NoteSource.AGENT
+        assert claim.note_agent == "mcp"
+
+    def test_an_agent_flag_on_a_persons_decision_is_the_agents_claim(
+        self, service, graph, proposals, claims
+    ):
+        proposal, op = propose_study(service, graph)
+        service.apply(proposal.id, [op.id])
+
+        service.flag_schema_change(
+            proposal.id, op.id, SchemaChange.from_json(CHANGE), flagged_by="Claude Code"
+        )
+
+        [claim] = schema_claims(claims, graph)
+        assert claim.note_source is NoteSource.AGENT
+        assert claim.note_agent == "Claude Code"
+
+    def test_a_persons_flag_is_a_reviewer_claim(self, service, graph, proposals, claims):
+        proposal, op = propose_study(service, graph)
+        service.reject(proposal.id, [op.id], "no fit", decided_by="mcp")
+
+        service.flag_schema_change(proposal.id, op.id, SchemaChange.from_json(CHANGE))
+
+        [claim] = schema_claims(claims, graph)
+        assert claim.note_source is NoteSource.REVIEWER
+        assert claim.note_agent is None

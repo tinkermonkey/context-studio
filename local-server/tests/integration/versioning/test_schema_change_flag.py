@@ -220,6 +220,23 @@ class TestTool:
         [claim] = schema_claims(claim_service, house)
         assert claim.unresolved_refs == ["Equipment"]
         assert json.loads(outcome.content)["schema_change"]["claim_id"] == claim.id
+        assert claim.note_source is NoteSource.AGENT
+        assert claim.note_agent == "mcp"
+
+    def test_the_tool_names_the_agent_it_is_given(self, parts, house):
+        _, service, claim_service = parts
+        proposal = propose(service, house)
+        service.apply(proposal.id, [proposal.operations[0].id])
+        tool = FlagSchemaChangeTool(service, ProposalSource.MCP)
+
+        outcome = tool._run_safely(
+            {"id": proposal.id, "seq": 1, "text": "Kits are equipment", "agent": "Claude Code"}
+        )
+
+        assert not outcome.is_error, outcome.content
+        [claim] = schema_claims(claim_service, house)
+        assert claim.note_source is NoteSource.AGENT
+        assert claim.note_agent == "Claude Code"
 
     def test_an_undecided_operation_is_an_error_outcome(self, parts, house):
         proposal = propose(parts[1], house)

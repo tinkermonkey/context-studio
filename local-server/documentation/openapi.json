@@ -8253,7 +8253,7 @@
           "proposals"
         ],
         "summary": "Flag Schema Change",
-        "description": "Flag that the schema needs to change on an operation already decided (#2131).\n\nRecords a reviewer claim on the taxonomy (key decision:<decision id>#schema)\nand links it from the decision's annotations (schema_change), with the\nintended typing. The decision stands: the element stays applied or\nrejected under today's schema. Flagging again replaces the claim's text and\nthe link. A mistaken flag is closed by judging its claim \"not a defect\".\nTo flag while deciding, give schema_change in the apply or reject\nannotations instead.",
+        "description": "Flag that the schema needs to change on an operation already decided (#2131).\n\nRecords a reviewer claim (a person flags it here; agents use the MCP tool)\non the taxonomy (key decision:<decision id>#schema)\nand links it from the decision's annotations (schema_change), with the\nintended typing. The decision stands: the element stays applied or\nrejected under today's schema. Flagging again replaces the claim's text and\nthe link. A mistaken flag is closed by judging its claim \"not a defect\".\nTo flag while deciding, give schema_change in the apply or reject\nannotations instead.",
         "operationId": "flag_schema_change_api_proposals__proposal_id__operations__operation_id__schema_change_post",
         "parameters": [
           {

@@ -3243,7 +3243,11 @@ class ProposalService:
     # ------------------------------------------------------ schema changes (#2131)
 
     def flag_schema_change(
-        self, proposal_id: str, operation_id: str, change: SchemaChange
+        self,
+        proposal_id: str,
+        operation_id: str,
+        change: SchemaChange,
+        flagged_by: str = DECIDED_BY_USER,
     ) -> ProposalDecision:
         """
         Record that the schema needs to change for an operation already decided
@@ -3251,6 +3255,8 @@ class ProposalService:
         annotations. The decision itself stands (the element stays decided
         under today's schema). Flagging again replaces the claim's text and the
         link; a mistaken flag is closed by judging its claim "not a defect".
+        flagged_by is who flags it: "user" (a person) makes a reviewer claim,
+        anything else an agent's claim naming that agent.
 
         Returns:
             The decision, with its annotations as they now are
@@ -3274,7 +3280,7 @@ class ProposalService:
                     f"seq {operation.seq} of change proposal {proposal.id} is not decided;"
                     " apply or reject it first (it is still decided under today's schema)"
                 )
-            return self._record_schema_change(proposal, operation, standing[-1], change)
+            return self._record_schema_change(proposal, operation, standing[-1], change, flagged_by)
 
     def _schema_changes_of(
         self,
@@ -3324,7 +3330,10 @@ class ProposalService:
         decisions: Sequence[ProposalDecision],
         changes: Mapping[str, SchemaChange],
     ) -> None:
-        """Record the schema changes given for the operations these decisions decided."""
+        """
+        Record the schema changes given for the operations these decisions
+        decided, each flagged by whoever made its decision.
+        """
         if not changes:
             return
         operations = {o.id: o for o in proposal.operations}
@@ -3332,7 +3341,11 @@ class ProposalService:
             change = changes.get(decision.operation_id)
             if change is not None:
                 self._record_schema_change(
-                    proposal, operations[decision.operation_id], decision, change
+                    proposal,
+                    operations[decision.operation_id],
+                    decision,
+                    change,
+                    decision.decided_by,
                 )
 
     def _record_schema_change(
@@ -3341,12 +3354,14 @@ class ProposalService:
         operation: ProposedOperation,
         decision: ProposalDecision,
         change: SchemaChange,
+        flagged_by: str,
     ) -> ProposalDecision:
         """
-        The reviewer claim that the schema needs to change, keyed
-        decision:<id>#schema with the decision's note (its reason, as a split
-        of the reason records it, so neither overwrites the other's), and the
-        decision's link to it, written together.
+        The claim that the schema needs to change, keyed decision:<id>#schema
+        with the decision's note (its reason, as a split of the reason records
+        it, so neither overwrites the other's), and the decision's link to it,
+        written together. Its note source follows who flagged it: a person's
+        flag is a reviewer claim, an agent's is an agent claim naming the agent.
         """
         if self._claim_service is None:
             raise ChangeProposalStateError(
@@ -3360,12 +3375,14 @@ class ProposalService:
         if operation.kind in (K.SCHEME, K.CLASS, K.PROPERTY, K.ATTRIBUTE) and operation.target_id:
             subject = operation.target_id
         key = schema_change_key(decision.id)
+        by_person = flagged_by == DECIDED_BY_USER
         claim = Claim(
             taxonomy_id=taxonomy_id,
             key=key,
             text=change.text,
             note_ref=decision_note_ref(decision.id),
-            note_source=NoteSource.REVIEWER,
+            note_source=NoteSource.REVIEWER if by_person else NoteSource.AGENT,
+            note_agent=None if by_person else flagged_by,
             # The note is the decision's reason, as a split of it records it.
             note_text=decision.reason,
             subject_id=subject,
@@ -3381,7 +3398,8 @@ class ProposalService:
             }
             self._proposals.set_decision_annotations(decision.id, annotations)
         _logger.info(
-            "Schema change flagged on proposal %s operation %s (decision %s): claim %s",
+            "Schema change flagged by %s on proposal %s operation %s (decision %s): claim %s",
+            flagged_by,
             proposal.id,
             operation.id,
             decision.id,
