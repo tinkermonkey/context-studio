@@ -524,9 +524,10 @@ export function suggestParts(title: string): string[] {
 /**
  * The relationships a split carries over to the parts: those that name the
  * element by its "$ref" and await a decision, or will once the split reopens a
- * decided element (#2137): applied ones reopen with it, and ones an earlier
- * split carried over reopen as that split is undone. The server carries
- * exactly these; ones a reviewer rejected stay rejected.
+ * decided element (#2137): applied ones reopen with it, and, for an element
+ * split before, the ones that split carried over reopen as it is undone (one
+ * its other end's split carried stays as it is). The server carries exactly
+ * these; ones a reviewer rejected stay rejected.
  */
 export function carriedBySplit(
   element: ProposedOperation,
@@ -534,11 +535,19 @@ export function carriedBySplit(
 ): ProposedOperation[] {
   if (!element.ref) return [];
   const named = `$${element.ref}`;
+  const parts = new Set(
+    operations.filter((o) => o.split_from === element.id && o.ref).map((o) => `$${o.ref}`),
+  );
+  const names = (o: ProposedOperation, refs: Set<string>) =>
+    refs.has(String(o.fields?.source_id)) || refs.has(String(o.fields?.target_id));
+  const carriedHere = new Set(
+    operations.filter((o) => o.split_from && names(o, parts)).map((o) => o.split_from),
+  );
   return operations.filter(
     (o) =>
       isRelationship(o) &&
       o.op === "create" &&
-      (isAwaiting(o) || o.status === "applied" || isSplit(o)) &&
-      (o.fields?.source_id === named || o.fields?.target_id === named),
+      (isAwaiting(o) || o.status === "applied" || (isSplit(o) && carriedHere.has(o.id))) &&
+      names(o, new Set([named])),
   );
 }

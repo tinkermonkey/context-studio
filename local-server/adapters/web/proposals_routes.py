@@ -753,13 +753,14 @@ async def split_individual(
     of it is undone; then it is split. A refusal changes nothing.
 
     Each part becomes an individual create with the next seq, the part's title
-    and the element's classes and evidence, marked added_by_reviewer and
-    split_from the element, and is applied at once, as an added element is.
-    The element is rejected with reason_code split, its decision carrying
-    review_ms. Each undecided relationship create naming the element by $ref
-    (after the reopen, for a decided element) is carried over to the parts carry gives it (every part by default) as pending
-    copies split_from it, and is itself rejected with reason_code split, with
-    no decision. Reopening the element undoes the split.
+    and the element's classes (as accepted, for a decided element) and
+    evidence, marked added_by_reviewer and split_from the element, and is
+    applied at once, as an added element is. The element is rejected with
+    reason_code split, its decision carrying review_ms. Each undecided
+    relationship create naming the element by $ref (after the reopen, for a
+    decided element) is carried over to the parts carry gives it (every part
+    by default) as pending copies split_from it, and is itself rejected with
+    reason_code split, with no decision. Reopening the element undoes the split.
     """
 
     def run() -> ChangeProposalResponse:

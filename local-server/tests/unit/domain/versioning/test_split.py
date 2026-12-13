@@ -435,6 +435,32 @@ class TestSplitDecided:
         assert split_decision.reason_code is RejectionReason.SPLIT
         assert split_decision.review_ms == 900
 
+    def test_the_parts_keep_a_class_corrected_in_the_accept(self, service, graph, source):
+        proposal = extracted(service, graph, source)
+        op = by_seq(proposal)[1]
+        service.apply(proposal.id, [op.id], edits={op.id: {"class_ids": [graph["kitchen"]]}})
+
+        after = by_seq(split(service, proposal))
+
+        assert [after[s].fields["class_ids"] for s in (5, 6)] == [[graph["kitchen"]]] * 2
+
+    def test_undoing_a_split_leaves_what_the_other_end_s_split_carried(
+        self, service, graph, source
+    ):
+        proposal = extracted(service, graph, source)
+        ops = by_seq(proposal)
+        # The Study and Pantry's split carries the Hall-near-it relationship (seq 4).
+        split(service, proposal)
+        hall = ops[2].id
+        service.split(proposal.id, hall, ["East Hall", "West Hall"])
+
+        after = by_seq(service.reopen(proposal.id, [hall]))
+
+        assert after[4].status is OperationStatus.REJECTED
+        assert after[4].reason_code is RejectionReason.SPLIT
+        # Its copies, which name the Study and Pantry's parts, stand.
+        assert all(after[s].status is OperationStatus.PENDING for s in (7, 8))
+
     def test_its_applied_relationships_reopen_and_are_carried(
         self, service, graph, source, proposals
     ):

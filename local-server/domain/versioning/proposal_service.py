@@ -3042,10 +3042,11 @@ class ProposalService:
         kept, the operations depending on it reopened, an earlier split of it
         undone), under the same lock and in the same transaction as the split,
         so a refusal changes nothing (#2137). Each part becomes an individual
-        create with the next seq, the part's title, the operation's classes and
-        its evidence (the source quote), marked added_by_reviewer and
-        split_from the operation, and is applied at once, as an added element
-        is. The operation is rejected with reason_code split (its decision
+        create with the next seq, the part's title, the operation's classes
+        (for an accepted one, the classes it was accepted with, a correction
+        included) and its evidence (the source quote), marked
+        added_by_reviewer and split_from the operation, and is applied at
+        once, as an added element is. The operation is rejected with reason_code split (its decision
         carries review_ms), its note naming the parts.
 
         Each pending or failed relationship create of the proposal that names
@@ -3102,6 +3103,10 @@ class ProposalService:
                     {original.id: review_ms} if review_ms is not None else None,
                     "split",
                 )
+                # The parts take the classes it was accepted with, a correction
+                # included, which the reopen clears.
+                accepted = {**original.fields, **(original.applied_fields or {})}
+                class_ids = list(accepted["class_ids"])
                 made = []
 
                 def split_reopened() -> None:
@@ -3113,6 +3118,7 @@ class ProposalService:
                             carry,
                             decided_by,
                             review_ms,
+                            class_ids,
                         )
                     )
 
@@ -3127,11 +3133,13 @@ class ProposalService:
         carry: Mapping[str, Sequence[int]] | None,
         decided_by: str,
         review_ms: int | None,
+        class_ids: Sequence[str] | None = None,
     ) -> list[str]:
         """
         `split` of an undecided operation, under the lock, up to applying the
         parts: records the parts, the carried relationships and the original's
-        rejection. Returns the parts' operation ids, to apply.
+        rejection. The parts take `class_ids`, or the operation's proposed
+        classes when it isn't given. Returns the parts' operation ids, to apply.
         """
         [original] = self._chosen(proposal, [operation_id], "split")
         _check_splits(original)
@@ -3161,7 +3169,9 @@ class ProposalService:
                     ref=ref,
                     fields={
                         "title": title,
-                        "class_ids": list(original.fields["class_ids"]),
+                        "class_ids": list(
+                            original.fields["class_ids"] if class_ids is None else class_ids
+                        ),
                     },
                     evidence=[dict(e) for e in original.evidence],
                 )
@@ -7299,16 +7309,31 @@ def _split_carry(
 def _carried_by_split(
     proposal: ChangeProposal, original: ProposedOperation
 ) -> list[ProposedOperation]:
-    """The relationship creates a split of `original` rejected, carrying them to its parts."""
+    """
+    The relationship creates a split of `original` rejected, carrying them to
+    its parts: each has a copy naming one of those parts. A relationship that
+    names `original` but that the split of its other end carried is not one.
+    """
     if not original.ref:
         return []
     named = f"{_REF_PREFIX}{original.ref}"
+    parts = {
+        f"{_REF_PREFIX}{o.ref}"
+        for o in proposal.operations
+        if o.split_from == original.id and o.ref
+    }
+    carried = {
+        o.split_from
+        for o in proposal.operations
+        if o.split_from and any(o.fields.get(end) in parts for end in _ENDS)
+    }
     return [
         o
         for o in proposal.operations
         if o.kind is K.RELATIONSHIP
         and o.op is OperationType.CREATE
         and o.reason_code is RejectionReason.SPLIT
+        and o.id in carried
         and any(o.fields.get(end) == named for end in _ENDS)
     ]
 
