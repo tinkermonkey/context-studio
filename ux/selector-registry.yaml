@@ -2095,6 +2095,9 @@ selectors:
   - selector: grounding-empty
     component: src/components/pipeline/review/GroundingReview.tsx
     description: Empty state message when no grounding candidates are available
+  - selector: grounding-failed-sources
+    component: src/components/pipeline/review/GroundingReview.tsx
+    description: Alert strip naming each reference source that was down during a grounding run, with its reason (#1877)
   - selector: grounding-review
     component: src/components/pipeline/review/GroundingReview.tsx
     description: Root container for grounding review component with per-node candidate lists

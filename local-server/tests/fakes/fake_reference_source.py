@@ -6,17 +6,24 @@ from domain.extraction.ports import ReferenceRelation, ReferenceResult
 class FakeReferenceSource:
     """Fake reference source that returns deterministic results for testing."""
 
-    def __init__(self, name: str = "fake-source", should_fail: bool = False) -> None:
+    def __init__(
+        self,
+        name: str = "fake-source",
+        should_fail: bool = False,
+        failure: Exception | None = None,
+    ) -> None:
         """
         Initialize the fake reference source.
 
         Args:
             name: Name of the reference source
-            should_fail: If True, raise RuntimeError on search() and get_relations() calls
+            should_fail: If True, raise on search() and get_relations() calls
+            failure: What to raise when should_fail is set (default: RuntimeError)
         """
 
         self._name = name
         self.should_fail = should_fail
+        self._failure = failure or RuntimeError("Reference source error")
         self.call_count = 0
         self.last_search_term: str | None = None
 
@@ -44,10 +51,10 @@ class FakeReferenceSource:
             List of matching ReferenceResult objects
 
         Raises:
-            RuntimeError: If should_fail is True
+            Exception: The configured failure, if should_fail is True
         """
         if self.should_fail:
-            raise RuntimeError("Reference source error")
+            raise self._failure
 
         self.call_count += 1
         self.last_search_term = term
@@ -81,10 +88,10 @@ class FakeReferenceSource:
             List of ReferenceRelation objects (empty for fake)
 
         Raises:
-            RuntimeError: If should_fail is True
+            Exception: The configured failure, if should_fail is True
         """
         if self.should_fail:
-            raise RuntimeError("Reference source error")
+            raise self._failure
 
         return []
 
