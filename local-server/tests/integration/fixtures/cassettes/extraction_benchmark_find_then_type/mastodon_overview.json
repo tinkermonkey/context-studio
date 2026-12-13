@@ -1,0 +1,240 @@
+{
+  "9742daeaf4348be90918bca8829e6dde59dc74730d22b720b1ef20d1ec29a9e7": {
+    "content": "{\"mentions\": [\n{\"name\": \"Mastodon\", \"kind\": \"thing\", \"quote\": \"Mastodon is a Ruby on Rails application with a React.js front-end.\"},\n{\"name\": \"Ruby on Rails\", \"kind\": \"thing\", \"quote\": \"Mastodon is a Ruby on Rails application with a React.js front-end.\"},\n{\"name\": \"React.js\", \"kind\": \"thing\", \"quote\": \"Mastodon is a Ruby on Rails application with a React.js front-end.\"},\n{\"name\": \"MVC Architecture\", \"kind\": \"thing\", \"quote\": \"It follows standard practices of those frameworks (MVC Architecture, REST APIs, etc)\"},\n{\"name\": \"REST APIs\", \"kind\": \"thing\", \"quote\": \"It follows standard practices of those frameworks (MVC Architecture, REST APIs, etc)\"},\n{\"name\": \"Ruby\", \"kind\": \"thing\", \"quote\": \"You need Ruby, Node.js, PostgreSQL and Redis\"},\n{\"name\": \"Node.js\", \"kind\": \"thing\", \"quote\": \"You need Ruby, Node.js, PostgreSQL and Redis\"},\n{\"name\": \"PostgreSQL\", \"kind\": \"thing\", \"quote\": \"You need Ruby, Node.js, PostgreSQL and Redis\"},\n{\"name\": \"Redis\", \"kind\": \"thing\", \"quote\": \"You need Ruby, Node.js, PostgreSQL and Redis\"},\n{\"name\": \"Setting up a dev environment page\", \"kind\": \"thing\", \"quote\": \"See the Setting up a dev environment page for further instructions on how to configure your environment for development.\"},\n{\"name\": \"Environment\", \"kind\": \"thing\", \"quote\": \"An \u201cenvironment\u201d is a set of configuration values intended for a specific use case.\"},\n{\"name\": \"development environment\", \"kind\": \"thing\", \"quote\": \"`development` -- for changing and maintaining the application locally\"},\n{\"name\": \"test environment\", \"kind\": \"thing\", \"quote\": \"`test` -- for running the automated test suite\"},\n{\"name\": \"staging environment\", \"kind\": \"thing\", \"quote\": \"`staging` -- for previewing features to end-users\"},\n{\"name\": \"production environment\", \"kind\": \"thing\", \"quote\": \"`production` -- for real world deployment and usage\"},\n{\"name\": \"RAILS_ENV\", \"kind\": \"thing\", \"quote\": \"The default value of `RAILS_ENV` is `development`\"},\n{\"name\": \".env file\", \"kind\": \"thing\", \"quote\": \"you do not need an `.env` file unless you need to customize something\"},\n{\"name\": \"Vite\", \"kind\": \"thing\", \"quote\": \"Vite runs continuously and re-compiles JS and CSS assets when you change any of the front-end files\"},\n{\"name\": \"Rails server process\", \"kind\": \"thing\", \"quote\": \"you don\u2019t need to restart the Rails server process to see changes\"},\n{\"name\": \"Admin account\", \"kind\": \"thing\", \"quote\": \"An admin account with the e-mail `admin@localhost:3000` and password `mastodonadmin` is created automatically during `db:seed`\"},\n{\"name\": \"db:seed\", \"kind\": \"thing\", \"quote\": \"is created automatically during `db:seed`\"},\n{\"name\": \"Top-level Docker configuration\", \"kind\": \"thing\", \"quote\": \"the top-level Docker configuration distributed with Mastodon is optimized for the production environment\"},\n{\"name\": \".devcontainer Docker configuration\", \"kind\": \"thing\", \"quote\": \"The Docker configuration nested in `.devcontainer/` on the other hand, are meant specifically for development and not production use.\"},\n{\"name\": \"Installing dependencies on system is best for development\", \"kind\": \"statement\", \"quote\": \"The best way of working with Mastodon in a development environment is installing all the dependencies on your system.\"},\n{\"name\": \"Mastodon follows standard framework practices\", \"kind\": \"statement\", \"quote\": \"It follows standard practices of those frameworks (MVC Architecture, REST APIs, etc)\"},\n{\"name\": \"Default RAILS_ENV is development\", \"kind\": \"statement\", \"quote\": \"The default value of `RAILS_ENV` is `development`, so you don\u2019t need to set anything extra to run Mastodon in development mode.\"},\n{\"name\": \"Configuration has correct development defaults\", \"kind\": \"statement\", \"quote\": \"all of Mastodon\u2019s configuration has correct defaults for the development environment\"},\n{\"name\": \"Ruby code reloads on change in development\", \"kind\": \"statement\", \"quote\": \"Ruby code reloads itself when you change it, which means you don\u2019t need to restart the Rails server process to see changes\"},\n{\"name\": \"Development shows stack traces in browser\", \"kind\": \"statement\", \"quote\": \"All errors you encounter show stack traces in the browser, rather than being hidden behind a generic error page\"},\n{\"name\": \"Caching is disabled by default in development\", \"kind\": \"statement\", \"quote\": \"Caching is disabled by default\"},\n{\"name\": \"Top-level Docker configuration is a bad fit for development\", \"kind\": \"statement\", \"quote\": \"the top-level Docker configuration distributed with Mastodon is optimized for the production environment, and so is an extremely bad fit for development.\"},\n{\"name\": \".devcontainer configuration is meant for development only\", \"kind\": \"statement\", \"quote\": \"are meant specifically for development and not production use.\"}\n]}",
+    "tokens_in": 1552,
+    "tokens_out": 2090,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "095d915f01c332936a361becae249ca553edeeb32011cfe64319837f7d28b214": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
+    "tokens_in": 19942,
+    "tokens_out": 238,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "fc87075f6ee4a59e3489321134fd6135c2938d7d303ce78bfe0e536b91dd7fcb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19974,
+    "tokens_out": 80,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "ca6030281237a6fda5c764cb399dd27f7c2315df1f441cb3e00ee965202b7604": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19972,
+    "tokens_out": 86,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "3add5270c6d0214907f81431a8bd00d77b7637d58dd56aa821b4f6648d778487": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.8}",
+    "tokens_in": 20029,
+    "tokens_out": 108,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "ece3d0bbfe46718caffc46969b97d22240a280be7adb3da6e97a64f8c8ce4f8d": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.8}",
+    "tokens_in": 20029,
+    "tokens_out": 109,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "5d3a567218e07e4bf9c93b138d9c1cd034e92aa33b1851dff39698f12f46ac9b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20099,
+    "tokens_out": 60,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "37be10a3b858c40a13f4d344b519409c29d93612ac3e7dcc67432b89cec0459a": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.8}",
+    "tokens_in": 20028,
+    "tokens_out": 137,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "14b3a40c7cd1a861202fb3a5e713dd37fdc714f0caaea5e5749a353567e0fb73": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.72}",
+    "tokens_in": 20032,
+    "tokens_out": 197,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "9423c7aea2d693cde1ea911f6c4cdaf44d85e094a4df9746f969d6901a27729f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20120,
+    "tokens_out": 113,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "f7f96a7898ea96282ac694687d6c4968494a1b927853021338b08925b9375c73": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.45}",
+    "tokens_in": 19945,
+    "tokens_out": 416,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "6064d26d93e6784c74516abac81fc833d944f2e1f9cee403d394128f58125b89": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.4}",
+    "tokens_in": 19940,
+    "tokens_out": 495,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "e78de172ef0234693459fd96bbdb64ce5c5a9a91b62b8ca06a940d2b7252777e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20150,
+    "tokens_out": 187,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "31f2e35e183dbbda489bde593d3cd152d135c385bc8cecb9ff2ce53f43dad52f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20160,
+    "tokens_out": 202,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "a66bac35eb8de2613538a74c6d57a94edde45eeb31a9850e984e4638f0360907": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20237,
+    "tokens_out": 137,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "312fd086c71de1d528be17d5e293e0dfde3f89b869d3646ff609d5a551ddf639": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20177,
+    "tokens_out": 194,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "b81b25eef6987a56bb623ad593862401276fe95e90fefc129a7719089d9203d9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20191,
+    "tokens_out": 190,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "dd6e22628b7540b027a912ae8431aa7bd560170c601dcf148e8b3020d3c72e29": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19990,
+    "tokens_out": 63,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "f1b0e847a8bd863a5644062c53014071ea248ed4df3bbe957e1fbac93a08972a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20196,
+    "tokens_out": 274,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "36fef271166cc1598e106db6f496c3ce033bed67210c43574b85af358e794e1b": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
+    "tokens_in": 20074,
+    "tokens_out": 174,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "7b2a2d1626d19c5edec73ced930dc352be4e9c6a5bb0e902c843d1e9a821cebf": {
+    "content": "{\"class\": \"security.actor\", \"confidence\": 0.5}",
+    "tokens_in": 20044,
+    "tokens_out": 159,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "75fb3b7477b5f95979e67727e2743160fa95abc8eb5c893842e859df1534dea4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20124,
+    "tokens_out": 174,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "66a455fa1f7ac42fa04f272a1edc2ee65159166019f5315d26173b72d1eeaeed": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
+    "tokens_in": 19992,
+    "tokens_out": 225,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "f853b236e1a93fef2c92bf2bb025cdba70b1a1090e06210d431e721fd2e4a02f": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
+    "tokens_in": 19954,
+    "tokens_out": 124,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "7719433d4c893511638e5ef5636e9ff537c0f77a338c5692274e3ea9a11e6233": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20241,
+    "tokens_out": 128,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "74f8b164c949c3ef302349b58f68647e40043a57bba6f9e91c73f0a6b74cd09e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20266,
+    "tokens_out": 155,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "60735ede718d9eda468c97c0a937e6e1816da4bd44dddacbd97aa65389bdb05a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19980,
+    "tokens_out": 247,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "a16434b0b513e03cfd2868b31af19bf845cf3157d721c977fa894a61aaf2a9ad": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20162,
+    "tokens_out": 142,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "2b42fcc9e91a7158b8b21803441fa44b0c7c8ce55d03e3ddbb80d9fcdc27b519": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20124,
+    "tokens_out": 138,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "9684091fca6c8a2361c0c6c6e428e18b8b324f3dda0629c967b4cb7a0b200b5c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20029,
+    "tokens_out": 391,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "0f9c6bfadbc160eb9195d213e649560c14a213e37e104726da0cecad5fa0cdc5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20024,
+    "tokens_out": 230,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "45ec50f3e1c1582edf0d19256521caf745496e6cf703cbe717095960e1709ea1": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.45}",
+    "tokens_in": 19917,
+    "tokens_out": 215,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "30dcbc6a97681052392236e9dba73552bbd03ea072d16ec7aa4b2ce7773f3b97": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.45}",
+    "tokens_in": 20014,
+    "tokens_out": 316,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "9806d8b4826bd908361ceb506b0268fa4b05423a36868fc61d21aa5018f67496": {
+    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"Ruby on Rails\",\"label\":\"Ruby on Rails\"},\"predicate\":{\"property_definition_id\":\"depends-on\",\"label\":\"depends-on\"},\"object\":{\"kind\":\"individual\",\"id\":\"Ruby\",\"label\":\"Ruby\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":405,\"text_offset_end\":524,\"raw\":\"You need Ruby, Node.js, PostgreSQL and Redis, which is a pretty standard set of dependencies for Rails applications.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Ruby on Rails\",\"label\":\"Ruby on Rails\"},\"predicate\":{\"property_definition_id\":\"depends-on\",\"label\":\"depends-on\"},\"object\":{\"kind\":\"individual\",\"id\":\"Node.js\",\"label\":\"Node.js\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":405,\"text_offset_end\":524,\"raw\":\"You need Ruby, Node.js, PostgreSQL and Redis, which is a pretty standard set of dependencies for Rails applications.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Ruby on Rails\",\"label\":\"Ruby on Rails\"},\"predicate\":{\"property_definition_id\":\"depends-on\",\"label\":\"depends-on\"},\"object\":{\"kind\":\"individual\",\"id\":\"PostgreSQL\",\"label\":\"PostgreSQL\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":405,\"text_offset_end\":524,\"raw\":\"You need Ruby, Node.js, PostgreSQL and Redis, which is a pretty standard set of dependencies for Rails applications.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Ruby on Rails\",\"label\":\"Ruby on Rails\"},\"predicate\":{\"property_definition_id\":\"depends-on\",\"label\":\"depends-on\"},\"object\":{\"kind\":\"individual\",\"id\":\"Redis\",\"label\":\"Redis\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":405,\"text_offset_end\":524,\"raw\":\"You need Ruby, Node.js, PostgreSQL and Redis, which is a pretty standard set of dependencies for Rails applications.\"}}]}",
+    "tokens_in": 2263,
+    "tokens_out": 2736,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  }
+}
