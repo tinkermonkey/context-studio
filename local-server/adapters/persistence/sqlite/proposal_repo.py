@@ -371,6 +371,14 @@ class SQLiteChangeProposalRepository:
             row.comparison = dict(comparison)
             session.commit()
 
+    def set_decision_annotations(self, decision_id: str, annotations: Optional[dict]) -> None:
+        with self._session_factory() as session:
+            row = session.get(ProposalDecisionRecord, str(decision_id))
+            if row is None:
+                raise ValueError(f"No decision {decision_id}")
+            row.annotations = dict(annotations) if annotations else None
+            session.commit()
+
     def supersede_decisions(self, proposal_id: str, superseded_at: datetime, by: str) -> int:
         with self._session_factory() as session:
             count = (
@@ -581,6 +589,8 @@ def _filtered_decisions(session: Session, filters: DecisionFilter):
     ):
         if value is not None:
             query = query.filter(column == value)
+    if filters.operation_ids is not None:
+        query = query.filter(model.operation_id.in_(list(filters.operation_ids)))
     if filters.decided_from is not None:
         query = query.filter(model.decided_at >= _stored(filters.decided_from))
     if filters.decided_to is not None:

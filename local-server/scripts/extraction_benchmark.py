@@ -64,6 +64,7 @@ from tests.integration.pipelines._harness.benchmark import (
     Passage,
     Predicted,
     PredictedRelationship,
+    SCHEMA_CHANGE_KEY,
     SchemaSnapshot,
     benchmark_documents,
     load_gold,
@@ -594,6 +595,29 @@ def _classes(
     return classes
 
 
+def _schema_change(decision: dict[str, Any]) -> dict[str, str] | None:
+    """
+    A decision's finding that the schema needs to change (#2131), as gold keeps
+    it: what needs to change, its claim and the intended class. None when the
+    review found none.
+    """
+    link = (decision.get("annotations") or {}).get(SCHEMA_CHANGE_KEY)
+    if not isinstance(link, dict) or not link.get("text"):
+        return None
+    return {k: str(link[k]) for k in ("text", "claim_key", "intended_class") if link.get(k)}
+
+
+def _mark_schema_change(item: dict[str, Any], decision: dict[str, Any]) -> None:
+    """
+    Record a decision's schema change on a gold item. One an earlier review
+    wrote stays: a finding is withdrawn by judging its claim, not by a review
+    that doesn't repeat it.
+    """
+    change = _schema_change(decision)
+    if change:
+        item[SCHEMA_CHANGE_KEY] = change
+
+
 def _apply_verdict(
     item: dict[str, Any],
     operation: dict[str, Any],
@@ -627,6 +651,7 @@ def _apply_verdict(
     _extend(item, "acceptable_classes", defensible, {item["class"]})
     if annotations.get("tier"):
         item["tier"] = annotations["tier"]
+    _mark_schema_change(item, decision)
     item["checked"] = _checked(decision, proposal_id)
 
 
@@ -681,6 +706,7 @@ def _added_individual(
         for e in operation.get("evidence", ())
         if isinstance(e.get("start"), int) and isinstance(e.get("end"), int)
     ]
+    _mark_schema_change(item, decision)
     item["checked"] = _checked(decision, proposal_id)
     return item
 
@@ -719,7 +745,9 @@ def rewrite_gold(
     edit replaces the title, the old one becoming an alias; a tier annotation
     sets the tier, also defensible classes join acceptable_classes. Rejected
     ones move to `excluded` with the note (else the reason code's label), with
-    every relationship touching them. Ones the reviewer added become new
+    every relationship touching them. A decision that found the schema needs
+    to change (#2131) writes `schema_change` ({text, claim_key, intended_class})
+    on the individual, relationship or excluded entry it decided. Ones the reviewer added become new
     individuals (tier from the annotation, else "supporting"). Relationships:
     applied are marked checked (and take a tier annotation), rejected removed;
     applied with an edited type or ends replace the gold relationship with the
@@ -795,9 +823,9 @@ def rewrite_gold(
                     elif title not in excluded_labels:
                         origins[title] = _origin(operation)
                         excluded_labels.add(title)
-                        result.setdefault("excluded", []).append(
-                            {"label": title, "reason": _excluded_reason(operation, decision)}
-                        )
+                        entry = {"label": title, "reason": _excluded_reason(operation, decision)}
+                        _mark_schema_change(entry, decision)
+                        result.setdefault("excluded", []).append(entry)
                 elif status == "applied" and operation.get("result_entity_id") in (
                     candidate.get("alternatives") or {}
                 ):
@@ -834,9 +862,12 @@ def rewrite_gold(
                 removed.add(item["key"])
                 if item["title"] not in excluded_labels:
                     excluded_labels.add(item["title"])
-                    result.setdefault("excluded", []).append(
-                        {"label": item["title"], "reason": _excluded_reason(operation, decision)}
-                    )
+                    entry = {
+                        "label": item["title"],
+                        "reason": _excluded_reason(operation, decision),
+                    }
+                    _mark_schema_change(entry, decision)
+                    result.setdefault("excluded", []).append(entry)
             elif status == "applied":
                 _apply_verdict(
                     item, operation, decision, class_ref, class_attributes, proposal_id, notes
@@ -849,6 +880,11 @@ def rewrite_gold(
             origins[" ".join(triple)] = f"seq {operation['seq']} ({' '.join(triple)})"
             if status == "rejected":
                 removed_relationships.add(triple)
+                if _schema_change(decision):
+                    notes.append(
+                        f"seq {operation['seq']} ({' '.join(triple)}) was rejected with a schema"
+                        " change; the relationship is removed and its claim keeps the finding"
+                    )
             elif status == "applied" and operation.get("applied_fields"):
                 edited.append((rel, operation, decision))
             elif status == "applied":
@@ -899,6 +935,7 @@ def rewrite_gold(
             tier = (decision.get("annotations") or {}).get("tier")
             if tier:
                 rel["tier"] = tier
+            _mark_schema_change(rel, decision)
             rel["checked"] = _checked(decision, proposal_id)
         relationships.append(rel)
     result["relationships"] = relationships
@@ -1445,6 +1482,15 @@ def report_markdown(result: BenchmarkScore, details: dict[str, Any]) -> str:
         f"({c['typed']} with an acceptable type) "
         f"from {c['predicted']} predictions; {c['spurious']} match nothing, "
         f"{c['excluded_hits']} are known distractors, {c['duplicates']} repeat one already found.",
+        *(
+            [
+                f"{c['schema_dependent']} gold individuals need a schema change: "
+                f"{c['schema_dependent_found']} found, {c['schema_dependent_typed']} with an "
+                "acceptable type under today's schema."
+            ]
+            if c.get("schema_dependent")
+            else []
+        ),
         "",
         "| measure | value |",
         "|---|---|",
@@ -1460,6 +1506,7 @@ def report_markdown(result: BenchmarkScore, details: dict[str, Any]) -> str:
         "## Missed (core first)",
         *(
             f"- {item['title']} [{item['class']}] ({item['tier']})"
+            + (" (needs a schema change)" if item.get("schema_dependent") else "")
             for item in sorted(result.missed, key=lambda i: i["tier"])
         ),
         "",
@@ -1467,6 +1514,7 @@ def report_markdown(result: BenchmarkScore, details: dict[str, Any]) -> str:
         *(
             f"- {item['title']}: gold {item['gold']}, "
             f"predicted {', '.join(item['predicted']) or 'none'}"
+            + (" (needs a schema change)" if item.get("schema_dependent") else "")
             for item in result.mistyped
         ),
         "",
@@ -1487,6 +1535,12 @@ def print_summary(result: BenchmarkScore) -> None:
         f"precision {m['precision']:.3f}, type accuracy {m['type_accuracy']:.3f}, "
         f"typed F1 {m['typed_f1']:.3f}, relationship recall {m['relationship_recall']:.3f}"
     )
+    c = result.counts
+    if c.get("schema_dependent"):
+        print(
+            f"  {c['schema_dependent']} gold individuals need a schema change: "
+            f"{c['schema_dependent_found']} found, {c['schema_dependent_typed']} typed"
+        )
 
 
 def cmd_score(args: argparse.Namespace) -> int:

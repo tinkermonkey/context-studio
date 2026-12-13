@@ -838,3 +838,20 @@ ux.subview.litmus-operation:
     created_at: 2026-12-05T01:45:29.344Z
     updated_at: 2026-12-05T01:45:29.344Z
     version: 1
+ux.subview.schema-change-form:
+  id: 6d1ca416-496a-441a-b481-9907e12f52dd
+  path: ux.subview.schema-change-form
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Schema Change Form
+  description: 'SchemaChangeFlag.tsx (components/proposals/review/): what needs to change (required), the intended typing (a class name, which may not exist yet), the classes, predicates or attributes it names (comma separated ids or identifiers) and the change it suggests. The decided record shows a flagged decision''s finding with its intended class and a link to its claim on the Claims page, where a mistaken flag is closed by judging it "not a defect".'
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/SchemaChangeFlag.tsx
+        symbol: SchemaChangeFlag
+  metadata:
+    created_at: 2026-12-13T15:22:15.066Z
+    updated_at: 2026-12-13T15:22:15.066Z
+    version: 1

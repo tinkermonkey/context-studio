@@ -83,6 +83,14 @@ from domain.ontology.value_objects import (
     validate_predicate_identifier,
 )
 from domain.versioning.approval_policy import auto_apply_ids
+from domain.versioning.claim_refs import EntityRefResolver
+from domain.versioning.claims import (
+    Claim,
+    ClaimService,
+    NoteSource,
+    decision_note_ref,
+    schema_change_key,
+)
 from domain.versioning.exceptions import (
     ChangeProposalNotFoundError,
     ChangeProposalStateError,
@@ -94,9 +102,11 @@ from domain.versioning.gold import (
     ANNOTATION_TIERS,
     DECIDED_BY_POLICY,
     DECIDED_BY_USER,
+    SCHEMA_CHANGE,
     DecisionFilter,
     DecisionKind,
     ProposalDecision,
+    SchemaChange,
     by_operation,
     decision_of,
     proposed_snapshot,
@@ -969,6 +979,8 @@ class ProposalService:
         self._mappings = mapping_service
         self._litmus = litmus_service
         self._claims = claims
+        # Records a reviewer's schema-change claim (#2131)
+        self._claim_service = ClaimService(claims, ontology_repo) if claims is not None else None
         self._duplicates = duplicates
         self._changes = changes
         # One lock per proposal: a desktop app runs one process, so two requests
@@ -2825,6 +2837,8 @@ class ProposalService:
         flagged = self._duplicates_before_apply(proposal, chosen, edits, alternatives)
         times = _checked_review_ms(chosen, review_ms, "applied")
         notes = self._checked_annotations(chosen, annotations, proposal.taxonomy_id, "applied")
+        schema_changes = self._schema_changes_of(proposal.id, chosen, notes)
+        recorded: list[ProposalDecision] = []
         force = set(force_stale)
         refs = {o.ref: o for o in proposal.operations if o.ref}
 
@@ -2901,8 +2915,10 @@ class ProposalService:
                         self._sources.add(sources)
                 else:
                     self._proposals.save_operations(proposal.id, [operation], decisions)
+                recorded += decisions
         finally:
             set_batch_run_context(previous_run)
+        self._record_schema_changes(proposal, recorded, schema_changes)
 
         proposal.settle_status()
         self._proposals.set_status(proposal.id, proposal.status)
@@ -3165,8 +3181,9 @@ class ProposalService:
         action: str,
     ) -> dict[str, dict[str, Any]]:
         """
-        Review annotations for operations in this call: {tier?, also_defensible?},
-        a tier of ANNOTATION_TIERS and classes of the taxonomy. Empty ones are dropped.
+        Review annotations for operations in this call: {tier?, also_defensible?,
+        schema_change?}, a tier of ANNOTATION_TIERS, classes of the taxonomy and
+        a SchemaChange (#2131). Empty ones are dropped.
 
         Raises:
             ValueError: Naming the first misplaced or invalid one
@@ -3183,8 +3200,8 @@ class ProposalService:
             unknown = sorted(set(annotation) - ANNOTATION_KEYS)
             if unknown:
                 raise ValueError(
-                    f"The annotation for {operation_id} takes only tier and also_defensible,"
-                    f" not {unknown}"
+                    f"The annotation for {operation_id} takes only tier, also_defensible and"
+                    f" schema_change, not {unknown}"
                 )
             kept: dict[str, Any] = {}
             tier = annotation.get("tier")
@@ -3214,9 +3231,181 @@ class ProposalService:
                     )
                 if defensible:
                     kept["also_defensible"] = list(dict.fromkeys(defensible))
+            if annotation.get(SCHEMA_CHANGE) is not None:
+                try:
+                    kept[SCHEMA_CHANGE] = SchemaChange.from_json(annotation[SCHEMA_CHANGE])
+                except ValueError as exc:
+                    raise ValueError(f"The annotation for {operation_id}: {exc}") from None
             if kept:
                 checked[operation_id] = kept
         return checked
+
+    # ------------------------------------------------------ schema changes (#2131)
+
+    def flag_schema_change(
+        self,
+        proposal_id: str,
+        operation_id: str,
+        change: SchemaChange,
+        flagged_by: str = DECIDED_BY_USER,
+    ) -> ProposalDecision:
+        """
+        Record that the schema needs to change for an operation already decided
+        (#2131): a reviewer claim on the taxonomy, linked from the decision's
+        annotations. The decision itself stands (the element stays decided
+        under today's schema). Flagging again replaces the claim's text and the
+        link; a mistaken flag is closed by judging its claim "not a defect".
+        flagged_by is who flags it: "user" (a person) makes a reviewer claim,
+        anything else an agent's claim naming that agent.
+
+        Returns:
+            The decision, with its annotations as they now are
+
+        Raises:
+            ChangeProposalNotFoundError: If the proposal does not exist
+            ValueError: If the operation is not in the proposal
+            ChangeProposalStateError: If the operation has no standing decision
+                (decide it first), or this service can't record claims
+        """
+        with self._lock(proposal_id):
+            proposal = self._get(proposal_id)
+            operation = next((o for o in proposal.operations if o.id == operation_id), None)
+            if operation is None:
+                raise ValueError(f"Change proposal {proposal.id} has no operation {operation_id}")
+            standing = self._proposals.list_decisions(
+                DecisionFilter(proposal_id=proposal.id, operation_ids=(operation_id,))
+            )
+            if not standing:
+                raise ChangeProposalStateError(
+                    f"seq {operation.seq} of change proposal {proposal.id} is not decided;"
+                    " apply or reject it first (it is still decided under today's schema)"
+                )
+            return self._record_schema_change(proposal, operation, standing[-1], change, flagged_by)
+
+    def _schema_changes_of(
+        self,
+        proposal_id: str,
+        chosen: list[ProposedOperation],
+        notes: dict[str, dict[str, Any]],
+    ) -> dict[str, SchemaChange]:
+        """
+        Take the schema changes given with this call's annotations out of them
+        (they are recorded once the decisions are, see _record_schema_changes),
+        and carry the flag of an operation decided again after a reopen: its
+        superseded decision's schema_change link goes on the new decision, so
+        the claim it names stays linked. A schema change given now wins.
+        """
+        given = {
+            op_id: note.pop(SCHEMA_CHANGE)
+            for op_id, note in list(notes.items())
+            if SCHEMA_CHANGE in note
+        }
+        if given and self._claim_service is None:
+            raise ChangeProposalStateError(
+                "This service can't record claims, so it can't record a schema change"
+            )
+        for op_id in [i for i, note in notes.items() if not note]:
+            del notes[op_id]
+        undecided = {o.id for o in chosen} - set(given)
+        if undecided:
+            carried: dict[str, dict[str, Any]] = {}
+            # Oldest first, so the latest flag of each operation wins.
+            for decision in self._proposals.list_decisions(
+                DecisionFilter(
+                    proposal_id=proposal_id,
+                    operation_ids=tuple(sorted(undecided)),
+                    include_superseded=True,
+                )
+            ):
+                link = (decision.annotations or {}).get(SCHEMA_CHANGE)
+                if decision.superseded_at and link:
+                    carried[decision.operation_id] = dict(link)
+            for op_id, link in carried.items():
+                notes.setdefault(op_id, {})[SCHEMA_CHANGE] = link
+        return given
+
+    def _record_schema_changes(
+        self,
+        proposal: ChangeProposal,
+        decisions: Sequence[ProposalDecision],
+        changes: Mapping[str, SchemaChange],
+    ) -> None:
+        """
+        Record the schema changes given for the operations these decisions
+        decided, each flagged by whoever made its decision.
+        """
+        if not changes:
+            return
+        operations = {o.id: o for o in proposal.operations}
+        for decision in decisions:
+            change = changes.get(decision.operation_id)
+            if change is not None:
+                self._record_schema_change(
+                    proposal,
+                    operations[decision.operation_id],
+                    decision,
+                    change,
+                    decision.decided_by,
+                )
+
+    def _record_schema_change(
+        self,
+        proposal: ChangeProposal,
+        operation: ProposedOperation,
+        decision: ProposalDecision,
+        change: SchemaChange,
+        flagged_by: str,
+    ) -> ProposalDecision:
+        """
+        The claim that the schema needs to change, keyed decision:<id>#schema
+        with the decision's note (its reason, as a split of the reason records
+        it, so neither overwrites the other's), and the decision's link to it,
+        written together. Its note source follows who flagged it: a person's
+        flag is a reviewer claim, an agent's is an agent claim naming the agent.
+        """
+        if self._claim_service is None:
+            raise ChangeProposalStateError(
+                "This service can't record claims, so it can't record a schema change"
+            )
+        claims = self._claim_service
+        taxonomy_id = proposal.taxonomy_id
+        resolver = EntityRefResolver(self._repo, lambda ids: claims.in_taxonomy(taxonomy_id, ids))
+        resolved = [(ref, resolver.resolve(ref)) for ref in change.affected_ids]
+        subject = None
+        if operation.kind in (K.SCHEME, K.CLASS, K.PROPERTY, K.ATTRIBUTE) and operation.target_id:
+            subject = operation.target_id
+        key = schema_change_key(decision.id)
+        by_person = flagged_by == DECIDED_BY_USER
+        claim = Claim(
+            taxonomy_id=taxonomy_id,
+            key=key,
+            text=change.text,
+            note_ref=decision_note_ref(decision.id),
+            note_source=NoteSource.REVIEWER if by_person else NoteSource.AGENT,
+            note_agent=None if by_person else flagged_by,
+            # The note is the decision's reason, as a split of it records it.
+            note_text=decision.reason,
+            subject_id=subject,
+            affected_ids=[entity_id for _, entity_id in resolved if entity_id],
+            unresolved_refs=[ref for ref, entity_id in resolved if not entity_id],
+            proposed_change=change.proposed_change,
+        )
+        with self._atomic():
+            stored = claims.submit(taxonomy_id, [claim])[0]
+            annotations = {
+                **(decision.annotations or {}),
+                SCHEMA_CHANGE: change.link(stored.id, key),
+            }
+            self._proposals.set_decision_annotations(decision.id, annotations)
+        _logger.info(
+            "Schema change flagged by %s on proposal %s operation %s (decision %s): claim %s",
+            flagged_by,
+            proposal.id,
+            operation.id,
+            decision.id,
+            key,
+        )
+        return replace(decision, annotations=annotations)
 
     @staticmethod
     def _check_takes_additions(proposal: ChangeProposal) -> None:
@@ -4520,6 +4709,7 @@ class ProposalService:
         chosen = self._chosen(proposal, operation_ids, "reject")
         times = _checked_review_ms(chosen, review_ms, "rejected")
         notes = self._checked_annotations(chosen, annotations, proposal.taxonomy_id, "rejected")
+        schema_changes = self._schema_changes_of(proposal.id, chosen, notes)
         for operation in chosen:
             operation.status = OperationStatus.REJECTED
             operation.reason = note
@@ -4542,6 +4732,7 @@ class ProposalService:
                 for o in chosen
             ]
         self._proposals.save_operations(proposal.id, chosen, decisions)
+        self._record_schema_changes(proposal, decisions, schema_changes)
         proposal.settle_status()
         self._proposals.set_status(proposal.id, proposal.status)
         self._reversal_decided(proposal, decided_by or DECIDED_BY_USER)

@@ -37,6 +37,7 @@ from adapters.chat.litmus_tools import build_litmus_tools
 from adapters.chat.mapping_tools import build_mapping_tools
 from adapters.chat.proposal_tools import (
     AmendProposalTool,
+    FlagSchemaChangeTool,
     MarkProposalLandedTool,
     WithdrawProposalTool,
     build_proposal_tools,
@@ -1035,6 +1036,7 @@ async def lifespan(app: FastAPI):
                         *build_proposal_tools(proposal_service, ProposalSource.MCP, panel_summary),
                         MarkProposalLandedTool(proposal_service, ProposalSource.MCP),
                         AmendProposalTool(proposal_service, ProposalSource.MCP),
+                        FlagSchemaChangeTool(proposal_service, ProposalSource.MCP),
                         WithdrawProposalTool(proposal_service, ProposalSource.MCP),
                         *build_interchange_tools(
                             proposal_service, ontology_repo, ProposalSource.MCP, mapping_repo

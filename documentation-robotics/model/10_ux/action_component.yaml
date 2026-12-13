@@ -293,3 +293,30 @@ ux.actioncomponent.use-possible-duplicate:
     created_at: 2026-12-08T17:39:22.005Z
     updated_at: 2026-12-08T17:39:22.005Z
     version: 1
+ux.actioncomponent.schema-needs-to-change:
+  id: 56d1f107-c87a-4e12-ac9e-5976193795d7
+  path: ux.actioncomponent.schema-needs-to-change
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Schema Needs To Change
+  description: 'The "Schema needs to change" action (SchemaChangeFlag.tsx) in the decided record of the Review inspector, in review and gold mode, while the proposal isn''t reverted: opens the schema change form and calls flag-schema-change through useFlagSchemaChange. On a flagged decision it reads "Change the schema finding". The element is decided first, under today''s schema; schema_change on apply and reject is there for API and MCP clients.'
+  attributes:
+    type: button
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/SchemaChangeFlag.tsx
+        symbol: SchemaChangeFlag
+  accepted_gaps:
+    - direction: incoming
+      predicate: composes
+      other_spec_node_id: ux.view
+      reason: The action is placed in the Review inspector (ux.subview.review-inspector composes it), which the proposal detail view composes; composes takes one parent.
+      decided_by: agent
+      decided_at: 2026-12-13T15:23:41.660Z
+      changeset: changeset-1797175284212-ywm1n66d1
+  metadata:
+    created_at: 2026-12-13T15:22:15.064Z
+    updated_at: 2026-12-13T15:22:15.064Z
+    version: 1

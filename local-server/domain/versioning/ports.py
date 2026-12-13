@@ -253,6 +253,16 @@ class ChangeProposalRepository(Protocol):
         """
         ...
 
+    def set_decision_annotations(
+        self, decision_id: str, annotations: Optional[dict[str, Any]]
+    ) -> None:
+        """
+        Replace a decision's annotations: the one change a decision takes once
+        recorded, when a reviewer flags a schema change on a decided operation
+        (#2131). Raises ValueError if there is no such decision.
+        """
+        ...
+
     def list_decisions(
         self, filters: DecisionFilter, limit: Optional[int] = None, offset: int = 0
     ) -> list[ProposalDecision]:

@@ -22,7 +22,12 @@ from typing import Any, Optional
 
 from domain.advocacy.opinions import AdvocateOpinion, Stance
 from domain.pipelines.exceptions import PipelineInputError
-from domain.versioning.claims import NoteSource
+from domain.versioning.claims import (
+    DECISION_NOTE_PREFIX,
+    OPERATION_NOTE_PREFIX,
+    OPINION_NOTE_PREFIX,
+    NoteSource,
+)
 from domain.versioning.gold import ProposalDecision
 from domain.versioning.proposals import (
     ChangeProposal,
@@ -30,9 +35,6 @@ from domain.versioning.proposals import (
     OperationType,
 )
 
-OPERATION_NOTE_PREFIX = "op:"
-DECISION_NOTE_PREFIX = "decision:"
-OPINION_NOTE_PREFIX = "opinion:"
 # The stances that are a concern: an advocate who supports a change, or has no
 # view on it, has nothing to say that a claim could hold
 CONCERN_STANCES = (Stance.OPPOSE, Stance.CONCERN)

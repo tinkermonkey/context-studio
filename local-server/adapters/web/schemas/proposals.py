@@ -262,6 +262,35 @@ class InUseResolutionRequest(BaseModel):
     )
 
 
+class SchemaChangeRequest(BaseModel):
+    """
+    A reviewer's finding that the schema needs to change for an element (#2131).
+
+    The element is still decided under today's schema; this is recorded as a
+    reviewer claim on the taxonomy, linked from the decision.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    text: str = Field(
+        ..., min_length=1, description="What needs to change, in the reviewer's words"
+    )
+    affected_ids: list[str] = Field(
+        default_factory=list,
+        description="The classes, predicates or attributes it names, by id or identifier "
+        '("<class identifier>.<attribute identifier>" for an attribute); one that matches '
+        "nothing in the taxonomy is kept as unresolved",
+    )
+    proposed_change: Optional[str] = Field(
+        default=None, description="The change it suggests, if it suggests one"
+    )
+    intended_class: Optional[str] = Field(
+        default=None,
+        description="How the element would be typed once the change lands: a class by name, "
+        "which may not exist yet",
+    )
+
+
 class ReviewAnnotationRequest(BaseModel):
     """What a reviewer notes for gold beside a decision."""
 
@@ -272,6 +301,11 @@ class ReviewAnnotationRequest(BaseModel):
     )
     also_defensible: Optional[list[str]] = Field(
         default=None, description="Classes of the taxonomy that would also be right for it, by id"
+    )
+    schema_change: Optional[SchemaChangeRequest] = Field(
+        default=None,
+        description="The schema needs to change for it (#2131): recorded as a reviewer claim "
+        "linked from the decision; the element is still applied or rejected as decided",
     )
 
 
@@ -1474,8 +1508,9 @@ class GoldDecisionResponse(BaseModel):
     superseded_by: Optional[str] = None
     annotations: Optional[dict[str, Any]] = Field(
         default=None,
-        description="What the reviewer noted for gold: {tier?, also_defensible?: [class id]}; "
-        "null when nothing was noted",
+        description="What the reviewer noted for gold: {tier?, also_defensible?: [class id], "
+        "schema_change?: {claim_id, claim_key, text, intended_class?} (the reviewer claim that "
+        "the schema needs to change, #2131)}; null when nothing was noted",
     )
     comparison: Optional[dict[str, Any]] = Field(
         default=None,

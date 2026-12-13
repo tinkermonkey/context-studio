@@ -717,3 +717,20 @@ application.applicationfunction.attribute-value-filling:
     created_at: 2026-12-08T21:16:47.372Z
     updated_at: 2026-12-08T21:16:47.372Z
     version: 1
+application.applicationfunction.schema-change-flag:
+  id: 7a7836bf-1d9c-4428-8584-988b02012a73
+  path: application.applicationfunction.schema-change-flag
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Schema Change Flag
+  description: 'ProposalService.flag_schema_change (domain/versioning/proposal_service.py), also reached from apply and reject when an annotation carries schema_change: checks the operation has a standing decision (apply/reject record it first; 409), resolves affected ids or identifiers through EntityRefResolver to the taxonomy''s classes, predicates and attributes (others go to unresolved_refs), submits the claim through ClaimService.submit (key decision:<id>#schema, note_ref decision:<id>, note_source following who flagged it: reviewer when a person did (flagged_by, or at apply/reject the decision''s decided_by, is "user"), else agent with note_agent naming the agent, note_text the decision''s reason as a split of the reason records it, subject the operation''s target for a scheme, class, property or attribute), then writes annotations.schema_change = {claim_id, claim_key, text, intended_class?} on the decision through ChangeProposalRepository.set_decision_annotations, in one TransactionScope so neither is left without the other. Apply and reject refuse a schema_change before deciding anything when the service has no claim repository. Flagging again replaces the claim''s text by key and the link. Carried forward: an operation decided again after a reopen, with no new schema_change, gets its superseded decision''s link, so the claim stays linked. A mistaken flag is not un-flagged: its claim is judged "not a defect", which is kept as the outcome; agree-with-my-reason works on it once triaged, as on any decision-reason claim. A re-split of the decision''s reason keeps the claim (ClaimService.retire_note_claims keeps the #schema key). Logs one info line per flag (proposal, operation, decision, claim key).'
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.flag_schema_change
+  metadata:
+    created_at: 2026-12-13T15:22:15.063Z
+    updated_at: 2026-12-13T15:22:15.063Z
+    version: 1
