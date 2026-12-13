@@ -1,0 +1,18 @@
+id: changeset-1797189231534-24wtjco4y
+name: 1939-first-run-offers-demo-datasets
+description: |-
+  #1939: demo data ships from the repo, and the app's first run offers the demo datasets meant for users. Each demo dataset in the loader's registry carries an audience (`users` or `developers`); the API returns it; the Dashboard's empty state offers the `users` datasets to load in one click (owner, 2026-12-13: `software-architecture` is offered, `dr-spec` stays in the picker only).
+
+  **In scope:**
+  - `application.applicationcomponent.canon-demo-dataset-loader`: registry entries carry an audience
+  - `application.applicationservice.demo-dataset-loader` and `api.response.demo-dataset-descriptor-response`: descriptor carries `audience`
+  - `ux.view.dashboard-view`: empty state offers the user datasets; `ux.subview.demo-dataset-picker` labels developer datasets
+  - `motivation.requirement.first-run-offers-user-demo-datasets`, `product.feature.demo-dataset-loader`
+
+  **Done when:** a fresh workspace's Dashboard offers Software Architecture to load, the picker still lists every dataset with developer ones marked, and the demo state is reachable from `local-server/datafiles/` alone.
+created: 2026-12-13T19:13:51.569Z
+status: staged
+baseSnapshot: v2:sha256:6a21afb21947f9ca11ccbe0bd0948037576d275fe24a8fefb70fcc6efc88a2a8
+origin:
+  kind: plan
+purpose: plan

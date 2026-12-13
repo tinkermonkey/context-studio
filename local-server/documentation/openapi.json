@@ -16519,6 +16519,15 @@
             "type": "integer",
             "title": "Class Count",
             "description": "Number of classes the dataset will materialize"
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "users",
+              "developers"
+            ],
+            "title": "Audience",
+            "description": "Who the dataset is for: the app's first run offers the datasets for 'users'; 'developers' datasets are listed in the picker only"
           }
         },
         "type": "object",
@@ -16528,7 +16537,8 @@
           "description",
           "paper_count",
           "taxonomy_count",
-          "class_count"
+          "class_count",
+          "audience"
         ],
         "title": "DemoDatasetDescriptorResponse",
         "description": "Metadata describing a demo dataset users can load into a fresh workspace."
