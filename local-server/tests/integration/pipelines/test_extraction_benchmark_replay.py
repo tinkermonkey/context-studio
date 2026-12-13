@@ -527,7 +527,7 @@ def test_a_summary_says_what_was_run():
 
 # Split means of the committed recordings that the accept gate reads (dev
 # typed F1 and found F1, holdout typed F1): what experiments/README.md and the
-# ledger's 2026-11-14 baseline_reset entry state.
+# ledger's latest baseline_reset entry (2026-12-13) state.
 # Since 2026-12-13 they are over the ten documents of #1968, every gold file
 # checked by a person: dev is eight documents, holdout microservices and
 # activitypub. Before, over edit_check, gitlab_architecture (dev) and

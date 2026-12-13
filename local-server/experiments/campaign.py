@@ -439,8 +439,9 @@ def new_page(request: dict[str, Any], name: str, model: str, base_commit: str) -
             [
                 f"- Implementation `{implementation}`, configuration `{configuration}`, model"
                 f" {model}.",
-                "- Documents: the extraction benchmark, `edit_check` and `gitlab_architecture`"
-                " (dev), `wikimedia_enterprise` (holdout).",
+                "- Documents: the extraction benchmark's dev and holdout documents"
+                " (`DEV_DOCUMENTS` and `HOLDOUT_DOCUMENTS` in"
+                " `tests/integration/pipelines/_harness/benchmark.py`).",
                 "- Takes: one recording per candidate, against the incumbent's committed recording"
                 " on `main`: a single take each.",
                 f"- Budget: {budget_line}. Actual cost: the summary under Results.",

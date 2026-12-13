@@ -368,8 +368,9 @@ another's. What a change could move (`RECORDED_TARGETS`, `TRIPLE_CORPUS_TARGET`)
 script too, checked by its mechanics test against what the Python scripts pin, so an incumbent
 measurement that leaves one out of its baseline stops the iteration.
 
-1. **Evaluate** — runs Loop B for the target and reads the incumbent's benchmark measures (dev:
-   `edit_check`, `gitlab_architecture`; holdout: `wikimedia_enterprise`), its failure counts, and
+1. **Evaluate** — runs Loop B for the target and reads the incumbent's benchmark measures (dev and
+   holdout documents as `_harness/benchmark.py` lists them: since #1968 eight and two, the holdout
+   `microservices` and `activitypub`), its failure counts, and
    the triple corpus's guard measure from the benchmark report's `guard` object. It also takes the
    baseline of everything else a change could move: every other recorded benchmark target
    (`benchmark_replay.py --all`) and the triple corpus's measure when it is not the target's guard
