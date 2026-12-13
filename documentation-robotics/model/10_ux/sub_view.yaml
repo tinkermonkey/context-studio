@@ -193,7 +193,7 @@ ux.subview.graph-node-inspector:
   type: subview
   layer_id: ux
   name: Graph Node Inspector
-  description: Inspector for the selected graph node.
+  description: "Inspector for the selected graph node: its metadata and relationships, a Focus neighborhood button, and an Open page link to the node's class or individual page."
   source_reference:
     provenance: extracted
     locations:

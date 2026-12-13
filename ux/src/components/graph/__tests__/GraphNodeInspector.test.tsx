@@ -97,4 +97,43 @@ describe("GraphNodeInspector", () => {
     expect(button).toHaveAttribute("aria-pressed", "true");
     expect(button).toHaveTextContent("Focused");
   });
+
+  it("links an individual to its page", () => {
+    renderInspector();
+    const link = screen.getByTestId("node-inspector-open-page-link");
+    expect(link).toHaveAttribute("href", "/app/data/individuals/checkout");
+    expect(link).toHaveAccessibleName("Open page");
+    expect(link).toHaveClass("btn", "btn--secondary", "btn--sm");
+  });
+
+  it("links a class to its page", () => {
+    renderInspector({ nodeId: "svc" });
+    expect(screen.getByTestId("node-inspector-open-page-link")).toHaveAttribute(
+      "href",
+      "/app/schema/classes/svc",
+    );
+  });
+
+  it("keeps the open-page link when the node is already focused", () => {
+    renderInspector({ isFocused: true });
+    expect(screen.getByTestId("node-inspector-open-page-link")).toBeInTheDocument();
+  });
+
+  it("offers no page link for a node type without a page", () => {
+    const base = createGraphView();
+    const propertyView = {
+      ...base,
+      nodes: base.nodes.map((n) =>
+        n.id === "checkout" ? { ...n, node_type: "property" as never } : n,
+      ),
+    };
+    renderInspector({ view: propertyView });
+    expect(screen.getByTestId("node-inspector-focus-button")).toBeInTheDocument();
+    expect(screen.queryByTestId("node-inspector-open-page-link")).not.toBeInTheDocument();
+  });
+
+  it("offers no page link without a selection", () => {
+    renderInspector({ nodeId: undefined });
+    expect(screen.queryByTestId("node-inspector-open-page-link")).not.toBeInTheDocument();
+  });
 });

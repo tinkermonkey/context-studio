@@ -393,6 +393,10 @@ import type { DropdownPlacement } from '@tinkermonkey/heimdall-ui'
 | `className` | `string` | `''` | Extra class on the root `<div>` |
 | `placement` | `DropdownPlacement` | `'bottom-start'` | Panel side and edge alignment |
 | `portal` | `boolean` | `true` | Render the panel in a portal on `document.body` (`position: fixed`); `false` renders it in place |
+| `searchable` | `boolean` | `false` | Search input at the top of the panel that filters `Checkbox` and `Radio` options by label (see Search below) |
+| `searchPlaceholder` | `string` | `'Search...'` | Placeholder of the search input |
+| `searchAriaLabel` | `string` | `'Search options'` | Accessible name of the search input |
+| `emptyMessage` | `string` | `'No options match.'` | Shown in the panel when no option matches |
 | `children` | `ReactNode` | required | `FilterDropdown.Trigger` and `FilterDropdown.Panel` |
 
 ### Usage
@@ -434,6 +438,30 @@ import type { DropdownPlacement } from '@tinkermonkey/heimdall-ui'
   </FilterDropdown.Panel>
 </FilterDropdown>
 ```
+
+### Search
+
+Set `searchable` on a list too long to scroll. The panel gets a search input at the top; typing filters the `Checkbox` and `Radio` options by label.
+
+```tsx
+<FilterDropdown searchable searchAriaLabel="Search layers" value={layers} onChange={setLayers}>
+  <FilterDropdown.Trigger label="Layers" summary={`${layers.length} selected`} />
+  <FilterDropdown.Panel>
+    <FilterDropdown.Section title="Model">
+      {layerNames.map((name) => (
+        <FilterDropdown.Checkbox key={name} value={name} label={name} />
+      ))}
+    </FilterDropdown.Section>
+  </FilterDropdown.Panel>
+</FilterDropdown>
+```
+
+- **Matching:** a case-insensitive substring of the label's text. A label that is an element uses the text inside it; one with no text falls back to `value`. `description` is not searched.
+- **Filtered-out options keep their selection.** They are hidden, not deselected, and `onChange` still reports them. The trigger `summary` is yours, so count from your own state, not from what shows.
+- **Sections** left with no matching option hide, title included. When nothing matches, the panel shows `emptyMessage`.
+- **Keyboard:** the input takes focus when the panel opens. ArrowDown or Tab moves into the matches; ArrowUp or Shift+Tab on the first match returns to the input. Home and End move the caret while the input has focus. Escape closes the panel and returns focus to the trigger.
+- **The query clears each time the panel closes.**
+- **Roles:** a searchable panel is a `dialog` named by the trigger's `label`, with the `listbox` (checkbox mode) or `radiogroup` (radio mode) inside it, since a text input can't sit inside a listbox. The trigger's `aria-haspopup` is `dialog`. Give the input a name that says what it searches with `searchAriaLabel`.
 
 ### Compound subcomponents
 

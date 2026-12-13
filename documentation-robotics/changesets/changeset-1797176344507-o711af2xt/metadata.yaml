@@ -1,0 +1,15 @@
+id: changeset-1797176344507-o711af2xt
+name: heimdall-ui-0-24-1
+description: |-
+  The UX moves from Heimdall 0.24.0 to 0.24.1, a patch release (adds an opt-in `FilterDropdown` search; nothing changes for callers that don't use it).
+
+  **In scope:** `ux.uxlibrary.heimdall-ui-library` (version attribute) and `technology.systemsoftware.heimdall-ui` (documentation text).
+
+  **Done when:** both say 0.24.1, matching `ux/package.json`.
+created: 2026-12-13T15:39:04.521Z
+modified: 2026-12-13T15:39:19.114Z
+status: committed
+baseSnapshot: v2:sha256:2e04fd746b18a54aceb1a2f1e58a886fdc461cdc1fbdbef1a2c4d552d6830288
+origin:
+  kind: plan
+purpose: plan
