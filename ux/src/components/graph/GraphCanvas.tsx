@@ -38,7 +38,10 @@ const KIND_BADGE: Record<GraphViewNode["node_type"], string> = {
 const CROSS_LAYER = "cross-layer";
 const WITHIN_LAYER = "within-layer";
 
-/** The layer-lanes layout colors links by category; these match the legend's line swatches. */
+/**
+ * The layer-lanes layout colors links by category. Cross-layer is the legend's amber;
+ * within-layer is a mid grey that stays readable over the lane backgrounds.
+ */
 const LINK_STYLES = {
   [CROSS_LAYER]: { color: "rgb(var(--accent-primary))", dash: "" },
   [WITHIN_LAYER]: { color: "rgb(var(--canvas-fg-3))", dash: "" },
@@ -57,13 +60,14 @@ export function truncateLabel(label: string | null | undefined): string | undefi
 /**
  * Layer-aware graph canvas. Nodes are colored by layer (concept scheme), carry
  * a C/I badge for class vs individual, and cross-layer edges are drawn "hot".
- * In layered mode every node is pinned into its layer's band; the other modes
- * hand placement to a Heimdall layout engine.
+ * Layered mode is Heimdall's layer-lanes layout: it draws the lanes, the links and
+ * their predicate labels itself. The other modes hand placement to a Heimdall
+ * layout engine.
  *
  * Heimdall re-runs its layout whenever `edges` or `renderNode` change, so both
- * stay independent of the selection. Edge labels stay out of the layout input
- * too (engines would spread nodes apart to fit every label); `renderEdge`
- * draws them for the edges in focus.
+ * stay independent of the selection. In the other modes edge labels stay out of
+ * the layout input too (engines would spread nodes apart to fit every label);
+ * `renderEdge` draws them for the edges in focus.
  */
 export const GraphCanvasComponent = ({
   nodes,
@@ -191,11 +195,15 @@ export const GraphCanvasComponent = ({
       missingLayerLabel: "No layer",
       linkCategoryBy: "category",
       categoryOrder: [CROSS_LAYER, WITHIN_LAYER],
-      layers: legendLayers.map(({ layer }) => ({
-        id: layer.id,
-        label: layer.title,
-        color: `rgb(var(--graph-layer-${(indexById.get(layer.id) ?? 0) % LAYER_PALETTE_SIZE}))`,
-      })),
+      layers: [
+        ...legendLayers.map(({ layer }) => ({
+          id: layer.id,
+          label: layer.title,
+          color: `rgb(var(--graph-layer-${(indexById.get(layer.id) ?? 0) % LAYER_PALETTE_SIZE}))`,
+        })),
+        // Nodes with no layer (focus mode can bring them in): a neutral lane, never a layer's color.
+        { id: "", label: "No layer", color: "rgb(var(--canvas-fg-3))" },
+      ],
     }),
     [legendLayers, indexById],
   );

@@ -28,4 +28,5 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
+    # Fails if any row has NULL: give those rows a value first (there is no default to fill with).
     _set_nullable(temperature=False, max_tokens=False)

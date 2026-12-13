@@ -104,6 +104,8 @@ describe("GraphCanvasComponent", () => {
     expect(props.layering?.layers).toEqual([
       { id: "layer-business", label: "Business Layer", color: "rgb(var(--graph-layer-1))" },
       { id: "layer-api", label: "API Layer", color: "rgb(var(--graph-layer-2))" },
+      // Heimdall drops a listed layer that no node uses; this one colors nodes with no layer.
+      { id: "", label: "No layer", color: "rgb(var(--canvas-fg-3))" },
     ]);
     expect(props.layeredGraphOptions?.selectedId).toBe("svc");
   });
