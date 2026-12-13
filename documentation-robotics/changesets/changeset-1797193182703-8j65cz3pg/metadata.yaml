@@ -1,0 +1,14 @@
+id: changeset-1797193182703-8j65cz3pg
+name: extract-7903505..2c9cd41
+description: "As-built record of #2153: proposal lineage rail, entity History section, useEntityChanges."
+created: 2026-12-13T20:19:42.726Z
+modified: 2026-12-13T20:24:18.305Z
+status: recorded
+baseSnapshot: v2:sha256:339caa3f9471f8e9a6b08015764bc973374350a597cb718756505384b14d47fa
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797192697147-puh2hc10u
+scope:
+  since: 7903505a7a794d3b22a2409978fb0a5301b3f9e2
+  codeCommit: 2c9cd414a40fa9b0fe21bb04b10d6dee1bf31f9f

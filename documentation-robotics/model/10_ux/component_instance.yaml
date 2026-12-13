@@ -89,3 +89,20 @@ ux.componentinstance.merge-change:
     created_at: 2026-12-08T19:15:27.536Z
     updated_at: 2026-12-08T19:15:27.536Z
     version: 1
+ux.componentinstance.proposal-lineage-rail:
+  id: 136ad7b6-9292-42ed-abdf-bacc30960d47
+  path: ux.componentinstance.proposal-lineage-rail
+  spec_node_id: ux.componentinstance
+  type: componentinstance
+  layer_id: ux
+  name: Proposal Lineage Rail
+  description: "The proposal's supersede and reversal chain as a LineageRail under the status strip (#2153): newer to older, this proposal marked, every other node a link to its proposal and worded with how it relates (superseded by, supersedes, reversal open, reversed by with its N of M count, reverses). Replaces the chips."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/ProposalLineage.tsx
+        symbol: ProposalLineage
+  metadata:
+    created_at: 2026-12-13T20:11:42.409Z
+    updated_at: 2026-12-13T20:11:42.409Z
+    version: 1

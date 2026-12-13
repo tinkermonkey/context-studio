@@ -8,6 +8,7 @@ import { useClassCounts, useSchemeCounts } from "@/api/hooks/ontology/useContent
 import { SMALL_SET_LIMIT } from "@/api/config";
 import { EntityNavigator } from "@/components/entity/EntityNavigator";
 import { EntityLink } from "@/components/entity/EntityLink";
+import { EntityHistory } from "@/components/entity/EntityHistory";
 import { IntentPanel } from "@/components/entity/IntentPanel";
 import {
   EntityActions,
@@ -233,6 +234,7 @@ export function SchemePage({ id }: { id: string }) {
             }
           />
         </Panel>
+        <EntityHistory entityId={id} />
       </EntityBody>
     </EntityPageLayout>
   );

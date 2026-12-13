@@ -102,6 +102,8 @@ export const QUERY_KEYS = {
   extraction: ["extraction"] as const,
   // Versioning
   changes: (params?: object) => ["changes", params] as const,
+  /** One entity's recorded changes; under changesRoot, so any change to it refreshes the history. */
+  entityChanges: (entityId: string) => ["changes", "entity", entityId] as const,
   syncStatus: ["sync-status"] as const,
   // Change proposals (/api/proposals)
   changesRoot: ["changes"] as const,

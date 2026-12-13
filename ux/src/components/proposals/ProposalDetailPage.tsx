@@ -29,7 +29,6 @@ import { OperationDiff, operationTitle } from "./OperationDiff";
 import { ProposalShortId, shortProposalId } from "./ProposalShortId";
 import { RejectReasonPicker } from "./RejectReasonPicker";
 import { RevertControl } from "./RevertControl";
-import { reversalChips } from "./reversalModel";
 import {
   DEFAULT_THRESHOLD,
   decidedByLabel,
@@ -72,7 +71,7 @@ import {
 } from "./tieredModel";
 import { applyFailureNote, applyFailures } from "./review/reviewModel";
 import { nearMatchHeldIds, nearMatchHeldNote, noPassageHeldIds } from "./sourceModel";
-import { ProposalLink } from "./ProposalLink";
+import { ProposalLineage } from "./ProposalLineage";
 import { ProposalOriginChip } from "./ProposalOrigin";
 import { ConflictCard } from "./review/ConflictCard";
 import { BulkBar, BulkSelect, GoldBulkBar, type BulkPick } from "./review/ReviewBulk";
@@ -907,39 +906,6 @@ export function ProposalDetailPage({
             </Chip>
           )}
           <ProposalOriginChip origin={proposal.origin} />
-          {(proposal.links ?? [])
-            .filter((link) => link.kind === "supersedes" || link.kind === "superseded_by")
-            .map((link) => (
-              <span
-                key={`${link.kind}-${link.proposal_id}`}
-                className="proposal-summary__link"
-                data-testid={`proposal-supersede-${link.kind}`}
-              >
-                <Chip variant={link.kind === "superseded_by" ? "neutral" : "cyan"}>
-                  {link.kind === "superseded_by" ? "superseded by" : "supersedes"}
-                </Chip>
-                <ProposalLink proposalId={link.proposal_id}>
-                  {link.title || link.proposal_id.slice(0, 8)}
-                </ProposalLink>
-              </span>
-            ))}
-          {reversalChips(proposal).map(({ link, label, variant, count }) => (
-            <span
-              key={`${link.kind}-${link.proposal_id}`}
-              className="proposal-summary__link"
-              data-testid={`proposal-reversal-${link.kind}`}
-            >
-              <Chip variant={variant}>{label}</Chip>
-              <ProposalLink proposalId={link.proposal_id}>
-                {link.title || link.proposal_id.slice(0, 8)}
-              </ProposalLink>
-              {count && (
-                <span className="proposal-summary__count" data-testid="proposal-reversal-count">
-                  {count}
-                </span>
-              )}
-            </span>
-          ))}
           <div className="proposal-summary__progress">
             <span className="proposal-summary__tally" data-testid="proposal-tally">
               {decisionHeadline(progress)}
@@ -970,6 +936,7 @@ export function ProposalDetailPage({
             </span>
           )}
         </div>
+        <ProposalLineage proposal={proposal} />
         {actions.pending && (
           <div className="proposal-summary__busy" role="status" data-testid="proposal-busy">
             <Icon name="spinner" size={14} className="spin" />

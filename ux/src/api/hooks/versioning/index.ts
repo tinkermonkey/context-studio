@@ -13,6 +13,14 @@ export function useChanges(params?: ChangesParams) {
   });
 }
 
+/** One entity's recorded changes, newest first. */
+export function useEntityChanges(entityId: string) {
+  return useQuery({
+    queryKey: QUERY_KEYS.entityChanges(entityId),
+    queryFn: () => versioningService.getChangesByEntity(entityId),
+  });
+}
+
 export function useSyncStatus() {
   return useQuery({
     queryKey: QUERY_KEYS.syncStatus,

@@ -3272,9 +3272,6 @@ selectors:
   - selector: proposal-landed
     component: src/components/proposals/ProposalDetailPage.tsx
     description: '"landed" chip in the status strip once the client has landed the proposal in the taxonomy''s source'
-  - selector: proposal-supersede-*
-    component: src/components/proposals/ProposalDetailPage.tsx
-    description: "proposal-supersede-supersedes / proposal-supersede-superseded_by: the proposal this one replaces or is replaced by (#1624), a chip and a link"
   - selector: review-row-op-*
     component: src/components/proposals/ProposalDetailPage.tsx
     description: "A change row's seq and op, before its title"
@@ -3787,18 +3784,9 @@ selectors:
   - selector: propose-reversal-contents
     component: src/components/proposals/ProposeReversalDialog.tsx
     description: "Propose-reversal dialog: what the new proposal undoes (the count of changes the proposal applied)"
-  - selector: proposal-reversal-reverses
-    component: src/components/proposals/ProposalDetailPage.tsx
-    description: 'On a reversal''s status strip (#1668): a "reverses" chip and a link to the proposal it undoes'
-  - selector: proposal-reversal-reversed_by
-    component: src/components/proposals/ProposalDetailPage.tsx
-    description: "On the original's status strip (#1668): its reversal's state (reversal open, reversal not landed, reversal rejected, reversed by) and a link to it"
   - selector: proposals-list-reversal-*
     component: src/components/proposals/ProposalsListPage.tsx
     description: "proposals-list-reversal-{id}: in the Proposals list's status cell, the chip of a reversal under way (reversal open, reversal not landed)"
-  - selector: proposal-reversal-count
-    component: src/components/proposals/ProposalDetailPage.tsx
-    description: 'On a reversed proposal''s strip: how many of its changes the reversal undid ("N of M changes reversed")'
   - selector: proposal-busy
     component: src/components/proposals/ProposalDetailPage.tsx
     description: 'Banner status while an apply or reject runs: spinner and "Applying N operations…"'
@@ -4963,3 +4951,16 @@ selectors:
   - selector: "dashboard-demo-offer"
     component: "src/routes/app/index.tsx"
     description: "The demo datasets for users that an empty Dashboard offers to load (#1939)"
+
+  - selector: "entity-history-panel"
+    component: "src/components/entity/EntityHistory.tsx"
+    description: "History section on the class, taxonomy, scheme, individual and mapping pages: the entity's recorded changes (#2153); the title carries the count"
+  - selector: "entity-history-loading"
+    component: "src/components/entity/EntityHistory.tsx"
+    description: "Shown in the History section while the entity's changes load"
+  - selector: "entity-history"
+    component: "src/components/entity/EntityHistory.tsx"
+    description: "The History section's timeline (Heimdall VersionTimeline): one entry per change, newest first, the latest marked head"
+  - selector: "proposal-lineage"
+    component: "src/components/proposals/ProposalLineage.tsx"
+    description: "The proposal's lineage rail (Heimdall LineageRail, #2153), under the status strip: what replaced or undid it, this proposal, what it replaced or undid; every other node links to its proposal. Absent without a supersede or reversal link"
