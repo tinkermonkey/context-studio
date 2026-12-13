@@ -3381,3 +3381,23 @@ ux.dataconfig.use-flag-schema-change:
     created_at: 2026-12-13T15:22:15.066Z
     updated_at: 2026-12-13T15:22:15.066Z
     version: 1
+ux.dataconfig.use-entity-changes:
+  id: 8ddae2ba-3d75-4bc1-870d-a4334a68cb5c
+  path: ux.dataconfig.use-entity-changes
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useEntityChanges
+  description: GET /api/v1/versioning/changes/{entity_id}.
+  attributes:
+    source: api
+    target: api.operation.get-change-history-by-entity
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/versioning/index.ts
+        symbol: useEntityChanges
+  metadata:
+    created_at: 2026-12-13T20:11:42.410Z
+    updated_at: 2026-12-13T20:11:42.410Z
+    version: 1

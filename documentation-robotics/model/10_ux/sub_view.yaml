@@ -918,3 +918,20 @@ ux.subview.dashboard-empty-state:
     created_at: 2026-12-13T19:14:02.852Z
     updated_at: 2026-12-13T19:14:02.852Z
     version: 1
+ux.subview.entity-history:
+  id: ebfbf322-49b2-44d2-9393-299be77da80a
+  path: ux.subview.entity-history
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Entity History
+  description: "A History section on the class, taxonomy, scheme, individual and mapping pages (#2153): the entity's recorded changes as a VersionTimeline, newest first, the latest marked head; a status change shows as a transition."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/entity/EntityHistory.tsx
+        symbol: EntityHistory
+  metadata:
+    created_at: 2026-12-13T20:11:42.410Z
+    updated_at: 2026-12-13T20:11:42.410Z
+    version: 1
