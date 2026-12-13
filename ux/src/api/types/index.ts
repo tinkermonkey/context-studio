@@ -2649,9 +2649,9 @@ export interface paths {
      *     Aggregates results from all sources (or the requested ones), queried at once.
      *     There is no availability pre-check: each call goes through the reference proxy,
      *     so a repeated search is a cache hit. A source that raises or doesn't answer
-     *     within SOURCE_QUERY_TIMEOUT_SECONDS is listed as failed and doesn't hold the
-     *     response. The source adapters return no results on network errors, so a source
-     *     that fails fast is listed as searched with no results.
+     *     within SOURCE_QUERY_TIMEOUT_SECONDS is listed in sources_failed with the reason,
+     *     and the other sources' results still come back. A source with no match is
+     *     listed as searched.
      *
      *     Args:
      *         request: ReferenceSearchRequest with search parameters
@@ -2685,7 +2685,8 @@ export interface paths {
      *
      *     Aggregates relationships from all sources (or the requested ones), queried at
      *     once. As with search, there is no availability pre-check; a source that raises or
-     *     doesn't answer within SOURCE_QUERY_TIMEOUT_SECONDS is listed as failed.
+     *     doesn't answer within SOURCE_QUERY_TIMEOUT_SECONDS is listed in sources_failed with
+     *     the reason.
      *
      *     Args:
      *         request: ReferenceRelationsRequest with URI to query
@@ -12037,9 +12038,9 @@ export interface components {
       sources_queried?: string[];
       /**
        * Sources Failed
-       * @description Names of sources that failed or were unavailable
+       * @description Sources that failed or did not answer in time, each with the reason
        */
-      sources_failed?: string[];
+      sources_failed?: components["schemas"]["ReferenceSourceFailureSchema"][];
       /**
        * Total Relations
        * @description Total number of relations returned
@@ -12123,15 +12124,31 @@ export interface components {
       sources_searched?: string[];
       /**
        * Sources Failed
-       * @description Names of sources that failed or were unavailable
+       * @description Sources that failed or did not answer in time, each with the reason
        */
-      sources_failed?: string[];
+      sources_failed?: components["schemas"]["ReferenceSourceFailureSchema"][];
       /**
        * Total Results
        * @description Total number of results returned
        * @default 0
        */
       total_results: number;
+    };
+    /**
+     * ReferenceSourceFailureSchema
+     * @description A reference source that failed to answer, and why.
+     */
+    ReferenceSourceFailureSchema: {
+      /**
+       * Name
+       * @description Source name
+       */
+      name: string;
+      /**
+       * Reason
+       * @description Plain-language reason, e.g. 'ConceptNet answered HTTP 502'
+       */
+      reason: string;
     };
     /**
      * ReferenceSourceStatusSchema

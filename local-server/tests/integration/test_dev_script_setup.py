@@ -30,7 +30,7 @@ def make_repos(tmp_path: Path, pinned: str) -> tuple[Path, Path]:
     main = tmp_path / "main"
     (main / "local-server").mkdir(parents=True)
     (main / "ux").mkdir()
-    for name in ("requirements.txt", "requirements-dev.txt"):
+    for name in ("requirements.txt", "requirements-dev.txt", "constraints.txt"):
         (main / "local-server" / name).write_text("")
     (main / "local-server" / ".python-version").write_text(f"{pinned}\n")
     (main / "ux" / "package-lock.json").write_text("{}")

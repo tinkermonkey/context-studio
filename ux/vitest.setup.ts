@@ -1153,6 +1153,23 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
       "aria-label": label,
       ...props,
     }),
+  AlertStrip: ({ alerts = [], onDismiss: _onDismiss, className = "", ...props }: any) =>
+    alerts.length === 0
+      ? null
+      : React.createElement(
+          "div",
+          { className: ["alert-strip", className].filter(Boolean).join(" "), ...props },
+          alerts.map((alert: any) =>
+            React.createElement(
+              "div",
+              {
+                key: alert.id,
+                className: `alert-strip__item alert-strip__item--${alert.severity}`,
+              },
+              alert.message,
+            ),
+          ),
+        ),
   FormCallout: ({ variant = "info", icon: _icon, children, className = "", ...props }: any) =>
     React.createElement(
       "div",

@@ -126,7 +126,7 @@ application.applicationprocess.schema-node-grounding-pipeline:
   type: applicationprocess
   layer_id: application
   name: Schema Node Grounding Pipeline
-  description: Grounds schema nodes in external references (Wikidata, DBpedia, ConceptNet, schema.org) and scores candidates.
+  description: Grounds schema nodes in external references (Wikidata, DBpedia, ConceptNet, schema.org) and scores candidates. The run result lists the sources that failed with their reasons (failed_sources), so a partial outage is not read as "no candidates". When every source fails the run fails with the reasons the adapter gave, not a generic "unexpected error".
   source_reference:
     provenance: extracted
     locations:

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Chip } from "@tinkermonkey/heimdall-ui";
+import { AlertStrip, Chip } from "@tinkermonkey/heimdall-ui";
 import type { SchemaNodeGroundingOutputSummary } from "@/api/hooks/pipeline/outputSummaryTypes";
 import "./ReviewComponents.css";
 
@@ -10,6 +10,23 @@ interface GroundingReviewProps {
 }
 
 type CandidateStatus = "pending" | "accepted" | "rejected";
+
+type FailedSources = NonNullable<SchemaNodeGroundingOutputSummary["failed_sources"]>;
+
+/** Names each reference source that was down during the run, with its reason. */
+function FailedSourcesNotice({ failedSources }: { failedSources: FailedSources }) {
+  return (
+    <AlertStrip
+      data-testid="grounding-failed-sources"
+      role="status"
+      alerts={failedSources.map(({ source, reason }) => ({
+        id: source,
+        severity: "warn" as const,
+        message: reason,
+      }))}
+    />
+  );
+}
 
 export function GroundingReview({
   outputSummary,
@@ -45,12 +62,18 @@ export function GroundingReview({
   }
 
   const groundings = outputSummary.groundings || [];
+  const failedSources = outputSummary.failed_sources ?? [];
 
   if (groundings.length === 0) {
     return (
-      <div data-testid="grounding-empty" className="review-empty">
-        No grounding candidates found
-      </div>
+      <>
+        <FailedSourcesNotice failedSources={failedSources} />
+        <div data-testid="grounding-empty" className="review-empty">
+          {failedSources.length > 0
+            ? "No grounding candidates from the sources that answered"
+            : "No grounding candidates found"}
+        </div>
+      </>
     );
   }
 
@@ -72,6 +95,7 @@ export function GroundingReview({
 
   return (
     <div data-testid="grounding-review" className="grounding-review">
+      <FailedSourcesNotice failedSources={failedSources} />
       {outputSummary.node_label && (
         <div className="grounding-node-header">
           <span className="grounding-node-label">{outputSummary.node_label}</span>

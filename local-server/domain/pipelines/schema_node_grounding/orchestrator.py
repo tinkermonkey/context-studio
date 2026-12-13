@@ -14,7 +14,11 @@ from typing import Any
 
 from domain.ontology.ports import OntologyRepository
 from domain.pipelines.entities import PipelineRunStatus
-from domain.pipelines.exceptions import PipelineExecutionError, PipelineInputError
+from domain.pipelines.exceptions import (
+    PipelineExecutionError,
+    PipelineExternalServiceError,
+    PipelineInputError,
+)
 from domain.pipelines.orchestration.base import (
     PipelineOrchestrator,
     PipelineState,
@@ -175,10 +179,15 @@ class SchemaGroundingOrchestrator(PipelineOrchestrator):
         )
 
         try:
-            candidates = await self._grounding_adapter.query_sources(
+            queried = await self._grounding_adapter.query_sources(
                 label=node_label,
                 sources=state.sources,
             )
+            candidates = queried.candidates
+            failed_sources = [
+                {"source": failure.source, "reason": failure.reason}
+                for failure in queried.failed_sources
+            ]
 
             if not candidates:
                 return replace(
@@ -189,6 +198,7 @@ class SchemaGroundingOrchestrator(PipelineOrchestrator):
                         "node_label": node_label,
                         "groundings": [],
                         "total_candidates_evaluated": 0,
+                        "failed_sources": failed_sources,
                     },
                 )
 
@@ -217,13 +227,16 @@ class SchemaGroundingOrchestrator(PipelineOrchestrator):
                         for c in groundings
                     ],
                     "total_candidates_evaluated": len(scored_candidates),
+                    "failed_sources": failed_sources,
                 },
             )
 
         except PipelineInputError:
             state = replace(state, current_status=PipelineRunStatus.FAILED)
             raise
-        except PipelineExecutionError:
+        except (PipelineExecutionError, PipelineExternalServiceError):
+            # An external-service failure (every source down) carries a message naming
+            # each source and why, so it passes through rather than becoming "unexpected"
             state = replace(state, current_status=PipelineRunStatus.FAILED)
             raise
         except Exception as exc:
