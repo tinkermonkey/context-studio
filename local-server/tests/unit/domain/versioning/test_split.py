@@ -242,15 +242,25 @@ class TestSplit:
         assert [e.code for e in raised.value.errors] == ["duplicate_title"]
         assert proposals.get(proposal.id).operations == proposal.operations
 
-    def test_only_an_undecided_individual_create_splits(self, service, graph, source):
+    def test_only_an_individual_create_splits(self, service, graph, source):
         proposal = extracted(service, graph, source)
         ops = by_seq(proposal)
 
         with pytest.raises(ValueError, match="only an individual create"):
             service.split(proposal.id, ops[3].id, ["a", "b"])
-        service.reject(proposal.id, [ops[1].id], reason_code=RejectionReason.OTHER)
-        with pytest.raises(ChangeProposalStateError):
-            split(service, proposal)
+        service.apply(proposal.id, [ops[1].id, ops[3].id])
+        with pytest.raises(ValueError, match="only an individual create"):
+            service.split(proposal.id, ops[3].id, ["a", "b"])
+
+    def test_a_withdrawn_element_refuses(self, service, graph, source):
+        proposal = extracted(service, graph, source)
+        result = split(service, proposal)
+        service.reopen(result.id, [by_seq(result)[1].id])
+        withdrawn = by_seq(service.get(result.id))[5]
+        assert withdrawn.status is OperationStatus.WITHDRAWN
+
+        with pytest.raises(ChangeProposalStateError, match="withdrawn"):
+            service.split(result.id, withdrawn.id, ["Snug", "Nook"])
 
     def test_a_proposal_not_extracted_from_a_source_refuses(self, service, graph):
         proposal = service.propose(
@@ -373,3 +383,144 @@ class TestUndoSplit:
 
         with pytest.raises(ChangeProposalStateError, match="use the parts"):
             service.reopen(result.id, [by_seq(result)[1].id])
+
+
+def standing(proposals, operation_id):
+    return [
+        d for d in proposals.decisions if d.operation_id == operation_id and not d.superseded_at
+    ]
+
+
+def summary(proposal):
+    """What a split leaves, operation by operation: status, reason code, split_from's seq."""
+    seq_of = {o.id: o.seq for o in proposal.operations}
+    return {
+        o.seq: (
+            o.status,
+            o.reason_code,
+            seq_of.get(o.split_from),
+            o.fields.get("title"),
+        )
+        for o in proposal.operations
+    }
+
+
+class TestSplitDecided:
+    """#2137: an element already accepted or rejected can still be split."""
+
+    def test_an_accepted_element_is_reopened_then_split(
+        self, service, graph, source, reverter, proposals
+    ):
+        proposal = extracted(service, graph, source)
+        ops = by_seq(proposal)
+        accepted = by_seq(service.apply(proposal.id, [ops[1].id]))[1]
+
+        result = split(service, proposal, review_ms=900)
+
+        after = by_seq(result)
+        assert after[1].status is OperationStatus.REJECTED
+        assert after[1].reason_code is RejectionReason.SPLIT
+        assert [after[s].fields["title"] for s in (5, 6)] == ["Study", "Pantry"]
+        assert all(after[s].status is OperationStatus.APPLIED for s in (5, 6))
+        # What the accept created is undone, as reopen undoes it.
+        assert reverter.entities == [[accepted.result_entity_id]]
+        # The accept is kept, superseded; the split is the decision that stands.
+        decisions = [d for d in proposals.decisions if d.operation_id == ops[1].id]
+        assert [d.decision for d in decisions] == [
+            DecisionKind.APPLIED,
+            DecisionKind.REJECTED,
+        ]
+        assert decisions[0].superseded_at is not None
+        [split_decision] = standing(proposals, ops[1].id)
+        assert split_decision.reason_code is RejectionReason.SPLIT
+        assert split_decision.review_ms == 900
+
+    def test_its_applied_relationships_reopen_and_are_carried(
+        self, service, graph, source, proposals
+    ):
+        proposal = extracted(service, graph, source)
+        ops = by_seq(proposal)
+        service.apply(proposal.id, [o.id for o in ops.values()])
+
+        result = split(service, proposal)
+
+        after = by_seq(result)
+        for seq in (3, 4):
+            assert after[seq].status is OperationStatus.REJECTED
+            assert after[seq].reason_code is RejectionReason.SPLIT
+            assert standing(proposals, ops[seq].id) == []
+            assert [after[s].split_from for s in range(7, 11)].count(ops[seq].id) == 2
+        assert all(after[s].status is OperationStatus.PENDING for s in range(7, 11))
+        # The Hall, which nothing split, keeps its accept.
+        assert after[2].status is OperationStatus.APPLIED
+        assert len(standing(proposals, ops[2].id)) == 1
+
+    def test_a_rejected_element_splits(self, service, graph, source, proposals):
+        proposal = extracted(service, graph, source)
+        ops = by_seq(proposal)
+        service.reject(proposal.id, [ops[1].id], reason_code=RejectionReason.OTHER)
+
+        result = split(service, proposal)
+
+        assert by_seq(result)[1].reason_code is RejectionReason.SPLIT
+        reasons = [
+            (d.reason_code, d.superseded_at is None)
+            for d in proposals.decisions
+            if d.operation_id == ops[1].id
+        ]
+        assert reasons == [
+            (RejectionReason.OTHER, False),
+            (RejectionReason.SPLIT, True),
+        ]
+
+    def test_a_split_element_splits_again_in_one_call(self, service, graph, source):
+        proposal = extracted(service, graph, source)
+        split(service, proposal)
+
+        again = split(service, proposal, parts=["Snug", "Larder", "Scullery"])
+
+        after = by_seq(again)
+        assert all(after[s].status is OperationStatus.WITHDRAWN for s in range(5, 11))
+        titles = [after[s].fields["title"] for s in (11, 12, 13)]
+        assert titles == ["Snug", "Larder", "Scullery"]
+        assert after[1].reason == "split into Snug; Larder; Scullery"
+
+    def test_reads_as_a_split_before_the_decision(self, service, graph, source):
+        before = split(service, extracted(service, graph, source))
+        proposal = extracted(service, graph, source)
+        service.apply(proposal.id, [o.id for o in proposal.operations])
+
+        after = split(service, proposal, parts=("Study 2", "Pantry 2"))
+
+        def shape(result):
+            return {
+                seq: (status, code, origin)
+                for seq, (status, code, origin, _title) in summary(result).items()
+                if seq != 2  # the Hall: accepted in one, not the other
+            }
+
+        assert shape(after) == shape(before)
+
+    @pytest.mark.parametrize("parts", [["Study"], ["Study", "Study"]])
+    def test_bad_parts_leave_the_decision_as_it_was(self, service, graph, source, proposals, parts):
+        proposal = extracted(service, graph, source)
+        applied = service.apply(proposal.id, [by_seq(proposal)[1].id])
+        decisions = list(proposals.decisions)
+
+        with pytest.raises(ValueError):
+            split(service, proposal, parts=parts)
+
+        assert proposals.get(proposal.id).operations == applied.operations
+        assert proposals.decisions == decisions
+
+    def test_a_refused_reopen_changes_nothing(self, service, graph, source, reverter, proposals):
+        proposal = extracted(service, graph, source)
+        applied = service.apply(proposal.id, [by_seq(proposal)[1].id])
+        decisions = list(proposals.decisions)
+        reverter.error = ChangeProposalStateError("in use")
+
+        with pytest.raises(ChangeProposalStateError, match="in use"):
+            split(service, proposal)
+
+        assert proposals.get(proposal.id).operations == applied.operations
+        assert proposals.decisions == decisions

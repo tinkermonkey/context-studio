@@ -522,8 +522,11 @@ export function suggestParts(title: string): string[] {
 }
 
 /**
- * The relationships a split carries over to the parts: those awaiting a
- * decision that name the element by its "$ref" (the server carries exactly these).
+ * The relationships a split carries over to the parts: those that name the
+ * element by its "$ref" and await a decision, or will once the split reopens a
+ * decided element (#2137): applied ones reopen with it, and ones an earlier
+ * split carried over reopen as that split is undone. The server carries
+ * exactly these; ones a reviewer rejected stay rejected.
  */
 export function carriedBySplit(
   element: ProposedOperation,
@@ -535,7 +538,7 @@ export function carriedBySplit(
     (o) =>
       isRelationship(o) &&
       o.op === "create" &&
-      isAwaiting(o) &&
+      (isAwaiting(o) || o.status === "applied" || isSplit(o)) &&
       (o.fields?.source_id === named || o.fields?.target_id === named),
   );
 }

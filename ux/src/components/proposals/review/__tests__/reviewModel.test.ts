@@ -419,6 +419,34 @@ describe("splitting an element (#1679)", () => {
     ).toEqual([pending, failed]);
     expect(carriedBySplit({ ...element, ref: null }, [pending])).toEqual([]);
   });
+
+  it("carries the relationships a decided element reopens with (#2137)", () => {
+    const element = createProposedOperation({
+      op: "create",
+      kind: "individual",
+      ref: "both",
+      status: "applied",
+    });
+    const rel = (status: ProposedOperation["status"], reason_code: string | null = null) =>
+      createProposedOperation({
+        op: "create",
+        kind: "relationship",
+        status,
+        reason_code: reason_code as ProposedOperation["reason_code"],
+        fields: { property_definition_id: "p", source_id: "$both", target_id: "ind-1" },
+      });
+    const applied = rel("applied");
+    const carried = rel("rejected", "split");
+    expect(
+      carriedBySplit(element, [
+        element,
+        applied,
+        carried,
+        rel("rejected", "other"),
+        rel("withdrawn"),
+      ]),
+    ).toEqual([applied, carried]);
+  });
 });
 
 describe("titleChanged (#2069)", () => {

@@ -2647,12 +2647,52 @@ describe("splitting an element (#1679)", () => {
     expect(screen.queryByTestId("review-split-error")).not.toBeInTheDocument();
   });
 
-  it("isn't offered on a decided element", async () => {
+  it("is offered on a decided element once its decision is being changed (#2137)", async () => {
     const user = await renderPage();
     await showAll(user);
     await user.click(screen.getByTestId("review-row-op-added"));
     expect(screen.getByTestId("review-inspector")).toBeInTheDocument();
     expect(screen.queryByTestId("review-split")).not.toBeInTheDocument();
+
+    await user.click(screen.getByTestId("review-change-decision"));
+    const block = screen.getByTestId("review-split");
+    expect(within(block).getByTestId("review-split-replaces")).toHaveTextContent(
+      "Splitting it replaces this decision",
+    );
+    await user.click(within(block).getByTestId("review-split-open"));
+    expect(screen.getByTestId("review-split-part-1")).toHaveValue("Feedback");
+    await user.type(screen.getByTestId("review-split-part-2"), "Survey");
+    await user.click(screen.getByTestId("review-split-submit"));
+
+    await waitFor(() => expect(splits).toHaveLength(1));
+    expect(splits[0]).toMatchObject({ operation_id: "op-added", parts: ["Feedback", "Survey"] });
+  });
+
+  it("is offered in gold mode on an accepted gold element, as on an awaiting one (#2137)", async () => {
+    makeGoldCheck();
+    decideOp("op-edit", { status: "applied", result_entity_id: "res-edit" });
+    const user = await renderPage();
+    await showAll(user);
+    await user.click(screen.getByTestId("review-row-op-edit"));
+    await user.click(screen.getByTestId("review-change-decision"));
+    // No note is asked for: a split is not a rejection the gold file needs a reason for.
+    await user.click(within(screen.getByTestId("review-split")).getByTestId("review-split-open"));
+    await user.type(screen.getByTestId("review-split-part-2"), "Paste Check");
+    await user.click(screen.getByTestId("review-split-submit"));
+
+    await waitFor(() => expect(splits).toHaveLength(1));
+    expect(splits[0]).toMatchObject({
+      operation_id: "op-edit",
+      parts: ["Edit Check", "Paste Check"],
+      carry: {},
+    });
+  });
+
+  it("doesn't say it replaces a decision on an element awaiting one", async () => {
+    const user = await renderPage();
+    await user.click(screen.getByTestId("review-row-op-edit"));
+    expect(screen.getByTestId("review-split")).toBeInTheDocument();
+    expect(screen.queryByTestId("review-split-replaces")).not.toBeInTheDocument();
   });
 });
 
