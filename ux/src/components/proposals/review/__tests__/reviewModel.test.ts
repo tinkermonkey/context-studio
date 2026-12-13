@@ -419,6 +419,99 @@ describe("splitting an element (#1679)", () => {
     ).toEqual([pending, failed]);
     expect(carriedBySplit({ ...element, ref: null }, [pending])).toEqual([]);
   });
+
+  it("carries the relationships a decided element reopens with (#2137)", () => {
+    const element = createProposedOperation({
+      op: "create",
+      kind: "individual",
+      id: "el",
+      ref: "both",
+      status: "rejected",
+      reason_code: "split",
+    });
+    const part = createProposedOperation({
+      id: "part",
+      op: "create",
+      kind: "individual",
+      ref: "both_part",
+      split_from: element.id,
+    });
+    const rel = (
+      id: string,
+      status: ProposedOperation["status"],
+      reason_code: string | null = null,
+    ) =>
+      createProposedOperation({
+        id,
+        op: "create",
+        kind: "relationship",
+        status,
+        reason_code: reason_code as ProposedOperation["reason_code"],
+        fields: { property_definition_id: "p", source_id: "$both", target_id: "ind-1" },
+      });
+    const applied = rel("applied", "applied");
+    const carried = rel("carried", "rejected", "split");
+    const copy = createProposedOperation({
+      id: "copy",
+      op: "create",
+      kind: "relationship",
+      split_from: carried.id,
+      fields: { property_definition_id: "p", source_id: "$both_part", target_id: "ind-1" },
+    });
+    expect(
+      carriedBySplit(element, [
+        element,
+        part,
+        applied,
+        carried,
+        copy,
+        rel("other", "rejected", "other"),
+        rel("withdrawn", "withdrawn"),
+      ]),
+    ).toEqual([applied, carried]);
+  });
+
+  it("leaves a relationship its other end's split carried (#2137)", () => {
+    const element = createProposedOperation({
+      id: "hall",
+      op: "create",
+      kind: "individual",
+      ref: "hall",
+    });
+    const other = createProposedOperation({
+      id: "both",
+      op: "create",
+      kind: "individual",
+      ref: "both",
+      status: "rejected",
+      reason_code: "split",
+    });
+    const otherPart = createProposedOperation({
+      id: "both-part",
+      op: "create",
+      kind: "individual",
+      ref: "both_part",
+      split_from: other.id,
+    });
+    const carriedByOther = createProposedOperation({
+      id: "carried",
+      op: "create",
+      kind: "relationship",
+      status: "rejected",
+      reason_code: "split",
+      fields: { property_definition_id: "p", source_id: "$hall", target_id: "$both" },
+    });
+    const copy = createProposedOperation({
+      id: "copy",
+      op: "create",
+      kind: "relationship",
+      split_from: carriedByOther.id,
+      fields: { property_definition_id: "p", source_id: "$hall", target_id: "$both_part" },
+    });
+    expect(carriedBySplit(element, [element, other, otherPart, carriedByOther, copy])).toEqual([
+      copy,
+    ]);
+  });
 });
 
 describe("titleChanged (#2069)", () => {

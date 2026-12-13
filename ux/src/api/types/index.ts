@@ -3983,14 +3983,22 @@ export interface paths {
      * @description Split an individual create that names several things into one individual
      *     per part (#1679).
      *
+     *     The element may await its decision or be decided already (applied, applied
+     *     as a near match, or rejected, a split included, #2137): a decided one is
+     *     reopened first, as POST /reopen does, in the same transaction as the split.
+     *     What its apply did is undone, its decisions are superseded and kept in the
+     *     gold history, the operations that depend on it reopen, and an earlier split
+     *     of it is undone; then it is split. A refusal changes nothing.
+     *
      *     Each part becomes an individual create with the next seq, the part's title
-     *     and the element's classes and evidence, marked added_by_reviewer and
-     *     split_from the element, and is applied at once, as an added element is.
-     *     The element is rejected with reason_code split, its decision carrying
-     *     review_ms. Each undecided relationship create naming the element by $ref is
-     *     carried over to the parts carry gives it (every part by default) as pending
-     *     copies split_from it, and is itself rejected with reason_code split, with
-     *     no decision. Reopening the element undoes the split.
+     *     and the element's classes (as accepted, for a decided element) and
+     *     evidence, marked added_by_reviewer and split_from the element, and is
+     *     applied at once, as an added element is. The element is rejected with
+     *     reason_code split, its decision carrying review_ms. Each undecided
+     *     relationship create naming the element by $ref (after the reopen, for a
+     *     decided element) is carried over to the parts carry gives it (every part
+     *     by default) as pending copies split_from it, and is itself rejected with
+     *     reason_code split, with no decision. Reopening the element undoes the split.
      */
     post: operations["split_individual_api_proposals__proposal_id__split_post"];
     delete?: never;
@@ -13693,7 +13701,7 @@ export interface components {
     SplitIndividualRequest: {
       /**
        * Operation Id
-       * @description The pending or failed individual create to split
+       * @description The individual create to split: pending or failed, or decided (applied or rejected), which is reopened first and its decision superseded
        */
       operation_id: string;
       /**
@@ -19406,12 +19414,14 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description The proposal is reverted, landed or superseded by a newer extraction of its source, or is not an extraction of individuals from a source, or the operation is already decided */
+      /** @description Refused, nothing changed: the proposal is reverted, landed or superseded by a newer extraction of its source, or is not an extraction of individuals from a source, or the operation is withdrawn, or reopening the decided operation is refused (something outside the proposal uses an entity it created: detail.blocking lists them) */
       409: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
+        content: {
+          "application/json": components["schemas"]["ChangeProposalRevertConflictResponse"];
+        };
       };
       /** @description The operation is not in the proposal or is not an individual create, the parts are blank or repeated, carry names a relationship or part that isn't there, or a part is invalid as an added individual is (duplicate_title: detail.errors, by the seq it would have had). Nothing changed */
       422: {

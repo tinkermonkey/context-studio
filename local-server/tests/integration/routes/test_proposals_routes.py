@@ -28,7 +28,11 @@ from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
 from adapters.persistence.sqlite.source_repo import SQLiteSourceRepository
-from adapters.persistence.sqlite.transaction import TransactionAbortedError
+from adapters.persistence.sqlite.transaction import (
+    SharedSessionFactory,
+    SqliteTransactionScope,
+    TransactionAbortedError,
+)
 from adapters.web.proposals_routes import router
 from domain.extraction.sources import Source
 from domain.ontology.exceptions import EntityNotFoundError
@@ -1549,20 +1553,116 @@ class TestSplitIndividual(_ExtractedFromSource):
         shown = client.get(f"/api/proposals/{proposal.id}").json()["operations"]
         assert [o["status"] for o in shown] == ["pending", "pending"]
 
-    def test_a_decided_element_is_409(self, client, ontology, graph, source):
+    def test_an_accepted_element_is_reopened_and_split(self, client, ontology, graph, source):
+        """#2137: the accept is undone and kept, superseded; the split is the decision."""
         proposal = self._extracted_with_link(client, ontology, graph, source)
-        element = proposal.operations[0]
+        [element, link] = proposal.operations
         client.post(
-            f"/api/proposals/{proposal.id}/reject",
-            json={"operation_ids": [element.id], "reason_code": "other"},
+            f"/api/proposals/{proposal.id}/apply",
+            json={"operation_ids": [element.id, link.id]},
         )
+        assert len(ontology.list_relationships(limit=None)) == 1
 
         response = client.post(
             f"/api/proposals/{proposal.id}/split",
+            json={
+                "operation_id": element.id,
+                "parts": ["Study", "Pantry"],
+                "carry": {link.id: [1]},
+            },
+        )
+
+        assert response.status_code == 201, response.text
+        ops = _by_seq(response.json())
+        assert (ops[1]["status"], ops[1]["reason_code"]) == ("rejected", "split")
+        assert (ops[2]["status"], ops[2]["reason_code"]) == ("rejected", "split")
+        assert [ops[s]["status"] for s in (3, 4, 5)] == ["applied", "applied", "pending"]
+        assert ops[5]["split_from"] == link.id
+        titles = {i.title for i in ontology.list_individuals(class_id=graph["room"], limit=None)}
+        assert titles == {"Den", "Study", "Pantry"}
+        assert ontology.list_relationships(limit=None) == []
+        url = f"/api/taxonomies/{graph['taxonomy']}/gold"
+        standing = {d["seq"]: d for d in client.get(url).json()["items"]}
+        assert sorted(standing) == [1, 3, 4]
+        assert standing[1]["reason_code"] == "split"
+        every = client.get(url, params={"include_superseded": True}).json()["items"]
+        superseded = sorted((d["seq"], d["decision"]) for d in every if d["superseded_at"])
+        assert superseded == [(1, "applied"), (2, "applied")]
+
+    def test_a_withdrawn_element_is_409(self, client, ontology, graph, source):
+        proposal = self._extracted_with_link(client, ontology, graph, source)
+        element = proposal.operations[0]
+        split = client.post(
+            f"/api/proposals/{proposal.id}/split",
             json={"operation_id": element.id, "parts": ["Study", "Pantry"]},
+        ).json()
+        client.post(f"/api/proposals/{proposal.id}/reopen", json={"operation_ids": [element.id]})
+        part = _by_seq(split)[3]
+
+        response = client.post(
+            f"/api/proposals/{proposal.id}/split",
+            json={"operation_id": part["id"], "parts": ["Snug", "Nook"]},
         )
 
         assert response.status_code == 409
+
+
+class TestSplitDecidedInOneTransaction(_ExtractedFromSource):
+    """
+    #2137: splitting a decided element reopens it and splits it in one
+    transaction, as the app wires it, so a split refused after the reopen
+    leaves the decision as it was.
+    """
+
+    @pytest.fixture()
+    def session_factory(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            engine = create_local_db_engine(f"sqlite:///{Path(tmpdir) / 'local.db'}")
+            Base.metadata.create_all(engine)
+            yield SharedSessionFactory(sessionmaker(bind=engine))
+            engine.dispose()
+
+    @pytest.fixture()
+    def client(self, session_factory, ontology):
+        repo = ontology._repository
+        scope = SqliteTransactionScope(session_factory)
+        app = FastAPI()
+        app.include_router(router)
+        app.state.proposal_service = ProposalService(
+            SQLiteChangeProposalRepository(session_factory),
+            ontology,
+            repo,
+            RevertService(
+                change_repo=ontology.change_repo, ontology_repo=repo, transaction_scope=scope
+            ),
+            transaction_scope=scope,
+            source_repo=SQLiteSourceRepository(session_factory),
+        )
+        return TestClient(app)
+
+    _extracted_with_link = TestSplitIndividual._extracted_with_link
+
+    def test_a_split_refused_after_the_reopen_changes_nothing(
+        self, client, ontology, graph, source
+    ):
+        proposal = self._extracted_with_link(client, ontology, graph, source)
+        element = proposal.operations[0]
+        client.post(f"/api/proposals/{proposal.id}/apply", json={"operation_ids": [element.id]})
+
+        # The Den is taken: refused only once the element is reopened, so the reopen rolls back.
+        response = client.post(
+            f"/api/proposals/{proposal.id}/split",
+            json={"operation_id": element.id, "parts": ["Study", "Den"]},
+        )
+
+        assert response.status_code == 422, response.text
+        shown = client.get(f"/api/proposals/{proposal.id}").json()["operations"]
+        assert [o["status"] for o in shown] == ["applied", "pending"]
+        titles = {i.title for i in ontology.list_individuals(class_id=graph["room"], limit=None)}
+        assert titles == {"Den", "Study and Pantry"}
+        url = f"/api/taxonomies/{graph['taxonomy']}/gold"
+        [decision] = client.get(url, params={"include_superseded": True}).json()["items"]
+        assert (decision["seq"], decision["superseded_at"]) == (1, None)
 
 
 class TestListSearch:
