@@ -23,7 +23,7 @@ Exit code 0 means clean. Any output means a violation. Fix violations before doi
 The following must never appear in any file under `local-server/domain/`:
 
 ```
-adapters, sqlalchemy, fastapi, pydantic, sentence_transformers,
+adapters, sqlalchemy, fastapi, pydantic, sentence_transformers, onnxruntime, tokenizers,
 spacy, networkx, rdflib, duckdb, openai, anthropic, httpx, uvicorn, utils
 ```
 

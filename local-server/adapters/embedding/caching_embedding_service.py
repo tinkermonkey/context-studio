@@ -4,7 +4,7 @@ Memoizing wrapper around an EmbeddingService.
 The eval harness (Loop A/B, see `scripts/quality_tournament.py`) embeds the
 same labels many times in one run: the soft-match metric compares the same
 gold and extracted labels across every evaluation, so the underlying
-SentenceTransformer forward pass for `.embed(label)` is repeated many times for
+model forward pass for `.embed(label)` is repeated many times for
 the same text.
 
 `CachingEmbeddingService` wraps any EmbeddingService and memoizes embeddings

@@ -22,7 +22,7 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
+from adapters.embedding.onnx_embedding import OnnxEmbedding
 from adapters.llm.provider_router import LLMProviderRouter
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
@@ -101,7 +101,7 @@ def embedding_service():
     The model is loaded once per test session to avoid repeated initialization overhead.
     This fixture implements the requirement for session-scoped embedding_service (FR-P4.1).
     """
-    service = SentenceTransformerEmbedding(model_name="all-MiniLM-L12-v2")
+    service = OnnxEmbedding(model_name="all-MiniLM-L12-v2")
     yield service
     service.cleanup()
 

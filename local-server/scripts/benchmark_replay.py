@@ -58,7 +58,7 @@ from uuid import uuid4
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adapters.embedding.fake_embedding_service import FakeEmbeddingService
-from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
+from adapters.embedding.onnx_embedding import OnnxEmbedding
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.connection import create_local_db_engine, create_session_factory
 from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
@@ -335,9 +335,7 @@ def benchmark_ontology(embedding_model: str | None = EMBEDDING_MODEL) -> Benchma
     session_factory = create_session_factory(engine)
     repo = cast(OntologyRepository, SQLiteOntologyRepository(session_factory))
     embedding: EmbeddingService = (
-        SentenceTransformerEmbedding(model_name=embedding_model)
-        if embedding_model
-        else FakeEmbeddingService()
+        OnnxEmbedding(model_name=embedding_model) if embedding_model else FakeEmbeddingService()
     )
     # The import leaves the schema index out: index once afterwards, not per entity
     import_dr_spec_bundle(session_factory, embedding, dr_spec_bundle(BENCHMARK_DR_SPEC_VERSION))

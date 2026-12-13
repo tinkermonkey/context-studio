@@ -21,7 +21,7 @@ local-server/
 │   └── admin/        # Health, background tasks, configuration
 ├── adapters/
 │   ├── persistence/sqlite/  # SQLAlchemy ORM, repositories, Alembic migrations
-│   ├── embedding/           # SentenceTransformer
+│   ├── embedding/           # ONNX embedding adapter
 │   ├── llm/                 # OpenAI, Anthropic, provider router
 │   ├── nlp/                 # spaCy
 │   ├── reference/           # ConceptNet, DBpedia, Wikidata, schema.org

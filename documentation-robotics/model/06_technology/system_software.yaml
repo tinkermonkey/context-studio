@@ -88,24 +88,6 @@ technology.systemsoftware.pydantic:
     created_at: 2026-05-07T22:14:35.262Z
     updated_at: 2026-05-07T22:14:35.262Z
     version: 1
-technology.systemsoftware.sentence-transformers:
-  id: f91ad4d2-7043-4730-aa85-1898ffa6bb5e
-  path: technology.systemsoftware.sentence-transformers
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: sentence-transformers
-  description: "Python library providing pre-trained SentenceTransformer models — used by SentenceTransformerEmbedding adapter to generate semantic vector embeddings (default: all-MiniLM-L12-v2)"
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/requirements.txt
-  metadata:
-    created_at: 2026-05-07T22:14:37.059Z
-    updated_at: 2026-05-07T22:14:37.059Z
-    version: 1
 technology.systemsoftware.spa-cy:
   id: 7c952006-e3a2-4c72-b236-842a330f5430
   path: technology.systemsoftware.spa-cy
@@ -477,25 +459,6 @@ technology.systemsoftware.mcp-python-sdk:
     created_at: 2026-11-19T14:57:00.157Z
     updated_at: 2026-11-19T14:57:00.157Z
     version: 1
-technology.systemsoftware.scikit-learn:
-  id: 3a51c212-fc58-4473-8ca9-19c20ca804c9
-  path: technology.systemsoftware.scikit-learn
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: scikit-learn
-  description: Clustering and similarity utilities for the clusterer and embedding adapters.
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/requirements.txt
-        symbol: scikit-learn
-  metadata:
-    created_at: 2026-11-19T14:57:00.157Z
-    updated_at: 2026-11-19T14:57:00.157Z
-    version: 1
 technology.systemsoftware.reference-api-buddy:
   id: 8f8bc68b-4ef5-4ab8-bb05-20093ce51358
   path: technology.systemsoftware.reference-api-buddy
@@ -675,4 +638,80 @@ technology.systemsoftware.system-web-view:
   metadata:
     created_at: 2026-11-24T13:56:14.948Z
     updated_at: 2026-11-24T13:56:14.948Z
+    version: 1
+technology.systemsoftware.onnxruntime:
+  id: 478c4dc5-9069-4e89-9adc-9997a1f2f3f4
+  path: technology.systemsoftware.onnxruntime
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: onnxruntime
+  description: "ONNX Runtime: runs the all-MiniLM-L12-v2 ONNX export for the embedding adapter, on CPU, with no PyTorch. Pinned in local-server/constraints.txt."
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/requirements.txt
+        symbol: onnxruntime
+  metadata:
+    created_at: 2026-12-13T16:45:40.096Z
+    updated_at: 2026-12-13T16:45:40.096Z
+    version: 1
+technology.systemsoftware.tokenizers:
+  id: 62f99749-c77b-42f9-862b-526a5f1acf7f
+  path: technology.systemsoftware.tokenizers
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: tokenizers
+  description: "Hugging Face tokenizers: tokenizes text for the embedding adapter from the model's tokenizer.json (WordPiece, truncated at the model's max sequence length)."
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/requirements.txt
+        symbol: tokenizers
+  metadata:
+    created_at: 2026-12-13T16:45:40.097Z
+    updated_at: 2026-12-13T16:45:40.097Z
+    version: 1
+technology.systemsoftware.huggingface-hub:
+  id: 507609c8-74c2-4340-a704-b384b004471d
+  path: technology.systemsoftware.huggingface-hub
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: huggingface-hub
+  description: Fetches the embedding model's files from the Hugging Face hub once, when no bundled model folder is configured; the payload build uses the same call to bundle them.
+  attributes:
+    softwareType: library
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/requirements.txt
+        symbol: huggingface-hub
+  metadata:
+    created_at: 2026-12-13T17:34:57.969Z
+    updated_at: 2026-12-13T17:34:57.969Z
+    version: 1
+technology.systemsoftware.scipy:
+  id: 9d0b49d6-7fb8-4b78-a1fc-8342068dbbf3
+  path: technology.systemsoftware.scipy
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: scipy
+  description: Numerical library that NetworkX's PageRank imports; declared directly because it used to arrive only through scikit-learn and sentence-transformers.
+  attributes:
+    softwareType: library
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/requirements.txt
+        symbol: scipy
+  metadata:
+    created_at: 2026-12-13T17:34:57.969Z
+    updated_at: 2026-12-13T17:34:57.969Z
     version: 1

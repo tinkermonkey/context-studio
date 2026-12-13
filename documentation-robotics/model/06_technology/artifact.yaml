@@ -92,7 +92,7 @@ technology.artifact.runtime-site-packages:
   type: artifact
   layer_id: technology
   name: Runtime Site Packages
-  description: The packages of requirements-runtime.txt installed into payload/python, each at the version in constraints.txt, with bytecode compiled at build time. torch is most of its size.
+  description: The packages of requirements-runtime.txt installed into payload/python, each at the version in constraints.txt, with bytecode compiled at build time. The embedding model runs on onnxruntime, so there is no PyTorch in it.
   attributes:
     artifactType: library
   metadata:
@@ -142,13 +142,15 @@ technology.artifact.embedding-model-files:
   type: artifact
   layer_id: technology
   name: Embedding Model Files
-  description: "payload/model: the sentence-transformers/all-MiniLM-L12-v2 model, loaded from disk through embedding.model_path and never downloaded, so embeddings work with no network."
+  description: "payload/model: the sentence-transformers/all-MiniLM-L12-v2 ONNX export (onnx/model.onnx), tokenizer and pooling files, loaded from disk through embedding.model_path and never downloaded, so embeddings work with no network."
   attributes:
     artifactType: file
   source_reference:
     provenance: manual
     locations:
       - file: app/build_payload.sh
+      - file: local-server/adapters/embedding/onnx_embedding.py
+        symbol: MODEL_FILES
   metadata:
     created_at: 2026-11-24T13:56:14.956Z
     updated_at: 2026-11-24T13:56:14.956Z

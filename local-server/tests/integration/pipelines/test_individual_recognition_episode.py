@@ -47,7 +47,7 @@ def _build_service_over_dr():
     if bundle is None:
         pytest.skip("DR spec checkout not available")
 
-    from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
+    from adapters.embedding.onnx_embedding import OnnxEmbedding
     from adapters.persistence.sqlite.connection import (
         create_local_db_engine,
         create_session_factory,
@@ -61,10 +61,10 @@ def _build_service_over_dr():
     from tests.integration.pipelines._harness.dr_spec import import_dr_spec_bundle
 
     try:
-        emb = SentenceTransformerEmbedding()
+        emb = OnnxEmbedding()
         emb.embed("warmup")
     except Exception as exc:
-        pytest.skip(f"SentenceTransformer unavailable offline: {exc}")
+        pytest.skip(f"Embedding model unavailable offline: {exc}")
 
     engine = create_local_db_engine("sqlite:///:memory:")
     Base.metadata.create_all(engine)

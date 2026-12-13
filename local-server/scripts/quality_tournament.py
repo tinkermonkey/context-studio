@@ -70,7 +70,7 @@ from typing import Any, Awaitable, Callable
 from uuid import uuid4
 
 from adapters.embedding.caching_embedding_service import CachingEmbeddingService
-from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
+from adapters.embedding.onnx_embedding import OnnxEmbedding
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.connection import (
     create_local_db_engine,
@@ -1297,7 +1297,7 @@ async def _amain(args) -> int:
     except benchmark_replay.UnknownTargetError as exc:
         print(f"ERROR: {exc}")
         return 1
-    embedding: EmbeddingService = SentenceTransformerEmbedding()
+    embedding: EmbeddingService = OnnxEmbedding()
     try:
         embedding.embed_batch(["probe"])
     except Exception as exc:
@@ -1309,7 +1309,7 @@ async def _amain(args) -> int:
         return 1
     # Memoize .embed(label) across the whole sweep: the soft metric embeds the
     # same gold and extracted labels in every evaluation, so the
-    # SentenceTransformer forward pass for each distinct label runs once, not
+    # model forward pass for each distinct label runs once, not
     # once per eval. embed_batch (reindex_all) passes through unchanged.
     embedding = CachingEmbeddingService(embedding)
     embed_fn = _make_embed_fn(embedding)

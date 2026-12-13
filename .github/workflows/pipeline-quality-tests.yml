@@ -39,11 +39,13 @@ jobs:
 
     - name: Pre-cache embedding model
       working-directory: local-server
+      env:
+        PYTHONPATH: .
       run: |
         # The cassette-mode quality tests replay LLM calls but compute embeddings
-        # live with the pinned all-MiniLM-L12-v2 model. Download it once here (with
-        # network) so the tests load it from cache; the run step then blocks network.
-        python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L12-v2')"
+        # live with the pinned all-MiniLM-L12-v2 model (its ONNX export). Download it once
+        # here (with network) so the tests load it from cache; the run step then blocks network.
+        python -c "from huggingface_hub import snapshot_download; from adapters.embedding.onnx_embedding import MODEL_FILES; snapshot_download('sentence-transformers/all-MiniLM-L12-v2', allow_patterns=MODEL_FILES)"
 
     - name: Run pipeline quality tests (cassette mode)
       working-directory: local-server
@@ -55,7 +57,6 @@ jobs:
       env:
         PYTHONPATH: .
         HF_HUB_OFFLINE: '1'
-        TRANSFORMERS_OFFLINE: '1'
 
     - name: Generate metrics report
       if: always()

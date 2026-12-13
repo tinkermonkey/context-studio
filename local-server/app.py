@@ -53,7 +53,7 @@ from adapters.decision.registry import build_decision_models
 from adapters.demo import CanonDemoDatasetLoader
 from adapters.embedding.caching_embedding_service import CachingEmbeddingService
 from adapters.embedding.fake_embedding_service import FakeEmbeddingService
-from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
+from adapters.embedding.onnx_embedding import OnnxEmbedding
 from adapters.events.change_recorder import ChangeEventRecorder
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.factories.litmus_factory import build_litmus_measurement, litmus_decision_model
@@ -334,12 +334,12 @@ async def lifespan(app: FastAPI):
         logger.info("Pipeline registries initialized")
 
         # Embedding service
-        embedding_service: SentenceTransformerEmbedding | FakeEmbeddingService
+        embedding_service: OnnxEmbedding | FakeEmbeddingService
         if settings.embedding.provider == EmbeddingProvider.FAKE:
             embedding_service = FakeEmbeddingService()
             logger.warning("Embedding provider is 'fake': no semantic similarity")
         else:
-            embedding_service = SentenceTransformerEmbedding(
+            embedding_service = OnnxEmbedding(
                 model_name="all-MiniLM-L12-v2", model_path=settings.embedding.model_path
             )
         logger.info("EmbeddingService created")

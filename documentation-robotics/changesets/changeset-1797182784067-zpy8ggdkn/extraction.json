@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797182784067-zpy8ggdkn",
+  "changesetName": "extract-7e0cd47..805f9bf",
+  "gitHead": "805f9bf46a50d3661a392528fc82ad0d628789dc",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-13T17:27:12.347Z",
+  "staged": [
+    {
+      "id": "application.applicationcomponent.onnx-embedding",
+      "file": "local-server/adapters/embedding/onnx_embedding.py",
+      "symbol": "OnnxEmbedding",
+      "name": "OnnxEmbedding",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "apm.span.embedding-encode-span",
+    "application.applicationcomponent.sentence-transformer-embedding-adapter"
+  ],
+  "suggestedLinks": [
+    "application.applicationcollaboration.hexagonal-port-adapter-wiring::aggregates::application.applicationcomponent.caching-embedding-service",
+    "application.applicationcollaboration.hexagonal-port-adapter-wiring::aggregates::application.applicationcomponent.onnx-embedding"
+  ],
+  "suggestedDeletes": [
+    "apm.span.embedding-encode-span",
+    "application.applicationcomponent.sentence-transformer-embedding-adapter"
+  ]
+}

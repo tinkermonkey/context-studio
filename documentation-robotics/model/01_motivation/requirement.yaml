@@ -635,7 +635,7 @@ motivation.requirement.desktop-size-and-start-up-budget:
   type: requirement
   layer_id: motivation
   name: Desktop Size Practice and Start-up Time
-  description: There is no size limit. On each release, watch the app size and the download (DMG) size, and look for unused dependencies and files that can be removed; the main known saving is dropping PyTorch (#1880). The UI is usable within 10 s of a warm start (#1721). The first launch after install is allowed longer for Gatekeeper's first scan, migrations and the first reindex.
+  description: "There is no size limit. On each release, watch the app size and the download (DMG) size, and look for unused dependencies and files that can be removed. The main known saving, dropping PyTorch (#1880), is done: embeddings run on onnxruntime, and the .app went from 1583 MiB to 879 MiB (DMG 560 to 371 MiB). The UI is usable within 10 s of a warm start (#1721). The first launch after install is allowed longer for Gatekeeper's first scan, migrations and the first reindex."
   attributes:
     requirementType: non-functional
     priority: high

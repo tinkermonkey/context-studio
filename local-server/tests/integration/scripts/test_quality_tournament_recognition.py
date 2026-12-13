@@ -255,13 +255,13 @@ class TestBuildRecognitionReports:
             pytest.skip("DR spec checkout not available")
         os.environ.setdefault("HF_HUB_OFFLINE", "1")
         os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
-        from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
+        from adapters.embedding.onnx_embedding import OnnxEmbedding
 
         try:
-            embedding = SentenceTransformerEmbedding()
+            embedding = OnnxEmbedding()
             embedding.embed("warmup")
         except OSError as exc:
-            pytest.skip(f"SentenceTransformer unavailable offline: {exc}")
+            pytest.skip(f"Embedding model unavailable offline: {exc}")
 
         reports = await _build_recognition_reports(embedding)
 

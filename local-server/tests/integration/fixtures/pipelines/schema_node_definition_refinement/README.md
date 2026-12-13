@@ -1,6 +1,6 @@
 # Definition Refinement Quality Fixtures
 
-Pinned Embedding Model: **all-MiniLM-L12-v2** (SentenceTransformer)
+Pinned Embedding Model: **all-MiniLM-L12-v2** (ONNX export)
 
 This corpus contains ≥20 curated fixture scenarios covering:
 - **Clarification**: Making vague definitions more precise (e.g., "A pattern" → "A design pattern for...")
