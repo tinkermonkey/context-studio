@@ -1,0 +1,486 @@
+- type: delete
+  elementId: application.applicationcomponent.dr-spec-changes-exporter
+  layerName: application
+  before:
+    id: aed7984e-5a16-486d-838d-71c67596125b
+    path: application.applicationcomponent.dr-spec-changes-exporter
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: DR Spec Changes Exporter
+    description: Exports a decided proposal's applied DR spec changes in the cs-dr-spec-changes/1 format.
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/interchange/dr_spec_changes.py
+          symbol: spec_changes_for
+    metadata:
+      created_at: 2026-11-19T14:51:26.963Z
+      updated_at: 2026-11-19T14:51:26.963Z
+      version: 1
+  timestamp: 2026-12-12T10:50:23.420Z
+  sequenceNumber: 0
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.dr-spec-changes-exporter::assigned-to::application.applicationfunction.spec-changes-for-a-proposal
+  layerName: application
+  before:
+    source: application.applicationcomponent.dr-spec-changes-exporter
+    target: application.applicationfunction.spec-changes-for-a-proposal
+    predicate: assigned-to
+    layer: application
+  timestamp: 2026-12-12T10:50:23.424Z
+  sequenceNumber: 1
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.dr-spec-changes-exporter::realizes::application.applicationservice.proposal-service
+  layerName: application
+  before:
+    source: application.applicationcomponent.dr-spec-changes-exporter
+    target: application.applicationservice.proposal-service
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-12T10:50:23.428Z
+  sequenceNumber: 2
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.dr-spec-changes-exporter::satisfies::motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+  layerName: application
+  before:
+    source: application.applicationcomponent.dr-spec-changes-exporter
+    target: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+  timestamp: 2026-12-12T10:50:23.431Z
+  sequenceNumber: 3
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.dr-spec-changes-exporter::satisfies::motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+  layerName: application
+  before:
+    source: application.applicationcomponent.dr-spec-changes-exporter
+    target: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+  timestamp: 2026-12-12T10:50:23.433Z
+  sequenceNumber: 4
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.interchange-chat-tools::uses::application.applicationcomponent.dr-spec-changes-exporter
+  layerName: application
+  before:
+    source: application.applicationcomponent.interchange-chat-tools
+    target: application.applicationcomponent.dr-spec-changes-exporter
+    predicate: uses
+    layer: application
+  timestamp: 2026-12-12T10:50:23.435Z
+  sequenceNumber: 5
+#
+- type: relationship-delete
+  elementId: application.applicationservice.ontology-repository::serves::application.applicationcomponent.dr-spec-changes-exporter
+  layerName: application
+  before:
+    source: application.applicationservice.ontology-repository
+    target: application.applicationcomponent.dr-spec-changes-exporter
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-12T10:50:23.437Z
+  sequenceNumber: 6
+#
+- type: delete
+  elementId: application.applicationfunction.spec-changes-for-a-proposal
+  layerName: application
+  before:
+    id: a64040b0-1906-4675-be77-3f98e297b1b5
+    path: application.applicationfunction.spec-changes-for-a-proposal
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Spec changes for a proposal
+    description: "spec_changes_for: a decided proposal's applied operations as a cs-dr-spec-changes/1 document; what can't export is listed under skipped with why."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/interchange/dr_spec_changes.py
+          symbol: spec_changes_for
+    metadata:
+      created_at: 2026-11-24T12:37:15.594Z
+      updated_at: 2026-11-24T12:37:15.594Z
+      version: 1
+  timestamp: 2026-12-12T10:50:23.835Z
+  sequenceNumber: 7
+#
+- type: relationship-delete
+  elementId: application.applicationfunction.spec-changes-for-a-proposal::satisfies::motivation.requirement.one-unexportable-operation-never-blocks-a-dr-spec-export
+  layerName: application
+  before:
+    source: application.applicationfunction.spec-changes-for-a-proposal
+    target: motivation.requirement.one-unexportable-operation-never-blocks-a-dr-spec-export
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+  timestamp: 2026-12-12T10:50:23.838Z
+  sequenceNumber: 8
+#
+- type: update
+  elementId: business.contract.dr-interchange-contract
+  layerName: business
+  before:
+    id: 749019d0-471a-43fc-8a71-00e4b1ce5be4
+    path: business.contract.dr-interchange-contract
+    spec_node_id: business.contract
+    type: contract
+    layer_id: business
+    name: DR Interchange Contract
+    description: dr-reflection-plan/1 in; cs-dr-spec-changes/1 and decisions out. Agreed with DR on 2026-10-27 and extended since.
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: rearchitecture/ontology_workbench_proposal.md
+    metadata: &a2
+      created_at: 2026-11-19T16:16:28.348Z
+      updated_at: 2026-11-19T16:16:28.348Z
+      version: 1
+  after:
+    id: 749019d0-471a-43fc-8a71-00e4b1ce5be4
+    path: business.contract.dr-interchange-contract
+    spec_node_id: business.contract
+    type: contract
+    layer_id: business
+    name: DR Interchange Contract
+    description: "dr-reflection-plan/1 in; decisions out. The cs-dr-spec-changes/1 export was removed (#1911): the proposal document replaces it. Agreed with DR on 2026-10-27 and extended since."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T10:50:43.486Z
+  sequenceNumber: 9
+#
+- type: update
+  elementId: application.applicationcomponent.interchange-chat-tools
+  layerName: application
+  before:
+    id: 3d52bad2-ab5d-472b-9caf-f39cdd0451d6
+    path: application.applicationcomponent.interchange-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Interchange Chat Tools
+    description: "Chat/MCP tools for clients: submit a proposal document and read any proposal as one (submit_proposal_document, get_proposal_document); and, until DR moves to the document, submit a DR reflection plan and read spec changes and decisions."
+    attributes: &a1
+      type: internal
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/chat/interchange_tools.py
+          symbol: build_interchange_tools
+    metadata: &a3
+      created_at: 2026-11-19T14:51:26.964Z
+      updated_at: 2026-11-19T14:51:26.964Z
+      version: 1
+  after:
+    id: 3d52bad2-ab5d-472b-9caf-f39cdd0451d6
+    path: application.applicationcomponent.interchange-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Interchange Chat Tools
+    description: "Chat/MCP tools for clients: submit a proposal document and read any proposal as one (submit_proposal_document, get_proposal_document); and, until DR moves to the document, submit a DR reflection plan and read its decisions."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-12T10:50:43.501Z
+  sequenceNumber: 10
+#
+- type: update
+  elementId: motivation.stakeholder.documentation-robotics-project
+  layerName: motivation
+  before:
+    id: cbedceac-26cb-4a6f-821c-3eaa9fe39371
+    path: motivation.stakeholder.documentation-robotics-project
+    spec_node_id: motivation.stakeholder
+    type: stakeholder
+    layer_id: motivation
+    name: Documentation Robotics Project
+    description: Client project whose spec is mirrored as the dr_spec taxonomy (and whose own model is the dataset context-studio); its maintainer agent submits reflection plans over MCP and lands decisions and spec changes in the DR repo.
+    attributes: &a1
+      type: external
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: documentation/field-guide/index.html
+    metadata: &a3
+      created_at: 2026-11-19T16:14:23.186Z
+      updated_at: 2026-11-19T16:14:23.186Z
+      version: 1
+  after:
+    id: cbedceac-26cb-4a6f-821c-3eaa9fe39371
+    path: motivation.stakeholder.documentation-robotics-project
+    spec_node_id: motivation.stakeholder
+    type: stakeholder
+    layer_id: motivation
+    name: Documentation Robotics Project
+    description: Client project whose spec is mirrored as the dr_spec taxonomy (and whose own model is the dataset context-studio); its maintainer agent submits reflection plans over MCP and lands decisions in the DR repo.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-12T10:50:43.507Z
+  sequenceNumber: 11
+#
+- type: update
+  elementId: business.businessactor.documentation-robotics-project
+  layerName: business
+  before:
+    id: 77669409-d859-4625-b63b-376a6c9a18b7
+    path: business.businessactor.documentation-robotics-project
+    spec_node_id: business.businessactor
+    type: businessactor
+    layer_id: business
+    name: Documentation Robotics Project
+    description: Client project whose spec is the mirrored dr_spec taxonomy; its maintainer agent submits reflection plans and lands decisions and spec changes.
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: documentation/field-guide/index.html
+    metadata: &a2
+      created_at: 2026-11-19T16:16:28.347Z
+      updated_at: 2026-11-19T16:16:28.347Z
+      version: 1
+  after:
+    id: 77669409-d859-4625-b63b-376a6c9a18b7
+    path: business.businessactor.documentation-robotics-project
+    spec_node_id: business.businessactor
+    type: businessactor
+    layer_id: business
+    name: Documentation Robotics Project
+    description: Client project whose spec is the mirrored dr_spec taxonomy; its maintainer agent submits reflection plans and lands decisions.
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T10:50:43.515Z
+  sequenceNumber: 12
+#
+- type: update
+  elementId: business.businesscollaboration.client-round-trip-collaboration
+  layerName: business
+  before:
+    id: 413e196e-7cbe-4df9-a78c-83fc9c1c7abf
+    path: business.businesscollaboration.client-round-trip-collaboration
+    spec_node_id: business.businesscollaboration
+    type: businesscollaboration
+    layer_id: business
+    name: Client Round-Trip Collaboration
+    description: "A client project (DR's or House's maintainer agent), the reviewer and CS jointly carry the round trip: the client submits a plan, the reviewer adjudicates in CS, CS exports decisions and spec changes, and the client lands them and marks the proposal landed. Changeset editing and conflict resolution were retired (#1369, #1400)."
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: rearchitecture/architecture_design.md
+    metadata: &a2
+      created_at: 2026-11-19T16:16:28.348Z
+      updated_at: 2026-11-19T16:16:28.348Z
+      version: 1
+  after:
+    id: 413e196e-7cbe-4df9-a78c-83fc9c1c7abf
+    path: business.businesscollaboration.client-round-trip-collaboration
+    spec_node_id: business.businesscollaboration
+    type: businesscollaboration
+    layer_id: business
+    name: Client Round-Trip Collaboration
+    description: "A client project (DR's or House's maintainer agent), the reviewer and CS jointly carry the round trip: the client submits a plan, the reviewer adjudicates in CS, CS exports the decisions, and the client lands them and marks the proposal landed. Changeset editing and conflict resolution were retired (#1369, #1400); the spec-changes export was removed (#1911)."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T10:50:43.524Z
+  sequenceNumber: 13
+#
+- type: update
+  elementId: business.businessprocess.client-round-trip
+  layerName: business
+  before:
+    id: 7f24c54d-17bd-4f67-b197-159744c89843
+    path: business.businessprocess.client-round-trip
+    spec_node_id: business.businessprocess
+    type: businessprocess
+    layer_id: business
+    name: Client Round Trip
+    description: A client submits a plan, the reviewer adjudicates it in CS, the client reads decisions and spec changes, lands them in its repo and marks the proposal landed.
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: rearchitecture/ontology_workbench_proposal.md
+    metadata: &a2
+      created_at: 2026-11-19T16:16:28.348Z
+      updated_at: 2026-11-19T16:16:28.348Z
+      version: 1
+  after:
+    id: 7f24c54d-17bd-4f67-b197-159744c89843
+    path: business.businessprocess.client-round-trip
+    spec_node_id: business.businessprocess
+    type: businessprocess
+    layer_id: business
+    name: Client Round Trip
+    description: A client submits a plan, the reviewer adjudicates it in CS, the client reads the decisions, lands them in its repo and marks the proposal landed.
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T10:50:43.534Z
+  sequenceNumber: 14
+#
+- type: update
+  elementId: business.businessrole.client-lander
+  layerName: business
+  before:
+    id: 29511afd-48de-45ef-8c31-e0d61d4180eb
+    path: business.businessrole.client-lander
+    spec_node_id: business.businessrole
+    type: businessrole
+    layer_id: business
+    name: Client Lander
+    description: The client-side role that reads decisions and spec changes, writes them into its own spec and records where they landed.
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: documentation/field-guide/index.html
+    metadata: &a2
+      created_at: 2026-11-19T16:16:28.347Z
+      updated_at: 2026-11-19T16:16:28.347Z
+      version: 1
+  after:
+    id: 29511afd-48de-45ef-8c31-e0d61d4180eb
+    path: business.businessrole.client-lander
+    spec_node_id: business.businessrole
+    type: businessrole
+    layer_id: business
+    name: Client Lander
+    description: The client-side role that reads decisions, writes them into its own spec and records where they landed.
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T10:50:43.544Z
+  sequenceNumber: 15
+#
+- type: update
+  elementId: business.businessservice.client-interchange-service
+  layerName: business
+  before:
+    id: 822b6d06-60a3-413e-8458-14078a93a231
+    path: business.businessservice.client-interchange-service
+    spec_node_id: business.businessservice
+    type: businessservice
+    layer_id: business
+    name: Client Interchange Service
+    description: Import client plans and bundles as proposals, run drift checks against a client spec, export decisions, spec changes and bundles, and record landings.
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: documentation/field-guide/index.html
+    metadata: &a2
+      created_at: 2026-11-19T16:16:28.347Z
+      updated_at: 2026-11-19T16:16:28.347Z
+      version: 1
+  after:
+    id: 822b6d06-60a3-413e-8458-14078a93a231
+    path: business.businessservice.client-interchange-service
+    spec_node_id: business.businessservice
+    type: businessservice
+    layer_id: business
+    name: Client Interchange Service
+    description: Import client plans and bundles as proposals, run drift checks against a client spec, export decisions and bundles, and record landings.
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T10:50:43.555Z
+  sequenceNumber: 16
+#
+- type: update
+  elementId: product.softwarecapability.client-interchange
+  layerName: product
+  before:
+    id: 67c30149-722f-42b7-9a30-9d268e4b4cc7
+    path: product.softwarecapability.client-interchange
+    spec_node_id: product.softwarecapability
+    type: softwarecapability
+    layer_id: product
+    name: Client Interchange
+    description: Bundle import and export, DR reflection plans, drift checks, decisions, spec changes and landing records.
+    attributes: &a1
+      status: delivered
+    metadata: &a2
+      created_at: 2026-11-19T16:21:41.306Z
+      updated_at: 2026-11-19T16:21:41.306Z
+      version: 1
+  after:
+    id: 67c30149-722f-42b7-9a30-9d268e4b4cc7
+    path: product.softwarecapability.client-interchange
+    spec_node_id: product.softwarecapability
+    type: softwarecapability
+    layer_id: product
+    name: Client Interchange
+    description: Bundle import and export, DR reflection plans, drift checks, decisions and landing records.
+    attributes: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T10:50:43.567Z
+  sequenceNumber: 17
+#
+- type: update
+  elementId: product.workflowstep.client-lands-the-decisions
+  layerName: product
+  before:
+    id: ac1591d7-560e-4a3c-a257-0bae2ee47a7a
+    path: product.workflowstep.client-lands-the-decisions
+    spec_node_id: product.workflowstep
+    type: workflowstep
+    layer_id: product
+    name: Client Lands the Decisions
+    attributes:
+      sequence: 4
+      action: The client reads decisions and spec changes, lands them and marks the proposal landed
+      outcome: The proposal shows where it landed
+    metadata: &a1
+      created_at: 2026-11-19T16:21:41.309Z
+      updated_at: 2026-11-19T16:21:41.309Z
+      version: 1
+  after:
+    id: ac1591d7-560e-4a3c-a257-0bae2ee47a7a
+    path: product.workflowstep.client-lands-the-decisions
+    spec_node_id: product.workflowstep
+    type: workflowstep
+    layer_id: product
+    name: Client Lands the Decisions
+    attributes:
+      sequence: 4
+      action: The client reads the decisions, lands them and marks the proposal landed
+      outcome: The proposal shows where it landed
+    metadata: *a1
+  timestamp: 2026-12-12T10:50:43.579Z
+  sequenceNumber: 18
+#
+- type: delete
+  elementId: motivation.requirement.one-unexportable-operation-never-blocks-a-dr-spec-export
+  layerName: motivation
+  before:
+    id: adee5eda-9d7a-4ac9-8eaf-6edcf3b52796
+    path: motivation.requirement.one-unexportable-operation-never-blocks-a-dr-spec-export
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: One unexportable operation never blocks a DR spec export
+    description: "#1623: a create without a DR reference takes the reference its entity has now; one with none at all is listed under skipped (with why and the fix) and the proposal's other operations still export."
+    attributes:
+      requirementType: functional
+      priority: high
+    metadata:
+      created_at: 2026-11-24T12:37:04.076Z
+      updated_at: 2026-11-24T12:37:04.076Z
+      version: 1
+  timestamp: 2026-12-12T10:52:26.817Z
+  sequenceNumber: 19
+#
+- type: relationship-delete
+  elementId: motivation.requirement.one-unexportable-operation-never-blocks-a-dr-spec-export::realizes::motivation.outcome.client-changes-land-without-hand-edited-specs
+  layerName: motivation
+  before:
+    source: motivation.requirement.one-unexportable-operation-never-blocks-a-dr-spec-export
+    target: motivation.outcome.client-changes-land-without-hand-edited-specs
+    predicate: realizes
+    layer: motivation
+  timestamp: 2026-12-12T10:52:26.867Z
+  sequenceNumber: 20
+#

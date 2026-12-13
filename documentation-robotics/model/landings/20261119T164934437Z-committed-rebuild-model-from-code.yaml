@@ -1,0 +1,8 @@
+name: rebuild-model-from-code
+committed_at: 2026-11-19T16:49:34.437Z
+action: committed
+reconciled:
+  changeset: rebuild-model-from-code
+  changeset_id: changeset-1795099306929-dmd727eav
+  landed_at: 2026-11-19T16:49:34.437Z
+  code_commit: 2594d7a48b7f067b4cbb6780fc38b54a00839648

@@ -1,0 +1,14 @@
+id: changeset-1797072725728-k9pgrcxrw
+name: extract-e0a5720..3d37a2e
+description: "as-built record for #1911"
+created: 2026-12-12T10:52:05.741Z
+modified: 2026-12-12T11:09:32.038Z
+status: recorded
+baseSnapshot: v2:sha256:e530ade8675eb9db6ae1cf3736783604584e9e60377ad1b96848971cb14a326e
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797072621423-9k2r2jxxl
+scope:
+  since: origin/main
+  codeCommit: 3d37a2eaf135f7f5ddbbb1f9b8f1857b7e35caf9

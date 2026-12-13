@@ -8,6 +8,11 @@ document doesn't carry are listed under `skipped`.
 
 Usage (from local-server/, venv active):
     python scripts/export_proposal_document.py PROPOSAL_ID OUT.json
+
+It reads the databases config.json names and stops, naming the upgrade
+command, when local.db is behind the code. A running server answers the same
+document at GET /api/proposals/{id}/document; a 404 there means the server
+runs older code than this checkout, so restart it on current main.
 """
 
 import argparse
@@ -21,6 +26,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adapters.persistence.sqlite.connection import DatabaseManager
 from adapters.persistence.sqlite.mapping_repo import SQLiteMappingRepository
+from adapters.persistence.sqlite.migrate import DatabaseBehindError, DatabaseKind, require_head
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
 from config import get_config_manager
@@ -35,6 +41,12 @@ def main() -> int:
     args = parser.parse_args()
 
     settings = get_config_manager().get_settings()
+    # A database behind the code fails mid-export on a missing column; say so first
+    try:
+        require_head(DatabaseKind.LOCAL, Path(settings.database.local_db_path))
+    except DatabaseBehindError as error:
+        print(f"Not exporting: {error}", file=sys.stderr)
+        return 1
     db_manager = DatabaseManager()
     db_manager.initialize(
         local_db_url=f"sqlite:///{settings.database.local_db_path}",

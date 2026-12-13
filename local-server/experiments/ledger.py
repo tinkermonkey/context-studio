@@ -75,8 +75,7 @@ documented convention: a pre-reset rejection cannot silently suppress
 retrying the same hypothesis after the baseline it was rejected under no
 longer exists. Any future spec-version upgrade (DR or otherwise) is expected
 to append a new `baseline_reset` entry rather than mutate ontology data
-in place silently — see `scripts/import_dr_ontology.py`, which does this
-automatically on a spec-version change.
+in place silently.
 
 Usage as a library (from Python):
 

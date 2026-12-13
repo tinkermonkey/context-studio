@@ -58,7 +58,6 @@ def test_every_pipeline_type_is_covered():
 
     assert covered == set(PipelineType) - {PipelineType.NO_OP}
     # The ones the script could not run before it was given their services
-    assert (PipelineType.INDIVIDUAL_EXTRACTION, "open_v1") in EVERY_IMPLEMENTATION
     assert (PipelineType.SCHEMA_RELATIONSHIP_REFLECTION, "default") in EVERY_IMPLEMENTATION
     assert (PipelineType.CLAIM_TRIAGE, "default") in EVERY_IMPLEMENTATION
     assert (PipelineType.NOTES_TO_CLAIMS, "default") in EVERY_IMPLEMENTATION

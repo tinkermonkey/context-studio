@@ -42,6 +42,7 @@ from domain.versioning.proposals import OperationType as T
 from domain.versioning.revert_service import RevertService
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
+from tests.utils.reverted_proposals import undo_run
 
 _VOLATILE = {"last_modified", "version", "embedding"}
 
@@ -162,18 +163,12 @@ def test_apply_in_two_goes_then_revert_restores_the_graph(parts):
     assert {e.batch_run_id for e in events} == {proposal.id}
     assert {e.entity_id for e in events} >= {room.id, kit_id, near.id, hall.id, den.id}
 
-    summary = service.revert(proposal.id)
-    assert summary.events_reverted == len(events)
+    assert undo_run(service, proposal.id) == len(events)
 
     after = {name: snap(get(i)) for name, (get, i) in watched.items()}
     assert after == before
     assert repo.get_class(kit_id) is None
     assert repo.get_attribute_definition(result[3].result_entity_id) is None
-
-    closed = service.get(proposal.id)
-    assert closed.status is ProposalStatus.REVERTED
-    seven = next(o for o in closed.operations if o.seq == 7)
-    assert (seven.status, seven.reason) == (OperationStatus.REJECTED, "proposal reverted")
     assert repo.get_class(tool.id).title == "Tool"
 
 
@@ -221,7 +216,7 @@ def test_revert_refused_when_an_outside_move_puts_a_class_in_a_scheme_the_run_ma
     ontology.move_class_to_scheme(x.id, ops[2].result_entity_id)
 
     with pytest.raises(RevertConflictError) as caught:
-        service.revert(proposal.id)
+        undo_run(service, proposal.id)
 
     assert ("class", x.id, ops[2].result_entity_id) in caught.value.blocking
     assert repo.get_class(x.id).concept_scheme_id == ops[2].result_entity_id
@@ -254,7 +249,7 @@ def test_revert_refused_when_an_outside_retype_uses_a_class_the_run_made(parts):
     ontology.remove_class_from_individual(den.id, b.id)
 
     with pytest.raises(RevertConflictError):
-        service.revert(proposal.id)
+        undo_run(service, proposal.id)
 
     assert repo.get_class(c_id) is not None
     assert repo.get_individual(den.id).class_ids == [c_id]
@@ -281,7 +276,7 @@ def test_revert_refused_when_an_outside_move_puts_a_scheme_in_a_taxonomy_the_run
     ontology.update_concept_scheme(scheme.id, taxonomy_id=ops[2].result_entity_id)
 
     with pytest.raises(RevertConflictError):
-        service.revert(proposal.id)
+        undo_run(service, proposal.id)
 
     assert repo.get_concept_scheme(scheme.id).taxonomy_id == ops[2].result_entity_id
     assert repo.get_class(plant.id) is not None
@@ -305,7 +300,7 @@ def test_new_taxonomy_plus_moving_a_non_empty_scheme_into_it_reverts(parts):
     ops = apply_in_order(service, proposal, 1, 2)
     assert repo.get_class(plant.id).taxonomy_id == ops[1].result_entity_id
 
-    service.revert(proposal.id)
+    undo_run(service, proposal.id)
 
     assert repo.get_taxonomy(ops[1].result_entity_id) is None
     assert repo.get_concept_scheme(scheme.id).taxonomy_id == tax.id
@@ -359,7 +354,7 @@ def test_a_restored_class_follows_its_scheme_not_its_snapshot(parts):
     assert apply_seq(service, proposal, 2)[2].status is OperationStatus.APPLIED
     ontology.update_concept_scheme(scheme.id, taxonomy_id=tax.id)
 
-    service.revert(proposal.id)
+    undo_run(service, proposal.id)
 
     restored = repo.get_class(x.id)
     assert restored is not None
@@ -397,7 +392,7 @@ def test_revert_refused_when_it_would_put_back_a_reference_to_what_it_then_delet
     before = graph_state(repo, change_repo)
 
     with pytest.raises(RevertConflictError) as caught:
-        service.revert(proposal.id)
+        undo_run(service, proposal.id)
 
     assert ("individual", den.id, c_id) in caught.value.blocking
     assert graph_state(repo, change_repo) == before
@@ -439,7 +434,7 @@ def test_a_revert_that_fails_partway_changes_nothing(parts, monkeypatch):
 
     monkeypatch.setattr(repo, "save_class", fail_on_second)
     with pytest.raises(RuntimeError, match="disk full"):
-        service.revert(proposal.id)
+        undo_run(service, proposal.id)
 
     assert len(calls) == 2  # the class create was undone and one update restored first
     assert graph_state(repo, change_repo) == before
@@ -474,7 +469,7 @@ def test_the_execution_time_check_refuses_and_rolls_back_what_the_walk_missed(pa
     monkeypatch.setattr(RevertService, "_check_no_outside_dependents", lambda *args: None)
 
     with pytest.raises(RevertConflictError) as caught:
-        service.revert(proposal.id)
+        undo_run(service, proposal.id)
 
     assert ("class", outsider.id, new_id) in caught.value.blocking
     assert graph_state(repo, change_repo) == before
@@ -509,14 +504,13 @@ def test_an_update_of_an_entity_deleted_since_puts_nothing_back(parts):
     apply_seq(service, proposal, 2, force=True)
     ontology.delete_individual(den.id)
 
-    service.revert(proposal.id)
+    undo_run(service, proposal.id)
 
     assert repo.get_class(c_id) is None
     assert repo.get_individual(den.id) is None
-    assert service.get(proposal.id).status is ProposalStatus.REVERTED
 
 
-def test_a_failing_status_write_rolls_the_revert_back(parts, monkeypatch):
+def test_a_failing_status_write_rolls_the_withdraw_back(parts, monkeypatch):
     ontology, repo, change_repo, service = parts
     tax = ontology.create_taxonomy(title="House")
     scheme = ontology.create_scheme(taxonomy_id=tax.id, title="Rooms")
@@ -532,7 +526,7 @@ def test_a_failing_status_write_rolls_the_revert_back(parts, monkeypatch):
         ],
         ProposalSource.USER,
     )
-    service.apply(proposal.id, [o.id for o in proposal.operations])
+    service.apply(proposal.id, [proposal.operations[0].id])
     before = graph_state(repo, change_repo)
 
     def broken(*args, **kwargs):
@@ -540,11 +534,11 @@ def test_a_failing_status_write_rolls_the_revert_back(parts, monkeypatch):
 
     monkeypatch.setattr(service._proposals, "set_status", broken)
     with pytest.raises(RuntimeError, match="status write failed"):
-        service.revert(proposal.id)
+        service.withdraw(proposal.id)
     monkeypatch.undo()
 
     assert graph_state(repo, change_repo) == before
-    assert service.get(proposal.id).status is ProposalStatus.DONE
+    assert service.get(proposal.id).status is ProposalStatus.OPEN
     assert repo.get_class(room.id).description == "Any room"
 
 
@@ -577,7 +571,7 @@ def test_revert_refused_when_an_identifier_is_freed_only_after_it_is_given_back(
     before = graph_state(repo, change_repo)
 
     with pytest.raises(ValueError, match="i_ident"):
-        service.revert(proposal.id)
+        undo_run(service, proposal.id)
 
     assert graph_state(repo, change_repo) == before
     assert (
@@ -631,7 +625,7 @@ def test_attribute_values_set_by_a_proposal_revert(parts):
     drill_values = repo.get_individual(drill.id).data_properties
     assert [(v.property_identifier, v.value) for v in drill_values] == [("brand", "Bosch")]
 
-    service.revert(proposal.id)
+    undo_run(service, proposal.id)
 
     assert repo.get_individual(saw.id) is None
     assert snap(repo.get_individual(drill.id)) == before

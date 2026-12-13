@@ -1,0 +1,15 @@
+id: changeset-1796765471999-830gl1xvw
+name: bundle-v3-class-definitions-attribute-schema
+description: |-
+  Bundle v3 carries a class's standard_reference, evidence_signals and distinguish_from and an attribute's schema as optional keys (context-studio#2030, #2083). No version bump.
+
+  **In scope:** `requirement.bundle-v3-previous-identifiers` description, the bundle import service and the bundle request body descriptions.
+
+  **Done when:** the three descriptions name the new optional keys.
+created: 2026-12-08T21:31:12.030Z
+modified: 2026-12-08T21:36:54.939Z
+status: committed
+baseSnapshot: v2:sha256:3b9e65bf5c734fad988acb8b4117b7d0e76aefbb867d6075041e6c1191ca244c
+origin:
+  kind: plan
+purpose: plan

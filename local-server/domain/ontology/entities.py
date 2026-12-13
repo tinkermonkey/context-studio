@@ -262,8 +262,6 @@ class Dataset:
         taxonomy_id: The taxonomy whose schema the dataset's data uses
         identifier: Slug, unique within the taxonomy
         title: Display name
-        yields_to_schema: Schema operations never block on this dataset's data;
-            its data follows them instead
         created_at: Timestamp of creation
         last_modified: Timestamp of last modification
     """
@@ -272,7 +270,6 @@ class Dataset:
     taxonomy_id: str
     identifier: str
     title: str
-    yields_to_schema: bool = False
     created_at: datetime | None = None
     last_modified: datetime | None = None
 
@@ -299,6 +296,9 @@ class Individual:
         description: Optional longer description
         data_properties: List of data property values for this individual
         external_references: List of references to external knowledge bases
+        alternative_labels: Other names for the same thing, which the duplicate
+            checks match like the title (a title merged away from another
+            individual is kept here, see ProposalService's merge)
         created_at: Timestamp of creation
         last_modified: Timestamp of last modification
         version: Version number for optimistic concurrency control
@@ -319,6 +319,7 @@ class Individual:
     status: Status = Status.DRAFT
     source_run_id: str | None = None
     dataset_id: str | None = None
+    alternative_labels: list[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         """Validate individual invariants."""

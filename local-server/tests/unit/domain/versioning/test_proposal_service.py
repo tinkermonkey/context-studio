@@ -157,6 +157,40 @@ def ids(proposal, *seqs):
     return [ops[s].id for s in seqs]
 
 
+# ---------------------------------------------------------------- short ids
+
+
+class TestShortId:
+    def test_get_resolves_the_start_of_an_id(self, service, proposals, graph):
+        proposal = propose(
+            service, graph, draft(1, T.UPDATE, K.CLASS, graph["room"], description="A")
+        )
+
+        assert service.get(proposal.id[:8]).id == proposal.id
+        assert service.get(proposal.id[:8].upper()).id == proposal.id
+        assert service.get(proposal.id).id == proposal.id
+
+    def test_a_start_two_proposals_share_is_not_guessed(self, service, proposals, graph):
+        first = propose(service, graph, draft(1, T.UPDATE, K.CLASS, graph["room"], description="A"))
+        second = propose(
+            service, graph, draft(1, T.UPDATE, K.CLASS, graph["room"], description="B")
+        )
+        stored = proposals._proposals[second.id]
+        del proposals._proposals[second.id]
+        stored.id = first.id[:12] + "0" * 24
+        proposals._proposals[stored.id] = stored
+
+        with pytest.raises(ChangeProposalNotFoundError, match="2 proposals start with it"):
+            service.get(first.id[:6])
+
+    def test_an_unknown_or_too_short_start_says_to_pass_the_full_id(self, service, graph):
+        propose(service, graph, draft(1, T.UPDATE, K.CLASS, graph["room"], description="A"))
+
+        for text in ("ffffffff", "abc", "not-an-id"):
+            with pytest.raises(ChangeProposalNotFoundError, match="pass the full id"):
+                service.get(text)
+
+
 # ---------------------------------------------------------------- propose
 
 
@@ -730,38 +764,6 @@ class TestRejectAndRevert:
         rejected = service.reject(proposal.id, ids(proposal, 1), note="Keep it")
         assert rejected.operations[0].status is OperationStatus.REJECTED
 
-    def test_revert_delegates_rejects_pending_and_closes(self, service, graph, reverter):
-        proposal = propose(
-            service,
-            graph,
-            draft(1, T.UPDATE, K.CLASS, graph["room"], description="Any room"),
-            draft(2, T.UPDATE, K.CLASS, graph["kitchen"], description="Cooking"),
-        )
-        service.apply(proposal.id, ids(proposal, 1))
-        result = service.revert(proposal.id)
-
-        assert reverter.reverted == [proposal.id] and result.run_id == proposal.id
-        reverted = service.get(proposal.id)
-        assert reverted.status is ProposalStatus.REVERTED
-        ops = by_seq(reverted)
-        assert ops[1].status is OperationStatus.APPLIED
-        assert (ops[2].status, ops[2].reason) == (OperationStatus.REJECTED, "proposal reverted")
-        with pytest.raises(ChangeProposalStateError):
-            service.apply(proposal.id, ids(proposal, 2))
-
-    def test_a_refused_revert_leaves_the_proposal_as_it_was(self, proposals, ontology, repo, graph):
-        service = ProposalService(
-            proposals, ontology, repo, StubRevertService(ValueError("can't undo"))
-        )
-        proposal = propose(
-            service, graph, draft(1, T.UPDATE, K.CLASS, graph["room"], description="Any room")
-        )
-        with pytest.raises(ValueError):
-            service.revert(proposal.id)
-        unchanged = service.get(proposal.id)
-        assert unchanged.status is ProposalStatus.OPEN
-        assert unchanged.operations[0].status is OperationStatus.PENDING
-
 
 # ------------------------------------------------- review fixes (regressions)
 
@@ -927,20 +929,6 @@ class TestDerivedFieldsAndStatus:
         rejected = service.reject(proposal.id, ids(proposal, 1), note="Leave it")
         assert rejected.status is ProposalStatus.DONE
 
-    def test_revert_rejects_failed_operations_too(self, service, graph, ontology):
-        proposal = propose(
-            service,
-            graph,
-            draft(1, T.UPDATE, K.CLASS, graph["room"], description="Any room"),
-            draft(2, T.UPDATE, K.CLASS, graph["kitchen"], description="Cooking"),
-        )
-        ontology.update_class(graph["room"], description="Edited meanwhile")
-        service.apply(proposal.id, ids(proposal, 1, 2))
-        service.revert(proposal.id)
-        ops = by_seq(service.get(proposal.id))
-        assert (ops[1].status, ops[1].reason) == (OperationStatus.REJECTED, "proposal reverted")
-        assert ops[2].status is OperationStatus.APPLIED
-
     def test_attribute_creates_carry_the_run_id(self, service, graph, ontology):
         proposal = propose(
             service,
@@ -997,7 +985,7 @@ class TestConcurrency:
         for action in (
             lambda: service.apply("nope", []),
             lambda: service.reject("nope", []),
-            lambda: service.revert("nope"),
+            lambda: service.propose_reversal("nope"),
         ):
             with pytest.raises(ChangeProposalNotFoundError):
                 action()

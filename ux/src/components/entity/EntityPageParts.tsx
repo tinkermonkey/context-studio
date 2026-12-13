@@ -239,6 +239,18 @@ export function ExternalReferences({ references }: ExternalReferencesProps) {
   );
 }
 
+/** The other names an individual goes by (a merged duplicate's title stays here). */
+export function AlternativeLabels({ labels }: { labels?: string[] }) {
+  if (!labels?.length) return null;
+  return (
+    <IdentitySection title="Alternative labels">
+      <p className="entity-note" data-testid="individual-alternative-labels">
+        {labels.join(", ")}
+      </p>
+    </IdentitySection>
+  );
+}
+
 interface EntityPageStateProps {
   kind: string;
   error: unknown;

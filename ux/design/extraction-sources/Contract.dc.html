@@ -88,7 +88,7 @@ class Component extends DCLogic {
         }
       ],
       evidence: 'operation.evidence[]\n  {source_id, page, start, end, quote}\n\nentity_sources (local.db)\n  entity_id      class | individual | relationship\n  source_id      sources.id (kept if removed)\n  proposal_id    op_seq\n  page, start, end, quote\n  created_at',
-      roundTrip: 'submit_reflection_plan(taxonomy_id, plan)\n  plan: dr-reflection-plan/1\n→ proposal (same as import_dr_reflection_plan.py)\n\nget_spec_changes(proposal_id)\n→ cs-dr-spec-changes/1\n  (same as export_dr_spec_changes.py)\n\nget_decisions(proposal_id)\n→ the decisions REST already serves'
+      roundTrip: 'submit_proposal_document(document)\n  document: context-studio-proposal\n→ proposal (same as import_proposal_document.py)\n\nget_proposal_document(proposal_id)\n→ the document, each operation with its decision\n  (same as GET /api/proposals/{id}/document)'
     };
   }
 }

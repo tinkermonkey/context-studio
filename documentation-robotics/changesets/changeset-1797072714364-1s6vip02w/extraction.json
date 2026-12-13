@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797072714364-1s6vip02w",
+  "changesetName": "extract-e0a5720..bbe8a3a",
+  "gitHead": "bbe8a3a3d20d1dd7125c9200ddedaf35d0f92543",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-12T10:51:54.712Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [
+    "application.applicationcomponent.dr-claims-importer"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": [
+    "application.applicationcomponent.dr-claims-importer"
+  ]
+}

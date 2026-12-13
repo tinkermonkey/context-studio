@@ -30,7 +30,7 @@ from adapters.chat.tools import (
 )
 from adapters.factories.orchestrator_factory import build_run_specific_data
 from adapters.pipelines.run_executor import BackgroundRunExecutor
-from domain.advocacy.entities import Advocate
+from domain.advocacy.entities import Advocate, HitRate
 from domain.advocacy.exceptions import AdvocacyError, OperationNotInProposalError
 from domain.advocacy.opinions import AssessedOpinion, OpinionService, Stance
 from domain.advocacy.services import AdvocateService
@@ -85,8 +85,26 @@ def _int_list(args: dict[str, Any], name: str) -> Optional[list[int]]:
     return value
 
 
-def advocate_view(advocate: Advocate) -> dict[str, Any]:
-    """An advocate as the tools give it; empty values left out."""
+def hit_rate_view(hit_rate: HitRate) -> dict[str, Any]:
+    """Judged claims by validity, and the rate (real_defect / judged, null until one is judged)."""
+    return {
+        "judged": hit_rate.judged,
+        "real_defect": hit_rate.real_defect,
+        "works_as_designed": hit_rate.works_as_designed,
+        "judgment_call": hit_rate.judgment_call,
+        "out_of_scope": hit_rate.out_of_scope,
+        "rate": hit_rate.rate,
+    }
+
+
+def advocate_view(
+    advocate: Advocate, hit_rates: Optional[dict[int, HitRate]] = None
+) -> dict[str, Any]:
+    """
+    An advocate as the tools give it, with its hit rate over all its versions
+    and per persona version (those with a judged claim); empty values left out.
+    """
+    by_version = hit_rates or {}
     view: dict[str, Any] = {
         "id": advocate.id,
         "name": advocate.name,
@@ -97,6 +115,11 @@ def advocate_view(advocate: Advocate) -> dict[str, Any]:
         "version": advocate.version,
         "digest": advocate.digest,
         "retired_at": advocate.retired_at,
+        "hit_rate": hit_rate_view(sum(by_version.values(), HitRate())),
+        "version_hit_rates": (
+            [{"version": v, **hit_rate_view(rate)} for v, rate in sorted(by_version.items())]
+            or None
+        ),
     }
     return {k: v for k, v in view.items() if v is not None}
 
@@ -156,7 +179,12 @@ class ListAdvocatesTool(ToolBase):
         " concern), with their version (bumped by every edit of the persona). Pass taxonomy_id"
         " for that taxonomy's panel, the advocates ask_advocates asks by default."
         " include_retired lists retired advocates too (not with taxonomy_id: a panel"
-        " seats none). Advocates and panels are set in the app, not here."
+        " seats none). Each advocate carries its hit_rate: of the claims its oppose and"
+        " concern opinions became that a person has judged, how many were real_defect,"
+        " works_as_designed, judgment_call or out_of_scope, judged in all, and rate"
+        " (real_defect / judged; null until one is judged), over all its versions and in"
+        " version_hit_rates per persona version. Advocates and panels are set in the"
+        " app, not here."
     )
     input_schema = {
         "type": "object",
@@ -187,7 +215,8 @@ class ListAdvocatesTool(ToolBase):
             advocates = self._advocates.list_advocates(include_retired)
             payload = {}
             summary = f"{len(advocates)} advocates"
-        payload["advocates"] = [advocate_view(a) for a in advocates]
+        hit_rates = self._advocates.hit_rates()
+        payload["advocates"] = [advocate_view(a, hit_rates.get(a.id)) for a in advocates]
         payload["total"] = len(advocates)
         return _outcome(payload, "advocates", summary, [])
 
@@ -205,7 +234,10 @@ class AskAdvocatesTool(ToolBase):
         " ones may not). Each advocate gives an opinion per operation (support, concern,"
         " oppose or no view, with a rationale and maybe a suggested change) and may give"
         " one on the whole proposal. Asking changes nothing in the proposal or the"
-        " taxonomy, so it is allowed on any taxonomy, a mirrored one too. " + OPINIONS_ARE_ADVICE
+        " taxonomy, so it is allowed on any taxonomy, a mirrored one too. Pass claims split"
+        " to end the run by taking the advocates' oppose and concern opinions into claims"
+        " (an agent's notes, their advocate and persona version named), or triage to triage"
+        " them too. " + OPINIONS_ARE_ADVICE
     )
     input_schema = {
         "type": "object",
@@ -220,6 +252,14 @@ class AskAdvocatesTool(ToolBase):
                 "type": "array",
                 "items": {"type": "integer"},
                 "description": "Operations to ask about; the pending ones when omitted",
+            },
+            "claims": {
+                "type": "string",
+                "enum": ["split", "triage"],
+                "description": (
+                    "End the run by splitting the opinions into claims, or also"
+                    " triaging them; no claims when omitted"
+                ),
             },
         },
         "required": ["proposal_id"],
@@ -260,6 +300,11 @@ class AskAdvocatesTool(ToolBase):
             input_data["advocate_ids"] = advocate_ids
         if seqs is not None:
             input_data["seqs"] = seqs
+        claims = optional_str(args, "claims")
+        if claims is not None:
+            if claims not in ("split", "triage"):
+                raise ToolArgumentError("'claims' must be split or triage")
+            input_data["claims"] = claims
         try:
             run = self._executor.submit(
                 PipelineType.ADVOCATE_REVIEW,

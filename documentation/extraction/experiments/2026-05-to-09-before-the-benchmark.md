@@ -27,7 +27,7 @@ An "open" implementation for schema and individual extraction built on spaCy par
 - It never met the production floors (individual precision 0.60, recall 0.50, F1 0.50).
 - Verdict at the time: a high-recall research alternative, not a replacement.
 
-It is still registered as implementation `open_v1` for both pipeline types. On the 2026-11 benchmark its recordings are stale and it is not scored. The direction review recommends deleting it.
+It stayed registered as implementation `open_v1` for both pipeline types until #2038 deleted it in 2026-12, as the direction review recommended. It was never scored on the 2026-11 benchmark.
 
 ## 2026-07: the refinement loop on the triple corpus
 

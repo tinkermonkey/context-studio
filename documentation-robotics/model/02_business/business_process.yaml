@@ -21,7 +21,7 @@ business.businessprocess.client-round-trip:
   type: businessprocess
   layer_id: business
   name: Client Round Trip
-  description: A client submits a plan, the reviewer adjudicates it in CS, the client reads decisions and spec changes, lands them in its repo and marks the proposal landed.
+  description: A client submits a plan, the reviewer adjudicates it in CS, the client reads the decisions, lands them in its repo and marks the proposal landed.
   source_reference:
     provenance: manual
     locations:
@@ -69,7 +69,7 @@ business.businessprocess.triage-claims:
   type: businessprocess
   layer_id: business
   name: Triage Claims
-  description: Notes become atomic claims, a decision model triages them, the reviewer gives a verdict, and fixes go back as proposals.
+  description: "Notes become atomic claims, a decision model triages them, a person gives a verdict, and fixes go back as proposals that resolve them. It runs after a proposal is decided (its notes, decision reasons and advocates' concerns, #2023, #2024) and as an SME talks a taxonomy through with an agent (#2021)."
   source_reference:
     provenance: manual
     locations:

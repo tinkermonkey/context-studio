@@ -20,7 +20,7 @@ product.feature.proposal-queue-and-detail:
   type: feature
   layer_id: product
   name: Proposal Queue and Detail
-  description: "Proposal list with the needs-decision banner, status filters (reversed included) and a search box (words or the start of an id), and each proposal's header and status strip: the copyable short id, apply, revert in place while unlanded (with a preview of overwritten edits) or propose the reversal once landed, landed and reversal chips, apply results, revert conflicts, export and compare. /app/proposals/<short id> opens a proposal by its short id."
+  description: "Proposal list with the needs-decision banner, status filters (reversed included) and a search box (words or the start of an id), and each proposal's header and status strip: the copyable short id, apply, revert (which proposes the reversal of a decided proposal), landed and reversal chips, apply results, export and compare. /app/proposals/<short id> opens a proposal by its short id."
   attributes:
     priority: high
     status: delivered
@@ -81,21 +81,6 @@ product.feature.approval-policy:
   layer_id: product
   name: Approval Policy
   description: Per-taxonomy auto-apply rules for routine changes. REST only; no screen.
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.check-drift:
-  id: 7db54184-cf3a-477d-8185-e9e791109d34
-  path: product.feature.check-drift
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Check Drift
-  description: Compare the mirrored dr_spec taxonomy with the DR spec on disk and propose the difference (from the taxonomy page).
   attributes:
     priority: medium
     status: delivered
@@ -200,7 +185,7 @@ product.feature.claims-page:
   type: feature
   layer_id: product
   name: Claims Page
-  description: "/app/claims: filter, claim inspector, verdicts and export."
+  description: "/app/claims: filter (by state, default those still needing attention, and by the proposal a claim's note came from), claim inspector (state, verdict history, the resolving proposal, supersession), verdicts, a one-click agree on claims from the person's own decision reasons, and export (#2022, #2023, #2028)."
   attributes:
     priority: medium
     status: delivered
@@ -415,10 +400,10 @@ product.feature.reversal-proposals:
   type: feature
   layer_id: product
   name: Reversal Proposals
-  description: "Undo a landed proposal by proposing its reversal: a new proposal built from the run's change events (restoring deleted entities with their ids), decided one by one or all at once, linked both ways to the original, which becomes reversed ('N of M changes reversed')."
+  description: "Undo a decided proposal by proposing its reversal: a new proposal built from the run's change events (restoring deleted entities with their ids), decided operation by operation like any other, on top of the latest state."
   attributes:
     priority: high
-    status: planned
+    status: delivered
     size: l
   source_reference:
     provenance: manual
@@ -673,7 +658,7 @@ product.feature.advocates-page:
   type: feature
   layer_id: product
   name: Advocates page
-  description: Define, edit and retire advocates, and assign a panel of them to each taxonomy.
+  description: Define, edit and retire advocates, and assign a panel of them to each taxonomy. Each advocate shows its hit rate per persona version from judged claims (#2025).
   attributes:
     priority: medium
     status: proposed
@@ -794,4 +779,115 @@ product.feature.capture-the-why-in-review:
   metadata:
     created_at: 2026-12-05T01:07:56.325Z
     updated_at: 2026-12-05T01:07:56.325Z
+    version: 1
+product.feature.claims-from-conversations:
+  id: 90c9de63-f5ba-4924-81f4-67d92df07c15
+  path: product.feature.claims-from-conversations
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Claims from conversations
+  description: "#2021: when a subject-matter expert works through a taxonomy with Claude Code or another MCP client, a problem or intent they state becomes a claim (submit_claims, note source reviewer, note ref conversation:<client>:<date>, note text their words) and their judgment a verdict (judge_claim, adjudicated_by their name). The agent checks list_claims on the entity first so a judgment lands on the existing claim. The MCP server's instructions say when to record; the practice's rules (tinkermonkey/claude-plugins) say the same for Claude Code sessions."
+  attributes:
+    status: delivered
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:13.829Z
+    updated_at: 2026-12-05T13:11:13.829Z
+    version: 1
+product.feature.proposals-resolve-claims:
+  id: 70e7816b-2dea-428b-b7ed-3fe14ad101c5
+  path: product.feature.proposals-resolve-claims
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Proposals resolve claims
+  description: "#2022: a proposal's operation names the claims it resolves (resolves_claim_ids: REST create and amend, MCP propose_changes); once that operation applies, each claim reads resolved with the operation and its proposal named (resolved_by_operation_id, resolved_by_proposal_id, derived on read from the applied operation, not stored on the claim). Rejected, withdrawn or reverted, the claims stay or return to open. list_claims and the Claims page show the state (open, resolved, not a defect) and filter by it."
+  attributes:
+    status: delivered
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:13.829Z
+    updated_at: 2026-12-05T13:11:13.829Z
+    version: 1
+product.feature.claim-history:
+  id: d519d664-af7e-4b21-89e2-cc49930d2383
+  path: product.feature.claim-history
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Claim history
+  description: "#2028: a claim reads open, triaged, judged, resolved, not a defect or superseded; lists and the Claims page default to those still needing attention. A re-split supersedes instead of deleting, verdicts keep their history, a note's text is stored once, and the claims export carries states, verdict history and supersession."
+  attributes:
+    status: planned
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:13.829Z
+    updated_at: 2026-12-05T13:11:13.829Z
+    version: 1
+product.feature.proposal-review-splits-its-reasons-into-claims:
+  id: 7a0a46bb-a132-4fb3-af99-3297f3ec8b04
+  path: product.feature.proposal-review-splits-its-reasons-into-claims
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Proposal review splits its reasons into claims
+  description: "#2023: once a proposal's operations are decided, an agent runs notes_to_claims with scope proposal_id (proposers' op:<operation id> notes and decision:<decision id> reasons, and advocates' opinions) and then claim_triage on the claims it stored, over MCP (so it works for a mirrored taxonomy such as dr_spec); the proposal tools' descriptions and the practice's proposal review (practice:pr-review, /review-and-merge) say to. Claims split from Austin's own decision reasons wait for his verdict, with a one-click agree on the Claims page; the Claims page filters by the proposal a claim's note came from."
+  attributes:
+    status: delivered
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:13.829Z
+    updated_at: 2026-12-05T13:11:13.829Z
+    version: 1
+product.feature.advocate-concerns-become-claims:
+  id: 564b313d-b938-4e2b-857c-b5a4ac7c3a98
+  path: product.feature.advocate-concerns-become-claims
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Advocate concerns become claims
+  description: "#2024: notes_to_claims reads an advocate's oppose and concern opinions as notes (note ref opinion:<opinion id>, text the rationale, subject the operation's target, the cited ids and the target shown to the splitter and the claim's affected entities when it names none, the suggested change shown as what to propose); support and no view are skipped. The claims carry note source agent naming the advocate and persona version (stored on the note, with the advocate id and version derived from the opinion), and a proposal's claims include them. An amended operation leaves its claims in place. advocate_review can end with the split and a triage when asked (claims: split or triage, over the API, the chat and MCP). Over MCP a client's own observations are agent claims too (submit_claims with note_source agent and note_agent)."
+  attributes:
+    status: delivered
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:13.830Z
+    updated_at: 2026-12-05T13:11:13.830Z
+    version: 1
+product.feature.advocate-hit-rate:
+  id: 2a5cc531-a3ca-4ca3-82ae-58865a8f94cf
+  path: product.feature.advocate-hit-rate
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Advocate hit rate
+  description: "#2025: each advocate shows its hit rate (real defects over the claims from its opinions that a person judged), overall and per persona version, with the judged claims behind it by verdict; on the Advocates page (table column and inspector) and in list_advocates and the advocates API."
+  attributes:
+    status: delivered
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/advocates/AdvocateInspector.tsx
+        symbol: AdvocateInspector
+  metadata:
+    created_at: 2026-12-05T13:11:13.830Z
+    updated_at: 2026-12-05T13:11:13.830Z
+    version: 1
+product.feature.extraction-fills-class-attributes:
+  id: a61b021a-dd15-4e29-a2bc-fe6d20d4bab0
+  path: product.feature.extraction-fills-class-attributes
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Extraction Fills Class Attributes
+  description: The extraction proposal's individuals carry the attribute values the source states (a requirement's obligation or priority, for example) as data_properties on their create operations, so a reviewer starts from them instead of setting every value by hand. Off per configuration with fill_attributes.enabled false; a configuration may name another model for it.
+  attributes:
+    priority: high
+    status: delivered
+    size: m
+  metadata:
+    created_at: 2026-12-08T21:16:52.416Z
+    updated_at: 2026-12-08T21:16:52.416Z
     version: 1

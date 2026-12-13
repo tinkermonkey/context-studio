@@ -49,7 +49,7 @@ ux.actioncomponent.revert-control:
   type: actioncomponent
   layer_id: ux
   name: Revert Control
-  description: "Header control: 'Revert proposal' while unlanded (its dialog's confirm calls the in-place revert), 'Propose the reversal…' once landed (its dialog's confirm creates the reversal proposal); hidden while a reversal is open. Reads the landing state from the proposal."
+  description: "Header control on a decided proposal: 'Revert proposal' opens the Propose Reversal dialog, whose confirm creates the reversal proposal and opens it."
   attributes:
     type: button
     label: Revert proposal / Propose the reversal…
@@ -158,6 +158,24 @@ ux.actioncomponent.proposal-short-id:
     created_at: 2026-12-01T14:41:08.708Z
     updated_at: 2026-12-01T14:41:08.708Z
     version: 1
+ux.actioncomponent.agree-with-my-reason:
+  id: 0a512171-9db8-4969-8136-d90cd5421a6e
+  path: ux.actioncomponent.agree-with-my-reason
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Agree With My Reason
+  description: "#2023, #2058: on a claim split from the person's own decision reason, one click records the claim's triage as their verdict, with their reason as rationale; the button names the validity it records (e.g. 'Agree: works as designed'), is disabled with a note to triage first when the claim is untriaged, and no verdict is recorded without the click."
+  attributes:
+    type: button
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/claims/AgreeWithReason.tsx
+        symbol: AgreeWithReason
+  metadata:
+    created_at: 2026-12-05T13:11:08.312Z
+    updated_at: 2026-12-05T13:11:08.312Z
 ux.actioncomponent.review-focus-toggle:
   id: 0274b5c6-4216-4fd8-8108-275868be1ba1
   path: ux.actioncomponent.review-focus-toggle
@@ -165,7 +183,7 @@ ux.actioncomponent.review-focus-toggle:
   type: actioncomponent
   layer_id: ux
   name: Review Focus Toggle
-  description: "Focus / Leave focus in the operations pane header (aria-pressed, F): puts the source, operations and inspector over the whole window; Escape leaves."
+  description: "Focus / Leave focus in the operations pane header (aria-pressed, F): puts the source, operations and inspector over the whole window; Escape leaves. The choice is remembered per viewer in local storage, so the next proposal opens focused (#2063)."
   attributes:
     type: button
     label: Focus
@@ -177,6 +195,8 @@ ux.actioncomponent.review-focus-toggle:
       - file: ux/src/components/proposals/ProposalDetailPage.tsx
         symbol: ProposalDetailPage
       - file: ux/src/components/proposals/review/review.css
+      - file: ux/src/components/proposals/review/focusMode.ts
+        symbol: useFocusMode
   metadata:
     created_at: 2026-12-05T13:26:42.725Z
     updated_at: 2026-12-05T13:26:42.725Z
@@ -205,4 +225,71 @@ ux.actioncomponent.gold-mark-correct:
   metadata:
     created_at: 2026-12-05T13:26:42.725Z
     updated_at: 2026-12-05T13:26:42.725Z
+    version: 1
+ux.actioncomponent.review-focus-enter:
+  id: 57e4b440-516d-4ab1-b97d-f861751f146a
+  path: ux.actioncomponent.review-focus-enter
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Review Focus Enter
+  description: "Focused review in the proposal page header (F): enters focus mode, so the source, operations and details fill the window without scrolling past the summary and advocate panels first (#2063)."
+  attributes:
+    type: button
+    label: Focused review
+    icon: fullscreen
+    style: ghost
+    channel: web
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/ProposalDetailPage.tsx
+        symbol: ProposalDetailPage
+  metadata:
+    created_at: 2026-12-08T13:51:58.304Z
+    updated_at: 2026-12-08T13:51:58.304Z
+    version: 1
+ux.actioncomponent.accept-with-another-title:
+  id: 0e5a4063-90c8-40f2-937a-1f2202ab298d
+  path: ux.actioncomponent.accept-with-another-title
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Accept With Another Title
+  description: "OR ANOTHER TITLE in the review inspector, for an individual create awaiting a decision (key T): an inline title field filled with the proposed title and an optional class pick; Enter accepts it with edits {title, class_ids?}, recorded as applied_with_edits. The decision line then reads 'Accepted as <title>, proposed <title>'. Disabled, with a note, while an existing individual is chosen (#2069)."
+  attributes:
+    type: button
+    label: Accept with another title
+    style: secondary
+    channel: web
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/AcceptWithTitle.tsx
+        symbol: AcceptWithTitle
+  metadata:
+    created_at: 2026-12-08T17:02:06.286Z
+    updated_at: 2026-12-08T17:02:06.286Z
+    version: 1
+ux.actioncomponent.use-possible-duplicate:
+  id: 5e5ec0e7-6056-4e69-994a-b460b3a01b47
+  path: ux.actioncomponent.use-possible-duplicate
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Use Possible Duplicate
+  description: "Possible duplicate callout in the review inspector, on an individual create awaiting a decision: each match found since the proposal was made, why it matched and the proposal that landed it, with Use this one, which applies the create as that individual through chosen_alternatives so its relationships follow it. A create that failed on an exact title clash offers the clashing one as Use the existing one (#2067)."
+  attributes:
+    type: button
+    label: Use this one
+    style: secondary
+    channel: web
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/PossibleDuplicates.tsx
+        symbol: PossibleDuplicates
+  metadata:
+    created_at: 2026-12-08T17:39:22.005Z
+    updated_at: 2026-12-08T17:39:22.005Z
     version: 1

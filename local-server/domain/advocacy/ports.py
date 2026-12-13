@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from domain.advocacy.entities import Advocate, AdvocateVersion
+from domain.advocacy.entities import Advocate, AdvocateVersion, HitRate
 from domain.advocacy.opinions import AdvocateOpinion
 
 
@@ -48,6 +48,14 @@ class AdvocateRepository(Protocol):
 
     def remove_from_panels(self, advocate_id: str) -> None:
         """Take an advocate off every panel it sits on."""
+        ...
+
+    def hit_rates(self) -> dict[str, dict[int, HitRate]]:
+        """
+        Each advocate's judged claims by persona version (see HitRate): advocate
+        id -> version -> counts. Advocates and versions with no judged claim are
+        absent.
+        """
         ...
 
 

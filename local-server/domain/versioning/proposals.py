@@ -163,6 +163,10 @@ class OperationType(str, Enum):
     UPDATE = "update"
     MOVE = "move"
     DELETE = "delete"
+    # Individuals only: merge the individuals in fields["merged_ids"] into the
+    # target (the survivor), which takes over their relationships, sources,
+    # references and titles (as alternative labels), and delete them
+    MERGE = "merge"
 
 
 class OperationKind(str, Enum):
@@ -201,6 +205,55 @@ class AlternativeKind(str, Enum):
 
     # An individual already in the dataset that the create may be (a near match)
     EXISTING = "existing"
+
+
+class DuplicateMatch(str, Enum):
+    """How an individual create was found to resemble one already in its dataset."""
+
+    # The same title (ignoring case), in any class of the dataset
+    TITLE = "title"
+    # The same `individual_key` among the individuals of its classes ("Mastodon" and "Mastodon Inc.")
+    KEY = "key"
+    # A title embedding at least as close as recognition's threshold
+    SIMILARITY = "similarity"
+
+
+@dataclass(frozen=True)
+class PossibleDuplicate:
+    """
+    An individual already in the dataset that a pending individual create may
+    duplicate, found when the proposal is read or applied (the dataset as it
+    is then). Evidence for a reviewer: nothing acts on it.
+
+    Attributes:
+        individual_id: The existing individual
+        title: Its title
+        class_ids: Its classes
+        class_titles: Their titles, in the same order
+        matched_by: How the create resembles it
+        similarity: The title similarity (0 to 1) when matched_by is similarity
+        same_class: It is in one of the create's classes (an exact title there
+            is what makes the create fail)
+        offered: It was already among the create's near matches (`alternatives`)
+            when the proposal was made, so the card showed it; False means it
+            came into the dataset, or was first matched, since
+        created_at: When the individual was created
+        proposal_id: The proposal whose apply created it, when the change history
+            records one and that still exists
+        proposal_title: That proposal's title
+    """
+
+    individual_id: str
+    title: str
+    class_ids: tuple[str, ...]
+    class_titles: tuple[str, ...]
+    matched_by: DuplicateMatch
+    similarity: float | None
+    same_class: bool
+    offered: bool
+    created_at: datetime | None = None
+    proposal_id: str | None = None
+    proposal_title: str | None = None
 
 
 class RejectionReason(str, Enum):
@@ -281,7 +334,7 @@ EDITORIAL_FIELDS = frozenset(
 )
 # List fields where a superset of the current value only adds.
 ADDITIVE_LIST_FIELDS = frozenset(
-    {"allowed_values", "class_ids", "external_references", "lexical_senses"}
+    {"allowed_values", "class_ids", "external_references", "lexical_senses", "alternative_labels"}
 )
 # Map fields where keeping every current key and value only adds.
 ADDITIVE_MAP_FIELDS = frozenset({"attributes"})
@@ -293,6 +346,8 @@ MOVE_FIELDS = {
     OperationKind.CLASS: frozenset({"parent_class_id", "concept_scheme_id"}),
     # A mapping rule moves among its mapping's rules of the same kind
     OperationKind.MAPPING_RULE: frozenset({"position"}),
+    # A relationship's ends move to other entities; it keeps its id and type
+    OperationKind.RELATIONSHIP: frozenset({"source_id", "target_id"}),
 }
 
 
@@ -324,7 +379,7 @@ def classify_scope(
 
 
 def _computed_scope(op: OperationType, fields: dict[str, Any], base: dict[str, Any]) -> ChangeScope:
-    if op in (OperationType.DELETE, OperationType.MOVE):
+    if op in (OperationType.DELETE, OperationType.MOVE, OperationType.MERGE):
         return ChangeScope.BREAKING
     if op is OperationType.CREATE:
         # A required attribute makes every existing individual of its class invalid.
@@ -557,7 +612,8 @@ class OperationDraft:
     create; it is stored, resolved, as `proposed_replacement_id`. `base` and
     `status` are not submitted: the service captures and tracks them.
     `alternatives` are an individual create's near matches (see
-    ProposedOperation).
+    ProposedOperation). `resolves_claim_ids` are the claims of the proposal's
+    taxonomy the operation resolves once it applies.
     """
 
     seq: int
@@ -573,6 +629,7 @@ class OperationDraft:
     claimed_scope: ChangeScope | str | None = None
     replacement: str | None = None
     alternatives: list[dict[str, Any]] = field(default_factory=list)
+    resolves_claim_ids: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -635,6 +692,9 @@ class ProposedOperation:
         amendments: Its earlier versions, oldest first, each {"fields",
             "base", "rationale", "probability", "evidence", "amended_at"}: what
             an amendment replaced (#1624)
+        resolves_claim_ids: Ids of the taxonomy's claims this operation resolves:
+            once it applies they read resolved, with it named; while it is
+            pending, rejected or withdrawn they stay as they were
         split_from: Made by a reviewer's split (ProposalService.split): for a
             part, the individual create it was split from; for a relationship
             carried over to a part, the relationship create it copies. None
@@ -673,7 +733,11 @@ class ProposedOperation:
     amended_at: datetime | None = None
     amendments: list[dict[str, Any]] = field(default_factory=list)
     text_edits: dict[str, list[dict[str, str]]] = field(default_factory=dict)
+    resolves_claim_ids: list[str] = field(default_factory=list)
     split_from: str | None = None
+    # Not stored: set on the proposal an apply returns, for an individual create it
+    # applied, from just before it applied (see ProposalService.possible_duplicates)
+    possible_duplicates: list[PossibleDuplicate] = field(default_factory=list)
     id: str = field(default_factory=lambda: str(uuid4()))
 
     def __post_init__(self) -> None:
@@ -698,8 +762,8 @@ class ProposedOperation:
                 raise ValueError("An update needs at least one field")
             if self.kind is OperationKind.RELATIONSHIP and set(self.fields) != {"attributes"}:
                 raise ValueError(
-                    "A relationship update sets only attributes; to change its ends or"
-                    " type, delete it and create another"
+                    "A relationship update sets only attributes; move it to change its"
+                    " ends, or delete it and create another to change its type"
                 )
             moving = sorted(MOVE_FIELDS.get(self.kind, frozenset()) & set(self.fields))
             if moving:
@@ -712,6 +776,8 @@ class ProposedOperation:
                 raise ValueError(
                     f"A {self.kind.value} move sets only {', '.join(sorted(move_fields))}"
                 )
+        if self.op is OperationType.MERGE:
+            self._check_merge()
         if self.ref is not None and self.op is not OperationType.CREATE:
             raise ValueError("Only a create can carry a ref")
         if self.probability is not None and not 0.0 <= self.probability <= 1.0:
@@ -729,6 +795,20 @@ class ProposedOperation:
                 "Only a property (relationship type), class or predicate delete can name a"
                 " replacement"
             )
+
+    def _check_merge(self) -> None:
+        """A merge is of individuals, and names the ones merged: distinct, not its survivor."""
+        if self.kind is not OperationKind.INDIVIDUAL:
+            raise ValueError("Only individuals can be merged")
+        merged = self.fields.get("merged_ids")
+        if set(self.fields) != {"merged_ids"} or not isinstance(merged, list) or not merged:
+            raise ValueError("A merge sets only merged_ids: the individuals merged into the target")
+        if not all(isinstance(item, str) and item for item in merged):
+            raise ValueError("merged_ids must be individual ids")
+        if any(item.startswith("$") for item in [*merged, self.target_id or ""]):
+            raise ValueError("A merge names existing individuals, not a $ref of this proposal")
+        if len(set(merged)) != len(merged) or self.target_id in merged:
+            raise ValueError("merged_ids must be distinct and not the target it merges into")
 
     @property
     def restore(self) -> bool:

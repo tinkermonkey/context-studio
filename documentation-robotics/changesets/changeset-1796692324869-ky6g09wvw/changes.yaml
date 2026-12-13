@@ -1,0 +1,420 @@
+- type: update
+  elementId: data-model.objectschema.claim-note
+  layerName: data-model
+  before:
+    id: 5bba46c7-3f1d-4f80-903e-33809255062d
+    path: data-model.objectschema.claim-note
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Claim Note
+    description: "#2028: a note stored once per taxonomy and ref, read by every claim split from it: ref (op:<id>, decision:<id>, opinion:<id>, conversation:<client>:<date> or a client's own), source (maintainer, reviewer or agent), agent (for source agent: the advocate id and persona version, or a client name such as claude-code), subject, text and the proposal it came from, if any."
+    attributes: &a1
+      type: object
+    metadata: &a2
+      created_at: 2026-12-05T13:11:08.311Z
+      updated_at: 2026-12-05T13:11:08.311Z
+      version: 1
+  after:
+    id: 5bba46c7-3f1d-4f80-903e-33809255062d
+    path: data-model.objectschema.claim-note
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Claim Note
+    description: "#2028: a note stored once per taxonomy and ref (claim_notes), read by every claim split from it: ref (op:<id>, decision:<id>, opinion:<id>, conversation:<client>:<date> or a client's own; the proposal a note came from and who decided stay derived from an op: or decision: ref, not stored), source (maintainer or reviewer; an agent source and its name are #2024's, not built yet) and text. A claim points at its note through note_id and reads the note's text and source."
+    attributes: *a1
+    metadata: *a2
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: ClaimNoteRecord
+  timestamp: 2026-12-08T01:12:27.450Z
+  sequenceNumber: 0
+
+- type: update
+  elementId: data-model.objectschema.claim-verdict
+  layerName: data-model
+  before:
+    id: 5654f898-d03e-45a4-b2dc-c72acb463ffa
+    path: data-model.objectschema.claim-verdict
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Claim Verdict
+    description: "ClaimVerdict: a person's judgment of a claim (validity, category, severity, fix scope, rationale, adjudicated_by, adjudicated_at). #2028: a claim keeps every verdict it was given; the latest is its verdict and the earlier ones its history, a cleared verdict recorded as cleared by whom and when."
+    attributes: &a1
+      type: object
+    metadata: &a2
+      created_at: 2026-12-05T13:11:08.311Z
+      updated_at: 2026-12-05T13:11:08.311Z
+      version: 1
+  after:
+    id: 5654f898-d03e-45a4-b2dc-c72acb463ffa
+    path: data-model.objectschema.claim-verdict
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Claim Verdict
+    description: "ClaimVerdict: a person's judgment of a claim (validity, category, severity, fix scope, rationale, adjudicated_by, adjudicated_at). #2028: a claim keeps every verdict it was given as ClaimVerdictEntry lines in claim_verdicts, oldest first: the latest is its verdict, the earlier ones its verdict_history, and a cleared verdict is an entry with no validity, adjudicated_by the person who cleared it and when. Saying the same judgment again is a no-op."
+    attributes: *a1
+    metadata: *a2
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/claims.py
+          symbol: ClaimVerdict
+  timestamp: 2026-12-08T01:12:27.456Z
+  sequenceNumber: 1
+
+- type: update
+  elementId: data-model.objectschema.claim-entity
+  layerName: data-model
+  before:
+    id: 1155ce47-b6cd-4cf0-b560-1276d49fb09a
+    path: data-model.objectschema.claim-entity
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Claim Entity
+    description: "Domain entity: a claim about a taxonomy (from notes or a client), with its triage and verdict. #2028: it points at its note (Claim Note) instead of copying the note's text, keeps its verdict history (Claim Verdict), and records supersession (superseded_by, superseded_at); its state (open, triaged, judged, resolved, not a defect, superseded) is derived. #2022: resolved_by_operation_id. #2024: note source agent, naming the agent."
+    attributes: &a1
+      type: object
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/claims.py
+          symbol: Claim
+    metadata: &a3
+      created_at: 2026-11-19T14:54:15.821Z
+      updated_at: 2026-11-19T14:54:15.821Z
+      version: 1
+  after:
+    id: 1155ce47-b6cd-4cf0-b560-1276d49fb09a
+    path: data-model.objectschema.claim-entity
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Claim Entity
+    description: "Domain entity: a claim about a taxonomy (from notes or a client), with its triage and verdict. #2028: it points at its note (Claim Note) through the claims table's note_id instead of copying the note's text, keeps its verdict_history (Claim Verdict) and records supersession (superseded_at, superseded_by: the run of the re-split, if a run did it). Only superseded is stored: its state (open, triaged, judged, resolved, not_a_defect, superseded) is derived on read, in that priority (superseded, resolved, a verdict's validity, triage, open). #2022: resolved_by_operation_id. #2024: note source agent, naming the agent (not built yet)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T01:12:27.462Z
+  sequenceNumber: 2
+
+- type: update
+  elementId: api.operation.list-claims
+  layerName: api
+  before:
+    id: c101123f-d8c1-4d00-971f-fde76ec73eac
+    path: api.operation.list-claims
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Claims
+    description: "The taxonomy's claims, oldest first; filters include proposal_id (#2023: claims split from a proposal's operation notes and decision reasons)."
+    attributes: &a1
+      operationId: list_claims_api_taxonomies__taxonomy_id__claims_get
+      summary: List Claims
+      tags: claims
+      http_method: GET
+      http_path: /api/taxonomies/{taxonomy_id}/claims
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/claims_routes.py
+          symbol: list_claims
+    metadata: &a3
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: c101123f-d8c1-4d00-971f-fde76ec73eac
+    path: api.operation.list-claims
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Claims
+    description: "The taxonomy's claims, oldest first. Filters include proposal_id (#2023: claims split from a proposal's operation notes and decision reasons) and, since #2028, state: needs_attention (the default when state is omitted: open, triaged and judged), all, or one of open, triaged, judged, resolved, not_a_defect, superseded. Pass state=all for the view before #2028."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T01:12:27.465Z
+  sequenceNumber: 3
+
+- type: update
+  elementId: api.operation.export-claims
+  layerName: api
+  before:
+    id: a82b7911-1ac8-4cf7-8757-94ad87d38161
+    path: api.operation.export-claims
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Export Claims
+    description: The taxonomy's claims as JSONL, each with its state, verdict history, supersession and resolving operation (#2028), so a taxonomy's claims travel and back up as one file.
+    attributes: &a1
+      operationId: export_claims_api_taxonomies__taxonomy_id__claims_export_get
+      summary: Export Claims
+      tags: claims
+      http_method: GET
+      http_path: /api/taxonomies/{taxonomy_id}/claims/export
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/claims_routes.py
+          symbol: export_claims
+    metadata: &a3
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: a82b7911-1ac8-4cf7-8757-94ad87d38161
+    path: api.operation.export-claims
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Export Claims
+    description: The taxonomy's claims as JSONL, one ClaimResponse per line, each with its state, verdict history, supersession and resolving operation (#2028). The list route's filters apply, but state defaults to all (superseded claims included), so a taxonomy's claims travel and back up as one file. Submitting the lines back (POST /api/taxonomies/{id}/claims) restores superseded claims with their verdicts and history, keeps the history of a claim new to the workspace, and leaves claims already there unchanged.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T01:12:27.473Z
+  sequenceNumber: 4
+
+- type: update
+  elementId: api.operation.submit-claims
+  layerName: api
+  before:
+    id: 89e3419c-2f24-4a0f-b762-84761464d25b
+    path: api.operation.submit-claims
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Submit Claims
+    description: Add claims, or replace those whose key the taxonomy already has.
+    attributes: &a1
+      operationId: submit_claims_api_taxonomies__taxonomy_id__claims_post
+      summary: Submit Claims
+      tags: claims
+      http_method: POST
+      http_path: /api/taxonomies/{taxonomy_id}/claims
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/claims_routes.py
+          symbol: submit_claims
+    metadata: &a3
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: 89e3419c-2f24-4a0f-b762-84761464d25b
+    path: api.operation.submit-claims
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Submit Claims
+    description: Add claims, or replace those whose key the taxonomy already has. A line that carries superseded_at (an export read back in) is stored as a superseded claim with its verdict and verdict_history, and does not count toward repeated keys (#2028); a claim new to the workspace keeps the verdict_history it carries.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T01:12:27.488Z
+  sequenceNumber: 5
+
+- type: update
+  elementId: application.applicationservice.claim-service
+  layerName: application
+  before:
+    id: fca425d5-8b9d-4c65-8cbe-8070d8fa79d6
+    path: application.applicationservice.claim-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Claim Service
+    description: "A taxonomy's claims: submit by key, triage, verdicts, export, agree_with_reason (#2023: a person's verdict on a claim split from their own decision reason, as written). Claims read with the proposal their note came from (note_proposal_id) and who decided (note_decided_by)."
+    attributes: &a1
+      serviceType: synchronous
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/claims.py
+          symbol: ClaimService
+        - file: local-server/domain/versioning/claims.py
+          symbol: ClaimState
+    metadata: &a3
+      created_at: 2026-11-19T14:52:22.372Z
+      updated_at: 2026-11-19T14:52:22.372Z
+      version: 1
+  after:
+    id: fca425d5-8b9d-4c65-8cbe-8070d8fa79d6
+    path: application.applicationservice.claim-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Claim Service
+    description: "A taxonomy's claims: submit by key (a changed text on a triaged or judged claim supersedes it and starts a new claim; a line with superseded_at is restored as superseded), retire_note_claims (a re-split supersedes the claims it dropped that were triaged, judged, ever judged or resolved, and deletes the rest), triage, set_verdict and clear_verdict (each keeps the earlier verdict in the claim's history; the same answer again is a no-op), agree_with_reason (#2023: a person's verdict on a claim split from their own decision reason, as written), and list/count by state (states None means every state but superseded). Claims read with their state, the proposal their note came from (note_proposal_id) and who decided (note_decided_by)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T01:12:27.500Z
+  sequenceNumber: 6
+
+- type: update
+  elementId: ux.view.claims-view
+  layerName: ux
+  before:
+    id: 42b7743f-d101-415a-a34b-eb43ef5cf37e
+    path: ux.view.claims-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Claims View
+    description: "A taxonomy's claims with triage and verdicts, filtered by state (default those still needing attention) and by proposal (?proposal), each row with its state (#2022, #2023, #2028)."
+    attributes: &a1
+      type: page
+      routable: true
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: ux/src/routes/app/claims.tsx
+          symbol: ClaimsRoute
+    metadata: &a3
+      created_at: 2026-11-19T14:59:11.248Z
+      updated_at: 2026-11-19T14:59:11.248Z
+      version: 1
+  after:
+    id: 42b7743f-d101-415a-a34b-eb43ef5cf37e
+    path: ux.view.claims-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Claims View
+    description: "A taxonomy's claims with triage and verdicts, filtered by state (a radio dropdown: needs attention is the default and is left out of the URL; all and each of the six states are the others) and by proposal (?proposal), each row with its state (#2022, #2023, #2028)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T01:12:27.522Z
+  sequenceNumber: 7
+
+- type: update
+  elementId: ux.subview.claim-inspector
+  layerName: ux
+  before:
+    id: beb9b141-8c04-4acf-827d-d3048d704ffb
+    path: ux.subview.claim-inspector
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Claim Inspector
+    description: "Inspector for one claim: state, triage answers, verdict form and verdict history, the proposal that resolved it or the split that superseded it (#2022, #2028), and Agree for a claim from the person's own decision reason (#2023). The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list."
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: ux/src/components/claims/ClaimInspector.tsx
+          symbol: ClaimInspector
+        - file: ux/src/components/claims/ClaimInspector.tsx
+          symbol: ux.src.components.claims.ClaimInspector
+    metadata: &a2
+      created_at: 2026-11-19T15:02:28.473Z
+      updated_at: 2026-11-19T15:02:28.473Z
+      version: 1
+  after:
+    id: beb9b141-8c04-4acf-827d-d3048d704ffb
+    path: ux.subview.claim-inspector
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Claim Inspector
+    description: "Inspector for one claim: state, triage answers, verdict form and verdict history (every earlier verdict and clearing: who, when, what), the proposal that resolved it (#2022) or the re-split that superseded it (claim-superseded line, #2028), and Agree for a claim from the person's own decision reason (#2023). The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-08T01:12:27.548Z
+  sequenceNumber: 8
+
+- type: update
+  elementId: data-store.validationrule.uq-claim-taxonomy-key
+  layerName: data-store
+  before:
+    id: 2408d4ca-04bd-4c44-aa98-2930703599e0
+    path: data-store.validationrule.uq-claim-taxonomy-key
+    spec_node_id: data-store.validationrule
+    type: validationrule
+    layer_id: data-store
+    name: uq_claim_taxonomy_key
+    description: A claim's key is unique within its taxonomy (resubmitting a claim updates it).
+    attributes: &a1
+      ruleType: UNIQUE
+      targetFields: taxonomy_id, key
+      enforcement: STRICT
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: ClaimRecord
+    metadata: &a3
+      created_at: 2026-11-19T15:57:11.230Z
+      updated_at: 2026-11-19T15:57:11.230Z
+      version: 1
+  after:
+    id: 2408d4ca-04bd-4c44-aa98-2930703599e0
+    path: data-store.validationrule.uq-claim-taxonomy-key
+    spec_node_id: data-store.validationrule
+    type: validationrule
+    layer_id: data-store
+    name: uq_claim_taxonomy_key
+    description: "A current claim's key is unique within its taxonomy (resubmitting a claim updates it): a partial unique index on (taxonomy_id, key) where superseded_at is null, so superseded claims may repeat a key (#2028)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T01:12:31.782Z
+  sequenceNumber: 9
+
+- type: update
+  elementId: application.applicationservice.claim-service
+  layerName: application
+  before:
+    id: fca425d5-8b9d-4c65-8cbe-8070d8fa79d6
+    path: application.applicationservice.claim-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Claim Service
+    description: "A taxonomy's claims: submit by key (a changed text on a triaged or judged claim supersedes it and starts a new claim; a line with superseded_at is restored as superseded), retire_note_claims (a re-split supersedes the claims it dropped that were triaged, judged, ever judged or resolved, and deletes the rest), triage, set_verdict and clear_verdict (each keeps the earlier verdict in the claim's history; the same answer again is a no-op), agree_with_reason (#2023: a person's verdict on a claim split from their own decision reason, as written), and list/count by state (states None means every state but superseded). Claims read with their state, the proposal their note came from (note_proposal_id) and who decided (note_decided_by)."
+    attributes: &a1
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/claims.py
+          symbol: ClaimService
+        - file: local-server/domain/versioning/claims.py
+          symbol: ClaimState
+    metadata: &a2
+      created_at: 2026-11-19T14:52:22.372Z
+      updated_at: 2026-11-19T14:52:22.372Z
+      version: 1
+  after:
+    id: fca425d5-8b9d-4c65-8cbe-8070d8fa79d6
+    path: application.applicationservice.claim-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Claim Service
+    description: "A taxonomy's claims: submit by key (a changed text on a triaged or judged claim supersedes it and starts a new claim; a line with superseded_at is restored as superseded), retire_note_claims (a re-split supersedes the claims it dropped that were triaged, judged, ever judged or resolved, and deletes the rest), triage, set_verdict and clear_verdict (each keeps the earlier verdict in the claim's history; the same answer again is a no-op), agree_with_reason (#2023: a person's verdict on a claim split from their own decision reason, as written), and list/count by state (states None means every state but superseded). Claims read with their state, the proposal their note came from (note_proposal_id) and who decided (note_decided_by)."
+    attributes: *a1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/claims.py
+          symbol: ClaimService
+        - file: local-server/domain/versioning/claims.py
+          symbol: ClaimState
+        - file: local-server/domain/versioning/claims.py
+          symbol: ClaimStateFilter
+    metadata: *a2
+  timestamp: 2026-12-08T01:12:31.794Z
+  sequenceNumber: 10
+

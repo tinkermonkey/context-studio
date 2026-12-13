@@ -1,0 +1,10 @@
+id: changeset-1796757321457-04jj3pacn
+name: merge-duplicate-individuals
+description: "#2068: a merge operation on individuals, proposed and reviewed like any other: the survivor takes the merged individuals' relationships (identical ones fold), sources, external references and titles (as alternative labels); pending operations that name a merged individual apply to the survivor; revert restores them. Individuals gain alternative_labels, which the duplicate checks match like a title."
+created: 2026-12-08T19:15:21.480Z
+modified: 2026-12-08T19:23:31.348Z
+status: committed
+baseSnapshot: v2:sha256:420a91643c80dc1ab66e5e22a8c89ed35c6284ae0d7d39d68517795876a89654
+origin:
+  kind: cli
+purpose: plan

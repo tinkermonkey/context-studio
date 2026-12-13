@@ -663,158 +663,6 @@ application.applicationcomponent.pipeline-orchestrator-factory:
     created_at: 2026-11-19T14:51:26.963Z
     updated_at: 2026-11-19T14:51:26.963Z
     version: 1
-application.applicationcomponent.dr-spec-reader:
-  id: a092ce21-d4bf-42ba-aa01-ec0e196617c9
-  path: application.applicationcomponent.dr-spec-reader
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DR Spec Reader
-  description: "Reads a Documentation Robotics spec checkout: manifest, node and relationship schemas, predicate catalog and charter."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/dr_spec.py
-        symbol: iter_node_schemas
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
-application.applicationcomponent.dr-spec-drift-planner:
-  id: 21acff8b-13db-4a8a-8914-05006b7ad7e4
-  path: application.applicationcomponent.dr-spec-drift-planner
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DR Spec Drift Planner
-  description: Plans the drift between a DR spec checkout and the dr_spec taxonomy (DriftPlanner port).
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/dr_drift.py
-        symbol: DrDriftPlanner
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
-application.applicationcomponent.dr-predicate-rules:
-  id: 9c3bd2fa-e90d-4e78-bbd5-ce5e7c5df8a3
-  path: application.applicationcomponent.dr-predicate-rules
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DR Predicate Rules
-  description: ProposalApplyRules for DR predicates on the dr_spec taxonomy.
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/dr_predicates.py
-        symbol: DrPredicateRules
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
-application.applicationcomponent.dr-relationship-rules:
-  id: 981e288c-80ee-4f13-94ac-be86f50df214
-  path: application.applicationcomponent.dr-relationship-rules
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DR Relationship Rules
-  description: "ProposalApplyRules for the DR spec's relationship types: refuses edits and unedited creates or updates whose triple, classes, predicate or cardinality the DR spec can't hold, and completes them with what the triple implies (identifier, DR external reference). A create between DR spec classes that gives no DR reference gets the one its triple names (#2029)."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/dr_relationships.py
-        symbol: DrRelationshipRules
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
-application.applicationcomponent.dr-claims-importer:
-  id: a6cedc06-2647-4dca-b18b-83b88db6ddeb
-  path: application.applicationcomponent.dr-claims-importer
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DR Claims Importer
-  description: Imports DR claims JSONL into a taxonomy's claims, resolving DR spec ids to entity ids.
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/dr_claims.py
-        symbol: import_dr_claims
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
-application.applicationcomponent.dr-reflection-plan-importer:
-  id: 1f734932-1486-4714-a166-da116d42235d
-  path: application.applicationcomponent.dr-reflection-plan-importer
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DR Reflection Plan Importer
-  description: Turns a DR reflection plan into one change proposal on the dr_spec taxonomy.
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/dr_reflection_plan.py
-        symbol: import_reflection_plan
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
-application.applicationcomponent.dr-spec-changes-exporter:
-  id: aed7984e-5a16-486d-838d-71c67596125b
-  path: application.applicationcomponent.dr-spec-changes-exporter
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DR Spec Changes Exporter
-  description: Exports a decided proposal's applied DR spec changes in the cs-dr-spec-changes/1 format.
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/dr_spec_changes.py
-        symbol: spec_changes_for
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
-application.applicationcomponent.dr-decisions-exporter:
-  id: 75c30cb4-bfb5-4ff2-93c2-5ea075af0203
-  path: application.applicationcomponent.dr-decisions-exporter
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DR Decisions Exporter
-  description: The decisions on a reflection-plan proposal, joined to the client's plan by seq.
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/dr_decisions.py
-        symbol: decisions_for
-  metadata:
-    created_at: 2026-11-19T14:51:26.964Z
-    updated_at: 2026-11-19T14:51:26.964Z
-    version: 1
 application.applicationcomponent.mcp-server:
   id: cb96a9df-a7e4-4740-91ed-7db9bc83bfa4
   path: application.applicationcomponent.mcp-server
@@ -822,7 +670,7 @@ application.applicationcomponent.mcp-server:
   type: applicationcomponent
   layer_id: application
   name: MCP Server
-  description: ASGI MCP endpoint at /mcp exposing the chat tools to agent clients with a bearer token.
+  description: "ASGI MCP endpoint at /mcp exposing the chat tools to agent clients with a bearer token. Its instructions say when to record claims (#2021): a person states a problem or intent about a taxonomy -> submit_claims (source reviewer, ref conversation:<client>:<date>, their words); the person judges a claim -> judge_claim with their name; list_claims on the entity first; the agent's own observations as source agent, never as a person's verdict. After a proposal is decided, split its reasons and triage them (#2023)."
   attributes:
     type: service-component
   source_reference:
@@ -860,7 +708,7 @@ application.applicationcomponent.proposal-chat-tools:
   type: applicationcomponent
   layer_id: application
   name: Proposal Chat Tools
-  description: Chat/MCP tools to list, read, propose, land proposals and report DR spec drift.
+  description: Chat/MCP tools to list, read, propose, land proposals and report DR spec drift. propose_changes and amend take, per operation, the claims it resolves (#2022). The proposal tools' descriptions say to split a decided proposal's reasons into claims and triage them (#2023).
   attributes:
     type: internal
   source_reference:
@@ -917,14 +765,14 @@ application.applicationcomponent.claim-chat-tools:
   type: applicationcomponent
   layer_id: application
   name: Claim Chat Tools
-  description: Chat/MCP tools to submit and list a taxonomy's claims.
+  description: "Chat/MCP tools on a taxonomy's claims: submit_claims (note source maintainer, reviewer or agent; an agent's note names the agent in note_agent, such as the client's name, and no other does, #2024; the MCP instructions tell a client to record its own observations that way), list_claims (filtered by state, by proposal (#2022, #2023, #2028; #2024 includes its advocates' opinions) and by note_source (#2024); a claim split from an advocate's opinion carries note_advocate_id and note_advocate_version), and judge_claim (#2021): sets or clears a claim's verdict through ClaimService.set_verdict with adjudicated_by required, the person who judged it by name; its description says a verdict is a judgment a person gave, never the agent's own."
   attributes:
     type: internal
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
       - file: local-server/adapters/chat/claim_tools.py
-        symbol: build_claim_tools
+        symbol: JudgeClaimTool
   metadata:
     created_at: 2026-11-19T14:51:26.964Z
     updated_at: 2026-11-19T14:51:26.964Z
@@ -936,7 +784,7 @@ application.applicationcomponent.interchange-chat-tools:
   type: applicationcomponent
   layer_id: application
   name: Interchange Chat Tools
-  description: "Chat/MCP tools for clients: submit a proposal document and read any proposal as one (submit_proposal_document, get_proposal_document); and, until DR moves to the document, submit a DR reflection plan and read spec changes and decisions."
+  description: "Chat/MCP tools for clients: submit a proposal document and read any proposal as one (submit_proposal_document, get_proposal_document)."
   attributes:
     type: internal
   source_reference:
@@ -1031,7 +879,7 @@ application.applicationcomponent.sqlite-claim-repository:
   type: applicationcomponent
   layer_id: application
   name: SQLite Claim Repository
-  description: ClaimRepository over local.db's claims table.
+  description: ClaimRepository over local.db's claims table, with claim_notes (each note once) and claim_verdicts (verdict history) (#2028).
   attributes:
     type: service-component
   source_reference:
@@ -1366,25 +1214,6 @@ application.applicationcomponent.plain-text-reader:
     created_at: 2026-11-19T14:51:53.023Z
     updated_at: 2026-11-19T14:51:53.023Z
     version: 1
-application.applicationcomponent.sklearn-clusterer:
-  id: 263301c8-d9d4-4ddb-b374-de432126a4c9
-  path: application.applicationcomponent.sklearn-clusterer
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Sklearn Clusterer
-  description: ClusteringPort adapter backed by scikit-learn, used to group candidate concepts.
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/clustering/sklearn_clusterer.py
-        symbol: SklearnClusterer
-  metadata:
-    created_at: 2026-11-19T14:51:53.023Z
-    updated_at: 2026-11-19T14:51:53.023Z
-    version: 1
 application.applicationcomponent.request-guard:
   id: 2294f8b2-f479-4608-a254-301489c6bacd
   path: application.applicationcomponent.request-guard
@@ -1531,7 +1360,7 @@ application.applicationcomponent.advocate-chat-tools:
   type: applicationcomponent
   layer_id: application
   name: Advocate Chat Tools
-  description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel, each with its persona and its stated bar when it has one), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; allowed on a mirrored taxonomy, since it changes nothing) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app."
+  description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel, each with its persona, its stated bar when it has one, and (#2025) its hit rate per persona version from judged claims with the number judged), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; claims split or triage (#2024) ends the run with the opinions as claims; allowed on a mirrored taxonomy, since it changes nothing, though a claims step on one needs the client's own MCP call) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app."
   attributes:
     type: internal
   source_reference:
@@ -1601,4 +1430,23 @@ application.applicationcomponent.litmus-chat-tools:
   metadata:
     created_at: 2026-12-04T23:01:48.297Z
     updated_at: 2026-12-04T23:01:48.297Z
+    version: 1
+application.applicationcomponent.query-parameter-guard:
+  id: 59183466-dec2-4b5b-983e-12aec9897aa4
+  path: application.applicationcomponent.query-parameter-guard
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Query Parameter Guard
+  description: "App-level FastAPI dependency (refuse_unknown_query_params): compares a request's query keys with those the matched route declares, directly or through its dependencies, and answers 422 naming the unknown and the accepted ones."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/query_params.py
+        symbol: refuse_unknown_query_params
+  metadata:
+    created_at: 2026-12-08T21:22:22.391Z
+    updated_at: 2026-12-08T21:22:22.391Z
     version: 1

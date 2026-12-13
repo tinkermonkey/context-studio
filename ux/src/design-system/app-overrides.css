@@ -90,13 +90,12 @@ body.dark-canvas .form-callout--error .form-callout__icon {
   min-width: 0;
 }
 
-/* The canvas (and, with chat open, the page pane) is the one scroller for page
-   content, but Heimdall leaves it unpositioned: an absolutely positioned
-   element with no positioned ancestor in the page (a visually hidden live
-   region) was laid out against the document instead, past the 100vh shell, so
-   the whole app scrolled under the window (#1978). Positioned, they contain it.
-   Drop this when Heimdall positions its canvas (tinkermonkey/heimdall#488). */
-.shell-layout__canvas,
+/* With chat open, the page pane is the scroller for page content, and an
+   absolutely positioned element with no positioned ancestor in the page (a
+   visually hidden live region) was laid out against the document instead,
+   past the 100vh shell, so the whole app scrolled under the window (#1978).
+   Positioned, the pane contains it. Heimdall positions the canvas itself
+   since 0.23. */
 .app-chat-layout--open > .app-chat-layout__page {
   position: relative;
 }

@@ -1522,17 +1522,6 @@ api.responses.get-proposal-responses:
     created_at: 2026-11-19T15:16:15.178Z
     updated_at: 2026-11-19T15:16:15.178Z
     version: 1
-api.responses.get-proposal-decisions-responses:
-  id: 5533a971-6df7-42ba-9992-cc37774d2dde
-  path: api.responses.get-proposal-decisions-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-proposal-decisions-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
 api.responses.add-proposal-operations-responses:
   id: e2826e7f-02e4-4b00-9f5e-b7f253921082
   path: api.responses.add-proposal-operations-responses
@@ -1562,17 +1551,6 @@ api.responses.reopen-operations-responses:
   type: responses
   layer_id: api
   name: reopen-operations-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.revert-proposal-responses:
-  id: 20ce8b81-270c-439e-b310-51d8d5005014
-  path: api.responses.revert-proposal-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: revert-proposal-responses
   metadata:
     created_at: 2026-11-19T15:16:15.178Z
     updated_at: 2026-11-19T15:16:15.178Z
@@ -1797,17 +1775,6 @@ api.responses.import-bundle-responses:
     created_at: 2026-11-19T15:16:15.179Z
     updated_at: 2026-11-19T15:16:15.179Z
     version: 1
-api.responses.dr-spec-drift-responses:
-  id: e00440b3-2f21-4680-b7bb-1055d2f35c90
-  path: api.responses.dr-spec-drift-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: dr-spec-drift-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.179Z
-    updated_at: 2026-11-19T15:16:15.179Z
-    version: 1
 api.responses.list-decision-models-responses:
   id: e755bdab-434f-474d-9d17-9c38099cd88c
   path: api.responses.list-decision-models-responses
@@ -1892,7 +1859,7 @@ api.responses.amend-proposal-responses:
   type: responses
   layer_id: api
   name: Amend Proposal Responses
-  description: "200 the amended proposal (a dry run: validated only); 404 unknown proposal; 409 not open, or a named operation is decided; 422 an invalid operation."
+  description: "200 the amended proposal (a dry run: validated only); 404 unknown proposal; 409 not open; 422 an invalid amendment (an unknown or decided seq, an invalid operation, a blank title), detail.errors by seq."
   metadata:
     created_at: 2026-11-24T12:40:18.623Z
     updated_at: 2026-11-24T12:40:18.623Z
@@ -1922,23 +1889,6 @@ api.responses.propose-reversal-responses:
     locations:
       - file: local-server/adapters/web/proposals_routes.py
         symbol: propose_reversal
-  metadata:
-    created_at: 2026-11-19T16:59:46.682Z
-    updated_at: 2026-11-19T16:59:46.682Z
-    version: 1
-api.responses.preview-revert-responses:
-  id: 1ea57f97-d219-4bc9-ac71-56e38f3c4e8c
-  path: api.responses.preview-revert-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: preview-revert-responses
-  description: "200: RevertPreviewResponse."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/proposals_routes.py
-        symbol: preview_revert
   metadata:
     created_at: 2026-11-19T16:59:46.682Z
     updated_at: 2026-11-19T16:59:46.682Z
@@ -2087,4 +2037,15 @@ api.responses.propose-review-why-responses:
   metadata:
     created_at: 2026-12-05T01:07:56.325Z
     updated_at: 2026-12-05T01:07:56.325Z
+    version: 1
+api.responses.agree-with-claim-responses:
+  id: 17d84c2a-5490-4637-9e55-7c598a477b6c
+  path: api.responses.agree-with-claim-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: agree-with-claim-responses
+  metadata:
+    created_at: 2026-12-05T13:12:59.437Z
+    updated_at: 2026-12-05T13:12:59.437Z
     version: 1

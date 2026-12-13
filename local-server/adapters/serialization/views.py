@@ -58,10 +58,12 @@ def proposal_response(
 ) -> ChangeProposalResponse:
     """
     The REST view of a proposal: stale flags, in-use blockers, replacement
-    checks and domain/range mismatches; for a dry run, each operation's
+    checks, domain/range mismatches and the possible duplicates of its pending and failed
+    individual creates (#2067); for a dry run, each operation's
     auto-apply eligibility too (see ProposalService.auto_apply_operation_ids).
     """
     blockers, usage = service.in_use(proposal, with_usage=with_usage)
+    duplicates = service.possible_duplicates(proposal) if with_usage else None
     return ChangeProposalResponse.from_domain(
         proposal,
         service.stale_operation_ids(proposal),
@@ -69,11 +71,12 @@ def proposal_response(
         service.replacement_checks(proposal),
         service.auto_apply_operation_ids(proposal) if dry_run else None,
         usage,
-        service.dataset_impacts(proposal) if with_usage else None,
         service.alternative_titles(proposal),
+        service.merged_titles(proposal),
         service.domain_range_mismatches(proposal) if with_usage else None,
         links=proposal_links(service, proposal.id),
         mapping_uses=service.mapping_uses(proposal) if with_usage else None,
+        possible_duplicates=duplicates,
     )
 
 

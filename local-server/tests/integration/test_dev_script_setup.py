@@ -137,3 +137,48 @@ def test_backend_only_needs_setup(repos):
     result = run("./dev.sh", "--worktree", "--backend-only", cwd=worktree)
     assert result.returncode != 0
     assert "--setup" in result.stderr
+
+
+def setup_with_main_node_modules(repos, tmp_path: Path, packages: dict[str, bool]):
+    """Run --setup with a fake `npm` and a main node_modules holding `packages`.
+
+    `packages` maps a package name to whether it has a file in it (False leaves an
+    empty folder, as a half-finished install does). The main checkout's install is
+    marked finished with .package-lock.json. Returns the result and whether `npm ci`
+    ran."""
+    main, worktree = repos
+    nm = main / "ux" / "node_modules"
+    nm.mkdir()
+    (nm / ".package-lock.json").write_text("{}")
+    for name, filled in packages.items():
+        (nm / name).mkdir(parents=True)
+        if filled:
+            (nm / name / "package.json").write_text("{}")
+    (main / "local-server" / ".venv").mkdir()
+    fake_bin = tmp_path / "bin"
+    fake_bin.mkdir()
+    npm = fake_bin / "npm"
+    npm.write_text(f'#!/bin/sh\necho "$@" >> {tmp_path}/npm-calls\n')
+    npm.chmod(0o755)
+    env = {"PATH": f"{fake_bin}:/usr/bin:/bin:/usr/local/bin", "HOME": str(tmp_path)}
+    # Reuse the venv the setup would otherwise build: a fake one running the test's Python.
+    fake_venv(main / "local-server" / ".venv", f'exec {sys.executable} "$@"')
+    result = run("./dev.sh", "--worktree", "--setup", cwd=worktree, env=env)
+    return result, (tmp_path / "npm-calls").exists()
+
+
+def test_setup_links_a_finished_node_modules(repos, tmp_path):
+    result, npm_ran = setup_with_main_node_modules(repos, tmp_path, {"react": True})
+    assert result.returncode == 0, result.stderr
+    assert not npm_ran
+    assert (repos[1] / "ux" / "node_modules" / "react").is_symlink()
+
+
+def test_setup_runs_npm_ci_when_the_main_node_modules_is_half_installed(repos, tmp_path):
+    result, npm_ran = setup_with_main_node_modules(
+        repos, tmp_path, {"react": True, "@babel/code-frame": False}
+    )
+    assert result.returncode == 0, result.stderr
+    assert npm_ran
+    assert "half-installed" in result.stdout
+    assert not (repos[1] / "ux" / "node_modules" / "react").is_symlink()

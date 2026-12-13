@@ -528,7 +528,7 @@ body.dark-canvas .gt-chip.irrelevant {
 /* ============ Layered graph view (#1280) ============ */
 
 /* Layer palette — raw RGB channels like Heimdall tokens; always wrap in rgb().
-   12 hues so a full DR model (12 layers) never repeats a color. Keep in sync
+   12 hues so a model of 12 layers never repeats a color. Keep in sync
    with LAYER_PALETTE_SIZE in components/graph/graphLayers.ts. */
 :root {
   --graph-layer-0: 139 92 246; /* violet */
@@ -829,7 +829,7 @@ body.dark-canvas .gt-chip.irrelevant {
 .graph-node-inspector__body .graph-inspector__body {
   overflow-x: hidden;
 }
-/* Long predicates (DR: "layer.type verb layer.type") must not push the target off-panel */
+/* Long predicates ("layer.type verb layer.type") must not push the target off-panel */
 .graph-node-inspector__body .graph-inspector__rel-pred {
   flex: 0 1 auto;
   min-width: 0;

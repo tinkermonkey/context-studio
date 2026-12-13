@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import Markdown from "react-markdown";
 import {
   Button,
   Chip,
@@ -21,18 +22,17 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { useToasts } from "@/components/ui/Toast";
 import { ErrorBanner } from "@/components/ui/ErrorBanner";
 import { usePageBreadcrumbs } from "@/hooks/usePageBreadcrumbs";
+import { markdownComponents } from "@/components/entity/IntentPanel";
 import { linkPath } from "@/lib/entityPaths";
 import { ApplyResults } from "./ApplyResults";
 import { OperationDiff, operationTitle } from "./OperationDiff";
 import { ProposalShortId, shortProposalId } from "./ProposalShortId";
 import { RejectReasonPicker } from "./RejectReasonPicker";
-import { RevertConflict } from "./RevertConflict";
 import { RevertControl } from "./RevertControl";
 import { reversalChips } from "./reversalModel";
 import {
   DEFAULT_THRESHOLD,
   decidedByLabel,
-  DR_TAXONOMY_IDENTIFIER,
   atOrAboveThreshold,
   decisionHeadline,
   decisionProgress,
@@ -99,6 +99,7 @@ import {
   verdictOf,
 } from "./review/reviewModel";
 import { usePaneFold, type PaneFold } from "./review/paneFold";
+import { useFocusMode } from "./review/focusMode";
 import { ReviewElapsed } from "./review/ReviewElapsed";
 import { usePanesHeight } from "./review/usePanesHeight";
 import { useReviewClock } from "./review/useReviewClock";
@@ -166,7 +167,7 @@ interface ProposalDetailPageProps {
  * selected operation in the inspector. Until it is reverted, the reviewer
  * decides here: one at a time in the inspector or by key (A, X, J / K), or in
  * bulk (Select ▾ and the bulk bar; a gold check marks checked rows correct one
- * by one instead); edit a DR triple before accepting it; and revert what the
+ * by one instead); edit a triple before accepting it; and revert what the
  * proposal applied. The three review columns can cover the window (focus, F / Esc).
  */
 export function ProposalDetailPage({
@@ -206,10 +207,12 @@ export function ProposalDetailPage({
   const [chosenGroupBy, setGroupBy] = useState<ListGroupBy>();
   // Bumped by X: the inspector opens its reason step.
   const [rejectPrompt, setRejectPrompt] = useState(0);
+  const [titlePrompt, setTitlePrompt] = useState(0);
   // Reflection answers the reviewer picked over the plan's, by operation.
   const [picksByOperation, setPicksByOperation] = useState<Record<string, Picks>>({});
-  // Focus mode (#1978): the source, list and inspector cover the whole window.
-  const [focused, setFocused] = useState(false);
+  // Focus mode (#1978): the source, list and inspector cover the whole window;
+  // remembered from one proposal to the next (#2063).
+  const [focused, setFocused] = useFocusMode();
   // A gold check's checked rows being marked correct, one by one.
   const [marking, setMarking] = useState<{ done: number; total: number }>();
   // Holds a second Mark click out before the bar re-renders disabled.
@@ -650,6 +653,7 @@ export function ProposalDetailPage({
       confirmRevert ||
       !!marking,
     onReasons: () => setRejectPrompt((n) => n + 1),
+    onTitle: () => setTitlePrompt((n) => n + 1),
     acceptsByKey: (operation) =>
       !isBlocked(operation) && Object.keys(picksByOperation[operation.id] ?? {}).length === 0,
   });
@@ -679,11 +683,8 @@ export function ProposalDetailPage({
   }
 
   const taxonomyLabel = taxonomy?.identifier ?? proposal.taxonomy_id;
-  const isDr = taxonomy?.identifier === DR_TAXONOMY_IDENTIFIER;
   const proposedBy = proposal.source_detail ? ` by ${proposal.source_detail}` : "";
-  const subtitle = [proposal.rationale, `Proposed ${formatAgo(proposal.created_at)}${proposedBy}.`]
-    .filter(Boolean)
-    .join(" ");
+  const subtitle = `Proposed ${formatAgo(proposal.created_at)}${proposedBy}.`;
   const emptyMessage =
     operations.length === 0
       ? proposal.origin?.implementation_id === FROM_SCRATCH_IMPLEMENTATION
@@ -756,7 +757,7 @@ export function ProposalDetailPage({
       ...base,
     };
   };
-  // A DR relationship type's decision: its picks, triple and in-use resolution.
+  // A relationship type's decision: its picks, triple and in-use resolution.
   const typeOf = (operation: ProposedOperation) => {
     if (operation.kind !== "property") return undefined;
     const picks = picksByOperation[operation.id] ?? {};
@@ -848,7 +849,35 @@ export function ProposalDetailPage({
         title={proposal.title}
         idChip={shortProposalId(proposal.id)}
         subtitle={subtitle}
+        actions={
+          <Button
+            variant="ghost"
+            size="sm"
+            className="review-focus-toggle"
+            aria-keyshortcuts="F"
+            title="Focused review: the source, operations and details fill the window (F)"
+            onClick={() => setFocused(true)}
+            data-testid="review-focus-enter"
+          >
+            <Icon name="fullscreen" size={13} />
+            Focused review
+          </Button>
+        }
       />
+
+      {proposal.rationale && (
+        // The proposal's explanation, as markdown (#2064): agents write it with code
+        // spans, lists and emphasis. Long ones scroll inside the block.
+        <div
+          className="intent-markdown proposal-rationale"
+          role="region"
+          aria-label="Rationale"
+          tabIndex={0}
+          data-testid="proposal-rationale"
+        >
+          <Markdown components={markdownComponents}>{proposal.rationale}</Markdown>
+        </div>
+      )}
 
       <div
         className={[
@@ -930,23 +959,11 @@ export function ProposalDetailPage({
           )}
           {deciding && (
             <span className="proposal-summary__actions" data-testid="proposal-actions">
-              {isDr && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  disabled={actions.exporting}
-                  onClick={actions.downloadDecisions}
-                  data-testid="proposal-export-decisions"
-                >
-                  <Icon name="download" size={13} /> Export decisions
-                </Button>
-              )}
               <RevertControl
                 proposal={proposal}
                 busy={actions.busy}
                 confirming={confirmRevert}
                 onConfirmingChange={setConfirmRevert}
-                onRevert={() => void actions.revertProposal()}
               />
             </span>
           )}
@@ -1000,14 +1017,6 @@ export function ProposalDetailPage({
         <p className="review-gold-note" data-testid="review-gold-holdout">
           {HOLDOUT_NOTE}
         </p>
-      )}
-
-      {actions.revertConflict && (
-        <RevertConflict
-          proposal={proposal}
-          conflict={actions.revertConflict}
-          onDismiss={actions.dismissRevertConflict}
-        />
       )}
 
       {actions.lastApplied && (
@@ -1300,6 +1309,7 @@ export function ProposalDetailPage({
               {...(marking ? { busy: true } : {})}
               reverted={reverted}
               rejectPrompt={rejectPrompt}
+              titlePrompt={titlePrompt}
               onShowPassage={
                 sourcePane.shown
                   ? (quote) => {

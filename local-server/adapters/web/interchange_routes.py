@@ -287,6 +287,11 @@ async def export_bundle(
     Loading the returned bundle back into this workspace changes nothing.
     See domain/interchange/bundle.py for the format.
 
+    Compatibility: the export is always the current version, named in `version`. A new
+    optional key never bumps it, so a consumer ignores the keys it does not know; the
+    version is bumped only for a breaking change (a key removed or renamed, its meaning
+    changed, or a new required key). The format's docstring lists what each version added.
+
     Raises:
         HTTPException: 404 if the taxonomy or dataset does not exist; 409 if the
             workspace cannot be expressed as a bundle (an entity has no stored identifier)

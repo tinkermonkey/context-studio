@@ -8,6 +8,8 @@ import type { ProposedOperation } from "@/api/services/proposals";
 import {
   REJECTION_REASONS,
   carriedBySplit,
+  titleChanged,
+  shownTitle,
   isSplit,
   partsOf,
   reasonsFor,
@@ -210,13 +212,13 @@ describe("groups and selection", () => {
 });
 
 describe("classes and reasons", () => {
-  it("names a class by its DR reference, else its title, else its identifier", () => {
+  it("names a class by its external reference, else its title, else its identifier", () => {
     const dr = createClass({
       identifier: "product_feature",
       title: "Feature",
       external_references: [
+        { source: "catalog", identifier: "product.feature" },
         { source: "wikidata", identifier: "Q1" },
-        { source: "documentation_robotics", identifier: "product.feature" },
       ],
     });
     expect(classLabel(dr)).toBe("product.feature");
@@ -416,5 +418,24 @@ describe("splitting an element (#1679)", () => {
       ]),
     ).toEqual([pending, failed]);
     expect(carriedBySplit({ ...element, ref: null }, [pending])).toEqual([]);
+  });
+});
+
+describe("titleChanged (#2069)", () => {
+  const applied = (
+    fields: Record<string, unknown>,
+    applied_fields: Record<string, unknown> | null,
+  ) => ({ status: "applied", op: "create", kind: "individual", fields, applied_fields }) as never;
+
+  it("reads an applied title other than the proposed one as changed, and shows it", () => {
+    const op = applied({ title: "Mastodon server", class_ids: ["c"] }, { title: "Mastodon" });
+    expect(titleChanged(op)).toBe(true);
+    expect(verdictOf(op)).toBe("changed");
+    expect(shownTitle(op)).toBe("Mastodon");
+  });
+
+  it("does not, for the proposed title or no edit", () => {
+    expect(titleChanged(applied({ title: "A" }, null))).toBe(false);
+    expect(titleChanged(applied({ title: "A" }, { title: "A" }))).toBe(false);
   });
 });

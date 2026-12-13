@@ -764,6 +764,9 @@ selectors:
   - selector: advocate-row-*
     component: components/advocates/AdvocatesPage.tsx
     description: An advocate's name cell in its table row; click opens it in the inspector
+  - selector: advocate-hit-rate-cell-*
+    component: components/advocates/AdvocatesPage.tsx
+    description: An advocate's hit rate in its table row (real defects over judged claims, and how many are judged); a dash while none is judged
   - selector: advocate-inspector
     component: components/advocates/AdvocateInspector.tsx
     description: Inspector for the selected advocate beside the table
@@ -846,6 +849,18 @@ selectors:
   - selector: advocate-panels-empty
     component: components/advocates/AdvocateInspector.tsx
     description: Note that the advocate sits on no taxonomy's panel
+  - selector: advocate-hit-rates
+    component: components/advocates/AdvocateInspector.tsx
+    description: The advocate's hit rate over all its versions and per persona version; only when a claim from its opinions is judged
+  - selector: advocate-hit-rates-empty
+    component: components/advocates/AdvocateInspector.tsx
+    description: Note that no claim from the advocate's opinions has been judged yet, so there is no hit rate
+  - selector: advocate-hit-rate-overall
+    component: components/advocates/AdvocateInspector.tsx
+    description: The advocate's hit rate over all its versions, with the judged claims behind it by verdict
+  - selector: advocate-hit-rate-version-*
+    component: components/advocates/AdvocateInspector.tsx
+    description: One persona version's hit rate (the number is the version), with the judged claims behind it by verdict
   - selector: advocate-perspective
     component: components/advocates/AdvocateInspector.tsx
     description: The advocate's perspective, rendered as markdown
@@ -984,6 +999,18 @@ selectors:
   - selector: individual-dataset
     component: routes/app/data/individuals_.$id.tsx
     description: The individual's dataset in the identity card (taxonomy with several datasets)
+  - selector: individual-alternative-labels
+    component: components/entity/EntityPageParts.tsx
+    description: The individual's alternative labels in the identity card (shown when it has any)
+  - selector: review-merge
+    component: components/proposals/review/ReviewChange.tsx
+    description: A merge operation's change block in the review inspector
+  - selector: review-merge-survivor
+    component: components/proposals/review/ReviewChange.tsx
+    description: The individual a merge keeps
+  - selector: review-merge-merged
+    component: components/proposals/review/ReviewChange.tsx
+    description: The individuals a merge folds into the survivor
 
   # Hierarchy Tree
   - selector: hierarchy-node-*
@@ -2979,12 +3006,60 @@ selectors:
   - selector: claims-validity-filter
     component: src/components/claims/ClaimsPage.tsx
     description: "Triage validity FilterDropdown trigger (any, or one validity the triage chose)"
+  - selector: claims-state-filter
+    component: src/components/claims/ClaimsPage.tsx
+    description: "State FilterDropdown trigger: needs attention (the default, absent from the URL), each state, or all"
+  - selector: claim-state-cell-*
+    component: src/components/claims/ClaimsPage.tsx
+    description: "A claim row's state chip: open, triaged, judged, resolved, not a defect or superseded"
+  - selector: claim-state
+    component: src/components/claims/ClaimInspector.tsx
+    description: "The selected claim's state chip"
+  - selector: claim-superseded
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Line saying when a re-split of the claim's note dropped it, and the run; only on a superseded claim"
+  - selector: claim-verdict-history
+    component: src/components/claims/ClaimInspector.tsx
+    description: "List of the verdicts given on the claim and the clearings of them, newest first; only once there is one"
+  - selector: claim-verdict-history-row
+    component: src/components/claims/ClaimInspector.tsx
+    description: "One verdict (or clearing) in the claim's history: validity chip, who, when, rationale"
+  - selector: claim-resolved-by
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Line naming the proposal that resolved the claim; only on a resolved claim"
+  - selector: claim-resolved-by-link
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Link to the resolving proposal's review page, on the resolving operation"
   - selector: claims-triage-filter
     component: src/components/claims/ClaimsPage.tsx
     description: 'Triage SegmentedControl (radiogroup "Triage"): all, triaged, untriaged'
   - selector: claims-verdict-filter
     component: src/components/claims/ClaimsPage.tsx
     description: 'Verdict SegmentedControl (radiogroup "Verdict"): all, with verdict, no verdict'
+  - selector: claims-proposal-filter
+    component: src/components/claims/ClaimsPage.tsx
+    description: "Chip naming the proposal the list is limited to (claims split from its operation notes and decision reasons); only while the URL names one"
+  - selector: claims-proposal-link
+    component: src/components/claims/ClaimsPage.tsx
+    description: "Link from the proposal filter to the proposal's review page"
+  - selector: claims-proposal-filter-clear
+    component: src/components/claims/ClaimsPage.tsx
+    description: "Clears the proposal filter (Any proposal)"
+  - selector: claim-note-proposal
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Line naming the proposal the claim's note came from; only for a claim split from an operation's note or a decision's reason"
+  - selector: claim-note-proposal-link
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Link to that proposal's review page"
+  - selector: claim-note-proposal-filter
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Limits the list to that proposal's claims"
+  - selector: claim-agree
+    component: src/components/claims/AgreeWithReason.tsx
+    description: "Offer to agree with a claim split from your own decision reason; absent for any other claim and once it has a verdict"
+  - selector: claim-agree-button
+    component: src/components/claims/AgreeWithReason.tsx
+    description: "One click: records the reason as written as your verdict (a real defect, the reason as the rationale)"
   - selector: claims-subject-filter
     component: src/components/claims/ClaimsPage.tsx
     description: "Subject class picker (EntitySearchPicker); only claims about the picked class"
@@ -3212,6 +3287,12 @@ selectors:
   - selector: review-focus-toggle
     component: src/components/proposals/ProposalDetailPage.tsx
     description: "Focus / Leave focus in the list's header (aria-pressed, aria-keyshortcuts F): the source, list and inspector cover the window (.proposal-review--focus, role region); Escape leaves (#1978)"
+  - selector: review-focus-enter
+    component: src/components/proposals/ProposalDetailPage.tsx
+    description: "Focused review in the page header (aria-keyshortcuts F): enters focus mode; the choice is remembered across proposals (#2063)"
+  - selector: proposal-rationale
+    component: src/components/proposals/ProposalDetailPage.tsx
+    description: "The proposal's rationale under the header, rendered as markdown (.intent-markdown.proposal-rationale, role region, name Rationale) (#2064)"
   - selector: review-source-rail
     component: src/components/proposals/ProposalDetailPage.tsx
     description: 'The folded source (Heimdall PaneRail, .pane-rail): expand button, a toolbar "Highlights in the source" of one mark per highlight in its verdict''s tone (named "<verdict>: <quote>"), the selection''s notch, the key ['
@@ -3308,6 +3389,9 @@ selectors:
   - selector: review-class-locked
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "Note that the existing individual a near match uses keeps its classes; suggestions, picker and keys 1-3 are disabled while it is chosen"
+  - selector: review-title-locked
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: "Note that the existing individual a near match uses keeps its title; Accept with another title and key T are disabled while it is chosen"
   - selector: review-correct
     component: src/components/proposals/review/ReviewInspector.tsx
     description: 'Correct button (key A); applies the operation as proposed with review_ms, or as the chosen existing individual (chosen_alternatives) for a near match ("Correct: use existing")'
@@ -3416,9 +3500,6 @@ selectors:
   - selector: review-domain-range-callout
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "DECIDE: a relationship that doesn't fit its type, why applying it fails; the plain failure block is left out"
-  - selector: review-dataset-impact
-    component: src/components/proposals/review/ReviewInspector.tsx
-    description: "DECIDE: data that yields to the schema and follows this change, one line per dataset"
   - selector: review-no-passage
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "An operation the extraction couldn't place in its source (role=note): bulk accept holds it back; accept it here"
@@ -3693,19 +3774,13 @@ selectors:
   # Review queue: decisions (#1361)
   - selector: proposal-actions
     component: src/components/proposals/ProposalDetailPage.tsx
-    description: "Header actions: Export decisions, Revert proposal, Reject all awaiting, Accept all awaiting (absent once reverted)"
-  - selector: proposal-export-decisions
-    component: src/components/proposals/ProposalDetailPage.tsx
-    description: "Downloads DR's decisions JSON (dr_spec proposals only)"
+    description: "Header actions: Revert…, Reject all awaiting, Accept all awaiting (absent once reverted)"
   - selector: proposal-revert
     component: src/components/proposals/RevertControl.tsx
-    description: "Revert proposal button of an unlanded proposal (the header's revert control, #1668); opens a ConfirmDialog saying what it undoes"
-  - selector: proposal-propose-reversal
-    component: src/components/proposals/RevertControl.tsx
-    description: '"Propose the reversal…" button of a landed proposal (the header''s revert control, #1668); opens the propose-reversal dialog. Hidden while a reversal is under way and on a reversal itself'
+    description: "Revert… button of a decided proposal that applied a change (the header's revert control, #1668, #2078); opens the propose-reversal dialog. Hidden while a reversal is under way and on a reversal itself"
   - selector: propose-reversal-dialog
     component: src/components/proposals/ProposeReversalDialog.tsx
-    description: "Propose-reversal confirm dialog body: why a landed proposal can't be undone in place, what the reversal holds, and that it is decided like any proposal"
+    description: "Revert confirm dialog body: that reverting proposes the reversal (nothing is undone in place), what the reversal holds, and when it takes effect"
   - selector: propose-reversal-contents
     component: src/components/proposals/ProposeReversalDialog.tsx
     description: "Propose-reversal dialog: what the new proposal undoes (the count of changes the proposal applied)"
@@ -3721,9 +3796,6 @@ selectors:
   - selector: proposal-reversal-count
     component: src/components/proposals/ProposalDetailPage.tsx
     description: 'On a reversed proposal''s strip: how many of its changes the reversal undid ("N of M changes reversed")'
-  - selector: proposal-revert-message
-    component: src/components/proposals/RevertProposalDialog.tsx
-    description: "What a revert undoes, in the revert ConfirmDialog"
   - selector: proposal-busy
     component: src/components/proposals/ProposalDetailPage.tsx
     description: 'Banner status while an apply or reject runs: spinner and "Applying N operations…"'
@@ -3813,16 +3885,16 @@ selectors:
     description: "Inspector Decision section of an operation awaiting a decision"
   - selector: operation-failed-callout
     component: src/components/proposals/review/TypeDecision.tsx
-    description: "After a failed edit of a DR relationship type: what can be done (edit again, apply as proposed, reject); the failure and its reason are the inspector's review-failed"
+    description: "After a failed edit of a relationship type: what can be done (edit again, apply as proposed, reject); the failure and its reason are the inspector's review-failed"
   - selector: operation-accept
     component: src/components/proposals/review/TypeDecision.tsx
     description: "Accept (Apply anyway when stale, Apply again when failed)"
   - selector: operation-edit
     component: src/components/proposals/review/TypeDecision.tsx
-    description: '"Edit, then accept" (update) or "Replace instead" (delete) for a DR relationship type'
+    description: '"Edit, then accept" (update) or "Replace instead" (delete) for a relationship type'
   - selector: operation-edit-panel
     component: src/components/proposals/review/ReviewTripleEditor.tsx
-    description: "Accept-with-edit editor for a DR relationship type's triple"
+    description: "Accept-with-edit editor for a relationship type's triple"
   - selector: operation-edit-triples
     component: src/components/proposals/review/ReviewTripleEditor.tsx
     description: "Current / Proposed / Your edit triples"
@@ -3834,7 +3906,7 @@ selectors:
     description: "Delete as proposed / Replace with another triple (deletes only)"
   - selector: operation-edit-source
     component: src/components/proposals/review/ReviewTripleEditor.tsx
-    description: "Source spec node id input (dr_spec classes as suggestions)"
+    description: "Source class identifier input (the taxonomy's classes as suggestions)"
   - selector: operation-edit-predicate
     component: src/components/proposals/review/ReviewTripleEditor.tsx
     description: "Predicate input (the predicate catalog as suggestions)"
@@ -3846,7 +3918,7 @@ selectors:
     description: "Error callout: the triple already exists, another operation makes it, or a replacement keeps the current one"
   - selector: operation-edit-no-catalog
     component: src/components/proposals/review/ReviewTripleEditor.tsx
-    description: "Error callout when dr_spec has no predicate catalog: no edit can apply until it is re-imported"
+    description: "Error callout when the taxonomy has no predicate catalog: no edit can apply until one is imported"
   - selector: operation-edit-server-error
     component: src/components/proposals/review/ReviewTripleEditor.tsx
     description: "The server's refusal of the last edited apply, until the next change"
@@ -3862,9 +3934,6 @@ selectors:
   - selector: operation-edit-cancel
     component: src/components/proposals/review/ReviewTripleEditor.tsx
     description: "Closes the editor"
-  - selector: operation-edit-preview
-    component: src/components/proposals/review/ReviewTripleEditor.tsx
-    description: "The decision line DR receives, as JSON (fields only on an edit)"
   - selector: proposal-apply-results
     component: src/components/proposals/ApplyResults.tsx
     description: "Results panel of the last apply"
@@ -3898,18 +3967,6 @@ selectors:
   - selector: apply-reject-*
     component: src/components/proposals/ApplyResults.tsx
     description: "Rejects a failed operation, by operation id"
-  - selector: revert-conflict
-    component: src/components/proposals/RevertConflict.tsx
-    description: "Why a revert was refused (409); nothing was changed"
-  - selector: revert-conflict-message
-    component: src/components/proposals/RevertConflict.tsx
-    description: "Error callout: Can't revert ... Nothing was changed."
-  - selector: revert-conflict-blockers
-    component: src/components/proposals/RevertConflict.tsx
-    description: "Blocking entities: kind, dependent id (linked to its page), the created entity it references"
-  - selector: revert-conflict-dismiss
-    component: src/components/proposals/RevertConflict.tsx
-    description: "Closes the conflict panel"
 
   # Review queue: relationship-type deletes still in use (#1393)
   - selector: operation-blocked-*
@@ -3927,12 +3984,6 @@ selectors:
   - selector: proposal-selection-note
     component: src/components/proposals/review/ReviewBulk.tsx
     description: "Selection bar text: stale, blocked and would-fail-at-apply operations Accept selected leaves out, else how it applies"
-  - selector: operation-dataset-impact
-    component: src/components/proposals/review/TypeDecision.tsx
-    description: "Information callout: what a schema operation does to data of datasets that yield to the schema (#1485)"
-  - selector: operation-dataset-impact-*
-    component: src/components/proposals/review/TypeDecision.tsx
-    description: "One yielding dataset's impact line, suffixed by the dataset identifier"
   - selector: operation-in-use
     component: src/components/proposals/InUseResolver.tsx
     description: "Decision panel part for a blocked delete: the relationships using the type and how to resolve them"
@@ -3993,33 +4044,6 @@ selectors:
     component: src/components/proposals/review/RowFlags.tsx
     description: "Row chips (role=note) on a delete whose named replacement links a reversed or different pair, is gone, or is deleted by the proposal too, by operation id; coloured while awaiting, neutral once decided; data-pair holds the pair verdict, data-replacement-deleted is chain or cycle"
 
-  - selector: dr-drift-dialog
-    component: src/components/ontology/DrSpecDriftDialog.tsx
-    description: "DR spec drift check dialog (#1464): compares the spec on disk with the dr_spec taxonomy by DR id"
-  - selector: dr-drift-close
-    component: src/components/ontology/DrSpecDriftDialog.tsx
-    description: "Closes the drift check dialog"
-  - selector: dr-drift-check
-    component: src/components/ontology/DrSpecDriftDialog.tsx
-    description: "Runs the drift check as a dry run (stores nothing); disabled without a spec directory or once proposed"
-  - selector: dr-drift-propose
-    component: src/components/ontology/DrSpecDriftDialog.tsx
-    description: "Proposes the checked drift as one change proposal; enabled only after a dry run that found drift"
-  - selector: dr-drift-spec-dir
-    component: src/components/ontology/DrSpecDriftDialog.tsx
-    description: "Spec directory input (the DR checkout's spec/ folder); remembered per browser; aria-invalid when refused"
-  - selector: dr-drift-summary
-    component: src/components/ontology/DrSpecDriftDialog.tsx
-    description: "How many entities differ from which spec revision, or that there is no drift"
-  - selector: dr-drift-proposal-link
-    component: src/components/ontology/DrSpecDriftDialog.tsx
-    description: "Link to the proposal a real drift run made"
-  - selector: dr-drift-entries
-    component: src/components/ontology/DrSpecDriftDialog.tsx
-    description: "Table of drift entries: change chip, kind, DR id, fields that differ"
-  - selector: taxonomy-check-drift
-    component: src/routes/app/schema/taxonomies_.$id.tsx
-    description: "Taxonomy page header button that opens the DR spec drift check (dr_spec taxonomy only)"
   - selector: taxonomy-mirrors
     component: src/routes/app/schema/taxonomies_.$id.tsx
     description: "Identity card value: the source revision (spec version · commit) a mirrored taxonomy follows"
@@ -4032,15 +4056,6 @@ selectors:
   - selector: reject-reason-*
     component: src/components/proposals/RejectReasonPicker.tsx
     description: "A reason code in the bulk reject dialog's picker (role=radio, aria-checked), by code"
-  - selector: revert-proposal-dialog
-    component: src/components/proposals/RevertProposalDialog.tsx
-    description: "Revert confirm dialog body: what the revert undoes (proposal-revert-message) and the later edits it would overwrite"
-  - selector: revert-preview
-    component: src/components/proposals/RevertProposalDialog.tsx
-    description: "Revert dialog: the edits made since the apply that the revert overwrites (role=group); one revert-preview-row-{entity_id}-{field} each, with the current and the applied value"
-  - selector: revert-preview-row-*
-    component: src/components/proposals/RevertProposalDialog.tsx
-    description: "One later edit the revert overwrites: the entity, the field, its current value and the value the proposal applied"
   - selector: revert-preview-loading
     component: src/components/proposals/RevertProposalDialog.tsx
     description: "Revert dialog: checking for edits made since the apply"
@@ -4064,6 +4079,18 @@ selectors:
   - selector: operation-near-match-option-*
     component: src/components/proposals/SourcePassage.tsx
     description: 'Near-match choice: one option by existing individual id, or "new" for Create new'
+  - selector: review-possible-duplicates
+    component: src/components/proposals/review/PossibleDuplicates.tsx
+    description: '"Possible duplicate" callout (#2067) on an individual create awaiting its decision (pending or failed) that matches individuals already in the dataset as it is now: each match, why it matched and where it came from; evidence only'
+  - selector: review-possible-duplicate-*
+    component: src/components/proposals/review/PossibleDuplicates.tsx
+    description: "One possible duplicate, by existing individual id (its title, how it matched, the origin line, the use button)"
+  - selector: review-possible-duplicate-origin-*
+    component: src/components/proposals/review/PossibleDuplicates.tsx
+    description: '"landed 10m ago from proposal <link>" for a possible duplicate, by individual id; the link opens that proposal'
+  - selector: review-use-possible-duplicate-*
+    component: src/components/proposals/review/PossibleDuplicates.tsx
+    description: '"Use this one" (or "Use the existing one" on an exact title clash that failed the create), by individual id: applies the create as that individual with chosen_alternatives, so relationships follow it'
   - selector: operation-near-match-chip-*
     component: src/components/proposals/review/RowFlags.tsx
     description: 'Operations table status cell: "near match" on an individual create with alternatives, "used existing" once it applied as one'
@@ -4507,6 +4534,33 @@ selectors:
   - selector: review-why-close
     component: src/components/proposals/review/CaptureWhy.tsx
     description: "Done: closes the block"
+  - selector: review-another-title
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: "OR ANOTHER TITLE: the block that accepts an element awaiting its decision with a corrected title (#2069)"
+  - selector: review-title-open
+    component: src/components/proposals/review/AcceptWithTitle.tsx
+    description: '"Accept with another title" (key T): opens the title form'
+  - selector: review-title-form
+    component: src/components/proposals/review/AcceptWithTitle.tsx
+    description: The corrected-title form (aria-label "Accept with another title"); Enter sends it, Escape closes it
+  - selector: review-title-input
+    component: src/components/proposals/review/AcceptWithTitle.tsx
+    description: The title field, filled with the title as it stands
+  - selector: review-title-class
+    component: src/components/proposals/review/AcceptWithTitle.tsx
+    description: Optional class to give it with the new title; "Keep its class" sends no class edit
+  - selector: review-title-submit
+    component: src/components/proposals/review/AcceptWithTitle.tsx
+    description: '"Accept with this title": applies with edits {title, class_ids?}; disabled until the title differs'
+  - selector: review-title-cancel
+    component: src/components/proposals/review/AcceptWithTitle.tsx
+    description: Cancel - closes the title form
+  - selector: review-decided-title
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: The title an element was applied with, in the decision line, when it differs from the proposed one
+  - selector: review-decided-proposed-title
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: The title that was proposed, beside review-decided-title
   - selector: review-split
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "OR SPLIT IT: the block that splits an element awaiting its decision into parts (#1679); only where the proposal takes additions"
@@ -4801,3 +4855,7 @@ selectors:
   - selector: "value-baseline"
     component: "src/components/proposals/value/ReviewValuePage.tsx"
     description: "The baseline chip on the from-scratch reviews' row (#1974)"
+
+  - selector: "claim-note-source"
+    component: "src/components/claims/ClaimInspector.tsx"
+    description: "The claim's note source chip; an agent note shows the agent's name (#2024)"

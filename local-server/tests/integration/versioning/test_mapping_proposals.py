@@ -27,8 +27,6 @@ from domain.ontology.exceptions import EntityInUseError
 from domain.ontology.services import OntologyService
 from domain.versioning.exceptions import (
     ProposalValidationError,
-    RevertConflictError,
-    RevertRefusedError,
 )
 from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import (
@@ -41,6 +39,7 @@ from domain.versioning.proposals import (
 from domain.versioning.proposals import OperationKind as K
 from domain.versioning.proposals import OperationType as T
 from domain.versioning.revert_service import RevertService
+from tests.utils.reverted_proposals import revert
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
 
@@ -184,10 +183,10 @@ def test_a_mapping_and_its_rules_land_together_and_revert_away(world):
     events = world.changes.get_changes(batch_run_id=proposal.id, limit=None).events
     assert {e.entity_type for e in events} == {"mapping", "mapping_rule"}
 
-    world.service.revert(proposal.id)
+    revert(world.service, proposal.id)
     assert world.mapping_repo.get_mapping(mapping.id) is None
     assert world.mapping_repo.rules_referencing(world.persona.id) == []
-    assert world.service.get(proposal.id).status is ProposalStatus.REVERTED
+    assert world.service.get(proposal.id).status is ProposalStatus.REVERSED
 
 
 def test_a_new_class_and_the_rule_mapping_it_land_together(world):
@@ -249,7 +248,7 @@ def test_update_scopes(world):
     assert world.mapping_repo.get_rule(guarded.id).params["target_class"] == world.external.id
     assert world.mapping_repo.get_rule(guarded.id).description == "Why"
 
-    world.service.revert(proposal.id)
+    revert(world.service, proposal.id)
     restored = world.mapping_repo.get_rule(guarded.id)
     assert (restored.params, restored.description) == (guarded.params, None)
     assert world.mapping_repo.get_rule(label_rule.id).params["label"] == "uses"
@@ -265,7 +264,7 @@ def test_a_move_reorders_and_reverting_puts_the_order_back(world):
     order = [r.id for r in world.mapping_repo.list_rules(rules[0].mapping_id)]
     assert order == [rules[1].id, rules[0].id]
 
-    world.service.revert(proposal.id)
+    revert(world.service, proposal.id)
     after = world.mapping_repo.list_rules(rules[0].mapping_id)
     assert [(r.id, r.position) for r in after] == [(rules[0].id, 0), (rules[1].id, 1)]
 
@@ -283,7 +282,7 @@ def test_a_rule_added_at_a_position_moves_the_rest_down(world):
         rules[0].id,
         rules[1].id,
     ]
-    world.service.revert(proposal.id)
+    revert(world.service, proposal.id)
     assert [(r.id, r.position) for r in world.mapping_repo.list_rules(mapping.id)] == [
         (rules[0].id, 0),
         (rules[1].id, 1),
@@ -337,7 +336,7 @@ def test_deleting_a_mapping_reverts_with_its_rules(world):
     world.apply_all(proposal)
     assert world.mapping_repo.get_mapping(mapping.id) is None
 
-    world.service.revert(proposal.id)
+    revert(world.service, proposal.id)
     assert world.mapping_repo.get_mapping(mapping.id) == mapping
     assert world.mapping_repo.list_rules(mapping.id) == rules
 
@@ -349,7 +348,7 @@ def test_deleting_a_rule_closes_the_gap_and_reverts(world):
     left = world.mapping_repo.list_rules(mapping.id)
     assert [(r.id, r.position) for r in left] == [(rules[1].id, 0)]
 
-    world.service.revert(proposal.id)
+    revert(world.service, proposal.id)
     assert [(r.id, r.position) for r in world.mapping_repo.list_rules(mapping.id)] == [
         (rules[0].id, 0),
         (rules[1].id, 1),
@@ -370,7 +369,7 @@ def test_settings_update_and_revert(world):
     assert proposal.operations[0].scope is ChangeScope.BREAKING
     world.apply_all(proposal)
     assert world.mapping_repo.get_mapping(mapping.id).settings == {"fold_depth": 3}
-    world.service.revert(proposal.id)
+    revert(world.service, proposal.id)
     restored = world.mapping_repo.get_mapping(mapping.id)
     assert (restored.title, restored.settings) == (mapping.title, mapping.settings)
 
@@ -420,7 +419,8 @@ def test_a_stale_update_fails_when_applied(world):
     assert result.reason.startswith("target_changed")
 
 
-def test_revert_refused_when_a_rule_outside_the_run_is_on_its_mapping(world):
+def test_reverting_a_mapping_a_later_rule_is_on_proposes_deleting_it(world):
+    """The reversal deletes the mapping like any delete, with every rule on it."""
     mapping, _ = world.a_mapping()
     created = world.changes.get_changes(entity_id=mapping.id, limit=None).events[0].batch_run_id
     time.sleep(0.01)
@@ -429,8 +429,8 @@ def test_revert_refused_when_a_rule_outside_the_run_is_on_its_mapping(world):
         kind="identity",
         params={"predicate": world.serves.id, "target_class": world.person.id},
     )
-    with pytest.raises(RevertConflictError):
-        world.service.revert(created)
+    reversal = world.service.propose_reversal(created)
+    assert (reversal.operations[-1].op, reversal.operations[-1].kind) == (T.DELETE, K.MAPPING)
     assert world.mapping_repo.get_mapping(mapping.id) is not None
 
 
@@ -658,10 +658,11 @@ class TestReviewFixes:
         assert not world.service._inside_taxonomy(proposal.operations[0], world.dr.id)
 
 
-def test_reverting_a_mapping_delete_whose_identifier_was_taken_again_is_refused(world):
+def test_reverting_a_mapping_delete_whose_identifier_was_taken_again_fails_the_restore(world):
     mapping, _ = world.a_mapping()
     deleting = world.propose(OperationDraft(1, T.DELETE, K.MAPPING, mapping.id))
     world.apply_all(deleting)
     world.apply_all(world.propose(world.mapping_draft()))
-    with pytest.raises(RevertRefusedError, match="taken by"):
-        world.service.revert(deleting.id)
+    reversal = revert(world.service, deleting.id)
+    assert {o.status for o in reversal.operations} == {OperationStatus.FAILED}
+    assert "is taken by" in reversal.operations[0].reason

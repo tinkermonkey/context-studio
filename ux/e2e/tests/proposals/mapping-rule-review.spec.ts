@@ -1,5 +1,5 @@
 import { test, expect } from "../../fixtures/app-test";
-import { apiRequest } from "../../fixtures/api-client";
+import { apiRequest, undoProposal } from "../../fixtures/api-client";
 import {
   clearTestData,
   createClass,
@@ -55,7 +55,7 @@ test.describe("Mapping rule review", () => {
     if (proposalId) {
       const id = proposalId;
       proposalId = null;
-      await apiRequest(page, `/api/proposals/${id}/revert`, { method: "POST" });
+      await undoProposal(page, id);
     }
     await clearTestData(page);
   });

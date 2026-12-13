@@ -288,6 +288,29 @@ class TestIndividualOperations:
         assert [(e["page"], e["start"]) for e in draft.evidence] == [(2, 120), (3, 210)]
         assert all(e["source_id"] == SOURCE for e in draft.evidence)
 
+    def test_the_attribute_values_a_text_states_go_on_the_create_as_data_properties(
+        self, repo, house, ontology
+    ):
+        ontology.create_attribute_definition(
+            house["appliance"], "energy_class", "Energy class", "string", allowed_values=["A", "B"]
+        )
+        ontology.create_attribute_definition(house["appliance"], "capacity", "Capacity", "integer")
+        stated = typing("Kitchen range", "house_appliance", [passage("Energy class A", 5, 1)])
+        stated["attribute_values"] = {
+            "energy_class": "A",
+            "capacity": "large",  # not an integer
+            "colour": "red",  # not an attribute of the class
+        }
+
+        [planned] = plan(repo, house, [stated]).operations
+
+        assert planned.draft.fields["data_properties"] == {"energy_class": "A"}
+
+    def test_a_create_without_stated_values_carries_no_data_properties(self, repo, house):
+        [planned] = plan(repo, house, [typing("Kitchen range", "house_appliance")]).operations
+
+        assert "data_properties" not in planned.draft.fields
+
     @pytest.mark.parametrize(
         "predicate",
         [
@@ -371,6 +394,12 @@ class TestIndividualOperations:
                 typing("whirlpool corporation", "house_business"),  # its title, another case
             ],
         )
+        assert result.operations == []
+
+    def test_an_alternative_label_is_recognized_like_a_title(self, repo, house, ontology):
+        # "Whirlpool" was a title merged into the business, now one of its labels (#2068)
+        ontology.update_individual(house["whirlpool"], alternative_labels=["Whirlpool"])
+        result = plan(repo, house, [typing("whirlpool", "house_business")])
         assert result.operations == []
 
     def test_an_id_from_another_dataset_is_not_recognized(self, repo, house):
@@ -497,6 +526,22 @@ class TestIndividualOperations:
 
 
 class TestProposeIndividuals:
+    def test_a_proposal_carries_the_stated_attribute_values_to_the_individual(
+        self, service, repo, house, ontology
+    ):
+        ontology.create_attribute_definition(
+            house["appliance"], "energy_class", "Energy class", "string", allowed_values=["A", "B"]
+        )
+        stated = typing("WRF555", "house_appliance", [passage("WRF555 is class B", 120, 2)])
+        stated["attribute_values"] = {"energy_class": "B"}
+
+        outcome = SourceProposer(run_proposals(service), repo).propose_individuals(
+            "run-1", run_input(house), [stated]
+        )
+
+        [operation] = service.get(outcome.proposal_id).operations
+        assert operation.fields["data_properties"] == {"energy_class": "B"}
+
     def test_a_run_becomes_one_pipeline_proposal_in_the_dataset(self, service, repo, house):
         outcome = SourceProposer(run_proposals(service), repo).propose_individuals(
             "run-1",

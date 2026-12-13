@@ -1,0 +1,10 @@
+id: changeset-1796692324869-ky6g09wvw
+name: claims-history-as-built-2
+description: "#2028 as built, part two: claim note and verdict schemas, claim entity, list and export operations, claim service, claims view and inspector match the code; export submits back, restoring superseded claims."
+created: 2026-12-08T01:12:04.882Z
+modified: 2026-12-08T01:12:38.494Z
+status: committed
+baseSnapshot: v2:sha256:81c6ec66b70e8d683fd1aca1b2c2bde7f6b92e19e63540214c11cbb231a3139b
+origin:
+  kind: plan
+purpose: plan

@@ -34,6 +34,7 @@ from domain.versioning.proposals import OperationDraft, ProposalSource
 from domain.versioning.revert_service import RevertService
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
+from tests.utils.reverted_proposals import revert_over_api
 
 SOURCE = "src-manual"
 PASSAGE = {"source_id": SOURCE, "page": 5, "start": 8412, "end": 8447, "quote": "French door"}
@@ -223,7 +224,7 @@ def test_use_existing_applies_and_both_sources_routes_read_provenance(client, ho
     [edge] = client.get(f"/api/relationships/{relate['result_entity_id']}/sources").json()
     assert (edge["entity_kind"], edge["quote"], edge["op_seq"]) == ("relationship", "made by", 2)
 
-    assert client.post(f"/api/proposals/{proposal['id']}/revert").status_code == 200
+    revert_over_api(client, proposal["id"])
     assert client.get(f"/api/individuals/{house['fridge']}/sources").json() == []
 
 
@@ -265,7 +266,7 @@ def test_a_class_applied_from_a_proposal_reads_its_provenance(client, house):
     assert (row["entity_kind"], row["proposal_id"], row["op_seq"]) == ("class", proposal["id"], 1)
     assert client.get(f"/api/classes/{house['appliance']}/sources").json() == []
 
-    assert client.post(f"/api/proposals/{proposal['id']}/revert").status_code == 200
+    revert_over_api(client, proposal["id"])
     assert client.get(f"/api/classes/{class_id}/sources").status_code == 404
 
 

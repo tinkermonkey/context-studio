@@ -31,6 +31,7 @@ from domain.versioning.proposals import OperationStatus, OperationType, Proposal
 from domain.versioning.revert_service import RevertService
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
+from tests.utils.reverted_proposals import revert
 
 C4_BUNDLE = Path(__file__).parent.parent / "fixtures" / "bundles" / "c4.bundle.json"
 
@@ -394,9 +395,9 @@ def test_mappings_need_a_v2_bundle_and_a_workspace_that_plans_them(workspace):
 def test_reverting_the_import_removes_the_mapping_again(workspace):
     proposal = landed(workspace.import_bundle(dr_bundle(), apply=True))
 
-    workspace.proposals.revert(proposal.id)
+    revert(workspace.proposals, proposal.id)
 
-    assert workspace.proposals.get(proposal.id).status is ProposalStatus.REVERTED
+    assert workspace.proposals.get(proposal.id).status is ProposalStatus.REVERSED
     assert workspace.mapping_repo.list_mappings(workspace.taxonomy("dr_spec").id) == []
 
 

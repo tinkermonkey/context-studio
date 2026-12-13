@@ -27,6 +27,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from domain.extraction.attribute_values import AttributeValuesResult
 from domain.extraction.entities import Mention
 from domain.pipelines.entities import PipelineRunStatus, PipelineType
 from domain.pipelines.exceptions import ExtractionFailedError, PipelineExecutionError
@@ -177,6 +178,10 @@ class _FakeExtraction:
         finally:
             with self._lock:
                 self.in_flight -= 1
+
+    def fill_attributes(self, targets, ontology_id, model, temperature, **_):
+        """No class of the fake ontology has attributes."""
+        return AttributeValuesResult()
 
     def relate(
         self,

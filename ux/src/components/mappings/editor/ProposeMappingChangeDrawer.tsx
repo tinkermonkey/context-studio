@@ -225,7 +225,7 @@ function ProposeForm({
 
   const taxonomyId = mapping.source_taxonomy.id;
   const { data: choices } = useMappingChoices(mapping.id, draft.op === "update");
-  // People's own open proposals; a client's (DR, House) or a pipeline's are
+  // People's own open proposals; a client's or a pipeline's are
   // theirs to change, not this page's.
   const { data: open } = useChangeProposals(
     {

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797072725728-k9pgrcxrw",
+  "changesetName": "extract-e0a5720..3d37a2e",
+  "gitHead": "3d37a2eaf135f7f5ddbbb1f9b8f1857b7e35caf9",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-12T10:52:06.066Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [
+    "application.applicationcomponent.dr-spec-changes-exporter",
+    "application.applicationfunction.spec-changes-for-a-proposal"
+  ],
+  "suggestedLinks": [
+    "application.applicationcomponent.dr-reflection-plan-importer::accesses::data-model.objectschema.operation-draft",
+    "application.applicationcomponent.dr-reflection-plan-importer::uses::application.applicationcomponent.dr-relationship-rules",
+    "application.applicationcomponent.interchange-chat-tools::specializes::application.applicationcomponent.ontology-chat-tools",
+    "application.applicationservice.proposal-service::serves::application.applicationcomponent.interchange-chat-tools",
+    "testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions::tests::application.applicationcomponent.interchange-chat-tools"
+  ],
+  "suggestedDeletes": [
+    "application.applicationcomponent.dr-spec-changes-exporter",
+    "application.applicationfunction.spec-changes-for-a-proposal"
+  ]
+}

@@ -83,6 +83,45 @@ class AdvocateVersion:
         )
 
 
+@dataclass(frozen=True)
+class HitRate:
+    """
+    How an advocate's judged claims came out: the claims its oppose and concern
+    opinions became, that a person has judged (each counted once, by its current
+    verdict, superseded claims left out).
+
+    The hit rate is real_defect / judged: of the claims it raised that a person
+    judged, the share that were real defects. It is None until a claim is judged.
+
+    Attributes:
+        real_defect, works_as_designed, judgment_call, out_of_scope: Judged
+            claims by their verdict's validity
+    """
+
+    real_defect: int = 0
+    works_as_designed: int = 0
+    judgment_call: int = 0
+    out_of_scope: int = 0
+
+    @property
+    def judged(self) -> int:
+        """The judged claims behind the rate."""
+        return self.real_defect + self.works_as_designed + self.judgment_call + self.out_of_scope
+
+    @property
+    def rate(self) -> float | None:
+        """real_defect / judged, or None when nothing is judged."""
+        return self.real_defect / self.judged if self.judged else None
+
+    def __add__(self, other: HitRate) -> HitRate:
+        return HitRate(
+            self.real_defect + other.real_defect,
+            self.works_as_designed + other.works_as_designed,
+            self.judgment_call + other.judgment_call,
+            self.out_of_scope + other.out_of_scope,
+        )
+
+
 @dataclass
 class Advocate:
     """

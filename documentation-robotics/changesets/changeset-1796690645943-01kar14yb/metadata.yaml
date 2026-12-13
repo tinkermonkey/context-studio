@@ -1,0 +1,10 @@
+id: changeset-1796690645943-01kar14yb
+name: claims-keep-their-history-as-built
+description: "#2028 as built: claim_notes (ref, source, text), claim_verdicts (verdict log, clearings with who), claims.superseded_at/superseded_by and note_id; states open/triaged/judged/resolved/not_a_defect/superseded; list routes and list_claims default to needs_attention; export carries all. Corrects the plan: no agent/subject/proposal columns on the note (proposal stays derived)."
+created: 2026-12-08T00:44:05.956Z
+modified: 2026-12-08T00:45:08.864Z
+status: committed
+baseSnapshot: v2:sha256:ac33ea7e2c2332a3c2129c55b10547a0f4869b02d3bb90b78a700147e7ccb109
+origin:
+  kind: plan
+purpose: plan

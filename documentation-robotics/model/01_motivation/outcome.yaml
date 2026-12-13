@@ -70,3 +70,17 @@ motivation.outcome.extraction-proposals-worth-a-reviewers-time:
     created_at: 2026-11-19T16:14:23.185Z
     updated_at: 2026-11-19T16:14:23.185Z
     version: 1
+motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured:
+  id: 81fcef7c-7f93-40b2-96c5-09aad0a0303f
+  path: motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
+  spec_node_id: motivation.outcome
+  type: outcome
+  layer_id: motivation
+  name: Every reason given in review is kept, judged and measured
+  description: The reasons people and agents give about a taxonomy (decision reasons, proposers' notes, advocates' concerns, what a subject-matter expert says in a conversation) become claims that are triaged, judged and closed by the proposal that fixes them, instead of ending with the proposal or conversation that prompted them.
+  attributes:
+    status: planned
+  metadata:
+    created_at: 2026-12-05T13:11:13.828Z
+    updated_at: 2026-12-05T13:11:13.828Z
+    version: 1

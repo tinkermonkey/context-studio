@@ -709,19 +709,6 @@ class TestExtractSource:
                     " source (one of: default, find_then_type, single_call)",
                 ),
                 (
-                    {"source_id": ready["id"], "implementation": "open_v1"},
-                    "can extract a source (one of: default, find_then_type, single_call)",
-                ),
-                (
-                    # Naming its own configuration does not let it through
-                    {
-                        "source_id": ready["id"],
-                        "implementation": "open_v1",
-                        "configuration": "extraction-open-v1",
-                    },
-                    "can extract a source (one of: default, find_then_type, single_call)",
-                ),
-                (
                     # Two-pass's configuration without naming two-pass ("default")
                     {"source_id": ready["id"], "configuration": "extraction-default"},
                     "is a configuration of the default implementation, not of the"
@@ -736,7 +723,7 @@ class TestExtractSource:
                     "is a configuration of the default implementation",
                 ),
                 (
-                    {"source_id": ready["id"], "schema": True, "schema_implementation": "open_v1"},
+                    {"source_id": ready["id"], "schema": True, "schema_implementation": "nope"},
                     "can extract a source (one of: default)",
                 ),
                 ({"source_id": ready["id"], "schema": "yes"}, "boolean"),

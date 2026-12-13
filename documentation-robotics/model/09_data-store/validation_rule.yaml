@@ -156,7 +156,7 @@ data-store.validationrule.uq-claim-taxonomy-key:
   type: validationrule
   layer_id: data-store
   name: uq_claim_taxonomy_key
-  description: A claim's key is unique within its taxonomy (resubmitting a claim updates it).
+  description: "A current claim's key is unique within its taxonomy (resubmitting a claim updates it): a partial unique index on (taxonomy_id, key) where superseded_at is null, so superseded claims may repeat a key (#2028)."
   attributes:
     ruleType: UNIQUE
     targetFields: taxonomy_id, key

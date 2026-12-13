@@ -203,7 +203,7 @@ async function main() {
     console.error("❌ Selector contract violation — unregistered data-testid attributes:");
     uniqueUnregistered.forEach((u) => console.error(`  - ${u.testid}  (${u.file})`));
     console.error(
-      "\nRun `npm run validate-selectors -- --write` to auto-add stubs, then fill in descriptions.",
+      "\nFrom ux/, run `npm run validate-selectors -- --write` to add stubs to selector-registry.yaml,\nthen replace each TODO description and stage the file.",
     );
     process.exit(1);
   }

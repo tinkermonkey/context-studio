@@ -21,7 +21,6 @@ import type { MappingSummary } from "@/api/services/mappings";
 import { EntityNavigator } from "@/components/entity/EntityNavigator";
 import { EntityLink } from "@/components/entity/EntityLink";
 import { IntentPanel } from "@/components/entity/IntentPanel";
-import { DrSpecDriftDialog } from "@/components/ontology/DrSpecDriftDialog";
 import { PendingProposalOperations } from "@/components/entity/PendingProposalOperations";
 import {
   EntityActions,
@@ -151,7 +150,6 @@ export function TaxonomyPage({ id }: { id: string }) {
   const updateTaxonomy = useUpdateTaxonomy();
   const exportBundle = useExportBundle();
   const exportGold = useExportGold();
-  const [driftOpen, setDriftOpen] = useState(false);
 
   const schemes = useMemo(() => schemesResponse?.items ?? [], [schemesResponse]);
   const countsByScheme = useMemo(
@@ -231,16 +229,6 @@ export function TaxonomyPage({ id }: { id: string }) {
             >
               <Icon name="download" size={13} /> {taxonomiesCopy.exportGold.buttonLabel}
             </Button>
-            {taxonomy.identifier === DR_TAXONOMY_IDENTIFIER && (
-              <Button
-                variant="ghost"
-                onClick={() => setDriftOpen(true)}
-                title={taxonomiesCopy.drift.hint}
-                data-testid="taxonomy-check-drift"
-              >
-                <Icon name="gitBranch" size={13} /> {taxonomiesCopy.drift.buttonLabel}
-              </Button>
-            )}
             <EntityActions
               entity={{ kind: "taxonomy", id, title: taxonomy.title }}
               graph={{ layers: schemes.map((s) => s.id) }}
@@ -329,13 +317,9 @@ export function TaxonomyPage({ id }: { id: string }) {
         <MappingsPanel taxonomyId={id} />
         <TaxonomyPanelEditor taxonomyId={id} />
       </EntityBody>
-      <DrSpecDriftDialog open={driftOpen} onClose={() => setDriftOpen(false)} />
     </EntityPageLayout>
   );
 }
-
-/** The DR spec's taxonomy: the one the DR spec drift check compares. */
-const DR_TAXONOMY_IDENTIFIER = "dr_spec";
 
 function sourceRevisionLabel(
   revision:

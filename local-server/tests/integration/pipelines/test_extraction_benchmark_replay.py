@@ -142,7 +142,7 @@ def test_split_names_real_documents():
 
 
 def test_pinned_spec_builds_the_schema_the_gold_files_were_made_against(ontology):
-    """The pinned DR spec and the schema bundle are two snapshots of one schema."""
+    """The pinned DR spec's bundle and the benchmark's schema bundle are two snapshots of one schema."""
     snapshot = SchemaSnapshot.load()
     assert set(ontology.class_refs.values()) == set(snapshot.attributes)
     built_types = {
@@ -454,8 +454,6 @@ def test_a_configuration_asked_for_by_name_is_the_one_run():
         # A configuration of another implementation is not one of this one's
         (TWO_PASS, "extraction-find-then-type", "no configuration 'extraction-find-then-type'"),
         (FIND_THEN_TYPE, "extraction-default", "no configuration 'extraction-default'"),
-        # Registered, but it does not extract a source chunk by chunk
-        ("open_v1", None, "the benchmark cannot run it"),
     ],
 )
 def test_a_target_the_benchmark_cannot_run_is_refused(implementation, configuration, message):
@@ -712,7 +710,6 @@ def test_main_all_exits_non_zero_when_any_target_is_not_scored(monkeypatch, caps
     "argv, message",
     [
         (["--implementation", "no_such"], "no implementation 'no_such'"),
-        (["--implementation", "open_v1"], "the benchmark cannot run it"),
         (["--implementation", FIND_THEN_TYPE, "--configuration", "extraction-default"], "no conf"),
         (["--all", "--implementation", TWO_PASS], "--all replays every recorded target"),
         (["--all", "--record", "--spend"], "--all replays every recorded target"),

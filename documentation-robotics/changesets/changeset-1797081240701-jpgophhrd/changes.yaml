@@ -1,0 +1,35 @@
+- type: update
+  elementId: motivation.stakeholder.documentation-robotics-project
+  layerName: motivation
+  before:
+    id: cbedceac-26cb-4a6f-821c-3eaa9fe39371
+    path: motivation.stakeholder.documentation-robotics-project
+    spec_node_id: motivation.stakeholder
+    type: stakeholder
+    layer_id: motivation
+    name: Documentation Robotics Project
+    description: Client project whose spec is mirrored as the dr_spec taxonomy (and whose own model is the dataset context-studio); its maintainer agent submits reflection plans over MCP and lands decisions in the DR repo.
+    attributes: &a1
+      type: external
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: documentation/field-guide/index.html
+    metadata: &a3
+      created_at: 2026-11-19T16:14:23.186Z
+      updated_at: 2026-11-19T16:14:23.186Z
+      version: 1
+  after:
+    id: cbedceac-26cb-4a6f-821c-3eaa9fe39371
+    path: motivation.stakeholder.documentation-robotics-project
+    spec_node_id: motivation.stakeholder
+    type: stakeholder
+    layer_id: motivation
+    name: Documentation Robotics Project
+    description: Client project whose spec is mirrored as the dr_spec taxonomy; its maintainer agent submits reflection plans over MCP and lands decisions in the DR repo.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-12T13:14:06.128Z
+  sequenceNumber: 0
+#

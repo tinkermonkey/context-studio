@@ -8,6 +8,8 @@ revertible. The taxonomy's approval policy auto-applies what it allows; with
 (deletes among them) always wait for review.
 
 A bundle that matches the workspace plans nothing, and no proposal is made.
+With `review_only` the proposal is kept from the approval policy (a person decides
+every operation); it cannot be combined with `apply`.
 The source revision a v3 bundle names (`revision`) is recorded on its proposal,
 dry runs included; without one the proposal takes the taxonomy's, as any does.
 A bundle whose taxonomy does not exist yet has it created first, directly (a
@@ -16,11 +18,17 @@ empty taxonomy in place. A dry run of such a bundle (#1844) does the same inside
 one transaction that is then rolled back, so the whole import, the new taxonomy
 included, is validated and nothing is written.
 
-A new import supersedes the taxonomy's open proposals from earlier imports of
-the same bundle source (their source_detail is "bundle:<source>"): their
-undecided operations are rejected, since the new plan repeats whatever still
-applies. An import whose plan is empty supersedes them too, as applying them
-would undo what the bundle now says.
+A new import supersedes only what it replaces (#2088). Among the taxonomy's open
+proposals from earlier imports of the same bundle source (their source_detail is
+"bundle:<source>"), an undecided operation is rejected only when the new plan has
+an operation on the same entity: the new proposal repeats it. Every other
+operation stays open for its reviewer, so two bundles of one source that cover
+different entities (DR posts one per mapping) don't close each other. An import
+whose plan is empty means the bundle now matches the workspace, so it rejects
+every undecided operation of the same source and dataset: applying one would undo
+what the bundle says. A dry run reports what it would supersede, and so does the
+answer to a real run. An earlier proposal left with nothing but rejected
+operations ends withdrawn, linked to the proposal that replaced it, not done.
 
 An import goes into one dataset of the taxonomy (#1487): the one named, else
 the one the bundle names in its `dataset`, else the taxonomy's only one. It
@@ -31,7 +39,8 @@ the same dataset (or ones made before datasets, which named none).
 from __future__ import annotations
 
 import threading
-from dataclasses import dataclass
+from collections.abc import Sequence
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from domain.interchange.bundle import BundleError, BundlePlan, check_bundle_header, plan_bundle
@@ -39,8 +48,10 @@ from domain.versioning.gold import DECIDED_BY_BUNDLE
 from domain.versioning.proposals import (
     ChangeProposal,
     ChangeScope,
+    OperationStatus,
     ProposalSource,
     ProposalStatus,
+    ProposedOperation,
 )
 
 if TYPE_CHECKING:
@@ -67,6 +78,23 @@ class _RollBackDryRun(Exception):
         self.result = result
 
 
+@dataclass(frozen=True)
+class Supersession:
+    """
+    What a bundle import supersedes in one earlier proposal.
+
+    Attributes:
+        proposal: The earlier proposal, as it was before the import
+        operations: Its undecided operations the import rejects
+        closes_all: Whether that leaves it with nothing applied and nothing
+            undecided, so it ends withdrawn
+    """
+
+    proposal: ChangeProposal
+    operations: list[ProposedOperation]
+    closes_all: bool
+
+
 @dataclass
 class BundleImportResult:
     """
@@ -80,12 +108,15 @@ class BundleImportResult:
         dry_run: Whether nothing was stored
         taxonomy_created: Whether the import created the taxonomy (on a dry run:
             would create it)
+        supersedes: The earlier proposals' undecided operations the import
+            rejected (on a dry run: would reject)
     """
 
     plan: BundlePlan
     proposal: ChangeProposal | None
     dry_run: bool
     taxonomy_created: bool
+    supersedes: list[Supersession] = field(default_factory=list)
 
 
 class BundleImportService:
@@ -124,6 +155,7 @@ class BundleImportService:
         file_name: str | None = None,
         dataset: str | None = None,
         apply_breaking: bool = False,
+        review_only: bool = False,
     ) -> BundleImportResult:
         """
         Plan a bundle and propose the plan.
@@ -140,14 +172,22 @@ class BundleImportService:
                 demo dataset loading a taxonomy it creates: a required attribute
                 created with its class is scored breaking, though no individual
                 can yet be missing it
+            review_only: Keep the approval policy off the proposal: a person decides
+                every operation. Contradicts `apply`, which decides them
 
         Returns:
             The plan and the proposal (None when there is nothing to propose)
 
         Raises:
-            BundleError: If the bundle is malformed or conflicts with the workspace
+            BundleError: If the bundle is malformed or conflicts with the workspace,
+                or `review_only` is asked together with `apply`
             ProposalValidationError: If the plan does not validate; nothing is stored
         """
+        if review_only and apply:
+            raise BundleError(
+                "review_only and apply contradict each other: a review-only proposal is decided"
+                " by a person, apply decides every non-breaking operation; ask for one"
+            )
         check_bundle_header(bundle)
         named = dataset or (bundle.get("dataset") or {}).get("identifier")
         with self._lock:
@@ -155,11 +195,22 @@ class BundleImportService:
             plan = plan_bundle(self._repo, bundle, dataset_id, self._mappings)
             if dry_run:
                 if plan.taxonomy_id is None and self._scope is not None:
-                    return self._dry_run_new_taxonomy(bundle, plan, named, file_name)
+                    return self._dry_run_new_taxonomy(bundle, plan, named, file_name, review_only)
                 proposal = None
                 if plan.taxonomy_id is not None and plan.operations:
-                    proposal = self._propose(plan, file_name, dataset_id, dry_run=True)
-                return BundleImportResult(plan, proposal, True, plan.taxonomy_id is None)
+                    proposal = self._propose(
+                        plan, file_name, dataset_id, dry_run=True, review_only=review_only
+                    )
+                supersedes = (
+                    plan_supersession(
+                        self._proposals, plan.taxonomy_id, plan.source, plan.operations, dataset_id
+                    )
+                    if plan.taxonomy_id is not None
+                    else []
+                )
+                return BundleImportResult(
+                    plan, proposal, True, plan.taxonomy_id is None, supersedes
+                )
 
             created_taxonomy_id = None
             if plan.taxonomy_id is None:
@@ -174,14 +225,18 @@ class BundleImportService:
                 if created_taxonomy_id is not None:
                     dataset_id = self._dataset_id(bundle, named, create=True)
                     plan = plan_bundle(self._repo, bundle, dataset_id, self._mappings)
-                proposal = self._propose(plan, file_name, dataset_id) if plan.operations else None
+                proposal = (
+                    self._propose(plan, file_name, dataset_id, review_only=review_only)
+                    if plan.operations
+                    else None
+                )
             except Exception:
                 # Whatever went wrong, a first import leaves no empty taxonomy behind.
                 if created_taxonomy_id is not None:
                     self._ontology.delete_taxonomy(created_taxonomy_id)
                 raise
             # Even an empty plan supersedes: older proposals would undo the bundle.
-            supersede_earlier_imports(
+            supersedes = supersede_earlier_imports(
                 self._proposals,
                 plan.taxonomy_id,  # type: ignore[arg-type]
                 plan.source,
@@ -198,7 +253,9 @@ class BundleImportService:
                     proposal = self._proposals.apply(
                         proposal.id, chosen, decided_by=DECIDED_BY_BUNDLE
                     )
-            return BundleImportResult(plan, proposal, False, created_taxonomy_id is not None)
+            return BundleImportResult(
+                plan, proposal, False, created_taxonomy_id is not None, supersedes
+            )
 
     def _dry_run_new_taxonomy(
         self,
@@ -206,6 +263,7 @@ class BundleImportService:
         planned: BundlePlan,
         named: str | None,
         file_name: str | None,
+        review_only: bool = False,
     ) -> BundleImportResult:
         """
         A dry run of a bundle whose taxonomy doesn't exist: create the taxonomy
@@ -226,7 +284,9 @@ class BundleImportService:
                 dataset_id = self._dataset_id(bundle, named, create=True)
                 plan = plan_bundle(self._repo, bundle, dataset_id, self._mappings)
                 proposal = (
-                    self._propose(plan, file_name, dataset_id, dry_run=True)
+                    self._propose(
+                        plan, file_name, dataset_id, dry_run=True, review_only=review_only
+                    )
                     if plan.operations
                     else None
                 )
@@ -267,6 +327,7 @@ class BundleImportService:
         file_name: str | None,
         dataset_id: str | None = None,
         dry_run: bool = False,
+        review_only: bool = False,
     ) -> ChangeProposal:
         counts = ", ".join(
             f"{kind}: {c.created} created, {c.updated} updated, {c.deleted} deleted"
@@ -284,7 +345,51 @@ class BundleImportService:
             dry_run=dry_run,
             dataset_id=dataset_id,
             source_revision=plan.revision,
+            review_only=review_only,
         )
+
+
+def plan_supersession(
+    proposals: ProposalService,
+    taxonomy_id: str,
+    source: str,
+    operations: Sequence[Any],
+    dataset_id: str | None = None,
+    exclude_id: str | None = None,
+) -> list[Supersession]:
+    """
+    What a new import of this source would supersede (see the module docstring):
+    the undecided operations of the taxonomy's open proposals from earlier
+    imports of the same source that the new `operations` repeat, or all of them
+    when there are none. Other bundle-source proposals are left, and so is an
+    import into another dataset (one made before datasets named none is not).
+    An operation is repeated when the new plan has one on the same entity; a
+    create that another undecided operation of its proposal points at ("$ref")
+    takes that operation with it, which could not apply without it.
+    """
+    detail = bundle_source_detail(source)
+    replaced = {key for o in operations for key in _entity_keys(o)}
+    result = []
+    for other in _open_bundle_proposals(proposals, taxonomy_id):
+        if other.source_detail != detail or not other.pending or other.id == exclude_id:
+            continue
+        # Another dataset's import is left alone (one made before datasets named none).
+        if other.dataset_id is not None and other.dataset_id != dataset_id:
+            continue
+        chosen = [
+            o
+            for o in other.pending
+            if not operations or any(key in replaced for key in _entity_keys(o))
+        ]
+        refs = {f"${o.ref}" for o in chosen if o.ref}
+        chosen += [
+            o for o in other.pending if o not in chosen and refs.intersection(_pointed_at(o.fields))
+        ]
+        if chosen:
+            result.append(
+                Supersession(other, chosen, closes_all=_closes_all(other, {o.id for o in chosen}))
+            )
+    return result
 
 
 def supersede_earlier_imports(
@@ -293,17 +398,45 @@ def supersede_earlier_imports(
     source: str,
     proposal: ChangeProposal | None,
     dataset_id: str | None = None,
-) -> None:
+) -> list[Supersession]:
     """
-    Reject what is undecided in the taxonomy's open proposals from earlier
-    imports of the same source (other bundle-source proposals are left): the
-    new proposal repeats whatever still applies, and with no new proposal the
-    source matches the workspace, so applying them would undo it. An import
-    into another dataset is left too (one made before datasets named none).
+    Reject what the new import replaces in the taxonomy's open proposals from
+    earlier imports of the same source (`plan_supersession` says which), and
+    return it. With no new proposal the source matches the workspace, so every
+    undecided operation of the same source goes. Nobody judged these
+    operations: no decision is recorded. An earlier proposal left with nothing
+    but rejected operations is withdrawn, linked to the new one when there is one.
     """
-    detail = bundle_source_detail(source)
+    found = plan_supersession(
+        proposals,
+        taxonomy_id,
+        source,
+        proposal.operations if proposal is not None else [],
+        dataset_id,
+        exclude_id=proposal.id if proposal is not None else None,
+    )
+    reason = (
+        SUPERSEDED_REASON.format(proposal.id)
+        if proposal is not None
+        else MATCHED_REASON.format(source)
+    )
+    for superseded in found:
+        proposals.reject(
+            superseded.proposal.id,
+            [o.id for o in superseded.operations],
+            note=reason,
+            decided_by=None,
+        )
+        if superseded.closes_all:
+            proposals.close_superseded(
+                superseded.proposal.id, proposal.id if proposal is not None else None
+            )
+    return found
+
+
+def _open_bundle_proposals(proposals: ProposalService, taxonomy_id: str) -> list[ChangeProposal]:
     offset = 0
-    older: list[ChangeProposal] = []
+    found: list[ChangeProposal] = []
     while True:
         page = proposals.list_proposals(
             taxonomy_id=taxonomy_id,
@@ -312,25 +445,34 @@ def supersede_earlier_imports(
             limit=_PAGE,
             offset=offset,
         )
-        older += page
+        found += page
         if len(page) < _PAGE:
-            break
+            return found
         offset += _PAGE
-    reason = (
-        SUPERSEDED_REASON.format(proposal.id)
-        if proposal is not None
-        else MATCHED_REASON.format(source)
-    )
-    for other in older:
-        if other.source_detail != detail or not other.pending:
-            continue
-        # Another dataset's import is left alone (one made before datasets named none).
-        if other.dataset_id is not None and other.dataset_id != dataset_id:
-            continue
-        if proposal is not None and other.id == proposal.id:
-            continue
-        # Nobody judged these: no decision is recorded.
-        proposals.reject(other.id, [o.id for o in other.pending], note=reason, decided_by=None)
+
+
+def _entity_keys(operation: Any) -> set[tuple[str, str]]:
+    """The entity an operation is on: its kind and its target, or the ref it gives a create."""
+    kind = getattr(operation.kind, "value", operation.kind)
+    if operation.target_id:
+        return {(kind, str(operation.target_id))}
+    return {(kind, f"${operation.ref}")} if operation.ref else set()
+
+
+def _pointed_at(value: Any) -> set[str]:
+    """Every string in a fields value (a "$ref" among them)."""
+    if isinstance(value, str):
+        return {value}
+    if isinstance(value, dict):
+        return {s for v in value.values() for s in _pointed_at(v)}
+    if isinstance(value, (list, tuple)):
+        return {s for v in value for s in _pointed_at(v)}
+    return set()
+
+
+def _closes_all(proposal: ChangeProposal, closing: set[str]) -> bool:
+    """Whether rejecting these leaves the proposal with every operation rejected."""
+    return all(o.id in closing or o.status is OperationStatus.REJECTED for o in proposal.operations)
 
 
 def bundle_source_detail(source: str) -> str:

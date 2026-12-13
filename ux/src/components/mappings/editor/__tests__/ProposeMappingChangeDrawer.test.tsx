@@ -84,7 +84,7 @@ const mapping: Mapping = {
   identifier: "c4",
   title: "DR spec as C4",
   description: null,
-  source_taxonomy: { id: "tax-1", identifier: "dr_spec", title: "Documentation Robotics" },
+  source_taxonomy: { id: "tax-1", identifier: "shop_spec", title: "Documentation Robotics" },
   target_taxonomy: { id: "tax-c4", identifier: "c4", title: "C4" },
   rule_count: 1,
   last_modified: "2026-11-30T12:00:00Z",

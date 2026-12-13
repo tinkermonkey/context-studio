@@ -1,0 +1,110 @@
+- type: update
+  elementId: testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim
+  layerName: testing
+  before:
+    id: 4c9991d1-23c7-472a-b777-e2dec7ad51a2
+    path: testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: SME judgment over MCP lands on the existing claim
+    description: "#2021 over MCP: submit_claims records an SME's stated problem (source reviewer, ref conversation:claude-code:<date>); list_claims finds it; judge_claim records their verdict with their name on that claim; judge_claim without adjudicated_by is refused."
+    attributes:
+      status: draft
+      implementationFormat: automated
+    metadata: &a1
+      created_at: 2026-12-05T13:11:08.313Z
+      updated_at: 2026-12-05T13:11:08.313Z
+      version: 1
+  after:
+    id: 4c9991d1-23c7-472a-b777-e2dec7ad51a2
+    path: testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: SME judgment over MCP lands on the existing claim
+    description: "#2021 over MCP: submit_claims records an SME's stated problem (source reviewer, ref conversation:claude-code:<date>); list_claims finds it; judge_claim records their verdict with their name on that claim; judge_claim without adjudicated_by is refused."
+    attributes:
+      status: implemented
+    metadata: *a1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/integration/mcp/test_mcp_claim_tools.py
+          symbol: test_an_smes_stated_problem_becomes_a_claim_and_their_judgment_a_verdict
+  timestamp: 2026-12-07T22:11:42.870Z
+  sequenceNumber: 0
+
+- type: update
+  elementId: application.applicationcomponent.claim-chat-tools
+  layerName: application
+  before:
+    id: 6418bace-3431-45a2-b437-1afe4815c0e3
+    path: application.applicationcomponent.claim-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Claim Chat Tools
+    description: "Chat/MCP tools on a taxonomy's claims: submit_claims (note source maintainer, reviewer or agent; agent names the agent, #2024), list_claims (filtered by state and by proposal, #2022, #2023, #2028), and judge_claim (#2021): sets or clears a claim's verdict through ClaimService.set_verdict with adjudicated_by required, the person who judged it by name; its description says a verdict is a judgment a person gave, never the agent's own."
+    attributes: &a1
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/chat/claim_tools.py
+          symbol: build_claim_tools
+    metadata: &a2
+      created_at: 2026-11-19T14:51:26.964Z
+      updated_at: 2026-11-19T14:51:26.964Z
+      version: 1
+  after:
+    id: 6418bace-3431-45a2-b437-1afe4815c0e3
+    path: application.applicationcomponent.claim-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Claim Chat Tools
+    description: "Chat/MCP tools on a taxonomy's claims: submit_claims (note source maintainer, reviewer or agent; agent names the agent, #2024), list_claims (filtered by state and by proposal, #2022, #2023, #2028), and judge_claim (#2021): sets or clears a claim's verdict through ClaimService.set_verdict with adjudicated_by required, the person who judged it by name; its description says a verdict is a judgment a person gave, never the agent's own."
+    attributes: *a1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/chat/claim_tools.py
+          symbol: JudgeClaimTool
+    metadata: *a2
+  timestamp: 2026-12-07T22:11:44.783Z
+  sequenceNumber: 1
+
+- type: update
+  elementId: product.feature.claims-from-conversations
+  layerName: product
+  before:
+    id: 90c9de63-f5ba-4924-81f4-67d92df07c15
+    path: product.feature.claims-from-conversations
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Claims from conversations
+    description: "#2021: when a subject-matter expert works through a taxonomy with Claude Code or another MCP client, a problem or intent they state becomes a claim (submit_claims, note source reviewer, note ref conversation:<client>:<date>, note text their words) and their judgment a verdict (judge_claim, adjudicated_by their name). The agent checks list_claims on the entity first so a judgment lands on the existing claim. The MCP server's instructions say when to record; the practice's rules (tinkermonkey/claude-plugins) say the same for Claude Code sessions."
+    attributes:
+      status: planned
+      priority: high
+    metadata: &a1
+      created_at: 2026-12-05T13:11:13.829Z
+      updated_at: 2026-12-05T13:11:13.829Z
+      version: 1
+  after:
+    id: 90c9de63-f5ba-4924-81f4-67d92df07c15
+    path: product.feature.claims-from-conversations
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Claims from conversations
+    description: "#2021: when a subject-matter expert works through a taxonomy with Claude Code or another MCP client, a problem or intent they state becomes a claim (submit_claims, note source reviewer, note ref conversation:<client>:<date>, note text their words) and their judgment a verdict (judge_claim, adjudicated_by their name). The agent checks list_claims on the entity first so a judgment lands on the existing claim. The MCP server's instructions say when to record; the practice's rules (tinkermonkey/claude-plugins) say the same for Claude Code sessions."
+    attributes:
+      status: delivered
+      priority: high
+    metadata: *a1
+  timestamp: 2026-12-07T22:11:48.930Z
+  sequenceNumber: 2
+

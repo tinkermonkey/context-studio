@@ -34,6 +34,7 @@ from domain.versioning.proposal_service import ProposalService
 from domain.versioning.revert_service import RevertService
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
+from tests.utils.reverted_proposals import revert_over_api
 
 DR_REPO = "git@github.com:tinkermonkey/documentation_robotics.git"
 IMPORTED = {"repo": DR_REPO, "commit": "aaa111", "spec_version": "0.10.0"}
@@ -263,21 +264,10 @@ class TestLanding:
         assert [p["id"] for p in listed["items"]] == [unlanded["id"]]
         assert listed["total"] == 1
 
-    def test_a_landed_proposal_cant_be_reverted_here(self, client, spec, ontology):
-        proposal = _decide(client, spec)
-        client.put(f"/api/proposals/{proposal['id']}/landed", json=LANDED)
-
-        response = client.post(f"/api/proposals/{proposal['id']}/revert")
-
-        assert response.status_code == 409
-        assert "propose the reversal" in response.json()["detail"]["message"]
-        assert response.json()["detail"]["blocking"] == []
-        assert ontology.get_class(spec["class"]).title == "API operation"
-
     def test_an_unlanded_one_can_be_reverted(self, client, spec, ontology):
         proposal = _decide(client, spec)
-        response = client.post(f"/api/proposals/{proposal['id']}/revert")
-        assert response.status_code == 200, response.text
+        revert_over_api(client, proposal["id"])
         assert ontology.get_class(spec["class"]).title == "Operation"
-        # A reverted proposal can't land.
+        assert client.get(f"/api/proposals/{proposal['id']}").json()["status"] == "reversed"
+        # A reversed proposal can't land.
         assert client.put(f"/api/proposals/{proposal['id']}/landed", json=LANDED).status_code == 409

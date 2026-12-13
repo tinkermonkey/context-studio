@@ -2657,7 +2657,7 @@
           "ontology"
         ],
         "summary": "Update Individual",
-        "description": "Update an individual's title and/or description.\n\nNote: class membership changes use dedicated endpoints; this endpoint is for data updates only.\n\nArgs:\n    individual_id: The individual ID\n    request: IndividualUpdateRequest with optional fields to update\n    service: OntologyService from dependency injection\n\nReturns:\n    Updated IndividualResponse\n\nRaises:\n    HTTPException: 400 if invalid, 404 if not found, 409 if title exists",
+        "description": "Update an individual's title, description and/or alternative labels.\n\nNote: class membership changes use dedicated endpoints; this endpoint is for data updates only.\n\nArgs:\n    individual_id: The individual ID\n    request: IndividualUpdateRequest with optional fields to update\n    service: OntologyService from dependency injection\n\nReturns:\n    Updated IndividualResponse\n\nRaises:\n    HTTPException: 400 if invalid, 404 if not found, 409 if title exists",
         "operationId": "update_individual_api_individuals__individual_id__put",
         "parameters": [
           {
@@ -6571,7 +6571,7 @@
           "interchange"
         ],
         "summary": "Export Bundle",
-        "description": "Export one taxonomy as a Context Studio bundle (v3), with the mappings it owns.\n\nLoading the returned bundle back into this workspace changes nothing.\nSee domain/interchange/bundle.py for the format.\n\nRaises:\n    HTTPException: 404 if the taxonomy or dataset does not exist; 409 if the\n        workspace cannot be expressed as a bundle (an entity has no stored identifier)",
+        "description": "Export one taxonomy as a Context Studio bundle (v3), with the mappings it owns.\n\nLoading the returned bundle back into this workspace changes nothing.\nSee domain/interchange/bundle.py for the format.\n\nCompatibility: the export is always the current version, named in `version`. A new\noptional key never bumps it, so a consumer ignores the keys it does not know; the\nversion is bumped only for a breaking change (a key removed or renamed, its meaning\nchanged, or a new required key). The format's docstring lists what each version added.\n\nRaises:\n    HTTPException: 404 if the taxonomy or dataset does not exist; 409 if the\n        workspace cannot be expressed as a bundle (an entity has no stored identifier)",
         "operationId": "export_bundle_api_v1_interchange_bundles__taxonomy_id__get",
         "parameters": [
           {
@@ -7310,10 +7310,10 @@
                   "type": "null"
                 }
               ],
-              "description": "open, done or reverted",
+              "description": "open, done, withdrawn, reversed or reverted (in place, before #2078)",
               "title": "Status"
             },
-            "description": "open, done or reverted"
+            "description": "open, done, withdrawn, reversed or reverted (in place, before #2078)"
           },
           {
             "name": "source",
@@ -7619,59 +7619,6 @@
         }
       }
     },
-    "/api/proposals/{proposal_id}/decisions": {
-      "get": {
-        "tags": [
-          "proposals"
-        ],
-        "summary": "Get Proposal Decisions",
-        "description": "The decisions on a DR reflection-plan proposal, for DR's\n`proposal-import.ts --decisions`: the same JSON as\n`scripts/export_dr_decisions.py` writes, joined to DR's plan by seq.",
-        "operationId": "get_proposal_decisions_api_proposals__proposal_id__decisions_get",
-        "parameters": [
-          {
-            "name": "proposal_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Proposal Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The decisions, one per operation in seq order",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/DrDecisionResponse"
-                  },
-                  "title": "Response 200 Get Proposal Decisions Api Proposals  Proposal Id  Decisions Get"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Change proposal not found"
-          },
-          "409": {
-            "description": "The proposal was reverted, so none of its decisions stand, or an edited operation's applied fields carry no DR relationship id"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/proposals/{proposal_id}/document": {
       "get": {
         "tags": [
@@ -7853,7 +7800,7 @@
           "proposals"
         ],
         "summary": "Amend Proposal",
-        "description": "Change an open proposal in place, as its proposer: replace pending or failed\noperations by seq, add operations, remove pending ones (#1624). A replaced\noperation goes back to pending and keeps what it replaced in amendments;\na removed one is withdrawn. The approval policy runs over what changed.",
+        "description": "Change an open proposal in place, as its proposer: replace pending or failed\noperations by seq, add operations, remove pending ones (#1624). A replaced\noperation goes back to pending and keeps what it replaced in amendments;\na removed one is withdrawn. The approval policy runs over what changed.\ntitle and rationale restate the proposal's own (#2077).",
         "operationId": "amend_proposal_api_proposals__proposal_id__amend_post",
         "parameters": [
           {
@@ -7906,7 +7853,7 @@
             "description": "The proposal is not open"
           },
           "422": {
-            "description": "The amendment is invalid (an unknown or decided seq, an invalid operation); detail.errors lists every problem by seq, and nothing changed"
+            "description": "The amendment is invalid (an unknown or decided seq, an invalid operation, a blank title); detail.errors lists every problem by seq, and nothing changed"
           }
         }
       }
@@ -7955,7 +7902,7 @@
             "description": "Change proposal not found"
           },
           "409": {
-            "description": "The proposal is not open, or what it applied can't be rolled back (detail.blocking, as for revert)"
+            "description": "The proposal is not open, or what it applied can't be rolled back (detail.message, and in detail.blocking the entities that depend on it)"
           },
           "422": {
             "description": "Validation Error",
@@ -8143,7 +8090,7 @@
           "proposals"
         ],
         "summary": "Apply Proposal",
-        "description": "Apply the chosen operations in seq order under the proposal's run. A chosen\nmapping-rule fix whose seq comes after the change it unblocks\n(mapping_in_use) runs just ahead of that change.\n\nEach operation records its own outcome; one that fails (e.g. \"target_changed\")\ndoes not undo the others. Pass a stale operation in force_stale to apply it\nanyway (edited ones too).\n\nedits corrects property-definition updates and deletes before they apply:\neach replaces the operation's proposed fields, applied as an update. A field\nproblem, or a breach of the taxonomy's rules (for dr_spec: both classes are\nDR spec classes, the predicate is in its predicate catalog, and no other\nrelationship type or operation has the triple), fails only that operation\nwith \"invalid_edit: ...\"; it stays open, to apply again with a corrected\nedit or reject. For dr_spec the identifier and DR external reference follow\nfrom the triple. What was applied is returned as the operation's\napplied_fields. (An unedited property create between DR spec classes that\ngives no DR external reference is created with the one its triple names;\nit has no applied_fields.)\n\nresolutions lets a relationship-type delete apply although relationships\nstill use the type (its blockers list them): \"move\" gives each the\nreplacement type instead (all must fit its domain and range, inheritance-\naware, and allow their attributes, or nothing moves), \"delete\" deletes them\ntoo. The relationships and the type change in one transaction tagged with\nthe proposal's run, so Revert restores them together; a failure fails only\nthat operation (\"unresolvable: ...\" for a misfit) and changes nothing.\nWithout a resolution such a delete fails as in use. A property update that\nretargets a type relationships use (another domain and range pair) needs\none the same way (its blockers list them); a retarget of an unused type\nneeds none. What was moved or deleted is returned as the operation's\nresolution.\n\nA property update that reverses the type (domain and range swapped) swaps\nthe ends of every relationship using it in place (each keeps its id), and\na rename keeps them, in one transaction with the update; Revert undoes both.\n\nedits also corrects an individual create's title and/or class_ids: the\nindividual is created with the proposed fields overridden by the edit\n(recorded as applied_fields, decided applied_with_edits). A class that\ndoesn't exist or isn't in the proposal's taxonomy, or proposed\ndata_properties the edited classes don't define, fails only that operation\nwith \"invalid_edit: ...\".\n\nedits also corrects a relationship create's type and ends: any of\nproperty_definition_id, source_id and target_id (ids of existing entities,\nnot \"$ref\"s) replaces the proposed one (recorded as applied_fields, decided\napplied_with_edits). An end that doesn't exist or is in another dataset\nfails only that operation with \"invalid_edit: ...\"; ends that don't fit\nthe type's domain and range with \"domain_range_mismatch: ...\".\n\nreview_ms records, in each applied operation's decision, the milliseconds\nthe reviewer spent on it.\n\nchosen_alternatives records, in each applied operation's decision, the\nalternative the reviewer chose over the proposal's pick (gold's\nchosen_alternative), e.g. a reflection's answers when accepted with an edit.\nFor an individual create with near matches, {\"kind\": \"existing\",\n\"entity_id\"} applies it as that existing individual: nothing is created,\nand relationships that name it by \"$ref\" point at the existing one.",
+        "description": "Apply the chosen operations in seq order under the proposal's run. A chosen\nmapping-rule fix whose seq comes after the change it unblocks\n(mapping_in_use) runs just ahead of that change.\n\nEach operation records its own outcome; one that fails (e.g. \"target_changed\")\ndoes not undo the others. Pass a stale operation in force_stale to apply it\nanyway (edited ones too).\n\nedits corrects property-definition updates and deletes before they apply:\neach replaces the operation's proposed fields, applied as an update. A field\nproblem fails only that operation with \"invalid_edit: ...\"; it stays open,\nto apply again with a corrected edit or reject. What was applied is\nreturned as the operation's applied_fields.\n\nresolutions lets a relationship-type delete apply although relationships\nstill use the type (its blockers list them): \"move\" gives each the\nreplacement type instead (all must fit its domain and range, inheritance-\naware, and allow their attributes, or nothing moves), \"delete\" deletes them\ntoo. The relationships and the type change in one transaction tagged with\nthe proposal's run, so Revert restores them together; a failure fails only\nthat operation (\"unresolvable: ...\" for a misfit) and changes nothing.\nWithout a resolution such a delete fails as in use. A property update that\nretargets a type relationships use (another domain and range pair) needs\none the same way (its blockers list them); a retarget of an unused type\nneeds none. What was moved or deleted is returned as the operation's\nresolution.\n\nA property update that reverses the type (domain and range swapped) swaps\nthe ends of every relationship using it in place (each keeps its id), and\na rename keeps them, in one transaction with the update; Revert undoes both.\n\nedits also corrects an individual create's title and/or class_ids: the\nindividual is created with the proposed fields overridden by the edit\n(recorded as applied_fields, decided applied_with_edits). A class that\ndoesn't exist or isn't in the proposal's taxonomy, or proposed\ndata_properties the edited classes don't define, fails only that operation\nwith \"invalid_edit: ...\".\n\nedits also corrects a relationship create's type and ends: any of\nproperty_definition_id, source_id and target_id (ids of existing entities,\nnot \"$ref\"s) replaces the proposed one (recorded as applied_fields, decided\napplied_with_edits). An end that doesn't exist or is in another dataset\nfails only that operation with \"invalid_edit: ...\"; ends that don't fit\nthe type's domain and range with \"domain_range_mismatch: ...\".\n\nreview_ms records, in each applied operation's decision, the milliseconds\nthe reviewer spent on it.\n\nchosen_alternatives records, in each applied operation's decision, the\nalternative the reviewer chose over the proposal's pick (gold's\nchosen_alternative), e.g. a reflection's answers when accepted with an edit.\nFor an individual create with near matches, {\"kind\": \"existing\",\n\"entity_id\"} applies it as that existing individual: nothing is created,\nand relationships that name it by \"$ref\" point at the existing one. The\nindividual may be one of its possible_duplicates (found since it was\nproposed) as well as a near match. An individual create is still created\nwhen it has possible duplicates nobody chose; the response shows them on\nits operation, and a create that fails on an exact title clash lists the\nclashing individual there (matched_by title, same_class).",
         "operationId": "apply_proposal_api_proposals__proposal_id__apply_post",
         "parameters": [
           {
@@ -8300,69 +8247,13 @@
         }
       }
     },
-    "/api/proposals/{proposal_id}/revert": {
-      "post": {
-        "tags": [
-          "proposals"
-        ],
-        "summary": "Revert Proposal",
-        "description": "Undo everything applied from the proposal and mark it reverted.\n\nPending and failed operations are rejected, in the same transaction. A\nrefused revert is a 409 and changes nothing: entities made outside the\nproposal depend on ones it created (detail.blocking names them), or an event\ncan't be undone. Any other error (including an aborted transaction) is a\nlogged 500; the revert's transaction is rolled back.",
-        "operationId": "revert_proposal_api_proposals__proposal_id__revert_post",
-        "parameters": [
-          {
-            "name": "proposal_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Proposal Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChangeProposalRevertResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Change proposal not found"
-          },
-          "409": {
-            "description": "Refused, nothing changed: entities outside the proposal depend on ones it created (detail.blocking lists them), or an event can't be undone (blocking is empty)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChangeProposalRevertConflictResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/proposals/{proposal_id}/reversal": {
       "post": {
         "tags": [
           "proposals"
         ],
         "summary": "Propose Reversal",
-        "description": "Propose the reversal of a landed proposal: a new proposal, built from its\nrun's change events, that undoes them (a create is deleted, an update set\nback, a move moved back, a delete restored with the entity's old id).\n\nA landed proposal can't be reverted in place, because its client's source\nwould bring the change back. The reversal is decided like any proposal; the\napproval policy never applies it. Once it lands, the original is reversed.",
+        "description": "Revert a decided proposal: propose its reversal, a new proposal built from\nits run's change events against the state as it is now, that undoes them (a\ncreate is deleted, an update set back, a move moved back, a delete restored\nwith the entity's old id). A proposal is never undone in place: later\nproposals build on what it applied (#2078).\n\nThe reversal is decided like any proposal; the approval policy never\napplies it. Once it is decided with a change applied, the original is\nreversed; an original its client landed in its source is reversed once the\nreversal lands too.",
         "operationId": "propose_reversal_api_proposals__proposal_id__reversal_post",
         "parameters": [
           {
@@ -8390,53 +8281,7 @@
             "description": "Change proposal not found"
           },
           "409": {
-            "description": "It has not landed (revert it in place instead), is already reversed, has an open reversal, has changes a proposal can't undo, or has nothing left to undo"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/proposals/{proposal_id}/revert/preview": {
-      "get": {
-        "tags": [
-          "proposals"
-        ],
-        "summary": "Preview Revert",
-        "description": "List the fields an in-place revert of the proposal would overwrite.\n\nThese are fields edited after the proposal applied them: their current value\ndiffers from the one the proposal's newest update set. Read-only; empty when\nno field it updated was edited since (or nothing was applied). Entities the\nproposal created are not checked: the revert deletes them whole.",
-        "operationId": "preview_revert_api_proposals__proposal_id__revert_preview_get",
-        "parameters": [
-          {
-            "name": "proposal_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Proposal Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RevertPreviewResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Change proposal not found"
+            "description": "It is still open (decide its pending operations first), is already reversed, reverted or withdrawn, is itself a reversal, has an open reversal, has changes a proposal can't undo, or has nothing left to undo"
           },
           "422": {
             "description": "Validation Error",
@@ -9309,7 +9154,7 @@
           "claims"
         ],
         "summary": "List Claims",
-        "description": "The taxonomy's claims, oldest first.",
+        "description": "The taxonomy's claims still needing attention (open, triaged and judged), oldest\nfirst; pass state for one state, or all.",
         "operationId": "list_claims_api_taxonomies__taxonomy_id__claims_get",
         "parameters": [
           {
@@ -9437,6 +9282,53 @@
               "title": "Validity"
             },
             "description": "Only claims triaged as this"
+          },
+          {
+            "name": "proposal_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only claims split from a note of this proposal: its operations' notes, its decisions' reasons and its advocates' opinions",
+              "title": "Proposal Id"
+            },
+            "description": "Only claims split from a note of this proposal: its operations' notes, its decisions' reasons and its advocates' opinions"
+          },
+          {
+            "name": "note_source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/NoteSource"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only claims from notes of this source (maintainer, reviewer, agent)",
+              "title": "Note Source"
+            },
+            "description": "Only claims from notes of this source (maintainer, reviewer, agent)"
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ClaimStateFilter",
+              "description": "Which claims: those in one state (open, triaged, judged, resolved, not_a_defect, superseded), needs_attention (open, triaged and judged) or all (superseded ones included)",
+              "default": "needs_attention"
+            },
+            "description": "Which claims: those in one state (open, triaged, judged, resolved, not_a_defect, superseded), needs_attention (open, triaged and judged) or all (superseded ones included)"
           }
         ],
         "responses": {
@@ -9470,7 +9362,7 @@
           "claims"
         ],
         "summary": "Submit Claims",
-        "description": "Add claims, or replace those whose key the taxonomy already has. A replaced\nclaim keeps its triage and verdict only if its text is unchanged. Affected\nids that match no entity move to unresolved_refs.",
+        "description": "Add claims, or replace those whose key the taxonomy already has. A replaced\nclaim keeps its triage and verdict only if its text is unchanged; if it changed,\na claim that was triaged or judged is kept as superseded and the new text is a\nnew claim. Affected ids that match no entity move to unresolved_refs.",
         "operationId": "submit_claims_api_taxonomies__taxonomy_id__claims_post",
         "parameters": [
           {
@@ -9523,7 +9415,7 @@
           "claims"
         ],
         "summary": "Export Claims",
-        "description": "The taxonomy's claims as JSONL: the list route's claims and filters, all of them.",
+        "description": "The taxonomy's claims as JSONL, with the list route's filters but every claim unless\nstate says otherwise, superseded ones included. Each line carries the claim's state,\nits verdict history, what superseded it and the operation that resolved it.",
         "operationId": "export_claims_api_taxonomies__taxonomy_id__claims_export_get",
         "parameters": [
           {
@@ -9624,11 +9516,58 @@
               "title": "Validity"
             },
             "description": "Only claims triaged as this"
+          },
+          {
+            "name": "proposal_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only claims split from a note of this proposal: its operations' notes, its decisions' reasons and its advocates' opinions",
+              "title": "Proposal Id"
+            },
+            "description": "Only claims split from a note of this proposal: its operations' notes, its decisions' reasons and its advocates' opinions"
+          },
+          {
+            "name": "note_source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/NoteSource"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only claims from notes of this source (maintainer, reviewer, agent)",
+              "title": "Note Source"
+            },
+            "description": "Only claims from notes of this source (maintainer, reviewer, agent)"
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ClaimStateFilter",
+              "description": "Which claims: those in one state (open, triaged, judged, resolved, not_a_defect, superseded), needs_attention (open, triaged and judged) or all (superseded ones included)",
+              "default": "all"
+            },
+            "description": "Which claims: those in one state (open, triaged, judged, resolved, not_a_defect, superseded), needs_attention (open, triaged and judged) or all (superseded ones included)"
           }
         ],
         "responses": {
           "200": {
-            "description": "Every matching claim, one ClaimResponse JSON object per line",
+            "description": "Every matching claim (all states unless state is given), one ClaimResponse JSON object per line",
             "content": {
               "application/x-ndjson": {
                 "schema": {
@@ -9751,7 +9690,7 @@
           "claims"
         ],
         "summary": "Set Claim Verdict",
-        "description": "Record a person's verdict on a claim, replacing any earlier one: benchmark gold.\nA verdict given through the API is a person's (adjudicated_by \"user\").",
+        "description": "Record a person's verdict on a claim: benchmark gold. It replaces any earlier\none, which stays in the claim's verdict history. A verdict given through the API\nis a person's (adjudicated_by \"user\").",
         "operationId": "set_claim_verdict_api_claims__claim_id__verdict_put",
         "parameters": [
           {
@@ -9805,7 +9744,7 @@
           "claims"
         ],
         "summary": "Clear Claim Verdict",
-        "description": "Clear a claim's verdict.",
+        "description": "Clear a claim's verdict. It stays in the claim's history, with who cleared it.",
         "operationId": "clear_claim_verdict_api_claims__claim_id__verdict_delete",
         "parameters": [
           {
@@ -9841,6 +9780,45 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/claims/{claim_id}/agree": {
+      "post": {
+        "tags": [
+          "claims"
+        ],
+        "summary": "Agree With Claim",
+        "description": "Agree with a claim split from your own decision reason, as written: records\nyour verdict as the claim's triage read it (its validity, category, severity\nand fix scope, the reason as the rationale), replacing any earlier one.\nRefused for a claim from any other note, and for one not yet triaged.",
+        "operationId": "agree_with_claim_api_claims__claim_id__agree_post",
+        "parameters": [
+          {
+            "name": "claim_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Claim Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaimResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Taxonomy or claim not found"
+          },
+          "422": {
+            "description": "The claim is not from your own decision reason, or is not triaged"
           }
         }
       }
@@ -10383,6 +10361,30 @@
             "description": "Plan and validate only; store nothing"
           },
           {
+            "name": "review_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Keep the approval policy off the proposal: a person decides every operation. Not with `apply=true` (422)",
+              "default": false,
+              "title": "Review Only"
+            },
+            "description": "Keep the approval policy off the proposal: a person decides every operation. Not with `apply=true` (422)"
+          },
+          {
+            "name": "summary",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Answer with the counts, operation count, deletes and `proposal_summary` (the proposal's id, status, review_only and one line per operation) in place of the full proposal",
+              "default": false,
+              "title": "Summary"
+            },
+            "description": "Answer with the counts, operation count, deletes and `proposal_summary` (the proposal's id, status, review_only and one line per operation) in place of the full proposal"
+          },
+          {
             "name": "file_name",
             "in": "query",
             "required": false,
@@ -10450,41 +10452,6 @@
           },
           "422": {
             "description": "The bundle is malformed, conflicts with the workspace, or its plan does not validate; nothing is stored"
-          }
-        }
-      }
-    },
-    "/api/v1/interchange/dr-spec/drift": {
-      "post": {
-        "tags": [
-          "interchange"
-        ],
-        "summary": "Dr Spec Drift",
-        "description": "Report, or propose, the drift between the DR spec and its taxonomy; see the module.",
-        "operationId": "dr_spec_drift_api_v1_interchange_dr_spec_drift_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/DrSpecDriftRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DriftResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "The directory isn't a DR spec, the DR spec hasn't been imported yet, or the planned proposal doesn't validate; nothing is stored"
           }
         }
       }
@@ -11736,6 +11703,18 @@
             "type": "string",
             "format": "date-time",
             "title": "Updated At"
+          },
+          "hit_rate": {
+            "$ref": "#/components/schemas/HitRateResponse",
+            "description": "Of the claims its oppose and concern opinions became that a person has judged, the share that were real defects, over all its versions"
+          },
+          "version_hit_rates": {
+            "items": {
+              "$ref": "#/components/schemas/VersionHitRateResponse"
+            },
+            "type": "array",
+            "title": "Version Hit Rates",
+            "description": "The same per persona version, oldest first; versions with no judged claim are left out"
           }
         },
         "type": "object",
@@ -11748,7 +11727,9 @@
           "digest",
           "retired",
           "created_at",
-          "updated_at"
+          "updated_at",
+          "hit_rate",
+          "version_hit_rates"
         ],
         "title": "AdvocateResponse",
         "description": "An advocate, with the version and digest of its persona."
@@ -12230,6 +12211,22 @@
               }
             ],
             "title": "Seqs"
+          },
+          "claims": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "split",
+                  "triage"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claims",
+            "description": "End the run by taking the opinions into claims: split runs notes_to_claims on the proposal (each oppose and concern opinion becomes claims of an agent's note), triage also runs claim_triage on its untriaged claims. A step that fails is a warning and the opinions stand"
           }
         },
         "type": "object",
@@ -12951,6 +12948,14 @@
             "title": "Deletes",
             "description": "The entities the plan deletes, described"
           },
+          "supersedes": {
+            "items": {
+              "$ref": "#/components/schemas/BundleSuperseded"
+            },
+            "type": "array",
+            "title": "Supersedes",
+            "description": "The earlier open proposals of this bundle source that the import rejects operations of (on a dry run: would), because the new plan repeats them; when the plan is empty, every undecided operation of the same source and dataset"
+          },
           "proposal": {
             "anyOf": [
               {
@@ -12960,7 +12965,18 @@
                 "type": "null"
               }
             ],
-            "description": "The proposal (not stored on a dry run); None when the workspace already matches the bundle, or on a dry run that would create the taxonomy"
+            "description": "The proposal (not stored on a dry run); None when the workspace already matches the bundle, on a dry run that would create the taxonomy, or when `summary=true` asked for it in brief (see `proposal_summary`)"
+          },
+          "proposal_summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BundleProposalSummary"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "With `summary=true`, the proposal in brief; None otherwise or when there is no proposal"
           }
         },
         "type": "object",
@@ -13006,6 +13022,98 @@
         ],
         "title": "BundleKindCounts",
         "description": "What the import plans for one kind of entity."
+      },
+      "BundleProposalSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "The proposal's id (not stored on a dry run)"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "The proposal's status"
+          },
+          "review_only": {
+            "type": "boolean",
+            "title": "Review Only",
+            "description": "A person decides every operation; the approval policy never applies"
+          },
+          "operations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Operations",
+            "description": "One line per operation: its type, the kind of entity and its identifier (else its target id), as `create class cat`"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "review_only"
+        ],
+        "title": "BundleProposalSummary",
+        "description": "A proposal in brief: what a caller needs to find it and see what it changes."
+      },
+      "BundleSuperseded": {
+        "properties": {
+          "proposal_id": {
+            "type": "string",
+            "title": "Proposal Id",
+            "description": "The earlier proposal"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Its title"
+          },
+          "operations": {
+            "items": {
+              "$ref": "#/components/schemas/BundleSupersededOperation"
+            },
+            "type": "array",
+            "title": "Operations",
+            "description": "Its undecided operations the import rejects as superseded"
+          },
+          "closes_all": {
+            "type": "boolean",
+            "title": "Closes All",
+            "description": "Nothing is left of it to decide: it ends withdrawn (linked to the new proposal), not done. False: the rest stays open for its reviewer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "proposal_id",
+          "title",
+          "operations",
+          "closes_all"
+        ],
+        "title": "BundleSuperseded",
+        "description": "An earlier import's open proposal that this import supersedes, in whole or in part."
+      },
+      "BundleSupersededOperation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "The operation's id"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "description": "The operation's type, kind and identifier, as in `proposal_summary`"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "summary"
+        ],
+        "title": "BundleSupersededOperation",
+        "description": "An undecided operation of an earlier proposal that the import rejects."
       },
       "CancelBatchResponse": {
         "properties": {
@@ -13138,6 +13246,31 @@
       },
       "ChangeProposalAmendRequest": {
         "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title",
+            "description": "Its new title; left out, the title is kept"
+          },
+          "rationale": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rationale",
+            "description": "Its new rationale as a whole (an empty string clears it); left out, it is kept. Restating title or rationale sends no operation back for review"
+          },
           "replace": {
             "items": {
               "$ref": "#/components/schemas/ProposedOperationRequest"
@@ -13160,12 +13293,12 @@
             },
             "type": "array",
             "title": "Remove",
-            "description": "Seqs of pending or failed operations to withdraw (not a decision)"
+            "description": "Seqs of pending operations to withdraw (not a decision); replace a failed one instead"
           }
         },
         "type": "object",
         "title": "ChangeProposalAmendRequest",
-        "description": "Change an open proposal in place, as its proposer (#1624): replace pending\nor failed operations by seq, add operations, remove pending ones."
+        "description": "Change an open proposal in place, as its proposer (#1624): replace pending\nor failed operations by seq, add operations, remove pending ones, restate\nits title and rationale (#2077)."
       },
       "ChangeProposalApplyRequest": {
         "properties": {
@@ -13209,7 +13342,7 @@
             },
             "type": "object",
             "title": "Edits",
-            "description": "Operation id -> the reviewer's corrections, for ops in operation_ids. A property update/delete's edit is the complete Context Studio fields to apply as a property-definition update instead of the proposed ones (an edited delete applies as an update); for a dr_spec proposal the identifier and DR external reference follow from the triple (canonical_predicate, domain_class_id, range_class_id). An individual create's edit sets only title (non-empty) and/or class_ids (a non-empty list of class ids of the proposal's taxonomy), overriding the proposed values; the individual is created with the merged fields, recorded as applied_fields. An individual create applied as an existing near match (chosen_alternatives {\"kind\": \"existing\"}) takes no edit"
+            "description": "Operation id -> the reviewer's corrections, for ops in operation_ids. A property update/delete's edit is the complete Context Studio fields to apply as a property-definition update instead of the proposed ones (an edited delete applies as an update). An individual create's edit sets only title (non-empty) and/or class_ids (a non-empty list of class ids of the proposal's taxonomy), overriding the proposed values; the individual is created with the merged fields, recorded as applied_fields. An individual create applied as an existing near match (chosen_alternatives {\"kind\": \"existing\"}) takes no edit"
           },
           "resolutions": {
             "additionalProperties": {
@@ -13277,7 +13410,7 @@
               }
             ],
             "title": "Rationale",
-            "description": "Why these changes, as a whole"
+            "description": "Why these changes, as a whole, in markdown: the review page renders it"
           },
           "source": {
             "$ref": "#/components/schemas/ProposalSource",
@@ -13309,7 +13442,7 @@
           },
           "operations": {
             "items": {
-              "$ref": "#/components/schemas/ProposedOperationRequest"
+              "$ref": "#/components/schemas/NewProposedOperationRequest"
             },
             "type": "array",
             "title": "Operations",
@@ -13496,6 +13629,18 @@
             "title": "Id",
             "description": "Also the batch run id its applied changes are tagged with"
           },
+          "review_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Url",
+            "description": "The proposal's review page; set on the answer to a create (not a dry run), and left out when server.ui_base_url is null"
+          },
           "taxonomy_id": {
             "type": "string",
             "title": "Taxonomy Id"
@@ -13513,7 +13658,8 @@
                 "type": "null"
               }
             ],
-            "title": "Rationale"
+            "title": "Rationale",
+            "description": "Why these changes, in markdown"
           },
           "source": {
             "$ref": "#/components/schemas/ProposalSource"
@@ -13611,7 +13757,7 @@
             "additionalProperties": true,
             "type": "object",
             "title": "Client Metadata",
-            "description": "What the proposing client keeps on the proposal for itself (e.g. a DR reflection plan's predicate_retirements: [{from, to, note}]); Context Studio acts on none of it"
+            "description": "What the proposing client keeps on the proposal for itself; Context Studio acts on none of it"
           },
           "origin": {
             "anyOf": [
@@ -13658,7 +13804,7 @@
           "message"
         ],
         "title": "ChangeProposalRevertConflictDetail",
-        "description": "Why a proposal can't be reverted; nothing was changed."
+        "description": "Why what a proposal applied can't be undone; nothing was changed."
       },
       "ChangeProposalRevertConflictResponse": {
         "properties": {
@@ -13671,60 +13817,7 @@
           "detail"
         ],
         "title": "ChangeProposalRevertConflictResponse",
-        "description": "409 body of POST /api/proposals/{id}/revert."
-      },
-      "ChangeProposalRevertResponse": {
-        "properties": {
-          "events_reverted": {
-            "type": "integer",
-            "title": "Events Reverted"
-          },
-          "classes_deleted": {
-            "type": "integer",
-            "title": "Classes Deleted",
-            "default": 0
-          },
-          "individuals_deleted": {
-            "type": "integer",
-            "title": "Individuals Deleted",
-            "default": 0
-          },
-          "relationships_deleted": {
-            "type": "integer",
-            "title": "Relationships Deleted",
-            "default": 0
-          },
-          "properties_deleted": {
-            "type": "integer",
-            "title": "Properties Deleted",
-            "default": 0
-          },
-          "taxonomies_deleted": {
-            "type": "integer",
-            "title": "Taxonomies Deleted",
-            "default": 0
-          },
-          "concept_schemes_deleted": {
-            "type": "integer",
-            "title": "Concept Schemes Deleted",
-            "default": 0
-          },
-          "entities_restored": {
-            "type": "integer",
-            "title": "Entities Restored",
-            "default": 0
-          },
-          "proposal": {
-            "$ref": "#/components/schemas/ChangeProposalResponse"
-          }
-        },
-        "type": "object",
-        "required": [
-          "events_reverted",
-          "proposal"
-        ],
-        "title": "ChangeProposalRevertResponse",
-        "description": "What reverting a proposal undid, and the proposal afterwards."
+        "description": "409 body of withdrawing a proposal or reopening its operations."
       },
       "ChangeProposalValidationDetail": {
         "properties": {
@@ -14009,7 +14102,20 @@
           },
           "note_source": {
             "$ref": "#/components/schemas/NoteSource",
-            "description": "maintainer or reviewer"
+            "description": "maintainer, reviewer or agent"
+          },
+          "note_agent": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Agent",
+            "description": "The agent that wrote the note (an advocate and its persona version, or a client such as Claude Code); required when note_source is agent, and only then"
           },
           "note_text": {
             "anyOf": [
@@ -14072,6 +14178,50 @@
               }
             ],
             "title": "Proposed Change"
+          },
+          "superseded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Superseded At",
+            "description": "When a re-split of the claim's note dropped it; null while current. A claim that carries it is stored as superseded, with its verdict and history"
+          },
+          "superseded_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Superseded By",
+            "description": "The run of that re-split, if a run did it"
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClaimVerdictSchema"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Kept only on a claim stored new (its first verdict)"
+          },
+          "verdict_history": {
+            "items": {
+              "$ref": "#/components/schemas/ClaimVerdictEntrySchema"
+            },
+            "type": "array",
+            "title": "Verdict History",
+            "description": "Every verdict given on the claim and every clearing of one, oldest first; kept only on a claim stored new"
           }
         },
         "type": "object",
@@ -14108,7 +14258,20 @@
           },
           "note_source": {
             "$ref": "#/components/schemas/NoteSource",
-            "description": "maintainer or reviewer"
+            "description": "maintainer, reviewer or agent"
+          },
+          "note_agent": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Agent",
+            "description": "The agent that wrote the note (an advocate and its persona version, or a client such as Claude Code); required when note_source is agent, and only then"
           },
           "note_text": {
             "anyOf": [
@@ -14172,6 +14335,49 @@
             ],
             "title": "Proposed Change"
           },
+          "superseded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Superseded At",
+            "description": "When a re-split of the claim's note dropped it; null while current"
+          },
+          "superseded_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Superseded By",
+            "description": "The run of that re-split, if a run did it"
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClaimVerdictSchema"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "verdict_history": {
+            "items": {
+              "$ref": "#/components/schemas/ClaimVerdictEntrySchema"
+            },
+            "type": "array",
+            "title": "Verdict History",
+            "description": "Every verdict given on the claim and every clearing of one, oldest first"
+          },
           "id": {
             "type": "string",
             "title": "Id"
@@ -14191,20 +14397,86 @@
             ],
             "title": "Source Run Id"
           },
-          "triage": {
+          "state": {
+            "$ref": "#/components/schemas/ClaimState",
+            "description": "superseded once a re-split of its note no longer produced it, else resolved once an applied proposal operation names it, else not_a_defect or judged once a person judged it (not a real defect, or a real one), else triaged once a decision model answered about it, else open"
+          },
+          "resolved_by_operation_id": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/ClaimTriageSchema"
+                "type": "string"
               },
               {
                 "type": "null"
               }
-            ]
+            ],
+            "title": "Resolved By Operation Id",
+            "description": "The applied operation that resolved it; null while none has"
           },
-          "verdict": {
+          "resolved_by_proposal_id": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/ClaimVerdictSchema"
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved By Proposal Id",
+            "description": "The proposal of that operation"
+          },
+          "note_proposal_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Proposal Id",
+            "description": "The proposal the claim's note came from (an operation's note or a decision's reason); null for a client's note"
+          },
+          "note_decided_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Decided By",
+            "description": "Who made the decision whose reason the claim was split from (\"user\" when a person did, so they may agree with it); null for any other note"
+          },
+          "note_advocate_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Advocate Id",
+            "description": "The advocate whose opinion the claim's note is; null for any other note"
+          },
+          "note_advocate_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Advocate Version",
+            "description": "The persona version of that advocate the opinion was given under"
+          },
+          "triage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClaimTriageSchema"
               },
               {
                 "type": "null"
@@ -14230,11 +14502,40 @@
           "note_source",
           "id",
           "taxonomy_id",
+          "state",
           "created_at",
           "updated_at"
         ],
         "title": "ClaimResponse",
         "description": "A stored claim, with its triage and verdict once given."
+      },
+      "ClaimState": {
+        "type": "string",
+        "enum": [
+          "open",
+          "triaged",
+          "judged",
+          "resolved",
+          "not_a_defect",
+          "superseded"
+        ],
+        "title": "ClaimState",
+        "description": "Where a claim stands, from the first matching line:\n\n- `superseded`: a re-split of its note no longer produced it (stored)\n- `resolved`: an applied proposal operation names it (a rejected, withdrawn\n  or reverted one leaves it standing)\n- `not_a_defect`: a person judged it something other than a real defect\n- `judged`: a person judged it a real defect\n- `triaged`: a decision model answered about it\n- `open`: none of the above\n\nOnly superseded is stored; the rest are derived when a claim is read."
+      },
+      "ClaimStateFilter": {
+        "type": "string",
+        "enum": [
+          "needs_attention",
+          "all",
+          "open",
+          "triaged",
+          "judged",
+          "resolved",
+          "not_a_defect",
+          "superseded"
+        ],
+        "title": "ClaimStateFilter",
+        "description": "Which claims a list shows: the claims in one state, those still needing\nattention (open, triaged and judged: the default of the Claims page and the\nlist routes), or all of them, superseded ones included."
       },
       "ClaimTriageSchema": {
         "properties": {
@@ -14358,6 +14659,76 @@
         ],
         "title": "ClaimTriageSchema",
         "description": "A decision model's answers about a claim."
+      },
+      "ClaimVerdictEntrySchema": {
+        "properties": {
+          "validity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Validity"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the person judged; null when they cleared the verdict"
+          },
+          "adjudicated_by": {
+            "type": "string",
+            "title": "Adjudicated By",
+            "description": "Who gave or cleared the verdict"
+          },
+          "adjudicated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Adjudicated At"
+          },
+          "rationale": {
+            "type": "string",
+            "title": "Rationale",
+            "default": ""
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "severity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Severity"
+          },
+          "fix_scope": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fix Scope"
+          }
+        },
+        "type": "object",
+        "required": [
+          "adjudicated_by",
+          "adjudicated_at"
+        ],
+        "title": "ClaimVerdictEntrySchema",
+        "description": "One line of a claim's verdict history: a verdict a person gave, or their clearing of one."
       },
       "ClaimVerdictRequest": {
         "properties": {
@@ -15697,59 +16068,6 @@
         "title": "DatasetDeletionResponse",
         "description": "What deleting a dataset removed."
       },
-      "DatasetImpactResponse": {
-        "properties": {
-          "dataset_id": {
-            "type": "string",
-            "title": "Dataset Id"
-          },
-          "identifier": {
-            "type": "string",
-            "title": "Identifier"
-          },
-          "title": {
-            "type": "string",
-            "title": "Title"
-          },
-          "relationships_moved": {
-            "type": "integer",
-            "title": "Relationships Moved",
-            "description": "Moved to the delete's replacement type",
-            "default": 0
-          },
-          "relationships_dropped": {
-            "type": "integer",
-            "title": "Relationships Dropped",
-            "default": 0
-          },
-          "individuals_untyped": {
-            "type": "integer",
-            "title": "Individuals Untyped",
-            "description": "Lose the deleted class, keep others",
-            "default": 0
-          },
-          "individuals_dropped": {
-            "type": "integer",
-            "title": "Individuals Dropped",
-            "description": "The deleted class was their only one",
-            "default": 0
-          },
-          "values_dropped": {
-            "type": "integer",
-            "title": "Values Dropped",
-            "description": "Values of the deleted attribute",
-            "default": 0
-          }
-        },
-        "type": "object",
-        "required": [
-          "dataset_id",
-          "identifier",
-          "title"
-        ],
-        "title": "DatasetImpactResponse",
-        "description": "What a schema operation will do to the data of a dataset that yields to the\nschema. Information only: such data never blocks the operation."
-      },
       "DatasetResponse": {
         "properties": {
           "id": {
@@ -15768,12 +16086,6 @@
           "title": {
             "type": "string",
             "title": "Title"
-          },
-          "yields_to_schema": {
-            "type": "boolean",
-            "title": "Yields To Schema",
-            "description": "Schema operations never block on its data, which follows them instead (set by the DR model loader; no UI toggle)",
-            "default": false
           },
           "individual_count": {
             "type": "integer",
@@ -16113,243 +16425,15 @@
         "title": "DistinguishFromSchema",
         "description": "When to use another class instead of this one."
       },
-      "DrDecisionResponse": {
-        "properties": {
-          "seq": {
-            "type": "integer",
-            "title": "Seq"
-          },
-          "op_id": {
-            "type": "string",
-            "title": "Op Id"
-          },
-          "status": {
-            "$ref": "#/components/schemas/OperationStatus"
-          },
-          "fields": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/DrTripleFields"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Only on an edited operation; absent (not null) otherwise"
-          },
-          "resolution": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/InUseResolutionResponse"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Only on a delete or retarget applied with a resolution: the strategy, the replacement type and the relationships moved or deleted; absent (not null) otherwise"
-          },
-          "reason": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Reason"
-          },
-          "result_entity_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Result Entity Id"
-          },
-          "decided_at": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Decided At",
-            "description": "When the operation was decided (ISO 8601); null if undecided"
-          },
-          "decided_by": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Decided By",
-            "description": "Who decided: user, policy, an agent source, or unknown (decided before decisions were recorded); null if undecided"
-          }
-        },
-        "type": "object",
-        "required": [
-          "seq",
-          "op_id",
-          "status"
+      "DuplicateMatch": {
+        "type": "string",
+        "enum": [
+          "title",
+          "key",
+          "similarity"
         ],
-        "title": "DrDecisionResponse",
-        "description": "One operation's decision, as DR's `proposal-import.ts --decisions` reads it.\n\n`fields` is present only on an operation a reviewer edited before applying\nit: the triple that was applied. `resolution` is present only on a\nrelationship-type delete applied with the relationships using it moved or\ndeleted."
-      },
-      "DrSpecDriftRequest": {
-        "properties": {
-          "spec_dir": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Spec Dir",
-            "description": "The DR checkout's spec/ directory on this machine (holds dist/manifest.json)"
-          },
-          "dry_run": {
-            "type": "boolean",
-            "title": "Dry Run",
-            "description": "Report the drift only; store nothing",
-            "default": true
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "spec_dir"
-        ],
-        "title": "DrSpecDriftRequest",
-        "description": "Where the DR spec is, and whether to store anything."
-      },
-      "DrTripleFields": {
-        "properties": {
-          "predicate": {
-            "type": "string",
-            "title": "Predicate"
-          },
-          "source_spec_node_id": {
-            "type": "string",
-            "title": "Source Spec Node Id"
-          },
-          "destination_spec_node_id": {
-            "type": "string",
-            "title": "Destination Spec Node Id"
-          }
-        },
-        "type": "object",
-        "required": [
-          "predicate",
-          "source_spec_node_id",
-          "destination_spec_node_id"
-        ],
-        "title": "DrTripleFields",
-        "description": "A DR relationship's triple in DR's vocabulary."
-      },
-      "DriftEntryResponse": {
-        "properties": {
-          "kind": {
-            "type": "string",
-            "title": "Kind",
-            "description": "taxonomy, scheme, class, property, attribute or predicate"
-          },
-          "source_id": {
-            "type": "string",
-            "title": "Source Id",
-            "description": "Its id in the source (a DR id; an attribute's is '<node id>#<name>')"
-          },
-          "change": {
-            "type": "string",
-            "title": "Change",
-            "description": "create (only in the source), update, move (it changed layer in the source) or delete (only in the taxonomy)"
-          },
-          "entity_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Entity Id",
-            "description": "The taxonomy's entity (None for a create)"
-          },
-          "fields": {
-            "additionalProperties": {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            "type": "object",
-            "title": "Fields",
-            "description": "Each differing field's value: {name: {taxonomy, source}}. A create lists what it would set (taxonomy null); a delete lists nothing."
-          }
-        },
-        "type": "object",
-        "required": [
-          "kind",
-          "source_id",
-          "change"
-        ],
-        "title": "DriftEntryResponse",
-        "description": "One entity that differs between the taxonomy and its source."
-      },
-      "DriftResponse": {
-        "properties": {
-          "taxonomy_id": {
-            "type": "string",
-            "title": "Taxonomy Id",
-            "description": "The mirrored taxonomy"
-          },
-          "source_revision": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/SourceRevisionSchema"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The source's revision as read"
-          },
-          "dry_run": {
-            "type": "boolean",
-            "title": "Dry Run",
-            "description": "Nothing was stored"
-          },
-          "entries": {
-            "items": {
-              "$ref": "#/components/schemas/DriftEntryResponse"
-            },
-            "type": "array",
-            "title": "Entries",
-            "description": "What differs, by entity"
-          },
-          "proposal": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ChangeProposalResponse"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The proposal that removes the drift; None when nothing differs. On a dry run it is not stored, so its id can't be fetched"
-          }
-        },
-        "type": "object",
-        "required": [
-          "taxonomy_id",
-          "dry_run",
-          "entries"
-        ],
-        "title": "DriftResponse",
-        "description": "The drift between a mirrored taxonomy and its source, and its proposal."
+        "title": "DuplicateMatch",
+        "description": "How an individual create was found to resemble one already in its dataset."
       },
       "EdgeEndResponse": {
         "properties": {
@@ -17790,6 +17874,53 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "HitRateResponse": {
+        "properties": {
+          "judged": {
+            "type": "integer",
+            "title": "Judged",
+            "description": "Judged claims behind the rate, by current verdict"
+          },
+          "real_defect": {
+            "type": "integer",
+            "title": "Real Defect"
+          },
+          "works_as_designed": {
+            "type": "integer",
+            "title": "Works As Designed"
+          },
+          "judgment_call": {
+            "type": "integer",
+            "title": "Judgment Call"
+          },
+          "out_of_scope": {
+            "type": "integer",
+            "title": "Out Of Scope"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate",
+            "description": "real_defect / judged, 0 to 1; null until a claim is judged"
+          }
+        },
+        "type": "object",
+        "required": [
+          "judged",
+          "real_defect",
+          "works_as_designed",
+          "judgment_call",
+          "out_of_scope"
+        ],
+        "title": "HitRateResponse",
+        "description": "How an advocate's judged claims came out (see domain.advocacy.entities.HitRate)."
+      },
       "ImplementationResponse": {
         "properties": {
           "id": {
@@ -18322,6 +18453,14 @@
             "type": "array",
             "title": "External References"
           },
+          "alternative_labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Alternative Labels",
+            "description": "Other names for the individual; the duplicate checks match them like the title"
+          },
           "created_at": {
             "anyOf": [
               {
@@ -18400,6 +18539,21 @@
             ],
             "title": "Description",
             "description": "New description"
+          },
+          "alternative_labels": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alternative Labels",
+            "description": "The complete new list of other names (replaces the current one)"
           }
         },
         "type": "object",
@@ -20692,6 +20846,153 @@
         "title": "NeighborsResponse",
         "description": "Response containing neighbor nodes."
       },
+      "NewProposedOperationRequest": {
+        "properties": {
+          "seq": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seq",
+            "description": "Position in the proposal; operations apply in this order. Left out, it is the operation's position in the list, counting from 1"
+          },
+          "op": {
+            "$ref": "#/components/schemas/OperationType",
+            "description": "create, update, move, delete, or merge (individuals only: fold the individuals in fields.merged_ids into the target)"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/OperationKind",
+            "description": "The kind of entity targeted"
+          },
+          "target_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Id",
+            "description": "The existing entity (update, move, delete); for a merge, the individual that survives; omit for a create"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref",
+            "description": "A name a create gives its new entity; later operations point at it as \"$<ref>\""
+          },
+          "fields": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Fields",
+            "description": "For a create, every field; for an update, only the changed ones; for a move, the new parent, scheme or taxonomy; for a merge, only merged_ids (a list of existing individual ids of the target's dataset). An update may give description, vision or standard_reference as anchored edits instead of a whole value: {\"edits\": [{\"after\": anchor, \"insert\": text} | {\"replace\": anchor, \"with\": text} | {\"delete\": anchor}, ...]}, applied in order; each anchor must appear exactly once in the current text. An operation read back has the text they made in fields and the edits in text_edits: to keep them as edits on amend, send them here again"
+          },
+          "rationale": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rationale",
+            "description": "Why this change"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes",
+            "description": "Free-text notes kept with the operation (e.g. a maintainer's notes); never applied to the entity. Blank notes are stored as null"
+          },
+          "evidence": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Evidence",
+            "description": "Supporting {\"quote\", \"url\", \"entity_id\"} items (text values), or passages in a source: {\"source_id\", \"page\", \"start\", \"end\", \"quote\"}, where start and end are character offsets into the source's text (integers from 0 to 2147483647, end exclusive and not before start) and page is such an integer or null. An applied individual, relationship or class operation records each source passage as the entity's provenance"
+          },
+          "probability": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probability",
+            "description": "The proposer's confidence, 0 to 1"
+          },
+          "alternatives": {
+            "items": {
+              "$ref": "#/components/schemas/AlternativeRequest"
+            },
+            "type": "array",
+            "title": "Alternatives",
+            "description": "An individual create only: its near matches, individuals already in the dataset it may be. Applying it with chosen_alternatives {\"kind\": \"existing\", \"entity_id\"} creates nothing and points its \"$ref\" uses at that individual"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChangeScope"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A claimed scope; it can only make the computed scope stricter"
+          },
+          "replacement": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replacement",
+            "description": "A property (relationship type) or class delete only: what replaces it, by id, identifier or \"$<ref>\" of an earlier create of the same kind. A relationship type's domain and range are compared with the deleted type's (see replacement_check); a class's replacement tells a mirroring client what to migrate its elements to"
+          },
+          "resolves_claim_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Resolves Claim Ids",
+            "description": "Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were. Each must be a claim of the proposal's taxonomy"
+          }
+        },
+        "type": "object",
+        "required": [
+          "op",
+          "kind"
+        ],
+        "title": "NewProposedOperationRequest",
+        "description": "An operation of a new proposal: its seq may be left out."
+      },
       "NodeReference": {
         "properties": {
           "kind": {
@@ -20780,10 +21081,11 @@
         "type": "string",
         "enum": [
           "maintainer",
-          "reviewer"
+          "reviewer",
+          "agent"
         ],
         "title": "NoteSource",
-        "description": "Whose note a claim came from."
+        "description": "Whose note a claim came from: a maintainer's or a reviewer's (people), or an\nagent's (an advocate's concern or a client's own observation), kept apart\nfrom the people's in gold and measures."
       },
       "OperationCountResponse": {
         "properties": {
@@ -20913,7 +21215,8 @@
           "create",
           "update",
           "move",
-          "delete"
+          "delete",
+          "merge"
         ],
         "title": "OperationType",
         "description": "What an operation does to its target."
@@ -22138,6 +22441,111 @@
         "title": "PipelineTypeResponse",
         "description": "Response containing pipeline type metadata."
       },
+      "PossibleDuplicateResponse": {
+        "properties": {
+          "individual_id": {
+            "type": "string",
+            "title": "Individual Id",
+            "description": "The existing individual"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Its title"
+          },
+          "class_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Class Ids",
+            "description": "Its classes"
+          },
+          "class_titles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Class Titles",
+            "description": "Their titles, in the same order"
+          },
+          "matched_by": {
+            "$ref": "#/components/schemas/DuplicateMatch",
+            "description": "Why it was flagged: title (the same title, ignoring case, in any class of the dataset), key (the same individual_key among the create's classes: 'Mastodon' and 'Mastodon Inc.') or similarity (a title embedding at least as close as the recognition threshold)"
+          },
+          "similarity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Similarity",
+            "description": "The title similarity, 0 to 1, when matched_by is similarity"
+          },
+          "same_class": {
+            "type": "boolean",
+            "title": "Same Class",
+            "description": "It is in one of the create's classes; with matched_by title, applying the create as proposed fails (duplicate title)"
+          },
+          "offered": {
+            "type": "boolean",
+            "title": "Offered",
+            "description": "It was among the create's alternatives (near matches) when proposed; false when it is new since"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At",
+            "description": "When it was created"
+          },
+          "proposal_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal Id",
+            "description": "The proposal whose apply created it, when the history says"
+          },
+          "proposal_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal Title",
+            "description": "That proposal's title"
+          }
+        },
+        "type": "object",
+        "required": [
+          "individual_id",
+          "title",
+          "class_ids",
+          "class_titles",
+          "matched_by",
+          "same_class",
+          "offered"
+        ],
+        "title": "PossibleDuplicateResponse",
+        "description": "An individual already in the dataset that an individual create may duplicate."
+      },
       "PredicateReference": {
         "properties": {
           "kind": {
@@ -23013,7 +23421,7 @@
           },
           "op": {
             "$ref": "#/components/schemas/OperationType",
-            "description": "create, update, move or delete"
+            "description": "create, update, move, delete, or merge (individuals only: fold the individuals in fields.merged_ids into the target)"
           },
           "kind": {
             "$ref": "#/components/schemas/OperationKind",
@@ -23029,7 +23437,7 @@
               }
             ],
             "title": "Target Id",
-            "description": "The existing entity (update, move, delete); omit for a create"
+            "description": "The existing entity (update, move, delete); for a merge, the individual that survives; omit for a create"
           },
           "ref": {
             "anyOf": [
@@ -23047,7 +23455,7 @@
             "additionalProperties": true,
             "type": "object",
             "title": "Fields",
-            "description": "For a create, every field; for an update, only the changed ones; for a move, the new parent, scheme or taxonomy. An update may give description, vision or standard_reference as anchored edits instead of a whole value: {\"edits\": [{\"after\": anchor, \"insert\": text} | {\"replace\": anchor, \"with\": text} | {\"delete\": anchor}, ...]}, applied in order; each anchor must appear exactly once in the current text. An operation read back has the text they made in fields and the edits in text_edits: to keep them as edits on amend, send them here again"
+            "description": "For a create, every field; for an update, only the changed ones; for a move, the new parent, scheme or taxonomy; for a merge, only merged_ids (a list of existing individual ids of the target's dataset). An update may give description, vision or standard_reference as anchored edits instead of a whole value: {\"edits\": [{\"after\": anchor, \"insert\": text} | {\"replace\": anchor, \"with\": text} | {\"delete\": anchor}, ...]}, applied in order; each anchor must appear exactly once in the current text. An operation read back has the text they made in fields and the edits in text_edits: to keep them as edits on amend, send them here again"
           },
           "rationale": {
             "anyOf": [
@@ -23126,6 +23534,14 @@
             ],
             "title": "Replacement",
             "description": "A property (relationship type) or class delete only: what replaces it, by id, identifier or \"$<ref>\" of an earlier create of the same kind. A relationship type's domain and range are compared with the deleted type's (see replacement_check); a class's replacement tells a mirroring client what to migrate its elements to"
+          },
+          "resolves_claim_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Resolves Claim Ids",
+            "description": "Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were. Each must be a claim of the proposal's taxonomy"
           }
         },
         "type": "object",
@@ -23237,6 +23653,22 @@
             "title": "Alternatives",
             "description": "An individual create only: its near matches, individuals already in the dataset it may be. Choose one at apply with chosen_alternatives {\"kind\": \"existing\", \"entity_id\"}"
           },
+          "merged_titles": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Merged Titles",
+            "description": "A merge only: the title of each merged individual by id, from the individual or, once deleted, from its delete change event"
+          },
+          "possible_duplicates": {
+            "items": {
+              "$ref": "#/components/schemas/PossibleDuplicateResponse"
+            },
+            "type": "array",
+            "title": "Possible Duplicates",
+            "description": "An individual create that is pending or failed, or was applied by this call: the individuals already in the dataset, as it is now, that it may duplicate, strongest first, with how each matched and where it came from. Evidence only: applying the create still creates it, and nothing merges or rejects it. To use an existing one instead, apply with chosen_alternatives {\"kind\": \"existing\", \"entity_id\"} (an individual flagged since the proposal was made is accepted too). Empty when a read leaves it out (a list) and for a decided create"
+          },
           "scope": {
             "$ref": "#/components/schemas/ChangeScope"
           },
@@ -23313,14 +23745,6 @@
             "title": "Stale",
             "description": "Pending or failed, and its target is gone or a field it touches changed since proposed; applying it needs force_stale",
             "default": false
-          },
-          "dataset_impact": {
-            "items": {
-              "$ref": "#/components/schemas/DatasetImpactResponse"
-            },
-            "type": "array",
-            "title": "Dataset Impact",
-            "description": "A pending or failed schema operation (relationship-type delete or retarget, class or attribute delete): what it will do to the data of each dataset that yields to the schema. Information only; that data never blocks it"
           },
           "type_usage": {
             "anyOf": [
@@ -23447,6 +23871,14 @@
             "type": "array",
             "title": "Amendments",
             "description": "Its earlier versions, oldest first, each {fields, base, rationale, probability, evidence, amended_at}: what each amendment replaced"
+          },
+          "resolves_claim_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Resolves Claim Ids",
+            "description": "Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were"
           },
           "text_edits": {
             "additionalProperties": {
@@ -24515,60 +24947,6 @@
         ],
         "title": "RevertBlocker",
         "description": "An entity outside the proposal that depends on one the proposal created."
-      },
-      "RevertPreviewItem": {
-        "properties": {
-          "entity_id": {
-            "type": "string",
-            "title": "Entity Id"
-          },
-          "entity_type": {
-            "type": "string",
-            "title": "Entity Type",
-            "description": "class, individual, relationship, ..."
-          },
-          "label": {
-            "type": "string",
-            "title": "Label",
-            "description": "The entity's title or identifier, as it is now"
-          },
-          "field": {
-            "type": "string",
-            "title": "Field"
-          },
-          "applied_value": {
-            "title": "Applied Value",
-            "description": "What the proposal's newest update set it to"
-          },
-          "current_value": {
-            "title": "Current Value",
-            "description": "What it is now; the revert replaces it"
-          }
-        },
-        "type": "object",
-        "required": [
-          "entity_id",
-          "entity_type",
-          "label",
-          "field"
-        ],
-        "title": "RevertPreviewItem",
-        "description": "A field edited after the proposal applied it, which an in-place revert would overwrite."
-      },
-      "RevertPreviewResponse": {
-        "properties": {
-          "overwritten": {
-            "items": {
-              "$ref": "#/components/schemas/RevertPreviewItem"
-            },
-            "type": "array",
-            "title": "Overwritten",
-            "description": "One per entity and field the proposal updated that was edited since the apply; empty when none was. Entities it created are not checked"
-          }
-        },
-        "type": "object",
-        "title": "RevertPreviewResponse",
-        "description": "The later edits an in-place revert of a proposal would overwrite."
       },
       "RevertRunResponse": {
         "properties": {
@@ -27111,7 +27489,7 @@
             },
             "type": "array",
             "title": "External References",
-            "description": "References to the source it was imported from (dr_spec: the DR spec, whose metadata holds the predicate catalog)"
+            "description": "References to the source it was imported from"
           },
           "created_at": {
             "anyOf": [
@@ -27639,6 +28017,58 @@
         ],
         "title": "Verdict",
         "description": "A reviewer's decision on a pair: keep it (the copies agree, or the only\none is right), take A's class or B's, or neither is an element."
+      },
+      "VersionHitRateResponse": {
+        "properties": {
+          "judged": {
+            "type": "integer",
+            "title": "Judged",
+            "description": "Judged claims behind the rate, by current verdict"
+          },
+          "real_defect": {
+            "type": "integer",
+            "title": "Real Defect"
+          },
+          "works_as_designed": {
+            "type": "integer",
+            "title": "Works As Designed"
+          },
+          "judgment_call": {
+            "type": "integer",
+            "title": "Judgment Call"
+          },
+          "out_of_scope": {
+            "type": "integer",
+            "title": "Out Of Scope"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate",
+            "description": "real_defect / judged, 0 to 1; null until a claim is judged"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "judged",
+          "real_defect",
+          "works_as_designed",
+          "judgment_call",
+          "out_of_scope",
+          "version"
+        ],
+        "title": "VersionHitRateResponse",
+        "description": "The hit rate of one persona version."
       },
       "VersioningChangeEventResponse": {
         "properties": {

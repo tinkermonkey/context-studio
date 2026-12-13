@@ -157,7 +157,7 @@ application.applicationservice.proposal-service:
   type: applicationservice
   layer_id: application
   name: Proposal Service
-  description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Update operations may set the identifier of a class, attribute, relationship type or predicate (a predicate rename is checked against the taxonomy's catalog). A proposal records the source revision it was proposed from. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed."
+  description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Update operations may set the identifier of a class, attribute, relationship type or predicate (a predicate rename is checked against the taxonomy's catalog). A proposal records the source revision it was proposed from. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed. An operation may name the claims it resolves (checked to be claims of the proposal's taxonomy); when it applies, those claims read resolved (#2022)."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -165,6 +165,8 @@ application.applicationservice.proposal-service:
     locations:
       - file: local-server/domain/versioning/proposal_service.py
         symbol: ProposalService
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService._check_resolves_claims
   metadata:
     created_at: 2026-11-19T14:52:22.372Z
     updated_at: 2026-11-19T14:52:22.372Z
@@ -176,7 +178,7 @@ application.applicationservice.revert-service:
   type: applicationservice
   layer_id: application
   name: Revert Service
-  description: Reverts everything a run or proposal applied, from its change events (a rename gets its old identifier back, an attribute's stored values with it); previews the later edits an in-place revert would overwrite (fields whose current value differs from the event's new_state).
+  description: Undoes everything a run applied, from its change events, in one transaction (used by withdraw, reopen and the pipeline-run revert), and restores a deleted entity with its id for a reversal, refusing when its identifier or slot is taken.
   attributes:
     serviceType: synchronous
   source_reference:
@@ -195,7 +197,7 @@ application.applicationservice.claim-service:
   type: applicationservice
   layer_id: application
   name: Claim Service
-  description: "A taxonomy's claims: submit by key, triage, verdicts, export."
+  description: "A taxonomy's claims: submit by key (a changed text on a triaged or judged claim supersedes it and starts a new claim; a line with superseded_at is restored as superseded), retire_note_claims (a re-split supersedes the claims it dropped that were triaged, judged, ever judged or resolved, and deletes the rest), triage, set_verdict and clear_verdict (each keeps the earlier verdict in the claim's history; the same answer again is a no-op), agree_with_reason (#2023, #2058: a person's verdict on a claim split from their own decision reason, following the claim's triage: validity, category, severity and fix scope, with the reason as rationale; refused for an untriaged claim), and list/count by state (states None means every state but superseded). Claims read with their state, the proposal their note came from (note_proposal_id) and who decided (note_decided_by)."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -203,6 +205,10 @@ application.applicationservice.claim-service:
     locations:
       - file: local-server/domain/versioning/claims.py
         symbol: ClaimService
+      - file: local-server/domain/versioning/claims.py
+        symbol: ClaimState
+      - file: local-server/domain/versioning/claims.py
+        symbol: ClaimStateFilter
   metadata:
     created_at: 2026-11-19T14:52:22.372Z
     updated_at: 2026-11-19T14:52:22.372Z
@@ -233,7 +239,7 @@ application.applicationservice.bundle-import-service:
   type: applicationservice
   layer_id: application
   name: Bundle Import Service
-  description: Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A class, attribute, relationship type or predicate is matched on its identifier, then on its previous_identifiers, so a rename plans an update (and a move) rather than a delete and a create. The bundle's revision is recorded on the proposal. A dry run validates the whole import, a new taxonomy included, and writes nothing. With apply it applies every non-breaking operation; with apply_breaking too, the breaking ones (a demo dataset loading a taxonomy it creates, where a required attribute created with its class can break nothing).
+  description: Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A class entry's standard_reference, evidence_signals and distinguish_from (classes named by identifier, a class the bundle creates included) and an attribute entry's schema (kept as metadata in the source's reference) are set exactly when the entry carries the key and left alone when it does not (#2030). A class, attribute, relationship type or predicate is matched on its identifier, then on its previous_identifiers, so a rename plans an update (and a move) rather than a delete and a create. The bundle's revision is recorded on the proposal. A dry run validates the whole import, a new taxonomy included, and writes nothing. With apply it applies every non-breaking operation; with apply_breaking too, the breaking ones (a demo dataset loading a taxonomy it creates, where a required attribute created with its class can break nothing).
   attributes:
     serviceType: synchronous
   source_reference:
@@ -241,25 +247,6 @@ application.applicationservice.bundle-import-service:
     locations:
       - file: local-server/domain/versioning/bundle_import.py
         symbol: BundleImportService
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
-application.applicationservice.drift-import-service:
-  id: bc9c51db-41c6-4058-aae3-0ca7aae58b8b
-  path: application.applicationservice.drift-import-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Drift Import Service
-  description: Reports or proposes the drift between a client's spec (DR) and its taxonomy.
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/versioning/drift.py
-        symbol: DriftImportService
   metadata:
     created_at: 2026-11-19T14:52:22.373Z
     updated_at: 2026-11-19T14:52:22.373Z
@@ -1100,25 +1087,6 @@ application.applicationservice.approval-policy-repository:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z
     version: 1
-application.applicationservice.proposal-apply-rules:
-  id: 311d8710-9eba-4993-8e68-f8a1b0294102
-  path: application.applicationservice.proposal-apply-rules
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: ProposalApplyRules
-  description: "Hexagonal port: rules some property definitions or predicates are under (e.g. the DR spec's relationship types and predicates), checked when a proposal applies. They refuse an operation or return the fields to apply, completed with any they derive (an edit's identifier, a create's DR reference)."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/versioning/ports.py
-        symbol: ProposalApplyRules
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
 application.applicationservice.nlpprocessor:
   id: 67dd5268-3629-4c3d-8350-b8a5367ee4d6
   path: application.applicationservice.nlpprocessor
@@ -1134,25 +1102,6 @@ application.applicationservice.nlpprocessor:
     locations:
       - file: local-server/domain/extraction/ports.py
         symbol: NLPProcessor
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.clustering-port:
-  id: b45ad8a0-bf79-4bb9-9e53-dce00aa3c488
-  path: application.applicationservice.clustering-port
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: ClusteringPort
-  description: "Hexagonal port: clusters embedding vectors."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/extraction/ports.py
-        symbol: ClusteringPort
   metadata:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z
@@ -1305,25 +1254,6 @@ application.applicationservice.source-file-store:
     locations:
       - file: local-server/domain/extraction/ports.py
         symbol: SourceFileStore
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.drift-planner:
-  id: af8bd7ba-b367-4666-81ba-98f8f1dbe5c4
-  path: application.applicationservice.drift-planner
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: DriftPlanner
-  description: "Hexagonal port: compares one kind of client source (the DR spec) with the taxonomy that mirrors it."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/versioning/drift.py
-        symbol: DriftPlanner
   metadata:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z

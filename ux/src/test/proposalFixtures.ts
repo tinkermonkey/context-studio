@@ -101,7 +101,7 @@ export const openProposal = createChangeProposal({
   title: "DR reflection plan: application layer",
   rationale: "Relationship schemas the triage wants changed.",
   source: "pipeline",
-  source_detail: "documentation_robotics proposal-export.ts",
+  source_detail: "catalog_source proposal-export.ts",
   created_at: new Date(Date.now() - 6 * 24 * 3600 * 1000).toISOString(),
   status: "open",
   operations: [renameOperation, deleteOperation, createOperation, classOperation],
@@ -160,7 +160,6 @@ export const proposalHandlers = [
     HttpResponse.json({ proposal_id: params.id, proposal: [], operations: [], total: 0, stale: 0 }),
   ),
   // Nothing edited since the apply, unless a test says otherwise.
-  http.get("*/api/proposals/:id/revert/preview", () => HttpResponse.json({ overwritten: [] })),
   http.get("*/api/proposals/:id", ({ params }) => {
     const proposal = PROPOSALS.find((p) => p.id === params.id);
     return proposal

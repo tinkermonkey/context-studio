@@ -181,6 +181,27 @@ class SQLiteChangeProposalRepository:
             )
             return {proposal_id: count for proposal_id, count in rows}
 
+    def merge_survivors(self) -> dict[str, str]:
+        standing = [ProposalStatus.OPEN.value, ProposalStatus.DONE.value]
+        with self._session_factory() as session:
+            rows = (
+                session.query(ProposalOperation.fields, ProposalOperation.result_entity_id)
+                .join(ChangeProposalRun, ChangeProposalRun.id == ProposalOperation.proposal_id)
+                .filter(
+                    ProposalOperation.op == OperationType.MERGE.value,
+                    ProposalOperation.status == OperationStatus.APPLIED.value,
+                    ChangeProposalRun.status.in_(standing),
+                )
+                .order_by(ChangeProposalRun.created_at, ProposalOperation.seq)
+                .all()
+            )
+        return {
+            merged_id: survivor_id
+            for fields, survivor_id in rows
+            if survivor_id
+            for merged_id in (fields or {}).get("merged_ids") or []
+        }
+
     def set_landed(self, proposal_id: str, landed: Optional[Landing]) -> None:
         with self._session_factory() as session:
             proposal = session.get(ChangeProposalRun, proposal_id)
@@ -504,6 +525,15 @@ class SQLiteChangeProposalRepository:
             run.dataset_id = dataset_id
             session.commit()
 
+    def set_summary(self, proposal_id: str, title: str, rationale: Optional[str]) -> None:
+        with self._session_factory() as session:
+            run = session.get(ChangeProposalRun, proposal_id)
+            if run is None:
+                raise ValueError(f"No proposal {proposal_id}")
+            run.title = title
+            run.rationale = rationale
+            session.commit()
+
 
 def _unjudged_rejection():
     """
@@ -751,6 +781,7 @@ def _operation_to_orm(proposal_id: str, operation: ProposedOperation) -> Proposa
         amended_at=operation.amended_at,
         amendments=[dict(a) for a in operation.amendments],
         text_edits={name: list(edits) for name, edits in operation.text_edits.items()},
+        resolves_claim_ids=list(operation.resolves_claim_ids),
         split_from=operation.split_from,
     )
 
@@ -799,6 +830,7 @@ def _operation_to_domain(row: ProposalOperation) -> ProposedOperation:
         amended_at=row.amended_at,
         amendments=[dict(a) for a in row.amendments or []],
         text_edits=dict(row.text_edits or {}),
+        resolves_claim_ids=list(row.resolves_claim_ids or []),
         split_from=row.split_from,
     )
 

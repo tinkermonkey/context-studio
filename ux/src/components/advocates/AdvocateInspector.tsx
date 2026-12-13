@@ -4,8 +4,20 @@ import type { Advocate } from "@/api/services/advocates";
 import { formatDate } from "@/components/entity/EntityPageParts";
 import { markdownComponents } from "@/components/entity/IntentPanel";
 import { advocatesCopy } from "./copy";
+import { hitRateBreakdown, hitRatePercent, type HitRate } from "./hitRate";
 
 const copy = advocatesCopy.inspector;
+
+function HitRateValue({ hitRate, testId }: { hitRate: HitRate; testId: string }) {
+  return (
+    <span data-testid={testId}>
+      <strong>{hitRatePercent(hitRate)}</strong>
+      {" · "}
+      {advocatesCopy.hitRate.judgedCount(hitRate.judged)}
+      {hitRate.judged > 0 && ` (${hitRateBreakdown(hitRate)})`}
+    </span>
+  );
+}
 
 interface AdvocateInspectorProps {
   advocate: Advocate;
@@ -101,6 +113,36 @@ export function AdvocateInspector({
               : []),
           ]}
         />
+      </InspectorPanel.Section>
+      <InspectorPanel.Section title={copy.hitRate} count={advocate.hit_rate.judged}>
+        {advocate.hit_rate.judged === 0 ? (
+          <p className="entity-note" data-testid="advocate-hit-rates-empty">
+            {advocatesCopy.hitRate.empty}
+          </p>
+        ) : (
+          <div className="stack" data-testid="advocate-hit-rates">
+            <p className="entity-note">{advocatesCopy.hitRate.explanation}</p>
+            <KVGrid
+              rows={[
+                {
+                  key: advocatesCopy.hitRate.allVersions,
+                  value: (
+                    <HitRateValue hitRate={advocate.hit_rate} testId="advocate-hit-rate-overall" />
+                  ),
+                },
+                ...advocate.version_hit_rates.map((versionRate) => ({
+                  key: advocatesCopy.hitRate.version(versionRate.version),
+                  value: (
+                    <HitRateValue
+                      hitRate={versionRate}
+                      testId={`advocate-hit-rate-version-${versionRate.version}`}
+                    />
+                  ),
+                })),
+              ]}
+            />
+          </div>
+        )}
       </InspectorPanel.Section>
       <InspectorPanel.Section title={copy.panels} count={panels.length}>
         {panels.length === 0 ? (

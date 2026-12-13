@@ -58,6 +58,14 @@ class FakeChangeRepository:
         self._change_events[event_id] = event
         return event_id
 
+    def creation_runs(self, entity_ids) -> dict:
+        """The batch run of each entity's earliest create event."""
+        runs: dict = {}
+        for event in sorted(self._change_events.values(), key=lambda e: e.timestamp):
+            if event.entity_id in entity_ids and event.operation is ChangeOperation.CREATE:
+                runs.setdefault(event.entity_id, event.batch_run_id)
+        return runs
+
     def get_changes(
         self,
         entity_id: Optional[str] = None,

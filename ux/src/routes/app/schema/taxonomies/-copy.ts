@@ -30,8 +30,4 @@ export const taxonomiesCopy = {
     buttonLabel: "Export gold",
     hint: (id: string) => `Download gold-${id}.jsonl: every standing decision on this taxonomy`,
   },
-  drift: {
-    buttonLabel: "Check drift",
-    hint: "Compare the DR spec on disk with this taxonomy and propose what differs",
-  },
 };

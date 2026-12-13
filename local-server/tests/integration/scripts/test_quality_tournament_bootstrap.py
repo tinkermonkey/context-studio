@@ -4,7 +4,7 @@ scripts/quality_tournament.py (#1109 Phase 5).
 
 Uses a fake `Variant.run_scenario` (no spaCy/embedding models required) over
 the real `dr_bootstrap_*` fixtures, so these run fast and offline like
-test_quality_loop.py's synthetic-evaluator tests.
+test_loop_a.py's synthetic-evaluator tests.
 """
 
 import os

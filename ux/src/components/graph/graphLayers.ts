@@ -111,8 +111,8 @@ export function layerIndexById(layers: GraphViewLayer[]): Map<string, number> {
 }
 
 /**
- * Default layer selection, from the taxonomy with the most layers (for a DR
- * model, `dr_spec`): its first `count` layers that contain at least one node
+ * Default layer selection, from the taxonomy with the most layers (the
+ * layered model, when several taxonomies are in view): its first `count` layers that contain at least one node
  * of the default node kind, so empty layers (e.g. a spec layer the model does
  * not use) do not crowd out populated ones. Falls back to its first `count`
  * layers when none are populated.

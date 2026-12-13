@@ -3,16 +3,17 @@ FastAPI routes for a taxonomy's claims (#1518): atomic statements split from
 reviewer and maintainer notes, with a decision model's triage and a person's
 verdict. Claims change nothing in the taxonomy.
 
-- GET    /api/taxonomies/{taxonomy_id}/claims          List, with filters
+- GET    /api/taxonomies/{taxonomy_id}/claims          List, with filters (those needing attention unless state says)
 - POST   /api/taxonomies/{taxonomy_id}/claims          Add or replace by key
-- GET    /api/taxonomies/{taxonomy_id}/claims/export   JSONL
+- GET    /api/taxonomies/{taxonomy_id}/claims/export   JSONL: every claim, with state, verdict history, supersession
 - GET    /api/claims/{claim_id}                        One claim
 - GET    /api/claims/{claim_id}/categories             The categories its verdict may take
 - PUT    /api/claims/{claim_id}/verdict                Record a person's verdict
+- POST   /api/claims/{claim_id}/agree                  Agree with a claim split from your own reason
 - DELETE /api/claims/{claim_id}/verdict                Clear it
 """
 
-from typing import Any, Optional
+from typing import Any, Callable, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.responses import StreamingResponse
@@ -27,7 +28,13 @@ from adapters.web.schemas.claims import (
 from adapters.web.schemas.ontology import ListResponse
 from domain.ontology.exceptions import EntityNotFoundError
 from domain.pipelines.claim_triage.categories import ClaimTriageCategories
-from domain.versioning.claims import ClaimFilter, ClaimService, Validity
+from domain.versioning.claims import (
+    ClaimFilter,
+    ClaimService,
+    ClaimStateFilter,
+    NoteSource,
+    Validity,
+)
 from domain.versioning.gold import DECIDED_BY_USER
 from utils.async_executor import run_sync_in_executor
 from utils.logger import get_logger
@@ -50,23 +57,48 @@ def _http_error(exc: Exception) -> HTTPException:
     return HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
 
 
-def _claim_filter(
-    taxonomy_id: str,
-    subject_id: Optional[str] = Query(None, description="Only claims about this entity"),
-    note_ref: Optional[str] = Query(None, description="Only claims from this note"),
-    triaged: Optional[bool] = Query(None, description="Only triaged (true) or untriaged (false)"),
-    has_verdict: Optional[bool] = Query(None, description="Only with (true) or without a verdict"),
-    validity: Optional[Validity] = Query(None, description="Only claims triaged as this"),
-) -> ClaimFilter:
-    """The list and export routes' filters."""
-    return ClaimFilter(
-        taxonomy_id=taxonomy_id,
-        subject_id=subject_id,
-        note_ref=note_ref,
-        triaged=triaged,
-        has_verdict=has_verdict,
-        validity=validity,
-    )
+def _claim_filter(default_state: ClaimStateFilter) -> Callable[..., ClaimFilter]:
+    """The filters of a claims route: the claims in default_state unless `state` asks for others."""
+
+    def build(
+        taxonomy_id: str,
+        subject_id: Optional[str] = Query(None, description="Only claims about this entity"),
+        note_ref: Optional[str] = Query(None, description="Only claims from this note"),
+        triaged: Optional[bool] = Query(
+            None, description="Only triaged (true) or untriaged (false)"
+        ),
+        has_verdict: Optional[bool] = Query(
+            None, description="Only with (true) or without a verdict"
+        ),
+        validity: Optional[Validity] = Query(None, description="Only claims triaged as this"),
+        proposal_id: Optional[str] = Query(
+            None,
+            description="Only claims split from a note of this proposal: its operations' notes, "
+            "its decisions' reasons and its advocates' opinions",
+        ),
+        note_source: Optional[NoteSource] = Query(
+            None, description="Only claims from notes of this source (maintainer, reviewer, agent)"
+        ),
+        state: ClaimStateFilter = Query(
+            default_state,
+            description="Which claims: those in one state (open, triaged, judged, resolved, "
+            "not_a_defect, superseded), needs_attention (open, triaged and judged) or all "
+            "(superseded ones included)",
+        ),
+    ) -> ClaimFilter:
+        return ClaimFilter(
+            taxonomy_id=taxonomy_id,
+            subject_id=subject_id,
+            note_ref=note_ref,
+            triaged=triaged,
+            has_verdict=has_verdict,
+            validity=validity,
+            states=state.states(),
+            proposal_id=proposal_id,
+            note_sources=(note_source,) if note_source else None,
+        )
+
+    return build
 
 
 @router.get(
@@ -75,12 +107,15 @@ def _claim_filter(
     responses=_NOT_FOUND,
 )
 async def list_claims(
-    filters: ClaimFilter = Depends(_claim_filter),
+    filters: ClaimFilter = Depends(_claim_filter(ClaimStateFilter.NEEDS_ATTENTION)),
     limit: int = Query(50, ge=1, le=500, description="Maximum number of results"),
     offset: int = Query(0, ge=0, description="Number of results to skip"),
     service: ClaimService = Depends(get_claim_service),
 ) -> ListResponse[ClaimResponse]:
-    """The taxonomy's claims, oldest first."""
+    """
+    The taxonomy's claims still needing attention (open, triaged and judged), oldest
+    first; pass state for one state, or all.
+    """
 
     def run() -> ListResponse[ClaimResponse]:
         return ListResponse(
@@ -110,8 +145,9 @@ async def submit_claims(
 ) -> list[ClaimResponse]:
     """
     Add claims, or replace those whose key the taxonomy already has. A replaced
-    claim keeps its triage and verdict only if its text is unchanged. Affected
-    ids that match no entity move to unresolved_refs.
+    claim keeps its triage and verdict only if its text is unchanged; if it changed,
+    a claim that was triaged or judged is kept as superseded and the new text is a
+    new claim. Affected ids that match no entity move to unresolved_refs.
     """
 
     def run() -> list[ClaimResponse]:
@@ -130,16 +166,23 @@ async def submit_claims(
     responses={
         200: {
             "content": {"application/x-ndjson": {"schema": {"type": "string"}}},
-            "description": "Every matching claim, one ClaimResponse JSON object per line",
+            "description": (
+                "Every matching claim (all states unless state is given), one "
+                "ClaimResponse JSON object per line"
+            ),
         },
         **_NOT_FOUND,
     },
 )
 async def export_claims(
-    filters: ClaimFilter = Depends(_claim_filter),
+    filters: ClaimFilter = Depends(_claim_filter(ClaimStateFilter.ALL)),
     service: ClaimService = Depends(get_claim_service),
 ) -> StreamingResponse:
-    """The taxonomy's claims as JSONL: the list route's claims and filters, all of them."""
+    """
+    The taxonomy's claims as JSONL, with the list route's filters but every claim unless
+    state says otherwise, superseded ones included. Each line carries the claim's state,
+    its verdict history, what superseded it and the operation that resolved it.
+    """
 
     def run() -> list[str]:
         return [
@@ -197,8 +240,9 @@ async def set_claim_verdict(
     service: ClaimService = Depends(get_claim_service),
 ) -> ClaimResponse:
     """
-    Record a person's verdict on a claim, replacing any earlier one: benchmark gold.
-    A verdict given through the API is a person's (adjudicated_by "user").
+    Record a person's verdict on a claim: benchmark gold. It replaces any earlier
+    one, which stays in the claim's verdict history. A verdict given through the API
+    is a person's (adjudicated_by "user").
     """
     try:
         claim = await run_sync_in_executor(
@@ -209,14 +253,38 @@ async def set_claim_verdict(
         raise _http_error(exc) from exc
 
 
+@router.post(
+    "/claims/{claim_id}/agree",
+    response_model=ClaimResponse,
+    responses={
+        **_NOT_FOUND,
+        422: {"description": "The claim is not from your own decision reason, or is not triaged"},
+    },
+)
+async def agree_with_claim(
+    claim_id: str, service: ClaimService = Depends(get_claim_service)
+) -> ClaimResponse:
+    """
+    Agree with a claim split from your own decision reason, as written: records
+    your verdict as the claim's triage read it (its validity, category, severity
+    and fix scope, the reason as the rationale), replacing any earlier one.
+    Refused for a claim from any other note, and for one not yet triaged.
+    """
+    try:
+        claim = await run_sync_in_executor(service.agree_with_reason, claim_id, DECIDED_BY_USER)
+        return ClaimResponse.from_domain(claim)
+    except Exception as exc:
+        raise _http_error(exc) from exc
+
+
 @router.delete("/claims/{claim_id}/verdict", response_model=ClaimResponse, responses=_NOT_FOUND)
 async def clear_claim_verdict(
     claim_id: str, service: ClaimService = Depends(get_claim_service)
 ) -> ClaimResponse:
-    """Clear a claim's verdict."""
+    """Clear a claim's verdict. It stays in the claim's history, with who cleared it."""
     try:
         return ClaimResponse.from_domain(
-            await run_sync_in_executor(service.set_verdict, claim_id, None)
+            await run_sync_in_executor(service.clear_verdict, claim_id, DECIDED_BY_USER)
         )
     except Exception as exc:
         raise _http_error(exc) from exc

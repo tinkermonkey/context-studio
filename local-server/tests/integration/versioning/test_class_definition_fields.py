@@ -29,6 +29,7 @@ from domain.versioning.proposals import OperationType as T
 from domain.versioning.revert_service import RevertService
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
+from tests.utils.reverted_proposals import revert
 
 
 @pytest.fixture()
@@ -154,7 +155,7 @@ def test_a_proposal_sets_clears_and_reverts_the_definition(world):
         None,
     )
 
-    proposals.revert(clearing.id)
+    revert(proposals, clearing.id)
     restored = repo.get_class(operation.id)
     assert restored.distinguish_from == distinguish
     assert restored.standard_reference == DEFINITION["standard_reference"]

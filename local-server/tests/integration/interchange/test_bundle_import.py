@@ -40,6 +40,7 @@ from domain.versioning.proposals import (
 from scripts.import_bundle import build_bundle_importer
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.integration.interchange.test_bundle import _workspace, house_with_kits
+from tests.utils.reverted_proposals import revert
 
 
 @pytest.fixture()
@@ -143,7 +144,7 @@ def test_dropped_entities_wait_for_review_and_revert_with_the_proposal(importer,
         "optional": True,
     }
 
-    proposals.revert(result.proposal.id)
+    revert(proposals, result.proposal.id)
 
     assert repo.get_individual(level.id) is not None
     assert _kit(repo)[("Hang a shelf", "Level")] == {"optional": True}
@@ -266,6 +267,98 @@ def test_route_dry_run_then_apply_then_nothing_to_do(client, repo):
 
     again = client.post("/api/v1/interchange/bundles", params={"apply": True}, json=house)
     assert again.json()["proposal"] is None and again.json()["operation_count"] == 0
+
+
+def test_route_summary_answers_the_proposal_in_brief(client):
+    house = house_with_kits()
+    full = client.post("/api/v1/interchange/bundles", params={"dry_run": True}, json=house).json()
+
+    response = client.post(
+        "/api/v1/interchange/bundles", params={"dry_run": True, "summary": True}, json=house
+    )
+
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["proposal"] is None
+    assert body["operation_count"] == full["operation_count"] > 100
+    assert body["counts"] == full["counts"]
+    brief = body["proposal_summary"]
+    assert brief["id"] == full["proposal"]["id"] or brief["id"]
+    assert brief["status"] == full["proposal"]["status"]
+    assert brief["review_only"] is False
+    assert len(brief["operations"]) == body["operation_count"]
+    assert all(
+        line.split(" ")[0] in {"create", "update", "move", "delete"} for line in brief["operations"]
+    )
+    assert any(line.startswith("create class ") for line in brief["operations"])
+
+
+def test_route_summary_of_a_stored_import_names_the_proposal(client, session_factory):
+    house = house_with_kits()
+
+    body = client.post(
+        "/api/v1/interchange/bundles", params={"summary": True, "review_only": True}, json=house
+    ).json()
+
+    brief = body["proposal_summary"]
+    stored = SQLiteChangeProposalRepository(session_factory).get(brief["id"])
+    assert stored.review_only is True
+    assert stored.status is ProposalStatus.OPEN
+    assert brief["status"] == "open" and brief["review_only"] is True
+
+
+def test_route_review_only_keeps_the_policy_off_the_proposal(client, importer, repo):
+    house = house_with_kits()
+    # A first import makes the taxonomy; an auto-apply policy would otherwise apply the second.
+    importer.import_bundle(house, apply=True)
+    changed = copy.deepcopy(house)
+    changed["taxonomy"]["description"] = "Changed so the second import has something to propose"
+
+    plain = client.post("/api/v1/interchange/bundles", params={"dry_run": True}, json=changed)
+    review = client.post(
+        "/api/v1/interchange/bundles", params={"dry_run": True, "review_only": True}, json=changed
+    )
+
+    assert review.status_code == 200, review.text
+    assert plain.json()["proposal"]["review_only"] is False
+    assert review.json()["proposal"]["review_only"] is True
+    assert not any(o.get("auto_apply") for o in review.json()["proposal"]["operations"])
+
+
+def test_route_names_what_the_import_supersedes(client, importer, session_factory):
+    house = house_with_kits()
+    importer.import_bundle(house, apply=True)
+    first = copy.deepcopy(house)
+    first["taxonomy"]["description"] = "First change"
+    older = client.post("/api/v1/interchange/bundles", json=first).json()["proposal"]
+    second = copy.deepcopy(house)
+    second["taxonomy"]["description"] = "Second change"
+
+    dry = client.post(
+        "/api/v1/interchange/bundles", params={"dry_run": True, "summary": True}, json=second
+    ).json()
+    real = client.post("/api/v1/interchange/bundles", json=second).json()
+
+    for body in (dry, real):
+        [superseded] = body["supersedes"]
+        assert superseded["proposal_id"] == older["id"]
+        assert superseded["closes_all"] is True
+        assert [o["id"] for o in superseded["operations"]] == [o["id"] for o in older["operations"]]
+        assert all(o["summary"].startswith("update taxonomy") for o in superseded["operations"])
+    stored = SQLiteChangeProposalRepository(session_factory).get(older["id"])
+    assert stored.status is ProposalStatus.WITHDRAWN
+
+
+def test_route_refuses_review_only_with_apply(client):
+    response = client.post(
+        "/api/v1/interchange/bundles",
+        params={"review_only": True, "apply": True},
+        json=house_with_kits(),
+    )
+
+    assert response.status_code == 422
+    assert "review_only" in response.json()["detail"]
+    assert "apply" in response.json()["detail"]
 
 
 def test_route_refuses_a_bad_bundle_with_422(client):

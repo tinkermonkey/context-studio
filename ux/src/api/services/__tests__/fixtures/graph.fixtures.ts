@@ -93,7 +93,7 @@ export function createGraphView(
 ): components["schemas"]["GraphViewResponse"] {
   return {
     taxonomies: [
-      { id: "tax-dr", title: "Documentation Robotics", identifier: "dr_spec" },
+      { id: "tax-dr", title: "Documentation Robotics", identifier: "shop_spec" },
       { id: "tax-side", title: "Side Taxonomy", identifier: "side" },
     ],
     layers: [

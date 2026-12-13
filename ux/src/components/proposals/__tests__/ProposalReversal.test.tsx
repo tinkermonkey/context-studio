@@ -1,8 +1,8 @@
 /**
- * The header's one revert control, by landing state (#1668): the in-place revert
- * while unlanded, "Propose the reversal…" once landed. A reversal and the proposal
- * it undoes link each other in their strips, and the Proposals list says when a
- * reversal is under way.
+ * The header's revert control (#1668, #2078): "Revert…" always proposes the
+ * reversal, landed or not; nothing is undone in place. A reversal and the
+ * proposal it undoes link each other in their strips, and the Proposals list
+ * says when a reversal is under way.
  */
 import { describe, it, expect, beforeAll, afterEach, afterAll, vi } from "vitest";
 import { screen, within } from "@testing-library/react";
@@ -17,7 +17,7 @@ import type { ChangeProposal } from "@/api/services/proposals";
 import { useToasts } from "@/components/ui/Toast";
 import { ProposalDetailPage } from "../ProposalDetailPage";
 import { ProposalsListPage } from "../ProposalsListPage";
-import { pendingReversal, reversalChips, revertOffer } from "../reversalModel";
+import { canRevert, pendingReversal, reversalChips } from "../reversalModel";
 
 const navigate = vi.fn();
 vi.mock("@tanstack/react-router", async () => {
@@ -91,18 +91,16 @@ function renderPage(id = "proposal-2") {
 }
 
 describe("the revert control", () => {
-  it("offers the in-place revert while the proposal is unlanded", async () => {
+  it("proposes the reversal of an unlanded proposal too, and says when it takes effect", async () => {
     serve(proposalWith({ landed: null }));
     const user = userEvent.setup();
     renderPage();
 
     await user.click(await screen.findByTestId("proposal-revert"));
 
-    expect(screen.queryByTestId("proposal-propose-reversal")).not.toBeInTheDocument();
-    expect(screen.getByTestId("revert-proposal-dialog")).toBeInTheDocument();
-    expect(screen.getByTestId("proposal-revert-message")).toHaveTextContent(
-      "Undoes the 1 operation this proposal applied",
-    );
+    const dialog = screen.getByTestId("propose-reversal-dialog");
+    expect(dialog).toHaveTextContent("nothing is undone in place");
+    expect(dialog).toHaveTextContent("Once a change of it is applied, this one is reversed");
   });
 
   it("proposes the reversal of a landed proposal and opens it", async () => {
@@ -120,13 +118,12 @@ describe("the revert control", () => {
     const user = userEvent.setup();
     renderPage();
 
-    const control = await screen.findByTestId("proposal-propose-reversal");
-    expect(control).toHaveTextContent("Propose the reversal…");
-    expect(screen.queryByTestId("proposal-revert")).not.toBeInTheDocument();
+    const control = await screen.findByTestId("proposal-revert");
+    expect(control).toHaveTextContent("Revert…");
     await user.click(control);
 
     const dialog = screen.getByTestId("propose-reversal-dialog");
-    expect(dialog).toHaveTextContent("can't be undone here");
+    expect(dialog).toHaveTextContent("nothing is undone in place");
     expect(dialog).toHaveTextContent("reviewed, applied and landed like any proposal");
     expect(screen.getByTestId("propose-reversal-contents")).toHaveTextContent(
       "undo the change it applied, unless it is already undone",
@@ -158,7 +155,7 @@ describe("the revert control", () => {
     const user = userEvent.setup();
     renderPage();
 
-    await user.click(await screen.findByTestId("proposal-propose-reversal"));
+    await user.click(await screen.findByTestId("proposal-revert"));
     await user.click(screen.getByRole("button", { name: "Propose the reversal" }));
 
     expect(await screen.findByTestId("toast-error")).toHaveTextContent(
@@ -166,7 +163,7 @@ describe("the revert control", () => {
     );
     const strip = await screen.findByTestId("proposal-reversal-reversed_by");
     expect(within(strip).getByText("reversal open")).toBeInTheDocument();
-    expect(screen.queryByTestId("proposal-propose-reversal")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("proposal-revert")).not.toBeInTheDocument();
     expect(navigate).not.toHaveBeenCalled();
   });
 
@@ -177,7 +174,6 @@ describe("the revert control", () => {
     const strip = await screen.findByTestId("proposal-reversal-reversed_by");
     expect(within(strip).getByText("reversal open")).toHaveClass("chip--amber");
     expect(within(strip).getByRole("link")).toHaveAttribute("href", "/app/proposals/reversal-1");
-    expect(screen.queryByTestId("proposal-propose-reversal")).not.toBeInTheDocument();
     expect(screen.queryByTestId("proposal-revert")).not.toBeInTheDocument();
   });
 
@@ -192,16 +188,15 @@ describe("the revert control", () => {
     expect(screen.getByTestId("proposal-reversal-count")).toHaveTextContent(
       "1 of 2 changes reversed",
     );
-    expect(screen.queryByTestId("proposal-propose-reversal")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("proposal-revert")).not.toBeInTheDocument();
   });
 
-  it("offers an unlanded reversal's in-place revert, never its reversal", async () => {
+  it("never offers to revert a reversal, landed or not", async () => {
     serve(proposalWith({ id: "reversal-1", title: "Reversal", landed: null, links: [reverses] }));
     renderPage("reversal-1");
 
-    expect(await screen.findByTestId("proposal-revert")).toHaveTextContent("Revert proposal");
-    expect(screen.getByTestId("proposal-reversal-reverses")).toBeInTheDocument();
-    expect(screen.queryByTestId("proposal-propose-reversal")).not.toBeInTheDocument();
+    expect(await screen.findByTestId("proposal-reversal-reverses")).toBeInTheDocument();
+    expect(screen.queryByTestId("proposal-revert")).not.toBeInTheDocument();
   });
 
   it("links a landed reversal back to the original, and never offers to reverse it", async () => {
@@ -211,7 +206,6 @@ describe("the revert control", () => {
     const strip = await screen.findByTestId("proposal-reversal-reverses");
     expect(within(strip).getByText("reverses")).toHaveClass("chip--cyan");
     expect(within(strip).getByRole("link")).toHaveAttribute("href", "/app/proposals/proposal-2");
-    expect(screen.queryByTestId("proposal-propose-reversal")).not.toBeInTheDocument();
     expect(screen.queryByTestId("proposal-revert")).not.toBeInTheDocument();
   });
 });
@@ -269,43 +263,44 @@ describe("the Proposals list", () => {
 describe("reversalModel", () => {
   const landed = proposalWith({ landed: LANDED });
 
-  it("offers by landing state, and nothing when nothing applied", () => {
-    expect(revertOffer(proposalWith({ landed: null }))).toBe("revert");
-    expect(revertOffer(landed)).toBe("reversal");
+  it("offers to revert a decided proposal that applied a change, landed or not", () => {
+    expect(canRevert(proposalWith({ landed: null }))).toBe(true);
+    expect(canRevert(landed)).toBe(true);
     const nothingApplied = proposalWith({
       landed: LANDED,
       operations: doneProposal.operations.map((o) => ({ ...o, status: "rejected" as const })),
     });
-    expect(revertOffer(nothingApplied)).toBeUndefined();
-    expect(revertOffer({ ...landed, status: "reversed" })).toBeUndefined();
+    expect(canRevert(nothingApplied)).toBe(false);
+    expect(canRevert({ ...landed, status: "reversed" })).toBe(false);
+    expect(canRevert({ ...landed, status: "open" })).toBe(false);
   });
 
   it("keeps a decided but unlanded reversal under way", () => {
     const decided = { ...landed, links: [reversedBy("done", 1, 1)] };
     expect(pendingReversal(decided)?.proposal_id).toBe("reversal-1");
-    expect(revertOffer(decided)).toBeUndefined();
+    expect(canRevert(decided)).toBe(false);
     expect(reversalChips(decided).map((c) => c.label)).toEqual(["reversal not landed"]);
   });
 
   it("lets a reversal whose changes were all rejected be proposed again", () => {
     const rejected = { ...landed, links: [reversedBy("done", 0, 2)] };
     expect(pendingReversal(rejected)).toBeUndefined();
-    expect(revertOffer(rejected)).toBe("reversal");
+    expect(canRevert(rejected)).toBe(true);
     expect(reversalChips(rejected)).toMatchObject([
       { label: "reversal rejected", variant: "neutral" },
     ]);
   });
 
-  it("offers a reversal only its in-place revert, while unlanded", () => {
+  it("never offers to revert a reversal", () => {
     const reversal = proposalWith({ id: "reversal-1", links: [reverses] });
-    expect(revertOffer({ ...reversal, landed: null })).toBe("revert");
-    expect(revertOffer({ ...reversal, landed: LANDED })).toBeUndefined();
+    expect(canRevert({ ...reversal, landed: null })).toBe(false);
+    expect(canRevert({ ...reversal, landed: LANDED })).toBe(false);
   });
 
   it("lets a withdrawn reversal be proposed again", () => {
     const withdrawn = { ...landed, links: [reversedBy("withdrawn")] };
     expect(pendingReversal(withdrawn)).toBeUndefined();
-    expect(revertOffer(withdrawn)).toBe("reversal");
+    expect(canRevert(withdrawn)).toBe(true);
     expect(reversalChips(withdrawn).map((c) => c.label)).toEqual(["reversal withdrawn"]);
   });
 });

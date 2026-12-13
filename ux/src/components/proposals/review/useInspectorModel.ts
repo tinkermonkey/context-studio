@@ -60,6 +60,7 @@ import {
 export type Decision =
   | { kind: "correct" }
   | { kind: "class"; classId: string }
+  | { kind: "title"; title: string; classId?: string }
   | { kind: "edit"; edit: Record<string, string> }
   | { kind: "reject"; reasonCode: RejectionReason; note: string };
 
@@ -414,12 +415,17 @@ export function useInspectorModel(
     return outcome.proposal.operations;
   };
 
-  const decide = async (decided: ProposedOperation, decision: Decision) => {
+  const decide = async (
+    decided: ProposedOperation,
+    decision: Decision,
+    /** An existing individual to apply the create as, in place of the near match chosen (#2067). */
+    useExisting?: string,
+  ) => {
     if (!deciding || actions.busy) return;
     const edit = decision.kind === "edit" ? decision.edit : undefined;
-    const existing = existingOf(decided);
-    // The server takes an existing individual or a class edit, never both.
-    if (decision.kind === "class" && existing) return;
+    const existing = useExisting ? chosenAlternative(useExisting) : existingOf(decided);
+    // The server takes an existing individual or a class or title edit, never both.
+    if ((decision.kind === "class" || decision.kind === "title") && existing) return;
     // A decided one is decided again: checked first, so a refusal reopens nothing.
     const redeciding = !isAwaiting(decided);
     if (decision.kind !== "reject") {
@@ -458,18 +464,27 @@ export function useInspectorModel(
       edits:
         decision.kind === "class"
           ? { [operation.id]: { class_ids: [decision.classId] } }
-          : edit
-            ? { [operation.id]: edit }
-            : undefined,
+          : decision.kind === "title"
+            ? {
+                [operation.id]: {
+                  title: decision.title,
+                  ...(decision.classId ? { class_ids: [decision.classId] } : {}),
+                },
+              }
+            : edit
+              ? { [operation.id]: edit }
+              : undefined,
       chosenAlternatives: existing ? { [operation.id]: existing } : undefined,
       annotations: goldAnnotations(
         operation,
-        decision.kind === "class" ? decision.classId : undefined,
+        decision.kind === "class" || decision.kind === "title" ? decision.classId : undefined,
       ),
     });
     const after = appliedOutcome(operation, outcome);
     if (!after) return;
-    if (decision.kind === "class") rememberClass(decision.classId);
+    if (decision.kind === "class" || decision.kind === "title") {
+      if (decision.classId) rememberClass(decision.classId);
+    }
     moveOn(after);
   };
 
@@ -557,7 +572,7 @@ export function useInspectorModel(
   /** The inspector's props for `operation`, but for what only the page knows. */
   const inspectorProps = (
     operation: ProposedOperation,
-  ): Omit<ReviewInspectorProps, "onShowPassage" | "rejectPrompt"> => {
+  ): Omit<ReviewInspectorProps, "onShowPassage" | "rejectPrompt" | "titlePrompt"> => {
     const goldEntry = gold ? goldElementOf(gold, operation) : undefined;
     return {
       operation,
@@ -589,7 +604,10 @@ export function useInspectorModel(
       deciding,
       busy: actions.busy || splitIndividual.isPending,
       onCorrect: () => void decide(operation, { kind: "correct" }),
+      onUseExisting: (individualId) => void decide(operation, { kind: "correct" }, individualId),
       onPickClass: (classId) => void decide(operation, { kind: "class", classId }),
+      onAcceptWithTitle: (title, classId) =>
+        void decide(operation, { kind: "title", title, classId }),
       onReject: (reasonCode, note) => void decide(operation, { kind: "reject", reasonCode, note }),
       onAcceptEdited: (edit) => void decide(operation, { kind: "edit", edit }),
       // #1869: a mapping failure retries after the operations that fix its rules

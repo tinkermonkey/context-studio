@@ -268,7 +268,7 @@ describe("changeRows", () => {
 
   it("gives a DR predicate's catalog fields rows of their own (#1481)", () => {
     const ref = (metadata: Record<string, unknown>) => [
-      { source: "documentation_robotics", identifier: "guards", uri: null, metadata },
+      { source: "catalog_source", identifier: "guards", uri: null, metadata },
     ];
     const update = createProposedOperation({
       op: "update",
@@ -295,7 +295,7 @@ describe("changeRows", () => {
   it("keeps one inverse row when the predicate's own inverse changes (#1900)", () => {
     const ref = [
       {
-        source: "documentation_robotics",
+        source: "catalog_source",
         identifier: "guards",
         uri: null,
         metadata: { inverse: "guarded-by" },
@@ -337,7 +337,7 @@ describe("changeRows", () => {
 
   it("gives a DR type's attributes rows of their own, from its DR reference", () => {
     const ref = (metadata: Record<string, unknown> | null) => [
-      { source: "documentation_robotics", identifier: "a.b.uses.c.d", uri: null, metadata },
+      { source: "catalog_source", identifier: "a.b.uses.c.d", uri: null, metadata },
     ];
     const update = createProposedOperation({
       op: "update",

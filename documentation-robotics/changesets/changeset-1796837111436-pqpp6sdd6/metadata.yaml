@@ -1,0 +1,14 @@
+id: changeset-1796837111436-pqpp6sdd6
+name: milestone-features-delivered
+description: |-
+  Review fix for #2098: the two features this milestone shipped still read as unbuilt.
+
+  **In scope:** `product.feature.extraction-fills-class-attributes` (developing → delivered, merged in #2093) and `product.feature.reversal-proposals` (planned → delivered, merged in #2097).
+
+  **Done when:** both read `delivered`.
+created: 2026-12-09T17:25:11.447Z
+status: committed
+baseSnapshot: v2:sha256:6c927d1af57ce79e6f0590db75b1a724326047e468fd5ed149852b03100b4e67
+origin:
+  kind: plan
+purpose: plan

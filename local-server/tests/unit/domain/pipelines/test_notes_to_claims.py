@@ -5,6 +5,8 @@ from datetime import datetime, timezone
 
 import pytest
 
+from domain.advocacy.entities import AdvocateVersion
+from domain.advocacy.opinions import AdvocateOpinion, AssessedOpinion, Stance
 from domain.ontology.entities import (
     AttributeDefinition,
     Class,
@@ -21,6 +23,7 @@ from domain.versioning.claims import (
     Claim,
     ClaimFilter,
     ClaimService,
+    ClaimState,
     ClaimVerdict,
     NoteSource,
 )
@@ -153,12 +156,16 @@ def claims(repo):
     return ClaimService(FakeClaimRepository(), repo)
 
 
-def make(repo, claims, llm, proposals=None, writer=None, config=None):
+def make(
+    repo, claims, llm, proposals=None, writer=None, config=None, opinions=None, advocates=None
+):
     return NotesToClaimsOrchestrator(
         llm_provider=llm,
         ontology_repo=repo,
         claim_service=claims,
         proposal_service=proposals,
+        opinion_service=opinions,
+        advocate_service=advocates,
         # The run's model is its configuration's: the orchestrator has none of its own
         config={"model": MODEL, **(config or {})},
         run_id="run-1",
@@ -442,6 +449,31 @@ class TestRerun:
         assert got["n#2"].verdict is None and got["n#2"].text == "New wording."
         assert (state.result["claims"], state.result["claims_removed"]) == (2, 1)
 
+    def test_a_forced_resplit_leaves_judged_claims_in_place_as_superseded(self, repo, claims):
+        notes = {"notes": [{"ref": "n", "text": "note one"}], "force": True}
+        run(
+            make(
+                repo,
+                claims,
+                FakeNoteSplitter({"note one": [split("One."), split("Two."), split("Three.")]}),
+            ),
+            notes,
+        )
+        verdict = ClaimVerdict(validity="real_defect", adjudicated_by="user")
+        claims.set_verdict(stored(claims)["n#3"].id, verdict)
+        judged_id = stored(claims)["n#3"].id
+
+        state = run(
+            make(repo, claims, FakeNoteSplitter({"note one": [split("One."), split("Two.")]})),
+            notes,
+        )
+
+        assert sorted(stored(claims)) == ["n#1", "n#2"]
+        kept = claims.get(judged_id)
+        assert kept.state is ClaimState.SUPERSEDED
+        assert kept.verdict == verdict and kept.superseded_by == "run-1"
+        assert (state.result["claims_removed"], state.result["claims_superseded"]) == (0, 1)
+
     def test_a_forced_rerun_with_the_same_split_changes_nothing(self, repo, claims):
         notes = {"notes": [{"ref": "n", "text": "note"}], "force": True}
         llm = FakeNoteSplitter({"note": [split("One."), split("Two.")]})
@@ -719,3 +751,154 @@ class TestMirroredGuard:
             **{REQUESTED_VIA: RequestedVia.MCP.value},
         )
         assert sorted(stored(claims)) == ["n#1"]
+
+
+class FakeOpinions:
+    def __init__(self, *opinions):
+        self.items = list(opinions)
+
+    def opinions(self, proposal_id, seq=None):
+        return [AssessedOpinion(o) for o in self.items if o.proposal_id == proposal_id]
+
+
+class FakeAdvocates:
+    """Advocate "adv-1" was named "Newcomer" at version 2."""
+
+    def get_version(self, advocate_id, version):
+        if (advocate_id, version) != ("adv-1", 2):
+            return None
+        return AdvocateVersion("adv-1", 2, "Newcomer", "readers", "plain words", None, WHEN)
+
+
+def opinion(opinion_id, stance, rationale, operation_id="op-1", seq=1, **kwargs):
+    return AdvocateOpinion(
+        id=opinion_id,
+        proposal_id="prop-1",
+        operation_id=operation_id,
+        seq=seq if operation_id else None,
+        advocate_id="adv-1",
+        advocate_version=2,
+        advocate_digest="d",
+        run_id="run-0",
+        stance=stance,
+        rationale=rationale,
+        operation_state="as-proposed",
+        **kwargs,
+    )
+
+
+# The scripted replies for the proposal's operation notes, which these tests don't look at
+OPERATION_NOTES: dict[str, list] = {"map-key": [], "name attribute": [], "Webhooks": []}
+
+
+class TestAdvocateConcerns:
+    """An advocate's oppose or concern opinion is an agent's note (#2024)."""
+
+    def scope(self, repo, claims, opinions, llm, advocates=FakeAdvocates()):
+        return run(
+            make(
+                repo,
+                claims,
+                llm,
+                proposals=FakeProposals(TestScope().proposal()),
+                opinions=FakeOpinions(*opinions),
+                advocates=advocates,
+            ),
+            {"proposal_id": "prop-1"},
+        )
+
+    def test_oppose_and_concern_become_claims_of_an_agents_note(self, repo, claims):
+        llm = FakeNoteSplitter(
+            {
+                **OPERATION_NOTES,
+                "overlaps": [split("api_callback overlaps api_pathitem.", "api_callback")],
+                "too vague": [split("The change is vague.")],
+            }
+        )
+        opinions = [
+            opinion(
+                "o-1",
+                Stance.OPPOSE,
+                "The callback overlaps a path item.",
+                cited_ids=["pi"],
+                suggested_change="Fold it into api_pathitem.",
+            ),
+            opinion("o-2", Stance.CONCERN, "The whole change is too vague.", operation_id=None),
+            opinion("o-3", Stance.SUPPORT, "Looks fine."),
+            opinion("o-4", Stance.NO_VIEW, "Nothing to say.", operation_id="op-2", seq=2),
+        ]
+
+        state = self.scope(repo, claims, opinions, llm)
+
+        got = stored(claims, note_sources=(NoteSource.AGENT,))
+        assert sorted(got) == ["opinion:o-1#1", "opinion:o-2#1"]
+        concern, whole = got["opinion:o-1#1"], got["opinion:o-2#1"]
+        assert (concern.note_source, concern.note_agent) == (NoteSource.AGENT, "Newcomer v2")
+        assert concern.note_ref == "opinion:o-1"
+        assert concern.note_text == "The callback overlaps a path item."
+        # About the operation's target; the splitter was told what the advocate cited
+        assert concern.subject_id == "cb"
+        call = next(c for c in llm.calls if "overlaps" in c["user"])
+        assert "The note cites: api_pathitem, api_callback" in call["user"]
+        assert "The note suggests: Fold it into api_pathitem." in call["user"]
+        assert "Proposed definition: A callback, keyed by its name" in call["user"]
+        # An opinion on the whole proposal is about the taxonomy
+        assert (whole.subject_id, whole.note_agent) == (None, "Newcomer v2")
+        assert state.result["notes"] == 5  # three operation notes and two concerns
+
+    def test_a_claim_naming_no_entity_is_about_what_the_advocate_cited(self, repo, claims):
+        llm = FakeNoteSplitter({**OPERATION_NOTES, "overlaps": [split("It overlaps.")]})
+        concern = opinion("o-1", Stance.OPPOSE, "It overlaps.", cited_ids=["pi", "srv"])
+
+        self.scope(repo, claims, [concern], llm)
+
+        assert stored(claims)["opinion:o-1#1"].affected_ids == ["pi", "srv", "cb"]
+
+    def test_the_agent_is_named_even_when_the_version_is_gone(self, repo, claims):
+        llm = FakeNoteSplitter({**OPERATION_NOTES, "overlaps": [split("It overlaps.")]})
+
+        self.scope(repo, claims, [opinion("o-1", Stance.CONCERN, "Hmm, overlaps.")], llm, None)
+
+        assert stored(claims)["opinion:o-1#1"].note_agent == "adv-1 v2"
+
+    def test_without_the_opinion_service_a_proposal_has_no_advocate_notes(self, repo, claims):
+        run(
+            make(
+                repo,
+                claims,
+                FakeNoteSplitter(OPERATION_NOTES),
+                proposals=FakeProposals(TestScope().proposal()),
+            ),
+            {"proposal_id": "prop-1"},
+        )
+        assert stored(claims, note_sources=(NoteSource.AGENT,)) == {}
+
+    def test_a_clients_note_may_be_an_agents(self, repo, claims):
+        llm = FakeNoteSplitter({"seems": [split("api_server seems off.", "api_server")]})
+        run(
+            make(repo, claims, llm),
+            {
+                "notes": [
+                    {
+                        "ref": "conversation:claude-code:2026-12-07",
+                        "text": "api_server seems off",
+                        "source": "agent",
+                        "agent": "Claude Code",
+                    }
+                ]
+            },
+        )
+        claim = stored(claims)["conversation:claude-code:2026-12-07#1"]
+        assert (claim.note_source, claim.note_agent) == (NoteSource.AGENT, "Claude Code")
+
+    @pytest.mark.parametrize(
+        "note",
+        [
+            {"ref": "a", "text": "x", "source": "agent"},
+            {"ref": "a", "text": "x", "source": "reviewer", "agent": "Claude Code"},
+            {"ref": "a", "text": "x", "source": "bot"},
+        ],
+    )
+    def test_an_agents_note_names_the_agent_and_no_other_does(self, repo, claims, note):
+        with pytest.raises(PipelineInputError, match="agent|source"):
+            run(make(repo, claims, FakeNoteSplitter({})), {"notes": [note]})

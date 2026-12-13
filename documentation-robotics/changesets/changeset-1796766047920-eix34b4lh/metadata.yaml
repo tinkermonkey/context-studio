@@ -1,0 +1,14 @@
+id: changeset-1796766047920-eix34b4lh
+name: extract-254eeb6..4325518
+description: "As-built record of #2076 (proposal API reads the way it's called), verifying the proposal-api-reads-as-called plan."
+created: 2026-12-08T21:40:47.943Z
+modified: 2026-12-09T14:41:53.574Z
+status: recorded
+baseSnapshot: v2:sha256:3b9e65bf5c734fad988acb8b4117b7d0e76aefbb867d6075041e6c1191ca244c
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796764923877-3lvf97hxp
+scope:
+  since: origin/main
+  codeCommit: 43255180afe4951ccf15610e1ead991489487189

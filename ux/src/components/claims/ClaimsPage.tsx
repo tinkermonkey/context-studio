@@ -13,6 +13,7 @@ import { SMALL_SET_LIMIT, LIST_PAGE_SIZES } from "@/api/config";
 import { useClaim, useClaims, useExportClaims } from "@/api/hooks/claims";
 import { useTaxonomies } from "@/api/hooks/ontology/useTaxonomies";
 import type { Claim } from "@/api/services/claims";
+import { ProposalLink } from "@/components/proposals/ProposalLink";
 import { ListPager } from "@/components/crud/ListPager";
 import { EntitySearchPicker } from "@/components/pipeline/EntitySearchPicker";
 import { SchemaPageLayout } from "@/components/schema/SchemaPageLayout";
@@ -20,14 +21,20 @@ import { ErrorBanner } from "@/components/ui/ErrorBanner";
 import { useToasts } from "@/components/ui/Toast";
 import { downloadText } from "@/lib/download";
 import {
+  DEFAULT_STATE_FILTER,
   FIX_SCOPE_LABELS,
   SEVERITY_LABELS,
+  STATE_FILTERS,
+  STATE_FILTER_LABELS,
+  STATE_LABELS,
+  STATE_VARIANT,
   VALIDITIES,
   VALIDITY_LABELS,
   VALIDITY_VARIANT,
   apiFilters,
   formatProbability,
   formatScore,
+  isStateFilter,
   isValidity,
   triageConfidence,
   type ClaimsSearch,
@@ -58,6 +65,7 @@ interface ClaimRow {
   id: string;
   claim: Claim;
   subject?: ClaimEntity;
+  state: Claim["state"];
   triage: Claim["triage"];
   severity: string;
   fixScope: string;
@@ -90,6 +98,16 @@ const columns: Column<ClaimRow>[] = [
       ) : (
         <span className="entity-muted-cell">—</span>
       ),
+  },
+  {
+    key: "state",
+    label: "State",
+    width: "130px",
+    render: (_, { claim }) => (
+      <Chip variant={STATE_VARIANT[claim.state]} data-testid={`claim-state-cell-${claim.id}`}>
+        {STATE_LABELS[claim.state]}
+      </Chip>
+    ),
   },
   {
     key: "triage",
@@ -210,6 +228,7 @@ export function ClaimsPage({ search, onSearchChange }: ClaimsPageProps) {
     id: claim.id,
     claim,
     subject: claim.subject_id ? subjects.get(claim.subject_id) : undefined,
+    state: claim.state,
     triage: claim.triage,
     severity: formatScore(claim.triage?.severity, SEVERITY_LABELS),
     fixScope: formatScore(claim.triage?.fix_scope, FIX_SCOPE_LABELS),
@@ -219,6 +238,7 @@ export function ClaimsPage({ search, onSearchChange }: ClaimsPageProps) {
   const exportClaims = useExportClaims();
   const handleExport = () => {
     if (!taxonomyId) return;
+    // A backup: every state unless one is chosen, superseded claims and verdict history included
     exportClaims.mutate(
       { taxonomyId, filters },
       {
@@ -302,6 +322,39 @@ export function ClaimsPage({ search, onSearchChange }: ClaimsPageProps) {
             </FilterDropdown.Panel>
           </FilterDropdown>
 
+          <FilterDropdown
+            mode="radio"
+            value={[search.state ?? DEFAULT_STATE_FILTER]}
+            onChange={(values) =>
+              update({
+                state:
+                  isStateFilter(values[0]) && values[0] !== DEFAULT_STATE_FILTER
+                    ? values[0]
+                    : undefined,
+              })
+            }
+          >
+            <FilterDropdown.Trigger
+              label="State"
+              summary={STATE_FILTER_LABELS[search.state ?? DEFAULT_STATE_FILTER]}
+              disabled={!taxonomyId}
+              data-testid="claims-state-filter"
+            />
+            <FilterDropdown.Panel>
+              <FilterDropdown.Section>
+                {STATE_FILTERS.map((state) => (
+                  <FilterDropdown.Radio
+                    key={state}
+                    value={state}
+                    label={STATE_FILTER_LABELS[state]}
+                    description={
+                      state === DEFAULT_STATE_FILTER ? "Open, triaged and judged" : undefined
+                    }
+                  />
+                ))}
+              </FilterDropdown.Section>
+            </FilterDropdown.Panel>
+          </FilterDropdown>
           <SegmentedControl
             value={search.triage ?? ALL}
             onChange={(value) =>
@@ -322,6 +375,24 @@ export function ClaimsPage({ search, onSearchChange }: ClaimsPageProps) {
             aria-label="Verdict"
             data-testid="claims-verdict-filter"
           />
+          {search.proposal && (
+            <div className="claims-filters__proposal" data-testid="claims-proposal-filter">
+              <Chip variant="cyan">
+                Proposal{" "}
+                <ProposalLink proposalId={search.proposal} data-testid="claims-proposal-link">
+                  {search.proposal.slice(0, 8)}
+                </ProposalLink>
+              </Chip>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => update({ proposal: undefined, selected: undefined })}
+                data-testid="claims-proposal-filter-clear"
+              >
+                <Icon name="x" size={12} /> Any proposal
+              </Button>
+            </div>
+          )}
           <div className="claims-filters__subject">
             <EntitySearchPicker
               entityType="Class"
@@ -355,6 +426,7 @@ export function ClaimsPage({ search, onSearchChange }: ClaimsPageProps) {
               key={claim.id}
               claim={selectedClaim?.id === claim.id ? selectedClaim : claim}
               taxonomy={taxonomyRef}
+              onShowProposal={(proposal) => update({ proposal, selected: undefined })}
               onClose={() => update({ selected: undefined })}
             />
           )}

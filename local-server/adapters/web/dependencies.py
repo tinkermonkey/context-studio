@@ -28,7 +28,7 @@ Usage in route handlers:
 """
 
 from collections.abc import AsyncGenerator
-from typing import cast
+from typing import Optional, cast
 
 from fastapi import HTTPException, Request, status
 from sqlalchemy.orm import Session
@@ -60,7 +60,6 @@ from domain.pipelines.review_value import ReviewValueService
 from domain.versioning.approval_policy import ApprovalPolicyService
 from domain.versioning.bundle_import import BundleImportService
 from domain.versioning.claims import ClaimService
-from domain.versioning.drift import DriftImportService
 from domain.versioning.proposal_service import ProposalService
 from domain.versioning.review_why import ReviewWhyService
 from domain.versioning.services import VersioningService
@@ -233,6 +232,11 @@ async def get_versioning_service(request: Request) -> VersioningService:
     return service
 
 
+async def get_ui_base_url(request: Request) -> Optional[str]:
+    """The UI's base URL (server.ui_base_url), or None when links are off."""
+    return getattr(request.app.state, "ui_base_url", None)
+
+
 async def get_proposal_service(request: Request) -> ProposalService:
     """
     Extract the ProposalService from app state.
@@ -308,19 +312,6 @@ async def get_bundle_import_service(request: Request) -> BundleImportService:
     service = getattr(request.app.state, "bundle_import_service", None)
     if service is None:
         raise RuntimeError("BundleImportService not initialized in app.state")
-    return service
-
-
-async def get_drift_import_service(request: Request) -> DriftImportService:
-    """
-    Extract the DriftImportService (the DR spec re-import) from app state.
-
-    Raises:
-        RuntimeError: If service is not initialized in app.state
-    """
-    service = getattr(request.app.state, "drift_import_service", None)
-    if service is None:
-        raise RuntimeError("DriftImportService not initialized in app.state")
     return service
 
 

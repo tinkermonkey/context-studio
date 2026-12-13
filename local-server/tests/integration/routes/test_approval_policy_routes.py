@@ -224,8 +224,9 @@ class TestAutoApply:
         events = ontology.change_repo.get_changes(batch_run_id=proposal["id"], limit=None).events
         assert len(events) == 2
 
-        reverted = client.post(f"/api/proposals/{proposal['id']}/revert").json()
-        assert reverted["individuals_deleted"] == 1
+        # Still open, so its proposer withdraws it: what was applied is undone.
+        withdrawn = client.post(f"/api/proposals/{proposal['id']}/withdraw", json={})
+        assert withdrawn.json()["status"] == "withdrawn", withdrawn.text
         assert ontology.get_individual(house["attic"]).description in (None, "")
 
     def test_a_review_only_proposal_is_never_auto_applied(self, client, house, ontology):

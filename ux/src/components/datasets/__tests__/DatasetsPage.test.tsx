@@ -25,14 +25,17 @@ vi.mock("@tanstack/react-router", async () => {
   return { ...actual, useNavigate: () => mockNavigate, useSearch: () => mockSearch };
 });
 
-const dr = createTaxonomy({ id: "tax-dr", identifier: "dr_spec", title: "Documentation Robotics" });
+const dr = createTaxonomy({
+  id: "tax-dr",
+  identifier: "shop_spec",
+  title: "Documentation Robotics",
+});
 const life = createTaxonomy({ id: "tax-life", identifier: "life", title: "Life Sciences" });
 const contextStudio = createDataset({
   id: "ds-1",
   taxonomy_id: "tax-dr",
   identifier: "context-studio",
   title: "Context Studio",
-  yields_to_schema: true,
   individual_count: 450,
   relationship_count: 402,
 });
@@ -79,8 +82,6 @@ describe("DatasetsPage", () => {
     const row = await screen.findByTestId("dataset-row-ds-1");
     expect(row).toHaveTextContent("Context Studio");
     expect(row).toHaveTextContent("context-studio");
-    expect(row).toHaveTextContent("yields to schema");
-    expect(screen.getByTestId("dataset-row-ds-2")).not.toHaveTextContent("yields to schema");
     expect(table().getByText("450")).toBeInTheDocument();
     expect(table().getByText("402")).toBeInTheDocument();
     expect((await table().findAllByText("Documentation Robotics")).length).toBe(2);

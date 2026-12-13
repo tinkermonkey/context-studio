@@ -81,6 +81,15 @@ When back-end APIs are added/updated/removed:
 
 ---
 
+## Working in a worktree-isolated agent
+
+Claude Code's own worktree guard (not this repo) refuses a Bash command it cannot prove stays inside the worktree, and says only that the command was too complex. Commands it accepts:
+
+- one command per call: no `&&`/`;` chains that mix `git` with other tools, no `sleep` then `tail`, no `source .venv/bin/activate` (run `.venv/bin/pytest`, `.venv/bin/python` and the like directly)
+- no long heredocs and no `git` inside `$(...)`: write the script or text with the Write tool into the scratchpad and run the file, and capture a git value with its own call
+- PR and issue bodies from a file: `gh pr create --body-file <file>` or `gh ... -F body=@<file>`, not an inline `--body`
+- waiting for a background process: the Monitor tool with an until-loop, not a `sleep` chain
+
 ## Back end and front end
 
 The back end's rules (stack, bounded contexts, databases, Alembic, code structure, setup, pitfalls, tests) are in `local-server/CLAUDE.md`, and the front end's (stack, structure, Heimdall and CSS architecture, layout, forms, tests, visual QA) in `ux/CLAUDE.md`. Claude Code loads each when you work in that folder; read the one for your area before changing anything there, including when you only run commands in it.

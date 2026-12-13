@@ -73,7 +73,7 @@ import { Modal } from '@tinkermonkey/heimdall-ui'
 - On open, focus moves to the first focusable element. With a `title`, that is the header close button, not the first form field. Focus returns to the previously focused element on close.
 - Tab is trapped inside the dialog and body scroll is locked while open.
 - Backdrop click closes only when the click lands on the backdrop itself, not on the dialog.
-- Escape is a `document` listener. Two open modals (or a Modal over a Drawer) both close on one Escape press.
+- Escape closes only the topmost open overlay. Modal, ConfirmDialog and Drawer share one stack ordered by when they opened, so a Modal over a Drawer (or two modals) closes one at a time on Escape. A Popover or `DetailDrawer` is not on the stack.
 - The footer is a left-aligned flex row with an 8px gap. Add a `flex: 1` spacer (as above) to right-align buttons.
 - The dialog caps at `90%` width and `90vh` height and scrolls internally (`overflow: auto`), which also clips any Tooltip or Popover inside it.
 
@@ -100,6 +100,7 @@ import { ConfirmDialog } from '@tinkermonkey/heimdall-ui'
 | `confirmLabel` | `string` | `'Confirm'` | Confirm button text |
 | `cancelLabel` | `string` | `'Cancel'` | Cancel button text |
 | `variant` | `ConfirmDialogVariant` (`'primary' \| 'danger'`) | `'danger'` | Confirm button variant |
+| `...divProps` | | | Remaining props spread onto the dialog `<div role="dialog">` through Modal (`data-testid`, `className`, `aria-*`) |
 
 ### Usage
 
@@ -133,7 +134,7 @@ import { ConfirmDialog } from '@tinkermonkey/heimdall-ui'
 - `onConfirm` does not close the dialog. Set `isOpen` to false inside the handler.
 - `onClose` covers Cancel, Escape, backdrop click and the header close button; it does not close by itself either.
 - Inherits Modal behavior: focus trap, scroll lock, and initial focus on the header close button when `title` is set (otherwise on the Cancel button).
-- No rest props: `className`, `style` and other DOM attributes are not accepted.
+- Remaining props (`data-testid`, `className`, `style`, `aria-*`) go to the dialog `<div role="dialog">`, as on Modal.
 
 ---
 
@@ -561,4 +562,4 @@ import { Drawer } from '@tinkermonkey/heimdall-ui'
 - `style` replaces the inline `width` style; set width through `width`, not `style.width`.
 - `width` is not responsive; use `min(…, 100vw)` on narrow screens.
 - Body has 16px padding and scrolls vertically.
-- Escape is a `document` listener, so a Modal opened from inside a Drawer closes both on one Escape press.
+- Escape closes only the topmost open overlay (see Modal): a Modal or second Drawer opened from inside a Drawer closes first, and the outer Drawer keeps its state. A `keepMounted` Drawer that is closed is not on the stack.

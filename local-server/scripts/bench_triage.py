@@ -1,22 +1,22 @@
 """
-Score claim triage against people's verdicts (#1522), as DR's triage-bench.ts does.
+Score claim triage against people's verdicts (#1522).
 
 Runs the claim_triage pipeline in-process on a taxonomy's claims that have a
-verdict (recorded in Context Studio, or imported from DR's bench gold with
-scripts/import_dr_claims.py), then prints a markdown table comparable with DR's
-report-clef@evidence.md, and the claims whose validity it missed.
+verdict (recorded in Context Studio, or imported from a claims file with
+scripts/import_claims.py), then prints a markdown table of the scores and the
+claims whose validity it missed.
 
 Usage (from local-server/; calls the decision model unless --score-only):
 
-    python scripts/bench_triage.py                       # the dr_spec taxonomy
+    python scripts/bench_triage.py --taxonomy ID
     python scripts/bench_triage.py --taxonomy ID --model clef-flash --policy full
-    python scripts/bench_triage.py --score-only          # score the saved triage
+    python scripts/bench_triage.py --taxonomy ID --score-only   # score the saved triage
     python scripts/bench_triage.py --taxonomy ID --categories PATH
 
 Triage asks the categories its configuration lists, and the default set is
 neutral, so a bench against verdicts in a client's vocabulary passes that
 vocabulary (--categories, a JSON object of category -> when it applies). The
-dr_spec bench uses DR's, committed with its gold in
+categories of the committed bench gold are in
 tests/integration/fixtures/dr_triage/categories.json.
 """
 
@@ -33,7 +33,6 @@ from typing import Any, Optional
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adapters.decision.registry import build_decision_models
-from adapters.interchange.dr_relationships import DR_TAXONOMY_IDENTIFIER, dr_predicate_catalog_for
 from adapters.llm.provider_router import LLMProviderRouter
 from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
 from adapters.persistence.sqlite.connection import DatabaseManager
@@ -41,21 +40,21 @@ from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
 from config import get_config_manager
 from domain.decision.ports import DecisionModels
+from domain.ontology.evidence import taxonomy_predicate_catalog
 from domain.ontology.ports import OntologyRepository
 from domain.pipelines.claim_triage import ClaimTriageOrchestrator, ClaimTriageState
 from domain.pipelines.claim_triage.configurations.default import get_default_config
 from domain.pipelines.entities import PipelineType
-from domain.versioning.claims import Claim, ClaimFilter, ClaimService, TriageScore, score_triage
+from domain.versioning.claims import (
+    HUMAN_SOURCES,
+    Claim,
+    ClaimFilter,
+    ClaimService,
+    TriageScore,
+    score_triage,
+)
 
 BENCH_RUN_ID = "bench"
-DR_CATEGORIES_FILE = (
-    Path(__file__).resolve().parents[1]
-    / "tests"
-    / "integration"
-    / "fixtures"
-    / "dr_triage"
-    / "categories.json"
-)
 
 
 @dataclass
@@ -88,7 +87,10 @@ def run_bench(
             definitions pending per subject
         config: Overrides of the pipeline's default configuration
     """
-    judged = claims.list_claims(ClaimFilter(taxonomy_id=taxonomy_id, has_verdict=True))
+    # Gold is people's judgments of people's notes: an agent's claims are scored apart
+    judged = claims.list_claims(
+        ClaimFilter(taxonomy_id=taxonomy_id, has_verdict=True, note_sources=HUMAN_SOURCES)
+    )
     if decision_models is None or not judged:
         return BenchResult(score_triage(judged), judged, len(judged))
     orchestrator = ClaimTriageOrchestrator(
@@ -96,7 +98,7 @@ def run_bench(
         decision_models=decision_models,
         claim_service=claims,
         proposal_service=proposals,
-        predicate_catalog=lambda t: dr_predicate_catalog_for(repo, t),
+        predicate_catalog=lambda t: taxonomy_predicate_catalog(repo, t),
         config={**get_default_config(), **(config or {})},
     )
     state = ClaimTriageState(
@@ -108,7 +110,9 @@ def run_bench(
     result = asyncio.run(orchestrator.execute(state)).result
     triaged_now = [
         c
-        for c in claims.list_claims(ClaimFilter(taxonomy_id=taxonomy_id, has_verdict=True))
+        for c in claims.list_claims(
+            ClaimFilter(taxonomy_id=taxonomy_id, has_verdict=True, note_sources=HUMAN_SOURCES)
+        )
         if c.triage is not None and c.triage.triaged_at >= started
     ]
     return BenchResult(
@@ -161,15 +165,14 @@ def render(bench: BenchResult, label: str) -> str:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument(
-        "--taxonomy", default=DR_TAXONOMY_IDENTIFIER, help="Taxonomy id or identifier"
+        "--taxonomy", required=True, help="Taxonomy id or identifier whose claims to score"
     )
     parser.add_argument("--model", help="Decision model instance (default: the configured one)")
     parser.add_argument("--policy", choices=["full", "summary", "none"], help="Context policy")
     parser.add_argument(
         "--categories",
         type=Path,
-        help="JSON object of category -> when it applies (default: DR's for dr_spec,"
-        " else the neutral default set)",
+        help="JSON object of category -> when it applies (default: the neutral set)",
     )
     parser.add_argument(
         "--score-only", action="store_true", help="Score the saved triage; call no model"
@@ -201,11 +204,8 @@ def main() -> int:
         for k, v in (("decision_model", args.model), ("context_policy", args.policy))
         if v is not None
     }
-    categories = args.categories
-    if categories is None and taxonomy.identifier == DR_TAXONOMY_IDENTIFIER:
-        categories = DR_CATEGORIES_FILE
-    if categories is not None:
-        config["categories"] = json.loads(categories.read_text())
+    if args.categories is not None:
+        config["categories"] = json.loads(args.categories.read_text())
     bench = run_bench(
         repo,
         claims,

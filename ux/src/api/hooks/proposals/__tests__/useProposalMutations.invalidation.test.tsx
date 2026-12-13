@@ -13,7 +13,6 @@ import {
   useCreateChangeProposal,
   useProposeReversal,
   useRejectChangeProposal,
-  useRevertChangeProposal,
 } from "../useProposalMutations";
 
 // Keys the app's own queries use, as their hooks build them.
@@ -53,7 +52,7 @@ function setup() {
   return { wrapper, invalidated, queryClient };
 }
 
-/** What apply, reject and revert answer with: the proposal afterwards. */
+/** What apply and reject answer with: the proposal afterwards. */
 const after = createChangeProposal({ id: "proposal-1", status: "done" });
 
 describe("change proposal mutation invalidation", () => {
@@ -185,29 +184,6 @@ describe("change proposal mutation invalidation", () => {
       for (const queryKey of [...PROPOSAL_QUERIES, ...ONTOLOGY_QUERIES]) {
         expect(invalidated(queryKey), `${run} ${JSON.stringify(queryKey)}`).toBe(true);
       }
-    }
-  });
-
-  it("revert marks the proposals and every ontology query stale", async () => {
-    vi.spyOn(proposalsService, "revertProposal").mockResolvedValue({
-      events_reverted: 1,
-      classes_deleted: 0,
-      individuals_deleted: 0,
-      relationships_deleted: 0,
-      properties_deleted: 0,
-      taxonomies_deleted: 0,
-      concept_schemes_deleted: 0,
-      entities_restored: 1,
-      proposal: { ...after, status: "reverted" },
-    });
-    const { wrapper, invalidated } = setup();
-    const { result } = renderHook(() => useRevertChangeProposal(), { wrapper });
-
-    result.current.mutate("proposal-1");
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    for (const queryKey of [...PROPOSAL_QUERIES, ...ONTOLOGY_QUERIES]) {
-      expect(invalidated(queryKey), JSON.stringify(queryKey)).toBe(true);
     }
   });
 

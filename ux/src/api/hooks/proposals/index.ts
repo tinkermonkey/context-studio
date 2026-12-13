@@ -3,7 +3,6 @@ export {
   useAllChangeProposals,
   useChangeProposal,
   useProposalDecisions,
-  useRevertPreview,
   usePreviewChangeProposal,
 } from "./useProposals";
 export {
@@ -13,12 +12,10 @@ export {
   useApplyChangeProposal,
   useRejectChangeProposal,
   useReopenProposalOperations,
-  useRevertChangeProposal,
   useProposeReversal,
   useAddProposalIndividual,
   useSplitProposalIndividual,
   useProposeReviewWhy,
-  useExportProposalDecisions,
 } from "./useProposalMutations";
 export { useApprovalPolicy, useSetApprovalPolicy } from "./useApprovalPolicy";
 export { useProposalComparison, useDecidePair, useAcceptRest } from "./useProposalComparison";

@@ -1,0 +1,47 @@
+- type: update
+  elementId: product.milestone.review-keeps-its-reasons-as-judged-claims
+  layerName: product
+  before:
+    id: 1da91ed0-314a-406e-aa6b-6c08e3101dad
+    path: product.milestone.review-keeps-its-reasons-as-judged-claims
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Review keeps its reasons as judged claims
+    description: "Context Studio's claims are used in its own review loop: proposal review and advocate review split their reasons into triaged claims, SME conversations record claims and verdicts over MCP, a proposal closes the claims it resolves, claims never lose a judgment, and advocates get a hit rate from verdicts. Workstream Use claims in review (#2026), GitHub milestone 27."
+    attributes:
+      status: planned
+      documentation: |-
+        Criteria:
+        - An SME's stated problem in a conversation becomes a claim and their judgment a verdict with their name; judge_claim refuses a verdict without adjudicated_by (#2021)
+        - A proposal sent with claims it resolves marks them resolved on apply; the Claims page and list_claims show and filter the state (#2022)
+        - A forced re-split leaves judged claims in place as superseded, a changed verdict keeps the old one, notes are stored once, and the export carries states, history and supersession (#2028)
+        - After a proposal is decided, its reasons are claims with triage; claims from Austin's own reasons wait for a one-click agree (#2023)
+        - An advocate review's oppose and concern opinions become triaged claims with source agent naming the advocate version (#2024)
+        - An advocate with judged claims shows its hit rate per version in the app and over MCP (#2025)
+    metadata: &a1
+      created_at: 2026-12-05T13:11:08.310Z
+      updated_at: 2026-12-05T13:11:08.310Z
+      version: 1
+  after:
+    id: 1da91ed0-314a-406e-aa6b-6c08e3101dad
+    path: product.milestone.review-keeps-its-reasons-as-judged-claims
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Review keeps its reasons as judged claims
+    description: "Context Studio's claims are used in its own review loop: proposal review and advocate review split their reasons into triaged claims, SME conversations record claims and verdicts over MCP, a proposal closes the claims it resolves, claims never lose a judgment, and advocates get a hit rate from verdicts. Workstream Use claims in review (#2026), GitHub milestone 27."
+    attributes:
+      status: completed
+      documentation: |-
+        Criteria:
+        - An SME's stated problem in a conversation becomes a claim and their judgment a verdict with their name; judge_claim refuses a verdict without adjudicated_by (#2021)
+        - A proposal sent with claims it resolves marks them resolved on apply; the Claims page and list_claims show and filter the state (#2022)
+        - A forced re-split leaves judged claims in place as superseded, a changed verdict keeps the old one, notes are stored once, and the export carries states, history and supersession (#2028)
+        - After a proposal is decided, its reasons are claims with triage; claims from Austin's own reasons wait for a one-click agree (#2023)
+        - An advocate review's oppose and concern opinions become triaged claims with source agent naming the advocate version (#2024)
+        - An advocate with judged claims shows its hit rate per version in the app and over MCP (#2025)
+    metadata: *a1
+  timestamp: 2026-12-08T12:45:45.664Z
+  sequenceNumber: 0
+

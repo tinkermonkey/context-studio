@@ -1,0 +1,15 @@
+id: changeset-1796851334352-qjzvu08po
+name: bundle-import-review-only
+description: |-
+  Bundle import (#2085) can ask for a review-only proposal and answers compactly. Also mirrors the House milestone "Bundle import and export are safe for agents" (GitHub milestone 29) as `product.milestone.bundle-import-and-export-are-safe-for-agents`, status `active` (proposed → active on creation).
+
+  **In scope:** `application.applicationservice.bundle-import-service`, the POST `/api/v1/interchange/bundles` operation, a new requirement for review-only and compact answers, and the milestone.
+
+  **Done when:** the plan matches the merged code and the milestone and requirement are wired.
+created: 2026-12-09T21:22:14.370Z
+modified: 2026-12-09T21:23:40.676Z
+status: committed
+baseSnapshot: v2:sha256:b2832733fb4f8b5ca521dee7a58ef3a1f5534b4091b1c472f1ae6a26ec467731
+origin:
+  kind: plan
+purpose: plan

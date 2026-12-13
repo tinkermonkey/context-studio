@@ -30,14 +30,13 @@ from __future__ import annotations
 import copy
 import json
 import logging
-import re
 import threading
 from contextlib import ExitStack, nullcontext
 from dataclasses import dataclass, replace
 from dataclasses import field as dataclass_field
 from dataclasses import fields as dataclass_fields
 from dataclasses import replace as replace_fields
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any, Callable, Collection, Iterable, Mapping, Sequence
 from uuid import uuid4
 
@@ -55,6 +54,7 @@ from domain.mapping.fixes import Replacement, SuggestedFix, suggest_fixes
 from domain.mapping.in_use import FixElsewhere, MappingUse, refusal as mapping_refusal
 from domain.mapping.rules import check_params, check_settings
 from domain.mapping.value_objects import Curation, EntityKind, RuleReference
+from domain.ontology.attribute_values import attribute_value_problem, attributes_of_classes
 from domain.ontology.datasets import resolve_dataset_id
 from domain.ontology.entities import (
     PREDICATE_CHARACTERISTICS,
@@ -129,6 +129,7 @@ from domain.versioning.proposals import (
     OperationRef,
     OperationStatus,
     OperationType,
+    PossibleDuplicate,
     ProposalFilter,
     ProposalLink,
     ProposalLinkKind,
@@ -142,6 +143,7 @@ from domain.versioning.proposals import (
     SchemaChangeAction,
     TypeChange,
     classify_scope,
+    id_prefix_of,
 )
 from domain.versioning.provenance import (
     SOURCE_ID,
@@ -151,19 +153,12 @@ from domain.versioning.provenance import (
 )
 from domain.versioning.reversal import plan_reversal
 from domain.versioning.rule_replacements import replacements_for, rule_effect
+from domain.versioning.value_objects import ChangeOperation
 from domain.versioning.text_edits import (
     TEXT_EDIT_FIELDS,
     TextEditError,
     apply_text_edits,
     parse_text_edits,
-)
-from domain.versioning.yielding import (
-    DatasetImpact,
-    YieldPlan,
-    apply_yield,
-    plan_attribute_delete,
-    plan_class_delete,
-    plan_type_delete,
 )
 
 if TYPE_CHECKING:
@@ -177,10 +172,12 @@ if TYPE_CHECKING:
     from domain.versioning.ports import (
         ApprovalPolicyRepository,
         ChangeProposalRepository,
+        ChangeRepository,
+        ClaimRepository,
         EntitySourceRepository,
-        ProposalApplyRules,
+        PossibleDuplicateFinder,
     )
-    from domain.versioning.revert_service import OverwrittenEdit, RevertResult, RevertService
+    from domain.versioning.revert_service import RevertResult, RevertService
 
 _logger = logging.getLogger(__name__)
 
@@ -192,7 +189,6 @@ UNRESOLVED_REF = "unresolved_ref"
 APPLY_ERROR = "error"
 INVALID_EDIT = "invalid_edit"
 INVALID_EVIDENCE = "invalid_evidence"
-RULE_REFUSED = "refused"
 UNRESOLVABLE = "unresolvable"
 DOMAIN_RANGE_MISMATCH = "domain_range_mismatch"
 # A delete, or an allowed-value removal, that a mapping rule names (#1753)
@@ -314,7 +310,9 @@ _INT_FIELDS = frozenset(
 _OBJECT_FIELDS = frozenset({"params", "curation", "settings"})
 # A relationship type's structure (see PropertyDefinition)
 _STRUCTURE_FIELDS = frozenset(STRUCTURE_FIELDS)
-_TEXT_LIST_FIELDS = frozenset({"allowed_values", "class_ids", "evidence_signals"})
+_TEXT_LIST_FIELDS = frozenset(
+    {"allowed_values", "class_ids", "evidence_signals", "alternative_labels", "merged_ids"}
+)
 # An individual's attribute values: identifier -> value (see the module docstring).
 DATA_FIELD = "data_properties"
 # The operation kinds that act on a dataset's data.
@@ -324,18 +322,6 @@ _PROVENANCE_KINDS = frozenset({K.INDIVIDUAL, K.RELATIONSHIP, K.CLASS})
 # An alternative's keys; similarity is optional.
 _ALTERNATIVE_KEYS = frozenset({"kind", "entity_id", "similarity"})
 _JSON_VALUE_TYPES = (str, int, float, bool, list, dict, type(None))
-# The JSON type a value of each attribute datatype must have.
-_DATATYPE_TYPES: dict[DataType, tuple[type, ...]] = {
-    DataType.STRING: (str,),
-    DataType.INTEGER: (int,),
-    DataType.NUMBER: (int, float),
-    DataType.DATE: (str,),
-    DataType.BOOLEAN: (bool,),
-    DataType.ARRAY: (list,),
-    DataType.OBJECT: (dict,),
-}
-# How a date value is written (ISO 8601 calendar date).
-_ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 # The type hint a stored value carries, as the domain's examples write it
 # (xsd for scalars; rdf:JSON, RDF 1.1's JSON literal, for arrays and objects).
 _DATATYPE_HINTS: dict[DataType, str] = {
@@ -372,6 +358,8 @@ ID_FIELDS: dict[str, tuple[OperationKind, ...]] = {
     "test_id": (K.LITMUS_TEST,),
     # A litmus attachment's entity; _check_attached_entity checks it is the kind named
     "entity_id": (K.CLASS, K.PREDICATE, K.INDIVIDUAL, K.RELATIONSHIP),
+    # The individuals a merge folds into its target
+    "merged_ids": (K.INDIVIDUAL,),
 }
 
 # The operation kind of each entity kind a mapping rule names, for "$ref" ids
@@ -544,7 +532,16 @@ OPERATION_FIELDS: dict[OperationKind, OperationFields] = {
     K.INDIVIDUAL: OperationFields(
         create=frozenset({"class_ids", "title", "description", "external_references", DATA_FIELD}),
         required=frozenset({"class_ids", "title"}),
-        update=frozenset({"title", "description", "external_references", "class_ids", DATA_FIELD}),
+        update=frozenset(
+            {
+                "title",
+                "description",
+                "external_references",
+                "alternative_labels",
+                "class_ids",
+                DATA_FIELD,
+            }
+        ),
         clearable=frozenset({"description"}),
     ),
     K.RELATIONSHIP: OperationFields(
@@ -740,6 +737,17 @@ def _refuse_amended_since(
         )
 
 
+def _claim_ids(value: Any) -> list[str]:
+    """The claim ids an operation names, each once, in the order given."""
+    if value is None:
+        return []
+    if not isinstance(value, (list, tuple)) or not all(
+        isinstance(item, str) and item.strip() for item in value
+    ):
+        raise ValueError("resolves_claim_ids must be a list of claim ids")
+    return list(dict.fromkeys(item.strip() for item in value))
+
+
 def _text(value: Any) -> str | None:
     """A field value as the text anchored edits apply to (None when it isn't text)."""
     return value if isinstance(value, str) else None
@@ -762,6 +770,7 @@ def _version_of(operation: ProposedOperation, replaced_at: datetime) -> dict[str
         "replacement": operation.proposed_replacement_id,
         "alternatives": operation.alternatives,
         "text_edits": operation.text_edits,
+        "resolves_claim_ids": operation.resolves_claim_ids,
         "amended_at": replaced_at.isoformat(),
     }
 
@@ -847,41 +856,6 @@ def _data_values(snapshot_values: Any) -> dict[str, Any]:
     return {item["property_identifier"]: item["value"] for item in snapshot_values or []}
 
 
-def _is_iso_date(value: str) -> bool:
-    """Whether value is a calendar date written YYYY-MM-DD."""
-    if not _ISO_DATE.fullmatch(value):
-        return False
-    try:
-        date.fromisoformat(value)
-    except ValueError:
-        return False
-    return True
-
-
-def _value_problem(attribute: AttributeDefinition, value: Any) -> str | None:
-    """Why a (non-None) value doesn't fit an attribute's datatype or allowed values."""
-    datatype = DataType(attribute.datatype)
-    wrong_type = not isinstance(value, _DATATYPE_TYPES[datatype]) or (
-        datatype in (DataType.INTEGER, DataType.NUMBER) and isinstance(value, bool)
-    )
-    if wrong_type:
-        return f"is {datatype.value}, so {value!r} doesn't fit"
-    if datatype is DataType.DATE and not _is_iso_date(value):
-        return f"is a date (YYYY-MM-DD), so {value!r} doesn't fit"
-    allowed = attribute.allowed_values
-    if allowed and not isinstance(value, dict):
-        # Allowed values are text: a number or boolean matches its JSON text ("3", "true").
-        items = value if isinstance(value, list) else [value]
-        unknown = [
-            item
-            for item in items
-            if (item if isinstance(item, str) else json.dumps(item)) not in allowed
-        ]
-        if unknown:
-            return f"allows only {allowed}, not {unknown}"
-    return None
-
-
 def _has_field_type(name: str, value: Any) -> bool:
     """Whether a (non-None) field value has the JSON type its field takes."""
     if name in _TEXT_LIST_FIELDS:
@@ -926,6 +900,12 @@ def latest_decisions(
     )
 
 
+# Said when a short id finds no single proposal
+_FULL_ID_HINT = "pass the full id (list_proposals has them)"
+# A short id is matched among this many proposals of the list search
+MAX_PREFIX_CANDIDATES = 50
+
+
 class ProposalService:
     """Propose, apply, reject and revert change proposals."""
 
@@ -936,13 +916,15 @@ class ProposalService:
         ontology_repo: OntologyRepository,
         revert_service: RevertService,
         approval_policies: ApprovalPolicyRepository | None = None,
-        apply_rules: Sequence[ProposalApplyRules] = (),
         transaction_scope: TransactionScope | None = None,
         event_publisher: EventPublisher | None = None,
         entity_sources: EntitySourceRepository | None = None,
         source_repo: SourceRepository | None = None,
         mapping_service: MappingService | None = None,
         litmus_service: LitmusService | None = None,
+        claims: ClaimRepository | None = None,
+        duplicates: PossibleDuplicateFinder | None = None,
+        changes: ChangeRepository | None = None,
     ) -> None:
         """
         Args:
@@ -952,8 +934,6 @@ class ProposalService:
             revert_service: Undoes everything applied under a proposal's run id
             approval_policies: Taxonomies' approval policies; without them
                 nothing auto-applies
-            apply_rules: Rules some property definitions are under (each
-                says which it governs); the rest get only the generic checks
             transaction_scope: Makes an operation of several steps (a resolved
                 relationship-type delete) atomic; without one, a step failing
                 keeps the steps before it
@@ -971,19 +951,26 @@ class ProposalService:
                 (#1752); without it mapping operations are refused
             litmus_service: The write path for litmus tests, their attachments
                 and examples (#1993); without it litmus operations are refused
+            claims: Reads the taxonomy's claims, to check that the ones an
+                operation says it resolves (#2022) are claims of the proposal's
+                taxonomy; without it an operation can't name claims
+            duplicates: Finds what a pending individual create may duplicate in
+                its dataset as it is now (#2067); without it nothing is flagged
         """
         self._proposals = proposals
         self._ontology = ontology_service
         self._repo = ontology_repo
         self._revert = revert_service
         self._policies = approval_policies
-        self._apply_rules = tuple(apply_rules)
         self._transaction_scope = transaction_scope
         self._event_publisher = event_publisher
         self._sources = entity_sources
         self._source_repo = source_repo
         self._mappings = mapping_service
         self._litmus = litmus_service
+        self._claims = claims
+        self._duplicates = duplicates
+        self._changes = changes
         # One lock per proposal: a desktop app runs one process, so two requests
         # deciding on the same proposal are serialized here.
         self._locks: dict[str, threading.Lock] = {}
@@ -1132,6 +1119,7 @@ class ProposalService:
                 operation = self._validated(draft, refs, created)
                 self._check_dataset(operation, dataset_id)
                 self._check_alternatives(operation, taxonomy_id, dataset_id)
+                self._check_resolves_claims(operation, taxonomy_id)
                 self._check_predicate(operation, taxonomy_id, planned)
                 self._check_predicate_op(operation, taxonomy_id, planned, deleted)
                 self._check_mapping_op(operation, taxonomy_id, refs, mapping_plan)
@@ -1384,6 +1372,7 @@ class ProposalService:
         referenced: list[Any] = []
         if operation.kind is K.INDIVIDUAL:
             referenced.append(operation.target_id)
+            referenced += operation.fields.get("merged_ids") or []
         else:
             if operation.target_id:
                 existing = self._repo.get_relationship(operation.target_id)
@@ -1400,6 +1389,22 @@ class ProposalService:
                     f"Individual '{individual.title}' is in another dataset than the"
                     " proposal's; an operation can't reach across datasets",
                 )
+
+    def _check_resolves_claims(self, operation: ProposedOperation, taxonomy_id: str) -> None:
+        """
+        The claims an operation says it resolves (#2022) must be claims of the
+        proposal's taxonomy.
+        """
+        if not operation.resolves_claim_ids:
+            return
+        if self._claims is None:
+            raise _Invalid(
+                "invalid", "This service can't check claims, so no operation can name any"
+            )
+        for claim_id in operation.resolves_claim_ids:
+            claim = self._claims.get(claim_id)
+            if claim is None or claim.taxonomy_id != taxonomy_id:
+                raise _Invalid("claim_not_found", f"No claim {claim_id} in the proposal's taxonomy")
 
     def _check_alternatives(
         self, operation: ProposedOperation, taxonomy_id: str, dataset_id: str | None
@@ -1719,6 +1724,7 @@ class ProposalService:
                 evidence=list(draft.evidence or []),
                 probability=probability,
                 alternatives=_alternatives(draft.alternatives),
+                resolves_claim_ids=_claim_ids(draft.resolves_claim_ids),
             )
             # A rename's identifier is checked as a create's is (a predicate's
             # with the catalog, in _check_predicate_op)
@@ -1755,6 +1761,8 @@ class ProposalService:
 
         if op is OperationType.DELETE:
             operation.base = entity_snapshot(target)
+        elif op is OperationType.MERGE:
+            operation.base = {}  # the survivor may gain labels before it applies: not stale
         elif ref_target:
             # The class doesn't exist yet: what its create sets, read again when it applies.
             create = (created or {}).get(str(operation.target_id)[1:])
@@ -1873,22 +1881,12 @@ class ProposalService:
 
     def _attributes_of(self, class_ids: Iterable[Any]) -> dict[str, AttributeDefinition]:
         """
-        The attributes an individual of these classes has: each class's own,
-        then its parent's and so on up; the first class (in order) to define
-        an identifier wins. "$ref" classes are skipped.
+        The attributes an individual of these classes has (attributes_of_classes);
+        "$ref" classes are skipped.
         """
-        found: dict[str, AttributeDefinition] = {}
-        for class_id in class_ids:
-            current, seen = class_id, set()
-            while isinstance(current, str) and not _is_ref(current) and current not in seen:
-                seen.add(current)
-                for attribute in self._repo.list_attribute_definitions(
-                    class_id=current, limit=None
-                ):
-                    found.setdefault(attribute.identifier, attribute)
-                cls = self._repo.get_class(current)
-                current = cls.parent_class_id if cls is not None else None
-        return found
+        return attributes_of_classes(
+            self._repo, [c for c in class_ids if isinstance(c, str) and not _is_ref(c)]
+        )
 
     @staticmethod
     def _check_data(
@@ -1920,7 +1918,7 @@ class ProposalService:
                 )
             if value is None:
                 continue
-            problem = _value_problem(attribute, value)
+            problem = attribute_value_problem(attribute, value)
             if problem:
                 raise ValueError(f"data_properties '{key}' {problem}")
 
@@ -2618,18 +2616,31 @@ class ProposalService:
             return None
         if target in deleted:
             return deleted[target], f"seq {deleted[target]} already deletes {target}"
+        if operation.op is OperationType.MERGE:
+            # The merged individuals are deleted by it: nothing earlier changes them, nothing later does
+            for merged_id in operation.fields["merged_ids"]:
+                earlier = sorted({seq for (t, _), seq in touched.items() if t == merged_id})
+                if merged_id in deleted:
+                    return (
+                        deleted[merged_id],
+                        f"seq {deleted[merged_id]} already deletes {merged_id}",
+                    )
+                if earlier:
+                    return earlier[0], f"{merged_id} is also changed by seq {earlier[0]}"
+                deleted[merged_id] = operation.seq
         if operation.op is OperationType.DELETE:
             earlier = sorted({seq for (t, _), seq in touched.items() if t == target})
             if earlier:
                 return earlier[0], f"{target} is also changed by seq {earlier[0]}"
             deleted[target] = operation.seq
             return None
-        for name in operation.fields:
+        for name in operation.fields if operation.op is not OperationType.MERGE else ():
             if (target, name) in touched:
                 seq = touched[(target, name)]
                 return seq, f"seq {seq} already changes {name} of {target}"
-        for name in operation.fields:
-            touched[(target, name)] = operation.seq
+        if operation.op is not OperationType.MERGE:  # merges into one survivor don't collide
+            for name in operation.fields:
+                touched[(target, name)] = operation.seq
         return None
 
     # -------------------------------------------------------------------- apply
@@ -2810,7 +2821,8 @@ class ProposalService:
         resolutions = dict(resolutions or {})
         self._check_resolutions_placed(proposal, chosen, edits, resolutions)
         alternatives = dict(chosen_alternatives or {})
-        self._check_alternatives_placed(chosen, edits, alternatives)
+        self._check_alternatives_placed(proposal, chosen, edits, alternatives)
+        flagged = self._duplicates_before_apply(proposal, chosen, edits, alternatives)
         times = _checked_review_ms(chosen, review_ms, "applied")
         notes = self._checked_annotations(chosen, annotations, proposal.taxonomy_id, "applied")
         force = set(force_stale)
@@ -2837,18 +2849,26 @@ class ProposalService:
                     self._record_outcome(operation, proposal.id, _raising(invalid))
                 elif alternative is not None and _is_existing(alternative):
                     match = operation.alternative(alternative.get("entity_id"))
+                    if match is None:
+                        # Found since it was proposed (possible_duplicates): the
+                        # card now offers it, which is what makes it "matched".
+                        match = {
+                            "kind": AlternativeKind.EXISTING.value,
+                            "entity_id": alternative["entity_id"],
+                            "similarity": alternative.get("similarity"),
+                        }
+                        operation.alternatives = [*operation.alternatives, match]
+                        self._proposals.amend_operations(proposal.id, [operation])
                     # Gold keeps the near match as proposed, similarity and all.
-                    alternatives[operation.id] = dict(match or alternative)
+                    alternatives[operation.id] = dict(match)
                     self._apply_match(operation, alternative["entity_id"], proposal)
                 elif operation.id in edits and operation.kind is K.INDIVIDUAL:
                     self._apply_edited_create(proposal, operation, edits[operation.id], refs)
                 elif operation.id in edits and operation.kind is K.RELATIONSHIP:
                     self._apply_edited_relationship(proposal, operation, edits[operation.id], refs)
                 elif operation.id in edits:
-                    others = {i: e for i, e in edits.items() if i != operation.id}
-                    edit = edits[operation.id]
                     self._apply_edited(
-                        proposal, operation, edit, others, forced, resolution, covered
+                        proposal, operation, edits[operation.id], forced, resolution, covered
                     )
                 elif resolution is not None and operation.op is OperationType.DELETE:
                     self._apply_resolved(operation, resolution, refs, proposal.id, forced, covered)
@@ -2872,6 +2892,8 @@ class ProposalService:
                 sources = []
                 if operation.status is OperationStatus.APPLIED and operation.result_entity_id:
                     sources = [replace(p, entity_id=operation.result_entity_id) for p in passages]
+                    if operation.op is OperationType.MERGE:
+                        sources += self._merged_sources(proposal.id, operation)
                 if sources and self._sources is not None:
                     # The outcome and the provenance it records commit together.
                     with self._atomic():
@@ -2884,7 +2906,11 @@ class ProposalService:
 
         proposal.settle_status()
         self._proposals.set_status(proposal.id, proposal.status)
-        return self._get(proposal_id)
+        self._reversal_decided(proposal, decided_by)
+        applied = self._get(proposal_id)
+        for operation in applied.operations:
+            operation.possible_duplicates = flagged.get(operation.id, [])
+        return applied
 
     # ------------------------------------------------------- reviewer additions
 
@@ -3343,16 +3369,18 @@ class ProposalService:
             if refs and not relationship_create:
                 raise ValueError(f"{label}: an edit can't point at a $ref ({refs})")
 
-    @staticmethod
     def _check_alternatives_placed(
+        self,
+        proposal: ChangeProposal,
         chosen: list[ProposedOperation],
         edits: dict[str, dict[str, Any]],
         alternatives: dict[str, dict[str, Any]],
     ) -> None:
         """
         Each chosen alternative is non-empty, for an operation being applied:
-        an "existing" one names one of the operation's near matches; any other
-        comes with the edit that applies it.
+        an "existing" one names one of the operation's near matches, or an
+        individual that came to resemble it since (see `possible_duplicates`),
+        which must exist in the proposal's dataset; any other comes with the edit that applies it.
         """
         by_id = {o.id: o for o in chosen}
         misplaced = sorted(set(alternatives) - set(by_id))
@@ -3363,7 +3391,10 @@ class ProposalService:
                 raise ValueError(f"The chosen alternative for {operation_id} is empty")
             if _is_existing(alternative):
                 operation = by_id[operation_id]
-                if operation.alternative(alternative.get("entity_id")) is None:
+                entity_id = alternative.get("entity_id")
+                if operation.alternative(entity_id) is None and not self._in_dataset(
+                    entity_id, proposal.dataset_id
+                ):
                     raise ValueError(
                         f"seq {operation.seq} has no near match"
                         f" {alternative.get('entity_id')!r} to choose"
@@ -3375,6 +3406,11 @@ class ProposalService:
                 raise ValueError(
                     f"The chosen alternative for {operation_id} needs the edit that applies it"
                 )
+
+    def _in_dataset(self, entity_id: Any, dataset_id: str | None) -> bool:
+        """An individual exists and, when the proposal has a dataset, is in it."""
+        individual = self._repo.get_individual(entity_id) if isinstance(entity_id, str) else None
+        return individual is not None and dataset_id in (None, individual.dataset_id)
 
     @staticmethod
     def _check_resolutions_placed(
@@ -3420,18 +3456,11 @@ class ProposalService:
                     f"seq {deleted[replacement]} deletes"
                 )
 
-    def _rules_for(
-        self, operation: ProposedOperation, fields: dict[str, Any]
-    ) -> ProposalApplyRules | None:
-        """The rules that govern a property or predicate operation, if any."""
-        return next((r for r in self._apply_rules if r.governs(operation, fields)), None)
-
     def _apply_edited(
         self,
         proposal: ChangeProposal,
         operation: ProposedOperation,
         edit: dict[str, Any],
-        other_edits: dict[str, dict[str, Any]],
         forced: bool,
         resolution: InUseResolution | None = None,
         covered: Mapping[str, int] | None = None,
@@ -3441,14 +3470,6 @@ class ProposalService:
         def run() -> str:
             self._check_fresh(operation, forced)
             fields = self._checked_edit(operation, edit)
-            rules = self._rules_for(operation, fields)
-            if rules is not None:
-                try:
-                    fields = rules.prepare(proposal, operation, fields, other_edits)
-                except ValueError as exc:
-                    raise _ApplyFailed(INVALID_EDIT, str(exc)) from exc
-                fields = self._checked_edit(operation, fields)
-            # After the client's rules, whose reasons are the more specific.
             self._checked_edit_predicate(operation, fields)
             target_id: str = operation.target_id  # type: ignore[assignment]
             before = entity_snapshot(self._load(K.PROPERTY, target_id))
@@ -3626,9 +3647,158 @@ class ProposalService:
             datetime.now(timezone.utc),
         )
 
+    def _merged_sources(self, proposal_id: str, operation: ProposedOperation) -> list[EntitySource]:
+        """
+        The source passages of the individuals an applied merge folded in, as rows
+        of the survivor written by the merge (the originals stay with the merged
+        ids, so reversing or withdrawing the proposal, which drops the rows it wrote,
+        restores each individual with its sources). A passage the survivor already has is left out.
+        """
+        if self._sources is None:
+            return []
+        survivor = str(operation.result_entity_id)
+        held = {(s.source_id, s.start, s.end) for s in self._sources.list_for_entity(survivor)}
+        moved = []
+        for merged_id in operation.fields["merged_ids"]:
+            for passage in self._sources.list_for_entity(merged_id):
+                key = (passage.source_id, passage.start, passage.end)
+                if key not in held:
+                    held.add(key)
+                    moved.append(
+                        replace(
+                            passage,
+                            id=str(uuid4()),
+                            entity_id=survivor,
+                            proposal_id=proposal_id,
+                            op_seq=operation.seq,
+                        )
+                    )
+        return moved
+
     def sources_of(self, entity_id: str) -> list[EntitySource]:
         """The source passages behind an entity, oldest first (none without a repository)."""
         return self._sources.list_for_entity(entity_id) if self._sources is not None else []
+
+    def possible_duplicates(self, proposal: ChangeProposal) -> dict[str, list[PossibleDuplicate]]:
+        """
+        What each pending or failed individual create may duplicate in the
+        proposal's dataset as it is now (#2067), by operation id: an individual
+        with its title in any class, with its key, or with a close title
+        embedding, and where that individual came from. Evidence only: nothing
+        here merges, rejects or redirects a create. A create this call's apply
+        just made carries what it was checked against before it applied. Decided
+        operations have none; operations with no match are absent.
+        """
+        found = {o.id: o.possible_duplicates for o in proposal.operations if o.possible_duplicates}
+        try:
+            found.update(
+                self._duplicates_of_creates(
+                    proposal,
+                    [
+                        o
+                        for o in proposal.operations
+                        if o.status in (OperationStatus.PENDING, OperationStatus.FAILED)
+                        and o.id not in found
+                    ],
+                )
+            )
+        except Exception:  # noqa: BLE001 - a hint never fails a read
+            _logger.warning(
+                "Possible duplicates of proposal %s unreadable", proposal.id, exc_info=True
+            )
+        return found
+
+    def _duplicates_of_creates(
+        self,
+        proposal: ChangeProposal,
+        operations: Sequence[ProposedOperation],
+        edits: Mapping[str, dict[str, Any]] | None = None,
+    ) -> dict[str, list[PossibleDuplicate]]:
+        """Of these operations, the individual creates' possible duplicates (see `possible_duplicates`)."""
+        if self._duplicates is None or proposal.dataset_id is None:
+            return {}
+        creates = {}
+        for operation in operations:
+            if operation.kind is not K.INDIVIDUAL or operation.op is not OperationType.CREATE:
+                continue
+            if operation.restore:
+                continue
+            fields = {**operation.fields, **(edits or {}).get(operation.id, {})}
+            title, class_ids = fields.get("title"), fields.get("class_ids")
+            if isinstance(title, str) and title.strip() and isinstance(class_ids, list):
+                offered = [a["entity_id"] for a in operation.alternatives if a.get("entity_id")]
+                creates[operation.id] = (title.strip(), class_ids, offered)
+        if not creates:
+            return {}
+        found = self._duplicates.find(proposal.dataset_id, creates)
+        # What landed it, when that was a proposal that still exists
+        proposal_ids = list({d.proposal_id for ds in found.values() for d in ds if d.proposal_id})
+        known = (
+            self._proposals.get_many(proposal_ids, with_operations=False) if proposal_ids else {}
+        )
+        return {
+            operation_id: [
+                (
+                    replace(d, proposal_title=known[d.proposal_id].title)
+                    if d.proposal_id in known
+                    else replace(d, proposal_id=None)
+                )
+                for d in flags
+            ]
+            for operation_id, flags in found.items()
+        }
+
+    def _duplicates_before_apply(
+        self,
+        proposal: ChangeProposal,
+        chosen: Sequence[ProposedOperation],
+        edits: Mapping[str, dict[str, Any]],
+        alternatives: Mapping[str, dict[str, Any]],
+    ) -> dict[str, list[PossibleDuplicate]]:
+        """
+        What the individual creates about to apply may duplicate, in one batch,
+        before any of them makes anything; a create whose reviewer chose an
+        existing individual is left out. Never raises: it only informs.
+        """
+        try:
+            return self._duplicates_of_creates(
+                proposal, [o for o in chosen if o.id not in alternatives], edits
+            )
+        except Exception:  # noqa: BLE001 - a hint never stops an apply
+            _logger.warning(
+                "Possible duplicates of proposal %s unreadable", proposal.id, exc_info=True
+            )
+            return {}
+
+    def merged_titles(self, proposal: ChangeProposal) -> dict[str, str]:
+        """
+        The title of each individual a merge of the proposal names, by id: the
+        individual's own while it exists, else the title in the snapshot its delete
+        change event kept under the proposal's run. Never raises: it only informs.
+        """
+        titles: dict[str, str] = {}
+        try:
+            for operation in proposal.operations:
+                if operation.op is not OperationType.MERGE:
+                    continue
+                for entity_id in operation.fields.get("merged_ids") or []:
+                    if entity_id in titles:
+                        continue
+                    individual = self._repo.get_individual(entity_id)
+                    if individual is not None:
+                        titles[entity_id] = individual.title
+                    elif self._changes is not None:
+                        found = self._changes.get_changes(
+                            entity_id=entity_id, batch_run_id=proposal.id, limit=None
+                        )
+                        for event in found.events:
+                            title = (event.previous_state or {}).get("title")
+                            if event.operation is ChangeOperation.DELETE and title:
+                                titles[entity_id] = title
+                                break
+        except Exception:  # noqa: BLE001 - a name never stops a read
+            _logger.warning("Merged titles of proposal %s unreadable", proposal.id, exc_info=True)
+        return titles
 
     def alternative_titles(self, proposal: ChangeProposal) -> dict[str, str]:
         """The current title of each individual the proposal's near matches name, by id."""
@@ -3670,20 +3840,14 @@ class ProposalService:
                     (e.relationship_id for e in edges), covered, needs_resolution=False
                 )
                 taxonomies = self._taxonomies_of(edges)
-                edges, follows = inspector.partition(edges)
                 resolved, replacement, swap = self._resolve_edges(
                     target_id, resolution, inspector, edges, run_id
                 )
-                if replacement is not None:
-                    # A move: the change record names its replacement, so follow it.
-                    self._yield_edges(inspector, follows, replacement, swap, run_id)
-                else:
-                    self._yield_type_delete(unused, inspector, follows, run_id)
                 self._ontology.delete_property_definition(target_id)
             # Committed: invalidate again, so no graph rebuilt mid-transaction stays cached.
             for taxonomy_id in sorted(taxonomies):
                 self._invalidate_graph(taxonomy_id)
-            # Nothing (but yielding data) used the type after all: it applied as proposed.
+            # Nothing used the type after all: it applied as proposed.
             if not resolved:
                 operation.type_change = unused
                 return target_id
@@ -3802,10 +3966,6 @@ class ProposalService:
                     needs_resolution=pair is PairMatch.DIFFERENT and resolution is None,
                 )
             taxonomies = self._taxonomies_of(edges)
-            follows: list[Any] = []
-            if pair is PairMatch.DIFFERENT:
-                # Only relationships of datasets that don't yield need a resolution.
-                edges, follows = inspector.partition(edges)
             if pair is PairMatch.DIFFERENT and edges and resolution is None:
                 raise _ApplyFailed(
                     APPLY_ERROR,
@@ -3816,10 +3976,6 @@ class ProposalService:
                 resolved, replacement, swap = self._resolve_edges(
                     target_id, resolution, inspector, edges, run_id
                 )
-            # Yielding relationships follow the type's change record: to the
-            # resolution's replacement when it moves them, else dropped (DR's
-            # record of a retarget deletes the old triple).
-            self._yield_edges(inspector, follows, replacement, swap, run_id)
             result = update()
             if pair is PairMatch.REVERSED and edges:
                 definitions = self._repo.list_attribute_definitions(
@@ -3854,123 +4010,6 @@ class ProposalService:
                 replacement=self._type_fields(replacement.id) if replacement else None,
             )
         return result
-
-    def _yield_type_delete(
-        self,
-        change: TypeChange,
-        inspector: InUseInspector,
-        follows: list[Any],
-        run_id: str,
-    ) -> None:
-        """Move or drop yielding relationships of a deleted type, per its change record."""
-        if not follows:
-            return
-        replacement = (
-            self._repo.get_property_definition(change.replacement["id"])
-            if change.replacement
-            else None
-        )
-        self._yield_edges(inspector, follows, replacement, change.swap, run_id)
-
-    def _yield_edges(
-        self,
-        inspector: InUseInspector,
-        follows: list[Any],
-        replacement: Any,
-        swap: bool,
-        run_id: str,
-    ) -> None:
-        """Move yielding relationships to the replacement where they fit; drop the rest."""
-        if follows:
-            plan = plan_type_delete(inspector, follows, replacement, swap)
-            apply_yield(self._ontology, plan, run_id)
-
-    def _yield_plan(
-        self,
-        operation: ProposedOperation,
-        refs: dict[str, ProposedOperation],
-        inspector: InUseInspector,
-    ) -> YieldPlan | None:
-        """
-        What an awaiting schema operation, as proposed, does to yielding datasets'
-        data (see domain.versioning.yielding); None when it touches none.
-        """
-        target_id = operation.target_id
-        if not target_id or operation.op not in (OperationType.DELETE, OperationType.UPDATE):
-            return None
-        yielding = inspector.yielding()
-        if not yielding:
-            return None
-        kind = operation.kind
-        if kind is K.PROPERTY and self._load(K.PROPERTY, target_id) is not None:
-            _, follows = inspector.partition(inspector.edges(target_id))
-            if not follows:
-                return None
-            if operation.op is OperationType.UPDATE:
-                return YieldPlan(drops=follows) if self._retargets(operation) else None
-            change = self._delete_change(self._type_fields(target_id), operation, refs)
-            if change.replacement:
-                replacement = self._repo.get_property_definition(change.replacement["id"])
-                return plan_type_delete(inspector, follows, replacement, change.swap)
-            replacement, swap = self._pending_replacement(operation, refs, target_id)
-            return plan_type_delete(inspector, follows, replacement, swap)
-        if operation.op is not OperationType.DELETE:
-            return None
-        if kind is K.CLASS:
-            return plan_class_delete(self._repo, inspector, yielding, target_id)
-        if kind is K.ATTRIBUTE:
-            attribute = self._repo.get_attribute_definition(target_id)
-            if attribute is not None:
-                return plan_attribute_delete(self._repo, inspector, yielding, attribute)
-        return None
-
-    def _pending_replacement(
-        self, operation: ProposedOperation, refs: dict[str, ProposedOperation], deleted_id: str
-    ) -> tuple[PropertyDefinition | None, bool]:
-        """
-        A delete's replacement that a create of the same proposal makes, as it
-        will be once created (it applies first), when it links the same pair of
-        classes or the reverse; else (None, False).
-        """
-        named = operation.proposed_replacement_id
-        create = refs.get(named[1:]) if named and _is_ref(named) else None
-        if create is None or create.status is OperationStatus.REJECTED:
-            return None, False
-        deleted = self._repo.get_property_definition(deleted_id)
-        names = {f.name for f in dataclass_fields(PropertyDefinition)}
-        values = {
-            name: decode_field(name, value)
-            for name, value in create.fields.items()
-            if name in names and name != "id"
-        }
-        try:
-            pending = PropertyDefinition(id=f"${create.ref}", **values)
-        except (TypeError, ValueError):
-            return None, False
-        pair = compare_pair(
-            (deleted.domain_class_id, deleted.range_class_id) if deleted else (None, None),
-            (pending.domain_class_id, pending.range_class_id),
-        )
-        if pair is PairMatch.DIFFERENT:
-            return None, False
-        return pending, pair is PairMatch.REVERSED
-
-    def dataset_impacts(self, proposal: ChangeProposal) -> dict[str, list[DatasetImpact]]:
-        """
-        For each awaiting schema operation that touches data of datasets that
-        yield to the schema: what it will do to that data, per dataset. Review
-        shows it as information only; it never blocks the operation.
-        """
-        inspector = InUseInspector(self._repo)
-        if not inspector.yielding():
-            return {}
-        refs = {o.ref: o for o in proposal.operations if o.ref}
-        impacts: dict[str, list[DatasetImpact]] = {}
-        for operation in proposal.pending:
-            plan = self._yield_plan(operation, refs, inspector)
-            if plan:
-                impacts[operation.id] = plan.impacts(self._repo)
-        return impacts
 
     def _type_fields(self, property_id: str) -> dict[str, Any]:
         """A type's id and TYPE_KEY_FIELDS, as snapshot JSON."""
@@ -4069,12 +4108,25 @@ class ProposalService:
         covered: Mapping[str, int] | None = None,
     ) -> None:
         run_id = proposal.id
+        if operation.kind is K.INDIVIDUAL and operation.op is OperationType.UPDATE:
+            # An update of an individual merged since it was proposed lands on its survivor
+            # (not stored: the operation keeps the target it was proposed with).
+            survivor_id = self._survivor(operation.target_id)
+            if survivor_id != operation.target_id:
+                operation.target_id = survivor_id
+                self._rebase_on(operation)
 
         def run() -> str:
             fields = {
                 name: self._resolved(value, refs) if name in ID_FIELDS else value
                 for name, value in operation.fields.items()
             }
+            if operation.kind is K.RELATIONSHIP and operation.op is OperationType.CREATE:
+                # An end merged since it was proposed is its survivor
+                fields = {
+                    name: self._survivor(value) if name in _ENDS else value
+                    for name, value in fields.items()
+                }
             self._resolve_mapping_ids(operation, fields, refs)
             if fields.get("distinguish_from"):
                 fields["distinguish_from"] = [
@@ -4091,16 +4143,6 @@ class ProposalService:
             if operation.text_edits:
                 self._rebase_text_edits(operation)
                 fields.update({name: operation.fields[name] for name in operation.text_edits})
-            if operation.kind in (K.PROPERTY, K.PREDICATE) and operation.op in (
-                OperationType.CREATE,
-                OperationType.UPDATE,
-            ):
-                rules = self._rules_for(operation, fields)
-                if rules is not None:
-                    try:
-                        fields = rules.check(operation, fields)
-                    except ValueError as exc:
-                        raise _ApplyFailed(RULE_REFUSED, str(exc)) from exc
             if operation.kind is K.PROPERTY and operation.op is OperationType.UPDATE:
                 return self._update_type(
                     operation,
@@ -4116,11 +4158,7 @@ class ProposalService:
                 assert operation.target_id is not None  # a property delete names its type
                 before = self._type_fields(operation.target_id)
                 change = self._delete_change(before, operation, refs)
-                with self._atomic():
-                    inspector = InUseInspector(self._repo)
-                    _, follows = inspector.partition(inspector.edges(operation.target_id))
-                    self._yield_type_delete(change, inspector, follows, run_id)
-                    result = self._dispatch(operation, fields, proposal, operation.op)
+                result = self._dispatch(operation, fields, proposal, operation.op)
                 operation.type_change = change
                 return result
             if operation.op is OperationType.DELETE and operation.kind is K.PREDICATE:
@@ -4128,11 +4166,7 @@ class ProposalService:
                     self._move_predicate_users(operation, refs)
                     return self._dispatch(operation, fields, proposal, operation.op)
             if operation.op is OperationType.DELETE and operation.kind in (K.CLASS, K.ATTRIBUTE):
-                with self._atomic():
-                    plan = self._yield_plan(operation, refs, InUseInspector(self._repo))
-                    if plan:
-                        apply_yield(self._ontology, plan, run_id)
-                    return self._dispatch(operation, fields, proposal, operation.op)
+                return self._dispatch(operation, fields, proposal, operation.op)
             try:
                 # The graph may have moved on since review: check the dataset again.
                 self._check_dataset(operation, proposal.dataset_id)
@@ -4217,9 +4251,7 @@ class ProposalService:
     ) -> None:
         """
         Before a predicate delete, move the relationship types still using it to
-        its replacement. Each move is a predicate change of that type, so a
-        client's rules for it apply (DR refuses one: its relationship ids embed
-        the predicate, so delete or rename those types first).
+        its replacement.
         """
         target: str = operation.target_id  # type: ignore[assignment]
         replacement = None
@@ -4242,23 +4274,6 @@ class ProposalService:
                 " name a replacement",
             )
         for prop in users:
-            fields = {"canonical_predicate": replacement.identifier}
-            move = ProposedOperation(
-                seq=operation.seq,
-                op=OperationType.UPDATE,
-                kind=K.PROPERTY,
-                target_id=prop.id,
-                fields=fields,
-            )
-            rules = self._rules_for(move, fields)
-            if rules is not None:
-                try:
-                    rules.check(move, fields)
-                except ValueError as exc:
-                    raise _ApplyFailed(
-                        RULE_REFUSED,
-                        f"relationship type {prop.identifier} still uses the predicate: {exc}",
-                    ) from exc
             self._ontology.update_property_definition(
                 prop.id, canonical_predicate=replacement.identifier, update_canonical_predicate=True
             )
@@ -4309,6 +4324,45 @@ class ProposalService:
             seq = f" (seq {source.seq})" if source is not None else ""
             raise _ApplyFailed(UNRESOLVED_REF, f"{value}{seq} is {state}, not applied")
         return source.result_entity_id
+
+    def _rebase_on(self, operation: ProposedOperation) -> None:
+        """
+        Read an update's base again from its (new) target: the values it touches
+        as they are now, so a redirect to a survivor is not stale for being a
+        different individual than the one the base was read from.
+        """
+        target = self._load(operation.kind, operation.target_id)
+        if target is None:
+            return
+        snapshot = entity_snapshot(target)
+        operation.base = {name: snapshot.get(name) for name in operation.fields}
+        if DATA_FIELD in operation.fields:
+            current = _data_values(snapshot.get(DATA_FIELD))
+            operation.base[DATA_FIELD] = {
+                key: current.get(key) for key in operation.fields[DATA_FIELD]
+            }
+
+    def _survivor(self, entity_id: Any) -> Any:
+        """
+        The individual an individual merged away (by a merge that still stands)
+        became, as the merge recorded it (its fields' merged_ids and its
+        result_entity_id); the id itself when it is still there, or isn't
+        known to be merged, or its survivor is gone.
+        """
+        if (
+            not isinstance(entity_id, str)
+            or _is_ref(entity_id)
+            or self._repo.get_individual(entity_id) is not None
+            or self._repo.get_class(entity_id) is not None
+        ):
+            return entity_id
+        survivors = self._proposals.merge_survivors()
+        found = entity_id
+        for _ in range(len(survivors)):  # a survivor may itself have been merged since
+            if found not in survivors:
+                break
+            found = survivors[found]
+        return found if found != entity_id and self._repo.get_individual(found) else entity_id
 
     def _resolve_mapping_ids(
         self,
@@ -4490,6 +4544,7 @@ class ProposalService:
         self._proposals.save_operations(proposal.id, chosen, decisions)
         proposal.settle_status()
         self._proposals.set_status(proposal.id, proposal.status)
+        self._reversal_decided(proposal, decided_by or DECIDED_BY_USER)
         return self._get(proposal_id)
 
     # ---------------------------------------------------- copies across proposals
@@ -4782,6 +4837,8 @@ class ProposalService:
                     self._sources.delete_for_operations(proposal.id, [o.seq for o in changed])
                 if proposal.status is ProposalStatus.DONE:
                     self._proposals.set_status(proposal.id, ProposalStatus.OPEN)
+                    # A reversal decided again no longer stands (#2078)
+                    self._unmark_reversed_by(proposal.id)
 
             if undo:
                 self._revert.revert_with_summary(proposal.id, on_reverted=close, entity_ids=undo)
@@ -4792,18 +4849,24 @@ class ProposalService:
 
     def propose_reversal(self, proposal_id: str) -> ChangeProposal:
         """
-        Propose the reversal of a landed proposal (#1667): a new proposal, built
-        from the run's change events, that does the opposite (see
-        `domain.versioning.reversal`). A person decides it like any other, one
-        operation at a time or all at once; the approval policy never applies it.
-        It is linked to the original (a `reverses` link), and once it lands the
-        original is marked reversed (`mark_landed`).
+        Revert a decided proposal by proposing its reversal (#1667, #2078): a
+        new proposal, built from the run's change events against the state as it
+        is now, that does the opposite (see `domain.versioning.reversal`). This
+        is the only way to revert a proposal: later proposals build on what it
+        applied, so it is never undone in place or reopened. A person decides
+        the reversal like any other, one operation at a time or all at once;
+        the approval policy never applies it. It is linked to the original (a
+        `reverses` link). The original becomes reversed once the reversal takes
+        effect: when it is decided with a change applied, or, for an original
+        its client landed in its source, when the reversal lands too
+        (`mark_landed`).
 
         Raises:
             ChangeProposalNotFoundError: If the proposal does not exist
-            ChangeProposalStateError: If it has not landed (revert it in place),
-                is already reversed, has an open reversal, has events a proposal
-                can't undo, or has nothing left to undo
+            ChangeProposalStateError: If it is still open (decide its pending
+                operations first), is already reversed, reverted or withdrawn,
+                is itself a reversal, has an open reversal, has events a
+                proposal can't undo, or has nothing left to undo
         """
         with self._lock(proposal_id):
             original = self._get(proposal_id)
@@ -4814,10 +4877,10 @@ class ProposalService:
                     f"Change proposal {proposal_id} is {original.status.value}: what it applied"
                     " is already undone"
                 )
-            if original.landed is None or original.status is not ProposalStatus.DONE:
+            if original.status is not ProposalStatus.DONE:
                 raise ChangeProposalStateError(
-                    f"Change proposal {proposal_id} has not landed in its source; revert it in"
-                    " place instead"
+                    f"Change proposal {proposal_id} is still open; decide its pending"
+                    " operations before reverting it"
                 )
             links = self._proposals.links_of(proposal_id)
             if any(
@@ -4888,86 +4951,6 @@ class ProposalService:
                 )
             return self._get(stored.id)
 
-    def preview_revert(self, proposal_id: str) -> list[OverwrittenEdit]:
-        """
-        The edits made since the proposal applied that an in-place revert would overwrite.
-
-        Raises:
-            ChangeProposalNotFoundError: If the proposal does not exist
-        """
-        self._get(proposal_id)
-        return self._revert.preview(proposal_id)
-
-    def revert(self, proposal_id: str, reverted_by: str = DECIDED_BY_USER) -> RevertResult:
-        """
-        Undo everything applied from the proposal and mark it reverted.
-
-        Operations still undecided (pending or failed) are rejected ("proposal
-        reverted"), since a reverted proposal takes no more decisions; nobody
-        judged them, so they record no decision. Applied and rejected operations
-        keep their recorded outcomes; the applied ones' decisions are marked
-        superseded by reverted_by (a rejection still stands). The source
-        passages its operations recorded (provenance) are removed. A create
-        applied as a near match created nothing, so nothing of it is undone;
-        relationships pointed at that individual are undone with their own
-        operations.
-
-        Another proposal's copies closed as duplicates of what this one landed
-        (`decide_copies`) are reopened: pending again, their decisions
-        superseded, under every involved proposal's lock (taken in id order).
-
-        A proposal its client has landed on a mirrored taxonomy can't be
-        reverted here: the source already holds it, so the client proposes the
-        reversal instead. Unlanded, it can (that is how it is abandoned).
-
-        Raises:
-            ChangeProposalNotFoundError: If the proposal does not exist
-            ChangeProposalStateError: If it is landed on a mirrored taxonomy
-            RevertConflictError, RevertRefusedError: From RevertService when the
-                run can't be undone; nothing is changed and the status is left as it was
-        """
-        copies = self._duplicates_of(self._get(proposal_id))
-        with ExitStack() as stack:
-            for locked in sorted({proposal_id, *copies}):
-                stack.enter_context(self._lock(locked))
-            proposal = self._get(proposal_id)
-            if proposal.status is ProposalStatus.WITHDRAWN:
-                raise ChangeProposalStateError(
-                    f"Change proposal {proposal_id} is withdrawn; what it applied is"
-                    " already rolled back"
-                )
-            if proposal.status is ProposalStatus.REVERSED:
-                raise ChangeProposalStateError(
-                    f"Change proposal {proposal_id} is reversed: its reversal undid it"
-                )
-            if proposal.landed is not None and self._mirrored(proposal.taxonomy_id):
-                raise ChangeProposalStateError(
-                    f"Change proposal {proposal_id} has landed in the taxonomy's source;"
-                    " propose the reversal from the source instead of reverting it here"
-                )
-            # Only those locked: a copy closed since the first read waits for its own revert.
-            copies = {
-                pid: ids for pid, ids in self._duplicates_of(proposal).items() if pid in copies
-            }
-
-            def close_proposal(_result: RevertResult) -> None:
-                # Inside the revert's transaction: the status commits with the revert.
-                undecided = proposal.pending
-                for operation in undecided:
-                    operation.status = OperationStatus.REJECTED
-                    operation.reason = REVERTED_REASON
-                if undecided:
-                    self._proposals.save_operations(proposal.id, undecided)
-                self._proposals.supersede_decisions(
-                    proposal.id, datetime.now(timezone.utc), reverted_by
-                )
-                if self._sources is not None:
-                    self._sources.delete_for_proposal(proposal.id)
-                self._proposals.set_status(proposal.id, ProposalStatus.REVERTED)
-                self._reopen_duplicates(copies, reverted_by)
-
-            return self._revert.revert_with_summary(proposal.id, on_reverted=close_proposal)
-
     # ---------------------------------------------------- amend and withdraw
 
     def amend(
@@ -4977,11 +4960,14 @@ class ProposalService:
         add: Sequence[OperationDraft] = (),
         remove: Sequence[int] = (),
         dry_run: bool = False,
+        title: str | None = None,
+        rationale: str | None = None,
     ) -> ChangeProposal:
         """
         Change an open proposal in place, as its proposer (#1624): replace
         pending (or failed) operations by seq, add operations, remove pending
-        ones. Each replacement and addition is validated and scoped as propose
+        ones, and restate its title and rationale (#2077), so a rebase leaves
+        no stale instruction behind. Each replacement and addition is validated and scoped as propose
         does, against the operations the proposal keeps. A replaced operation
         keeps its id, goes back to pending, and records what it replaced in
         amendments (with amended_at); an added one carries amended_at too; a
@@ -4994,6 +4980,9 @@ class ProposalService:
             add: Operations with seqs the proposal doesn't have
             remove: Seqs of pending operations to withdraw
             dry_run: Validate only; the amended proposal is returned unstored
+            title: Its new title (None: kept); never blank
+            rationale: Its new rationale as a whole (None: kept; blank: cleared).
+                Neither is a change to review: no operation goes back to pending
 
         Raises:
             ChangeProposalNotFoundError: If the proposal does not exist
@@ -5007,13 +4996,17 @@ class ProposalService:
                     f"Change proposal {proposal_id} is {proposal.status.value}; only an open"
                     " proposal can be amended"
                 )
-            amended, changed = self._amended(proposal, replace, add, remove, dry_run)
+            amended, changed = self._amended(
+                proposal, replace, add, remove, dry_run, title, rationale
+            )
             if dry_run:
                 return amended
             replaced = [o for o in amended.operations if o.id in changed and o.amendments]
             removed = [o for o in amended.operations if o.seq in set(remove)]
             added = [o for o in amended.operations if o.id in changed and not o.amendments]
             with self._atomic():
+                if (amended.title, amended.rationale) != (proposal.title, proposal.rationale):
+                    self._proposals.set_summary(proposal.id, amended.title, amended.rationale)
                 if replaced or removed:
                     self._proposals.amend_operations(proposal.id, [*replaced, *removed])
                 if amended.dataset_id != proposal.dataset_id:
@@ -5034,15 +5027,21 @@ class ProposalService:
         add: Sequence[OperationDraft],
         remove: Sequence[int],
         dry_run: bool = False,
+        title: str | None = None,
+        rationale: str | None = None,
     ) -> tuple[ChangeProposal, set[str]]:
         """The proposal as the amendment leaves it, and the ids of the operations it changed."""
         errors: list[OperationError] = []
-        if not (replace or add or remove):
+        if not (replace or add or remove or title is not None or rationale is not None):
             errors.append(
                 OperationError(
-                    None, "invalid", "An amendment needs at least one of replace, add or remove"
+                    None,
+                    "invalid",
+                    "An amendment needs at least one of title, rationale, replace, add or remove",
                 )
             )
+        if title is not None and not title.strip():
+            errors.append(OperationError(None, "invalid", "A proposal's title can't be blank"))
         by_seq = {o.seq: o for o in proposal.operations}
         replaced = {d.seq: d for d in replace}
         added = {d.seq: d for d in add}
@@ -5127,6 +5126,7 @@ class ProposalService:
                 operation = self._validated(draft, refs, created)
                 self._check_dataset(operation, dataset_id)
                 self._check_alternatives(operation, taxonomy_id, dataset_id)
+                self._check_resolves_claims(operation, taxonomy_id)
                 self._check_predicate(operation, taxonomy_id, planned)
                 self._check_predicate_op(operation, taxonomy_id, planned, deleted)
                 self._check_mapping_op(operation, taxonomy_id, refs, mapping_plan)
@@ -5203,7 +5203,13 @@ class ProposalService:
         for seq in added:
             changed[seq].amended_at = now
             operations.append(changed[seq])
-        amended = replace_fields(proposal, operations=operations, dataset_id=dataset_id)
+        amended = replace_fields(
+            proposal,
+            operations=operations,
+            dataset_id=dataset_id,
+            title=proposal.title if title is None else title.strip(),
+            rationale=(proposal.rationale if rationale is None else (rationale.strip() or None)),
+        )
         amended.settle_status()
         return amended, {o.id for o in changed.values()}
 
@@ -5216,7 +5222,7 @@ class ProposalService:
     ) -> ChangeProposal:
         """
         Withdraw an open proposal, as its proposer (#1624): undo it whole. What
-        it applied is rolled back as `revert` does (its decisions superseded),
+        it applied is rolled back in one transaction (its decisions superseded),
         its undecided operations are withdrawn (not a decision), and it ends
         withdrawn, never half-applied. With superseded_by, the proposal that
         replaces it is linked to it (supersedes).
@@ -5277,6 +5283,42 @@ class ProposalService:
                     )
 
             self._revert.revert_with_summary(proposal.id, on_reverted=close_proposal)
+        return self._get(proposal_id)
+
+    def close_superseded(
+        self, proposal_id: str, superseded_by: str | None = None
+    ) -> ChangeProposal:
+        """
+        End a proposal whose every operation was rejected as superseded
+        (a newer import of the same bundle) as withdrawn, not done: it reads as
+        superseded. With superseded_by, the proposal that replaces it is linked
+        to it (supersedes). Nothing was applied, so there is nothing to roll back.
+
+        Raises:
+            ChangeProposalNotFoundError: If the proposal does not exist
+            ChangeProposalStateError: If it is not done, has an operation that is
+                not rejected, or names itself
+        """
+        if superseded_by == proposal_id:
+            raise ChangeProposalStateError("A proposal can't supersede itself")
+        with self._lock(proposal_id):
+            proposal = self._get(proposal_id)
+            if proposal.status is not ProposalStatus.DONE or any(
+                o.status is not OperationStatus.REJECTED for o in proposal.operations
+            ):
+                raise ChangeProposalStateError(
+                    f"Change proposal {proposal_id} is not one whose operations were all rejected"
+                )
+            self._proposals.set_status(proposal_id, ProposalStatus.WITHDRAWN)
+            if superseded_by is not None:
+                self._proposals.add_link(
+                    ProposalLink(
+                        superseded_by,
+                        ProposalLinkKind.SUPERSEDES,
+                        proposal_id,
+                        datetime.now(timezone.utc),
+                    )
+                )
         return self._get(proposal_id)
 
     def links_of(self, proposal_id: str) -> list[ProposalLink]:
@@ -5381,20 +5423,48 @@ class ProposalService:
             self._proposals.set_landed(
                 proposal_id, Landing(revision=revision, landed_at=datetime.now(timezone.utc))
             )
-            self._mark_reversed_by(proposal_id)
+            self._reversal_landed(proposal_id)
             return self._get(proposal_id)
 
-    def _mark_reversed_by(self, reversal_id: str) -> None:
+    def _reversal_landed(self, reversal_id: str) -> None:
         """
-        The reversal just landed: the proposal it reverses becomes reversed,
-        whether the reversal applied all of its changes or only some (#1667).
+        A reversal landed in its source: an original its client landed there
+        too is reversed now (#1667), whether the reversal applied all of its
+        changes or only some.
+        """
+        self._reverse_originals(reversal_id, landed=True, by=DECIDED_BY_USER)
+
+    def _reversal_decided(self, proposal: ChangeProposal, by: str) -> None:
+        """
+        A reversal just decided with a change applied undoes an original that
+        never landed in a source (#2078): nothing else will bring its changes
+        back. An original its client landed waits for the reversal to land.
+        """
+        if proposal.status is ProposalStatus.DONE and any(
+            o.status is OperationStatus.APPLIED for o in proposal.operations
+        ):
+            self._reverse_originals(proposal.id, landed=False, by=by)
+
+    def _reverse_originals(self, reversal_id: str, landed: bool, by: str) -> None:
+        """
+        Mark reversed each done proposal the reversal reverses that has (or,
+        with landed False, hasn't) landed. What it applied no longer stands, as
+        when it was withdrawn: its applied decisions are superseded in gold and
+        the passages it recorded as provenance are dropped.
         """
         for link in self._proposals.links_of(reversal_id):
             if link.kind is not ProposalLinkKind.REVERSES or link.source_proposal_id != reversal_id:
                 continue
             original = self._proposals.get(link.target_proposal_id)
-            if original is not None and original.status is ProposalStatus.DONE:
+            if original is None or original.status is not ProposalStatus.DONE:
+                continue
+            if (original.landed is not None) is not landed:
+                continue
+            with self._atomic():
                 self._proposals.set_status(original.id, ProposalStatus.REVERSED)
+                self._proposals.supersede_decisions(original.id, datetime.now(timezone.utc), by)
+                if self._sources is not None:
+                    self._sources.delete_for_proposal(original.id)
 
     def clear_landing(self, proposal_id: str) -> ChangeProposal:
         """
@@ -5413,8 +5483,9 @@ class ProposalService:
 
     def _unmark_reversed_by(self, reversal_id: str) -> None:
         """
-        A reversal's landing was cleared: the proposal it reversed is done
-        again, as it was before the reversal landed (#1667).
+        A reversal no longer stands (its landing cleared, #1667, or a change of
+        it reopened, #2078): the proposal it reversed is done again. Its
+        superseded decisions and dropped provenance stay as they are.
         """
         for link in self._proposals.links_of(reversal_id):
             if link.kind is not ProposalLinkKind.REVERSES or link.source_proposal_id != reversal_id:
@@ -5455,8 +5526,31 @@ class ProposalService:
             raise EntityNotFoundError("Taxonomy", filters.taxonomy_id)
 
     def get(self, proposal_id: str) -> ChangeProposal:
-        """The proposal, or ChangeProposalNotFoundError."""
-        return self._get(proposal_id)
+        """
+        The proposal, by its id or by the start of it (4 or more characters, as the
+        UI shows it), or ChangeProposalNotFoundError. A start several proposals share
+        is not found either: the error says to pass the full id.
+        """
+        proposal = self._proposals.get(proposal_id)
+        if proposal is not None:
+            return proposal
+        prefix = id_prefix_of(proposal_id)
+        if prefix is None:
+            raise ChangeProposalNotFoundError(proposal_id, _FULL_ID_HINT)
+        found = [
+            p
+            for p in self._proposals.list_proposals(
+                ProposalFilter(query=prefix), limit=MAX_PREFIX_CANDIDATES, with_operations=False
+            )
+            if p.id.lower().startswith(prefix)
+        ]
+        if len(found) == 1:
+            return self._get(found[0].id)
+        if found:
+            raise ChangeProposalNotFoundError(
+                proposal_id, f"{len(found)} proposals start with it; {_FULL_ID_HINT}"
+            )
+        raise ChangeProposalNotFoundError(proposal_id, _FULL_ID_HINT)
 
     def _lock(self, proposal_id: str) -> threading.Lock:
         """
@@ -6537,6 +6631,11 @@ class ProposalService:
         if kind in _LITMUS_KINDS:
             return self._dispatch_litmus(kind, op, target, values, proposal)
 
+        if op is OperationType.MERGE:
+            assert target is not None  # a merge names its survivor
+            svc.merge_individuals(target, list(values["merged_ids"]))
+            return target
+
         if op is OperationType.DELETE:
             delete = {
                 K.TAXONOMY: svc.delete_taxonomy,
@@ -6566,6 +6665,8 @@ class ProposalService:
         if op is OperationType.MOVE:
             if kind is K.SCHEME:
                 return svc.update_concept_scheme(target, taxonomy_id=values["taxonomy_id"]).id
+            if kind is K.RELATIONSHIP:
+                return self._move_relationship(target, values)
             return self._move_class(target, values)
 
         return self._update(kind, target, values)
@@ -6708,7 +6809,9 @@ class ProposalService:
     def _update_individual(self, target: str, v: dict[str, Any]) -> str:
         svc = self._ontology
         text: dict[str, Any] = {
-            name: v[name] for name in ("title", "external_references") if name in v
+            name: v[name]
+            for name in ("title", "external_references", "alternative_labels")
+            if name in v
         }
         if "description" in v:
             text["description"] = v["description"] if v["description"] is not None else ""
@@ -6732,6 +6835,39 @@ class ProposalService:
             if svc.get_individual(target).class_ids != wanted:
                 svc.reorder_individual_classes(target, wanted)
         return target
+
+    def _move_relationship(self, target: str, v: dict[str, Any]) -> str:
+        """
+        Move a relationship's ends, as creating it would check them: both
+        exist, differ, fit its type and make no triple already there.
+        """
+        relationship = self._repo.get_relationship(target)
+        if relationship is None:
+            raise EntityNotFoundError("Relationship", target)
+        source = v.get("source_id") or relationship.source_id
+        end = v.get("target_id") or relationship.target_id
+        if source == end:
+            raise ValueError("A relationship cannot have the same source and target")
+        prop = self._repo.get_property_definition(relationship.property_definition_id)
+        if prop is None:
+            raise EntityNotFoundError("PropertyDefinition", relationship.property_definition_id)
+        fit = RelationshipFit(self._repo)
+        source_classes, target_classes = fit.end_class_ids(source), fit.end_class_ids(end)
+        if source_classes is None or target_classes is None:
+            raise EntityNotFoundError("Entity", source if source_classes is None else end)
+        misfit = fit.misfit(prop, source_classes, target_classes)
+        if misfit is not None:
+            raise DomainRangeMismatchError(prop.identifier, misfit)
+        if any(
+            r.id != target
+            for r in self._repo.list_relationships(
+                source_id=source, target_id=end, property_id=prop.id, limit=None
+            )
+        ):
+            raise ValueError(
+                f"A {prop.identifier} relationship from {source} to {end} is already there"
+            )
+        return self._ontology.repoint_relationship(target, source_id=source, target_id=end).id
 
     def _move_class(self, target: str, v: dict[str, Any]) -> str:
         """Scheme first (move_class needs the parent in the class's current scheme), then parent."""

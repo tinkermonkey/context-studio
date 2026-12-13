@@ -163,7 +163,7 @@ def test_both_copies_record_the_comparison_and_the_duplicate_its_individual(part
         assert row.comparison["verdict"] == "class_changed"
 
 
-def test_reverting_the_landed_copy_conflicts_with_the_others_relationship(parts, house):
+def test_withdrawing_the_landed_copy_conflicts_with_the_others_relationship(parts, house):
     """A's individual is used by B's relationship (its $ref followed the duplicate)."""
     _, service, comparisons, _ = parts
     a = extraction(service, house, house["room"], "single_call")
@@ -179,12 +179,12 @@ def test_reverting_the_landed_copy_conflicts_with_the_others_relationship(parts,
     assert relationship.status is OperationStatus.APPLIED
 
     with pytest.raises(RevertConflictError):
-        service.revert(a.id)
+        service.withdraw(a.id)
 
     assert service.get(a.id).operations[0].status is OperationStatus.APPLIED
 
 
-def test_reverting_the_landed_copy_reopens_the_other_and_its_relationship_resolves_again(
+def test_withdrawing_the_landed_copy_reopens_the_other_and_its_relationship_resolves_again(
     parts, house
 ):
     ontology, service, comparisons, _ = parts
@@ -199,7 +199,7 @@ def test_reverting_the_landed_copy_reopens_the_other_and_its_relationship_resolv
     )
     landed = service.get(a.id).operations[0].result_entity_id
 
-    service.revert(a.id)
+    service.withdraw(a.id)
 
     reopened = service.get(b.id).operations[0]
     assert reopened.status is OperationStatus.PENDING and reopened.result_entity_id is None

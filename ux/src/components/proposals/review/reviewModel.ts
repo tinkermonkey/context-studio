@@ -7,7 +7,6 @@
 import type { ChangeProposal, ProposedOperation, RejectionReason } from "@/api/services/proposals";
 import type { components } from "@/api/types";
 import type { KeyedSpan } from "./sourceSpans";
-import { DR_SOURCE } from "../decisionModel";
 import { isAwaiting, type ChipVariant } from "../proposalModel";
 import { relationshipEnds, sourcePassagesOf, type RelationshipEnd } from "../sourceModel";
 import { offsetMap } from "./textOffsets";
@@ -86,6 +85,13 @@ export function classChanged(operation: ProposedOperation): boolean {
   return applied.length !== proposed.length || applied.some((id, i) => id !== proposed[i]);
 }
 
+/** Applied with another title than proposed (#2069). */
+export function titleChanged(operation: ProposedOperation): boolean {
+  if (operation.status !== "applied") return false;
+  const applied = operation.applied_fields?.title;
+  return typeof applied === "string" && applied !== operation.fields?.title;
+}
+
 /** A relationship create's type and ends, as an edit can change them. */
 export const RELATIONSHIP_FIELDS = ["property_definition_id", "source_id", "target_id"] as const;
 
@@ -116,7 +122,7 @@ export function verdictOf(operation: ProposedOperation): Verdict {
   if (operation.status === "rejected") return "rejected";
   if (operation.added_by_reviewer) return "added";
   if (isRelationship(operation)) return relationshipEdited(operation) ? "changed" : "correct";
-  return classChanged(operation) ? "changed" : "correct";
+  return classChanged(operation) || titleChanged(operation) ? "changed" : "correct";
 }
 
 /** A verdict's label for this operation: a relationship is "edited" or "not a relationship". */
@@ -223,11 +229,11 @@ export function nextAwaiting(
 // ==================== Classes ====================
 
 /**
- * A class as the reviewer reads it: its DR reference ("product.feature") when
- * it mirrors a DR spec class, else its title, else its identifier.
+ * A class as the reviewer reads it: its external reference ("product.feature"
+ * when it mirrors a class of another model), else its title, else its identifier.
  */
 export function classLabel(cls: ClassResponse): string {
-  const reference = cls.external_references?.find((r) => r.source === DR_SOURCE)?.identifier;
+  const reference = cls.external_references?.[0]?.identifier;
   return reference || cls.title || cls.identifier;
 }
 

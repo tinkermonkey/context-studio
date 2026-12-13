@@ -533,7 +533,7 @@ data-store.collection.claims:
   type: collection
   layer_id: data-store
   name: claims
-  description: A taxonomy's claims, with triage answers and verdicts (local.db).
+  description: "A taxonomy's claims, with triage answers and the latest verdict (local.db). #2028: note_id references claim_notes in place of the note text copy; superseded_by and superseded_at mark a claim a re-split dropped; earlier verdicts are in claim_verdicts. #2022: resolved_by_operation_id."
   attributes:
     collectionType: TABLE
   source_reference:
@@ -868,4 +868,38 @@ data-store.collection.litmus-drafting-runs:
   metadata:
     created_at: 2026-12-05T01:11:35.083Z
     updated_at: 2026-12-05T01:11:35.083Z
+    version: 1
+data-store.collection.claim-notes:
+  id: acf74101-7445-428e-a3aa-45c6a8452db1
+  path: data-store.collection.claim-notes
+  spec_node_id: data-store.collection
+  type: collection
+  layer_id: data-store
+  name: claim_notes
+  description: 'claim_notes: one row per note a claim comes from, so a note''s text is stored once and not per claim. Columns: id, taxonomy_id, ref (unique per taxonomy), source (maintainer, reviewer or agent), agent (#2024, nullable: who wrote an agent''s note, "<advocate name> v<persona version>" or a client''s name; added by migration 9a823d633fc7, null on every earlier note), text, created_at, updated_at. claims.note_id points at it (ON DELETE CASCADE). The proposal, decider and advocate version of an op:, decision: or opinion: note stay derived from its ref.'
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/persistence/sqlite/models.py
+        symbol: ClaimNoteRecord
+  metadata:
+    created_at: 2026-12-05T13:11:08.311Z
+    updated_at: 2026-12-05T13:11:08.311Z
+    version: 1
+data-store.collection.claim-verdicts:
+  id: 81bf6eb5-31fc-4a2a-ab04-8e6ecebe0d8e
+  path: data-store.collection.claim-verdicts
+  spec_node_id: data-store.collection
+  type: collection
+  layer_id: data-store
+  name: claim_verdicts
+  description: "#2028: every verdict given on a claim, oldest first (local.db): claim_id, validity (null for a clear), category, severity, fix_scope, rationale, adjudicated_by, adjudicated_at; rows go with their claim. The claims row keeps the latest verdict for filtering."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/persistence/sqlite/models.py
+        symbol: ClaimVerdictRecord
+  metadata:
+    created_at: 2026-12-05T13:11:08.311Z
+    updated_at: 2026-12-05T13:11:08.311Z
     version: 1

@@ -33,7 +33,7 @@ describe("ProposalDetailPage", () => {
     expect(
       await screen.findByRole("heading", { name: "DR reflection plan: application layer" }),
     ).toBeInTheDocument();
-    expect(await screen.findByText("PROPOSAL · dr_spec · pipeline")).toBeInTheDocument();
+    expect(await screen.findByText(/^PROPOSAL · \S+ · pipeline$/)).toBeInTheDocument();
     expect(screen.getByTestId("proposal-status")).toHaveClass("chip--amber");
     expect(screen.getByTestId("proposal-status")).toHaveTextContent("open");
     expect(screen.getByTestId("proposal-tally")).toHaveTextContent("3 of 4 need a decision");
@@ -51,6 +51,36 @@ describe("ProposalDetailPage", () => {
         { label: "DR reflection plan: application layer" },
       ],
     });
+  });
+
+  it("renders the rationale as markdown under the header (#2064)", async () => {
+    server.use(
+      http.get("*/api/proposals/proposal-1", () =>
+        HttpResponse.json({
+          ...openProposal,
+          rationale:
+            "Adds `artifact-host`.\n\n- **registries** and release hosts\n- [docs](https://example.com)",
+        }),
+      ),
+    );
+    renderPage();
+
+    const rationale = await screen.findByTestId("proposal-rationale");
+    expect(rationale).toHaveClass("intent-markdown", "proposal-rationale");
+    expect(rationale).toHaveAttribute("role", "region");
+    expect(rationale).toHaveAccessibleName("Rationale");
+    expect(within(rationale).getByText("artifact-host").tagName).toBe("CODE");
+    expect(within(rationale).getByText("registries").tagName).toBe("STRONG");
+    expect(within(rationale).getAllByRole("listitem")).toHaveLength(2);
+    expect(within(rationale).getByRole("link", { name: "docs" })).toHaveAttribute(
+      "target",
+      "_blank",
+    );
+    expect(rationale).not.toHaveTextContent("`");
+    // The subtitle keeps only who proposed it and when.
+    expect(
+      screen.getByText(/^Proposed .* by catalog_source proposal-export\.ts\.$/),
+    ).toBeInTheDocument();
   });
 
   it("says which implementation and version produced it beside the status", async () => {
@@ -217,7 +247,7 @@ describe("ProposalDetailPage", () => {
                     ...o.fields,
                     external_references: [
                       {
-                        source: "documentation_robotics",
+                        source: "catalog_source",
                         identifier:
                           "business.businessservice.uses.application.applicationcomponent",
                         metadata: {

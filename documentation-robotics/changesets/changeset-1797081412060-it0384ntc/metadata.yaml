@@ -1,0 +1,10 @@
+id: changeset-1797081412060-it0384ntc
+name: Remove DR reflection plans and decisions (#1912)
+description: Delete the DR reflection-plan importer, the DR decisions exporter, GET /proposals/{id}/decisions, their scripts and the DR branches of the chat interchange tools; the proposal document replaces them. The UI's decisions export went with the generic review (#2117).
+created: 2026-12-12T13:16:52.081Z
+modified: 2026-12-12T13:38:14.505Z
+status: committed
+baseSnapshot: v2:sha256:93eca54c29c7961e9b8a7d21e1cb7b0d1b5f95d366c132b6964552f31f181927
+origin:
+  kind: plan
+purpose: plan

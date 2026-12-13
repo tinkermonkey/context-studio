@@ -79,9 +79,9 @@ python scripts/run_migrations.py all upgrade head
 
 `python app.py` checks both databases against head and refuses to start when one is behind, naming the command above; it never migrates a developer's database. The desktop entry (`desktop_entry.py`) upgrades its databases, after a backup, before the server starts. A request that hits a missing table or column answers with a 500 that says the schema is behind and how to upgrade it (`adapters/web/database_errors.py`).
 
-`tests/integration/test_migrations_match_models.py` migrates empty databases to head and fails when autogenerate would find a difference, so a model change without its migration fails CI.
+`tests/integration/test_migrations_match_models.py` migrates empty databases to head and fails when autogenerate would find a difference, so a model change without its migration fails CI. It also checks, by name, that every expression index in the models (an `Index` on `text(...)`, such as `json_extract(...)`) exists at head, because autogenerate can't see those.
 
-**Never write migration SQL by hand.** Always use autogenerate. The `--version-path` flag is required when using multiple `version_locations` to specify which directory receives the generated migration script.
+**Start every migration from autogenerate; don't hand-write what it can generate.** Hand-write only what autogenerate can't see or express, inside the generated script: an expression index (declare it in the model too, and give `op.create_index` `if_not_exists=True` and the downgrade's `op.drop_index` `if_exists=True`), and data changes such as a backfill. Leave a one-line comment in the migration saying why it is hand-written. Autogenerate is configured for SQLite (`render_as_batch` in `env.py`, `migration_options.py`, constraint names in `naming.py`): it renders every alter in `batch_alter_table` (SQLite copies the table, so constraints and NOT NULL change), the models' unique and foreign key constraints get conventional names (give a new `UniqueConstraint`/`ForeignKey` no name of your own unless you need one) so a later migration can drop them by name, and `UtcDateTime` is rendered as `sa.DateTime(timezone=True)` so a migration imports no app code. Autogenerate can't see what the table holds, so by hand: a new `nullable=False` column on a table that has rows is added nullable, backfilled, then altered to NOT NULL in a second batch step (or given a `server_default`); and any data move is yours to write. Check the generated script against the models by running `tests/integration/test_migrations_match_models.py`. The `--version-path` flag is required when using multiple `version_locations` to specify which directory receives the generated migration script.
 
 ## Code Structure
 
@@ -101,6 +101,8 @@ python scripts/run_migrations.py all upgrade head
 │   ├── persistence/sqlite/         # SQLAlchemy models, repository implementations, Alembic
 │   │   ├── alembic.ini             # Alembic configuration for both databases
 │   │   ├── env.py                  # Alembic environment for local.db
+│   │   ├── migration_options.py    # Autogenerate rendering for SQLite (UtcDateTime as DateTime)
+│   │   ├── naming.py               # Constraint naming convention for both databases' metadata
 │   │   ├── script.py.mako          # Alembic migration template
 │   │   ├── models.py               # SQLAlchemy ORM models (source of truth for local.db schema)
 │   │   ├── versions/               # Auto-generated Alembic migration scripts for local.db
@@ -140,12 +142,13 @@ All Python work — virtual environment, dependency installation, running the se
 cd local-server
 uv venv --seed --python 3.14 .venv   # or: python3.14 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt -r requirements-dev.txt
+pip install -c constraints.txt -r requirements.txt -r requirements-dev.txt
 python app.py
 ```
 
 - The `.venv` directory lives at `local-server/.venv` and is gitignored. It must run the Python pinned in `local-server/.python-version` (3.14), not whatever `python3` is installed; `./dev.sh` refuses a venv on another version
 - `requirements-dev.txt` holds `pytest`, `pytest-asyncio`, `black` and `mypy`; the tests need it
+- `constraints.txt` pins every package, direct and transitive, to the version CI runs the tests on and the desktop payload ships (`-c constraints.txt` on the install, as above). Change a requirement, then run `scripts/refresh_constraints.sh --keep` to re-pin it; `scripts/refresh_constraints.sh` alone moves everything to today's releases (see `app/README.md`). `tests/unit/test_requirements_runtime.py` fails on a requirement the file doesn't pin, but not on a package a new requirement or extra pulls in, so re-pin after every requirement change
 - Format with `black` (the version pinned in `requirements-dev.txt`; settings in `pyproject.toml`) from `local-server/`, on the files you touched: `black <files>`. CI runs `black --check .` and fails on any file black would change. The repo uses no other formatter or linter: don't run `ruff format` or another tool, which rewrites unrelated files
 - Type-check with `mypy` from `local-server/` (venv active). `mypy.ini` sets `files = .`, so it checks the whole tree (`domain/`, `adapters/`, `experiments/`, `scripts/`, `tests/`) in about two minutes; CI runs the same command and fails on any error. Fix the type; where a `# type: ignore[code]` is unavoidable, add a one-line reason
 - Server logs are at `local-server/logs/context_studio.log`
@@ -159,14 +162,14 @@ All imports point inward. `domain/` has **zero imports** from `adapters/`, `data
 ## Code Style
 
 - All markdown reports and summaries other than README.md should be placed in `documentation/claudes_thoughts/`
-- Always place all import statements at the top of the file. One exception (owner decision on #1721): an adapter in `adapters/` may import a heavy third-party package (spaCy, scikit-learn, the openai and anthropic SDKs, the PDF and HTML readers) that only it needs in the method that first uses it, with a one-line comment, as `adapters/embedding/sentence_transformer.py` does. Never in `domain/`. The allowed deferrals are named in `DEFERRED_IMPORTS` in `scripts/check_domain_imports.py`, and any other import below the top of a module fails that check; add a package to the list only for a measured start-up cost.
+- Always place all import statements at the top of the file. One exception (owner decision on #1721): an adapter in `adapters/` may import a heavy third-party package (spaCy, the anthropic SDK, the PDF and HTML readers) that only it needs in the method that first uses it, with a one-line comment, as `adapters/embedding/sentence_transformer.py` does. Never in `domain/`. The allowed deferrals are named in `DEFERRED_IMPORTS` in `scripts/check_domain_imports.py`, and any other import below the top of a module fails that check; add a package to the list only for a measured start-up cost.
 - Use snake_case for variable and function names
 - Use CamelCase for class names
 - Use triple double quotes for docstrings
 
 ## Best Practices
 
-- **Schema Management**: Use Alembic autogenerate — never hand-write migration SQL. Alembic configuration is at `adapters/persistence/sqlite/alembic.ini` with separate environments for `local.db` and `operations.db`
+- **Schema Management**: Use Alembic autogenerate; hand-write only what it can't see (expression indexes, data backfills), as "Schema Management" says. Alembic configuration is at `adapters/persistence/sqlite/alembic.ini` with separate environments for `local.db` and `operations.db`
 - **Domain purity**: Domain entities use Python dataclasses, not Pydantic or SQLAlchemy. Pydantic lives in `adapters/web/schemas/` only
 - **Code Quality**: Follow PEP 8 style guide for Python code
 - **Testing**: Write domain unit tests first (using fake port implementations), then adapter tests, then route tests
@@ -181,6 +184,7 @@ The current state of the extraction pipelines is `documentation/extraction/READM
 ## Common Pitfalls
 
 - When comparing UUID values, always cast them to strings, as SQLite stores UUIDs as text
+- An endpoint answers 422 for a query parameter it does not declare (`adapters/web/query_params.py`, an app-level dependency). Declare every parameter a route reads, and name the handler argument as it is queried (no `alias` that differs from the Python name)
 - Do not import from `legacy-server/` — use it as a reading reference only
 - Do not add backwards compatibility shims for the legacy API or database schema
 - Do not switch file-based SQLite engines back to `StaticPool`. File DBs use SQLAlchemy's default `QueuePool` (one connection per thread/session) with `PRAGMA journal_mode=WAL` and a `busy_timeout` set per-connection, because the app runs synchronous DB code on a thread pool and SQLite connections cannot be shared for concurrent statement execution. Only in-memory DBs (`:memory:`) use `StaticPool` (required so every connection sees the same database; WAL is invalid there). See `adapters/persistence/sqlite/connection.py`.

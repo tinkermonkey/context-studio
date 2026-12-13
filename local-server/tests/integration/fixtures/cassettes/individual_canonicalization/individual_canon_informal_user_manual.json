@@ -1,9 +1,0 @@
-{
-  "517ecd4e65783f18e01ef21be8393f5ef80ba916e755fb4963d6a0e3ebb5e8ed": {
-    "content": "```json\n{\n  \"customer_address\": \"customer_address\",\n  \"field_technicians\": \"Field Technicians\",\n  \"person\": \"person\",\n  \"phone\": \"phone\"\n}\n```",
-    "tokens_in": 631,
-    "tokens_out": 335,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  }
-}

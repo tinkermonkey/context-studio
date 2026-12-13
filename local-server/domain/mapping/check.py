@@ -14,7 +14,7 @@ past them is found here:
   after an unguarded rule for the same source class never applies.
 
 Whether a rule ever fires on real models is not checked here: only an engine
-that runs the mapping can say (DR's coverage audit, documentation_robotics#1400).
+that runs the mapping can say.
 """
 
 from __future__ import annotations

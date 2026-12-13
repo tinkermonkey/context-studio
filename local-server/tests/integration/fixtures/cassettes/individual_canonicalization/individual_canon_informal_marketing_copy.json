@@ -1,9 +1,0 @@
-{
-  "488e52847391d95992bce928d66b5791bb26fd436bd6e721fe4fafc7878bc863": {
-    "content": "```json\n{\n  \"action\": \"action\",\n  \"business\": \"business\",\n  \"customer\": \"customer\",\n  \"feature\": \"feature\",\n  \"field_service_company\": \"field_service_company\",\n  \"hood\": \"hood\",\n  \"job\": \"job\",\n  \"job_event_store\": \"Job Event Store\",\n  \"network_round_trip\": \"network_round_trip\",\n  \"nothing\": \"nothing\",\n  \"service\": \"service\",\n  \"technician\": \"technician\",\n  \"value\": \"value\",\n  \"waypoint\": \"Waypoint\",\n  \"what\": \"what\"\n}\n```",
-    "tokens_in": 798,
-    "tokens_out": 811,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  }
-}

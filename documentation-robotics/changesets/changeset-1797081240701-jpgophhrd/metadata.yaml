@@ -1,0 +1,10 @@
+id: changeset-1797081240701-jpgophhrd
+name: remove-dr-model-and-bootstrap-loaders
+description: "Remove the DR model and bootstrap loaders (#1915, closes #1826): import_dr_model, dr_model_loader, dr_bootstrap_loader, generate_dr_bootstrap_corpus, seed_dr_poc and their tests are deleted. The model carries no element for them; the one statement they made stale is the stakeholder's note that the DR model lives in a dataset named context-studio, which only the loader created."
+created: 2026-12-12T13:14:00.762Z
+modified: 2026-12-12T13:19:33.600Z
+status: committed
+baseSnapshot: v2:sha256:93eca54c29c7961e9b8a7d21e1cb7b0d1b5f95d366c132b6964552f31f181927
+origin:
+  kind: plan
+purpose: plan

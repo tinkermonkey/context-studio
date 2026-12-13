@@ -1,0 +1,15 @@
+id: changeset-1797096445058-ka27sstem
+name: remove-dr-relationship-and-predicate-rules
+description: |-
+  Context Studio enforces only what a bundle states (#1913, #2119). Removes the DR relationship and predicate rules and the apply-rules port they implemented.
+
+  **In scope:** `application.applicationcomponent.dr-relationship-rules`, `application.applicationcomponent.dr-predicate-rules`, `application.applicationservice.proposal-apply-rules` (the port, with no implementation left) and their links.
+
+  **Done when:** the three elements are gone from the model, the code has no DR rules, and non-DR relationship type reverse, rename and retarget are tested end to end.
+created: 2026-12-12T17:27:25.069Z
+modified: 2026-12-12T17:42:39.123Z
+status: committed
+baseSnapshot: v2:sha256:87893652711977522b4fdc10c5dfdd3a450a87910e65ac5d774b556f13a7e082
+origin:
+  kind: plan
+purpose: plan

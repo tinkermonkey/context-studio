@@ -22,8 +22,10 @@ from dataclasses import dataclass, field
 
 import pytest
 
+from domain.extraction.attribute_values import AttributeValuesResult
 from domain.extraction.chunking import Chunk, chunk_text
 from domain.extraction.entities import FoundIndividual, Mention
+from domain.extraction.find_then_type import passage_of as _passage
 from domain.extraction.prompts import SINGLE_CALL_STAGES
 from domain.litmus.advice import AdviceRun, LitmusAdvice
 from domain.pipelines.entities import PipelineType
@@ -34,7 +36,6 @@ from domain.pipelines.individual_extraction.single_call import (
     RELATE_MAX_TOKENS,
     SECTION_CHARS,
     SingleCallOrchestrator,
-    _passage,
     _placements,
     sections,
 )
@@ -90,6 +91,9 @@ class _FakeExtraction:
         self.related: list[list[str]] = []
         self.calls: list[dict] = []
         self.relate_limits: list = []
+        self.attribute_calls: list = []
+        self.attribute_values: dict = {}
+        self.attribute_warnings: list = []
 
     def find_individuals(
         self,
@@ -122,6 +126,25 @@ class _FakeExtraction:
             individuals=found,
             warnings=["a find warning"],
             metadata={"model": model, "tokens_used": 1000, "duration_ms": 5},
+        )
+
+    def fill_attributes(self, targets, ontology_id, model, temperature, **settings):
+        """Each target titled in ``attribute_values`` gets those values."""
+        self.attribute_calls.append((targets, model, settings))
+        values = {
+            index: self.attribute_values[target.title]
+            for index, target in enumerate(targets)
+            if target.title in self.attribute_values
+        }
+        return AttributeValuesResult(
+            values=values,
+            warnings=self.attribute_warnings,
+            metadata={
+                "model": model,
+                "tokens_used": 70 if values else 0,
+                "duration_ms": 2,
+                "asked": len(targets),
+            },
         )
 
     def relate(
@@ -402,6 +425,59 @@ class TestFailedSections:
 
         assert len(_typed(state)) == 301
         assert [c["index"] for c in state.result["failed_chunks"]] == [1]
+
+
+class TestAttributeValues:
+    """The fill_attributes stage reads each typed individual's passage after typing (#2071)."""
+
+    async def test_the_values_a_text_states_go_on_the_individuals_typing_triple(self):
+        extraction = _FakeExtraction()
+        extraction.attribute_values = {"Part001": {"obligation": "must"}}
+        extraction.attribute_warnings = ["an attribute warning"]
+
+        state = await _run(extraction, text="Part001 and Part002 are parts.")
+
+        typed = _typed(state)
+        assert typed["Part001"]["attribute_values"] == {"obligation": "must"}
+        assert "attribute_values" not in typed["Part002"]
+        [(targets, model, settings)] = extraction.attribute_calls
+        assert [(t.title, t.class_ref) for t in targets] == [
+            ("Part001", "app.component"),
+            ("Part002", "app.component"),
+        ]
+        assert "Part001" in targets[0].passage  # the text around where it was found
+        assert model == "m" and settings == {"max_tokens": None, "effort": None}
+        assert "an attribute warning" in state.result["warnings"]
+        # What the call cost is part of the run's
+        assert state.result["metadata"]["attribute_values"]["asked"] == 2
+        assert state.result["metadata"]["tokens_used"] >= 70
+
+    async def test_the_configuration_may_name_the_model_or_turn_the_stage_off(self):
+        named = _FakeExtraction()
+        await _run(
+            named,
+            text="Part001 is a part.",
+            config={"fill_attributes": {"model": "other", "effort": "low", "max_tokens": 900}},
+        )
+        off = _FakeExtraction()
+        await _run(off, text="Part001 is a part.", config={"fill_attributes": {"enabled": False}})
+
+        [(_, model, settings)] = named.attribute_calls
+        assert (model, settings) == ("other", {"max_tokens": 900, "effort": "low"})
+        assert off.attribute_calls == []
+
+    async def test_a_stage_that_raises_never_fails_the_run(self):
+        extraction = _FakeExtraction()
+
+        def broken(*_args, **_kwargs):
+            raise RuntimeError("database is locked")
+
+        extraction.fill_attributes = broken
+
+        state = await _run(extraction, text="Part001 is a part.")
+
+        assert "Part001" in _typed(state)
+        assert "Attribute values could not be read" in " ".join(state.result["warnings"])
 
 
 class TestPastedText:

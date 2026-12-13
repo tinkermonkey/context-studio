@@ -25,10 +25,9 @@ unbounded. Unlike DR, which clips raw text, whitespace is collapsed before
 clipping, so a clipped definition can run a little further than DR's; the
 facts are unchanged.
 
-Predicate meanings come from an optional predicate catalog (DR's is the dr_spec
-taxonomy's predicates, each one's description; see
-`adapters.interchange.dr_relationships.dr_predicate_catalog`); without one, a
-relationship type's own description is its meaning.
+Predicate meanings come from an optional predicate catalog (a taxonomy's own is
+its predicates, each one's description; see `taxonomy_predicate_catalog`);
+without one, a relationship type's own description is its meaning.
 """
 
 import json
@@ -45,6 +44,21 @@ DEFINITION_CLIP = 90
 INTENT_CLIP = 300
 MAX_ATTRIBUTE_PEERS = 25
 NO_EVIDENCE = "(no structured evidence for the named ids)"
+
+
+def taxonomy_predicate_catalog(
+    repo: OntologyRepository, taxonomy_id: str
+) -> dict[str, dict[str, Any]] | None:
+    """
+    The taxonomy's own predicates, by identifier, each with its description.
+    None when it has no predicates, so its relationship types speak for
+    themselves.
+    """
+    catalog = {
+        predicate.identifier: {"description": predicate.description}
+        for predicate in repo.list_predicates(taxonomy_id)
+    }
+    return catalog or None
 
 
 class ContextPolicy(str, Enum):

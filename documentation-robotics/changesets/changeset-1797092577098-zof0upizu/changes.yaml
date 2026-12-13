@@ -1,0 +1,741 @@
+- type: delete
+  elementId: api.operation.dr-spec-drift
+  layerName: api
+  before:
+    id: 8d72630e-9d66-4bc6-b49d-68390599f130
+    path: api.operation.dr-spec-drift
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Dr Spec Drift
+    description: Report, or propose, the drift between the DR spec and its taxonomy.
+    attributes:
+      operationId: dr_spec_drift_api_v1_interchange_dr_spec_drift_post
+      summary: Dr Spec Drift
+      tags: interchange
+      http_method: POST
+      http_path: /api/v1/interchange/dr-spec/drift
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/drift_routes.py
+          symbol: dr_spec_drift
+    metadata:
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  timestamp: 2026-12-12T16:23:19.589Z
+  sequenceNumber: 0
+#
+- type: relationship-delete
+  elementId: api.operation.dr-spec-drift::composes::api.requestbody.dr-spec-drift-request
+  layerName: api
+  before:
+    source: api.operation.dr-spec-drift
+    target: api.requestbody.dr-spec-drift-request
+    predicate: composes
+    layer: api
+  timestamp: 2026-12-12T16:23:19.594Z
+  sequenceNumber: 1
+#
+- type: relationship-delete
+  elementId: api.operation.dr-spec-drift::composes::api.responses.dr-spec-drift-responses
+  layerName: api
+  before:
+    source: api.operation.dr-spec-drift
+    target: api.responses.dr-spec-drift-responses
+    predicate: composes
+    layer: api
+  timestamp: 2026-12-12T16:23:19.599Z
+  sequenceNumber: 2
+#
+- type: relationship-delete
+  elementId: api.operation.dr-spec-drift::exposes::product.feature.check-drift
+  layerName: api
+  before:
+    source: api.operation.dr-spec-drift
+    target: product.feature.check-drift
+    predicate: exposes
+    layer: api
+    targetLayer: product
+  timestamp: 2026-12-12T16:23:19.602Z
+  sequenceNumber: 3
+#
+- type: relationship-delete
+  elementId: api.operation.dr-spec-drift::references::application.applicationservice.drift-import-service
+  layerName: api
+  before:
+    source: api.operation.dr-spec-drift
+    target: application.applicationservice.drift-import-service
+    predicate: references
+    layer: api
+    targetLayer: application
+  timestamp: 2026-12-12T16:23:19.606Z
+  sequenceNumber: 4
+#
+- type: delete
+  elementId: api.requestbody.dr-spec-drift-request
+  layerName: api
+  before:
+    id: 992d59f8-d05b-4ab0-90f8-c85766735a69
+    path: api.requestbody.dr-spec-drift-request
+    spec_node_id: api.requestbody
+    type: requestbody
+    layer_id: api
+    name: DrSpecDriftRequest
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/schemas/drift.py
+          symbol: DrSpecDriftRequest
+    metadata:
+      created_at: 2026-11-19T15:15:02.502Z
+      updated_at: 2026-11-19T15:15:02.502Z
+      version: 1
+  timestamp: 2026-12-12T16:23:21.954Z
+  sequenceNumber: 5
+#
+- type: relationship-delete
+  elementId: ux.dataconfig.use-dr-spec-drift::maps-to::api.requestbody.dr-spec-drift-request
+  layerName: ux
+  before:
+    source: ux.dataconfig.use-dr-spec-drift
+    target: api.requestbody.dr-spec-drift-request
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+  timestamp: 2026-12-12T16:23:21.958Z
+  sequenceNumber: 6
+#
+- type: delete
+  elementId: api.response.drift-response
+  layerName: api
+  before:
+    id: 2f4296cf-cd59-469e-9a45-a39e5398bd20
+    path: api.response.drift-response
+    spec_node_id: api.response
+    type: response
+    layer_id: api
+    name: DriftResponse
+    attributes:
+      description: DriftResponse
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/schemas/drift.py
+          symbol: DriftResponse
+    metadata:
+      created_at: 2026-11-19T15:15:02.501Z
+      updated_at: 2026-11-19T15:15:02.501Z
+      version: 1
+  timestamp: 2026-12-12T16:23:21.964Z
+  sequenceNumber: 7
+#
+- type: relationship-delete
+  elementId: api.responses.dr-spec-drift-responses::composes::api.response.drift-response
+  layerName: api
+  before:
+    source: api.responses.dr-spec-drift-responses
+    target: api.response.drift-response
+    predicate: composes
+    layer: api
+  timestamp: 2026-12-12T16:23:21.967Z
+  sequenceNumber: 8
+#
+- type: relationship-delete
+  elementId: ux.dataconfig.use-dr-spec-drift::maps-to::api.response.drift-response
+  layerName: ux
+  before:
+    source: ux.dataconfig.use-dr-spec-drift
+    target: api.response.drift-response
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+  timestamp: 2026-12-12T16:23:21.970Z
+  sequenceNumber: 9
+#
+- type: delete
+  elementId: api.responses.dr-spec-drift-responses
+  layerName: api
+  before:
+    id: e00440b3-2f21-4680-b7bb-1055d2f35c90
+    path: api.responses.dr-spec-drift-responses
+    spec_node_id: api.responses
+    type: responses
+    layer_id: api
+    name: dr-spec-drift-responses
+    metadata:
+      created_at: 2026-11-19T15:16:15.179Z
+      updated_at: 2026-11-19T15:16:15.179Z
+      version: 1
+  timestamp: 2026-12-12T16:23:21.979Z
+  sequenceNumber: 10
+#
+- type: delete
+  elementId: application.applicationcomponent.dr-spec-reader
+  layerName: application
+  before:
+    id: a092ce21-d4bf-42ba-aa01-ec0e196617c9
+    path: application.applicationcomponent.dr-spec-reader
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: DR Spec Reader
+    description: "Reads a Documentation Robotics spec checkout: manifest, node and relationship schemas, predicate catalog and charter."
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/interchange/dr_spec.py
+          symbol: iter_node_schemas
+    metadata:
+      created_at: 2026-11-19T14:51:26.963Z
+      updated_at: 2026-11-19T14:51:26.963Z
+      version: 1
+  timestamp: 2026-12-12T16:23:21.985Z
+  sequenceNumber: 11
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.dr-spec-drift-planner::uses::application.applicationcomponent.dr-spec-reader
+  layerName: application
+  before:
+    source: application.applicationcomponent.dr-spec-drift-planner
+    target: application.applicationcomponent.dr-spec-reader
+    predicate: uses
+    layer: application
+  timestamp: 2026-12-12T16:23:21.989Z
+  sequenceNumber: 12
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.dr-spec-reader::realizes::application.applicationservice.drift-import-service
+  layerName: application
+  before:
+    source: application.applicationcomponent.dr-spec-reader
+    target: application.applicationservice.drift-import-service
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-12T16:23:21.992Z
+  sequenceNumber: 13
+#
+- type: relationship-delete
+  elementId: technology.systemsoftware.git::serves::application.applicationcomponent.dr-spec-reader
+  layerName: technology
+  before:
+    source: technology.systemsoftware.git
+    target: application.applicationcomponent.dr-spec-reader
+    predicate: serves
+    layer: technology
+    targetLayer: application
+  timestamp: 2026-12-12T16:23:21.996Z
+  sequenceNumber: 14
+#
+- type: delete
+  elementId: application.applicationcomponent.dr-spec-drift-planner
+  layerName: application
+  before:
+    id: 21acff8b-13db-4a8a-8914-05006b7ad7e4
+    path: application.applicationcomponent.dr-spec-drift-planner
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: DR Spec Drift Planner
+    description: Plans the drift between a DR spec checkout and the dr_spec taxonomy (DriftPlanner port).
+    attributes:
+      type: service-component
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/interchange/dr_drift.py
+          symbol: DrDriftPlanner
+    metadata:
+      created_at: 2026-11-19T14:51:26.963Z
+      updated_at: 2026-11-19T14:51:26.963Z
+      version: 1
+  timestamp: 2026-12-12T16:23:22.005Z
+  sequenceNumber: 15
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.dr-spec-drift-planner::realizes::application.applicationservice.drift-import-service
+  layerName: application
+  before:
+    source: application.applicationcomponent.dr-spec-drift-planner
+    target: application.applicationservice.drift-import-service
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-12T16:23:22.009Z
+  sequenceNumber: 16
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.dr-spec-drift-planner::realizes::application.applicationservice.drift-planner
+  layerName: application
+  before:
+    source: application.applicationcomponent.dr-spec-drift-planner
+    target: application.applicationservice.drift-planner
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-12T16:23:22.013Z
+  sequenceNumber: 17
+#
+- type: relationship-delete
+  elementId: application.applicationservice.ontology-repository::serves::application.applicationcomponent.dr-spec-drift-planner
+  layerName: application
+  before:
+    source: application.applicationservice.ontology-repository
+    target: application.applicationcomponent.dr-spec-drift-planner
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-12T16:23:22.018Z
+  sequenceNumber: 18
+#
+- type: delete
+  elementId: application.applicationservice.drift-import-service
+  layerName: application
+  before:
+    id: bc9c51db-41c6-4058-aae3-0ca7aae58b8b
+    path: application.applicationservice.drift-import-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Drift Import Service
+    description: Reports or proposes the drift between a client's spec (DR) and its taxonomy.
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/drift.py
+          symbol: DriftImportService
+    metadata:
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  timestamp: 2026-12-12T16:23:22.028Z
+  sequenceNumber: 19
+#
+- type: relationship-delete
+  elementId: application.applicationservice.drift-import-service::depends-on::application.applicationservice.drift-planner
+  layerName: application
+  before:
+    source: application.applicationservice.drift-import-service
+    target: application.applicationservice.drift-planner
+    predicate: depends-on
+    layer: application
+  timestamp: 2026-12-12T16:23:22.034Z
+  sequenceNumber: 20
+#
+- type: relationship-delete
+  elementId: application.applicationservice.drift-import-service::depends-on::application.applicationservice.ontology-service
+  layerName: application
+  before:
+    source: application.applicationservice.drift-import-service
+    target: application.applicationservice.ontology-service
+    predicate: depends-on
+    layer: application
+  timestamp: 2026-12-12T16:23:22.039Z
+  sequenceNumber: 21
+#
+- type: relationship-delete
+  elementId: application.applicationservice.drift-import-service::realizes::business.businessservice.client-interchange-service
+  layerName: application
+  before:
+    source: application.applicationservice.drift-import-service
+    target: business.businessservice.client-interchange-service
+    predicate: realizes
+    layer: application
+    targetLayer: business
+  timestamp: 2026-12-12T16:23:22.044Z
+  sequenceNumber: 22
+#
+- type: relationship-delete
+  elementId: application.applicationservice.drift-import-service::realizes::product.feature.check-drift
+  layerName: application
+  before:
+    source: application.applicationservice.drift-import-service
+    target: product.feature.check-drift
+    predicate: realizes
+    layer: application
+    targetLayer: product
+  timestamp: 2026-12-12T16:23:22.049Z
+  sequenceNumber: 23
+#
+- type: relationship-delete
+  elementId: application.applicationservice.drift-import-service::satisfies::motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client
+  layerName: application
+  before:
+    source: application.applicationservice.drift-import-service
+    target: motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+  timestamp: 2026-12-12T16:23:22.054Z
+  sequenceNumber: 24
+#
+- type: delete
+  elementId: application.applicationservice.drift-planner
+  layerName: application
+  before:
+    id: af8bd7ba-b367-4666-81ba-98f8f1dbe5c4
+    path: application.applicationservice.drift-planner
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: DriftPlanner
+    description: "Hexagonal port: compares one kind of client source (the DR spec) with the taxonomy that mirrors it."
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/drift.py
+          symbol: DriftPlanner
+    metadata:
+      created_at: 2026-11-19T16:26:38.991Z
+      updated_at: 2026-11-19T16:26:38.991Z
+      version: 1
+  timestamp: 2026-12-12T16:23:22.066Z
+  sequenceNumber: 25
+#
+- type: delete
+  elementId: product.feature.check-drift
+  layerName: product
+  before:
+    id: 7db54184-cf3a-477d-8185-e9e791109d34
+    path: product.feature.check-drift
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Check Drift
+    description: Compare the mirrored dr_spec taxonomy with the DR spec on disk and propose the difference (from the taxonomy page).
+    attributes:
+      priority: medium
+      status: delivered
+    metadata:
+      created_at: 2026-11-19T16:21:41.307Z
+      updated_at: 2026-11-19T16:21:41.307Z
+      version: 1
+  timestamp: 2026-12-12T16:23:22.076Z
+  sequenceNumber: 26
+#
+- type: relationship-delete
+  elementId: product.feature.check-drift::realizes::product.softwarecapability.client-interchange
+  layerName: product
+  before:
+    source: product.feature.check-drift
+    target: product.softwarecapability.client-interchange
+    predicate: realizes
+    layer: product
+  timestamp: 2026-12-12T16:23:22.083Z
+  sequenceNumber: 27
+#
+- type: relationship-delete
+  elementId: product.feature.check-drift::satisfies::motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client
+  layerName: product
+  before:
+    source: product.feature.check-drift
+    target: motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+  timestamp: 2026-12-12T16:23:22.089Z
+  sequenceNumber: 28
+#
+- type: relationship-delete
+  elementId: product.feature.check-drift::serves::product.persona.client-maintainer
+  layerName: product
+  before:
+    source: product.feature.check-drift
+    target: product.persona.client-maintainer
+    predicate: serves
+    layer: product
+  timestamp: 2026-12-12T16:23:22.096Z
+  sequenceNumber: 29
+#
+- type: relationship-delete
+  elementId: product.feature.check-drift::serves::product.persona.ontology-curator
+  layerName: product
+  before:
+    source: product.feature.check-drift
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+  timestamp: 2026-12-12T16:23:22.102Z
+  sequenceNumber: 30
+#
+- type: relationship-delete
+  elementId: product.workflowstep.check-drift-against-the-client-spec::uses::product.feature.check-drift
+  layerName: product
+  before:
+    source: product.workflowstep.check-drift-against-the-client-spec
+    target: product.feature.check-drift
+    predicate: uses
+    layer: product
+  timestamp: 2026-12-12T16:23:22.109Z
+  sequenceNumber: 31
+#
+- type: relationship-delete
+  elementId: ux.view.dr-spec-drift-dialog::realizes::product.feature.check-drift
+  layerName: ux
+  before:
+    source: ux.view.dr-spec-drift-dialog
+    target: product.feature.check-drift
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+  timestamp: 2026-12-12T16:23:22.115Z
+  sequenceNumber: 32
+#
+- type: relationship-delete
+  elementId: ux.view.taxonomy-detail-view::realizes::product.feature.check-drift
+  layerName: ux
+  before:
+    source: ux.view.taxonomy-detail-view
+    target: product.feature.check-drift
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+  timestamp: 2026-12-12T16:23:22.122Z
+  sequenceNumber: 33
+#
+- type: delete
+  elementId: product.workflowstep.check-drift-against-the-client-spec
+  layerName: product
+  before:
+    id: 1299494f-be26-4d70-9da7-54efeedca01b
+    path: product.workflowstep.check-drift-against-the-client-spec
+    spec_node_id: product.workflowstep
+    type: workflowstep
+    layer_id: product
+    name: Check Drift Against the Client Spec
+    attributes:
+      sequence: 3
+      action: Compare the mirrored taxonomy with the client's spec on disk
+      outcome: Any difference becomes a proposal
+      optional: true
+    metadata:
+      created_at: 2026-11-19T16:21:41.309Z
+      updated_at: 2026-11-19T16:21:41.309Z
+      version: 1
+  timestamp: 2026-12-12T16:23:22.137Z
+  sequenceNumber: 34
+#
+- type: relationship-delete
+  elementId: product.userworkflow.adjudicate-a-client-plan::composes::product.workflowstep.check-drift-against-the-client-spec
+  layerName: product
+  before:
+    source: product.userworkflow.adjudicate-a-client-plan
+    target: product.workflowstep.check-drift-against-the-client-spec
+    predicate: composes
+    layer: product
+  timestamp: 2026-12-12T16:23:22.146Z
+  sequenceNumber: 35
+#
+- type: relationship-delete
+  elementId: product.workflowstep.check-drift-against-the-client-spec::flows-to::product.workflowstep.client-lands-the-decisions
+  layerName: product
+  before:
+    source: product.workflowstep.check-drift-against-the-client-spec
+    target: product.workflowstep.client-lands-the-decisions
+    predicate: flows-to
+    layer: product
+  timestamp: 2026-12-12T16:23:22.154Z
+  sequenceNumber: 36
+#
+- type: relationship-delete
+  elementId: product.workflowstep.review-the-client-plan::flows-to::product.workflowstep.check-drift-against-the-client-spec
+  layerName: product
+  before:
+    source: product.workflowstep.review-the-client-plan
+    target: product.workflowstep.check-drift-against-the-client-spec
+    predicate: flows-to
+    layer: product
+  timestamp: 2026-12-12T16:23:22.162Z
+  sequenceNumber: 37
+#
+- type: delete
+  elementId: ux.view.dr-spec-drift-dialog
+  layerName: ux
+  before:
+    id: eee98deb-bcc3-4bee-96ec-5b0128784b30
+    path: ux.view.dr-spec-drift-dialog
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: DR Spec Drift Dialog
+    description: Report or propose drift between the DR spec and its taxonomy (taxonomy detail).
+    attributes:
+      type: dialog
+      routable: false
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/ontology/DrSpecDriftDialog.tsx
+          symbol: DrSpecDriftDialog
+    metadata:
+      created_at: 2026-11-19T15:02:28.474Z
+      updated_at: 2026-11-19T15:02:28.474Z
+      version: 1
+  timestamp: 2026-12-12T16:23:22.198Z
+  sequenceNumber: 38
+#
+- type: relationship-delete
+  elementId: ux.view.dr-spec-drift-dialog::binds-to::ux.dataconfig.use-dr-spec-drift
+  layerName: ux
+  before:
+    source: ux.view.dr-spec-drift-dialog
+    target: ux.dataconfig.use-dr-spec-drift
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-12T16:23:22.207Z
+  sequenceNumber: 39
+#
+- type: delete
+  elementId: ux.dataconfig.use-dr-spec-drift
+  layerName: ux
+  before:
+    id: 0bdc826e-680d-412a-9358-6e526c4d2040
+    path: ux.dataconfig.use-dr-spec-drift
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useDrSpecDrift
+    description: POST /api/v1/interchange/dr-spec/drift.
+    attributes:
+      source: api
+      target: api.operation.dr-spec-drift
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/interchange/useDrSpecDrift.ts
+          symbol: useDrSpecDrift
+    metadata:
+      created_at: 2026-11-19T15:50:49.277Z
+      updated_at: 2026-11-19T15:50:49.277Z
+      version: 1
+  timestamp: 2026-12-12T16:23:22.224Z
+  sequenceNumber: 40
+#
+- type: delete
+  elementId: technology.systemsoftware.git
+  layerName: technology
+  before:
+    id: 29a0dafd-0e07-4515-b88b-b806c67e135c
+    path: technology.systemsoftware.git
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: git
+    description: Git CLI, launched by the DR spec reader to read the spec checkout's source revision.
+    attributes:
+      softwareType: middleware
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/interchange/dr_spec.py
+          symbol: read_source_revision
+    metadata:
+      created_at: 2026-11-19T14:56:29.491Z
+      updated_at: 2026-11-19T14:56:29.491Z
+      version: 1
+  timestamp: 2026-12-12T16:23:22.239Z
+  sequenceNumber: 41
+#
+- type: update
+  elementId: business.businessservice.client-interchange-service
+  layerName: business
+  before:
+    id: 822b6d06-60a3-413e-8458-14078a93a231
+    path: business.businessservice.client-interchange-service
+    spec_node_id: business.businessservice
+    type: businessservice
+    layer_id: business
+    name: Client Interchange Service
+    description: Import client plans and bundles as proposals, run drift checks against a client spec, export decisions and bundles, and record landings.
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: documentation/field-guide/index.html
+    metadata: &a2
+      created_at: 2026-11-19T16:16:28.347Z
+      updated_at: 2026-11-19T16:16:28.347Z
+      version: 1
+  after:
+    id: 822b6d06-60a3-413e-8458-14078a93a231
+    path: business.businessservice.client-interchange-service
+    spec_node_id: business.businessservice
+    type: businessservice
+    layer_id: business
+    name: Client Interchange Service
+    description: Import client plans and bundles as proposals, export decisions and bundles, and record landings. Importing a bundle again is the drift check.
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T16:23:28.338Z
+  sequenceNumber: 42
+#
+- type: update
+  elementId: product.softwarecapability.client-interchange
+  layerName: product
+  before:
+    id: 67c30149-722f-42b7-9a30-9d268e4b4cc7
+    path: product.softwarecapability.client-interchange
+    spec_node_id: product.softwarecapability
+    type: softwarecapability
+    layer_id: product
+    name: Client Interchange
+    description: Bundle import and export, the proposal document both ways, drift checks and landing records.
+    attributes: &a1
+      status: delivered
+    metadata: &a2
+      created_at: 2026-11-19T16:21:41.306Z
+      updated_at: 2026-11-19T16:21:41.306Z
+      version: 1
+  after:
+    id: 67c30149-722f-42b7-9a30-9d268e4b4cc7
+    path: product.softwarecapability.client-interchange
+    spec_node_id: product.softwarecapability
+    type: softwarecapability
+    layer_id: product
+    name: Client Interchange
+    description: Bundle import and export, the proposal document both ways and landing records.
+    attributes: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T16:23:28.363Z
+  sequenceNumber: 43
+#
+- type: update
+  elementId: testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle
+  layerName: testing
+  before:
+    id: 294b232f-f454-417b-979c-bca61b7c8afc
+    path: testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Benchmarks and tests build the DR ontology from a bundle
+    description: The DR taxonomy the benchmark replay, the recognition episodes, the quality tournament, the cassette recorders and the evidence-pack golden test run against is read from the committed schema-only bundle of its spec version (tests/integration/fixtures/dr_spec/dr_spec_<version>.bundle.json.xz) and imported through the standard bundle import, not the DR spec loaders. The bundles were exported from what the loaders built, in the order they built it, with the bundle's own source reference dropped after import, so every prompt hashes as before and the recorded cassettes replay unchanged.
+    attributes: &a1
+      status: automated
+      implementationFormat: automated
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: local-server/tests/integration/pipelines/_harness/dr_spec.py
+          symbol: import_dr_spec_bundle
+    metadata: &a3
+      created_at: 2026-12-12T11:27:59.625Z
+      updated_at: 2026-12-12T11:27:59.625Z
+      version: 1
+  after:
+    id: 294b232f-f454-417b-979c-bca61b7c8afc
+    path: testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Benchmarks and tests build the DR ontology from a bundle
+    description: The DR taxonomy the benchmark replay, the recognition episodes, the quality tournament, the cassette recorders, the evidence-pack golden test and the notes-to-claims golden test run against is read from the committed schema-only bundle of its spec version (tests/integration/fixtures/dr_spec/dr_spec_<version>.bundle.json.xz) and imported through the standard bundle import. The bundles were exported from what the (removed) DR spec loader built, in the order it built it, with the bundle's own source reference dropped after import, so every prompt hashes as before and the recorded cassettes replay unchanged.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-12T16:23:36.081Z
+  sequenceNumber: 44
+#

@@ -942,26 +942,6 @@ ux.dataconfig.use-demo-datasets:
     created_at: 2026-11-19T15:50:49.277Z
     updated_at: 2026-11-19T15:50:49.277Z
     version: 1
-ux.dataconfig.use-dr-spec-drift:
-  id: 0bdc826e-680d-412a-9358-6e526c4d2040
-  path: ux.dataconfig.use-dr-spec-drift
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useDrSpecDrift
-  description: POST /api/v1/interchange/dr-spec/drift.
-  attributes:
-    source: api
-    target: api.operation.dr-spec-drift
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/interchange/useDrSpecDrift.ts
-        symbol: useDrSpecDrift
-  metadata:
-    created_at: 2026-11-19T15:50:49.277Z
-    updated_at: 2026-11-19T15:50:49.277Z
-    version: 1
 ux.dataconfig.use-edge-attributes:
   id: ad521533-f0e3-4612-a5da-e5b1f40e18d9
   path: ux.dataconfig.use-edge-attributes
@@ -1098,26 +1078,6 @@ ux.dataconfig.use-export-claims:
     locations:
       - file: ux/src/api/hooks/claims/useClaimMutations.ts
         symbol: useExportClaims
-  metadata:
-    created_at: 2026-11-19T15:50:49.277Z
-    updated_at: 2026-11-19T15:50:49.277Z
-    version: 1
-ux.dataconfig.use-export-proposal-decisions:
-  id: 235804c4-42f5-42d6-9de6-96fbbe0f5d9d
-  path: ux.dataconfig.use-export-proposal-decisions
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useExportProposalDecisions
-  description: GET /api/proposals/{proposal_id}/decisions.
-  attributes:
-    source: api
-    target: api.operation.get-proposal-decisions
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
-        symbol: useExportProposalDecisions
   metadata:
     created_at: 2026-11-19T15:50:49.277Z
     updated_at: 2026-11-19T15:50:49.277Z
@@ -2022,26 +1982,6 @@ ux.dataconfig.use-reorder-individual-classes:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
     version: 1
-ux.dataconfig.use-revert-change-proposal:
-  id: a5c7a49c-5445-41c5-8cf1-239c7ac5d41a
-  path: ux.dataconfig.use-revert-change-proposal
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useRevertChangeProposal
-  description: POST /api/proposals/{proposal_id}/revert.
-  attributes:
-    source: api
-    target: api.operation.revert-proposal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
-        symbol: useRevertChangeProposal
-  metadata:
-    created_at: 2026-11-19T15:52:25.263Z
-    updated_at: 2026-11-19T15:52:25.263Z
-    version: 1
 ux.dataconfig.use-revert-run:
   id: 5bd62172-44ca-41f3-aa5a-0e1b766412c6
   path: ux.dataconfig.use-revert-run
@@ -2722,26 +2662,6 @@ ux.dataconfig.use-inspector-model:
     created_at: 2026-11-19T17:00:51.604Z
     updated_at: 2026-11-19T17:00:51.604Z
     version: 1
-ux.dataconfig.use-revert-preview:
-  id: 2d490c95-5462-44d2-84d6-46e9e2f3caf1
-  path: ux.dataconfig.use-revert-preview
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useRevertPreview
-  description: GET /api/proposals/{proposal_id}/revert/preview.
-  attributes:
-    source: api
-    target: api.operation.preview-revert
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/api/hooks/proposals/useProposals.ts
-        symbol: useRevertPreview
-  metadata:
-    created_at: 2026-11-19T17:00:51.604Z
-    updated_at: 2026-11-19T17:00:51.604Z
-    version: 1
 ux.dataconfig.use-propose-reversal:
   id: b7aa8378-6f6f-4389-a828-fdb4e775f4c7
   path: ux.dataconfig.use-propose-reversal
@@ -3392,4 +3312,52 @@ ux.dataconfig.use-litmus-tests-by-ids:
   metadata:
     created_at: 2026-12-05T01:45:34.466Z
     updated_at: 2026-12-05T01:45:34.466Z
+    version: 1
+ux.dataconfig.use-agree-with-claim:
+  id: 65e796f8-ec71-4a15-987c-05a64a41217f
+  path: ux.dataconfig.use-agree-with-claim
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useAgreeWithClaim
+  description: POST /api/claims/{claim_id}/agree.
+  attributes:
+    source: api
+    target: claim
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/claims/useClaimMutations.ts
+        symbol: useAgreeWithClaim
+  accepted_gaps:
+    - direction: incoming
+      predicate: binds-to
+      other_spec_node_id: ux.view
+      reason: Agree is offered in the claim inspector (a subview) for the selected claim; the Claims view itself does not call it.
+      decided_by: agent
+      decided_at: 2026-12-05T13:13:10.434Z
+      changeset: changeset-1796476224930-761buatko
+  metadata:
+    created_at: 2026-12-05T13:11:08.313Z
+    updated_at: 2026-12-05T13:11:08.313Z
+    version: 1
+ux.dataconfig.use-advocate-hit-rates:
+  id: 5de7285a-2c5a-4488-8260-5f961ffe3bee
+  path: ux.dataconfig.use-advocate-hit-rates
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useAdvocateHitRates
+  description: "#2025: an advocate's hit rate over all versions and per persona version, read with the advocate (hit_rate, version_hit_rates) by useAdvocates."
+  attributes:
+    source: api
+    target: advocate.hit_rate, advocate.version_hit_rates
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/advocates.ts
+        symbol: useAdvocates
+  metadata:
+    created_at: 2026-12-05T13:11:08.313Z
+    updated_at: 2026-12-05T13:11:08.313Z
     version: 1

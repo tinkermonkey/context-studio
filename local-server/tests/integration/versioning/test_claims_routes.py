@@ -117,6 +117,23 @@ def test_submit_list_get_and_export(client):
     assert [c["key"] for c in lines] == ["n1#1", "n1#2"]
 
 
+def test_an_agents_claims_name_the_agent_and_are_listed_apart(client):
+    agent = body("a#1", note_source="agent", note_agent="Claude Code")
+    assert client.post(f"/api/taxonomies/{T}/claims", json=agent).status_code == 200
+    assert client.post(f"/api/taxonomies/{T}/claims", json=body("n#1")).status_code == 200
+
+    listed = client.get(f"/api/taxonomies/{T}/claims", params={"note_source": "agent"}).json()
+    assert [(c["key"], c["note_agent"]) for c in listed["items"]] == [("a#1", "Claude Code")]
+    assert listed["items"][0]["note_advocate_id"] is None
+    assert client.get(f"/api/taxonomies/{T}/claims").json()["total"] == 2
+
+    # An agent's note names the agent, and no other does
+    nameless = client.post(f"/api/taxonomies/{T}/claims", json=body("b#1", note_source="agent"))
+    assert nameless.status_code == 422 and "names the agent" in nameless.text
+    named = client.post(f"/api/taxonomies/{T}/claims", json=body("c#1", note_agent="Claude Code"))
+    assert named.status_code == 422 and "only an agent's" in named.text
+
+
 def test_filters(client, service):
     stored = client.post(f"/api/taxonomies/{T}/claims", json=body("n1#1", "n2#1")).json()
     service.save_triage(stored[0]["id"], ClaimTriage(validity="real_defect", model="clef"))
@@ -134,6 +151,96 @@ def test_filters(client, service):
     assert client.get(f"/api/taxonomies/{T}/claims", params={"validity": "nope"}).status_code == 422
 
 
+def test_state_is_shown_and_filters(client):
+    stored = client.post(f"/api/taxonomies/{T}/claims", json=body("n1#1", "n2#1")).json()
+    assert [c["state"] for c in stored] == ["open", "open"]
+    assert stored[0]["resolved_by_operation_id"] is None
+    client.put(f"/api/claims/{stored[0]['id']}/verdict", json={"validity": "works_as_designed"})
+    client.put(f"/api/claims/{stored[1]['id']}/verdict", json={"validity": "real_defect"})
+
+    def keys(**params):
+        return [
+            c["key"]
+            for c in client.get(f"/api/taxonomies/{T}/claims", params=params).json()["items"]
+        ]
+
+    assert keys(state="not_a_defect") == ["n1#1"]
+    assert keys(state="judged") == ["n2#1"]
+    assert keys(state="open") == []
+    assert keys(state="resolved") == []
+    assert keys(state="superseded") == []
+    assert client.get(f"/api/claims/{stored[0]['id']}").json()["state"] == "not_a_defect"
+    assert client.get(f"/api/claims/{stored[1]['id']}").json()["state"] == "judged"
+    assert client.get(f"/api/taxonomies/{T}/claims", params={"state": "nope"}).status_code == 422
+
+
+def test_lists_default_to_the_claims_needing_attention(client):
+    a, b, c, d = client.post(
+        f"/api/taxonomies/{T}/claims", json=body("n#1", "n#2", "n#3", "n#4")
+    ).json()
+    client.put(f"/api/claims/{b['id']}/verdict", json={"validity": "real_defect"})
+    client.put(f"/api/claims/{c['id']}/verdict", json={"validity": "out_of_scope"})
+    client.post(  # a new wording supersedes the judged claim
+        f"/api/taxonomies/{T}/claims", json=body("n#2", text="A different point")
+    )
+
+    def listed(**params):
+        response = client.get(f"/api/taxonomies/{T}/claims", params=params).json()
+        assert response["total"] == len(response["items"])
+        return [(x["key"], x["state"]) for x in response["items"]]
+
+    needing = listed()
+    assert needing == [("n#1", "open"), ("n#4", "open"), ("n#2", "open")]
+    assert sorted(listed(state="all")) == sorted(
+        [
+            ("n#1", "open"),
+            ("n#2", "superseded"),
+            ("n#2", "open"),
+            ("n#3", "not_a_defect"),
+            ("n#4", "open"),
+        ]
+    )
+    assert listed(state="needs_attention") == needing
+    assert listed(state="superseded") == [("n#2", "superseded")]
+
+
+def test_a_verdict_changed_or_cleared_keeps_the_earlier_one(client):
+    claim_id = client.post(f"/api/taxonomies/{T}/claims", json=body("n#1")).json()[0]["id"]
+    client.put(f"/api/claims/{claim_id}/verdict", json={"validity": "real_defect"})
+    client.put(
+        f"/api/claims/{claim_id}/verdict",
+        json={"validity": "works_as_designed", "rationale": "Intended"},
+    )
+    cleared = client.delete(f"/api/claims/{claim_id}/verdict").json()
+
+    assert cleared["verdict"] is None and cleared["state"] == "open"
+    history = [(e["validity"], e["adjudicated_by"]) for e in cleared["verdict_history"]]
+    assert history == [("real_defect", "user"), ("works_as_designed", "user"), (None, "user")]
+    assert cleared["verdict_history"][1]["rationale"] == "Intended"
+
+
+def test_the_export_carries_states_history_and_supersession(client):
+    first, second = client.post(f"/api/taxonomies/{T}/claims", json=body("n#1", "n#2")).json()
+    client.put(f"/api/claims/{first['id']}/verdict", json={"validity": "real_defect"})
+    client.put(f"/api/claims/{first['id']}/verdict", json={"validity": "judgment_call"})
+    client.post(f"/api/taxonomies/{T}/claims", json=body("n#1", text="Reworded"))
+
+    def exported(**params):
+        response = client.get(f"/api/taxonomies/{T}/claims/export", params=params)
+        return [json.loads(line) for line in response.text.splitlines()]
+
+    lines = exported()
+    assert sorted((x["key"], x["state"]) for x in lines) == [
+        ("n#1", "open"),
+        ("n#1", "superseded"),
+        ("n#2", "open"),
+    ]
+    old = next(x for x in lines if x["state"] == "superseded")
+    assert old["id"] == first["id"] and old["superseded_at"]
+    assert [e["validity"] for e in old["verdict_history"]] == ["real_defect", "judgment_call"]
+    assert [x["key"] for x in exported(state="superseded")] == ["n#1"]
+
+
 def test_verdict_set_and_clear(client):
     claim_id = client.post(f"/api/taxonomies/{T}/claims", json=body("n1#1")).json()[0]["id"]
 
@@ -147,7 +254,9 @@ def test_verdict_set_and_clear(client):
     assert verdict["adjudicated_by"] == "user"
     assert verdict["adjudicated_at"]
     assert (
-        client.get(f"/api/taxonomies/{T}/claims", params={"has_verdict": "true"}).json()["total"]
+        client.get(
+            f"/api/taxonomies/{T}/claims", params={"has_verdict": "true", "state": "all"}
+        ).json()["total"]
         == 1
     )
 

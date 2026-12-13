@@ -1,0 +1,10 @@
+id: changeset-1797171214039-ezso2wgyn
+name: 2126-heimdall-ui-0-24-0
+description: "Move the UX from @tinkermonkey/heimdall-ui 0.19.1 to 0.24.0 (#2126). **Covers** the two model elements that record the pinned version: ux.uxlibrary.heimdall-ui-library (attributes.version) and technology.systemsoftware.heimdall-ui (documentation text). **Done when** both say 0.24.0 and match ux/package.json; the build adds no new element (shared overlay Escape stack and canvas positioning are library behaviour, not new model elements)."
+created: 2026-12-13T14:13:34.062Z
+modified: 2026-12-13T14:21:00.798Z
+status: committed
+baseSnapshot: v2:sha256:c7d6137a7ea961d7f61f65df02a2d28861ed46175a17ca7a4853c0456edf4814
+origin:
+  kind: cli
+purpose: plan

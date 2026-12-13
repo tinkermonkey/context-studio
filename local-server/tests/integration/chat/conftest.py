@@ -18,6 +18,7 @@ from sqlalchemy.orm import sessionmaker
 from adapters.graph.networkx_engine import NetworkXGraphEngine
 from adapters.graph.rdflib_engine import RDFLibQueryEngine
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
+from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
 from adapters.persistence.sqlite.chat_repo import SqliteConversationRepository
 from adapters.persistence.sqlite.connection import (
     create_local_db_engine,
@@ -181,5 +182,6 @@ def proposals(dr_workspace):
             SQLiteChangeRepository(dr_workspace.session_factory), dr_workspace.repository
         ),
         approval_policies=policies,
+        claims=SQLiteClaimRepository(dr_workspace.session_factory),
     )
     return Proposals(service=service, policies=policies)

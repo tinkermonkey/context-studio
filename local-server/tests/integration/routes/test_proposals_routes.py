@@ -39,6 +39,7 @@ from domain.versioning.exceptions import RevertRefusedError
 from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import OperationDraft, ProposalSource
 from domain.versioning.revert_service import RevertService
+from tests.utils.reverted_proposals import reverted_before_2078, undo_run
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
 
@@ -630,217 +631,6 @@ class TestReject:
         assert response.status_code == 409
 
 
-class TestRevert:
-    def test_revert_undoes_applied_operations_and_closes_the_proposal(
-        self, client, graph, ontology
-    ):
-        proposal = _propose(client, graph, _create_kit(seq=1, graph=graph), _describe_room(graph))
-        create_id, _ = _op_ids(proposal, 1, 2)
-        applied = client.post(
-            f"/api/proposals/{proposal['id']}/apply", json={"operation_ids": [create_id]}
-        ).json()
-        kit_id = applied["operations"][0]["result_entity_id"]
-
-        response = client.post(f"/api/proposals/{proposal['id']}/revert")
-        assert response.status_code == 200
-        body = response.json()
-        assert body["events_reverted"] == 1
-        assert body["classes_deleted"] == 1
-        assert body["proposal"]["status"] == "reverted"
-        assert [o["status"] for o in body["proposal"]["operations"]] == ["applied", "rejected"]
-        assert body["proposal"]["operations"][1]["reason"] == "proposal reverted"
-        assert ontology._repository.get_class(kit_id) is None
-
-        refused = client.post(
-            f"/api/proposals/{proposal['id']}/apply", json={"operation_ids": [create_id]}
-        )
-        assert refused.status_code == 409
-
-    def test_preview_lists_a_later_edit_an_in_place_revert_would_overwrite(
-        self, client, graph, ontology
-    ):
-        proposal = _propose(client, graph, _describe_room(graph, seq=1, text="Any room"))
-        url = f"/api/proposals/{proposal['id']}"
-        assert client.get(f"{url}/revert/preview").json() == {"overwritten": []}
-        client.post(f"{url}/apply", json={"operation_ids": _op_ids(proposal, 1)})
-        assert client.get(f"{url}/revert/preview").json() == {"overwritten": []}
-
-        room = ontology._repository.get_class(graph["room"])
-        room.description = "Edited by hand"
-        ontology._repository.save_class(room)
-
-        response = client.get(f"{url}/revert/preview")
-
-        assert response.status_code == 200, response.text
-        [edit] = response.json()["overwritten"]
-        assert edit == {
-            "entity_id": graph["room"],
-            "entity_type": "class",
-            "label": room.title,
-            "field": "description",
-            "applied_value": "Any room",
-            "current_value": "Edited by hand",
-        }
-        # Previewing changes nothing: the proposal is still revertible, and does.
-        assert client.get(url).json()["status"] == "done"
-        assert client.post(f"{url}/revert").status_code == 200
-        assert ontology._repository.get_class(graph["room"]).description != "Edited by hand"
-
-    def test_preview_does_not_flag_references_as_the_apply_recorded_them(
-        self, client, graph, ontology
-    ):
-        """A structured field the proposal set is compared as stored, not by object identity."""
-        references = [
-            {"source": "wikidata", "identifier": "Q1", "uri": "https://example.org/Q1"},
-            {"source": "dbpedia", "identifier": "D1", "uri": None, "metadata": {"k": "v"}},
-        ]
-        proposal = _propose(
-            client,
-            graph,
-            {
-                "seq": 1,
-                "op": "update",
-                "kind": "class",
-                "target_id": graph["room"],
-                "fields": {"external_references": references},
-                "rationale": "grounded",
-            },
-        )
-        url = f"/api/proposals/{proposal['id']}"
-        applied = client.post(f"{url}/apply", json={"operation_ids": _op_ids(proposal, 1)})
-        assert applied.status_code == 200, applied.text
-        assert [o["status"] for o in applied.json()["operations"]] == ["applied"]
-
-        assert client.get(f"{url}/revert/preview").json() == {"overwritten": []}
-
-        room = ontology._repository.get_class(graph["room"])
-        room.external_references = room.external_references[:1]
-        ontology._repository.save_class(room)
-
-        [edit] = client.get(f"{url}/revert/preview").json()["overwritten"]
-        assert edit["field"] == "external_references"
-        assert len(edit["applied_value"]) == 2 and len(edit["current_value"]) == 1
-
-    def test_preview_of_a_missing_proposal_is_404(self, client):
-        assert client.get("/api/proposals/nope/revert/preview").status_code == 404
-
-    def test_conflict_is_409_and_names_the_blockers(self, client, graph, ontology):
-        proposal = _propose(client, graph, _create_kit(seq=1, graph=graph))
-        applied = client.post(
-            f"/api/proposals/{proposal['id']}/apply",
-            json={"operation_ids": _op_ids(proposal, 1)},
-        ).json()
-        kit_id = applied["operations"][0]["result_entity_id"]
-        hammer = ontology.create_individual(kit_id, "Hammer")
-
-        response = client.post(f"/api/proposals/{proposal['id']}/revert")
-        assert response.status_code == 409
-        detail = response.json()["detail"]
-        assert "depend on entities it created" in detail["message"]
-        assert {"dependent_id": hammer.id, "referenced_id": kit_id} == {
-            k: v for k, v in detail["blocking"][0].items() if k != "kind"
-        }
-        still_open = client.get(f"/api/proposals/{proposal['id']}").json()
-        assert still_open["status"] == "done"
-        assert ontology.get_class(kit_id).title == "Kit"
-
-    def test_missing_proposal_is_404(self, client):
-        assert client.post("/api/proposals/nope/revert").status_code == 404
-
-
-class TestDecisions:
-    """GET /api/proposals/{id}/decisions: DR's decisions file (scripts/export_dr_decisions.py)."""
-
-    def test_one_decision_per_operation_in_seq_order(self, client, graph):
-        proposal = _propose(
-            client,
-            graph,
-            _create_kit(seq=1, graph=graph),
-            _describe_room(graph, seq=2),
-            {
-                **_create_kit(seq=3, ref="box", graph=graph),
-                "fields": {"concept_scheme_id": graph["vocab"], "title": "Box"},
-            },
-        )
-        create_id, describe_id, other_id = _op_ids(proposal, 1, 2, 3)
-        applied = client.post(
-            f"/api/proposals/{proposal['id']}/apply", json={"operation_ids": [create_id]}
-        ).json()
-        client.post(
-            f"/api/proposals/{proposal['id']}/reject",
-            json={"operation_ids": [describe_id], "note": "not now"},
-        )
-
-        response = client.get(f"/api/proposals/{proposal['id']}/decisions")
-
-        assert response.status_code == 200
-        decisions = response.json()
-        decided_at = [d.pop("decided_at") for d in decisions]
-        assert [datetime.fromisoformat(d).tzinfo for d in decided_at[:2]] == [timezone.utc] * 2
-        assert decided_at[2] is None
-        # Exactly the script's shape: no "fields" key on an operation applied as proposed.
-        assert decisions == [
-            {
-                "seq": 1,
-                "op_id": create_id,
-                "status": "applied",
-                "reason": None,
-                "result_entity_id": applied["operations"][0]["result_entity_id"],
-                "decided_by": "user",
-            },
-            {
-                "seq": 2,
-                "op_id": describe_id,
-                "status": "rejected",
-                "reason": "not now",
-                "result_entity_id": None,
-                "decided_by": "user",
-            },
-            {
-                "seq": 3,
-                "op_id": other_id,
-                "status": "pending",
-                "reason": None,
-                "result_entity_id": None,
-                "decided_by": None,
-            },
-        ]
-
-    def test_an_edited_individual_create_still_exports(self, client, graph, ontology):
-        hall = ontology.create_class(graph["vocab"], "Hall", parent_class_id=graph["room"]).id
-        study = {
-            "seq": 1,
-            "op": "create",
-            "kind": "individual",
-            "fields": {"class_ids": [graph["room"]], "title": "Study"},
-        }
-        proposal = _propose(client, graph, study, _describe_room(graph))
-        study_id, describe_id = _op_ids(proposal, 1, 2)
-        client.post(
-            f"/api/proposals/{proposal['id']}/apply",
-            json={"operation_ids": [study_id], "edits": {study_id: {"class_ids": [hall]}}},
-        )
-
-        response = client.get(f"/api/proposals/{proposal['id']}/decisions")
-
-        assert response.status_code == 200, response.text
-        decisions = response.json()
-        assert [(d["seq"], d["status"]) for d in decisions] == [(1, "applied"), (2, "pending")]
-        # No DR triple to carry: an edited individual create exports as applied
-        assert "fields" not in decisions[0]
-
-    def test_reverted_proposal_is_409(self, client, graph):
-        proposal = _propose(client, graph, _create_kit(seq=1, graph=graph))
-        client.post(
-            f"/api/proposals/{proposal['id']}/apply", json={"operation_ids": _op_ids(proposal, 1)}
-        )
-        assert client.post(f"/api/proposals/{proposal['id']}/revert").status_code == 200
-
-        response = client.get(f"/api/proposals/{proposal['id']}/decisions")
-        assert response.status_code == 409
-        assert "reverted" in response.json()["detail"]
-
-
 class TestGold:
     """GET /api/taxonomies/{id}/gold and its JSONL export."""
 
@@ -904,16 +694,6 @@ class TestGold:
         assert proposal_ids(proposal_id="nope") == []
         assert client.get(url, params={"proposal_id": first["id"]}).json()["total"] == 2
 
-    def test_a_revert_supersedes(self, client, graph):
-        proposal = self._decide(client, graph)
-        assert client.post(f"/api/proposals/{proposal['id']}/revert").status_code == 200
-        url = f"/api/taxonomies/{graph['taxonomy']}/gold"
-
-        # The rejection still stands; the applied decision is superseded.
-        assert [d["decision"] for d in client.get(url).json()["items"]] == ["rejected"]
-        items = client.get(url, params={"include_superseded": True}).json()["items"]
-        assert [d["superseded_by"] for d in items] == ["user", None]
-
     def test_exports_jsonl(self, client, graph):
         self._decide(client, graph)
 
@@ -934,34 +714,6 @@ class TestGold:
     def test_unknown_taxonomy_is_404(self, client):
         assert client.get("/api/taxonomies/nope/gold").status_code == 404
         assert client.get("/api/taxonomies/nope/gold/export").status_code == 404
-
-    def test_an_edit_without_a_dr_relationship_id_is_409(self, client, graph, ontology):
-        near = ontology.create_property_definition(
-            "near", "near", domain_class_id=graph["room"], range_class_id=graph["room"]
-        ).id
-        proposal = _propose(
-            client,
-            graph,
-            {
-                "seq": 1,
-                "op": "update",
-                "kind": "property",
-                "target_id": near,
-                "fields": {"title": "close to"},
-            },
-        )
-        [op_id] = _op_ids(proposal, 1)
-        client.post(
-            f"/api/proposals/{proposal['id']}/apply",
-            json={"operation_ids": [op_id], "edits": {op_id: {"title": "next to"}}},
-        )
-
-        response = client.get(f"/api/proposals/{proposal['id']}/decisions")
-        assert response.status_code == 409
-        assert "no DR relationship id" in response.json()["detail"]
-
-    def test_missing_proposal_is_404(self, client):
-        assert client.get("/api/proposals/nope/decisions").status_code == 404
 
 
 class FailingRevertService:
@@ -986,13 +738,13 @@ def _client_reverting_with(session_factory, ontology, error):
     return TestClient(app)
 
 
-class TestRevertErrors:
-    def test_a_refused_revert_is_409_nothing_changed(self, session_factory, ontology, graph):
+class TestWithdrawErrors:
+    def test_a_refused_rollback_is_409_nothing_changed(self, session_factory, ontology, graph):
         message = "Cannot revert batch run x; nothing was changed. event: no state"
         client = _client_reverting_with(session_factory, ontology, RevertRefusedError(message))
         proposal = _propose(client, graph, _describe_room(graph, seq=1))
 
-        response = client.post(f"/api/proposals/{proposal['id']}/revert")
+        response = client.post(f"/api/proposals/{proposal['id']}/withdraw", json={})
 
         assert response.status_code == 409
         assert response.json()["detail"] == {"message": message, "blocking": []}
@@ -1009,14 +761,14 @@ class TestRevertErrors:
             ),
         ],
     )
-    def test_any_other_revert_error_is_a_logged_500(
+    def test_any_other_rollback_error_is_a_logged_500(
         self, session_factory, ontology, graph, error, detail, caplog
     ):
         client = _client_reverting_with(session_factory, ontology, error)
         proposal = _propose(client, graph, _describe_room(graph, seq=1))
 
         with caplog.at_level(logging.ERROR):
-            response = client.post(f"/api/proposals/{proposal['id']}/revert")
+            response = client.post(f"/api/proposals/{proposal['id']}/withdraw", json={})
 
         assert response.status_code == 500
         assert response.json()["detail"] == detail
@@ -1215,8 +967,8 @@ class TestReopen:
         assert [d["decision"] for d in history] == ["applied", "applied_with_edits"]
         assert history[0]["superseded_by"] == "user"
 
-        # Reverting the whole proposal still undoes what stands, and only that.
-        assert client.post(f"{url}/revert").status_code == 200
+        # Undoing the run still undoes what stands, and only that.
+        undo_run(client.app.state.proposal_service, proposal["id"])
         assert self._titles(ontology) == ["Den"]
 
     def test_a_rejection_reopens_and_can_be_accepted(self, client, graph, ontology):
@@ -1374,7 +1126,7 @@ class TestAddIndividual(_ExtractedFromSource):
             f"/api/proposals/{proposal.id}/apply",
             json={"operation_ids": [proposal.operations[0].id]},
         )
-        assert client.post(f"/api/proposals/{proposal.id}/revert").status_code == 200
+        reverted_before_2078(client.app.state.proposal_service, proposal.id)
 
         response = client.post(
             f"/api/proposals/{proposal.id}/operations", json=self._body(graph, source)

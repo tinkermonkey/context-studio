@@ -153,7 +153,7 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
         ),
       ),
     ),
-  Toast: ({ isOpen, onClose, title, subtitle, _variant, duration = 4000, ...props }: any) => {
+  Toast: ({ isOpen, onClose, title, subtitle, variant = "info", duration = 4000, ...props }: any) => {
     React.useEffect(() => {
       if (isOpen && duration) {
         const timer = setTimeout(onClose, duration);
@@ -163,9 +163,16 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
 
     if (!isOpen) return null;
 
+    const urgent = variant === "error" || variant === "warning";
     return React.createElement(
       "div",
-      { className: `toast toast--${_variant}`, role: "status", "aria-live": "polite", ...props },
+      {
+        className: `toast toast--${variant}`,
+        role: urgent ? "alert" : "status",
+        "aria-live": urgent ? "assertive" : "polite",
+        "aria-atomic": "true",
+        ...props,
+      },
       React.createElement("div", { className: "toast__title" }, title),
       subtitle && React.createElement("div", { className: "toast__subtitle" }, subtitle),
       React.createElement(
@@ -388,10 +395,12 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
     return IP;
   })(),
   Sparkline: React.forwardRef(
-    ({ _data, _width, _height, _color, _area, _label, className = "", ...props }: any, ref: any) =>
+    ({ _data, _width, _height, _color, _area, label, className = "", ...props }: any, ref: any) =>
       React.createElement("div", {
         ref,
         className: ["sparkline", className].filter(Boolean).join(" "),
+        role: "img",
+        "aria-label": label ?? "trend sparkline",
         "data-testid": "sparkline",
         ...props,
       }),
@@ -976,6 +985,7 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
         ref,
         type: "checkbox",
         checked: !indeterminate && checked,
+        "aria-checked": indeterminate ? "mixed" : !!checked,
         className: [
           "tri-state",
           indeterminate && "tri-state--indeterminate",
@@ -1005,6 +1015,7 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
         {
           ref,
           className: ["page-header", className].filter(Boolean).join(" "),
+          role: "banner",
           "data-testid": "page-header",
           ...props,
         },
@@ -1089,10 +1100,12 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
         {
           ref,
           className: ["filterbar", className].filter(Boolean).join(" "),
+          role: "search",
           ...props,
         },
         React.createElement("input", {
           type: "text",
+          "aria-label": "Search",
           placeholder: searchPlaceholder,
           onChange: (e: any) => onSearchChange?.(e.target.value),
           "data-testid": "schema-search-input",
@@ -1148,6 +1161,7 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
           .filter(Boolean)
           .join(" "),
         role: variant === "warn" || variant === "error" ? "alert" : "note",
+        "data-testid": "form-callout",
         ...props,
       },
       children,
@@ -1226,6 +1240,8 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
           "data-depth": depth,
           "data-domain": domain,
           "data-kind": kind,
+          role: onSelect ? "button" : undefined,
+          "aria-pressed": onSelect ? !!selected : undefined,
           onClick: onSelect,
           ...props,
         },
@@ -1339,7 +1355,7 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
         {
           ref,
           className: ["segmented-control", className].filter(Boolean).join(" "),
-          role: "group",
+          role: "radiogroup",
           ...props,
         },
         options.map((option: any) =>

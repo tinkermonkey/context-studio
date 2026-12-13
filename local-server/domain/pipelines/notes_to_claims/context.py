@@ -10,7 +10,7 @@ affected_ids, so they resolve through domain.versioning.claim_refs.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from typing import Any, Optional, Union
 
 from domain.ontology.entities import (
@@ -78,6 +78,17 @@ class NoteContextRenderer:
         if isinstance(subject, ConceptScheme):
             return self._scheme_context(subject)
         return self._taxonomy_context(taxonomy)
+
+    def entity_names(self, ids: Iterable[str]) -> list[str]:
+        """How the context names these entities; an id that names none is left out."""
+        names = []
+        for entity_id in ids:
+            entity = self.subject(entity_id)
+            if isinstance(entity, AttributeDefinition):
+                names.append(self._attribute_name(entity))
+            elif entity is not None:
+                names.append(entity_name(entity))
+        return names
 
     def proposed(self, fields: Mapping[str, Any], proposed_new: Optional[str] = None) -> str:
         """

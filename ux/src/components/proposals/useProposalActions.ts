@@ -1,29 +1,19 @@
 import { useRef, useState } from "react";
 import {
   useApplyChangeProposal,
-  useExportProposalDecisions,
   useRejectChangeProposal,
   useReopenProposalOperations,
-  useRevertChangeProposal,
 } from "@/api/hooks/proposals";
 import { ApiError, isTimeout } from "@/api/client/interceptors";
 import { APPLY_TIMEOUT_MS } from "@/api/services/proposals";
 import type {
   ChangeProposal,
-  ChangeProposalRevertConflict,
   ProposedOperation,
   RejectionReason,
   ReviewAnnotation,
 } from "@/api/services/proposals";
 import { useToasts } from "@/components/ui/Toast";
-import { downloadJson } from "@/lib/download";
-import {
-  plural,
-  revertConflictOf,
-  splitBlocked,
-  splitStale,
-  type Resolutions,
-} from "./decisionModel";
+import { plural, splitBlocked, splitStale, type Resolutions } from "./decisionModel";
 import {
   nearMatchHeldIds,
   nearMatchHeldNote,
@@ -140,11 +130,11 @@ function message(error: unknown): string {
 }
 
 /**
- * Apply, reject, revert and export one proposal. Applies return the server's
+ * Apply, reject and export one proposal. Applies return the server's
  * error instead of throwing, so an editor can show a 422 next to its fields;
  * this hook toasts it too ("Apply failed", or a timeout warning), as applies
  * skip the global mutation toast. One apply or reject runs at a time. The last apply's operation ids
- * drive the results view; a refused (409) revert is kept for the page to explain.
+ * drive the results view.
  */
 /** Each operation's amended_at as the page shows it (null: as first proposed). */
 export function amendedAtShown(
@@ -161,14 +151,11 @@ export function useProposalActions(proposal: ChangeProposal | undefined) {
   const { toast } = useToasts();
   const apply = useApplyChangeProposal();
   const reject = useRejectChangeProposal();
-  const revert = useRevertChangeProposal();
   const reopen = useReopenProposalOperations();
-  const exportDecisions = useExportProposalDecisions();
   const [lastApplied, setLastApplied] = useState<string[] | null>(null);
   const [forceRequest, setForceRequest] = useState<ForceRequest | null>(null);
   // The waiting request, claimed once: by Apply anyway or by Cancel, whichever comes first.
   const pendingForce = useRef<ForceRequest | null>(null);
-  const [revertConflict, setRevertConflict] = useState<ChangeProposalRevertConflict | null>(null);
   // The edit each operation's last apply sent: the server keeps none for a failed one.
   const [lastEdits, setLastEdits] = useState<Edits>({});
   // Likewise the alternative each edited operation's last apply chose.
@@ -249,7 +236,6 @@ export function useProposalActions(proposal: ChangeProposal | undefined) {
       setLastApplied((previous) =>
         merge && previous ? [...new Set([...previous, ...operationIds])] : operationIds,
       );
-      setRevertConflict(null);
       return { proposal };
     } catch (error) {
       if (isTimeout(error)) {
@@ -454,40 +440,12 @@ export function useProposalActions(proposal: ChangeProposal | undefined) {
     await rejectOperations(others, keptNote(keep.seq));
   };
 
-  const revertProposal = async () => {
-    try {
-      const result = await revert.mutateAsync(id);
-      setLastApplied(null);
-      setRevertConflict(null);
-      toast(
-        "success",
-        "Proposal reverted",
-        `${result.events_reverted} change${result.events_reverted === 1 ? "" : "s"} undone`,
-      );
-    } catch (error) {
-      const conflict = revertConflictOf(error);
-      if (conflict) setRevertConflict(conflict);
-      else toast("error", "Revert failed", message(error));
-    }
-  };
-
-  const downloadDecisions = async () => {
-    try {
-      const decisions = await exportDecisions.mutateAsync(id);
-      downloadJson(`dr-decisions-${id.slice(0, 8)}.json`, decisions);
-    } catch {
-      // the global mutation toast reports it
-    }
-  };
-
   return {
     accept,
     acceptFresh,
     rejectOperations,
     reopenOperations,
     keepConflict,
-    revertProposal,
-    downloadDecisions,
     forceRequest,
     confirmForce,
     cancelForce,
@@ -496,20 +454,12 @@ export function useProposalActions(proposal: ChangeProposal | undefined) {
     lastResolutionOf,
     editFailed,
     editRefused,
-    /** Operation ids the last apply sent; null until one ran (or after a revert). */
+    /** Operation ids the last apply sent; null until one ran. */
     lastApplied,
     closeResults: () => setLastApplied(null),
-    revertConflict,
-    dismissRevertConflict: () => setRevertConflict(null),
-    busy:
-      pending !== null ||
-      apply.isPending ||
-      reject.isPending ||
-      reopen.isPending ||
-      revert.isPending,
+    busy: pending !== null || apply.isPending || reject.isPending || reopen.isPending,
     /** The apply or reject in flight, for a busy label; null when none is. */
     pending,
-    exporting: exportDecisions.isPending,
   };
 }
 

@@ -20,6 +20,7 @@ import {
   EntityHeader,
   EntityPageError,
   EntityPageLayout,
+  AlternativeLabels,
   ExternalReferences,
   IdentityCard,
   formatDate,
@@ -309,6 +310,7 @@ export function IndividualPage({ id }: { id: string }) {
               { key: "modified", value: formatDate(individual.last_modified) },
             ]}
           >
+            <AlternativeLabels labels={individual.alternative_labels} />
             <ExternalReferences references={individual.external_references} />
           </IdentityCard>
         }

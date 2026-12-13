@@ -1,0 +1,75 @@
+- type: add
+  elementId: application.applicationfunction.possible-duplicate-finder
+  layerName: application
+  after:
+    id: ae6c5550-cc6f-43ae-8e6d-131f69f34ce9
+    path: application.applicationfunction.possible-duplicate-finder
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Possible Duplicate Finder
+    description: "Finds what a pending or failed individual create may duplicate in its dataset as it is now: the same title in any class, the same individual_key in its classes, or a title embedding at or above the recognition threshold; each match says how it matched and the proposal that landed it. Evidence only: it never merges, rejects or redirects a create (#2067)."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/pipelines/individual_extraction/possible_duplicates.py
+          symbol: IndividualDuplicateFinder
+    metadata:
+      created_at: 2026-12-08T17:39:21.098Z
+      updated_at: 2026-12-08T17:39:21.098Z
+      version: 1
+  timestamp: 2026-12-08T17:39:21.110Z
+  sequenceNumber: 0
+
+- type: relationship-add
+  elementId: application.applicationfunction.possible-duplicate-finder::realizes::application.applicationservice.proposal-service
+  layerName: application
+  after:
+    source: application.applicationfunction.possible-duplicate-finder
+    target: application.applicationservice.proposal-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-08T17:39:21.641Z
+  sequenceNumber: 1
+
+- type: add
+  elementId: ux.actioncomponent.use-possible-duplicate
+  layerName: ux
+  after:
+    id: 5e5ec0e7-6056-4e69-994a-b460b3a01b47
+    path: ux.actioncomponent.use-possible-duplicate
+    spec_node_id: ux.actioncomponent
+    type: actioncomponent
+    layer_id: ux
+    name: Use Possible Duplicate
+    description: "Possible duplicate callout in the review inspector, on an individual create awaiting a decision: each match found since the proposal was made, why it matched and the proposal that landed it, with Use this one, which applies the create as that individual through chosen_alternatives so its relationships follow it. A create that failed on an exact title clash offers the clashing one as Use the existing one (#2067)."
+    attributes:
+      type: button
+      label: Use this one
+      style: secondary
+      channel: web
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/review/PossibleDuplicates.tsx
+          symbol: PossibleDuplicates
+    metadata:
+      created_at: 2026-12-08T17:39:22.005Z
+      updated_at: 2026-12-08T17:39:22.005Z
+      version: 1
+  timestamp: 2026-12-08T17:39:22.017Z
+  sequenceNumber: 2
+
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::composes::ux.actioncomponent.use-possible-duplicate
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: ux.actioncomponent.use-possible-duplicate
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-08T17:39:22.538Z
+  sequenceNumber: 3
+

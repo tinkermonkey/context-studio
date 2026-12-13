@@ -8,8 +8,7 @@ Verifies that a pass-2-introduced concept-object survives the full pipeline:
   object-ID resolution from in-pass individual cache)
 - including cross-document/cross-run deduplication behavior
 
-Tests cover both extraction modes (`_extract_triples_two_pass` and
-`_extract_triples_nlp_grounded`) to ensure identical behavior.
+`_extract_triples_two_pass` is the call site that types concept objects.
 """
 
 import inspect
@@ -655,28 +654,14 @@ class TestConceptObjectTypingFullPipeline:
         # property_definition_id should NOT be stamped (no property found)
         assert not all_relationship_triples[0]["predicate"].get("property_definition_id")
 
-    def test_both_extraction_modes_identical_behavior(
+    def test_two_pass_types_concept_objects(
         self, extraction_service, ontology_repo, ontology_with_properties
     ):
-        """
-        Requirement: Both _extract_triples_two_pass and _extract_triples_nlp_grounded
-        exhibit identical concept-object behavior.
-
-        This test verifies that both call sites use the same insertion point
-        (_type_concept_objects) and therefore produce identical results by
-        inspecting their source code for the shared call.
-        """
-        # Structural test: Verify both extraction modes call _type_concept_objects
+        """_extract_triples_two_pass types concept objects through _type_concept_objects."""
         two_pass_source = inspect.getsource(extraction_service._extract_triples_two_pass)
-        nlp_grounded_source = inspect.getsource(extraction_service._extract_triples_nlp_grounded)
-
-        # Both methods must contain the _type_concept_objects call
         assert (
             "_type_concept_objects" in two_pass_source
         ), "_extract_triples_two_pass must call _type_concept_objects"
-        assert (
-            "_type_concept_objects" in nlp_grounded_source
-        ), "_extract_triples_nlp_grounded must call _type_concept_objects"
 
         # Behavioral test: Verify shared _type_concept_objects produces correct output
         tax = ontology_with_properties["taxonomy"]

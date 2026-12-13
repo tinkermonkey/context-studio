@@ -52,8 +52,11 @@ from domain.pipelines.individual_extraction.orchestrator import (
     IndividualExtractionOrchestrator,
     IndividualExtractionState,
 )
-from scripts.dr_ontology_loader import DR_TAXONOMY_IDENTIFIER, import_dr_ontology
 from tests.integration.pipelines._harness.cassettes import CassetteLLMProvider
+from tests.integration.pipelines._harness.dr_spec import (
+    DR_SPEC_TAXONOMY_IDENTIFIER,
+    import_dr_spec_bundle,
+)
 from tests.integration.pipelines._harness.metrics import normalize_label
 
 _EPISODES_DIR = (
@@ -187,7 +190,7 @@ def _ground_typing_class_ids(triples: list[dict], by_alias: dict) -> None:
 async def run_full_pipeline_episode(
     episode: str,
     cassette_dir: Path,
-    dr_ontology_dir: Path,
+    dr_bundle: dict,
     embedding_service: EmbeddingService,
 ) -> EpisodeRunResult:
     """
@@ -206,8 +209,8 @@ async def run_full_pipeline_episode(
             ``tests/integration/fixtures/pipelines/individual_recognition/``).
         cassette_dir: Directory containing one LLM cassette per document,
             named ``{doc_stem}.json`` (e.g. ``doc_01.json``).
-        dr_ontology_dir: Path to the Documentation Robotics spec checkout to
-            import as the episode's ontology (see ``scripts.dr_ontology_loader``).
+        dr_bundle: The Documentation Robotics spec taxonomy, as a Context Studio
+            bundle, to import as the episode's ontology.
         embedding_service: Embedding service shared across the whole run, wired
             into the individual vector index and recognizer exactly as callers
             would in production. Caller-supplied rather than constructed here so
@@ -237,11 +240,11 @@ async def run_full_pipeline_episode(
         schema_index=None,
         individual_index=index,
     )
-    import_dr_ontology(ontology_service, cast(OntologyRepository, repo), dr_ontology_dir)
-    taxonomy = repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER)
+    import_dr_spec_bundle(session_factory, embedding_service, dr_bundle)
+    taxonomy = repo.get_by_identifier(DR_SPEC_TAXONOMY_IDENTIFIER)
     if taxonomy is None:
         raise EpisodeSetupError(
-            f"Import of {dr_ontology_dir} did not create the '{DR_TAXONOMY_IDENTIFIER}' taxonomy"
+            f"Import of the DR spec bundle did not create the '{DR_SPEC_TAXONOMY_IDENTIFIER}' taxonomy"
         )
 
     recognizer = CascadeIndividualRecognizer(

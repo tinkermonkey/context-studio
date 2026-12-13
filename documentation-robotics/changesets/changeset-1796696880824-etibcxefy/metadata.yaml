@@ -1,0 +1,10 @@
+id: changeset-1796696880824-etibcxefy
+name: 2025 advocate hit rate as built
+description: "#2025: corrects the planned advocate hit rate to the code: HitRate counts live in the advocate repository (not the claim service), joined to claims through the opinion notes."
+created: 2026-12-08T02:28:00.838Z
+modified: 2026-12-08T02:40:50.248Z
+status: committed
+baseSnapshot: v2:sha256:66191a22c972852d70c67890b93c229c68e67a27b5341763ea41290248a8a30f
+origin:
+  kind: plan
+purpose: plan

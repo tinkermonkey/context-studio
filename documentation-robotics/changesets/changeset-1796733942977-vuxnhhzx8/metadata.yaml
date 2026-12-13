@@ -1,0 +1,14 @@
+id: changeset-1796733942977-vuxnhhzx8
+name: claims-milestone-reached
+description: |-
+  Austin marked the milestone "Review keeps its reasons as judged claims" reached on 2026-12-08: all its issues (#2021, #2022, #2023, #2024, #2025, #2028, #2058) merged, #2026 and GitHub milestone 27 closed, House milestone reached.
+
+  **In scope:** `product.milestone.review-keeps-its-reasons-as-judged-claims` status planned → completed.
+
+  **Done when:** the milestone reads completed and `dr validate` shows 0 errors.
+created: 2026-12-08T12:45:43.006Z
+status: committed
+baseSnapshot: v2:sha256:8138859ce07c84988b011a1ad47215f05939a80790ea58ad34151554b4369f96
+origin:
+  kind: plan
+purpose: plan

@@ -1,9 +1,0 @@
-{
-  "39774af73adf16baef43a87311e454a9ef996dc8054557e43e564ddd9b4da262": {
-    "content": "{\"Services\": {\"label\": \"Service\", \"definition\": \"A self-contained, loosely coupled unit of functionality that exposes a contract and can be independently deployed and consumed by other components.\"}, \"Composition\": {\"label\": \"ServiceComposition\", \"definition\": \"The practice of combining multiple services so that together they fulfill a larger business function or process.\"}, \"Orchestration\": {\"label\": \"ServiceOrchestration\", \"definition\": \"The coordination of multiple services through a workflow that controls their execution order and interactions to achieve a business goal.\"}, \"Governance\": {\"label\": \"ServiceGovernance\", \"definition\": \"The set of policies and processes that manage service versioning, quality, and lifecycle across an architecture.\"}, \"collections\": {\"label\": \"ServiceCollection\", \"definition\": \"A grouping of related services that together make up a system or architectural structure.\"}, \"contracts\": {\"label\": \"ServiceContract\", \"definition\": \"A formal specification that defines the functionality, interfaces, and terms through which a service is accessed by consumers.\"}, \"functionality\": {\"label\": \"Functionality\", \"definition\": \"The specific capabilities or operations that a service provides to fulfill its purpose.\"}, \"business processes\": {\"label\": \"BusinessProcess\", \"definition\": \"A set of related, structured activities carried out within an organization to achieve a specific business outcome, often supported by composed services.\"}}",
-    "tokens_in": 338,
-    "tokens_out": 637,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  }
-}

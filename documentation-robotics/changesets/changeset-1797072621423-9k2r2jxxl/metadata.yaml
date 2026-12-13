@@ -1,0 +1,10 @@
+id: changeset-1797072621423-9k2r2jxxl
+name: remove-dr-spec-change-export
+description: "Context Studio no longer exports DR spec changes (#1911): the cs-dr-spec-changes/1 exporter, its script and the get_spec_changes MCP tool are deleted; the proposal document (#1894) replaces them."
+created: 2026-12-12T10:50:21.439Z
+modified: 2026-12-12T11:09:32.022Z
+status: committed
+baseSnapshot: v2:sha256:e530ade8675eb9db6ae1cf3736783604584e9e60377ad1b96848971cb14a326e
+origin:
+  kind: plan
+purpose: plan

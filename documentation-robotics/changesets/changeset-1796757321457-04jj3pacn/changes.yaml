@@ -1,0 +1,82 @@
+- type: add
+  elementId: application.applicationfunction.merge-individuals
+  layerName: application
+  after:
+    id: e2f8cd92-3cb6-4b98-84b4-709b3a4e478f
+    path: application.applicationfunction.merge-individuals
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Merge Individuals
+    description: "OntologyService.merge_individuals, applied for a proposal's merge operation: repoints the merged individuals' relationships to the survivor (dropping self-loops and ones identical to the survivor's), unions external references, adds their titles and alternative labels to the survivor's alternative_labels, copies their source passages under the merge, then deletes them, all as change events of the proposal's run so revert restores them. Refuses as a whole when a repointed relationship would leave its type's domain or range (#2068)."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/ontology/services.py
+          symbol: merge_individuals
+    metadata:
+      created_at: 2026-12-08T19:15:21.901Z
+      updated_at: 2026-12-08T19:15:21.901Z
+      version: 1
+  timestamp: 2026-12-08T19:15:21.915Z
+  sequenceNumber: 0
+
+- type: relationship-add
+  elementId: application.applicationfunction.merge-individuals::realizes::application.applicationservice.ontology-service
+  layerName: application
+  after:
+    source: application.applicationfunction.merge-individuals
+    target: application.applicationservice.ontology-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-08T19:15:22.517Z
+  sequenceNumber: 1
+
+- type: relationship-add
+  elementId: application.applicationfunction.merge-individuals::realizes::application.applicationservice.proposal-service
+  layerName: application
+  after:
+    source: application.applicationfunction.merge-individuals
+    target: application.applicationservice.proposal-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-08T19:15:23.095Z
+  sequenceNumber: 2
+
+- type: add
+  elementId: ux.componentinstance.merge-change
+  layerName: ux
+  after:
+    id: d6a8795b-1632-41f0-822c-c328f58864e6
+    path: ux.componentinstance.merge-change
+    spec_node_id: ux.componentinstance
+    type: componentinstance
+    layer_id: ux
+    name: Merge Change
+    description: "The review page's rendering of a merge operation: the survivor, the merged individuals by title (while pending, and after they're deleted, from merged_titles), and what moves; the operations list reads 'merge <survivor>, absorbs <names>' (#2068)."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/review/ReviewChange.tsx
+          symbol: MergeChange
+    metadata:
+      created_at: 2026-12-08T19:15:27.536Z
+      updated_at: 2026-12-08T19:15:27.536Z
+      version: 1
+  timestamp: 2026-12-08T19:15:27.551Z
+  sequenceNumber: 3
+
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::composes::ux.componentinstance.merge-change
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: ux.componentinstance.merge-change
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-08T19:15:28.139Z
+  sequenceNumber: 4
+

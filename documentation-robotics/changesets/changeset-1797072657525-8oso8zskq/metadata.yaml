@@ -1,0 +1,10 @@
+id: changeset-1797072657525-8oso8zskq
+name: Remove the DR claims importer (#1914)
+description: Context Studio imports claims through the generic context-studio-claims format (#1895); DR writes it from its live claims (documentation_robotics#1608). The DR-specific claims importer goes.
+created: 2026-12-12T10:50:57.539Z
+modified: 2026-12-12T11:00:37.875Z
+status: committed
+baseSnapshot: v2:sha256:e530ade8675eb9db6ae1cf3736783604584e9e60377ad1b96848971cb14a326e
+origin:
+  kind: plan
+purpose: plan

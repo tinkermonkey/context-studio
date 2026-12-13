@@ -1,0 +1,10 @@
+id: changeset-1796687150074-mngd4f3up
+name: 2022 claims record the proposal that resolves them
+description: "As built: a claim's resolved state is derived from applied proposal operations naming it (resolves_claim_ids), not stored on claims."
+created: 2026-12-07T23:45:50.087Z
+modified: 2026-12-07T23:46:24.047Z
+status: committed
+baseSnapshot: v2:sha256:148e0579a415dfaac5acd2c7e02347cf674fd9922b0a713d33d3bc233a4b264e
+origin:
+  kind: plan
+purpose: plan

@@ -24,6 +24,7 @@ import { AdvocateFormModal } from "./AdvocateFormModal";
 import { AdvocateInspector } from "./AdvocateInspector";
 import { RetireAdvocateDialog } from "./RetireAdvocateDialog";
 import { advocatesCopy } from "./copy";
+import { hitRatePercent } from "./hitRate";
 
 const copy = advocatesCopy;
 type Show = "active" | "all";
@@ -119,6 +120,21 @@ export function AdvocatesPage({ selectedId, onSelectedIdChange }: AdvocatesPageP
           </span>
         );
       },
+    },
+    {
+      key: "hit_rate",
+      label: copy.table.hitRate,
+      width: "110px",
+      render: (_, row) => (
+        <span
+          className="entity-muted-cell"
+          data-testid={`advocate-hit-rate-cell-${row.id}`}
+          title={copy.hitRate.explanation}
+        >
+          {hitRatePercent(row.hit_rate)}
+          {row.hit_rate.judged > 0 && ` · ${row.hit_rate.judged}`}
+        </span>
+      ),
     },
     {
       key: "version",

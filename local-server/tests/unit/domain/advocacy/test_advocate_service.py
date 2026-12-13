@@ -11,7 +11,7 @@ from dataclasses import replace
 
 import pytest
 
-from domain.advocacy.entities import Advocate, persona_digest
+from domain.advocacy.entities import Advocate, HitRate, persona_digest
 from domain.advocacy.exceptions import (
     AdvocateNotFoundError,
     AdvocateRetiredError,
@@ -28,6 +28,7 @@ class FakeAdvocates:
     def __init__(self) -> None:
         self.rows: dict[str, Advocate] = {}
         self.panels: dict[str, list[str]] = {}
+        self.judged: dict[str, dict[int, HitRate]] = {}
 
     def save(self, advocate: Advocate) -> Advocate:
         for other in self.rows.values():
@@ -55,6 +56,9 @@ class FakeAdvocates:
         for ids in self.panels.values():
             if advocate_id in ids:
                 ids.remove(advocate_id)
+
+    def hit_rates(self) -> dict[str, dict[int, HitRate]]:
+        return self.judged
 
 
 class FakeOntology:
@@ -320,6 +324,20 @@ def test_a_review_asks_the_panel_unless_advocates_are_named(service):
     service.set_panel("t1", [a.id])
     assert [x.id for x in service.advocates_to_ask("t1", None)] == [a.id]
     assert [x.id for x in service.advocates_to_ask("t1", [b.id, a.id, b.id])] == [b.id, a.id]
+
+
+def test_hit_rate_is_real_defects_over_judged_claims_and_none_before_any_is_judged():
+    assert HitRate().judged == 0 and HitRate().rate is None
+    rate = HitRate(real_defect=1, works_as_designed=2, judgment_call=1, out_of_scope=0)
+    assert rate.judged == 4 and rate.rate == 0.25
+    assert rate + HitRate(real_defect=3) == HitRate(4, 2, 1, 0)
+
+
+def test_the_service_gives_the_hit_rates_its_repository_counts(service, repo):
+    a = _ontologist(service)
+    assert service.hit_rates() == {}
+    repo.judged[a.id] = {1: HitRate(real_defect=2)}
+    assert service.hit_rates() == {a.id: {1: HitRate(real_defect=2)}}
 
 
 def test_a_review_with_nobody_to_ask_is_refused(service):

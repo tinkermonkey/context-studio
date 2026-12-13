@@ -128,33 +128,6 @@ class TestWhatTheVariantsRun:
             run_input = target.run_input(stripped)
             assert run_input["model"] == "claude-haiku-5-5"
 
-    async def test_the_open_v1_variant_runs_with_its_configurations_model(self, monkeypatch):
-        seen: list[dict] = []
-
-        class Recording:
-            def __init__(self, **_):
-                pass
-
-            async def execute(self, state):
-                seen.append(dict(state.input_data))
-                state.result = {"triples": []}
-                return state
-
-        resolver = benchmark_replay.pipeline_resolver()
-        selection = resolver.resolve(benchmark_replay.PIPELINE_TYPE, "open_v1")
-        monkeypatch.setattr(
-            benchmark_replay,
-            "pipeline_resolver",
-            lambda: _Resolver(selection, Recording),
-        )
-        variant = quality_tournament._make_open_v1_variant(None, None)
-        assert variant.model == selection.parameters["model"]
-        await variant.run_scenario(variant.base_config, "sme_waypoint_business_operations")
-        (run_input,) = seen
-        assert run_input["model"] == selection.parameters["model"]
-        assert run_input["model"] != "claude-opus-4-7"
-        assert run_input["max_tokens"] == selection.parameters["max_tokens"]
-
     def test_no_variant_and_no_helper_of_the_removed_grounded_variant_remains(self):
         assert not [name for name in dir(quality_tournament) if "grounded" in name.lower()]
         assert not hasattr(quality_tournament, "DEFAULT_PIPELINE_MODEL")
@@ -162,7 +135,11 @@ class TestWhatTheVariantsRun:
 
 class TestGuard:
     def test_the_guard_is_the_row_of_the_variant_that_runs_the_target(self):
-        results = [_row("default+grounding", 0.5), _row("default", 0.93), _row("open_v1", 0.03)]
+        results = [
+            _row("default+grounding", 0.5),
+            _row("default", 0.93),
+            _row("find_then_type", 0.03),
+        ]
         guard = _guard(results, {}, resolve_target(TWO_PASS))
 
         assert guard["applies"] is True
@@ -210,7 +187,7 @@ class TestGuard:
 
     def test_a_guard_that_applies_but_has_no_score_says_why(self):
         target = resolve_target(TWO_PASS)
-        unregistered = _guard([_row("open_v1")], {}, target)
+        unregistered = _guard([_row("unregistered")], {}, target)
         assert (unregistered["applies"], unregistered["status"]) == (True, "not_registered")
         assert "strict_f1" not in unregistered
         stale = {"default": {"calls": 17, "misses": 3}}
@@ -222,11 +199,11 @@ class TestStaleGate:
     VARIANTS = {
         "default": _variant("default", TWO_PASS, "extraction-default"),
         "default+grounding": _variant("default+grounding", TWO_PASS, "extraction-default"),
-        "open_v1": _variant("open_v1", "open_v1", "extraction-open-v1"),
+        "other": _variant("other", "other_impl", "extraction-other"),
     }
 
     def test_only_variants_that_run_the_target_gate_the_run(self):
-        stale = {name: {"calls": 4, "misses": 1} for name in ("default+grounding", "open_v1")}
+        stale = {name: {"calls": 4, "misses": 1} for name in ("default+grounding", "other")}
 
         assert _stale_for_target(stale, self.VARIANTS, resolve_target(TWO_PASS)) == [
             "default+grounding"
@@ -315,7 +292,7 @@ class TestLabels:
         assert (row["model"], row["variant"]) == ("m", "v")
 
     def test_the_digest_says_what_each_variant_ran_and_decides_no_promotion(self):
-        results = [_row("default"), _row("open_v1", 0.03, implementation="open_v1")]
+        results = [_row("default"), _row("find_then_type", 0.03, implementation=FIND_THEN_TYPE)]
         digest = _render_scoreboard_digest("run-1", results, {})
 
         assert "## What each variant ran" in digest
@@ -323,7 +300,7 @@ class TestLabels:
             "- **default**: implementation `default`, configuration "
             "`extraction-default`, model `claude-haiku-5-5`"
         ) in digest
-        assert "- **open_v1**: implementation `open_v1`" in digest
+        assert "- **find_then_type**: implementation `find_then_type`" in digest
         assert "A/B Evaluation" not in digest and "grounded_v1" not in digest
 
     @pytest.mark.parametrize("implementation", [TWO_PASS, FIND_THEN_TYPE])
@@ -369,7 +346,7 @@ class TestLabels:
 class TestTargetFlags:
     @pytest.mark.parametrize(
         "implementation, configuration",
-        [("no_such", None), (FIND_THEN_TYPE, "extraction-default"), ("open_v1", None)],
+        [("no_such", None), (FIND_THEN_TYPE, "extraction-default")],
     )
     def test_a_target_that_cannot_run_ends_the_tournament_before_it_loads_anything(
         self, implementation, configuration, capsys

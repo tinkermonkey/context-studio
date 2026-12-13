@@ -1,0 +1,222 @@
+- type: add
+  elementId: motivation.requirement.amending-restates-a-proposals-title-and-rationale
+  layerName: motivation
+  after:
+    id: 1327674a-73c5-409c-9cb0-e351f75c6764
+    path: motivation.requirement.amending-restates-a-proposals-title-and-rationale
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Amending restates a proposal's title and rationale
+    description: "#2077 (from #2070): an amendment can restate the open proposal's title and its proposal-level rationale, alone or with operation changes, so a rebase leaves no stale instruction behind. Restating them sends no operation back for review; a blank title is refused and a blank rationale clears it."
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-09T15:04:26.991Z
+      updated_at: 2026-12-09T15:04:26.991Z
+      version: 1
+  timestamp: 2026-12-09T15:04:27.090Z
+  sequenceNumber: 0
+#
+- type: relationship-add
+  elementId: motivation.requirement.a-proposer-amends-its-open-proposal-in-place::aggregates::motivation.requirement.amending-restates-a-proposals-title-and-rationale
+  layerName: motivation
+  after:
+    source: motivation.requirement.a-proposer-amends-its-open-proposal-in-place
+    target: motivation.requirement.amending-restates-a-proposals-title-and-rationale
+    predicate: aggregates
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:04:27.090Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: application.applicationfunction.proposal-amendment::satisfies::motivation.requirement.amending-restates-a-proposals-title-and-rationale
+  layerName: application
+  after:
+    source: application.applicationfunction.proposal-amendment
+    target: motivation.requirement.amending-restates-a-proposals-title-and-rationale
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:04:27.090Z
+  sequenceNumber: 2
+#
+- type: relationship-add
+  elementId: api.operation.amend-proposal::satisfies::motivation.requirement.amending-restates-a-proposals-title-and-rationale
+  layerName: api
+  after:
+    source: api.operation.amend-proposal
+    target: motivation.requirement.amending-restates-a-proposals-title-and-rationale
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:04:27.090Z
+  sequenceNumber: 3
+#
+- type: update
+  elementId: application.applicationfunction.proposal-amendment
+  layerName: application
+  before:
+    id: 1cfa18f9-eea8-4d52-b9e6-854d6f0df711
+    path: application.applicationfunction.proposal-amendment
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Proposal amendment
+    description: "ProposalService.amend: replaces, adds and removes pending operations of an open proposal by seq in one call, validating and scoping them as propose does (dry_run too), keeping each replaced version in amendments; then the approval policy runs over what changed, as on propose."
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/proposal_service.py
+          symbol: ProposalService.amend
+    metadata: &a2
+      created_at: 2026-11-24T12:39:53.767Z
+      updated_at: 2026-11-24T12:39:53.767Z
+      version: 1
+  after:
+    id: 1cfa18f9-eea8-4d52-b9e6-854d6f0df711
+    path: application.applicationfunction.proposal-amendment
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Proposal amendment
+    description: "ProposalService.amend: replaces, adds and removes pending operations of an open proposal by seq in one call, validating and scoping them as propose does (dry_run too), keeping each replaced version in amendments, and restates the proposal's title and rationale (#2077; neither sends an operation back for review); then the approval policy runs over the operations that changed, as on propose."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-09T15:04:30.541Z
+  sequenceNumber: 4
+#
+- type: update
+  elementId: api.operation.amend-proposal
+  layerName: api
+  before:
+    id: 175ae104-71b8-4f16-ab61-174b7a8afafe
+    path: api.operation.amend-proposal
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Amend Proposal
+    description: Replace, add or remove pending operations of an open proposal (dry_run validates only). 409 when the proposal is not open or a named operation is decided.
+    attributes: &a1
+      operationId: amend_proposal_api_proposals__proposal_id__amend_post
+      summary: Amend Proposal
+      tags: proposals
+      http_method: POST
+      http_path: /api/proposals/{proposal_id}/amend
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: amend_proposal
+    metadata: &a3
+      created_at: 2026-11-24T12:39:53.767Z
+      updated_at: 2026-11-24T12:39:53.767Z
+      version: 1
+  after:
+    id: 175ae104-71b8-4f16-ab61-174b7a8afafe
+    path: api.operation.amend-proposal
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Amend Proposal
+    description: Replace, add or remove pending operations of an open proposal, and restate its title and rationale (dry_run validates only). 409 when the proposal is not open; 422 for an invalid amendment (a decided or unknown seq, an invalid operation, a blank title).
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-09T15:04:30.561Z
+  sequenceNumber: 5
+#
+- type: update
+  elementId: api.requestbody.proposal-amend-request
+  layerName: api
+  before:
+    id: fd15fb42-71b1-4fae-a7d1-07f2ff724ef0
+    path: api.requestbody.proposal-amend-request
+    spec_node_id: api.requestbody
+    type: requestbody
+    layer_id: api
+    name: Proposal Amend Request
+    description: "{replace: [{seq, fields, rationale?, probability?, evidence?}], add: [operation drafts as in propose], remove: [seq], rationale?}: at least one of replace, add, remove."
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/schemas/proposals.py
+          symbol: ChangeProposalAmendRequest
+    metadata: &a2
+      created_at: 2026-11-24T12:39:53.769Z
+      updated_at: 2026-11-24T12:39:53.769Z
+      version: 1
+  after:
+    id: fd15fb42-71b1-4fae-a7d1-07f2ff724ef0
+    path: api.requestbody.proposal-amend-request
+    spec_node_id: api.requestbody
+    type: requestbody
+    layer_id: api
+    name: Proposal Amend Request
+    description: "{title?, rationale?, replace: [whole operations by seq, as in propose], add: [operation drafts as in propose], remove: [seq of pending operations]}: at least one of them. title restates the proposal's title (never blank); rationale its rationale (empty clears it)."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-09T15:04:30.569Z
+  sequenceNumber: 6
+#
+- type: update
+  elementId: business.businessevent.proposal-amended
+  layerName: business
+  before:
+    id: b0221a5f-4731-41d7-8b25-5949edfa8927
+    path: business.businessevent.proposal-amended
+    spec_node_id: business.businessevent
+    type: businessevent
+    layer_id: business
+    name: Proposal Amended
+    description: The proposer changed, added or removed pending operations of its open proposal.
+    attributes: &a1
+      type: external
+    metadata: &a2
+      created_at: 2026-11-24T12:40:02.838Z
+      updated_at: 2026-11-24T12:40:02.838Z
+      version: 1
+  after:
+    id: b0221a5f-4731-41d7-8b25-5949edfa8927
+    path: business.businessevent.proposal-amended
+    spec_node_id: business.businessevent
+    type: businessevent
+    layer_id: business
+    name: Proposal Amended
+    description: The proposer changed, added or removed pending operations of its open proposal, or restated its title and rationale.
+    attributes: *a1
+    metadata: *a2
+  timestamp: 2026-12-09T15:04:30.574Z
+  sequenceNumber: 7
+#
+- type: update
+  elementId: api.responses.amend-proposal-responses
+  layerName: api
+  before:
+    id: af56d383-7f3a-4c63-8e7b-f0ae3bd8a941
+    path: api.responses.amend-proposal-responses
+    spec_node_id: api.responses
+    type: responses
+    layer_id: api
+    name: Amend Proposal Responses
+    description: "200 the amended proposal (a dry run: validated only); 404 unknown proposal; 409 not open, or a named operation is decided; 422 an invalid operation."
+    metadata: &a1
+      created_at: 2026-11-24T12:40:18.623Z
+      updated_at: 2026-11-24T12:40:18.623Z
+      version: 1
+  after:
+    id: af56d383-7f3a-4c63-8e7b-f0ae3bd8a941
+    path: api.responses.amend-proposal-responses
+    spec_node_id: api.responses
+    type: responses
+    layer_id: api
+    name: Amend Proposal Responses
+    description: "200 the amended proposal (a dry run: validated only); 404 unknown proposal; 409 not open; 422 an invalid amendment (an unknown or decided seq, an invalid operation, a blank title), detail.errors by seq."
+    metadata: *a1
+  timestamp: 2026-12-09T15:04:33.906Z
+  sequenceNumber: 8
+#

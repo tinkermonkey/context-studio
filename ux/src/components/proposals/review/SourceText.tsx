@@ -5,6 +5,11 @@ export interface SourceTextProps {
   text: string;
   spans: KeyedSpan[];
   activeKey?: string | null;
+  /**
+   * Where the active item's highlight to bring into view starts: its first passage in
+   * its evidence, which the inspector lists first (#2066). Else its first in the text.
+   */
+  activeStart?: number;
   onSelectKey: (key: string) => void;
   "data-testid"?: string;
   /** The container's class. */
@@ -27,6 +32,7 @@ export function SourceText({
   text,
   spans,
   activeKey,
+  activeStart,
   onSelectKey,
   "data-testid": testId,
   className,
@@ -36,18 +42,30 @@ export function SourceText({
 }: SourceTextProps) {
   const segments = segmentText(text, spans);
   const containerRef = useRef<HTMLParagraphElement>(null);
+  // The item last selected by a click on one of its highlights: the reviewer is
+  // looking at that highlight, so the text stays where it is.
+  const clickedKey = useRef<string | undefined>(undefined);
 
-  // Bring the active item's first highlight into view inside the scrolling box.
+  // Bring the active item's highlight into view inside the scrolling box: the one
+  // at activeStart, else its first in the text.
   useEffect(() => {
     const box = containerRef.current;
     if (!box || !activeKey) return;
-    const mark = box.querySelector<HTMLElement>('mark[aria-current="true"]');
+    if (clickedKey.current === activeKey) {
+      clickedKey.current = undefined;
+      return;
+    }
+    const current = 'mark[aria-current="true"]';
+    const mark =
+      (activeStart !== undefined &&
+        box.querySelector<HTMLElement>(`${current}[data-start="${activeStart}"]`)) ||
+      box.querySelector<HTMLElement>(current);
     if (!mark) return;
     const top = mark.offsetTop;
     if (top < box.scrollTop || top + mark.offsetHeight > box.scrollTop + box.clientHeight) {
       box.scrollTo?.({ top: Math.max(0, top - box.clientHeight / 3), behavior: "smooth" });
     }
-  }, [activeKey, text]);
+  }, [activeKey, activeStart, text]);
 
   return (
     <p className={className} data-testid={testId} ref={containerRef}>
@@ -58,7 +76,11 @@ export function SourceText({
         const activeIndex = activeKey ? keys.indexOf(activeKey) : -1;
         const active = activeIndex >= 0;
         // Re-clicking an active segment moves to the next covering item (overlaps).
-        const select = () => onSelectKey(keys[(activeIndex + 1) % keys.length]);
+        const select = () => {
+          const key = keys[(activeIndex + 1) % keys.length];
+          if (key !== activeKey) clickedKey.current = key;
+          onSelectKey(key);
+        };
         const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();

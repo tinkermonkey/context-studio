@@ -616,22 +616,6 @@ api.requestbody.dataset-create-request:
     created_at: 2026-11-19T15:15:02.502Z
     updated_at: 2026-11-19T15:15:02.502Z
     version: 1
-api.requestbody.dr-spec-drift-request:
-  id: 992d59f8-d05b-4ab0-90f8-c85766735a69
-  path: api.requestbody.dr-spec-drift-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: DrSpecDriftRequest
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/drift.py
-        symbol: DrSpecDriftRequest
-  metadata:
-    created_at: 2026-11-19T15:15:02.502Z
-    updated_at: 2026-11-19T15:15:02.502Z
-    version: 1
 api.requestbody.enqueue-batch-runs-request:
   id: 2699e916-bd58-4acb-b354-5bf2c65751b4
   path: api.requestbody.enqueue-batch-runs-request
@@ -855,7 +839,7 @@ api.requestbody.bundle-document:
   type: requestbody
   layer_id: api
   name: Bundle Document
-  description: A context-studio-bundle JSON document (v3, whose entries may list previous_identifiers and whose top level may name its source revision; v0 to v2 still import), taken as a free-form object.
+  description: A context-studio-bundle JSON document (v3, whose entries may list previous_identifiers and whose top level may name its source revision; a class may carry standard_reference, evidence_signals and distinguish_from and an attribute its schema, all optional; v0 to v2 still import), taken as a free-form object.
   attributes:
     required: true
   metadata:
@@ -869,7 +853,7 @@ api.requestbody.proposal-amend-request:
   type: requestbody
   layer_id: api
   name: Proposal Amend Request
-  description: "{replace: [{seq, fields, rationale?, probability?, evidence?}], add: [operation drafts as in propose], remove: [seq], rationale?}: at least one of replace, add, remove."
+  description: "{title?, rationale?, replace: [whole operations by seq, as in propose], add: [operation drafts as in propose], remove: [seq of pending operations]}: at least one of them. title restates the proposal's title (never blank); rationale its rationale (empty clears it)."
   source_reference:
     provenance: manual
     locations:

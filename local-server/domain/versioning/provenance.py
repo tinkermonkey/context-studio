@@ -6,8 +6,9 @@ start, end, quote}, start and end being character offsets into the source's
 text (end exclusive), page its page, numbered from 1 (when it has pages). When the operation
 applies, each such passage becomes an EntitySource row for the entity it
 created or changed (or the existing individual a near match resolved to), so
-provenance outlives the extraction run. Reverting the proposal removes the
-rows its operations wrote; removing the source keeps them.
+provenance outlives the extraction run. Withdrawing the proposal, or its
+reversal taking effect, removes the rows its operations wrote; removing the
+source keeps them.
 
 `source_id` is a plain string, not a reference: sources are soft-deleted and
 provenance must outlive them.

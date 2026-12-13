@@ -279,11 +279,11 @@ product.milestone.design-system-and-visualization:
   type: milestone
   layer_id: product
   name: Design system and visualization
-  description: Set aside.
+  description: "Folded into 0.2.0 — Desktop app ready to distribute on 2026-12-13: its workstream and criteria moved there, and GitHub milestone 7 is closed."
   attributes:
-    status: proposed
+    status: cancelled
     documentation: |-
-      Set aside. The graph views and design system brought up to date: searchable selectors, labelled data and schema graphs linked to entity pages, Heimdall's latest graph components (including its layered-graph framework in place of the custom layout), and light-canvas fixes. GitHub milestone 7.
+      Folded into 0.2.0 — Desktop app ready to distribute on 2026-12-13: its workstream and criteria moved there, and GitHub milestone 7 is closed. The graph views and design system brought up to date: searchable selectors, labelled data and schema graphs linked to entity pages, Heimdall's latest graph components (including its layered-graph framework in place of the custom layout), and light-canvas fixes.
 
       - [ ] Searchable Layers and Classes selectors in the graph view (#1318)
       - [ ] A labelled data graph and an ontology (schema) graph view (#1319)
@@ -641,18 +641,15 @@ product.milestone.notarized-public-release:
   type: milestone
   layer_id: product
   name: Notarized public release
-  description: The macOS desktop app signed with a Developer ID and notarized by Apple, so people outside the project can install it, with its payload pinned and slimmed, secrets in the keychain and clear upstream errors.
+  description: The macOS desktop app signed with a Developer ID and notarized by Apple, with keys in the keychain, so people outside the project can install it. Follows 0.2.0 — Desktop app ready to distribute, which took in the payload and upstream-error work.
   attributes:
     status: active
     documentation: |-
-      The macOS desktop app signed with a Developer ID and notarized by Apple, so people outside the project can install it, with its payload pinned and slimmed, secrets in the keychain and clear upstream errors. Waits on the Apple Developer Program decision. GitHub milestone 23.
+      The macOS desktop app signed with a Developer ID and notarized by Apple, with keys in the keychain, so people outside the project can install it. Follows 0.2.0 — Desktop app ready to distribute, which took in the payload and upstream-error work. Waits on the Apple Developer Program decision. GitHub milestone 23.
 
       - [ ] The release .app and DMG are signed with a Developer ID and notarized
       - [ ] A fresh Mac installs from the DMG and launches without a Gatekeeper warning
-      - [ ] The payload's packages are pinned to the versions the tests run (#1858)
-      - [ ] Embeddings run without PyTorch, or the payload size it costs is justified (#1880)
       - [ ] LLM keys and the MCP token live in the macOS keychain (#1727)
-      - [ ] A reference service that is down gives the user a clear error (#1877)
   metadata:
     created_at: 2026-12-03T13:36:26.155Z
     updated_at: 2026-12-03T13:36:26.155Z
@@ -689,14 +686,14 @@ product.milestone.context-studio-holds-nothing-dr-specific:
   name: Context Studio holds nothing DR-specific
   description: Context Studio offers only standard, stable interfaces and data models for exchange (its bundle, SSSOM and the like), and Documentation Robotics owns every translation to and from its spec and models.
   attributes:
-    status: active
+    status: completed
     documentation: |-
-      Context Studio offers only standard, stable interfaces and data models for exchange (its bundle, SSSOM and the like), and Documentation Robotics owns every translation to and from its spec and models. Waits on the decision of what moves to DR and which standard interfaces replace it. GitHub milestone 25.
+      Context Studio offers only standard, stable interfaces and data models for exchange (its bundle, SSSOM and the like), and Documentation Robotics owns every translation to and from its spec and models. Waits on the decision of what moves to DR and which standard interfaces replace it. GitHub milestone 25. Reached 2026-12-12.
 
-      - [ ] Every DR-specific script, schema, migration, test and UI surface in Context Studio is listed with the standard interface that replaces it
-      - [ ] The translation work that leaves is tasks and issues in the Documentation Robotics project
-      - [ ] Context Studio exchanges with DR only through standard formats
-      - [ ] No DR-specific code is left in Context Studio's server, scripts or UI
+      - [x] Every DR-specific script, schema, migration, test and UI surface in Context Studio is listed with the standard interface that replaces it
+      - [x] The translation work that leaves is tasks and issues in the Documentation Robotics project
+      - [x] Context Studio exchanges with DR only through standard formats
+      - [x] No DR-specific code is left in Context Studio's server, scripts or UI
   metadata:
     created_at: 2026-12-03T13:36:26.155Z
     updated_at: 2026-12-03T13:36:26.155Z
@@ -719,4 +716,98 @@ product.milestone.agents-propose-spec-changes-without-workarounds:
   metadata:
     created_at: 2026-12-04T17:34:37.545Z
     updated_at: 2026-12-04T17:34:37.545Z
+    version: 1
+product.milestone.review-keeps-its-reasons-as-judged-claims:
+  id: 1da91ed0-314a-406e-aa6b-6c08e3101dad
+  path: product.milestone.review-keeps-its-reasons-as-judged-claims
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: Review keeps its reasons as judged claims
+  description: "Context Studio's claims are used in its own review loop: proposal review and advocate review split their reasons into triaged claims, SME conversations record claims and verdicts over MCP, a proposal closes the claims it resolves, claims never lose a judgment, and advocates get a hit rate from verdicts. Workstream Use claims in review (#2026), GitHub milestone 27."
+  attributes:
+    status: completed
+    documentation: |-
+      Criteria:
+      - An SME's stated problem in a conversation becomes a claim and their judgment a verdict with their name; judge_claim refuses a verdict without adjudicated_by (#2021)
+      - A proposal sent with claims it resolves marks them resolved on apply; the Claims page and list_claims show and filter the state (#2022)
+      - A forced re-split leaves judged claims in place as superseded, a changed verdict keeps the old one, notes are stored once, and the export carries states, history and supersession (#2028)
+      - After a proposal is decided, its reasons are claims with triage; claims from Austin's own reasons wait for a one-click agree (#2023)
+      - An advocate review's oppose and concern opinions become triaged claims with source agent naming the advocate version (#2024)
+      - An advocate with judged claims shows its hit rate per version in the app and over MCP (#2025)
+  metadata:
+    created_at: 2026-12-05T13:11:08.310Z
+    updated_at: 2026-12-05T13:11:08.310Z
+    version: 1
+product.milestone.agents-use-context-studio-without-workarounds:
+  id: ced8a838-a11d-4f06-ac0b-be38425d5c60
+  path: product.milestone.agents-use-context-studio-without-workarounds
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: Agents use Context Studio without workarounds
+  description: "The open dogfood issues are fixed: the proposal API reads the way agents call it, revert proposes the reversal, extraction fills class attributes, bundle v3 round-trips class definitions, and worktree, migration and pipeline tooling works first time."
+  attributes:
+    status: completed
+    documentation: |-
+      The open dogfood issues are fixed: the proposal API reads the way agents call it, revert proposes the reversal, extraction fills class attributes, bundle v3 round-trips class definitions, and worktree, migration and pipeline tooling works first time. GitHub milestone 28.
+
+      Reached 2026-12-09.
+
+      - [x] Every issue in GitHub milestone 28 is closed by a merged PR (#2086, #2089, #2090, #2091, #2093, #2095, #2096, #2097)
+      - [x] main CI is green
+      - [x] The DR model describes what merged (each PR's changeset landed)
+      - [x] House and GitHub agree
+  metadata:
+    created_at: 2026-12-09T17:24:21.801Z
+    updated_at: 2026-12-09T17:24:21.801Z
+    version: 1
+product.milestone.bundle-import-and-export-are-safe-for-agents:
+  id: b5084ba5-f2c2-472a-9ad7-a973a76d4b1a
+  path: product.milestone.bundle-import-and-export-are-safe-for-agents
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: Bundle import and export are safe for agents
+  description: "The open dogfood issues on bundles are fixed: an import can ask for a review-only proposal and a compact answer, never closes another open proposal without saying so, and the bundle format says how its versions stay compatible."
+  attributes:
+    status: completed
+    documentation: |-
+      The open dogfood issues on bundles are fixed: an import can ask for a review-only proposal and a compact answer (#2085), never closes another open proposal without saying so (#2088), and the bundle format says how its versions stay compatible (#2094), which the import itself follows (#2106). GitHub milestone 29.
+
+      Reached 2026-12-10.
+
+      - [x] Every issue in GitHub milestone 29 is closed by a merged PR (#2103, #2104, #2105, #2108)
+      - [x] main CI is green
+      - [x] The DR model describes what merged (each PR's changeset landed)
+      - [x] House and GitHub agree
+  metadata:
+    created_at: 2026-12-09T21:22:20.709Z
+    updated_at: 2026-12-09T21:22:20.709Z
+    version: 1
+product.milestone.n-0-2-0-desktop-app-ready-to-distribute:
+  id: 6cfcb7a7-4469-425d-b5e2-c6745f494245
+  path: product.milestone.n-0-2-0-desktop-app-ready-to-distribute
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: 0.2.0 — Desktop app ready to distribute
+  description: "The macOS desktop app in a state worth handing to someone else, short of Apple signing: a pinned, smaller payload, clear upstream errors, demo data from the repo, readable UI in both canvas modes, graph views on Heimdall's current components, and bulk proposal operations. GitHub milestone 30; takes in the former Design system and visualization milestone."
+  attributes:
+    status: active
+    documentation: |-
+      The macOS desktop app in a state worth handing to someone else, short of Apple signing: a pinned, smaller payload, clear upstream errors, demo data from the repo, readable UI in both canvas modes, graph views on Heimdall's current components, and bulk proposal operations. GitHub milestone 30; takes in the former Design system and visualization milestone.
+
+      - [ ] The payload's packages are pinned to the versions the tests run (#1858)
+      - [ ] Embeddings run without PyTorch, or the payload size it costs is justified (#1880)
+      - [ ] A reference service that is down gives the user a clear error (#1877)
+      - [ ] A fresh workspace reaches the demo state from the repo's demo datasets, and first run offers the user-facing ones (#1939)
+      - [ ] Drawer labels, inputs and checkboxes read correctly in both canvas modes (#1545, #1321)
+      - [ ] The graph views use Heimdall's current graph components, with searchable selectors, a labelled data graph, a schema graph and nodes linked to entity pages (#1448, #1318, #1319, #1320)
+      - [ ] Proposal authors can delete or move by filter as one reviewed operation (#1468)
+      - [ ] The UX runs on Heimdall 0.24.0 or later (#2126)
+      - [ ] A changelog covers the milestone and every version file says 0.2.0 (#2127)
+  metadata:
+    created_at: 2026-12-13T14:16:30.745Z
+    updated_at: 2026-12-13T14:16:30.745Z
     version: 1

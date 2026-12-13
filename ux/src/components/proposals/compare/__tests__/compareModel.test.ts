@@ -159,7 +159,7 @@ describe("proposals to compare with", () => {
       pipeline_type: "schema_extraction",
     });
     const mine = extraction("s1", "default", { origin: schemaOrigin("default") });
-    const other = extraction("s2", "open_v1", { origin: schemaOrigin("open_v1") });
+    const other = extraction("s2", "text_only", { origin: schemaOrigin("text_only") });
     expect(comparableProposals(mine, [mine, other])).toEqual([]);
   });
 

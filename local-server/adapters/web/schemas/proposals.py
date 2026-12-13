@@ -8,7 +8,7 @@ import logging
 from datetime import datetime
 from typing import Annotated, Any, Collection, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from adapters.web.schemas.mappings import MappingInUseResponse
 from adapters.web.schemas.ontology import SourceRevisionSchema
@@ -26,11 +26,13 @@ from domain.versioning.proposals import (
     RUN_METADATA_KEYS,
     ChangeProposal,
     ChangeScope,
+    DuplicateMatch,
     Landing,
     OperationCount,
     OperationKind,
     OperationStatus,
     OperationType,
+    PossibleDuplicate,
     ProposalOrigin,
     ProposalSource,
     ProposalStatus,
@@ -39,7 +41,6 @@ from domain.versioning.proposals import (
     ResolutionStrategy,
     count_operations,
 )
-from domain.versioning.yielding import DatasetImpact
 
 logger = logging.getLogger(__name__)
 
@@ -73,10 +74,16 @@ class ProposedOperationRequest(BaseModel):
     """One operation as proposed."""
 
     seq: int = Field(..., description="Position in the proposal; operations apply in this order")
-    op: OperationType = Field(..., description="create, update, move or delete")
+    op: OperationType = Field(
+        ...,
+        description="create, update, move, delete, or merge (individuals only: fold the "
+        "individuals in fields.merged_ids into the target)",
+    )
     kind: OperationKind = Field(..., description="The kind of entity targeted")
     target_id: Optional[str] = Field(
-        default=None, description="The existing entity (update, move, delete); omit for a create"
+        default=None,
+        description="The existing entity (update, move, delete); for a merge, the individual "
+        "that survives; omit for a create",
     )
     ref: Optional[str] = Field(
         default=None,
@@ -86,7 +93,8 @@ class ProposedOperationRequest(BaseModel):
     fields: dict[str, Any] = Field(
         default_factory=dict,
         description="For a create, every field; for an update, only the changed ones; "
-        "for a move, the new parent, scheme or taxonomy. An update may give description, "
+        "for a move, the new parent, scheme or taxonomy; for a merge, only merged_ids (a list "
+        "of existing individual ids of the target's dataset). An update may give description, "
         'vision or standard_reference as anchored edits instead of a whole value: {"edits": [{"after": anchor, '
         '"insert": text} | {"replace": anchor, "with": text} | {"delete": anchor}, ...]}, '
         "applied in order; each anchor must appear exactly once in the current text. An "
@@ -118,6 +126,22 @@ class ProposedOperationRequest(BaseModel):
         'by id, identifier or "$<ref>" of an earlier create of the same kind. A relationship '
         "type's domain and range are compared with the deleted type's (see replacement_check); "
         "a class's replacement tells a mirroring client what to migrate its elements to",
+    )
+    resolves_claim_ids: list[str] = Field(
+        default_factory=list,
+        description="Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were. Each must be a claim of the proposal's taxonomy",
+    )
+
+
+class NewProposedOperationRequest(ProposedOperationRequest):
+    """An operation of a new proposal: its seq may be left out."""
+
+    seq: Optional[int] = Field(  # type: ignore[assignment]  # optional on create only
+        default=None,
+        description=(
+            "Position in the proposal; operations apply in this order. Left out, it is the "
+            "operation's position in the list, counting from 1"
+        ),
     )
 
 
@@ -158,7 +182,10 @@ class ChangeProposalCreateRequest(BaseModel):
 
     taxonomy_id: str = Field(..., description="The taxonomy the changes are about")
     title: str = Field(..., min_length=1, description="A short summary")
-    rationale: Optional[str] = Field(default=None, description="Why these changes, as a whole")
+    rationale: Optional[str] = Field(
+        default=None,
+        description="Why these changes, as a whole, in markdown: the review page renders it",
+    )
     source: ProposalSource = Field(ProposalSource.USER, description="Who or what proposed them")
     source_detail: Optional[str] = Field(
         default=None, description="More about the source (MCP client, conversation id, bundle file)"
@@ -170,7 +197,7 @@ class ChangeProposalCreateRequest(BaseModel):
             " against; defaults to the revision the taxonomy was last imported at"
         ),
     )
-    operations: list[ProposedOperationRequest] = Field(..., description="The operations")
+    operations: list[NewProposedOperationRequest] = Field(..., description="The operations")
     dataset_id: Optional[str] = Field(
         default=None,
         description="The dataset its individual and relationship operations are in; may be "
@@ -195,6 +222,14 @@ class ChangeProposalCreateRequest(BaseModel):
         description="Open proposals on the same taxonomy this one replaces: once it is "
         "stored, each is withdrawn (what it applied rolled back) and linked to it",
     )
+
+    @model_validator(mode="after")
+    def _number_operations(self) -> "ChangeProposalCreateRequest":
+        """An operation with no seq gets its position in the list, counting from 1."""
+        for position, operation in enumerate(self.operations, start=1):
+            if operation.seq is None:
+                operation.seq = position
+        return self
 
     @field_validator("client_metadata")
     @classmethod
@@ -259,8 +294,7 @@ class ChangeProposalApplyRequest(BaseModel):
         description="Operation id -> the reviewer's corrections, for ops in operation_ids. "
         "A property update/delete's edit is the complete Context Studio fields to apply as a "
         "property-definition update instead of the proposed ones (an edited delete applies as "
-        "an update); for a dr_spec proposal the identifier and DR external reference follow "
-        "from the triple (canonical_predicate, domain_class_id, range_class_id). An individual "
+        "an update). An individual "
         "create's edit sets only title (non-empty) and/or class_ids (a non-empty list of class "
         "ids of the proposal's taxonomy), overriding the proposed values; the individual is "
         "created with the merged fields, recorded as applied_fields. An individual create "
@@ -304,9 +338,18 @@ class ChangeProposalApplyRequest(BaseModel):
 class ChangeProposalAmendRequest(BaseModel):
     """
     Change an open proposal in place, as its proposer (#1624): replace pending
-    or failed operations by seq, add operations, remove pending ones.
+    or failed operations by seq, add operations, remove pending ones, restate
+    its title and rationale (#2077).
     """
 
+    title: Optional[str] = Field(
+        None, min_length=1, description="Its new title; left out, the title is kept"
+    )
+    rationale: Optional[str] = Field(
+        None,
+        description="Its new rationale as a whole (an empty string clears it); left out, it "
+        "is kept. Restating title or rationale sends no operation back for review",
+    )
     replace: list[ProposedOperationRequest] = Field(
         default_factory=list,
         description="Whole operations, each replacing the pending or failed operation with "
@@ -318,7 +361,8 @@ class ChangeProposalAmendRequest(BaseModel):
     )
     remove: list[int] = Field(
         default_factory=list,
-        description="Seqs of pending or failed operations to withdraw (not a decision)",
+        description="Seqs of pending operations to withdraw (not a decision); replace a "
+        "failed one instead",
     )
 
 
@@ -512,26 +556,6 @@ class BlockingEdgeResponse(BaseModel):
     dataset_id: Optional[str] = Field(
         default=None, description="The relationship's dataset: its source individual's"
     )
-
-
-class DatasetImpactResponse(BaseModel):
-    """
-    What a schema operation will do to the data of a dataset that yields to the
-    schema. Information only: such data never blocks the operation.
-    """
-
-    model_config = ConfigDict(from_attributes=True)
-
-    dataset_id: str
-    identifier: str
-    title: str
-    relationships_moved: int = Field(
-        default=0, description="Moved to the delete's replacement type"
-    )
-    relationships_dropped: int = 0
-    individuals_untyped: int = Field(default=0, description="Lose the deleted class, keep others")
-    individuals_dropped: int = Field(default=0, description="The deleted class was their only one")
-    values_dropped: int = Field(default=0, description="Values of the deleted attribute")
 
 
 class ReplacementTypeResponse(BaseModel):
@@ -803,6 +827,42 @@ class AlternativeResponse(BaseModel):
     )
 
 
+class PossibleDuplicateResponse(BaseModel):
+    """An individual already in the dataset that an individual create may duplicate."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    individual_id: str = Field(..., description="The existing individual")
+    title: str = Field(..., description="Its title")
+    class_ids: list[str] = Field(..., description="Its classes")
+    class_titles: list[str] = Field(..., description="Their titles, in the same order")
+    matched_by: DuplicateMatch = Field(
+        ...,
+        description="Why it was flagged: title (the same title, ignoring case, in any class "
+        "of the dataset), key (the same individual_key among the create's classes: "
+        "'Mastodon' and 'Mastodon Inc.') or similarity (a title embedding at least as close "
+        "as the recognition threshold)",
+    )
+    similarity: Optional[float] = Field(
+        default=None, description="The title similarity, 0 to 1, when matched_by is similarity"
+    )
+    same_class: bool = Field(
+        ...,
+        description="It is in one of the create's classes; with matched_by title, applying "
+        "the create as proposed fails (duplicate title)",
+    )
+    offered: bool = Field(
+        ...,
+        description="It was among the create's alternatives (near matches) when proposed; "
+        "false when it is new since",
+    )
+    created_at: Optional[datetime] = Field(default=None, description="When it was created")
+    proposal_id: Optional[str] = Field(
+        default=None, description="The proposal whose apply created it, when the history says"
+    )
+    proposal_title: Optional[str] = Field(default=None, description="That proposal's title")
+
+
 class ProposedOperationResponse(BaseModel):
     """One proposed operation and its outcome."""
 
@@ -831,6 +891,21 @@ class ProposedOperationResponse(BaseModel):
         description="An individual create only: its near matches, individuals already in the "
         'dataset it may be. Choose one at apply with chosen_alternatives {"kind": "existing", '
         '"entity_id"}',
+    )
+    merged_titles: dict[str, str] = Field(
+        default_factory=dict,
+        description="A merge only: the title of each merged individual by id, from the "
+        "individual or, once deleted, from its delete change event",
+    )
+    possible_duplicates: list[PossibleDuplicateResponse] = Field(
+        default_factory=list,
+        description="An individual create that is pending or failed, or was applied by this "
+        "call: the individuals already in the dataset, as it is now, that it may duplicate, "
+        "strongest first, with how each matched and where it came from. Evidence only: "
+        "applying the create still creates it, and nothing merges or rejects it. To use an "
+        'existing one instead, apply with chosen_alternatives {"kind": "existing", '
+        '"entity_id"} (an individual flagged since the proposal was made is accepted too). '
+        "Empty when a read leaves it out (a list) and for a decided create",
     )
     scope: ChangeScope
     status: OperationStatus
@@ -865,12 +940,6 @@ class ProposedOperationResponse(BaseModel):
         default=False,
         description="Pending or failed, and its target is gone or a field it touches "
         "changed since proposed; applying it needs force_stale",
-    )
-    dataset_impact: list[DatasetImpactResponse] = Field(
-        default_factory=list,
-        description="A pending or failed schema operation (relationship-type delete or "
-        "retarget, class or attribute delete): what it will do to the data of each dataset "
-        "that yields to the schema. Information only; that data never blocks it",
     )
     type_usage: Optional[DeleteBlockersResponse] = Field(
         default=None,
@@ -949,6 +1018,10 @@ class ProposedOperationResponse(BaseModel):
         default_factory=list,
         description="Its earlier versions, oldest first, each {fields, base, rationale, "
         "probability, evidence, amended_at}: what each amendment replaced",
+    )
+    resolves_claim_ids: list[str] = Field(
+        default_factory=list,
+        description="Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were",
     )
     text_edits: dict[str, list[dict[str, str]]] = Field(
         default_factory=dict,
@@ -1051,9 +1124,16 @@ class ChangeProposalResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: str = Field(..., description="Also the batch run id its applied changes are tagged with")
+    review_url: Optional[str] = Field(
+        default=None,
+        description=(
+            "The proposal's review page; set on the answer to a create (not a dry run), and "
+            "left out when server.ui_base_url is null"
+        ),
+    )
     taxonomy_id: str
     title: str
-    rationale: Optional[str] = None
+    rationale: Optional[str] = Field(default=None, description="Why these changes, in markdown")
     source: ProposalSource
     source_detail: Optional[str] = None
     created_at: datetime
@@ -1095,9 +1175,8 @@ class ChangeProposalResponse(BaseModel):
     )
     client_metadata: dict[str, Any] = Field(
         default_factory=dict,
-        description="What the proposing client keeps on the proposal for itself (e.g. a DR "
-        "reflection plan's predicate_retirements: [{from, to, note}]); Context Studio acts "
-        "on none of it",
+        description="What the proposing client keeps on the proposal for itself; Context "
+        "Studio acts on none of it",
     )
     origin: Optional[ProposalOriginResponse] = Field(
         default=None,
@@ -1116,11 +1195,12 @@ class ChangeProposalResponse(BaseModel):
         replacement_checks: Optional[dict[str, ReplacementCheck]] = None,
         auto_apply_ids: Optional[Collection[str]] = None,
         type_usage: Optional[dict[str, DeleteBlockers]] = None,
-        dataset_impacts: Optional[dict[str, list[DatasetImpact]]] = None,
         alternative_titles: Optional[dict[str, str]] = None,
+        merged_titles: Optional[dict[str, str]] = None,
         domain_range_mismatches: Optional[dict[str, str]] = None,
         links: Collection[ProposalLinkResponse] = (),
         mapping_uses: Optional[dict[str, list[MappingUse]]] = None,
+        possible_duplicates: Optional[dict[str, list[PossibleDuplicate]]] = None,
     ) -> "ChangeProposalResponse":
         """
         Build the response, flagging the operations in stale_ids, with their blockers.
@@ -1130,10 +1210,10 @@ class ChangeProposalResponse(BaseModel):
                 ProposalService.auto_apply_operation_ids); given, the response
                 is a dry run and each operation says whether it would auto-apply
             type_usage: See ProposalService.type_usage
-            dataset_impacts: See ProposalService.dataset_impacts
             alternative_titles: See ProposalService.alternative_titles
             domain_range_mismatches: See ProposalService.domain_range_mismatches
             mapping_uses: See ProposalService.mapping_uses
+            possible_duplicates: See ProposalService.possible_duplicates
         """
         blockers = blockers or {}
         checks = replacement_checks or {}
@@ -1163,7 +1243,6 @@ class ChangeProposalResponse(BaseModel):
                     blockers.get(o.id),
                     checks.get(o.id),
                     (type_usage or {}).get(o.id),
-                    (dataset_impacts or {}).get(o.id, []),
                 )
                 for o in proposal.operations
             ],
@@ -1177,6 +1256,16 @@ class ChangeProposalResponse(BaseModel):
                 operation.mapping_in_use = MappingInUseResponse.from_domain(
                     found, proposal.taxonomy_id
                 )
+        flags = possible_duplicates or {}
+        for operation in response.operations:
+            operation.possible_duplicates = [
+                PossibleDuplicateResponse.model_validate(d) for d in flags.get(operation.id, [])
+            ]
+        named = merged_titles or {}
+        for operation in response.operations:
+            operation.merged_titles = {
+                i: named[i] for i in operation.fields.get("merged_ids") or [] if i in named
+            }
         titles = alternative_titles or {}
         for operation in response.operations:
             for alternative in operation.alternatives:
@@ -1225,7 +1314,6 @@ def _operation(
     blockers: Optional[DeleteBlockers],
     check: Optional[ReplacementCheck],
     usage: Optional[DeleteBlockers] = None,
-    impacts: Collection[DatasetImpact] = (),
 ) -> ProposedOperationResponse:
     response = ProposedOperationResponse.model_validate(operation)
     response.stale = stale
@@ -1235,7 +1323,6 @@ def _operation(
         response.replacement_check = ReplacementCheckResponse.model_validate(check)
     if usage is not None:
         response.type_usage = DeleteBlockersResponse.model_validate(usage)
-    response.dataset_impact = [DatasetImpactResponse.model_validate(i) for i in impacts]
     response.reflection = _reflection(operation)
     advice = advice_from_evidence(operation.evidence)
     response.litmus = LitmusAdviceResponse.from_advice(advice) if advice is not None else None
@@ -1310,93 +1397,16 @@ class RevertBlocker(BaseModel):
 
 
 class ChangeProposalRevertConflictDetail(BaseModel):
-    """Why a proposal can't be reverted; nothing was changed."""
+    """Why what a proposal applied can't be undone; nothing was changed."""
 
     message: str
     blocking: list[RevertBlocker] = Field(default_factory=list)
 
 
 class ChangeProposalRevertConflictResponse(BaseModel):
-    """409 body of POST /api/proposals/{id}/revert."""
+    """409 body of withdrawing a proposal or reopening its operations."""
 
     detail: ChangeProposalRevertConflictDetail
-
-
-class ChangeProposalRevertResponse(BaseModel):
-    """What reverting a proposal undid, and the proposal afterwards."""
-
-    events_reverted: int
-    classes_deleted: int = 0
-    individuals_deleted: int = 0
-    relationships_deleted: int = 0
-    properties_deleted: int = 0
-    taxonomies_deleted: int = 0
-    concept_schemes_deleted: int = 0
-    entities_restored: int = 0
-    proposal: ChangeProposalResponse
-
-
-class RevertPreviewItem(BaseModel):
-    """A field edited after the proposal applied it, which an in-place revert would overwrite."""
-
-    entity_id: str
-    entity_type: str = Field(description="class, individual, relationship, ...")
-    label: str = Field(description="The entity's title or identifier, as it is now")
-    field: str
-    applied_value: Any = Field(
-        default=None, description="What the proposal's newest update set it to"
-    )
-    current_value: Any = Field(default=None, description="What it is now; the revert replaces it")
-
-
-class RevertPreviewResponse(BaseModel):
-    """The later edits an in-place revert of a proposal would overwrite."""
-
-    overwritten: list[RevertPreviewItem] = Field(
-        default_factory=list,
-        description="One per entity and field the proposal updated that was edited since the apply; empty when none was. Entities it created are not checked",
-    )
-
-
-class DrTripleFields(BaseModel):
-    """A DR relationship's triple in DR's vocabulary."""
-
-    predicate: str
-    source_spec_node_id: str
-    destination_spec_node_id: str
-
-
-class DrDecisionResponse(BaseModel):
-    """
-    One operation's decision, as DR's `proposal-import.ts --decisions` reads it.
-
-    `fields` is present only on an operation a reviewer edited before applying
-    it: the triple that was applied. `resolution` is present only on a
-    relationship-type delete applied with the relationships using it moved or
-    deleted.
-    """
-
-    seq: int
-    op_id: str
-    status: OperationStatus
-    fields: Optional[DrTripleFields] = Field(
-        default=None, description="Only on an edited operation; absent (not null) otherwise"
-    )
-    resolution: Optional[InUseResolutionResponse] = Field(
-        default=None,
-        description="Only on a delete or retarget applied with a resolution: the strategy, the "
-        "replacement type and the relationships moved or deleted; absent (not null) otherwise",
-    )
-    reason: Optional[str] = None
-    result_entity_id: Optional[str] = None
-    decided_at: Optional[str] = Field(
-        default=None, description="When the operation was decided (ISO 8601); null if undecided"
-    )
-    decided_by: Optional[str] = Field(
-        default=None,
-        description="Who decided: user, policy, an agent source, or unknown (decided "
-        "before decisions were recorded); null if undecided",
-    )
 
 
 # ==================== Gold ====================

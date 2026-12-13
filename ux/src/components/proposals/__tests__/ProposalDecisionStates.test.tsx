@@ -428,26 +428,6 @@ describe("deciding from the banner and the list", () => {
     expect(screen.getByTestId("operation-check-op-rename")).not.toBeChecked();
     expect(screen.queryByTestId("proposal-selection-bar")).not.toBeInTheDocument();
   });
-
-  it("reverting drops the cached who and when", async () => {
-    decideAll();
-    const user = userEvent.setup();
-    server.use(
-      http.post("*/api/proposals/:id/revert", () => {
-        proposal.status = "reverted";
-        return HttpResponse.json({ events_reverted: 3, proposal });
-      }),
-    );
-    renderPage("op-delete");
-
-    expect(await screen.findByTestId("review-decided-by")).toBeInTheDocument();
-    await user.click(screen.getByTestId("proposal-revert"));
-    await user.click(screen.getByRole("button", { name: "Revert proposal" }));
-    await waitFor(() =>
-      expect(screen.getByTestId("review-decided")).toHaveAttribute("data-state", "reverted"),
-    );
-    expect(screen.queryByTestId("review-decided-by")).not.toBeInTheDocument();
-  });
 });
 
 describe("a relationship that doesn't fit its type (#1574)", () => {

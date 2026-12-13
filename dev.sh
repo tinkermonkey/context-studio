@@ -16,7 +16,8 @@
 #       Link the venv, local-server/.env and node_modules from the main
 #       checkout, create migrated databases in .qa-instance/ (with
 #       --from-workspace: snapshots of the main checkout's workspace), write
-#       .qa-instance/config.json, start both servers in the background on
+#       .qa-instance/config.json (from the main checkout's config.json with
+#       --from-workspace, else this worktree's), start both servers in the background on
 #       8000+N and 3100+N (default N: the first free of 10, 20, ...) and print
 #       the URLs. The main checkout's databases are only ever read.
 #   ./dev.sh --worktree --setup [--backend-only]
@@ -215,10 +216,20 @@ build_main_venv() {
   version="$(pinned_python "$MAIN/local-server")"
   require_free_disk "$MAIN" "$MIN_FREE_GB_VENV"
   create_venv "$main_venv" "$version"
-  if ! "$main_venv/bin/pip" install -q -r "$MAIN/local-server/requirements.txt" -r "$MAIN/local-server/requirements-dev.txt"; then
+  if ! "$main_venv/bin/pip" install -q -c "$MAIN/local-server/constraints.txt" -r "$MAIN/local-server/requirements.txt" -r "$MAIN/local-server/requirements-dev.txt"; then
     rm -rf "$main_venv"
     fail "pip install failed; removed the partial venv in the main checkout"
   fi
+}
+
+# True when the main checkout's node_modules is a finished install: npm writes
+# .package-lock.json last, and a half-finished install leaves empty package
+# folders (or empty scope folders) behind.
+main_node_modules_intact() {
+  local main_nm="$1" empty
+  [[ -f "$main_nm/.package-lock.json" ]] || return 1
+  empty="$(find "$main_nm" -mindepth 1 -maxdepth 2 -type d -empty -not -name ".*" 2>/dev/null | head -1)"
+  [[ -z "$empty" ]]
 }
 
 setup_links() {
@@ -243,7 +254,7 @@ setup_links() {
         # A venv uv made without --seed has no pip, so name uv's install when there is uv.
         local install="$MAIN/local-server/.venv/bin/python -m pip install"
         command -v uv >/dev/null 2>&1 && install="uv pip install --python $MAIN/local-server/.venv/bin/python"
-        echo "      the linked venv may lack them; install them with: $install -r local-server/$req"
+        echo "      the linked venv may lack them; install them with: $install -c local-server/constraints.txt -r local-server/$req"
       fi
     done
   fi
@@ -257,7 +268,7 @@ setup_links() {
     echo "    ux/node_modules: skipped (--backend-only)"
   elif [[ -e "$nm" || -L "$nm" ]]; then
     echo "    ux/node_modules: already present, kept$(is_recorded ux/node_modules && echo " (linked by an earlier run)")"
-  elif [[ -d "$main_nm" ]] && cmp -s "$UX_DIR/package-lock.json" "$MAIN/ux/package-lock.json"; then
+  elif [[ -d "$main_nm" ]] && cmp -s "$UX_DIR/package-lock.json" "$MAIN/ux/package-lock.json" && main_node_modules_intact "$main_nm"; then
     mkdir "$nm"
     record_link ux/node_modules
     for entry in "$main_nm"/* "$main_nm/.bin"; do
@@ -265,7 +276,7 @@ setup_links() {
     done
     echo "    ux/node_modules -> main checkout (per package)"
   else
-    echo "    ux/node_modules: package-lock.json differs from the main checkout (or it has none), running npm ci"
+    echo "    ux/node_modules: the main checkout has no complete install of this package-lock.json (missing, different, or half-installed), running npm ci here"
     require_free_disk "$UX_DIR" "$MIN_FREE_GB_NODE"
     record_link ux/node_modules
     (cd "$UX_DIR" && npm ci --no-audit --no-fund --loglevel=error)
@@ -342,13 +353,26 @@ migrate_copies() {
 
 # Write .qa-instance/config.json from this worktree's config.json, else the
 # main checkout's, else config.example.json, pointing everything the instance
-# writes into .qa-instance/.
+# writes into .qa-instance/. With --from-workspace the main checkout's comes
+# first: the instance runs on the workspace's data, so it takes the workspace's
+# configuration too (decision models, LLM settings), not a stale worktree copy.
 write_config() {
-  local base
-  for base in "$SERVER_DIR/config.json" "$MAIN/local-server/config.json" "$SERVER_DIR/config.example.json"; do
+  local base candidates
+  if $from_workspace; then
+    candidates=("$MAIN/local-server/config.json" "$SERVER_DIR/config.json" "$SERVER_DIR/config.example.json")
+  else
+    candidates=("$SERVER_DIR/config.json" "$MAIN/local-server/config.json" "$SERVER_DIR/config.example.json")
+  fi
+  for base in "${candidates[@]}"; do
     [[ -s "$base" ]] && break
   done
-  echo "==> Writing .qa-instance/config.json (from ${base#"$MAIN"/})"
+  echo "==> Writing .qa-instance/config.json (from $base)"
+  local other
+  for other in "$SERVER_DIR/config.json" "$MAIN/local-server/config.json"; do
+    if [[ "$other" != "$base" && -s "$other" ]] && ! cmp -s "$base" "$other"; then
+      echo "    note: $other differs and was not used"
+    fi
+  done
   "$SERVER_DIR/.venv/bin/python" - "$base" "$STATE_DIR" "$1" "$2" <<'PY'
 import json, os, sys
 base, state_dir, backend_port, frontend_port = sys.argv[1:]

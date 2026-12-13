@@ -14,13 +14,6 @@ A type whose domain and range are the deleted type's reversed (see
 moved relationship runs from the old target to the old source, and fitting is
 checked that way round.
 
-A relationship belongs to its source individual's dataset. Relationships of
-a dataset that yields to the schema (`Dataset.yields_to_schema`, e.g. Context
-Studio's own sample model in the DR taxonomy) never block: they follow the
-schema change instead (see ProposalService.yield_plan). `blockers` counts the
-others only; a relationship whose source is a class belongs to no dataset and
-always blocks.
-
 Only types that share a taxonomy with the deleted type (the taxonomies of
 their domain and range classes) are offered as replacements, so a generic
 untyped type from elsewhere isn't offered just because it accepts anything. A
@@ -49,7 +42,6 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import TYPE_CHECKING, Any, Iterable
 
-from domain.ontology.datasets import yielding_dataset_ids
 from domain.ontology.entities import edge_attribute_values
 from domain.ontology.relationship_fit import RelationshipFit
 
@@ -208,24 +200,6 @@ class InUseInspector:
         self._ends: dict[str, EdgeEnd] = {}
         self._types: list[PropertyDefinition] | None = None
         self._class_taxonomies: dict[str, str | None] = {}
-        self._yielding: frozenset[str] | None = None
-
-    def yielding(self) -> frozenset[str]:
-        """The datasets that yield to the schema."""
-        if self._yielding is None:
-            self._yielding = yielding_dataset_ids(self._repo)
-        return self._yielding
-
-    def partition(
-        self, edges: Iterable[BlockingEdge]
-    ) -> tuple[list[BlockingEdge], list[BlockingEdge]]:
-        """Split relationships into (blocking, yielding): the latter in yielding datasets."""
-        yielding = self.yielding()
-        blocking: list[BlockingEdge] = []
-        follows: list[BlockingEdge] = []
-        for edge in edges:
-            (follows if edge.dataset_id in yielding else blocking).append(edge)
-        return blocking, follows
 
     def edges(self, property_id: str) -> list[BlockingEdge]:
         """The relationships that use the type, oldest first."""
@@ -240,7 +214,6 @@ class InUseInspector:
     ) -> DeleteBlockers | None:
         """
         What blocks deleting the type, or None when nothing (left) uses it.
-        Relationships of datasets that yield to the schema never block.
 
         Args:
             property_id: The type being deleted
@@ -250,8 +223,7 @@ class InUseInspector:
                 proposal's relationship deletes, say); they don't block
         """
         gone = set(covered)
-        blocking, _ = self.partition(self.edges(property_id))
-        edges = [e for e in blocking if e.relationship_id not in gone]
+        edges = [e for e in self.edges(property_id) if e.relationship_id not in gone]
         if not edges:
             return None
         skip = {property_id, *excluded}

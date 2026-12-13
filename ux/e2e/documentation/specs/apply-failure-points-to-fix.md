@@ -67,7 +67,7 @@ Scoping: in the blocked state `review-blocked-fixes` renders twice on the page (
 - **Steps / Expected Result**:
   1. Through the API, fix the rule outside this proposal: `POST /api/proposals` on `sourceTaxonomy.id` (`source: "user"`, title `E2E remove rule elsewhere`) with one operation `{ seq: 1, op: "delete", kind: "mapping_rule", target_id: ruleId }`, then `POST /api/proposals/{id}/apply` with its operation id; record `ruleProposalId` for cleanup. Read it back: the operation is `applied`; `GET /api/mappings/${mappingId}` has `rules` length 0.
   2. `page.reload()`; wait for `proposal-page`; click `review-row-${deleteOpId}` (`aria-selected="true"`). (The apply results panel is not shown after a reload; this case uses the inspector.)
-  3. In `review-inspector` > `review-failed`: `mapping-apply-failure` has `data-state="clear"`; `mapping-apply-failure-text` contains `Nothing names it any more.`; `review-blocked-fixes` has count 0; `mapping-apply-failure-retry` has text `Retry`.
+  3. In `review-inspector` > `review-failed`: `mapping-apply-failure` has `data-state="clear"`; `mapping-apply-failure-text` contains `Nothing names it any more`; `review-blocked-fixes` has count 0; `mapping-apply-failure-retry` has text `Retry`.
   4. Click `mapping-apply-failure-retry`. `expect.poll` until the delete is `applied`; the proposal `status` is `done`; `/api/classes/${sourceClass.id}` is 404. `review-failed` has count 0 in the inspector.
 - **Selectors Used**: `proposal-page`, `review-row-*`, `review-inspector`, `review-failed`, `mapping-apply-failure`, `mapping-apply-failure-text`, `mapping-apply-failure-retry`, `review-blocked-fixes`
 - **Invariants Verified**: a failed operation's mapping uses are recomputed on read; once nothing names the entity the failure offers a plain Retry and the apply succeeds.
@@ -104,7 +104,7 @@ Scoping: in the blocked state `review-blocked-fixes` renders twice on the page (
 
 Describe-scoped ids, each reset to `null` before its call, reverted in this order, then `clearTestData(page)`:
 
-1. `blockedProposalId`: `POST /api/proposals/{id}/revert` when one of its operations is `applied` (TC2, TC3: restores the class, and the rule when TC2 deleted it). In TC1 and TC4 it applied nothing, so there is nothing to revert and it is skipped.
+1. `blockedProposalId`: `undoProposal` (e2e/fixtures/api-client.ts: withdraws an open proposal, reverts a decided one by applying its reversal) when one of its operations is `applied` (TC2, TC3: restores the class, and the rule when TC2 deleted it). In TC1 and TC4 it applied nothing, so there is nothing to revert and it is skipped.
 2. `ruleProposalId` (TC3): revert, restoring the rule (same rule: only when it applied something).
 3. `seedProposalId`: revert, removing the mapping and its rule.
 

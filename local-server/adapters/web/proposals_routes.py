@@ -1,21 +1,21 @@
 """
-FastAPI routes for change proposals: list, get, propose, apply, reject, revert,
-the decisions export for DR reflection plans, the proposal document both ways
+FastAPI routes for change proposals: list, get, propose, apply, reject, reverse,
+the proposal document both ways
 (`context-studio-proposal`, see `domain.versioning.proposal_document`), and each
 taxonomy's gold (every recorded decision).
 
 A proposal is a run: everything applied from it is tagged with its id, so
-reverting it undoes them. Each route is a thin adapter over ProposalService;
+its reversal, withdrawing it or reopening an operation can undo them. Each route is a thin adapter over ProposalService;
 service calls touch SQLite, so they run in the thread pool.
 """
 
 from datetime import datetime
-from typing import Any, Literal, Optional
+from typing import Any, Literal, Optional, Sequence
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, Response, status
 from fastapi.responses import JSONResponse, StreamingResponse
 
-from adapters.interchange.dr_decisions import decisions_for
+from adapters.mcp.links import EntityLinks
 from adapters.persistence.sqlite.transaction import TransactionAbortedError
 from adapters.serialization.views import proposal_links_many, proposal_response
 from adapters.web.dependencies import (
@@ -24,6 +24,7 @@ from adapters.web.dependencies import (
     get_ontology_repo,
     get_proposal_service,
     get_review_why_service,
+    get_ui_base_url,
 )
 from adapters.web.schemas.ontology import ListResponse
 from adapters.web.schemas.proposals import (
@@ -40,19 +41,16 @@ from adapters.web.schemas.proposals import (
     ChangeProposalReopenRequest,
     ChangeProposalResponse,
     ChangeProposalRevertConflictResponse,
-    ChangeProposalRevertResponse,
     ChangeProposalValidationErrorResponse,
     ChangeProposalWithdrawRequest,
-    DrDecisionResponse,
     GoldDecisionResponse,
     ProposedOperationRequest,
-    RevertPreviewItem,
-    RevertPreviewResponse,
     ReviewAnnotationRequest,
     ReviewWhyRequest,
     SplitIndividualRequest,
     proposal_summary,
 )
+from domain.chat.value_objects import EntityRef
 from domain.mapping.ports import MappingRepository
 from domain.ontology.exceptions import EntityNotFoundError
 from domain.ontology.ports import OntologyRepository
@@ -169,8 +167,8 @@ def _http_error(exc: Exception, unknown_ids_are_invalid: bool = False) -> HTTPEx
 @router.get("/proposals", response_model=ListResponse[ChangeProposalResponse])
 async def list_proposals(
     taxonomy_id: Optional[str] = Query(None, description="Only proposals about this taxonomy"),
-    proposal_status: Optional[ProposalStatus] = Query(
-        None, alias="status", description="open, done or reverted"
+    status: Optional[ProposalStatus] = Query(
+        None, description="open, done, withdrawn, reversed or reverted (in place, before #2078)"
     ),
     source: Optional[ProposalSource] = Query(None, description="Who or what proposed them"),
     landed: Optional[bool] = Query(
@@ -221,7 +219,7 @@ async def list_proposals(
     """
     filters: dict[str, Any] = dict(
         taxonomy_id=taxonomy_id,
-        status=proposal_status,
+        status=status,
         source=source,
         landed=landed,
         implementation_id=implementation_id,
@@ -269,46 +267,6 @@ async def get_proposal(
         )
     except Exception as exc:
         raise _http_error(exc) from exc
-
-
-@router.get(
-    "/proposals/{proposal_id}/decisions",
-    response_model=None,
-    responses={
-        200: {
-            "model": list[DrDecisionResponse],
-            "description": "The decisions, one per operation in seq order",
-        },
-        **_NOT_FOUND,
-        409: {
-            "description": (
-                "The proposal was reverted, so none of its decisions stand, or an edited "
-                "operation's applied fields carry no DR relationship id"
-            )
-        },
-    },
-)
-async def get_proposal_decisions(
-    proposal_id: str,
-    service: ProposalService = Depends(get_proposal_service),
-) -> JSONResponse:
-    """
-    The decisions on a DR reflection-plan proposal, for DR's
-    `proposal-import.ts --decisions`: the same JSON as
-    `scripts/export_dr_decisions.py` writes, joined to DR's plan by seq.
-    """
-
-    def run() -> list[dict]:
-        proposal = service.get(proposal_id)
-        return decisions_for(proposal, service.decisions_of(proposal.id))
-
-    try:
-        decisions = await run_sync_in_executor(run)
-    except ValueError as exc:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
-    except Exception as exc:
-        raise _http_error(exc) from exc
-    return JSONResponse(content=decisions)
 
 
 @router.get(
@@ -460,6 +418,7 @@ async def create_proposal(
         "auto-apply; store and apply nothing",
     ),
     service: ProposalService = Depends(get_proposal_service),
+    ui_base_url: Optional[str] = Depends(get_ui_base_url),
 ) -> ChangeProposalResponse:
     """
     Propose changes to a taxonomy; every operation starts pending.
@@ -503,7 +462,12 @@ async def create_proposal(
             review_only=request.review_only,
             supersedes=request.supersedes,
         )
-        return proposal_response(service, proposal, dry_run=dry_run)
+        created = proposal_response(service, proposal, dry_run=dry_run)
+        if not dry_run:
+            created.review_url = EntityLinks(ui_base_url).url(
+                EntityRef(id=proposal.id, kind="proposal", title=proposal.title)
+            )
+        return created
 
     if dry_run:
         response.status_code = status.HTTP_200_OK
@@ -513,11 +477,11 @@ async def create_proposal(
         raise _http_error(exc) from exc
 
 
-def _drafts(operations: list[ProposedOperationRequest]) -> list[OperationDraft]:
+def _drafts(operations: Sequence[ProposedOperationRequest]) -> list[OperationDraft]:
     """Request operations as the drafts ProposalService validates."""
     return [
         OperationDraft(
-            seq=o.seq,
+            seq=o.seq,  # a create request has filled in a left-out seq
             op=o.op,
             kind=o.kind,
             target_id=o.target_id,
@@ -530,6 +494,7 @@ def _drafts(operations: list[ProposedOperationRequest]) -> list[OperationDraft]:
             claimed_scope=o.scope,
             replacement=o.replacement,
             alternatives=[a.model_dump() for a in o.alternatives],
+            resolves_claim_ids=o.resolves_claim_ids,
         )
         for o in operations
     ]
@@ -602,7 +567,8 @@ async def propose_rule_fixes(
         409: {"description": "The proposal is not open"},
         422: {
             "description": (
-                "The amendment is invalid (an unknown or decided seq, an invalid operation); "
+                "The amendment is invalid (an unknown or decided seq, an invalid operation, "
+                "a blank title); "
                 "detail.errors lists every problem by seq, and nothing changed"
             ),
         },
@@ -621,6 +587,7 @@ async def amend_proposal(
     operations by seq, add operations, remove pending ones (#1624). A replaced
     operation goes back to pending and keeps what it replaced in amendments;
     a removed one is withdrawn. The approval policy runs over what changed.
+    title and rationale restate the proposal's own (#2077).
     """
 
     def run() -> ChangeProposalResponse:
@@ -630,6 +597,8 @@ async def amend_proposal(
             add=_drafts(request.add),
             remove=request.remove,
             dry_run=dry_run,
+            title=request.title,
+            rationale=request.rationale,
         )
         return proposal_response(service, proposal, dry_run=dry_run)
 
@@ -647,7 +616,7 @@ async def amend_proposal(
         409: {
             "description": (
                 "The proposal is not open, or what it applied can't be rolled back "
-                "(detail.blocking, as for revert)"
+                "(detail.message, and in detail.blocking the entities that depend on it)"
             )
         },
     },
@@ -886,15 +855,9 @@ async def apply_proposal(
 
     edits corrects property-definition updates and deletes before they apply:
     each replaces the operation's proposed fields, applied as an update. A field
-    problem, or a breach of the taxonomy's rules (for dr_spec: both classes are
-    DR spec classes, the predicate is in its predicate catalog, and no other
-    relationship type or operation has the triple), fails only that operation
-    with "invalid_edit: ..."; it stays open, to apply again with a corrected
-    edit or reject. For dr_spec the identifier and DR external reference follow
-    from the triple. What was applied is returned as the operation's
-    applied_fields. (An unedited property create between DR spec classes that
-    gives no DR external reference is created with the one its triple names;
-    it has no applied_fields.)
+    problem fails only that operation with "invalid_edit: ..."; it stays open,
+    to apply again with a corrected edit or reject. What was applied is
+    returned as the operation's applied_fields.
 
     resolutions lets a relationship-type delete apply although relationships
     still use the type (its blockers list them): "move" gives each the
@@ -935,7 +898,12 @@ async def apply_proposal(
     chosen_alternative), e.g. a reflection's answers when accepted with an edit.
     For an individual create with near matches, {"kind": "existing",
     "entity_id"} applies it as that existing individual: nothing is created,
-    and relationships that name it by "$ref" point at the existing one.
+    and relationships that name it by "$ref" point at the existing one. The
+    individual may be one of its possible_duplicates (found since it was
+    proposed) as well as a near match. An individual create is still created
+    when it has possible duplicates nobody chose; the response shows them on
+    its operation, and a create that fails on an exact title clash lists the
+    clashing individual there (matched_by title, same_class).
     """
 
     def run() -> ChangeProposalResponse:
@@ -1062,62 +1030,6 @@ async def reopen_operations(
 
 
 @router.post(
-    "/proposals/{proposal_id}/revert",
-    response_model=ChangeProposalRevertResponse,
-    responses={
-        **_NOT_FOUND,
-        409: {
-            "model": ChangeProposalRevertConflictResponse,
-            "description": (
-                "Refused, nothing changed: entities outside the proposal depend on ones "
-                "it created (detail.blocking lists them), or an event can't be undone "
-                "(blocking is empty)"
-            ),
-        },
-    },
-)
-async def revert_proposal(
-    proposal_id: str,
-    service: ProposalService = Depends(get_proposal_service),
-) -> ChangeProposalRevertResponse:
-    """
-    Undo everything applied from the proposal and mark it reverted.
-
-    Pending and failed operations are rejected, in the same transaction. A
-    refused revert is a 409 and changes nothing: entities made outside the
-    proposal depend on ones it created (detail.blocking names them), or an event
-    can't be undone. Any other error (including an aborted transaction) is a
-    logged 500; the revert's transaction is rolled back.
-    """
-
-    def run() -> ChangeProposalRevertResponse:
-        try:
-            result = service.revert(proposal_id)
-        except ChangeProposalStateError as exc:
-            # Landed on a mirrored taxonomy: no entity blocks it, the source does.
-            raise HTTPException(
-                status_code=status.HTTP_409_CONFLICT,
-                detail={"message": str(exc), "blocking": []},
-            ) from exc
-        return ChangeProposalRevertResponse(
-            events_reverted=result.events_reverted,
-            classes_deleted=result.classes_deleted,
-            individuals_deleted=result.individuals_deleted,
-            relationships_deleted=result.relationships_deleted,
-            properties_deleted=result.properties_deleted,
-            taxonomies_deleted=result.taxonomies_deleted,
-            concept_schemes_deleted=result.concept_schemes_deleted,
-            entities_restored=result.entities_restored,
-            proposal=proposal_response(service, service.get(proposal_id)),
-        )
-
-    try:
-        return await run_sync_in_executor(run)
-    except Exception as exc:
-        raise _http_error(exc) from exc
-
-
-@router.post(
     "/proposals/{proposal_id}/reversal",
     response_model=ChangeProposalResponse,
     status_code=status.HTTP_201_CREATED,
@@ -1125,8 +1037,9 @@ async def revert_proposal(
         **_NOT_FOUND,
         409: {
             "description": (
-                "It has not landed (revert it in place instead), is already reversed, has an "
-                "open reversal, has changes a proposal can't undo, or has nothing left to undo"
+                "It is still open (decide its pending operations first), is already reversed, "
+                "reverted or withdrawn, is itself a reversal, has an open reversal, has changes "
+                "a proposal can't undo, or has nothing left to undo"
             )
         },
     },
@@ -1136,56 +1049,20 @@ async def propose_reversal(
     service: ProposalService = Depends(get_proposal_service),
 ) -> ChangeProposalResponse:
     """
-    Propose the reversal of a landed proposal: a new proposal, built from its
-    run's change events, that undoes them (a create is deleted, an update set
-    back, a move moved back, a delete restored with the entity's old id).
+    Revert a decided proposal: propose its reversal, a new proposal built from
+    its run's change events against the state as it is now, that undoes them (a
+    create is deleted, an update set back, a move moved back, a delete restored
+    with the entity's old id). A proposal is never undone in place: later
+    proposals build on what it applied (#2078).
 
-    A landed proposal can't be reverted in place, because its client's source
-    would bring the change back. The reversal is decided like any proposal; the
-    approval policy never applies it. Once it lands, the original is reversed.
+    The reversal is decided like any proposal; the approval policy never
+    applies it. Once it is decided with a change applied, the original is
+    reversed; an original its client landed in its source is reversed once the
+    reversal lands too.
     """
 
     def run() -> ChangeProposalResponse:
         return proposal_response(service, service.propose_reversal(proposal_id))
-
-    try:
-        return await run_sync_in_executor(run)
-    except Exception as exc:
-        raise _http_error(exc) from exc
-
-
-@router.get(
-    "/proposals/{proposal_id}/revert/preview",
-    response_model=RevertPreviewResponse,
-    responses={**_NOT_FOUND},
-)
-async def preview_revert(
-    proposal_id: str,
-    service: ProposalService = Depends(get_proposal_service),
-) -> RevertPreviewResponse:
-    """
-    List the fields an in-place revert of the proposal would overwrite.
-
-    These are fields edited after the proposal applied them: their current value
-    differs from the one the proposal's newest update set. Read-only; empty when
-    no field it updated was edited since (or nothing was applied). Entities the
-    proposal created are not checked: the revert deletes them whole.
-    """
-
-    def run() -> RevertPreviewResponse:
-        return RevertPreviewResponse(
-            overwritten=[
-                RevertPreviewItem(
-                    entity_id=edit.entity_id,
-                    entity_type=edit.entity_type,
-                    label=edit.label,
-                    field=edit.field,
-                    applied_value=edit.applied_value,
-                    current_value=edit.current_value,
-                )
-                for edit in service.preview_revert(proposal_id)
-            ]
-        )
 
     try:
         return await run_sync_in_executor(run)

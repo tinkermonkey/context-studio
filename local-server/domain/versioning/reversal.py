@@ -39,6 +39,11 @@ _KINDS = {
     "predicate": OperationKind.PREDICATE,
     "individual": OperationKind.INDIVIDUAL,
     "relationship": OperationKind.RELATIONSHIP,
+    "mapping": OperationKind.MAPPING,
+    "mapping_rule": OperationKind.MAPPING_RULE,
+    "litmus_test": OperationKind.LITMUS_TEST,
+    "litmus_attachment": OperationKind.LITMUS_ATTACHMENT,
+    "litmus_example": OperationKind.LITMUS_EXAMPLE,
 }
 
 # An individual's attribute values: a list of values in an event, a mapping of
@@ -47,6 +52,10 @@ _EVENT_DATA = "data_properties"
 
 # Fields an event records that a proposal never sets
 _NOT_PROPOSED = frozenset({"last_modified", "version", "created_at", "embedding", "id"})
+
+# Fields an event records that follow from another one it records too: a
+# relationship type's predicate comes with its canonical predicate's name
+_DERIVED = {OperationKind.PROPERTY: {"predicate_id": "canonical_predicate"}}
 
 CurrentState = Callable[[OperationKind, str], "dict[str, Any] | None"]
 
@@ -91,6 +100,7 @@ def plan_reversal(
     """
     events = list(events)
     made = {e.entity_id for e in events if e.operation == ChangeOperation.CREATE and e.entity_id}
+    reversed_types = _reversed_types(events)
     drafts: list[ProposedOperation] = []
     skipped = 0
     unplanned: list[str] = []
@@ -102,7 +112,12 @@ def plan_reversal(
             continue
         now = current(kind, event.entity_id)
         if event.operation == ChangeOperation.CREATE:
-            if now is None:
+            if now is None or (
+                kind is OperationKind.RELATIONSHIP
+                and _remade_with_its_type(event.entity_id, now, events, reversed_types)
+            ):
+                # Gone already, or the mirror a type's reverse re-made: setting
+                # the type back re-makes it again.
                 skipped += 1
                 continue
             drafts.append(_delete(kind, event.entity_id, now))
@@ -125,15 +140,98 @@ def plan_reversal(
                 # Gone, or made by the run: undoing the create deletes it whole.
                 skipped += 1
                 continue
+            if kind is OperationKind.RELATIONSHIP and _swapped_with_its_type(
+                event, now, reversed_types
+            ):
+                # Setting the type's domain and range back swaps its ends back.
+                skipped += 1
+                continue
             steps, problem = _update_back(kind, event, now, data_field, updatable(kind), label)
             if problem:
                 unplanned.append(problem)
             elif not steps:
                 skipped += 1
             drafts.extend(steps)
+    drafts = _moves_after_restores(drafts)
     for seq, operation in enumerate(drafts, start=1):
         operation.seq = seq
     return ReversalPlan(drafts, skipped, unplanned)
+
+
+def _moves_after_restores(drafts: list[ProposedOperation]) -> list[ProposedOperation]:
+    """
+    The plan with every move that would run before a restore put after the last
+    restore. A move puts something back where it was, which may be on or
+    beside an entity the run deleted: a mapping rule's delete closes the gap
+    it leaves, so its position comes back only once the rule is back.
+    """
+    restores = [i for i, d in enumerate(drafts) if d.op is OperationType.CREATE]
+    if not restores:
+        return drafts
+    last = restores[-1]
+    early = [d for d in drafts[:last] if d.op is OperationType.MOVE]
+    rest = [d for d in drafts[: last + 1] if d.op is not OperationType.MOVE]
+    return rest + early + drafts[last + 1 :]
+
+
+_PAIR = ("domain_class_id", "range_class_id")
+_ENDS = ("source_id", "target_id")
+
+
+def _swapped(previous: dict[str, Any] | None, new: dict[str, Any] | None, names: tuple) -> bool:
+    """Whether an update exchanged the values of the two fields `names`."""
+    previous, new = previous or {}, new or {}
+    first, second = names
+    return (
+        first in previous
+        and second in previous
+        and previous[first] != previous[second]
+        and new.get(first) == previous[second]
+        and new.get(second) == previous[first]
+    )
+
+
+def _reversed_types(events: list[ChangeEvent]) -> set[str]:
+    """
+    The relationship types the run reversed (domain and range exchanged):
+    applying a reverse swaps the ends of their relationships too, so setting
+    the type back swaps them back.
+    """
+    return {
+        e.entity_id
+        for e in events
+        if e.operation == ChangeOperation.UPDATE
+        and _entity_type(e) == "property_definition"
+        and _swapped(e.previous_state, e.new_state, _PAIR)
+    }
+
+
+def _swapped_with_its_type(
+    event: ChangeEvent, now: dict[str, Any], reversed_types: set[str]
+) -> bool:
+    """Whether a relationship's update is the end swap of a type the run reversed."""
+    return now.get("property_definition_id") in reversed_types and _swapped(
+        event.previous_state, event.new_state, _ENDS
+    )
+
+
+def _remade_with_its_type(
+    entity_id: str, now: dict[str, Any], events: list[ChangeEvent], reversed_types: set[str]
+) -> bool:
+    """
+    Whether a relationship the run created is one of a pair running both ways
+    that a type's reverse deleted and re-made with its ends swapped
+    (OntologyService.reverse_relationships).
+    """
+    if now.get("property_definition_id") not in reversed_types:
+        return False
+    return any(
+        e.entity_id == entity_id
+        and e.operation == ChangeOperation.DELETE
+        and (e.previous_state or {}).get("source_id") == now.get("target_id")
+        and (e.previous_state or {}).get("target_id") == now.get("source_id")
+        for e in events
+    )
 
 
 def _entity_type(event: ChangeEvent) -> str:
@@ -198,6 +296,9 @@ def _update_back(
     fields a move sets, an update for the rest.
     """
     previous = {k: v for k, v in (event.previous_state or {}).items() if k not in _NOT_PROPOSED}
+    for derived, source in _DERIVED.get(kind, {}).items():
+        if source in previous:
+            previous.pop(derived, None)
     if not previous:
         return [], f"{label}: its update recorded no previous values"
     moves = MOVE_FIELDS.get(kind, frozenset())

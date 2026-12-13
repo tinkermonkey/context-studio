@@ -1,0 +1,106 @@
+- type: add
+  elementId: product.milestone.agents-use-context-studio-without-workarounds
+  layerName: product
+  after:
+    id: ced8a838-a11d-4f06-ac0b-be38425d5c60
+    path: product.milestone.agents-use-context-studio-without-workarounds
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Agents use Context Studio without workarounds
+    description: "The open dogfood issues are fixed: the proposal API reads the way agents call it, revert proposes the reversal, extraction fills class attributes, bundle v3 round-trips class definitions, and worktree, migration and pipeline tooling works first time."
+    attributes:
+      status: completed
+      documentation: |-
+        The open dogfood issues are fixed: the proposal API reads the way agents call it, revert proposes the reversal, extraction fills class attributes, bundle v3 round-trips class definitions, and worktree, migration and pipeline tooling works first time. GitHub milestone 28.
+
+        Reached 2026-12-09.
+
+        - [x] Every issue in GitHub milestone 28 is closed by a merged PR (#2086, #2089, #2090, #2091, #2093, #2095, #2096, #2097)
+        - [x] main CI is green
+        - [x] The DR model describes what merged (each PR's changeset landed)
+        - [x] House and GitHub agree
+    metadata:
+      created_at: 2026-12-09T17:24:21.801Z
+      updated_at: 2026-12-09T17:24:21.801Z
+      version: 1
+  timestamp: 2026-12-09T17:24:21.821Z
+  sequenceNumber: 0
+#
+- type: relationship-add
+  elementId: product.milestone.agents-use-context-studio-without-workarounds::satisfies::motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
+  layerName: product
+  after:
+    source: product.milestone.agents-use-context-studio-without-workarounds
+    target: motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T17:24:21.821Z
+  sequenceNumber: 1
+#
+- type: relationship-add
+  elementId: product.milestone.agents-use-context-studio-without-workarounds::satisfies::motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-review-page
+  layerName: product
+  after:
+    source: product.milestone.agents-use-context-studio-without-workarounds
+    target: motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-review-page
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T17:24:21.821Z
+  sequenceNumber: 2
+#
+- type: relationship-add
+  elementId: product.milestone.agents-use-context-studio-without-workarounds::satisfies::motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare
+  layerName: product
+  after:
+    source: product.milestone.agents-use-context-studio-without-workarounds
+    target: motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T17:24:21.821Z
+  sequenceNumber: 3
+#
+- type: relationship-add
+  elementId: product.milestone.agents-use-context-studio-without-workarounds::satisfies::motivation.requirement.amending-restates-a-proposals-title-and-rationale
+  layerName: product
+  after:
+    source: product.milestone.agents-use-context-studio-without-workarounds
+    target: motivation.requirement.amending-restates-a-proposals-title-and-rationale
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T17:24:21.821Z
+  sequenceNumber: 4
+#
+- type: relationship-add
+  elementId: product.milestone.agents-use-context-studio-without-workarounds::satisfies::motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  layerName: product
+  after:
+    source: product.milestone.agents-use-context-studio-without-workarounds
+    target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T17:24:21.821Z
+  sequenceNumber: 5
+#
+- type: relationship-add
+  elementId: product.feature.extraction-fills-class-attributes::scheduled-for::product.milestone.agents-use-context-studio-without-workarounds
+  layerName: product
+  after:
+    source: product.feature.extraction-fills-class-attributes
+    target: product.milestone.agents-use-context-studio-without-workarounds
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-09T17:24:21.821Z
+  sequenceNumber: 6
+#

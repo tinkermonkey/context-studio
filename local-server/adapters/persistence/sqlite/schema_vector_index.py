@@ -78,7 +78,7 @@ def _first_external_identifier(external_references: list | None) -> str | None:
 
 class SqliteSchemaVectorIndex(SchemaVectorIndex):
     """
-    Persistence-layer vector index over schema entities (ClusteringPort sibling).
+    Persistence-layer vector index over schema entities.
 
     Args:
         session_factory: SQLAlchemy sessionmaker for the local.db, shared with the

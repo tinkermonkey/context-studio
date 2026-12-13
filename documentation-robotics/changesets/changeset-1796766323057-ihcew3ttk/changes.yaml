@@ -1,0 +1,48 @@
+- type: add
+  elementId: application.applicationfunction.attribute-value-filling
+  layerName: application
+  after:
+    id: fdc56963-e532-4437-863b-b6c32aa008d2
+    path: application.applicationfunction.attribute-value-filling
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Attribute Value Filling
+    description: "The fill_attributes stage: fill_attribute_values (domain/extraction/attribute_values.py) asks one LLM call per 20 typed individuals, given each one's passage and the attributes of its class; ExtractionService.fill_attributes resolves each class reference to its attributes (own and inherited, derived classes left out) and FindThenTypeOrchestrator._fill_attributes (so SingleCallOrchestrator too) puts the checked values on each individual's typing triple as attribute_values. plan_individual_operations puts those that fit on its create as data_properties. A batch that cannot be read leaves its individuals without values and warns; it never fails the run."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/extraction/attribute_values.py
+          symbol: fill_attribute_values
+    metadata:
+      created_at: 2026-12-08T21:45:32.137Z
+      updated_at: 2026-12-08T21:45:32.137Z
+      version: 1
+  timestamp: 2026-12-08T21:45:32.158Z
+  sequenceNumber: 0
+#
+- type: add
+  elementId: testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values
+  layerName: testing
+  after:
+    id: 34083bea-d930-4178-8c43-b5ce2665c9f1
+    path: testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Extraction proposes only the stated attribute values
+    description: "Unit tests: test_attribute_values.py (the call, the answer's checks, a failed batch, the service's class lookup), TestAttributeValues in test_single_call_orchestrator.py (values on typing triples, the configuration's model and off switch, a raising stage) and test_source_proposals.py (the create carries data_properties)."
+    attributes:
+      status: implemented
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/tests/unit/domain/extraction/test_attribute_values.py
+          symbol: TestTheCall
+    metadata:
+      created_at: 2026-12-08T21:45:32.137Z
+      updated_at: 2026-12-08T21:45:32.137Z
+      version: 1
+  timestamp: 2026-12-08T21:45:32.158Z
+  sequenceNumber: 1
+#

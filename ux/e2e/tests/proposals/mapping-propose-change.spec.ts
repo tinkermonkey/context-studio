@@ -1,6 +1,6 @@
 import type { Locator, Page } from "@playwright/test";
 import { test, expect } from "../../fixtures/app-test";
-import { apiRequest } from "../../fixtures/api-client";
+import { apiRequest, undoProposal } from "../../fixtures/api-client";
 import {
   clearTestData,
   createClass,
@@ -91,13 +91,13 @@ test.describe("Propose a mapping rule change", () => {
       sourceTaxonomyId = null;
       const open = await openProposals(page, taxonomyId);
       for (const proposal of open.items) {
-        await apiRequest(page, `/api/proposals/${proposal.id}/revert`, { method: "POST" });
+        await undoProposal(page, proposal.id);
       }
     }
     if (seedProposalId) {
       const id = seedProposalId;
       seedProposalId = null;
-      await apiRequest(page, `/api/proposals/${id}/revert`, { method: "POST" });
+      await undoProposal(page, id);
     }
     await clearTestData(page);
   });

@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import cast
 
 import uvicorn
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from sqlalchemy.exc import OperationalError
 
 from adapters.chat.advocate_tools import (
@@ -37,7 +37,6 @@ from adapters.chat.litmus_tools import build_litmus_tools
 from adapters.chat.mapping_tools import build_mapping_tools
 from adapters.chat.proposal_tools import (
     AmendProposalTool,
-    DrSpecDriftTool,
     MarkProposalLandedTool,
     WithdrawProposalTool,
     build_proposal_tools,
@@ -46,12 +45,12 @@ from adapters.chat.run_tools import build_run_tools
 from adapters.chat.source_tools import build_source_tools
 from adapters.chat.taxonomy_tools import build_taxonomy_lookup_tools
 from adapters.chat.tools import ToolBase, build_chat_tools
-from adapters.clustering.sklearn_clusterer import SklearnClusterer
 
 # Import admin adapters and services
 from adapters.config.json_store import JSONFileConfigStore
 from adapters.decision.registry import build_decision_models
 from adapters.demo import CanonDemoDatasetLoader
+from adapters.embedding.caching_embedding_service import CachingEmbeddingService
 from adapters.embedding.fake_embedding_service import FakeEmbeddingService
 from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
 from adapters.events.change_recorder import ChangeEventRecorder
@@ -59,9 +58,6 @@ from adapters.events.in_process import InProcessEventPublisher
 from adapters.factories.litmus_factory import build_litmus_measurement, litmus_decision_model
 from adapters.graph.networkx_engine import NetworkXGraphEngine
 from adapters.graph.rdflib_engine import RDFLibQueryEngine
-from adapters.interchange.dr_drift import DrDriftPlanner
-from adapters.interchange.dr_predicates import DrPredicateRules
-from adapters.interchange.dr_relationships import DrRelationshipRules
 from adapters.interchange.sssom import SssomExporter
 from adapters.llm.provider_router import LLMProviderRouter
 from adapters.mcp.server import McpEndpoint, is_loopback_host, start_mcp_server
@@ -128,7 +124,6 @@ from adapters.web.bundle_routes import router as bundle_router
 from adapters.web.chat_routes import router as chat_router
 from adapters.web.claims_routes import router as claims_router
 from adapters.web.decision_routes import router as decision_router
-from adapters.web.drift_routes import router as drift_router
 from adapters.web.extraction_routes import router as extraction_router
 from adapters.web.graph_routes import router as graph_router
 from adapters.web.interchange_routes import router as interchange_router
@@ -145,6 +140,7 @@ from adapters.web.proposal_comparison_routes import router as proposal_compariso
 from adapters.web.review_value_routes import router as review_value_router
 from adapters.web.proposals_routes import router as proposals_router
 from adapters.web.reference_routes import router as reference_router
+from adapters.web.query_params import refuse_unknown_query_params
 from adapters.web.request_guard import add_browser_guards
 from adapters.web.sources_routes import router as sources_router
 from adapters.web.ui_static import add_ui_fallback
@@ -201,6 +197,7 @@ from domain.ontology.ports import OntologyRepository
 from domain.ontology.services import OntologyService
 from domain.pipelines.bootstrap import register_pipelines
 from domain.pipelines.claim_triage.categories import ClaimTriageCategories
+from domain.pipelines.individual_extraction.possible_duplicates import IndividualDuplicateFinder
 from domain.pipelines.proposal_comparison import ProposalComparisonService
 from domain.pipelines.from_scratch import FromScratchReviewService
 from domain.pipelines.review_value import ReviewValueService
@@ -224,7 +221,6 @@ from domain.pipelines.source_extraction import SourceExtractionService
 from domain.versioning.approval_policy import ApprovalPolicyService
 from domain.versioning.bundle_import import BundleImportService
 from domain.versioning.claims import ClaimService
-from domain.versioning.drift import DriftImportService
 from domain.versioning.events import SyncCompleted
 from domain.versioning.ports import SyncTarget
 from domain.versioning.proposal_service import ProposalService
@@ -351,10 +347,6 @@ async def lifespan(app: FastAPI):
         threading.Thread(
             target=embedding_service.warm_up, name="embedding-warm-up", daemon=True
         ).start()
-
-        # Clustering adapter (open-extraction schema distillation)
-        clusterer = SklearnClusterer()
-        logger.info("SklearnClusterer created")
 
         # LLM provider router
         llm_router = LLMProviderRouter(anthropic_api_key=settings.llm.anthropic_api_key)
@@ -631,16 +623,21 @@ async def lifespan(app: FastAPI):
             ontology_repo=cast(OntologyRepository, ontology_repo),
             revert_service=revert_service,
             approval_policies=approval_policy_repo,
-            apply_rules=[
-                DrRelationshipRules(cast(OntologyRepository, ontology_repo)),
-                DrPredicateRules(cast(OntologyRepository, ontology_repo)),
-            ],
             transaction_scope=SqliteTransactionScope(shared_session_factory),
             event_publisher=event_publisher,
             entity_sources=SQLiteEntitySourceRepository(shared_session_factory),
             source_repo=SQLiteSourceRepository(local_session_factory),
             mapping_service=mapping_service,
             litmus_service=litmus_service,
+            claims=SQLiteClaimRepository(shared_session_factory),
+            changes=change_repo,
+            duplicates=IndividualDuplicateFinder(
+                cast(OntologyRepository, ontology_repo),
+                individual_index=individual_vector_index,
+                embedding_service=CachingEmbeddingService(embedding_service),
+                threshold=settings.recognition.individual_match_threshold,
+                changes=change_repo,
+            ),
         )
         approval_policy_service = ApprovalPolicyService(
             approval_policy_repo, cast(OntologyRepository, ontology_repo)
@@ -850,6 +847,7 @@ async def lifespan(app: FastAPI):
         app.state.versioning_service = versioning_service
         app.state.revert_service = revert_service
         app.state.proposal_service = proposal_service
+        app.state.ui_base_url = settings.server.ui_base_url
         app.state.mapping_service = mapping_service
         app.state.mapping_repo = mapping_repo
         app.state.litmus_service = litmus_service
@@ -899,11 +897,6 @@ async def lifespan(app: FastAPI):
             )
         )
         logger.info("CanonDemoDatasetLoader and LoadDemoDataset use case created")
-        app.state.drift_import_service = DriftImportService(
-            proposal_service,
-            ontology_service,
-            DrDriftPlanner(cast(OntologyRepository, ontology_repo)),
-        )
         app.state.approval_policy_service = approval_policy_service
         app.state.claim_service = claim_service
         app.state.advocate_service = advocate_service
@@ -916,8 +909,6 @@ async def lifespan(app: FastAPI):
         app.state.load_demo_dataset = load_demo_dataset
         app.state.db_manager = db_manager
         app.state.reference_sources = reference_sources
-        # ConceptNet source for open-extraction enrichment.
-        app.state.conceptnet_source = conceptnet_source
         app.state.ontology_repo = ontology_repo
         app.state.change_repo = change_repo
         app.state.interchange_repo = interchange_repo
@@ -948,13 +939,7 @@ async def lifespan(app: FastAPI):
         app.state.extraction_repo = extraction_repo
 
         # Store adapters needed for health checks
-        app.state.nlp_processor = nlp_processor
         app.state.llm_router = llm_router
-
-        # Ports for the open extraction pipelines (open_v1 implementations)
-        app.state.embedding_service = embedding_service
-        app.state.clusterer = clusterer
-        app.state.schema_vector_index = schema_vector_index
 
         # Background pipeline runs (#1409): workers execute pending runs off the
         # request; runs left RUNNING by a previous process become INTERRUPTED
@@ -1051,7 +1036,6 @@ async def lifespan(app: FastAPI):
                         MarkProposalLandedTool(proposal_service, ProposalSource.MCP),
                         AmendProposalTool(proposal_service, ProposalSource.MCP),
                         WithdrawProposalTool(proposal_service, ProposalSource.MCP),
-                        DrSpecDriftTool(app.state.drift_import_service),
                         *build_interchange_tools(
                             proposal_service, ontology_repo, ProposalSource.MCP, mapping_repo
                         ),
@@ -1108,7 +1092,13 @@ async def lifespan(app: FastAPI):
         logger.info("Cleanup completed")
 
 
-app = FastAPI(lifespan=lifespan, title="Context Studio", version="1.0.0")
+# An undeclared query parameter answers 422 instead of being silently ignored (#2027)
+app = FastAPI(
+    lifespan=lifespan,
+    title="Context Studio",
+    version="1.0.0",
+    dependencies=[Depends(refuse_unknown_query_params)],
+)
 
 # Get settings for middleware configuration from global singleton
 settings = get_settings()
@@ -1140,7 +1130,6 @@ app.include_router(review_value_router)
 app.include_router(claims_router)
 app.include_router(sources_router)
 app.include_router(bundle_router)
-app.include_router(drift_router)
 app.include_router(decision_router)
 app.include_router(mappings_router)
 app.include_router(litmus_router)

@@ -26,6 +26,8 @@ interface ReviewSourcePaneProps {
   verdictOf: (operationId: string) => Verdict;
   titleOf: (operationId: string) => string;
   selectedId?: string;
+  /** Where the selected item's highlight to bring into view starts (its first evidence passage). */
+  selectedStart?: number;
   onSelect: (operationId: string) => void;
   /** The source text's box: focusable, so focus can come back to it when the add form closes. */
   textRef?: RefObject<HTMLDivElement | null>;
@@ -89,6 +91,7 @@ export function ReviewSourcePane({
   verdictOf,
   titleOf,
   selectedId,
+  selectedStart,
   onSelect,
   textRef: givenTextRef,
   onSelectText,
@@ -249,6 +252,7 @@ export function ReviewSourcePane({
                 text={text}
                 spans={spans}
                 activeKey={selectedId}
+                activeStart={selectedStart}
                 onSelectKey={onSelect}
                 className="review-source__text"
                 markClassName={markClassName}

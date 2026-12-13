@@ -16,7 +16,7 @@ import pytest
 
 from scripts.extraction_benchmark import (
     GOLD_CHECK_KEY,
-    Schema,
+    class_reference,
     _with_origins,
     check_document,
     check_operations,
@@ -494,8 +494,8 @@ def test_written_back_on_a_real_gold_file_it_still_validates(tmp_path):
     assert rewritten["individuals"][-1]["key"] == "a-reviewer-s-element"
 
 
-def test_a_class_is_read_by_its_dr_reference_whatever_its_first_is():
-    """A bundle import puts its own reference first; the DR one names the type."""
+def test_a_class_is_read_by_the_reference_source_whatever_its_first_is():
+    """A bundle import puts its own reference first; the gold's reference source names the type."""
     cls = {
         "identifier": "api_callback",
         "external_references": [
@@ -504,10 +504,10 @@ def test_a_class_is_read_by_its_dr_reference_whatever_its_first_is():
         ],
     }
 
-    assert Schema._ref(cls) == "api.callback"
-    assert Schema._ref({**cls, "external_references": cls["external_references"][:1]}) == (
-        "api_callback"
-    )
+    assert class_reference(cls, "documentation_robotics") == "api.callback"
+    assert class_reference(
+        {**cls, "external_references": cls["external_references"][:1]}, "documentation_robotics"
+    ) == ("api_callback")
 
 
 # ---------------------------------------------------------------- review follow-ups

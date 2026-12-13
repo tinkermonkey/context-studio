@@ -21,6 +21,7 @@ from sqlalchemy.orm import sessionmaker
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
 from adapters.persistence.sqlite.connection import create_local_db_engine
+from adapters.persistence.sqlite.mapping_repo import SQLiteMappingRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
@@ -31,6 +32,7 @@ from domain.versioning.proposal_service import ProposalService
 from domain.versioning.revert_service import RevertService
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
+from tests.utils.reverted_proposals import revert_over_api
 
 
 @pytest.fixture()
@@ -59,6 +61,8 @@ def client(factory, ontology):
     scope = SqliteTransactionScope(factory)
     app = FastAPI()
     app.include_router(router)
+    app.state.ontology_repo = repo
+    app.state.mapping_repo = SQLiteMappingRepository(factory)
     app.state.proposal_service = ProposalService(
         SQLiteChangeProposalRepository(factory),
         ontology,
@@ -221,9 +225,7 @@ class TestApply:
         assert ontology._repository.get_property_definition(graph["blocked"]) is None
         assert ontology._repository.get_relationship(graph["first"]) is None
 
-        reverted = client.post(f"/api/proposals/{proposal['id']}/revert")
-        assert reverted.status_code == 200, reverted.text
-        assert reverted.json()["properties_deleted"] == 0
+        revert_over_api(client, proposal["id"])
         restored = ontology._repository.get_property_definition(graph["blocked"])
         assert restored is not None
         assert _ends(ontology, graph["blocked"]) == graph["ends"]
@@ -259,8 +261,7 @@ class TestApply:
         assert retargeted.range_class_id == process_id
         assert _ends(ontology, graph["blocked"]) == set()
 
-        reverted = client.post(f"/api/proposals/{proposal['id']}/revert")
-        assert reverted.status_code == 200, reverted.text
+        revert_over_api(client, proposal["id"])
         restored = ontology._repository.get_property_definition(graph["blocked"])
         assert restored.range_class_id == process.range_class_id == graph["function"]
         assert _ends(ontology, graph["blocked"]) == graph["ends"]
@@ -284,8 +285,7 @@ class TestApply:
         assert _ends(ontology, serves) == graph["ends"]
         assert ontology._repository.get_property_definition(graph["blocked"]) is None
 
-        reverted = client.post(f"/api/proposals/{proposal['id']}/revert")
-        assert reverted.status_code == 200, reverted.text
+        revert_over_api(client, proposal["id"])
         assert _ends(ontology, graph["blocked"]) == graph["ends"]
         assert _ends(ontology, serves) == set()
 
@@ -320,8 +320,7 @@ class TestApply:
         assert _ends(ontology, triggered_by) == swapped
         assert ontology._repository.get_property_definition(graph["blocked"]) is None
 
-        reverted = client.post(f"/api/proposals/{proposal['id']}/revert")
-        assert reverted.status_code == 200, reverted.text
+        revert_over_api(client, proposal["id"])
         assert _ends(ontology, graph["blocked"]) == graph["ends"]
         assert {
             r.id for r in ontology.list_relationships(property_id=graph["blocked"], limit=None)
@@ -359,19 +358,17 @@ class TestApply:
         assert "needs replacement_property_id" in response.json()["detail"]
 
 
-class TestDecisions:
-    def test_the_export_carries_the_resolution_and_the_affected_relationships(self, client, graph):
+class TestDocumentDecisions:
+    def test_the_document_carries_the_resolution(self, client, graph):
         proposal, op = _propose_delete(client, graph)
         _apply(client, proposal, op, {"strategy": "delete"})
 
-        decision = client.get(f"/api/proposals/{proposal['id']}/decisions").json()[0]
+        response = client.get(f"/api/proposals/{proposal['id']}/document")
+        assert response.status_code == 200, response.text
+        decision = response.json()["operations"][0]["decision"]
 
         assert decision["status"] == "applied"
-        assert decision["resolution"]["strategy"] == "delete"
-        assert [e["source_title"] for e in decision["resolution"]["edges"]] == [
-            "Entity Changed Event",
-            "Sync Completed Event",
-        ]
+        assert decision["resolution"] == {"strategy": "delete", "replacement": None}
 
     def test_a_kept_type_is_a_rejection_with_its_reason(self, client, graph):
         proposal, op = _propose_delete(client, graph)
@@ -380,11 +377,13 @@ class TestDecisions:
             json={"operation_ids": [op["id"]], "note": "Still used by two events"},
         )
 
-        decision = client.get(f"/api/proposals/{proposal['id']}/decisions").json()[0]
+        response = client.get(f"/api/proposals/{proposal['id']}/document")
+        assert response.status_code == 200, response.text
+        decision = response.json()["operations"][0]["decision"]
 
         assert decision["status"] == "rejected"
         assert decision["reason"] == "Still used by two events"
-        assert "resolution" not in decision
+        assert not decision.get("resolution")
 
 
 class TestReviewFindings:

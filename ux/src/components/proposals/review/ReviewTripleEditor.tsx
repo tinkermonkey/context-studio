@@ -7,35 +7,34 @@ import { ApiError } from "@/api/client/interceptors";
 import type { ChangeProposal, ProposedOperation } from "@/api/services/proposals";
 import type { components } from "@/api/types";
 import {
-  checkDrTriple,
-  decisionPreview,
-  drEditFields,
-  predicateCatalog,
-  drSpecOf,
-  drTripleId,
-  drTriplesOf,
+  checkTriple,
   hasTripleErrors,
-  sameDrTriple,
-  type DrSpec,
-  type DrTriple,
+  predicateCatalog,
+  sameTriple,
+  tripleCatalogOf,
+  tripleEditFields,
+  triplesOf,
+  tripleText,
+  type Triple,
+  type TripleCatalog,
 } from "../decisionModel";
 import type { TripleSource } from "../proposalModel";
 import type { ApplyOutcome, Edits } from "../useProposalActions";
 import "../proposals.css";
 
 type Taxonomy = components["schemas"]["TaxonomyResponse"];
-type Part = keyof DrTriple;
+type Part = keyof Triple;
 
 const PARTS: { part: Part; label: string; hint: string }[] = [
-  { part: "source", label: "Source", hint: "a dr_spec class" },
+  { part: "source", label: "Source", hint: "a class of this taxonomy" },
   { part: "predicate", label: "Predicate", hint: "from the catalog" },
-  { part: "destination", label: "Destination", hint: "a dr_spec class" },
+  { part: "destination", label: "Destination", hint: "a class of this taxonomy" },
 ];
 
-/** The triple an edit (Context Studio fields) names, by spec node; undefined if it can't. */
-function editedTriple(edit: Record<string, unknown>, spec: DrSpec): DrTriple | undefined {
-  const source = spec.nodeByClassId.get(String(edit.domain_class_id));
-  const destination = spec.nodeByClassId.get(String(edit.range_class_id));
+/** The triple an edit (Context Studio fields) names, by class identifier; undefined if it can't. */
+function editedTriple(edit: Record<string, unknown>, catalog: TripleCatalog): Triple | undefined {
+  const source = catalog.identifierByClassId.get(String(edit.domain_class_id));
+  const destination = catalog.identifierByClassId.get(String(edit.range_class_id));
   const predicate = edit.canonical_predicate;
   return source && destination && typeof predicate === "string"
     ? { source, predicate, destination }
@@ -46,7 +45,7 @@ function editedTriple(edit: Record<string, unknown>, spec: DrSpec): DrTriple | u
 const EDIT_FAILURE = /^(invalid_edit|refused): /;
 
 /** A triple; with `compareTo`, the parts that differ from it are highlighted. */
-function TripleText({ triple, compareTo }: { triple?: DrTriple; compareTo?: DrTriple }) {
+function TripleText({ triple, compareTo }: { triple?: Triple; compareTo?: Triple }) {
   if (!triple) return <span className="op-edit__muted">unknown</span>;
   const changed = (part: Part) =>
     compareTo && compareTo[part] !== triple[part] ? "op-diff__changed" : undefined;
@@ -74,10 +73,10 @@ interface ReviewTripleEditorProps {
 }
 
 /**
- * Accept with edit for a DR relationship type: an update's source, predicate
+ * Accept with edit for a relationship type: an update's source, predicate
  * and destination, or a replacement triple for a delete (which then applies
- * as an update). The edit is checked as it is typed against dr_spec's
- * classes, its predicate catalog and the relationship types that exist; the
+ * as an update). The edit is checked as it is typed against the proposal's
+ * taxonomy's classes, its predicate catalog and the relationship types that exist; the
  * server checks again, and its refusal shows here until the next change.
  */
 export function ReviewTripleEditor({
@@ -98,24 +97,26 @@ export function ReviewTripleEditor({
   const predicatesAnswered = predicates !== undefined || predicatesFailed;
   const spec = useMemo(
     () =>
-      classes && predicatesAnswered ? drSpecOf(classes, predicateCatalog(predicates)) : undefined,
+      classes && predicatesAnswered
+        ? tripleCatalogOf(classes, predicateCatalog(predicates))
+        : undefined,
     [classes, predicates, predicatesAnswered],
   );
   const triples = useMemo(
-    () => (spec ? drTriplesOf(operation, spec, current) : {}),
+    () => (spec ? triplesOf(operation, spec, current) : {}),
     [spec, operation, current],
   );
   const retried = spec && lastEdit ? editedTriple(lastEdit, spec) : undefined;
   const start = retried ?? (isDelete ? triples.current : triples.proposed);
 
   const [mode, setMode] = useState<"replace" | "delete">("replace");
-  const [draft, setDraft] = useState<DrTriple | undefined>();
+  const [draft, setDraft] = useState<Triple | undefined>();
   const [serverError, setServerError] = useState<string | undefined>();
   const [showReason, setShowReason] = useState(false);
-  const values: DrTriple = draft ?? start ?? { source: "", predicate: "", destination: "" };
+  const values: Triple = draft ?? start ?? { source: "", predicate: "", destination: "" };
   const replacing = !isDelete || mode === "replace";
 
-  const sourceClassId = spec?.classIdByNode.get(values.source);
+  const sourceClassId = spec?.classIdByIdentifier.get(values.source);
   const { data: fromSource } = useProperties(
     undefined,
     { domain_class_id: sourceClassId, limit: 500 },
@@ -126,7 +127,7 @@ export function ReviewTripleEditor({
 
   const errors =
     spec && replacing
-      ? checkDrTriple(values, spec, {
+      ? checkTriple(values, spec, taxonomy.identifier, {
           existing: fromSource?.items,
           operation,
           others: proposal.operations,
@@ -135,7 +136,7 @@ export function ReviewTripleEditor({
         })
       : {};
   // An update edited back to the proposed triple applies as proposed (no edit).
-  const edited = replacing && !(isDelete ? false : sameDrTriple(values, triples.proposed));
+  const edited = replacing && !(isDelete ? false : sameTriple(values, triples.proposed));
   const blocked = !spec || (replacing && (hasTripleErrors(errors) || checkingExisting)) || busy;
 
   // The server's refusal of the last apply, until the reviewer changes something.
@@ -152,7 +153,7 @@ export function ReviewTripleEditor({
   const apply = async () => {
     if (blocked || !spec) return;
     setServerError(undefined);
-    const edits = edited ? { [operation.id]: drEditFields(values, spec) } : undefined;
+    const edits = edited ? { [operation.id]: tripleEditFields(values, spec) } : undefined;
     const { error, cancelled } = await onApply(edits);
     // A cancelled Apply anyway sent nothing: an older reason stays hidden.
     if (cancelled) return;
@@ -160,12 +161,7 @@ export function ReviewTripleEditor({
     else setShowReason(true);
   };
 
-  const preview =
-    replacing && hasTripleErrors(errors)
-      ? `Nothing yet: fix the ${isDelete ? "replacement" : "edit"} to apply it.`
-      : JSON.stringify(decisionPreview(operation, edited ? values : undefined), null, 2);
-
-  const classOptions = spec ? [...spec.classIdByNode.keys()].sort() : [];
+  const classOptions = spec ? [...spec.classIdByIdentifier.keys()].sort() : [];
   const predicateOptions = spec?.predicates ? [...spec.predicates].sort() : [];
   const listId = (part: Part) =>
     part === "predicate" ? `op-edit-predicates-${operation.id}` : `op-edit-classes-${operation.id}`;
@@ -227,7 +223,7 @@ export function ReviewTripleEditor({
 
       {(classesFailed || predicatesFailed) && (
         <FormCallout variant="error" icon="alert">
-          Couldn't load the dr_spec classes and predicates to check the edit.
+          {`Couldn't load the classes and predicates of ${taxonomy.identifier} to check the edit.`}
         </FormCallout>
       )}
 
@@ -285,8 +281,8 @@ export function ReviewTripleEditor({
       {replacing && spec && !hasTripleErrors(errors) && edited && (
         <FormCallout variant="info" icon="info" data-testid="operation-edit-valid">
           {isDelete
-            ? `Valid. Applies as an update: the relationship type keeps its history and becomes ${drTripleId(values)}, instead of being removed.`
-            : `Valid. Applies ${drTripleId(values)} instead of the proposed triple.`}
+            ? `Valid. Applies as an update: the relationship type keeps its history and becomes ${tripleText(values)}, instead of being removed.`
+            : `Valid. Applies ${tripleText(values)} instead of the proposed triple.`}
         </FormCallout>
       )}
 
@@ -318,13 +314,6 @@ export function ReviewTripleEditor({
         <Button variant="ghost" size="sm" onClick={onCancel} data-testid="operation-edit-cancel">
           Cancel
         </Button>
-      </div>
-
-      <div>
-        <div className="op-edit__label">Decision sent back to DR</div>
-        <pre className="op-edit__preview" data-testid="operation-edit-preview">
-          {preview}
-        </pre>
       </div>
     </div>
   );

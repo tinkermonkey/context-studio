@@ -33,6 +33,7 @@ from domain.versioning.proposal_service import ProposalService
 from domain.versioning.revert_service import RevertService
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
+from tests.utils.reverted_proposals import reverted_before_2078
 
 
 @pytest.fixture()
@@ -203,9 +204,6 @@ class TestPlanning:
         assert repo.get_class(graph["room"]).description == "A room"
         # The restore names the entity it made, with its old id
         assert applied["operations"][0]["result_entity_id"] == graph["hall"]
-        # Reverting the reversal in place deletes the restored entity again
-        assert client.post(f"/api/proposals/{reversal['id']}/revert").status_code == 200
-        assert repo.get_class(graph["hall"]) is None
 
     def test_a_restore_whose_id_was_taken_fails_and_changes_nothing(self, client, graph, ontology):
         original = _landed(client, graph, _delete(graph["hall"]))
@@ -225,14 +223,20 @@ class TestPlanning:
         assert taker.id in operation["reason"]
         assert ontology._repository.get_class(graph["hall"]) is None
 
-    def test_a_proposal_that_has_not_landed_is_409(self, client, graph):
-        proposal = _propose(client, graph, _describe(graph["room"], "Where people sit"))
-        _apply_all(client, proposal)
+    def test_an_open_proposal_is_409(self, client, graph):
+        proposal = _propose(
+            client,
+            graph,
+            _describe(graph["room"], "Where people sit", seq=1),
+            _describe(graph["hall"], "Where people walk", seq=2),
+        )
+        first = proposal["operations"][0]["id"]
+        client.post(f"/api/proposals/{proposal['id']}/apply", json={"operation_ids": [first]})
 
         response = _reverse(client, proposal["id"])
 
         assert response.status_code == 409
-        assert "has not landed" in response.json()["detail"]
+        assert "decide its pending operations" in response.json()["detail"]
 
     def test_a_missing_proposal_is_404(self, client):
         assert _reverse(client, "nope").status_code == 404
@@ -383,7 +387,6 @@ class TestMarkingTheOriginalReversed:
 
         assert client.get(f"/api/proposals/{original['id']}").json()["status"] == "reversed"
         assert _reverse(client, original["id"]).status_code == 409
-        assert client.post(f"/api/proposals/{original['id']}/revert").status_code == 409
         reopen = client.post(
             f"/api/proposals/{original['id']}/reopen",
             json={"operation_ids": [original["operations"][0]["id"]]},
@@ -407,6 +410,61 @@ class TestMarkingTheOriginalReversed:
         reversal = _reverse(client, original["id"]).json()
         _apply_all(client, reversal)
 
+        assert client.get(f"/api/proposals/{original['id']}").json()["status"] == "done"
+
+
+class TestAnUnlandedOriginal:
+    """#2078: a proposal no client landed is reversed once its reversal applies a change."""
+
+    def _decided(self, client, graph):
+        proposal = _propose(
+            client,
+            graph,
+            _describe(graph["room"], "Where people sit", seq=1),
+            _delete(graph["hall"], seq=2),
+        )
+        return _apply_all(client, proposal)
+
+    def test_applying_its_reversal_reverses_it(self, client, graph, ontology):
+        original = self._decided(client, graph)
+        reversal = _reverse(client, original["id"])
+        assert reversal.status_code == 201, reversal.text
+
+        _apply_all(client, reversal.json())
+
+        assert client.get(f"/api/proposals/{original['id']}").json()["status"] == "reversed"
+        assert ontology._repository.get_class(graph["room"]).description == "A room"
+        assert ontology._repository.get_class(graph["hall"]) is not None
+
+    def test_a_reversal_whose_changes_are_all_rejected_leaves_it_done(self, client, graph):
+        original = self._decided(client, graph)
+        reversal = _reverse(client, original["id"]).json()
+
+        client.post(
+            f"/api/proposals/{reversal['id']}/reject",
+            json={"operation_ids": [o["id"] for o in reversal["operations"]]},
+        )
+
+        assert client.get(f"/api/proposals/{reversal['id']}").json()["status"] == "done"
+        assert client.get(f"/api/proposals/{original['id']}").json()["status"] == "done"
+
+    def test_reopening_the_reversal_makes_it_done_again(self, client, graph, ontology):
+        den = ontology.create_individual(graph["room"], "Den")
+        original = _propose(
+            client,
+            graph,
+            {"seq": 1, "op": "delete", "kind": "individual", "target_id": den.id},
+        )
+        original = _apply_all(client, original)
+        reversal = _apply_all(client, _reverse(client, original["id"]).json())
+        assert client.get(f"/api/proposals/{original['id']}").json()["status"] == "reversed"
+
+        reopened = client.post(
+            f"/api/proposals/{reversal['id']}/reopen",
+            json={"operation_ids": [reversal["operations"][0]["id"]]},
+        )
+
+        assert reopened.status_code == 200, reopened.text
         assert client.get(f"/api/proposals/{original['id']}").json()["status"] == "done"
 
 
@@ -465,7 +523,7 @@ class TestFollowUps:
         self, client, graph
     ):
         original = _landed(client, graph, _describe(graph["room"], "Where people sit"))
-        assert client.post(f"/api/proposals/{original['id']}/revert").status_code == 200
+        reverted_before_2078(client.app.state.proposal_service, original["id"])
 
         response = _reverse(client, original["id"])
 
@@ -479,7 +537,7 @@ class TestFollowUps:
         [link] = client.get(f"/api/proposals/{original['id']}").json()["links"]
         assert (link["operations_applied"], link["operations_total"]) == (1, 1)
 
-        assert client.post(f"/api/proposals/{reversal['id']}/revert").status_code == 200
+        reverted_before_2078(client.app.state.proposal_service, reversal["id"])
 
         [link] = client.get(f"/api/proposals/{original['id']}").json()["links"]
         assert link["status"] == "reverted"

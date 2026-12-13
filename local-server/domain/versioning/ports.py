@@ -6,7 +6,13 @@ from datetime import datetime
 from typing import Any, Mapping, Optional, Protocol, Sequence
 
 from domain.versioning.approval_policy import ApprovalPolicy
-from domain.versioning.claims import Claim, ClaimFilter, ClaimTriage, ClaimVerdict
+from domain.versioning.claims import (
+    Claim,
+    ClaimFilter,
+    ClaimTriage,
+    ClaimVerdict,
+    RetiredClaims,
+)
 from domain.versioning.entities import ChangeEvent
 from domain.versioning.gold import DecisionFilter, ProposalDecision
 from domain.versioning.proposals import (
@@ -15,6 +21,7 @@ from domain.versioning.proposals import (
     OperationCount,
     ProposalFilter,
     ProposalLink,
+    PossibleDuplicate,
     ProposalStatus,
     ProposedOperation,
 )
@@ -52,6 +59,14 @@ class ChangeRepository(Protocol):
         limit: Optional[int] = 100,
     ) -> ChangeHistoryResult:
         """Get change events with optional filters, returning paginated results with total count."""
+        ...
+
+    def creation_runs(self, entity_ids: Sequence[str]) -> dict[str, Optional[str]]:
+        """
+        For each of these entities that has a create event, the batch run (a
+        proposal's id, an import's) of its earliest one; None when that event
+        has no batch run. Entities with no create event are absent. One read.
+        """
         ...
 
     def mark_processed(self, event_ids: list[str]) -> None:
@@ -152,6 +167,15 @@ class ChangeProposalRepository(Protocol):
         """How many operations each of these proposals has (missing ones are left out)."""
         ...
 
+    def merge_survivors(self) -> dict[str, str]:
+        """
+        Each individual an applied merge folded into another, by id, with the
+        survivor's id: from the merge operations of proposals that still stand
+        (not reverted, withdrawn or reversed). A later apply reads it to
+        redirect what still names a merged individual.
+        """
+        ...
+
     def set_landed(self, proposal_id: str, landed: Optional[Landing]) -> None:
         """Record where the proposal landed, or clear it (None)."""
         ...
@@ -247,6 +271,10 @@ class ChangeProposalRepository(Protocol):
         """Persist the dataset its data operations are in (an amendment's first one, #1624)."""
         ...
 
+    def set_summary(self, proposal_id: str, title: str, rationale: Optional[str]) -> None:
+        """Persist the proposal's title and rationale, as an amendment restates them (#2077)."""
+        ...
+
 
 class EntitySourceRepository(Protocol):
     """Port for the source passages behind applied entities (see domain.versioning.provenance)."""
@@ -273,17 +301,26 @@ class ClaimRepository(Protocol):
 
     def upsert(self, claims: Sequence[Claim]) -> list[Claim]:
         """
-        Add claims, or replace the ones whose (taxonomy_id, key) already exists.
-
-        A replaced claim keeps its id and created_at, and keeps its triage and
-        verdict only if its text is unchanged. Returns the stored claims, in order.
+        Add claims, or replace the current ones whose (taxonomy_id, key) already
+        exists. A replaced claim keeps its id and created_at. When its text
+        changes, one never triaged or judged is rewritten in place; one that was
+        is superseded (kept, pointing at the new claim's run) and the new text
+        is a new claim under the same key. A note's text and source are stored
+        once, with the note. Returns the stored claims, in order.
         """
         ...
 
-    def delete_for_note(
-        self, taxonomy_id: str, note_ref: str, keep_keys: Sequence[str] = ()
-    ) -> int:
-        """Delete a note's claims, except those with keep_keys; returns how many."""
+    def retire_for_note(
+        self,
+        taxonomy_id: str,
+        note_ref: str,
+        keep_keys: Sequence[str] = (),
+        superseded_by: Optional[str] = None,
+    ) -> RetiredClaims:
+        """
+        Retire a note's current claims except those with keep_keys: supersede
+        the ones triaged, judged or resolved by a proposal, delete the rest.
+        """
         ...
 
     def get(self, claim_id: str) -> Optional[Claim]:
@@ -304,8 +341,12 @@ class ClaimRepository(Protocol):
         """Set a claim's triage, replacing any earlier one."""
         ...
 
-    def set_verdict(self, claim_id: str, verdict: Optional[ClaimVerdict]) -> None:
-        """Set or clear a claim's verdict."""
+    def set_verdict(self, claim_id: str, verdict: ClaimVerdict) -> None:
+        """Set a claim's verdict, adding it to the claim's verdict history."""
+        ...
+
+    def clear_verdict(self, claim_id: str, cleared_by: str) -> None:
+        """Clear a claim's verdict, adding the clearing to the claim's verdict history."""
         ...
 
 
@@ -321,66 +362,21 @@ class ApprovalPolicyRepository(Protocol):
         ...
 
 
-class ProposalApplyRules(Protocol):
-    """
-    Rules that some property definitions or predicates are under (e.g. the DR
-    spec's relationship types and predicate catalog), whichever proposal changes
-    them: property definitions are global, so the target decides, not the
-    proposal's taxonomy.
+class PossibleDuplicateFinder(Protocol):
+    """Port for finding the individuals of a dataset that individual creates may duplicate."""
 
-    ProposalService checks a reviewer's edit like any proposed update, then
-    asks the rules that govern the operation just before it applies (inside
-    the proposal's lock, after earlier operations of the same apply have run).
-    The rules may refuse the edit or complete it with fields they derive (e.g.
-    an identifier). Unedited creates and updates they govern are checked too,
-    as they apply: what was valid when proposed may not be any more, and the
-    rules may complete them the same way.
-    """
-
-    def governs(self, operation: ProposedOperation, fields: dict[str, Any]) -> bool:
+    def find(
+        self, dataset_id: str, creates: Mapping[str, tuple[str, Sequence[str], Sequence[str]]]
+    ) -> dict[str, list[PossibleDuplicate]]:
         """
-        Whether these rules govern the operation: its target, or what its
-        fields point it at.
+        The dataset as it is now, searched for what each create may duplicate.
 
         Args:
-            operation: A property-definition or predicate operation
-            fields: The fields it is about to apply (proposed or edited)
-        """
-        ...
+            dataset_id: The dataset the creates would go into
+            creates: Key (an operation id) -> (title, class ids, the ids of the near
+                matches it already offers)
 
-    def prepare(
-        self,
-        proposal: ChangeProposal,
-        operation: ProposedOperation,
-        fields: dict[str, Any],
-        other_edits: Mapping[str, dict[str, Any]],
-    ) -> dict[str, Any]:
-        """
-        The fields to apply as an update of the operation's target.
-
-        Args:
-            proposal: The proposal, with the outcomes of operations applied so far
-            operation: The edited operation (an update or delete of its target)
-            fields: The reviewer's fields, in the JSON encoding of snapshots
-            other_edits: The other edits of the same apply, by operation id
-
-        Raises:
-            ValueError: With the reason, when the edit is refused
-        """
-        ...
-
-    def check(self, operation: ProposedOperation, fields: dict[str, Any]) -> dict[str, Any]:
-        """
-        Refuse an unedited create or update the rules forbid as it applies now,
-        else return the fields to apply: the proposed ones, completed with any
-        the rules derive (e.g. a create's external reference).
-
-        Args:
-            operation: A property-definition or predicate create or update, applied as
-                proposed
-            fields: Its fields, with "$ref" values resolved
-
-        Raises:
-            ValueError: With the reason, when it is refused
+        Returns:
+            Key -> its possible duplicates, best match first; a key without any is absent
         """
         ...

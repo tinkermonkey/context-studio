@@ -8,6 +8,7 @@ import {
   dataValues,
   fieldLabel,
   fieldLines,
+  mergedIds,
   formatValue,
   operationSubject,
   propertyTriples,
@@ -214,6 +215,19 @@ export function OperationDiff({ operation: proposed, context }: OperationDiffPro
   }
 
   const subject = subjectOf(operation, context);
+  if (operation.op === "merge") {
+    const merged = mergedIds(operation).map((id) => context.nameOf(id, operation) ?? id);
+    return (
+      <div className="op-diff" data-testid={testId} data-op={operation.op}>
+        <span>
+          <span className="op-diff__kind">merge</span> {subject}
+        </span>
+        <span className="op-diff__note" data-testid={`operation-diff-merged-${operation.id}`}>
+          {clipped(`absorbs ${merged.join(", ") || "nothing"}`)}
+        </span>
+      </div>
+    );
+  }
   // A rule reads as chips, from what it matches to what it becomes.
   // An update of only a rule's identifier or description has no params: it reads as fields.
   const rule = operation.kind === "mapping_rule" ? operationRule(operation) : undefined;

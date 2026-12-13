@@ -1,0 +1,1879 @@
+- type: delete
+  elementId: motivation.requirement.in-place-revert-warns-of-overwritten-edits
+  layerName: motivation
+  before:
+    id: c68b6adb-5218-4a63-b25e-055726e2795b
+    path: motivation.requirement.in-place-revert-warns-of-overwritten-edits
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: In-Place Revert Warns of Overwritten Edits
+    description: Reverting an unlanded proposal in place first lists every field edited since the apply that the revert would overwrite (current value differs from the change event's new_state) and shows them in the confirm dialog.
+    attributes:
+      requirementType: functional
+      priority: high
+      documentation: Owner decision 2; closes the silent-overwrite gap in RevertService._inverse_update.
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/revert_service.py
+          symbol: RevertService.preview
+    metadata:
+      created_at: 2026-11-19T16:59:05.121Z
+      updated_at: 2026-11-19T16:59:05.121Z
+      version: 1
+  timestamp: 2026-12-09T15:56:59.969Z
+  sequenceNumber: 0
+#
+- type: relationship-delete
+  elementId: api.operation.preview-revert::satisfies::motivation.requirement.in-place-revert-warns-of-overwritten-edits
+  layerName: api
+  before:
+    source: api.operation.preview-revert
+    target: motivation.requirement.in-place-revert-warns-of-overwritten-edits
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:56:59.974Z
+  sequenceNumber: 1
+#
+- type: relationship-delete
+  elementId: application.applicationfunction.revert-preview::satisfies::motivation.requirement.in-place-revert-warns-of-overwritten-edits
+  layerName: application
+  before:
+    source: application.applicationfunction.revert-preview
+    target: motivation.requirement.in-place-revert-warns-of-overwritten-edits
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:56:59.983Z
+  sequenceNumber: 2
+#
+- type: relationship-delete
+  elementId: application.applicationservice.revert-service::satisfies::motivation.requirement.in-place-revert-warns-of-overwritten-edits
+  layerName: application
+  before:
+    source: application.applicationservice.revert-service
+    target: motivation.requirement.in-place-revert-warns-of-overwritten-edits
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:56:59.986Z
+  sequenceNumber: 3
+#
+- type: relationship-delete
+  elementId: motivation.principle.reliability-and-simplicity-first-in-review::influence::motivation.requirement.in-place-revert-warns-of-overwritten-edits
+  layerName: motivation
+  before:
+    source: motivation.principle.reliability-and-simplicity-first-in-review
+    target: motivation.requirement.in-place-revert-warns-of-overwritten-edits
+    predicate: influence
+    layer: motivation
+  timestamp: 2026-12-09T15:56:59.987Z
+  sequenceNumber: 4
+#
+- type: relationship-delete
+  elementId: motivation.requirement.every-applied-proposal-is-revertible::aggregates::motivation.requirement.in-place-revert-warns-of-overwritten-edits
+  layerName: motivation
+  before:
+    source: motivation.requirement.every-applied-proposal-is-revertible
+    target: motivation.requirement.in-place-revert-warns-of-overwritten-edits
+    predicate: aggregates
+    layer: motivation
+  timestamp: 2026-12-09T15:56:59.989Z
+  sequenceNumber: 5
+#
+- type: relationship-delete
+  elementId: motivation.requirement.in-place-revert-warns-of-overwritten-edits::realizes::motivation.goal.one-review-surface
+  layerName: motivation
+  before:
+    source: motivation.requirement.in-place-revert-warns-of-overwritten-edits
+    target: motivation.goal.one-review-surface
+    predicate: realizes
+    layer: motivation
+  timestamp: 2026-12-09T15:56:59.991Z
+  sequenceNumber: 6
+#
+- type: relationship-delete
+  elementId: product.feature.proposal-queue-and-detail::satisfies::motivation.requirement.in-place-revert-warns-of-overwritten-edits
+  layerName: product
+  before:
+    source: product.feature.proposal-queue-and-detail
+    target: motivation.requirement.in-place-revert-warns-of-overwritten-edits
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:56:59.994Z
+  sequenceNumber: 7
+#
+- type: relationship-delete
+  elementId: testing.testcasesketch.revert-preview-lists-a-later-edit::satisfies::motivation.requirement.in-place-revert-warns-of-overwritten-edits
+  layerName: testing
+  before:
+    source: testing.testcasesketch.revert-preview-lists-a-later-edit
+    target: motivation.requirement.in-place-revert-warns-of-overwritten-edits
+    predicate: satisfies
+    layer: testing
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:56:59.996Z
+  sequenceNumber: 8
+#
+- type: relationship-delete
+  elementId: ux.view.revert-proposal-dialog::satisfies::motivation.requirement.in-place-revert-warns-of-overwritten-edits
+  layerName: ux
+  before:
+    source: ux.view.revert-proposal-dialog
+    target: motivation.requirement.in-place-revert-warns-of-overwritten-edits
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:56:59.998Z
+  sequenceNumber: 9
+#
+- type: delete
+  elementId: application.applicationfunction.revert-preview
+  layerName: application
+  before:
+    id: af1388b1-d748-4cf0-8c77-980c8f2a3fba
+    path: application.applicationfunction.revert-preview
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Revert Preview
+    description: "Lists the fields an in-place revert would overwrite: for each update event of the run, the fields whose current value differs from the event's new_state (edited since the apply). Read-only; no transaction."
+    attributes:
+      documentation: PR 9. Lives on RevertService.
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/revert_service.py
+          symbol: RevertService.preview
+    accepted_gaps:
+      - direction: outgoing
+        predicate: realizes
+        other_spec_node_id: business.businessfunction
+        reason: Adjudication is modelled as a business process and service, not a business function; the preview reaches the business through RevertService.
+        decided_by: agent
+        decided_at: 2026-11-19T17:02:51.889Z
+        changeset: changeset-1795107225483-xwgktrnaj
+    metadata:
+      created_at: 2026-11-19T16:59:46.681Z
+      updated_at: 2026-11-19T16:59:46.681Z
+      version: 1
+  timestamp: 2026-12-09T15:57:00.008Z
+  sequenceNumber: 10
+#
+- type: relationship-delete
+  elementId: api.operation.preview-revert::realizes::application.applicationfunction.revert-preview
+  layerName: api
+  before:
+    source: api.operation.preview-revert
+    target: application.applicationfunction.revert-preview
+    predicate: realizes
+    layer: api
+    targetLayer: application
+  timestamp: 2026-12-09T15:57:00.011Z
+  sequenceNumber: 11
+#
+- type: relationship-delete
+  elementId: application.applicationfunction.revert-preview::accesses::data-model.objectschema.change-event-entity
+  layerName: application
+  before:
+    source: application.applicationfunction.revert-preview
+    target: data-model.objectschema.change-event-entity
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+  timestamp: 2026-12-09T15:57:00.015Z
+  sequenceNumber: 12
+#
+- type: relationship-delete
+  elementId: application.applicationfunction.revert-preview::accesses::data-model.objectschema.revert-preview-result
+  layerName: application
+  before:
+    source: application.applicationfunction.revert-preview
+    target: data-model.objectschema.revert-preview-result
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+  timestamp: 2026-12-09T15:57:00.019Z
+  sequenceNumber: 13
+#
+- type: relationship-delete
+  elementId: application.applicationfunction.revert-preview::accesses::data-store.collection.change-events
+  layerName: application
+  before:
+    source: application.applicationfunction.revert-preview
+    target: data-store.collection.change-events
+    predicate: accesses
+    layer: application
+    targetLayer: data-store
+  timestamp: 2026-12-09T15:57:00.026Z
+  sequenceNumber: 14
+#
+- type: relationship-delete
+  elementId: application.applicationfunction.revert-preview::realizes::application.applicationservice.revert-service
+  layerName: application
+  before:
+    source: application.applicationfunction.revert-preview
+    target: application.applicationservice.revert-service
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-09T15:57:00.030Z
+  sequenceNumber: 15
+#
+- type: relationship-delete
+  elementId: application.applicationservice.change-repository::serves::application.applicationfunction.revert-preview
+  layerName: application
+  before:
+    source: application.applicationservice.change-repository
+    target: application.applicationfunction.revert-preview
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-09T15:57:00.034Z
+  sequenceNumber: 16
+#
+- type: relationship-delete
+  elementId: application.applicationservice.ontology-repository::serves::application.applicationfunction.revert-preview
+  layerName: application
+  before:
+    source: application.applicationservice.ontology-repository
+    target: application.applicationfunction.revert-preview
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-09T15:57:00.039Z
+  sequenceNumber: 17
+#
+- type: relationship-delete
+  elementId: testing.testcasesketch.revert-preview-lists-a-later-edit::tests::application.applicationfunction.revert-preview
+  layerName: testing
+  before:
+    source: testing.testcasesketch.revert-preview-lists-a-later-edit
+    target: application.applicationfunction.revert-preview
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-12-09T15:57:00.043Z
+  sequenceNumber: 18
+#
+- type: delete
+  elementId: data-model.objectschema.revert-preview-result
+  layerName: data-model
+  before:
+    id: 6267b28d-e358-4eb1-b42b-bf312a0582cf
+    path: data-model.objectschema.revert-preview-result
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Revert Preview Result
+    description: "Domain value: the later edits an in-place revert would overwrite, per entity and field, with the applied value and the current value."
+    attributes:
+      type: object
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/revert_service.py
+          symbol: OverwrittenEdit
+    metadata:
+      created_at: 2026-11-19T16:59:46.681Z
+      updated_at: 2026-11-19T16:59:46.681Z
+      version: 1
+  timestamp: 2026-12-09T15:57:00.056Z
+  sequenceNumber: 19
+#
+- type: relationship-delete
+  elementId: data-model.objectschema.revert-preview-result::maps-to::api.response.revert-preview-response
+  layerName: data-model
+  before:
+    source: data-model.objectschema.revert-preview-result
+    target: api.response.revert-preview-response
+    predicate: maps-to
+    layer: data-model
+    targetLayer: api
+  timestamp: 2026-12-09T15:57:00.061Z
+  sequenceNumber: 20
+#
+- type: delete
+  elementId: api.operation.revert-proposal
+  layerName: api
+  before:
+    id: 2acd9814-ff1e-47fa-b015-5edea590df0d
+    path: api.operation.revert-proposal
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Revert Proposal
+    description: Undo everything applied from the proposal and mark it reverted.
+    attributes:
+      operationId: revert_proposal_api_proposals__proposal_id__revert_post
+      summary: Revert Proposal
+      tags: proposals
+      http_method: POST
+      http_path: /api/proposals/{proposal_id}/revert
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: revert_proposal
+    metadata:
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  timestamp: 2026-12-09T15:57:00.069Z
+  sequenceNumber: 21
+#
+- type: relationship-delete
+  elementId: api.operation.revert-proposal::composes::api.responses.revert-proposal-responses
+  layerName: api
+  before:
+    source: api.operation.revert-proposal
+    target: api.responses.revert-proposal-responses
+    predicate: composes
+    layer: api
+  timestamp: 2026-12-09T15:57:00.079Z
+  sequenceNumber: 22
+#
+- type: relationship-delete
+  elementId: api.operation.revert-proposal::exposes::product.feature.proposal-queue-and-detail
+  layerName: api
+  before:
+    source: api.operation.revert-proposal
+    target: product.feature.proposal-queue-and-detail
+    predicate: exposes
+    layer: api
+    targetLayer: product
+  timestamp: 2026-12-09T15:57:00.085Z
+  sequenceNumber: 23
+#
+- type: relationship-delete
+  elementId: api.operation.revert-proposal::references::application.applicationservice.revert-service
+  layerName: api
+  before:
+    source: api.operation.revert-proposal
+    target: application.applicationservice.revert-service
+    predicate: references
+    layer: api
+    targetLayer: application
+  timestamp: 2026-12-09T15:57:00.091Z
+  sequenceNumber: 24
+#
+- type: relationship-delete
+  elementId: api.operation.revert-proposal::satisfies::motivation.requirement.every-applied-proposal-is-revertible
+  layerName: api
+  before:
+    source: api.operation.revert-proposal
+    target: motivation.requirement.every-applied-proposal-is-revertible
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:57:00.096Z
+  sequenceNumber: 25
+#
+- type: relationship-delete
+  elementId: ux.actioncomponent.revert-control::triggers::api.operation.revert-proposal
+  layerName: ux
+  before:
+    source: ux.actioncomponent.revert-control
+    target: api.operation.revert-proposal
+    predicate: triggers
+    layer: ux
+    targetLayer: api
+  timestamp: 2026-12-09T15:57:00.102Z
+  sequenceNumber: 26
+#
+- type: delete
+  elementId: api.operation.preview-revert
+  layerName: api
+  before:
+    id: 16fefbe6-b1fc-4ce7-84e3-da7c7b9595e4
+    path: api.operation.preview-revert
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Preview Revert
+    description: List the fields an in-place revert of this proposal would overwrite (edited since the apply), for the revert confirm dialog.
+    attributes:
+      operationId: preview_revert_api_proposals__proposal_id__revert_preview_get
+      summary: Preview Revert
+      tags: proposals
+      http_method: GET
+      http_path: /api/proposals/{proposal_id}/revert/preview
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: preview_revert
+    accepted_gaps:
+      - direction: outgoing
+        predicate: composes
+        other_spec_node_id: api.requestbody
+        reason: A GET with only the proposal id in the path; no body.
+        decided_by: agent
+        decided_at: 2026-11-19T17:02:33.629Z
+        changeset: changeset-1795107225483-xwgktrnaj
+      - direction: incoming
+        predicate: monitors
+        other_spec_node_id: apm.span
+        reason: Every API request is traced by the generic FastAPI request span (apm.span.api-request-span); the model wires no span per operation and this read needs no custom span.
+        decided_by: agent
+        decided_at: 2026-11-19T17:03:15.102Z
+        changeset: changeset-1795107225483-xwgktrnaj
+    metadata:
+      created_at: 2026-11-19T16:59:46.682Z
+      updated_at: 2026-11-19T16:59:46.682Z
+      version: 1
+  timestamp: 2026-12-09T15:57:00.114Z
+  sequenceNumber: 27
+#
+- type: relationship-delete
+  elementId: api.operation.preview-revert::composes::api.responses.preview-revert-responses
+  layerName: api
+  before:
+    source: api.operation.preview-revert
+    target: api.responses.preview-revert-responses
+    predicate: composes
+    layer: api
+  timestamp: 2026-12-09T15:57:00.120Z
+  sequenceNumber: 28
+#
+- type: relationship-delete
+  elementId: api.operation.preview-revert::exposes::product.feature.proposal-queue-and-detail
+  layerName: api
+  before:
+    source: api.operation.preview-revert
+    target: product.feature.proposal-queue-and-detail
+    predicate: exposes
+    layer: api
+    targetLayer: product
+  timestamp: 2026-12-09T15:57:00.127Z
+  sequenceNumber: 29
+#
+- type: relationship-delete
+  elementId: api.operation.preview-revert::references::application.applicationservice.revert-service
+  layerName: api
+  before:
+    source: api.operation.preview-revert
+    target: application.applicationservice.revert-service
+    predicate: references
+    layer: api
+    targetLayer: application
+  timestamp: 2026-12-09T15:57:00.133Z
+  sequenceNumber: 30
+#
+- type: relationship-delete
+  elementId: testing.testcasesketch.revert-preview-lists-a-later-edit::tests::api.operation.preview-revert
+  layerName: testing
+  before:
+    source: testing.testcasesketch.revert-preview-lists-a-later-edit
+    target: api.operation.preview-revert
+    predicate: tests
+    layer: testing
+    targetLayer: api
+  timestamp: 2026-12-09T15:57:00.140Z
+  sequenceNumber: 31
+#
+- type: relationship-delete
+  elementId: testing.testcoveragetarget.revert-preview::covers::api.operation.preview-revert
+  layerName: testing
+  before:
+    source: testing.testcoveragetarget.revert-preview
+    target: api.operation.preview-revert
+    predicate: covers
+    layer: testing
+    targetLayer: api
+  timestamp: 2026-12-09T15:57:00.146Z
+  sequenceNumber: 32
+#
+- type: delete
+  elementId: api.response.change-proposal-revert-response
+  layerName: api
+  before:
+    id: 570ac27c-4e31-4d6b-af22-f6853a9aeb98
+    path: api.response.change-proposal-revert-response
+    spec_node_id: api.response
+    type: response
+    layer_id: api
+    name: ChangeProposalRevertResponse
+    attributes:
+      description: ChangeProposalRevertResponse
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/schemas/proposals.py
+          symbol: ChangeProposalRevertResponse
+    metadata:
+      created_at: 2026-11-19T15:15:02.501Z
+      updated_at: 2026-11-19T15:15:02.501Z
+      version: 1
+  timestamp: 2026-12-09T15:57:00.160Z
+  sequenceNumber: 33
+#
+- type: relationship-delete
+  elementId: api.responses.revert-proposal-responses::composes::api.response.change-proposal-revert-response
+  layerName: api
+  before:
+    source: api.responses.revert-proposal-responses
+    target: api.response.change-proposal-revert-response
+    predicate: composes
+    layer: api
+  timestamp: 2026-12-09T15:57:00.167Z
+  sequenceNumber: 34
+#
+- type: relationship-delete
+  elementId: ux.dataconfig.use-revert-change-proposal::maps-to::api.response.change-proposal-revert-response
+  layerName: ux
+  before:
+    source: ux.dataconfig.use-revert-change-proposal
+    target: api.response.change-proposal-revert-response
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+  timestamp: 2026-12-09T15:57:00.174Z
+  sequenceNumber: 35
+#
+- type: delete
+  elementId: api.response.revert-preview-response
+  layerName: api
+  before:
+    id: 2e9fbd2d-83e6-4b0c-8204-3545d786e191
+    path: api.response.revert-preview-response
+    spec_node_id: api.response
+    type: response
+    layer_id: api
+    name: RevertPreviewResponse
+    description: "Fields an in-place revert would overwrite: entity id, kind and label, field, applied value and current value."
+    attributes:
+      description: RevertPreviewResponse
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/schemas/proposals.py
+          symbol: RevertPreviewResponse
+    metadata:
+      created_at: 2026-11-19T16:59:46.682Z
+      updated_at: 2026-11-19T16:59:46.682Z
+      version: 1
+  timestamp: 2026-12-09T15:57:00.191Z
+  sequenceNumber: 36
+#
+- type: relationship-delete
+  elementId: api.responses.preview-revert-responses::composes::api.response.revert-preview-response
+  layerName: api
+  before:
+    source: api.responses.preview-revert-responses
+    target: api.response.revert-preview-response
+    predicate: composes
+    layer: api
+  timestamp: 2026-12-09T15:57:00.198Z
+  sequenceNumber: 37
+#
+- type: relationship-delete
+  elementId: ux.dataconfig.use-revert-preview::maps-to::api.response.revert-preview-response
+  layerName: ux
+  before:
+    source: ux.dataconfig.use-revert-preview
+    target: api.response.revert-preview-response
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+  timestamp: 2026-12-09T15:57:00.206Z
+  sequenceNumber: 38
+#
+- type: delete
+  elementId: api.responses.revert-proposal-responses
+  layerName: api
+  before:
+    id: 20ce8b81-270c-439e-b310-51d8d5005014
+    path: api.responses.revert-proposal-responses
+    spec_node_id: api.responses
+    type: responses
+    layer_id: api
+    name: revert-proposal-responses
+    metadata:
+      created_at: 2026-11-19T15:16:15.178Z
+      updated_at: 2026-11-19T15:16:15.178Z
+      version: 1
+  timestamp: 2026-12-09T15:57:00.223Z
+  sequenceNumber: 39
+#
+- type: delete
+  elementId: api.responses.preview-revert-responses
+  layerName: api
+  before:
+    id: 1ea57f97-d219-4bc9-ac71-56e38f3c4e8c
+    path: api.responses.preview-revert-responses
+    spec_node_id: api.responses
+    type: responses
+    layer_id: api
+    name: preview-revert-responses
+    description: "200: RevertPreviewResponse."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: preview_revert
+    metadata:
+      created_at: 2026-11-19T16:59:46.682Z
+      updated_at: 2026-11-19T16:59:46.682Z
+      version: 1
+  timestamp: 2026-12-09T15:57:00.241Z
+  sequenceNumber: 40
+#
+- type: delete
+  elementId: ux.dataconfig.use-revert-change-proposal
+  layerName: ux
+  before:
+    id: a5c7a49c-5445-41c5-8cf1-239c7ac5d41a
+    path: ux.dataconfig.use-revert-change-proposal
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useRevertChangeProposal
+    description: POST /api/proposals/{proposal_id}/revert.
+    attributes:
+      source: api
+      target: api.operation.revert-proposal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+          symbol: useRevertChangeProposal
+    metadata:
+      created_at: 2026-11-19T15:52:25.263Z
+      updated_at: 2026-11-19T15:52:25.263Z
+      version: 1
+  timestamp: 2026-12-09T15:57:00.268Z
+  sequenceNumber: 41
+#
+- type: relationship-delete
+  elementId: ux.view.proposal-detail-view::binds-to::ux.dataconfig.use-revert-change-proposal
+  layerName: ux
+  before:
+    source: ux.view.proposal-detail-view
+    target: ux.dataconfig.use-revert-change-proposal
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-09T15:57:00.278Z
+  sequenceNumber: 42
+#
+- type: relationship-delete
+  elementId: ux.view.revert-proposal-dialog::binds-to::ux.dataconfig.use-revert-change-proposal
+  layerName: ux
+  before:
+    source: ux.view.revert-proposal-dialog
+    target: ux.dataconfig.use-revert-change-proposal
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-09T15:57:00.286Z
+  sequenceNumber: 43
+#
+- type: delete
+  elementId: ux.dataconfig.use-revert-preview
+  layerName: ux
+  before:
+    id: 2d490c95-5462-44d2-84d6-46e9e2f3caf1
+    path: ux.dataconfig.use-revert-preview
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useRevertPreview
+    description: GET /api/proposals/{proposal_id}/revert/preview.
+    attributes:
+      source: api
+      target: api.operation.preview-revert
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/api/hooks/proposals/useProposals.ts
+          symbol: useRevertPreview
+    metadata:
+      created_at: 2026-11-19T17:00:51.604Z
+      updated_at: 2026-11-19T17:00:51.604Z
+      version: 1
+  timestamp: 2026-12-09T15:57:00.305Z
+  sequenceNumber: 44
+#
+- type: relationship-delete
+  elementId: ux.view.revert-proposal-dialog::binds-to::ux.dataconfig.use-revert-preview
+  layerName: ux
+  before:
+    source: ux.view.revert-proposal-dialog
+    target: ux.dataconfig.use-revert-preview
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-09T15:57:00.314Z
+  sequenceNumber: 45
+#
+- type: delete
+  elementId: ux.view.revert-proposal-dialog
+  layerName: ux
+  before:
+    id: f7379813-a848-4a09-a138-dc67c5bce04d
+    path: ux.view.revert-proposal-dialog
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Revert Proposal Dialog
+    description: "Confirm an in-place revert of an unlanded proposal: names the fields edited since the apply that the revert will overwrite, and the revert conflicts."
+    attributes:
+      type: dialog
+      routable: false
+      title: Revert proposal
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/RevertProposalDialog.tsx
+          symbol: RevertProposalDialog
+    accepted_gaps:
+      - direction: incoming
+        predicate: maps-to
+        other_spec_node_id: navigation.route
+        reason: A confirm dialog opened from the Revert control; not routable.
+        decided_by: agent
+        decided_at: 2026-11-19T17:02:35.568Z
+        changeset: changeset-1795107225483-xwgktrnaj
+    metadata:
+      created_at: 2026-11-19T17:00:51.603Z
+      updated_at: 2026-11-19T17:00:51.603Z
+      version: 1
+  timestamp: 2026-12-09T15:57:00.333Z
+  sequenceNumber: 46
+#
+- type: relationship-delete
+  elementId: testing.testcoveragetarget.revert-and-reversal-ui::covers::ux.view.revert-proposal-dialog
+  layerName: testing
+  before:
+    source: testing.testcoveragetarget.revert-and-reversal-ui
+    target: ux.view.revert-proposal-dialog
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+  timestamp: 2026-12-09T15:57:00.343Z
+  sequenceNumber: 47
+#
+- type: relationship-delete
+  elementId: ux.actioncomponent.revert-control::navigates-to::ux.view.revert-proposal-dialog
+  layerName: ux
+  before:
+    source: ux.actioncomponent.revert-control
+    target: ux.view.revert-proposal-dialog
+    predicate: navigates-to
+    layer: ux
+  timestamp: 2026-12-09T15:57:00.352Z
+  sequenceNumber: 48
+#
+- type: relationship-delete
+  elementId: ux.view.revert-proposal-dialog::realizes::product.feature.proposal-queue-and-detail
+  layerName: ux
+  before:
+    source: ux.view.revert-proposal-dialog
+    target: product.feature.proposal-queue-and-detail
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+  timestamp: 2026-12-09T15:57:00.362Z
+  sequenceNumber: 49
+#
+- type: relationship-delete
+  elementId: ux.view.revert-proposal-dialog::serves::business.businessrole.reviewer
+  layerName: ux
+  before:
+    source: ux.view.revert-proposal-dialog
+    target: business.businessrole.reviewer
+    predicate: serves
+    layer: ux
+    targetLayer: business
+  timestamp: 2026-12-09T15:57:00.372Z
+  sequenceNumber: 50
+#
+- type: update
+  elementId: motivation.requirement.every-applied-proposal-is-revertible
+  layerName: motivation
+  before:
+    id: e8b053a1-07e6-4ab5-865e-5ec866e2267d
+    path: motivation.requirement.every-applied-proposal-is-revertible
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Every Applied Proposal Is Revertible
+    description: An applied proposal can be undone. While unlanded it reverts in place in one transaction, with conflicts and any later edits it would overwrite shown before anything is undone; once landed it is undone by a reversal proposal that is reviewed, applied and landed like any other.
+    attributes: &a1
+      requirementType: functional
+      priority: high
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/revert_service.py
+    metadata: &a3
+      created_at: 2026-11-19T16:14:23.186Z
+      updated_at: 2026-11-19T16:14:23.186Z
+      version: 1
+  after:
+    id: e8b053a1-07e6-4ab5-865e-5ec866e2267d
+    path: motivation.requirement.every-applied-proposal-is-revertible
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Every Applied Proposal Is Revertible
+    description: An applied proposal can be undone. Reverting a decided proposal proposes its reversal on top of the latest state, reviewed like any other proposal; an open proposal is withdrawn instead (#2078).
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-09T15:57:09.322Z
+  sequenceNumber: 51
+#
+- type: update
+  elementId: business.businessevent.proposal-reverted
+  layerName: business
+  before:
+    id: 23a808d7-048a-4c5e-a69d-9e554591e58c
+    path: business.businessevent.proposal-reverted
+    spec_node_id: business.businessevent
+    type: businessevent
+    layer_id: business
+    name: Proposal Reverted
+    description: An applied proposal is undone in one transaction.
+    attributes: &a1
+      type: internal
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: documentation/field-guide/index.html
+    metadata: &a3
+      created_at: 2026-11-19T16:16:28.348Z
+      updated_at: 2026-11-19T16:16:28.348Z
+      version: 1
+  after:
+    id: 23a808d7-048a-4c5e-a69d-9e554591e58c
+    path: business.businessevent.proposal-reverted
+    spec_node_id: business.businessevent
+    type: businessevent
+    layer_id: business
+    name: Proposal Reverted
+    description: "An applied proposal's reversal takes effect: it is marked reversed, its applied decisions superseded and its provenance dropped."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-09T15:57:09.389Z
+  sequenceNumber: 53
+#
+- type: update
+  elementId: application.applicationservice.revert-service
+  layerName: application
+  before:
+    id: f0238fe8-7946-40d6-b8d2-71ff8fa399d9
+    path: application.applicationservice.revert-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Revert Service
+    description: Reverts everything a run or proposal applied, from its change events (a rename gets its old identifier back, an attribute's stored values with it); previews the later edits an in-place revert would overwrite (fields whose current value differs from the event's new_state).
+    attributes: &a1
+      serviceType: synchronous
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/revert_service.py
+          symbol: RevertService
+    metadata: &a3
+      created_at: 2026-11-19T14:52:22.372Z
+      updated_at: 2026-11-19T14:52:22.372Z
+      version: 1
+  after:
+    id: f0238fe8-7946-40d6-b8d2-71ff8fa399d9
+    path: application.applicationservice.revert-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Revert Service
+    description: Undoes everything a run applied, from its change events, in one transaction (used by withdraw, reopen and the pipeline-run revert), and restores a deleted entity with its id for a reversal, refusing when its identifier or slot is taken.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-09T15:57:09.430Z
+  sequenceNumber: 54
+#
+- type: update
+  elementId: application.applicationfunction.reversal-planning
+  layerName: application
+  before:
+    id: 7160f59e-05dd-410b-bba5-1d66c8ade2fc
+    path: application.applicationfunction.reversal-planning
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Reversal Planning
+    description: "Plans the reversal of a landed proposal from its run's change events, newest first: create to delete, update to update with fields = previous_state (base = current values, so staleness is detected), move fields to move, delete to a restore create that keeps the snapshot's id, relationship side effects to delete plus create; wires $refs between the planned operations (domain/versioning/reversal.py)."
+    attributes: &a1
+      documentation: PR 10. Owned by ProposalService.propose_reversal; refuses while an open reversal of the same proposal exists.
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/reversal.py
+          symbol: plan_reversal
+    accepted_gaps: &a3
+      - direction: outgoing
+        predicate: realizes
+        other_spec_node_id: business.businessfunction
+        reason: Adjudication is modelled as a business process and service, not a business function; the planner reaches the business through ProposalService.
+        decided_by: agent
+        decided_at: 2026-11-19T17:02:32.491Z
+        changeset: changeset-1795107225483-xwgktrnaj
+    metadata: &a4
+      created_at: 2026-11-19T16:59:46.680Z
+      updated_at: 2026-11-19T16:59:46.680Z
+      version: 1
+  after:
+    id: 7160f59e-05dd-410b-bba5-1d66c8ade2fc
+    path: application.applicationfunction.reversal-planning
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Reversal Planning
+    description: "Plans the reversal of a decided proposal from its run's change events, newest first: create to delete, delete to a restore create, update to update or move (class, mapping rule and relationship moves). Covers mappings, mapping rules and litmus tests too; a derived field (a type's predicate_id) follows its source; moves run after the restores they need; a reversed relationship type's swapped or re-made relationships are left to the type."
+    attributes: *a1
+    source_reference: *a2
+    accepted_gaps: *a3
+    metadata: *a4
+  timestamp: 2026-12-09T15:57:09.457Z
+  sequenceNumber: 55
+#
+- type: update
+  elementId: product.feature.reversal-proposals
+  layerName: product
+  before:
+    id: ebe4a2fb-8dbd-49a8-bc4b-a60dac529cd3
+    path: product.feature.reversal-proposals
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Reversal Proposals
+    description: "Undo a landed proposal by proposing its reversal: a new proposal built from the run's change events (restoring deleted entities with their ids), decided one by one or all at once, linked both ways to the original, which becomes reversed ('N of M changes reversed')."
+    attributes: &a1
+      priority: high
+      status: planned
+      size: l
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/reversal.py
+          symbol: plan_reversal
+    metadata: &a3
+      created_at: 2026-11-19T16:59:05.121Z
+      updated_at: 2026-11-19T16:59:05.121Z
+      version: 1
+  after:
+    id: ebe4a2fb-8dbd-49a8-bc4b-a60dac529cd3
+    path: product.feature.reversal-proposals
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Reversal Proposals
+    description: "Undo a decided proposal by proposing its reversal: a new proposal built from the run's change events (restoring deleted entities with their ids), decided operation by operation like any other, on top of the latest state."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-09T15:57:09.481Z
+  sequenceNumber: 56
+#
+- type: update
+  elementId: api.operation.propose-reversal
+  layerName: api
+  before:
+    id: 9b3bcf28-e0cf-4fa1-8630-14eaf3a24c4d
+    path: api.operation.propose-reversal
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Propose Reversal
+    description: "Propose the reversal of a landed proposal: a new proposal built from its run's change events that restores deleted entities with their ids. 409 while an open reversal of it exists or when it is not landed."
+    attributes: &a1
+      operationId: propose_reversal_api_proposals__proposal_id__reversal_post
+      summary: Propose Reversal
+      tags: proposals
+      http_method: POST
+      http_path: /api/proposals/{proposal_id}/reversal
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: propose_reversal
+    accepted_gaps: &a3
+      - direction: outgoing
+        predicate: composes
+        other_spec_node_id: api.requestbody
+        reason: "POST /reversal takes no body: the proposal id in the path is the only input."
+        decided_by: agent
+        decided_at: 2026-11-19T17:02:33.068Z
+        changeset: changeset-1795107225483-xwgktrnaj
+      - direction: incoming
+        predicate: monitors
+        other_spec_node_id: apm.span
+        reason: Every API request is traced by the generic FastAPI request span (apm.span.api-request-span); the model wires no span per operation and this one needs no custom span.
+        decided_by: agent
+        decided_at: 2026-11-19T17:03:14.500Z
+        changeset: changeset-1795107225483-xwgktrnaj
+    metadata: &a4
+      created_at: 2026-11-19T16:59:46.682Z
+      updated_at: 2026-11-19T16:59:46.682Z
+      version: 1
+  after:
+    id: 9b3bcf28-e0cf-4fa1-8630-14eaf3a24c4d
+    path: api.operation.propose-reversal
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Propose Reversal
+    description: "Propose the reversal of a decided proposal (409 while it is open): a new proposal built from its run's change events that restores deleted entities with their ids."
+    attributes: *a1
+    source_reference: *a2
+    accepted_gaps: *a3
+    metadata: *a4
+  timestamp: 2026-12-09T15:57:09.529Z
+  sequenceNumber: 57
+#
+- type: update
+  elementId: ux.actioncomponent.revert-control
+  layerName: ux
+  before:
+    id: f6839d02-8f13-4a8b-a7a8-03802a782d21
+    path: ux.actioncomponent.revert-control
+    spec_node_id: ux.actioncomponent
+    type: actioncomponent
+    layer_id: ux
+    name: Revert Control
+    description: "Header control: 'Revert proposal' while unlanded (its dialog's confirm calls the in-place revert), 'Propose the reversal…' once landed (its dialog's confirm creates the reversal proposal); hidden while a reversal is open. Reads the landing state from the proposal."
+    attributes: &a1
+      type: button
+      label: Revert proposal / Propose the reversal…
+      style: danger
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/RevertControl.tsx
+          symbol: RevertControl
+    metadata: &a3
+      created_at: 2026-11-19T17:00:51.603Z
+      updated_at: 2026-11-19T17:00:51.603Z
+      version: 1
+  after:
+    id: f6839d02-8f13-4a8b-a7a8-03802a782d21
+    path: ux.actioncomponent.revert-control
+    spec_node_id: ux.actioncomponent
+    type: actioncomponent
+    layer_id: ux
+    name: Revert Control
+    description: "Header control on a decided proposal: 'Revert proposal' opens the Propose Reversal dialog, whose confirm creates the reversal proposal and opens it."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-09T15:57:09.579Z
+  sequenceNumber: 58
+#
+- type: update
+  elementId: ux.view.propose-reversal-dialog
+  layerName: ux
+  before:
+    id: 3229ad9a-b320-4bcf-ac9b-f42c683d011d
+    path: ux.view.propose-reversal-dialog
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Propose Reversal Dialog
+    description: "For a landed proposal: explains why it cannot be undone in place and what the reversal proposal will contain, then creates it and opens it."
+    attributes: &a1
+      type: dialog
+      routable: false
+      title: Propose the reversal
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/ProposeReversalDialog.tsx
+          symbol: ProposeReversalDialog
+    accepted_gaps: &a3
+      - direction: incoming
+        predicate: maps-to
+        other_spec_node_id: navigation.route
+        reason: A dialog opened from the Revert control on a landed proposal; not routable.
+        decided_by: agent
+        decided_at: 2026-11-19T17:02:52.566Z
+        changeset: changeset-1795107225483-xwgktrnaj
+    metadata: &a4
+      created_at: 2026-11-19T17:00:51.603Z
+      updated_at: 2026-11-19T17:00:51.603Z
+      version: 1
+  after:
+    id: 3229ad9a-b320-4bcf-ac9b-f42c683d011d
+    path: ux.view.propose-reversal-dialog
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Propose Reversal Dialog
+    description: Explains what the reversal proposal will contain (and, for a landed proposal, why it lands like any other change), then creates it and opens it.
+    attributes: *a1
+    source_reference: *a2
+    accepted_gaps: *a3
+    metadata: *a4
+  timestamp: 2026-12-09T15:57:09.613Z
+  sequenceNumber: 59
+#
+- type: delete
+  elementId: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  layerName: motivation
+  before:
+    id: d25f8abc-9bfa-4675-9ef7-1c71d845edd4
+    path: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Landed Proposals Are Undone by a Reversal Proposal
+    description: "A landed proposal cannot be reverted in place; the Revert control offers 'Propose the reversal…', which explains why and creates a new proposal from the run's change events. Only one open reversal per proposal; the two proposals link each other (reverses / reversed_by) through #1624's proposal-link model."
+    attributes:
+      requirementType: functional
+      priority: high
+      documentation: Owner decisions 2 and 4.
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/proposal_service.py
+          symbol: ProposalService.propose_reversal
+    metadata:
+      created_at: 2026-11-19T16:59:05.121Z
+      updated_at: 2026-11-19T16:59:05.121Z
+      version: 1
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 61
+#
+- type: relationship-delete
+  elementId: api.operation.propose-reversal::satisfies::motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  layerName: api
+  before:
+    source: api.operation.propose-reversal
+    target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 62
+#
+- type: relationship-delete
+  elementId: application.applicationfunction.reversal-planning::satisfies::motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  layerName: application
+  before:
+    source: application.applicationfunction.reversal-planning
+    target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 63
+#
+- type: relationship-delete
+  elementId: application.applicationservice.proposal-service::satisfies::motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  layerName: application
+  before:
+    source: application.applicationservice.proposal-service
+    target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 64
+#
+- type: relationship-delete
+  elementId: business.businessservice.proposal-adjudication-service::satisfies::motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  layerName: business
+  before:
+    source: business.businessservice.proposal-adjudication-service
+    target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: business
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 65
+#
+- type: relationship-delete
+  elementId: data-store.collection.proposals-table::satisfies::motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  layerName: data-store
+  before:
+    source: data-store.collection.proposals-table
+    target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: data-store
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 66
+#
+- type: relationship-delete
+  elementId: motivation.principle.reliability-and-simplicity-first-in-review::influence::motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  layerName: motivation
+  before:
+    source: motivation.principle.reliability-and-simplicity-first-in-review
+    target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    predicate: influence
+    layer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 67
+#
+- type: relationship-delete
+  elementId: motivation.requirement.every-applied-proposal-is-revertible::aggregates::motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  layerName: motivation
+  before:
+    source: motivation.requirement.every-applied-proposal-is-revertible
+    target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    predicate: aggregates
+    layer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 68
+#
+- type: relationship-delete
+  elementId: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal::aggregates::motivation.requirement.reversal-is-decided-like-any-proposal
+  layerName: motivation
+  before:
+    source: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    target: motivation.requirement.reversal-is-decided-like-any-proposal
+    predicate: aggregates
+    layer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 69
+#
+- type: relationship-delete
+  elementId: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal::aggregates::motivation.requirement.reversal-restores-deleted-entities-with-their-ids
+  layerName: motivation
+  before:
+    source: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    target: motivation.requirement.reversal-restores-deleted-entities-with-their-ids
+    predicate: aggregates
+    layer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 70
+#
+- type: relationship-delete
+  elementId: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal::aggregates::motivation.requirement.reversed-proposal-status
+  layerName: motivation
+  before:
+    source: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    target: motivation.requirement.reversed-proposal-status
+    predicate: aggregates
+    layer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 71
+#
+- type: relationship-delete
+  elementId: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal::realizes::motivation.goal.one-review-surface
+  layerName: motivation
+  before:
+    source: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    target: motivation.goal.one-review-surface
+    predicate: realizes
+    layer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 72
+#
+- type: relationship-delete
+  elementId: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal::realizes::motivation.principle.agents-propose-and-people-decide
+  layerName: motivation
+  before:
+    source: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    target: motivation.principle.agents-propose-and-people-decide
+    predicate: realizes
+    layer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 73
+#
+- type: relationship-delete
+  elementId: product.feature.reversal-proposals::satisfies::motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  layerName: product
+  before:
+    source: product.feature.reversal-proposals
+    target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 74
+#
+- type: relationship-delete
+  elementId: product.softwarecapability.proposal-review-and-apply::satisfies::motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  layerName: product
+  before:
+    source: product.softwarecapability.proposal-review-and-apply
+    target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 75
+#
+- type: relationship-delete
+  elementId: testing.testcasesketch.a-second-open-reversal-is-refused::satisfies::motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  layerName: testing
+  before:
+    source: testing.testcasesketch.a-second-open-reversal-is-refused
+    target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: testing
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 76
+#
+- type: relationship-delete
+  elementId: testing.testcasesketch.landed-proposal-offers-the-reversal::satisfies::motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  layerName: testing
+  before:
+    source: testing.testcasesketch.landed-proposal-offers-the-reversal
+    target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: testing
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 77
+#
+- type: relationship-delete
+  elementId: ux.actioncomponent.revert-control::satisfies::motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  layerName: ux
+  before:
+    source: ux.actioncomponent.revert-control
+    target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 78
+#
+- type: relationship-delete
+  elementId: ux.view.propose-reversal-dialog::satisfies::motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+  layerName: ux
+  before:
+    source: ux.view.propose-reversal-dialog
+    target: motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 79
+#
+- type: add
+  elementId: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  layerName: motivation
+  after:
+    id: a6248112-e866-4df1-8ac8-ea76aa7fbc68
+    path: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Proposals Are Undone by a Reversal Proposal
+    description: "No proposal is reverted in place (#2078): the Revert control proposes the reversal, a new proposal planned from the run's change events against the state as it is now. An unlanded original is marked reversed when its reversal is decided with a change applied; a landed one when the reversal lands. Either way its applied decisions are superseded in gold and its provenance passages dropped."
+    attributes:
+      requirementType: functional
+      priority: high
+      documentation: Owner decisions 2 and 4.
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/proposal_service.py
+          symbol: ProposalService.propose_reversal
+    metadata:
+      created_at: 2026-11-19T16:59:05.121Z
+      updated_at: 2026-12-09T15:57:11.956Z
+      version: 1
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 80
+#
+- type: relationship-add
+  elementId: api.operation.propose-reversal::satisfies::motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  layerName: api
+  after:
+    source: api.operation.propose-reversal
+    target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 81
+#
+- type: relationship-add
+  elementId: application.applicationfunction.reversal-planning::satisfies::motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  layerName: application
+  after:
+    source: application.applicationfunction.reversal-planning
+    target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 82
+#
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::satisfies::motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 83
+#
+- type: relationship-add
+  elementId: business.businessservice.proposal-adjudication-service::satisfies::motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  layerName: business
+  after:
+    source: business.businessservice.proposal-adjudication-service
+    target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: business
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 84
+#
+- type: relationship-add
+  elementId: data-store.collection.proposals-table::satisfies::motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  layerName: data-store
+  after:
+    source: data-store.collection.proposals-table
+    target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: data-store
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 85
+#
+- type: relationship-add
+  elementId: motivation.principle.reliability-and-simplicity-first-in-review::influence::motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  layerName: motivation
+  after:
+    source: motivation.principle.reliability-and-simplicity-first-in-review
+    target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    predicate: influence
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 86
+#
+- type: relationship-add
+  elementId: motivation.requirement.every-applied-proposal-is-revertible::aggregates::motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  layerName: motivation
+  after:
+    source: motivation.requirement.every-applied-proposal-is-revertible
+    target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    predicate: aggregates
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 87
+#
+- type: relationship-add
+  elementId: motivation.requirement.proposals-are-undone-by-a-reversal-proposal::aggregates::motivation.requirement.reversal-is-decided-like-any-proposal
+  layerName: motivation
+  after:
+    source: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    target: motivation.requirement.reversal-is-decided-like-any-proposal
+    predicate: aggregates
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 88
+#
+- type: relationship-add
+  elementId: motivation.requirement.proposals-are-undone-by-a-reversal-proposal::aggregates::motivation.requirement.reversal-restores-deleted-entities-with-their-ids
+  layerName: motivation
+  after:
+    source: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    target: motivation.requirement.reversal-restores-deleted-entities-with-their-ids
+    predicate: aggregates
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 89
+#
+- type: relationship-add
+  elementId: motivation.requirement.proposals-are-undone-by-a-reversal-proposal::aggregates::motivation.requirement.reversed-proposal-status
+  layerName: motivation
+  after:
+    source: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    target: motivation.requirement.reversed-proposal-status
+    predicate: aggregates
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 90
+#
+- type: relationship-add
+  elementId: motivation.requirement.proposals-are-undone-by-a-reversal-proposal::realizes::motivation.goal.one-review-surface
+  layerName: motivation
+  after:
+    source: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    target: motivation.goal.one-review-surface
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 91
+#
+- type: relationship-add
+  elementId: motivation.requirement.proposals-are-undone-by-a-reversal-proposal::realizes::motivation.principle.agents-propose-and-people-decide
+  layerName: motivation
+  after:
+    source: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    target: motivation.principle.agents-propose-and-people-decide
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 92
+#
+- type: relationship-add
+  elementId: product.feature.reversal-proposals::satisfies::motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  layerName: product
+  after:
+    source: product.feature.reversal-proposals
+    target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 93
+#
+- type: relationship-add
+  elementId: product.softwarecapability.proposal-review-and-apply::satisfies::motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  layerName: product
+  after:
+    source: product.softwarecapability.proposal-review-and-apply
+    target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 94
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.a-second-open-reversal-is-refused::satisfies::motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-second-open-reversal-is-refused
+    target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: testing
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 95
+#
+- type: relationship-add
+  elementId: testing.testcasesketch.landed-proposal-offers-the-reversal::satisfies::motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  layerName: testing
+  after:
+    source: testing.testcasesketch.landed-proposal-offers-the-reversal
+    target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: testing
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 96
+#
+- type: relationship-add
+  elementId: ux.actioncomponent.revert-control::satisfies::motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  layerName: ux
+  after:
+    source: ux.actioncomponent.revert-control
+    target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 97
+#
+- type: relationship-add
+  elementId: ux.view.propose-reversal-dialog::satisfies::motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+  layerName: ux
+  after:
+    source: ux.view.propose-reversal-dialog
+    target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-09T15:57:11.965Z
+  sequenceNumber: 98
+#
+- type: update
+  elementId: business.businessevent.proposal-reversed
+  layerName: business
+  before:
+    id: 9bc75ea2-4540-4051-b92f-fc5e81266460
+    path: business.businessevent.proposal-reversed
+    spec_node_id: business.businessevent
+    type: businessevent
+    layer_id: business
+    name: Proposal Reversed
+    description: The reversal of a landed proposal lands; the original is marked reversed with how many of its changes were reversed.
+    attributes: &a1
+      type: internal
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/proposal_service.py
+          symbol: ProposalService._mark_reversed_by
+    metadata: &a2
+      created_at: 2026-11-19T16:59:05.121Z
+      updated_at: 2026-11-19T16:59:05.121Z
+      version: 1
+  after:
+    id: 9bc75ea2-4540-4051-b92f-fc5e81266460
+    path: business.businessevent.proposal-reversed
+    spec_node_id: business.businessevent
+    type: businessevent
+    layer_id: business
+    name: Proposal Reversed
+    description: A proposal's reversal takes effect (decided with a change applied for an unlanded original, landed for a landed one); the original is marked reversed with how many of its changes were reversed.
+    attributes: *a1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/proposal_service.py
+          symbol: ProposalService._reverse_originals
+    metadata: *a2
+  timestamp: 2026-12-09T15:58:25.676Z
+  sequenceNumber: 99
+#
+- type: update
+  elementId: motivation.requirement.reversed-proposal-status
+  layerName: motivation
+  before:
+    id: 7677944c-5458-42fa-9dff-d9895f8119a4
+    path: motivation.requirement.reversed-proposal-status
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Reversed Proposal Status
+    description: A proposal moves from done to reversed once its reversal lands, including a partial reversal; its status strip says how much was reversed ('38 of 41 changes reversed'). The status appears in the backend enum, list filters and chips.
+    attributes: &a1
+      requirementType: functional
+      priority: medium
+      documentation: "Owner decision 11. No migration: batch_runs.status is String(20)."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/proposal_service.py
+          symbol: ProposalService._mark_reversed_by
+    accepted_gaps: &a2
+      - direction: outgoing
+        predicate: realizes
+        other_spec_node_id: motivation.principle
+        reason: A status value is bookkeeping for the reversal requirement it is aggregated under; no principle is realized by it directly.
+        decided_by: agent
+        decided_at: 2026-11-19T17:02:31.984Z
+        changeset: changeset-1795107225483-xwgktrnaj
+    metadata: &a3
+      created_at: 2026-11-19T16:59:05.121Z
+      updated_at: 2026-11-19T16:59:05.121Z
+      version: 1
+  after:
+    id: 7677944c-5458-42fa-9dff-d9895f8119a4
+    path: motivation.requirement.reversed-proposal-status
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Reversed Proposal Status
+    description: "A proposal moves from done to reversed once its reversal takes effect, including a partial reversal: when the reversal is decided with a change applied for an unlanded original, when it lands for a landed one; reopening the reversal's change makes it done again. Its status strip says how much was reversed ('38 of 41 changes reversed'). The status appears in the backend enum, list filters and chips."
+    attributes: *a1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/proposal_service.py
+          symbol: ProposalService._reverse_originals
+    accepted_gaps: *a2
+    metadata: *a3
+  timestamp: 2026-12-09T15:58:25.718Z
+  sequenceNumber: 100
+#
+- type: delete
+  elementId: testing.testcasesketch.revert-preview-lists-a-later-edit
+  layerName: testing
+  before:
+    id: b0469fda-9a04-425a-9ad9-ac17c5e1528c
+    path: testing.testcasesketch.revert-preview-lists-a-later-edit
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Revert Preview Lists a Later Edit
+    description: "Apply an update, edit the same field afterwards, then GET the revert preview: the field is listed with the applied and the current value."
+    attributes:
+      status: draft
+      implementationFormat: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/integration/routes/test_proposals_routes.py
+          symbol: test_preview_lists_a_later_edit_an_in_place_revert_would_overwrite
+    metadata:
+      created_at: 2026-11-19T17:01:49.996Z
+      updated_at: 2026-11-19T17:01:49.996Z
+      version: 1
+  timestamp: 2026-12-09T15:58:26.810Z
+  sequenceNumber: 101
+#
+- type: relationship-delete
+  elementId: testing.testcoveragetarget.revert-preview::composes::testing.testcasesketch.revert-preview-lists-a-later-edit
+  layerName: testing
+  before:
+    source: testing.testcoveragetarget.revert-preview
+    target: testing.testcasesketch.revert-preview-lists-a-later-edit
+    predicate: composes
+    layer: testing
+  timestamp: 2026-12-09T15:58:26.833Z
+  sequenceNumber: 102
+#
+- type: delete
+  elementId: testing.testcoveragetarget.revert-preview
+  layerName: testing
+  before:
+    id: 4040ae69-00cc-4851-8d7c-311bef7e9052
+    path: testing.testcoveragetarget.revert-preview
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Revert Preview
+    description: "The fields an in-place revert would overwrite: none when untouched since the apply; each later edit listed with applied and current value; deletes and creates do not appear."
+    attributes:
+      targetType: api-endpoint
+      priority: high
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/unit/domain/versioning/test_revert_service.py
+          symbol: test_preview_lists_a_field_edited_after_the_apply
+    metadata:
+      created_at: 2026-11-19T17:01:49.996Z
+      updated_at: 2026-11-19T17:01:49.996Z
+      version: 1
+  timestamp: 2026-12-09T15:58:26.885Z
+  sequenceNumber: 103
+#
+- type: relationship-delete
+  elementId: testing.testcoveragemodel.context-studio-backend-test-coverage-model::composes::testing.testcoveragetarget.revert-preview
+  layerName: testing
+  before:
+    source: testing.testcoveragemodel.context-studio-backend-test-coverage-model
+    target: testing.testcoveragetarget.revert-preview
+    predicate: composes
+    layer: testing
+  timestamp: 2026-12-09T15:58:26.911Z
+  sequenceNumber: 104
+#
+- type: relationship-delete
+  elementId: testing.testcoveragetarget.revert-preview::covers::application.applicationservice.revert-service
+  layerName: testing
+  before:
+    source: testing.testcoveragetarget.revert-preview
+    target: application.applicationservice.revert-service
+    predicate: covers
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-12-09T15:58:26.935Z
+  sequenceNumber: 105
+#
+- type: update
+  elementId: ux.view.proposal-detail-view
+  layerName: ux
+  before:
+    id: 9a118408-168a-47e0-8dd8-7035f15fe854
+    path: ux.view.proposal-detail-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Proposal Detail View
+    description: "The one review surface for a proposal (ProposalDetailPage): header (its id chip the short id) and status strip (the copyable short id, apply, revert in place or propose the reversal, landed and reversal chips, review timer, export, compare, apply results and revert conflicts), a source pane only when an operation cites a passage (highlights, pills, add from text), the operation list and the review inspector. Either left pane folds to a rail; long changes open in the wide diff overlay; gold checks open here in gold mode without bulk. Reached by a short id, the route resolves it first (Proposal Id Resolver)."
+    attributes: &a1
+      type: page
+      routable: true
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: ux/src/routes/app/proposals_.$proposalId.tsx
+          symbol: ProposalRoute
+    metadata: &a3
+      created_at: 2026-11-19T14:59:11.248Z
+      updated_at: 2026-11-19T14:59:11.248Z
+      version: 1
+  after:
+    id: 9a118408-168a-47e0-8dd8-7035f15fe854
+    path: ux.view.proposal-detail-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Proposal Detail View
+    description: "The one review surface for a proposal (ProposalDetailPage): header (its id chip the short id) and status strip (the copyable short id, apply, revert (which proposes the reversal), landed and reversal chips, review timer, export, compare, apply results), a source pane only when an operation cites a passage (highlights, pills, add from text), the operation list and the review inspector. Either left pane folds to a rail; long changes open in the wide diff overlay; gold checks open here in gold mode without bulk. Reached by a short id, the route resolves it first (Proposal Id Resolver)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-09T15:58:36.080Z
+  sequenceNumber: 106
+#
+- type: update
+  elementId: product.feature.proposal-queue-and-detail
+  layerName: product
+  before:
+    id: a8577e48-5a9d-4764-97e4-e7bcfed3f854
+    path: product.feature.proposal-queue-and-detail
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Proposal Queue and Detail
+    description: "Proposal list with the needs-decision banner, status filters (reversed included) and a search box (words or the start of an id), and each proposal's header and status strip: the copyable short id, apply, revert in place while unlanded (with a preview of overwritten edits) or propose the reversal once landed, landed and reversal chips, apply results, revert conflicts, export and compare. /app/proposals/<short id> opens a proposal by its short id."
+    attributes: &a1
+      priority: high
+      status: delivered
+    metadata: &a2
+      created_at: 2026-11-19T16:21:41.307Z
+      updated_at: 2026-11-19T16:21:41.307Z
+      version: 1
+  after:
+    id: a8577e48-5a9d-4764-97e4-e7bcfed3f854
+    path: product.feature.proposal-queue-and-detail
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Proposal Queue and Detail
+    description: "Proposal list with the needs-decision banner, status filters (reversed included) and a search box (words or the start of an id), and each proposal's header and status strip: the copyable short id, apply, revert (which proposes the reversal of a decided proposal), landed and reversal chips, apply results, export and compare. /app/proposals/<short id> opens a proposal by its short id."
+    attributes: *a1
+    metadata: *a2
+  timestamp: 2026-12-09T15:58:36.126Z
+  sequenceNumber: 107
+#
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::binds-to::ux.dataconfig.use-propose-reversal
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: ux.dataconfig.use-propose-reversal
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-09T15:58:37.418Z
+  sequenceNumber: 108
+#
+- type: relationship-add
+  elementId: api.operation.propose-reversal::exposes::product.feature.proposal-queue-and-detail
+  layerName: api
+  after:
+    source: api.operation.propose-reversal
+    target: product.feature.proposal-queue-and-detail
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-09T15:58:37.418Z
+  sequenceNumber: 109
+#

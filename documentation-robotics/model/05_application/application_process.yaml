@@ -102,23 +102,6 @@ application.applicationprocess.single-call-individual-extraction:
     created_at: 2026-11-19T14:52:22.373Z
     updated_at: 2026-11-19T14:52:22.373Z
     version: 1
-application.applicationprocess.open-individual-extraction:
-  id: 943a26be-45d6-473f-a986-cc6e068a9fc3
-  path: application.applicationprocess.open-individual-extraction
-  spec_node_id: application.applicationprocess
-  type: applicationprocess
-  layer_id: application
-  name: Open Individual Extraction
-  description: spaCy-driven open individual extraction (open_v1) without a fixed catalog.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/individual_extraction/open_orchestrator.py
-        symbol: OpenIndividualExtractionOrchestrator
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
 application.applicationprocess.schema-extraction-pipeline:
   id: f861ba0b-001e-4b23-80a6-842b68a695b5
   path: application.applicationprocess.schema-extraction-pipeline
@@ -132,23 +115,6 @@ application.applicationprocess.schema-extraction-pipeline:
     locations:
       - file: local-server/domain/pipelines/schema_extraction/orchestrator.py
         symbol: SchemaExtractionOrchestrator
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
-application.applicationprocess.open-schema-extraction:
-  id: 5521f7df-bf7d-4920-80c4-93334e64f8ce
-  path: application.applicationprocess.open-schema-extraction
-  spec_node_id: application.applicationprocess
-  type: applicationprocess
-  layer_id: application
-  name: Open Schema Extraction
-  description: spaCy-driven open schema extraction (open_v1).
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/schema_extraction/open_orchestrator.py
-        symbol: OpenSchemaExtractionOrchestrator
   metadata:
     created_at: 2026-11-19T14:52:22.373Z
     updated_at: 2026-11-19T14:52:22.373Z
@@ -228,7 +194,7 @@ application.applicationprocess.claim-triage-pipeline:
   type: applicationprocess
   layer_id: application
   name: Claim Triage Pipeline
-  description: Triages a taxonomy's claims with decision-model questions and saves each claim's answers. The categories it triages into come from the run's configuration; the default configuration carries a neutral category set (DEFAULT_CATEGORIES). scripts/bench_triage.py takes --categories, and uses DR's vocabulary (tests/integration/fixtures/dr_triage/categories.json) for the dr_spec taxonomy.
+  description: "Triages a taxonomy's claims with decision-model questions and saves each claim's answers. The categories it triages into come from the run's configuration; the default configuration carries a neutral category set (DEFAULT_CATEGORIES). scripts/bench_triage.py requires --taxonomy and takes --categories (default: the neutral set); the committed bench gold's categories are in tests/integration/fixtures/dr_triage/categories.json."
   source_reference:
     provenance: extracted
     locations:
@@ -245,7 +211,7 @@ application.applicationprocess.notes-to-claims-pipeline:
   type: applicationprocess
   layer_id: application
   name: Notes To Claims Pipeline
-  description: Splits notes into claims against the taxonomy and stores them, keeping verdicts on rerun. Entity names resolve through claim ref resolution; category hints come from the run's configuration, whose default is the neutral category set.
+  description: 'Splits notes into claims against the taxonomy and stores them. Entity names resolve through claim ref resolution; category hints come from the run''s configuration, whose default is the neutral category set. Scope proposal_id reads a proposal''s op:<operation id> notes, decision:<decision id> reasons and (#2024) its advocates'' oppose and concern opinions as opinion:<opinion id> notes (support and no view are skipped; stale ones stay, so amending an operation leaves its claims in place): source agent, naming "<advocate name> v<persona version>"; the note text the rationale, its subject the operation''s target (the taxonomy for an opinion on the whole proposal); the splitter is shown the entities cited and the operation''s target, and the suggested change, and a claim it names no entity for is about the cited ones. A client''s note (scope notes) may be an agent''s too, with the agent named. Each note is stored once (#2028). A re-split supersedes the claims it no longer produces instead of deleting them (#2028).'
   source_reference:
     provenance: extracted
     locations:
@@ -317,7 +283,7 @@ application.applicationprocess.advocate-review-pipeline:
   type: applicationprocess
   layer_id: application
   name: Advocate Review Pipeline
-  description: "The advocate_review pipeline type (domain/pipelines/advocate_review/): input {proposal_id, advocate_ids?, seqs?, taxonomy_id?}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Its persona is the system prompt (system_prompt(): name, constituent, perspective, and its stated bar for oppose and concern only when it has one, so a persona with no bar is prompted exactly as before) and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata."
+  description: "The advocate_review pipeline type (domain/pipelines/advocate_review/): input {proposal_id, advocate_ids?, seqs?, taxonomy_id?, claims?}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Its persona is the system prompt (system_prompt(): name, constituent, perspective, and its stated bar for oppose and concern only when it has one, so a persona with no bar is prompted exactly as before) and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata. When asked (#2024: claims split, or triage) it ends by taking the opinions into claims through the ClaimStep port (the orchestrator factory runs notes_to_claims on the proposal, then for triage claim_triage on its untriaged claims, each with its pipeline's default configuration under the run's id, as steps of the run): a step that fails is a warning and the recorded opinions stand; each step's result is in the run's output under claims; without the port, or for another value, the run is refused."
   source_reference:
     provenance: extracted
     locations:

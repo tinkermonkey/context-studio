@@ -81,7 +81,7 @@ const feature = createClass({
   identifier: "product.feature",
   title: "Feature",
   description: "A unit of product functionality a persona can perceive.",
-  external_references: [{ source: "documentation_robotics", identifier: "product.feature" }],
+  external_references: [{ source: "catalog_source", identifier: "product.feature" }],
 });
 const capability = createClass({
   id: "cls-capability",
@@ -106,7 +106,7 @@ const stakeholder = createClass({
   identifier: "motivation.stakeholder",
   title: "Stakeholder",
   description: STAKEHOLDER_DEFINITION,
-  external_references: [{ source: "documentation_robotics", identifier: "motivation.stakeholder" }],
+  external_references: [{ source: "catalog_source", identifier: "motivation.stakeholder" }],
 });
 const goal = createClass({
   id: "cls-goal",
@@ -115,7 +115,7 @@ const goal = createClass({
   identifier: "motivation_goal",
   title: "Goal",
   description: "A high-level statement of intent.",
-  external_references: [{ source: "documentation_robotics", identifier: "motivation.goal" }],
+  external_references: [{ source: "catalog_source", identifier: "motivation.goal" }],
 });
 const classes = [feature, capability, derivedClass, stakeholder, goal];
 const dataset = createDataset({
@@ -593,6 +593,36 @@ describe("the review page", () => {
     expect(applies[1].edits).toEqual({ "op-region": { class_ids: ["cls-feature"] } });
   });
 
+  it("accepts with a corrected title from key T, and the decision line says both titles (#2069)", async () => {
+    const user = await renderPage();
+    const proposedTitle = inspectorTitle().textContent;
+    await user.keyboard("t");
+    const input = await screen.findByTestId("review-title-input");
+    await waitFor(() => expect(input).toHaveFocus());
+    expect(input).toHaveValue(proposedTitle);
+    // Unchanged, there is nothing to send.
+    expect(screen.getByTestId("review-title-submit")).toBeDisabled();
+    await user.clear(input);
+    await user.type(input, "Corrected title{Enter}");
+    await waitFor(() => expect(applies).toHaveLength(1));
+    expect(applies[0].edits).toEqual({ "op-edit": { title: "Corrected title" } });
+    await waitFor(() => expect(markFor("op-edit")).toHaveClass("review-mark--changed"));
+    await showAll(user);
+    await user.click(screen.getByTestId("review-row-op-edit"));
+    expect(await screen.findByTestId("review-decided-title")).toHaveTextContent("Corrected title");
+    expect(screen.getByTestId("review-decided-proposed-title")).toHaveTextContent(
+      proposedTitle ?? "",
+    );
+  });
+
+  it("closes the title form on Escape without deciding", async () => {
+    const user = await renderPage();
+    await user.click(screen.getByTestId("review-title-open"));
+    await user.keyboard("{Escape}");
+    expect(screen.queryByTestId("review-title-form")).not.toBeInTheDocument();
+    expect(applies).toHaveLength(0);
+  });
+
   it("lists the current class's layer-mates first in the picker", async () => {
     const user = await renderPage();
     await user.click(screen.getByTestId("review-row-op-region"));
@@ -819,7 +849,7 @@ describe("the review page", () => {
             mapping_identifier: "c4",
             mapping_title: "DR spec as C4",
             owner_taxonomy_id: "tax-2",
-            owner_taxonomy_title: "DR spec",
+            owner_taxonomy_title: "Shop spec",
             rule_id: "rule-1",
             rule_kind: "element",
             rule_position: 1,
@@ -840,10 +870,10 @@ describe("the review page", () => {
     const callout = await screen.findByTestId("review-mapping-in-use-callout");
     expect(callout).toHaveTextContent("applying it fails until they are fixed");
     const fixes = screen.getByTestId("review-blocked-fixes");
-    expect(fixes).toHaveTextContent("element rule #2 of mapping c4 (target_class), on DR spec");
+    expect(fixes).toHaveTextContent("element rule #2 of mapping c4 (target_class), on Shop spec");
     // A rule of another taxonomy: only a note, its fix is proposed there (#1866)
     expect(screen.getByTestId("review-blocked-fix-0-elsewhere")).toHaveTextContent(
-      "This rule belongs to DR spec",
+      "This rule belongs to Shop spec",
     );
     expect(screen.queryByTestId("review-blocked-fix-0-remove")).not.toBeInTheDocument();
   });
@@ -976,6 +1006,36 @@ describe("the review page", () => {
       operation_ids: ["op-region"],
       chosen_alternatives: { "op-region": { kind: "existing", entity_id: "ind-1" } },
       edits: {},
+    });
+  });
+
+  it("applies a create as the individual it may duplicate, found since it was proposed", async () => {
+    Object.assign(proposal.operations.find((o) => o.id === "op-edit")!, {
+      possible_duplicates: [
+        {
+          individual_id: "ind-9",
+          title: "Edit Checker",
+          class_ids: ["cls-feature"],
+          class_titles: ["Feature"],
+          matched_by: "key",
+          similarity: null,
+          same_class: true,
+          offered: false,
+          created_at: "2026-11-10T12:00:00Z",
+          proposal_id: null,
+          proposal_title: null,
+        },
+      ],
+    });
+    const user = await renderPage();
+
+    expect(screen.getByTestId("review-possible-duplicates")).toHaveTextContent("Edit Checker");
+    await user.click(screen.getByTestId("review-use-possible-duplicate-ind-9"));
+
+    await waitFor(() => expect(applies).toHaveLength(1));
+    expect(applies[0]).toMatchObject({
+      operation_ids: ["op-edit"],
+      chosen_alternatives: { "op-edit": { kind: "existing", entity_id: "ind-9" } },
     });
   });
 
@@ -1746,7 +1806,7 @@ describe("gold mode", () => {
       taxonomy_id: "tax-1",
       identifier: "motivation_driver",
       title: "Driver",
-      external_references: [{ source: "documentation_robotics", identifier: "motivation.driver" }],
+      external_references: [{ source: "catalog_source", identifier: "motivation.driver" }],
     });
     const all = [...classes, driver];
     server.use(

@@ -95,12 +95,13 @@ WORKDIR /workspace/context-studio
 
 # --- Python Dependencies (local-server/) ---
 # pip installs into the Python 3.14 virtualenv at /opt/python314, as root
+COPY local-server/constraints.txt ./local-server/constraints.txt
 COPY local-server/requirements.txt ./local-server/requirements.txt
 COPY local-server/requirements-dev.txt ./local-server/requirements-dev.txt
 
 RUN --mount=type=cache,target=/root/.cache/pip \
-    pip install --no-cache-dir --timeout 120 --retries 3 -r local-server/requirements.txt && \
-    pip install --no-cache-dir --timeout 120 --retries 3 -r local-server/requirements-dev.txt
+    pip install --no-cache-dir --timeout 120 --retries 3 -c local-server/constraints.txt -r local-server/requirements.txt && \
+    pip install --no-cache-dir --timeout 120 --retries 3 -c local-server/constraints.txt -r local-server/requirements-dev.txt
 
 # Download spaCy language model for NLP adapter
 RUN python -m spacy download en_core_web_sm

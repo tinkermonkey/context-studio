@@ -285,23 +285,6 @@ application.applicationfunction.domain-import-check:
     created_at: 2026-11-24T12:27:23.131Z
     updated_at: 2026-11-24T12:27:23.131Z
     version: 1
-application.applicationfunction.spec-changes-for-a-proposal:
-  id: a64040b0-1906-4675-be77-3f98e297b1b5
-  path: application.applicationfunction.spec-changes-for-a-proposal
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Spec changes for a proposal
-  description: "spec_changes_for: a decided proposal's applied operations as a cs-dr-spec-changes/1 document; what can't export is listed under skipped with why."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/interchange/dr_spec_changes.py
-        symbol: spec_changes_for
-  metadata:
-    created_at: 2026-11-24T12:37:15.594Z
-    updated_at: 2026-11-24T12:37:15.594Z
-    version: 1
 application.applicationfunction.proposal-amendment:
   id: 1cfa18f9-eea8-4d52-b9e6-854d6f0df711
   path: application.applicationfunction.proposal-amendment
@@ -309,7 +292,7 @@ application.applicationfunction.proposal-amendment:
   type: applicationfunction
   layer_id: application
   name: Proposal amendment
-  description: "ProposalService.amend: replaces, adds and removes pending operations of an open proposal by seq in one call, validating and scoping them as propose does (dry_run too), keeping each replaced version in amendments; then the approval policy runs over what changed, as on propose."
+  description: "ProposalService.amend: replaces, adds and removes pending operations of an open proposal by seq in one call, validating and scoping them as propose does (dry_run too), keeping each replaced version in amendments, and restates the proposal's title and rationale (#2077; neither sends an operation back for review); then the approval policy runs over the operations that changed, as on propose."
   source_reference:
     provenance: manual
     locations:
@@ -360,7 +343,7 @@ application.applicationfunction.reversal-planning:
   type: applicationfunction
   layer_id: application
   name: Reversal Planning
-  description: "Plans the reversal of a landed proposal from its run's change events, newest first: create to delete, update to update with fields = previous_state (base = current values, so staleness is detected), move fields to move, delete to a restore create that keeps the snapshot's id, relationship side effects to delete plus create; wires $refs between the planned operations (domain/versioning/reversal.py)."
+  description: "Plans the reversal of a decided proposal from its run's change events, newest first: create to delete, delete to a restore create, update to update or move (class, mapping rule and relationship moves). Covers mappings, mapping rules and litmus tests too; a derived field (a type's predicate_id) follows its source; moves run after the restores they need; a reversed relationship type's swapped or re-made relationships are left to the type."
   attributes:
     documentation: PR 10. Owned by ProposalService.propose_reversal; refuses while an open reversal of the same proposal exists.
   source_reference:
@@ -379,33 +362,6 @@ application.applicationfunction.reversal-planning:
   metadata:
     created_at: 2026-11-19T16:59:46.680Z
     updated_at: 2026-11-19T16:59:46.680Z
-    version: 1
-application.applicationfunction.revert-preview:
-  id: af1388b1-d748-4cf0-8c77-980c8f2a3fba
-  path: application.applicationfunction.revert-preview
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Revert Preview
-  description: "Lists the fields an in-place revert would overwrite: for each update event of the run, the fields whose current value differs from the event's new_state (edited since the apply). Read-only; no transaction."
-  attributes:
-    documentation: PR 9. Lives on RevertService.
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/revert_service.py
-        symbol: RevertService.preview
-  accepted_gaps:
-    - direction: outgoing
-      predicate: realizes
-      other_spec_node_id: business.businessfunction
-      reason: Adjudication is modelled as a business process and service, not a business function; the preview reaches the business through RevertService.
-      decided_by: agent
-      decided_at: 2026-11-19T17:02:51.889Z
-      changeset: changeset-1795107225483-xwgktrnaj
-  metadata:
-    created_at: 2026-11-19T16:59:46.681Z
-    updated_at: 2026-11-19T16:59:46.681Z
     version: 1
 application.applicationfunction.anchored-text-edits:
   id: 14637868-2c83-4c7a-88e4-6271802fb97d
@@ -692,4 +648,72 @@ application.applicationfunction.boilerplate-section-skip:
   metadata:
     created_at: 2026-12-04T21:39:34.246Z
     updated_at: 2026-12-04T21:39:34.246Z
+    version: 1
+application.applicationfunction.advocate-hit-rate:
+  id: 0481a519-4ada-429f-86df-ff8d5204c4c5
+  path: application.applicationfunction.advocate-hit-rate
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Advocate Hit Rate
+  description: '#2025: AdvocateService.hit_rates reads SQLiteAdvocateRepository.hit_rates, one grouped query that counts each judged claim once by its current verdict''s validity (agent notes "opinion:<id>", superseded claims left out) per advocate and persona version. The hit rate is real_defect / judged; list_advocates and the advocates API carry it overall and per version, with the judged count.'
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/persistence/sqlite/advocate_repo.py
+        symbol: SQLiteAdvocateRepository.hit_rates
+  metadata:
+    created_at: 2026-12-05T13:11:08.311Z
+    updated_at: 2026-12-05T13:11:08.311Z
+    version: 1
+application.applicationfunction.possible-duplicate-finder:
+  id: ae6c5550-cc6f-43ae-8e6d-131f69f34ce9
+  path: application.applicationfunction.possible-duplicate-finder
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Possible Duplicate Finder
+  description: "Finds what a pending or failed individual create may duplicate in its dataset as it is now: the same title in any class, the same individual_key in its classes, or a title embedding at or above the recognition threshold; each match says how it matched and the proposal that landed it. Evidence only: it never merges, rejects or redirects a create (#2067)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/pipelines/individual_extraction/possible_duplicates.py
+        symbol: IndividualDuplicateFinder
+  metadata:
+    created_at: 2026-12-08T17:39:21.098Z
+    updated_at: 2026-12-08T17:39:21.098Z
+    version: 1
+application.applicationfunction.merge-individuals:
+  id: e2f8cd92-3cb6-4b98-84b4-709b3a4e478f
+  path: application.applicationfunction.merge-individuals
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Merge Individuals
+  description: "OntologyService.merge_individuals, applied for a proposal's merge operation: repoints the merged individuals' relationships to the survivor (dropping self-loops and ones identical to the survivor's), unions external references, adds their titles and alternative labels to the survivor's alternative_labels, copies their source passages under the merge, then deletes them, all as change events of the proposal's run so revert restores them. Refuses as a whole when a repointed relationship would leave its type's domain or range (#2068)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/ontology/services.py
+        symbol: merge_individuals
+  metadata:
+    created_at: 2026-12-08T19:15:21.901Z
+    updated_at: 2026-12-08T19:15:21.901Z
+    version: 1
+application.applicationfunction.attribute-value-filling:
+  id: 664846c7-714c-4633-b544-58dd4f840731
+  path: application.applicationfunction.attribute-value-filling
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Attribute Value Filling
+  description: The fill_attributes stage (domain/extraction/attribute_values.py fill_attribute_values; ExtractionService.fill_attributes), called by FindThenTypeOrchestrator (so by SingleCallOrchestrator too) after the relationships are read and the triples merged. Each typed individual whose class has attributes (its own, then its parents') is given with its passage to one LLM call per 20 individuals, against the attributes of their classes; the answer's values are checked as a proposal checks a create and kept on the typing triple as attribute_values. plan_individual_operations puts those that fit the individual's classes on its create as data_properties. A batch that could not be read leaves its individuals without values and a warning says so; it never fails the run.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/extraction/attribute_values.py
+        symbol: fill_attribute_values
+  metadata:
+    created_at: 2026-12-08T21:16:47.372Z
+    updated_at: 2026-12-08T21:16:47.372Z
     version: 1

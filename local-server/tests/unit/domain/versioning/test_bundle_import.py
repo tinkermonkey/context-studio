@@ -20,6 +20,7 @@ from domain.versioning.proposals import (
     OperationKind,
     OperationStatus,
     OperationType,
+    ProposalLinkKind,
     ProposalSource,
     ProposalStatus,
 )
@@ -355,12 +356,59 @@ class TestImport:
         second = importer.import_bundle(smaller).proposal
 
         old = proposals.get(first.id)
-        assert old.status is ProposalStatus.DONE
+        # Every operation was closed by supersession: it reads as withdrawn, linked to
+        # the proposal that replaced it, not as done.
+        assert old.status is ProposalStatus.WITHDRAWN
         assert {o.status for o in old.operations} == {OperationStatus.REJECTED}
         assert old.operations[0].reason == f"superseded by bundle proposal {second.id}"
+        [link] = proposals.links_of(first.id)
+        assert (link.source_proposal_id, link.kind) == (second.id, ProposalLinkKind.SUPERSEDES)
         assert proposals.get(second.id).status is ProposalStatus.OPEN
         # Nobody judged the superseded operations: no gold decisions (#1407).
         assert proposals.decisions_of(first.id) == {}
+
+    def test_a_new_import_supersedes_only_the_operations_it_repeats(self, importer, proposals):
+        loaded(importer)
+        first = bundle()
+        first["individuals"][0]["title"] = "Hang a frame"
+        first["individuals"][1]["title"] = "Mount a shelf"
+        older = importer.import_bundle(first).proposal
+        assert len(older.pending) == 2
+        second = bundle()
+        second["individuals"][0]["title"] = "Hang a mirror"
+
+        result = importer.import_bundle(second)
+
+        old = proposals.get(older.id)
+        by_target = {o.target_id: o for o in old.operations}
+        repeated = by_target[result.proposal.operations[0].target_id]
+        assert repeated.status is OperationStatus.REJECTED
+        assert repeated.reason == f"superseded by bundle proposal {result.proposal.id}"
+        [kept] = [o for o in old.operations if o is not repeated]
+        assert kept.status is OperationStatus.PENDING
+        assert old.status is ProposalStatus.OPEN
+        assert proposals.links_of(older.id) == []
+        # The answer names the proposal and the operation it closed.
+        [superseded] = result.supersedes
+        assert superseded.proposal.id == older.id
+        assert [o.id for o in superseded.operations] == [repeated.id]
+        assert not superseded.closes_all
+
+    def test_a_dry_run_names_what_the_import_would_supersede(self, importer, proposals):
+        loaded(importer)
+        first = bundle()
+        first["individuals"][0]["title"] = "Hang a frame"
+        older = importer.import_bundle(first).proposal
+        second = bundle()
+        second["individuals"][0]["title"] = "Hang a mirror"
+
+        result = importer.import_bundle(second, dry_run=True)
+
+        [superseded] = result.supersedes
+        assert superseded.proposal.id == older.id and superseded.closes_all
+        assert [o.id for o in superseded.operations] == [older.operations[0].id]
+        assert proposals.get(older.id).status is ProposalStatus.OPEN
+        assert proposals.get(older.id).pending
 
     @pytest.mark.parametrize(
         "error", [ProposalValidationError([]), RuntimeError("disk full")], ids=["invalid", "other"]
@@ -393,6 +441,9 @@ class TestImport:
         old = proposals.get(older.id)
         assert {o.status for o in old.operations} == {OperationStatus.REJECTED}
         assert old.operations[0].reason.startswith("superseded")
+        # Nothing replaced it, so there is no link to follow.
+        assert old.status is ProposalStatus.WITHDRAWN and proposals.links_of(older.id) == []
+        assert [s.proposal.id for s in result.supersedes] == [older.id]
 
     def test_only_imports_of_the_same_bundle_source_are_superseded(self, importer, proposals, repo):
         """F4: a hand-made source=bundle proposal, or another source's import, is left open."""

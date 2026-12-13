@@ -1,9 +1,0 @@
-{
-  "7a181cfaad8bc648420f18d9ff95ad93c2e0e36e4e280f06306090e80ce95334": {
-    "content": "```json\n{\n  \"business\": \"business\",\n  \"customer\": \"customer\",\n  \"day_response_window\": \"day_response_window\",\n  \"job\": \"job\",\n  \"platform\": \"platform\",\n  \"text\": \"text\",\n  \"waypoint\": \"Waypoint\",\n  \"waypoint_operations_dashboard\": \"Waypoint Operations Dashboard\",\n  \"who\": \"who\",\n  \"work_order_management\": \"Work Order Management\"\n}\n```",
-    "tokens_in": 717,
-    "tokens_out": 687,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  }
-}

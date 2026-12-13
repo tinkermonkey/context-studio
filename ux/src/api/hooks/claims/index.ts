@@ -1,2 +1,7 @@
 export { useClaims, useClaim, useClaimCategories } from "./useClaims";
-export { useSetClaimVerdict, useClearClaimVerdict, useExportClaims } from "./useClaimMutations";
+export {
+  useAgreeWithClaim,
+  useSetClaimVerdict,
+  useClearClaimVerdict,
+  useExportClaims,
+} from "./useClaimMutations";

@@ -34,16 +34,18 @@ from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from domain.extraction.services import ExtractionService
 from domain.ontology.ports import OntologyRepository
-from domain.ontology.services import OntologyService
 from domain.pipelines.entities import PipelineType
 from domain.pipelines.individual_extraction.orchestrator import (
     IndividualExtractionOrchestrator,
     IndividualExtractionState,
 )
 from domain.pipelines.ports import LLMResponse
-from scripts.dr_ontology_loader import DR_TAXONOMY_IDENTIFIER, import_dr_ontology
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.integration.pipelines._harness.cassettes import RecordingLLMProvider
+from tests.integration.pipelines._harness.dr_spec import (
+    DR_SPEC_TAXONOMY_IDENTIFIER,
+    import_dr_spec_bundle,
+)
 from tests.integration.pipelines._harness.episode_runner import (
     NOT_EXTRACTED,
     NOT_MATERIALIZED,
@@ -53,7 +55,7 @@ from tests.integration.pipelines._harness.metrics import (
     entity_key_clusters,
     recognition_metrics,
 )
-from tests.integration.pipelines.conftest import _find_dr_spec_dir
+from tests.integration.pipelines.conftest import _find_dr_spec_bundle
 
 _EPISODES = Path(__file__).parent.parent / "fixtures" / "pipelines" / "individual_recognition"
 
@@ -115,7 +117,7 @@ class _ScriptedExtractionLLM:
 
 
 async def _record_cassette(
-    dr_ontology_dir: Path,
+    dr_bundle: dict,
     doc_fixture: dict,
     pass1_triples: list[dict],
     cassette_path: Path,
@@ -126,17 +128,11 @@ async def _record_cassette(
     session_factory = create_session_factory(engine)
     repo = SQLiteOntologyRepository(session_factory)
     embedding = FakeEmbeddingService()
-    ontology_service = OntologyService(
-        repository=cast(OntologyRepository, repo),
-        embedding_service=embedding,
-        event_publisher=InProcessEventPublisher(),
-        schema_index=None,
-    )
-    import_dr_ontology(ontology_service, cast(OntologyRepository, repo), dr_ontology_dir)
-    taxonomy = repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER)
+    import_dr_spec_bundle(session_factory, embedding, dr_bundle)
+    taxonomy = repo.get_by_identifier(DR_SPEC_TAXONOMY_IDENTIFIER)
     if taxonomy is None:
         raise RuntimeError(
-            f"Import of {dr_ontology_dir} did not create the '{DR_TAXONOMY_IDENTIFIER}' taxonomy"
+            f"Import of the DR spec bundle did not create the '{DR_SPEC_TAXONOMY_IDENTIFIER}' taxonomy"
         )
 
     recorder = RecordingLLMProvider(_ScriptedExtractionLLM(pass1_triples), cassette_path)
@@ -171,7 +167,7 @@ _UNRESOLVABLE_CLASS_REF = "nonexistent.unresolvable_class"
 
 
 async def _record_episode_cassettes(
-    dr_ontology_dir: Path,
+    dr_bundle: dict,
     episode_dir: Path,
     cassette_dir: Path,
     omit: tuple[str, str] | None = None,
@@ -215,15 +211,15 @@ async def _record_episode_cassettes(
             for m in mentions_by_doc.get(doc, [])
             if omit is None or (doc, m["surface"]) != omit
         ]
-        await _record_cassette(dr_ontology_dir, fixture, triples, cassette_dir / f"{doc}.json")
+        await _record_cassette(dr_bundle, fixture, triples, cassette_dir / f"{doc}.json")
 
 
 @pytest.fixture(scope="module")
-def dr_ontology_dir() -> Path:
-    spec_dir = _find_dr_spec_dir()
-    if spec_dir is None:
-        pytest.skip("DR spec checkout not available")
-    return cast(Path, spec_dir)
+def dr_bundle() -> dict:
+    bundle = _find_dr_spec_bundle()
+    if bundle is None:
+        pytest.skip("DR spec snapshot not available")
+    return bundle
 
 
 @pytest.fixture(scope="module")
@@ -252,7 +248,7 @@ def real_embedding_service():
 class TestRunFullPipelineEpisode:
     @pytest.mark.asyncio
     async def test_state_accumulates_across_documents(
-        self, dr_ontology_dir, real_embedding_service, tmp_path
+        self, dr_bundle, real_embedding_service, tmp_path
     ):
         """
         A mention in doc_02 resolves to the individual created while applying doc_01
@@ -260,10 +256,10 @@ class TestRunFullPipelineEpisode:
         """
         episode_dir = _EPISODES / "surface_variants"
         cassette_dir = tmp_path / "surface_variants"
-        await _record_episode_cassettes(dr_ontology_dir, episode_dir, cassette_dir)
+        await _record_episode_cassettes(dr_bundle, episode_dir, cassette_dir)
 
         result = await run_full_pipeline_episode(
-            "surface_variants", cassette_dir, dr_ontology_dir, real_embedding_service
+            "surface_variants", cassette_dir, dr_bundle, real_embedding_service
         )
 
         assert not result.extraction_misses
@@ -285,17 +281,17 @@ class TestRunFullPipelineEpisode:
 
     @pytest.mark.asyncio
     async def test_recognition_metrics_over_surface_variants(
-        self, dr_ontology_dir, real_embedding_service, tmp_path
+        self, dr_bundle, real_embedding_service, tmp_path
     ):
         """The full-pipeline mapping scores identically to the Level 1 (GT-mention) replay
         when the LLM extracts every ground-truth mention -- casing/pluralization variants
         merge perfectly."""
         episode_dir = _EPISODES / "surface_variants"
         cassette_dir = tmp_path / "surface_variants"
-        await _record_episode_cassettes(dr_ontology_dir, episode_dir, cassette_dir)
+        await _record_episode_cassettes(dr_bundle, episode_dir, cassette_dir)
 
         result = await run_full_pipeline_episode(
-            "surface_variants", cassette_dir, dr_ontology_dir, real_embedding_service
+            "surface_variants", cassette_dir, dr_bundle, real_embedding_service
         )
         metrics = recognition_metrics(result.mentions)
 
@@ -304,16 +300,16 @@ class TestRunFullPipelineEpisode:
         assert metrics.node_count_ratio == 1.0
 
     @pytest.mark.asyncio
-    async def test_extraction_miss_excluded_from_mentions(self, dr_ontology_dir, tmp_path):
+    async def test_extraction_miss_excluded_from_mentions(self, dr_bundle, tmp_path):
         """A mention the scripted LLM never produces is reported as an extraction miss,
         not scored as a recognition outcome."""
         episode_dir = _EPISODES / "surface_variants"
         cassette_dir = tmp_path / "surface_variants_miss"
         omitted = ("doc_02", "kubernetes")
-        await _record_episode_cassettes(dr_ontology_dir, episode_dir, cassette_dir, omit=omitted)
+        await _record_episode_cassettes(dr_bundle, episode_dir, cassette_dir, omit=omitted)
 
         result = await run_full_pipeline_episode(
-            "surface_variants", cassette_dir, dr_ontology_dir, FakeEmbeddingService()
+            "surface_variants", cassette_dir, dr_bundle, FakeEmbeddingService()
         )
 
         assert len(result.extraction_misses) == 1
@@ -327,7 +323,7 @@ class TestRunFullPipelineEpisode:
         assert len(result.mentions) == 7
 
     @pytest.mark.asyncio
-    async def test_not_materialized_when_class_ref_unresolvable(self, dr_ontology_dir, tmp_path):
+    async def test_not_materialized_when_class_ref_unresolvable(self, dr_bundle, tmp_path):
         """A mention the scripted LLM extracts but tags with a class_ref no taxonomy alias
         resolves is skipped by apply() (it requires resolvable class_ids to materialize a
         typed individual) -- reported as NOT_MATERIALIZED, not NOT_EXTRACTED, since the LLM
@@ -335,12 +331,10 @@ class TestRunFullPipelineEpisode:
         episode_dir = _EPISODES / "surface_variants"
         cassette_dir = tmp_path / "surface_variants_bad_class"
         bad = ("doc_01", "Kubernetes")
-        await _record_episode_cassettes(
-            dr_ontology_dir, episode_dir, cassette_dir, bad_class_ref=bad
-        )
+        await _record_episode_cassettes(dr_bundle, episode_dir, cassette_dir, bad_class_ref=bad)
 
         result = await run_full_pipeline_episode(
-            "surface_variants", cassette_dir, dr_ontology_dir, FakeEmbeddingService()
+            "surface_variants", cassette_dir, dr_bundle, FakeEmbeddingService()
         )
 
         assert len(result.extraction_misses) == 1
@@ -353,7 +347,7 @@ class TestRunFullPipelineEpisode:
         assert len(kubernetes_mentions) == 1
 
     @pytest.mark.asyncio
-    async def test_structural_reproducibility_across_runs(self, dr_ontology_dir, tmp_path):
+    async def test_structural_reproducibility_across_runs(self, dr_bundle, tmp_path):
         """
         Two runs over the same cassette-backed episode produce identical
         entity-to-cluster structure, even though new individuals get fresh
@@ -362,13 +356,13 @@ class TestRunFullPipelineEpisode:
         """
         episode_dir = _EPISODES / "kubernetes_energy"
         cassette_dir = tmp_path / "kubernetes_energy"
-        await _record_episode_cassettes(dr_ontology_dir, episode_dir, cassette_dir)
+        await _record_episode_cassettes(dr_bundle, episode_dir, cassette_dir)
 
         first = await run_full_pipeline_episode(
-            "kubernetes_energy", cassette_dir, dr_ontology_dir, FakeEmbeddingService()
+            "kubernetes_energy", cassette_dir, dr_bundle, FakeEmbeddingService()
         )
         second = await run_full_pipeline_episode(
-            "kubernetes_energy", cassette_dir, dr_ontology_dir, FakeEmbeddingService()
+            "kubernetes_energy", cassette_dir, dr_bundle, FakeEmbeddingService()
         )
 
         first_ids = {m["node_id"] for m in first.mentions}

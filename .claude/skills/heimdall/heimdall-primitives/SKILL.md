@@ -190,6 +190,7 @@ import { Chip } from '@tinkermonkey/heimdall-ui'
 | ---- | ---- | ------- | ----------- |
 | `variant` | `'emerald' \| 'amber' \| 'rose' \| 'cyan' \| 'violet' \| 'neutral'` | `'neutral'` | Semantic color; only used when `form='default'` |
 | `form` | `'default' \| 'id-tag' \| 'version' \| 'env' \| 'inferred'` | `'default'` | Visual style |
+| `dot` | `boolean` | `true` | Leading status dot; only used when `form='default'`. `false` for plain labels (kinds, domains) |
 | `children` | `ReactNode` | required | Label text |
 | `...spanProps` | | | Remaining props spread onto the root `<span>` |
 
@@ -204,6 +205,7 @@ import { Chip } from '@tinkermonkey/heimdall-ui'
 // Every form
 <Chip variant="cyan">pulling</Chip>
 <Chip variant="rose">failed</Chip>
+<Chip variant="violet" dot={false}>software</Chip>
 <Chip form="id-tag">cls_4f3a</Chip>
 <Chip form="version">v2.4.0</Chip>
 <Chip form="env">production</Chip>

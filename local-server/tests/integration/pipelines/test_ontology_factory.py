@@ -2,15 +2,14 @@
 Integration tests for the `ontology_factory` fixture (tests/integration/pipelines/conftest.py).
 
 Verifies that PLACEHOLDER and DR_SPEC ontology contexts build independently
-and are cached per test session, and that DR_SPEC reuses the Phase 1
-DR-spec transform (scripts.dr_ontology_loader.import_dr_ontology) rather than
-duplicating any translation logic.
+and are cached per test session, and that DR_SPEC is built from
+the pinned DR spec snapshot's bundle through the standard bundle import.
 """
 
 from domain.ontology.value_objects import SearchCriteria
-from scripts.dr_ontology_loader import DR_TAXONOMY_IDENTIFIER
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.integration.pipelines._harness.dataset_split import OntologyContext
+from tests.integration.pipelines._harness.dr_spec import DR_SPEC_TAXONOMY_IDENTIFIER
 
 
 class TestPlaceholderOntology:
@@ -35,7 +34,7 @@ class TestPlaceholderOntology:
 class TestDrSpecOntology:
     def test_builds_expected_row_counts(self, ontology_factory):
         repo, _index = ontology_factory(OntologyContext.DR_SPEC)
-        taxonomy = repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER)
+        taxonomy = repo.get_by_identifier(DR_SPEC_TAXONOMY_IDENTIFIER)
         assert taxonomy is not None
         classes = repo.search_classes(SearchCriteria(taxonomy_id=taxonomy.id, limit=1000))
         assert len(classes) == 186
@@ -48,7 +47,7 @@ class TestDrSpecOntology:
         assert dr_repo is dr_repo_again
         assert placeholder_repo is not dr_repo
         # The DR taxonomy only exists in the DR_SPEC context's database.
-        assert placeholder_repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER) is None
+        assert placeholder_repo.get_by_identifier(DR_SPEC_TAXONOMY_IDENTIFIER) is None
         assert dr_repo.get_by_identifier("individual") is None
 
     def test_search_scoped_to_dr_taxonomy_excludes_placeholder_classes(self, ontology_factory):

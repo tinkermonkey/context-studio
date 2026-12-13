@@ -8,6 +8,7 @@ export type OperationCount = components["schemas"]["OperationCountResponse"];
 export type ChangeProposalCreateRequest = components["schemas"]["ChangeProposalCreateRequest"];
 export type ChangeProposalAmendRequest = components["schemas"]["ChangeProposalAmendRequest"];
 export type ProposedOperationRequest = components["schemas"]["ProposedOperationRequest"];
+export type NewProposedOperationRequest = components["schemas"]["NewProposedOperationRequest"];
 export type RuleFixOperationRequest = components["schemas"]["RuleFixOperationRequest"];
 export type RuleFixesRequest = components["schemas"]["RuleFixesRequest"];
 export type RuleFixesResponse = components["schemas"]["RuleFixesResponse"];
@@ -25,14 +26,7 @@ export type ReviewWhyRequest = components["schemas"]["ReviewWhyRequest"];
 export type ReviewAnnotation = components["schemas"]["ReviewAnnotationRequest"];
 /** Why a reviewer rejected an operation, as a code (sent with a reject, kept on the operation). */
 export type RejectionReason = components["schemas"]["RejectionReason"];
-export type ChangeProposalRevertResponse = components["schemas"]["ChangeProposalRevertResponse"];
-export type ChangeProposalRevertConflict =
-  components["schemas"]["ChangeProposalRevertConflictDetail"];
 export type RevertBlocker = components["schemas"]["RevertBlocker"];
-export type RevertPreview = components["schemas"]["RevertPreviewResponse"];
-export type RevertPreviewItem = components["schemas"]["RevertPreviewItem"];
-/** One operation's decision in DR's decisions file (`proposal-import.ts --decisions`). */
-export type DrDecision = components["schemas"]["DrDecisionResponse"];
 export type ApprovalPolicy = components["schemas"]["ApprovalPolicyResponse"];
 export type ApprovalPolicyRequest = components["schemas"]["ApprovalPolicyRequest"];
 /** A standing reviewer or policy decision on one operation, with who decided it and when. */
@@ -225,27 +219,13 @@ class ProposalsService extends BaseService {
     return this.post<ChangeProposal>(`/api/proposals/${id}/why`, data);
   }
 
-  async revertProposal(id: string): Promise<ChangeProposalRevertResponse> {
-    return this.post<ChangeProposalRevertResponse>(`/api/proposals/${id}/revert`);
-  }
-
   /**
-   * The reversal of a landed proposal, as a new open proposal linked to it. 409
-   * when it hasn't landed (revert it in place), is reversed, has an open
-   * reversal, or has nothing left to undo.
+   * Revert a decided proposal: its reversal, as a new open proposal linked to
+   * it (#2078). 409 when it is still open, is reversed, has an open reversal,
+   * or has nothing left to undo.
    */
   async proposeReversal(id: string): Promise<ChangeProposal> {
     return this.post<ChangeProposal>(`/api/proposals/${id}/reversal`);
-  }
-
-  /** The fields edited since the apply that an in-place revert would overwrite. */
-  async getRevertPreview(id: string): Promise<RevertPreview> {
-    return this.get<RevertPreview>(`/api/proposals/${id}/revert/preview`);
-  }
-
-  /** DR's decisions file for a reflection-plan proposal; 409 once it is reverted. */
-  async getDecisions(id: string): Promise<DrDecision[]> {
-    return this.get<DrDecision[]>(`/api/proposals/${id}/decisions`);
   }
 
   /**

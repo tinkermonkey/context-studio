@@ -24,7 +24,7 @@ ux.subview.claim-inspector:
   type: subview
   layer_id: ux
   name: Claim Inspector
-  description: "Inspector for one claim: triage answers and verdict form. The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list."
+  description: "Inspector for one claim: state, triage answers, verdict form and verdict history (every earlier verdict and clearing: who, when, what), the proposal that resolved it (#2022) or the re-split that superseded it (claim-superseded line, #2028), and Agree for a claim from the person's own decision reason (#2023). The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list."
   source_reference:
     provenance: extracted
     locations:
@@ -100,7 +100,7 @@ ux.subview.review-inspector:
   type: subview
   layer_id: ux
   name: Review Inspector
-  description: "Inspector for one operation of any kind (the #1631 inspector, extended): pills and evidence (quotes with captions when sourceless), 'The change' as was/now rows with a word diff for long text, Why, the decided record, stale and failed verbs with callouts, DR relationship types (class-ended triple, reflection quick picks, 'Or correct it'), replacement and in-use blocks, and reason-code buttons filtered by operation kind. A field proposed as anchored edits (#1630) is marked as applied to the text as it is at accept, and a stale one says which anchor no longer matches. Replaces OperationInspector, OperationDecision, OperationDecided, DecisionBars, the ReflectionAnswers and DrTripleEditor UIs, and the source passage sections."
+  description: "Inspector for one operation of any kind (the #1631 inspector, extended): pills and evidence (quotes with captions when sourceless), 'The change' as was/now rows with a word diff for long text, Why, the decided record, stale and failed verbs with callouts, relationship types of any taxonomy (class-ended triple, reflection quick picks, 'Or correct it' with the triple checked against the taxonomy's own classes and predicate catalog, #2112), replacement and in-use blocks, and reason-code buttons filtered by operation kind. A field proposed as anchored edits (#1630) is marked as applied to the text as it is at accept, and a stale one says which anchor no longer matches. Replaces OperationInspector, OperationDecision, OperationDecided, DecisionBars, the ReflectionAnswers and DrTripleEditor UIs, and the source passage sections."
   source_reference:
     provenance: extracted
     locations:
@@ -667,7 +667,7 @@ ux.subview.advocate-inspector:
   type: subview
   layer_id: ux
   name: Advocate Inspector
-  description: "The selected advocate: who it speaks for, its perspective, its stated bar for oppose when it has one, its configuration, version and digest, the panels it sits on, and edit and retire actions."
+  description: "The selected advocate: who it speaks for, its perspective, its stated bar for oppose when it has one, its configuration, version and digest, its hit rate per persona version from judged claims (#2025), the panels it sits on, and edit and retire actions."
   attributes:
     title: Advocate
   source_reference:

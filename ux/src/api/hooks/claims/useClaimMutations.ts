@@ -23,6 +23,15 @@ export function useSetClaimVerdict() {
   });
 }
 
+/** Agree with a claim split from your own decision reason (POST /api/claims/{id}/agree). */
+export function useAgreeWithClaim() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => claimsService.agreeWithClaim(id),
+    onSuccess: (claim) => refreshClaim(queryClient, claim),
+  });
+}
+
 export function useClearClaimVerdict() {
   const queryClient = useQueryClient();
   return useMutation({

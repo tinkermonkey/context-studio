@@ -1,6 +1,6 @@
 /**
  * Accept with edit (#1383 UI): an update's triple edited, or a delete replaced,
- * checked as it is typed against dr_spec's classes, its predicate catalog and
+ * checked as it is typed against shop's classes, its predicate catalog and
  * the relationship types that exist.
  */
 import { describe, it, expect, beforeAll, afterEach, afterAll, vi } from "vitest";
@@ -23,34 +23,27 @@ import {
 } from "@/api/services/__tests__/fixtures/ontology.fixtures";
 import { ReviewTripleEditor } from "../ReviewTripleEditor";
 
-const DR = "documentation_robotics";
-const taxonomy = createTaxonomy({ id: "tax-dr", identifier: "dr_spec" });
-// dr_spec's predicate catalog, as GET /api/taxonomies/tax-dr/predicates serves it.
-const predicates = ["performs", "triggers", "assigned-to", "serves"].map((identifier) =>
-  createPredicate({ identifier, taxonomy_id: "tax-dr" }),
+const taxonomy = createTaxonomy({ id: "tax-shop", identifier: "shop" });
+// shop's predicate catalog, as GET /api/taxonomies/tax-shop/predicates serves it.
+const predicates = ["places", "triggers", "owns", "serves"].map((identifier) =>
+  createPredicate({ identifier, taxonomy_id: "tax-shop" }),
 );
-const drClass = (id: string, node: string) =>
-  createClass({
-    id,
-    concept_scheme_id: "scheme-b",
-    taxonomy_id: "tax-dr",
-    identifier: node.replace(".", "_"),
-    external_references: [{ source: DR, identifier: node }],
-  });
+const shopClass = (id: string, identifier: string) =>
+  createClass({ id, concept_scheme_id: "scheme-b", taxonomy_id: "tax-shop", identifier });
 const classes = [
-  drClass("c-role", "business.businessrole"),
-  drClass("c-process", "business.businessprocess"),
-  drClass("c-event", "business.businessevent"),
+  shopClass("c-role", "customer"),
+  shopClass("c-process", "order"),
+  shopClass("c-event", "shipment"),
 ];
 const existing = createPropertyDefinition({
   id: "p-existing",
-  identifier: "businessevent_triggers_businessprocess",
+  identifier: "shipment_triggers_order",
   canonical_predicate: "triggers",
   domain_class_id: "c-event",
   range_class_id: "c-process",
 });
 const current = {
-  canonical_predicate: "assigned-to",
+  canonical_predicate: "owns",
   domain_class_id: "c-role",
   range_class_id: "c-process",
 };
@@ -61,8 +54,8 @@ const update = createProposedOperation({
   op: "update",
   kind: "property",
   target_id: "p-assigned",
-  fields: { canonical_predicate: "performs" },
-  base: { canonical_predicate: "assigned-to" },
+  fields: { canonical_predicate: "places" },
+  base: { canonical_predicate: "owns" },
 });
 const remove = createProposedOperation({
   id: "op-d",
@@ -73,14 +66,14 @@ const remove = createProposedOperation({
   fields: {},
   base: { id: "p-assigned", ...current },
 });
-const proposal = createChangeProposal({ taxonomy_id: "tax-dr", operations: [update, remove] });
+const proposal = createChangeProposal({ taxonomy_id: "tax-shop", operations: [update, remove] });
 
 const list = <T,>(items: T[]) =>
   HttpResponse.json({ items, total: items.length, limit: 500, offset: 0 });
 
 const server = setupServer(
   http.get("*/api/schemes", () =>
-    list([createConceptScheme({ id: "scheme-b", taxonomy_id: "tax-dr" })]),
+    list([createConceptScheme({ id: "scheme-b", taxonomy_id: "tax-shop" })]),
   ),
   http.get("*/api/classes", () => list(classes)),
   http.get("*/api/taxonomies/:id/classes", () => HttpResponse.json(classes)),
@@ -127,18 +120,11 @@ describe("editing an update", () => {
     const { onApply } = renderEditor();
 
     const source = await screen.findByTestId("operation-edit-source");
-    await waitFor(() => expect(source).toHaveValue("business.businessrole"));
-    expect(screen.getByTestId("operation-edit-predicate")).toHaveValue("performs");
-    expect(tripleRow("Current")).toBe("business.businessrole assigned-to business.businessprocess");
-    expect(tripleRow("Proposed")).toBe("business.businessrole performs business.businessprocess");
-    expect(tripleRow("Your edit")).toBe("business.businessrole performs business.businessprocess");
-    // No edit: DR's decision line carries no fields.
-    expect(JSON.parse(screen.getByTestId("operation-edit-preview").textContent ?? "")).toEqual({
-      seq: 16,
-      op_id: "op-u",
-      status: "applied",
-      reason: null,
-    });
+    await waitFor(() => expect(source).toHaveValue("customer"));
+    expect(screen.getByTestId("operation-edit-predicate")).toHaveValue("places");
+    expect(tripleRow("Current")).toBe("customer owns order");
+    expect(tripleRow("Proposed")).toBe("customer places order");
+    expect(tripleRow("Your edit")).toBe("customer places order");
 
     await user.click(screen.getByTestId("operation-edit-apply"));
     expect(onApply).toHaveBeenCalledWith(undefined);
@@ -148,18 +134,15 @@ describe("editing an update", () => {
     const user = userEvent.setup();
     const { onApply } = renderEditor();
     const source = await screen.findByTestId("operation-edit-source");
-    await waitFor(() => expect(source).toHaveValue("business.businessrole"));
+    await waitFor(() => expect(source).toHaveValue("customer"));
 
-    await retype(source, "business.typo");
-    expect(screen.getByText("No class business.typo in dr_spec")).toBeInTheDocument();
+    await retype(source, "typo");
+    expect(screen.getByText("No class typo in shop")).toBeInTheDocument();
     expect(source).toHaveClass("text-input--error");
     expect(source).toHaveAttribute("aria-invalid", "true");
     expect(screen.getByTestId("operation-edit-apply")).toBeDisabled();
-    expect(screen.getByTestId("operation-edit-preview")).toHaveTextContent(
-      "Nothing yet: fix the edit to apply it.",
-    );
 
-    await retype(source, "business.businessevent");
+    await retype(source, "shipment");
     expect(screen.queryByText(/No class business\.typo/)).not.toBeInTheDocument();
     expect(source).not.toHaveClass("text-input--error");
 
@@ -171,26 +154,15 @@ describe("editing an update", () => {
     await retype(predicate, "triggers");
     expect(screen.queryByText(/not in the predicate catalog/)).not.toBeInTheDocument();
     expect(await screen.findByTestId("operation-edit-triple-error")).toHaveTextContent(
-      "business.businessevent.triggers.business.businessprocess already exists as businessevent_triggers_businessprocess",
+      "shipment triggers order already exists as shipment_triggers_order",
     );
     expect(screen.getByTestId("operation-edit-apply")).toBeDisabled();
 
-    await retype(screen.getByTestId("operation-edit-destination"), "business.businessrole");
+    await retype(screen.getByTestId("operation-edit-destination"), "customer");
     expect(screen.queryByTestId("operation-edit-triple-error")).not.toBeInTheDocument();
     expect(screen.getByTestId("operation-edit-valid")).toHaveTextContent(
-      "Valid. Applies business.businessevent.triggers.business.businessrole instead of the proposed triple.",
+      "Valid. Applies shipment triggers customer instead of the proposed triple.",
     );
-    expect(JSON.parse(screen.getByTestId("operation-edit-preview").textContent ?? "")).toEqual({
-      seq: 16,
-      op_id: "op-u",
-      status: "applied",
-      fields: {
-        predicate: "triggers",
-        source_spec_node_id: "business.businessevent",
-        destination_spec_node_id: "business.businessrole",
-      },
-      reason: null,
-    });
 
     await user.click(screen.getByTestId("operation-edit-apply"));
     expect(onApply).toHaveBeenCalledWith({
@@ -209,9 +181,9 @@ describe("editing an update", () => {
     });
     renderEditor(update, onApply);
     const source = await screen.findByTestId("operation-edit-source");
-    await waitFor(() => expect(source).toHaveValue("business.businessrole"));
+    await waitFor(() => expect(source).toHaveValue("customer"));
 
-    await retype(source, "business.businessevent");
+    await retype(source, "shipment");
     await user.click(screen.getByTestId("operation-edit-apply"));
     expect(await screen.findByTestId("operation-edit-server-error")).toHaveTextContent(
       "Not applied: Edits for operations not being applied: ['op-u']",
@@ -226,11 +198,11 @@ describe("what blocks an edit", () => {
   it("refuses an update edited back to the target's own triple", async () => {
     renderEditor();
     const predicate = await screen.findByTestId("operation-edit-predicate");
-    await waitFor(() => expect(predicate).toHaveValue("performs"));
+    await waitFor(() => expect(predicate).toHaveValue("places"));
 
-    await retype(predicate, "assigned-to");
+    await retype(predicate, "owns");
     expect(await screen.findByTestId("operation-edit-triple-error")).toHaveTextContent(
-      "business.businessrole.assigned-to.business.businessprocess is the current triple. To keep it, reject the update.",
+      "customer owns order is the current triple. To keep it, reject the update.",
     );
     expect(screen.getByTestId("operation-edit-apply")).toBeDisabled();
   });
@@ -246,14 +218,14 @@ describe("what blocks an edit", () => {
     );
     renderEditor();
     const source = await screen.findByTestId("operation-edit-source");
-    await waitFor(() => expect(source).toHaveValue("business.businessrole"));
+    await waitFor(() => expect(source).toHaveValue("customer"));
 
     expect(screen.getByTestId("operation-edit-apply")).toBeDisabled();
     answer();
     await waitFor(() => expect(screen.getByTestId("operation-edit-apply")).toBeEnabled());
   });
 
-  it("refuses a predicate that isn't in dr_spec's predicates", async () => {
+  it("refuses a predicate that isn't in shop's predicates", async () => {
     let asked: string | undefined;
     server.use(
       http.get("*/api/taxonomies/:id/predicates", ({ params }) => {
@@ -263,8 +235,8 @@ describe("what blocks an edit", () => {
     );
     renderEditor();
     const predicate = await screen.findByTestId("operation-edit-predicate");
-    await waitFor(() => expect(predicate).toHaveValue("performs"));
-    expect(asked).toBe("tax-dr");
+    await waitFor(() => expect(predicate).toHaveValue("places"));
+    expect(asked).toBe("tax-shop");
 
     await retype(predicate, "befriends");
     expect(screen.getByText("befriends is not in the predicate catalog")).toBeInTheDocument();
@@ -286,7 +258,7 @@ describe("what blocks an edit", () => {
 
     expect(
       await screen.findByText(
-        "Couldn't load the dr_spec classes and predicates to check the edit.",
+        "Couldn't load the classes and predicates of shop to check the edit.",
       ),
     ).toBeInTheDocument();
     expect(await screen.findByTestId("operation-edit-no-catalog")).toBeInTheDocument();
@@ -304,7 +276,7 @@ describe("what blocks an edit", () => {
     await screen.findByTestId("operation-edit-source");
 
     expect(await screen.findByTestId("operation-edit-no-catalog")).toHaveTextContent(
-      "The DR spec was imported without its predicate catalog; re-import it to edit triples.",
+      "This taxonomy has no predicate catalog; import one to edit triples.",
     );
     expect(screen.queryByTestId("operation-edit-valid")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Apply replacement" })).toBeDisabled();
@@ -320,7 +292,7 @@ describe("replacing a delete", () => {
     const user = userEvent.setup();
     const { onApply } = renderEditor(remove);
     const source = await screen.findByTestId("operation-edit-source");
-    await waitFor(() => expect(source).toHaveValue("business.businessrole"));
+    await waitFor(() => expect(source).toHaveValue("customer"));
     expect(tripleRow("Proposed")).toBe("remove it");
     expect(screen.getByText("remove it")).toHaveClass("op-edit__removed");
 
@@ -328,14 +300,14 @@ describe("replacing a delete", () => {
     expect(screen.getByTestId("operation-edit-triple-error")).toHaveTextContent(
       "is the current triple. To keep it, reject the delete.",
     );
-    await retype(screen.getByTestId("operation-edit-predicate"), "performs");
+    await retype(screen.getByTestId("operation-edit-predicate"), "places");
     expect(screen.queryByTestId("operation-edit-triple-error")).not.toBeInTheDocument();
     expect(screen.getByTestId("operation-edit-valid")).toHaveTextContent("Applies as an update");
 
     await user.click(screen.getByRole("button", { name: "Apply replacement" }));
     expect(onApply).toHaveBeenCalledWith({
       "op-d": {
-        canonical_predicate: "performs",
+        canonical_predicate: "places",
         domain_class_id: "c-role",
         range_class_id: "c-process",
       },
@@ -349,12 +321,6 @@ describe("replacing a delete", () => {
 
     await user.click(screen.getByRole("radio", { name: "Delete as proposed" }));
     expect(screen.queryByTestId("operation-edit-source")).not.toBeInTheDocument();
-    expect(JSON.parse(screen.getByTestId("operation-edit-preview").textContent ?? "")).toEqual({
-      seq: 4,
-      op_id: "op-d",
-      status: "applied",
-      reason: null,
-    });
     await user.click(screen.getByRole("button", { name: "Accept delete" }));
     expect(onApply).toHaveBeenCalledWith(undefined);
   });

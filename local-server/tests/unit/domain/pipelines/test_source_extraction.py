@@ -17,6 +17,7 @@ from domain.extraction.sources import Source, SourceKind
 from domain.ontology.services import OntologyService
 from domain.pipelines.entities import PipelineType
 from domain.pipelines.individual_extraction.bootstrap import register_individual_extraction
+from domain.pipelines.orchestration.noop import NoOpPipelineOrchestrator
 from domain.pipelines.registry import (
     PipelineConfigurationRegistry,
     PipelineImplementationRegistry,
@@ -67,6 +68,11 @@ def registries():
     configurations = PipelineConfigurationRegistry()
     register_individual_extraction(implementations, configurations)
     register_schema_extraction(implementations, configurations)
+    # Every registered extraction implementation can extract a source; this one
+    # stands in for one that reads pasted text only
+    for pipeline_type in (PipelineType.INDIVIDUAL_EXTRACTION, PipelineType.SCHEMA_EXTRACTION):
+        implementations.register_impl(pipeline_type, "text_only", NoOpPipelineOrchestrator)
+        configurations.register(pipeline_type, "text_only", "text-only", {}, default=True)
     return implementations, configurations
 
 
@@ -228,9 +234,9 @@ class TestImplementationChoice:
     def test_an_implementation_that_cannot_extract_a_source_is_an_input_error(
         self, service, submitter, source
     ):
-        # open_v1 is registered for individual extraction but reads pasted text only
-        with pytest.raises(ValueError, match="'open_v1'.*can extract a source"):
-            service.extract(source.id, "home", implementation_id="open_v1")
+        # text_only is registered for individual extraction but reads pasted text only
+        with pytest.raises(ValueError, match="'text_only'.*can extract a source"):
+            service.extract(source.id, "home", implementation_id="text_only")
 
         assert submitter.submitted == []
 
@@ -238,7 +244,7 @@ class TestImplementationChoice:
         "implementation_id, configuration_ref",
         [
             # Its own configuration: registered, so only the implementation check refuses it
-            ("open_v1", "extraction-open-v1"),
+            ("text_only", "text-only"),
             ("no_such", "extraction-default"),
             ("no_such", "no-such-configuration"),
         ],
@@ -356,11 +362,11 @@ class TestSchemaRunChoice:
     def test_a_schema_implementation_that_cannot_extract_a_source_starts_no_run(
         self, service, submitter, source
     ):
-        # open_v1 is registered for schema extraction but proposes nothing from a source
+        # text_only is registered for schema extraction but proposes nothing from a source
         with pytest.raises(
-            ValueError, match=r"'open_v1'.*can extract a source \(one of: default\)"
+            ValueError, match=r"'text_only'.*can extract a source \(one of: default\)"
         ):
-            service.extract(source.id, "home", schema=True, schema_implementation_id="open_v1")
+            service.extract(source.id, "home", schema=True, schema_implementation_id="text_only")
 
         assert submitter.submitted == []
 

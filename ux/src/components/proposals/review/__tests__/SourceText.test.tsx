@@ -109,4 +109,78 @@ describe("SourceText", () => {
     expect(marks[1]).toHaveClass("mark-a-b");
     expect(marks[1]).toHaveAttribute("aria-label", "gamma: a, b");
   });
+
+  describe("bringing the active item into view (#2066)", () => {
+    // "one" twice in the text; its evidence lists the later passage first.
+    const LONG = "one two three four five six one seven";
+    const TWICE = [
+      { key: "x", quote: "one", start: 30, end: 33 },
+      { key: "x", quote: "one", start: 0, end: 3 },
+      { key: "y", quote: "four", start: 14, end: 18 },
+    ];
+    // jsdom has no layout: each mark sits at 100px per character offset, the box shows 100px.
+    function layout(container: HTMLElement) {
+      const box = container.querySelector("p") as HTMLParagraphElement;
+      Object.defineProperty(box, "clientHeight", { value: 100, configurable: true });
+      const scrollTo = vi.fn();
+      box.scrollTo = scrollTo as unknown as typeof box.scrollTo;
+      box.querySelectorAll<HTMLElement>("mark").forEach((mark) => {
+        const start = Number(mark.dataset.start);
+        Object.defineProperty(mark, "offsetTop", { value: start * 100, configurable: true });
+        Object.defineProperty(mark, "offsetHeight", { value: 20, configurable: true });
+      });
+      return scrollTo;
+    }
+
+    it("scrolls to the highlight at activeStart (the first evidence passage), not the first in the text", () => {
+      const { container, rerender } = render(
+        <SourceText {...MARKS} text={LONG} spans={TWICE} activeKey="y" onSelectKey={vi.fn()} />,
+      );
+      const scrollTo = layout(container);
+      rerender(
+        <SourceText
+          {...MARKS}
+          text={LONG}
+          spans={TWICE}
+          activeKey="x"
+          activeStart={30}
+          onSelectKey={vi.fn()}
+        />,
+      );
+      expect(scrollTo).toHaveBeenLastCalledWith({ top: 3000 - 100 / 3, behavior: "smooth" });
+    });
+
+    it("without activeStart, scrolls to the item's first highlight in the text", () => {
+      const { container, rerender } = render(
+        <SourceText {...MARKS} text={LONG} spans={TWICE} activeKey="y" onSelectKey={vi.fn()} />,
+      );
+      const scrollTo = layout(container);
+      rerender(
+        <SourceText {...MARKS} text={LONG} spans={TWICE} activeKey="x" onSelectKey={vi.fn()} />,
+      );
+      // The first "one" is at the top: in view only if scrolled there.
+      expect(scrollTo).not.toHaveBeenCalledWith(expect.objectContaining({ top: 2900 }));
+    });
+
+    it("stays put when the item was selected by a click on one of its highlights", async () => {
+      const onSelect = vi.fn();
+      const { container, rerender } = render(
+        <SourceText {...MARKS} text={LONG} spans={TWICE} activeKey="y" onSelectKey={onSelect} />,
+      );
+      const scrollTo = layout(container);
+      await userEvent.click(container.querySelector('mark[data-start="0"]') as HTMLElement);
+      expect(onSelect).toHaveBeenLastCalledWith("x");
+      rerender(
+        <SourceText
+          {...MARKS}
+          text={LONG}
+          spans={TWICE}
+          activeKey="x"
+          activeStart={30}
+          onSelectKey={onSelect}
+        />,
+      );
+      expect(scrollTo).not.toHaveBeenCalled();
+    });
+  });
 });

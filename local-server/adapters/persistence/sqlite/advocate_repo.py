@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, literal, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -15,12 +15,15 @@ from adapters.persistence.sqlite.models import (
     AdvocateOpinionRecord,
     AdvocateRecord,
     AdvocateVersionRecord,
+    ClaimNoteRecord,
+    ClaimRecord,
     TaxonomyAdvocateRecord,
 )
 from adapters.persistence.sqlite.transaction import SessionFactory
-from domain.advocacy.entities import Advocate, AdvocateVersion
+from domain.advocacy.entities import Advocate, AdvocateVersion, HitRate
 from domain.advocacy.exceptions import AdvocateEditConflictError, DuplicateAdvocateError
 from domain.advocacy.opinions import AdvocateOpinion, Stance, ToolCall
+from domain.versioning.claims import NoteSource, Validity
 
 
 def _to_advocate(row: AdvocateRecord) -> Advocate:
@@ -191,6 +194,45 @@ class SQLiteAdvocateRepository:
                 )
             )
             session.commit()
+
+    def hit_rates(self) -> dict[str, dict[int, HitRate]]:
+        # A claim is an advocate's when its note is an agent's note on one of
+        # the advocate's opinions ("opinion:<id>", as the claim repository
+        # reads it); it is judged when it has a verdict, always the current one
+        validity = func.json_extract(ClaimRecord.verdict, "$.validity")
+        query = (
+            select(
+                AdvocateOpinionRecord.advocate_id,
+                AdvocateOpinionRecord.advocate_version,
+                validity,
+                func.count(),
+            )
+            .select_from(ClaimRecord)
+            .join(ClaimNoteRecord, ClaimNoteRecord.id == ClaimRecord.note_id)
+            .join(
+                AdvocateOpinionRecord,
+                ClaimNoteRecord.ref == literal("opinion:") + AdvocateOpinionRecord.id,
+            )
+            .where(
+                ClaimNoteRecord.source == NoteSource.AGENT.value,
+                ClaimRecord.superseded_at.is_(None),
+                ClaimRecord.verdict.isnot(None),
+            )
+            .group_by(
+                AdvocateOpinionRecord.advocate_id,
+                AdvocateOpinionRecord.advocate_version,
+                validity,
+            )
+        )
+        counts: dict[str, dict[int, dict[str, int]]] = {}
+        with self._session_factory() as session:
+            for advocate_id, version, verdict_validity, count in session.execute(query):
+                by_version = counts.setdefault(str(advocate_id), {})
+                by_version.setdefault(int(version), {})[Validity(verdict_validity).value] = count
+        return {
+            advocate_id: {version: HitRate(**found) for version, found in by_version.items()}
+            for advocate_id, by_version in counts.items()
+        }
 
 
 class SQLiteAdvocateOpinionRepository:

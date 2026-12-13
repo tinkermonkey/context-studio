@@ -17,7 +17,7 @@ Follows `ux/e2e/tests/proposals/propose-delete-with-rule-fixes.spec.ts` (fixture
   - Seed: `POST /api/taxonomies`, `POST /api/taxonomies/{id}/schemes`, `POST /api/schemes/{id}/classes` (factories), `POST /api/classes/{class_id}/attribute-definitions`, `POST /api/proposals`, `POST /api/proposals/{id}/apply`
   - Page reads: `GET /api/classes` (table), `GET /api/classes/{id}/attribute-definitions` (drawer), `GET /api/mappings/uses?entity_id=...` (drawer; asked again with the attribute ids once they load), `POST /api/proposals?dry_run=true` (drawer preview, reruns on a held fix)
   - Page writes (UI): `POST /api/proposals` (Propose removal, Test Case 1), `DELETE /api/attribute-definitions/{id}` (confirm, Test Case 3)
-  - Verification and cleanup: `GET /api/proposals/{id}`, `GET /api/mappings/{id}`, `GET /api/attribute-definitions/{id}` (status via `page.request.get`; `apiRequest` throws on non-2xx), `POST /api/proposals/{id}/revert`
+  - Verification and cleanup: `GET /api/proposals/{id}`, `GET /api/mappings/{id}`, `GET /api/attribute-definitions/{id}` (status via `page.request.get`; `apiRequest` throws on non-2xx), `undoProposal` (e2e/fixtures/api-client.ts: withdraws an open proposal, reverts a decided one by applying its reversal)
 - **DB state**: `fixtures/app-test` runs `clearTestData` before each test. No approval policy on the new taxonomy, so the created proposal stays open with its operations pending.
 
 ## Shared Test Data
@@ -138,8 +138,8 @@ Returns `{ sourceTaxonomy, sourceClass, statusAttr, noteAttr, mappingId, ruleId 
 
 Proposals have no delete route and `clearTestData` does not drain mappings. Describe-scoped `createdProposalId` and `seedProposalId`, each reset to `null` before its call:
 
-1. If `createdProposalId` is set: `POST /api/proposals/<createdProposalId>/revert` (open: rejects the pending operations).
-2. If `seedProposalId` is set: `POST /api/proposals/<seedProposalId>/revert` (removes the mapping and its rule).
+1. If `createdProposalId` is set: `undoProposal(page, createdProposalId)` (open: withdrawn).
+2. If `seedProposalId` is set: `undoProposal(page, seedProposalId)` (its reversal removes the mapping and its rule).
 3. `await clearTestData(page)` (removes taxonomies, classes and their attributes).
 
 ### Anti-Pattern Validations

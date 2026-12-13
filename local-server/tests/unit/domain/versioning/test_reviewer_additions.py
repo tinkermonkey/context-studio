@@ -22,6 +22,7 @@ from domain.versioning.proposals import (
     ProposalSource,
     ProposalStatus,
 )
+from tests.utils.reverted_proposals import reverted_before_2078
 from tests.fakes.fake_entity_source_repository import FakeEntitySourceRepository
 from tests.fakes.fake_source_repository import FakeSourceRepository
 from tests.unit.domain.versioning.test_proposal_service import (  # noqa: F401 - fixtures
@@ -215,21 +216,6 @@ class TestAddIndividual:
 
         assert added.operations[-1].evidence[0]["page"] == 2
 
-    def test_a_revert_undoes_the_addition_and_its_provenance(
-        self, service, graph, source, reverter, proposals, entity_sources
-    ):
-        """The individual itself is undone with the run (see the integration test)."""
-        proposal = extracted(service, graph, source)
-        added = add_pantry(service, proposal, graph, source).operations[-1]
-        assert entity_sources.list_for_entity(added.result_entity_id)
-
-        service.revert(proposal.id)
-
-        assert reverter.reverted == [proposal.id]
-        assert entity_sources.list_for_entity(added.result_entity_id) == []
-        [decision] = proposals.decisions
-        assert decision.added and decision.superseded_at is not None
-
     def test_seq_follows_the_highest_even_after_an_addition(self, service, graph, source):
         proposal = extracted(service, graph, source, seq=7)
         add_pantry(service, proposal, graph, source)
@@ -336,7 +322,7 @@ class TestRefused:
     def test_a_reverted_proposal(self, service, graph, source, proposals):
         proposal = extracted(service, graph, source)
         service.apply(proposal.id, [proposal.operations[0].id])
-        service.revert(proposal.id)
+        reverted_before_2078(service, proposal.id)
 
         with pytest.raises(ChangeProposalStateError, match="reverted"):
             add_pantry(service, proposal, graph, source)

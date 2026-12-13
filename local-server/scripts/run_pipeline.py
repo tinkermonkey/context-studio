@@ -14,6 +14,10 @@ the implementation as the app's background worker hands them
 (build_orchestrator_services). Proposals a run makes land in the workspace for
 review, as they do from the app.
 
+A run ends with a one-screen summary (summarize_run): what ran, its status, the
+counts, the proposal id and the cost. It goes to stdout when --output names a
+file, and to stderr when stdout carries the result.
+
 Usage (from local-server/, venv active):
     python scripts/run_pipeline.py \\
         --type individual_extraction \\
@@ -60,7 +64,6 @@ from typing import Any, cast
 # Add local-server to path so we can import domain modules
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from adapters.clustering.sklearn_clusterer import SklearnClusterer
 from adapters.decision.registry import build_decision_models
 from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
 from adapters.events.change_recorder import ChangeEventRecorder
@@ -69,8 +72,6 @@ from adapters.factories.orchestrator_factory import (
     build_orchestrator_services,
     create_selected_run,
 )
-from adapters.interchange.dr_predicates import DrPredicateRules
-from adapters.interchange.dr_relationships import DrRelationshipRules
 from adapters.factories.litmus_factory import build_litmus_measurement
 from adapters.llm.provider_router import LLMProviderRouter
 from adapters.nlp.spacy_processor import SpacyNLPProcessor
@@ -279,6 +280,12 @@ def main() -> int:
             # Print to stdout
             print(json.dumps(result, indent=2))
 
+        # The summary shares stdout with the result only when no --output is given
+        print(
+            summarize_run(selection, result_state),
+            file=sys.stdout if args.output else sys.stderr,
+        )
+
         # Log iteration if requested
         if args.log_iteration is not None:
             _append_iteration_log(
@@ -295,6 +302,7 @@ def main() -> int:
 
     except Exception as exc:
         _logger.error(f"Pipeline execution failed: {exc}", exc_info=exc)
+        print(f"status: failed\nerror: {exc}", file=sys.stderr)
 
         # Log the error if iteration logging is enabled and required variables are available
         if args.log_iteration is not None and ptype is not None and input_data is not None:
@@ -312,6 +320,35 @@ def main() -> int:
                 _logger.error(f"Failed to log iteration: {log_exc}")
 
         return 1
+
+
+def summarize_run(selection: PipelineSelection, state: PipelineState) -> str:
+    """
+    The one-screen summary a run ends with: what ran, its status, the single
+    values of its result (counts, the proposal id, cost; a list or mapping as
+    its size) and the run's LLM usage that the result does not already carry.
+    """
+    result = state.result or {}
+    lines = [
+        f"pipeline: {selection.pipeline_type.value}",
+        f"implementation: {selection.implementation_id}",
+        f"configuration: {selection.configuration_ref}",
+        f"status: {result.get('status', state.current_status.value)}",
+    ]
+    for key, value in result.items():
+        if key == "status":
+            continue
+        if isinstance(value, list):
+            value = f"{len(value)} items"
+        elif isinstance(value, dict):
+            value = f"{len(value)} entries"
+        lines.append(f"{key}: {value}")
+    for key in ("model", "tokens_in", "tokens_out", "cost_usd", "wall_ms"):
+        if key not in result and state.llm_metadata.get(key) is not None:
+            lines.append(f"{key}: {state.llm_metadata[key]}")
+    if state.parse_warnings:
+        lines.append(f"warnings: {len(state.parse_warnings)}")
+    return "\n".join(lines)
 
 
 def build_app_state(
@@ -334,7 +371,7 @@ def build_app_state(
             decision models
         llm_provider: The LLM provider runs and decision models call
         embedding_service: Embeds text for the vector indexes and grounding
-        nlp_processor: The spaCy processor the open_v1 implementations parse with
+        nlp_processor: The spaCy processor extraction's NLP layer parses with
         reference_proxy: Where reference sources send their requests (their
             own APIs when it is not running)
     """
@@ -408,7 +445,6 @@ def build_app_state(
         ontology_repo=ontology_repo,
         revert_service=revert_service,
         approval_policies=SQLiteApprovalPolicyRepository(shared),
-        apply_rules=[DrRelationshipRules(ontology_repo), DrPredicateRules(ontology_repo)],
         transaction_scope=transaction_scope,
         event_publisher=event_publisher,
         entity_sources=SQLiteEntitySourceRepository(shared),
@@ -438,11 +474,6 @@ def build_app_state(
             schema_org=schema_org_source,
         ),
         grounding_scorer=GroundingScorer(embedding_service=embedding_service),
-        nlp_processor=nlp_processor,
-        embedding_service=embedding_service,
-        clusterer=SklearnClusterer(),
-        schema_vector_index=schema_vector_index,
-        conceptnet_source=conceptnet_source,
     )
 
 

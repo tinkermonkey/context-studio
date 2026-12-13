@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 import { test, expect } from "../../fixtures/app-test";
-import { apiRequest } from "../../fixtures/api-client";
+import { apiRequest, undoProposal } from "../../fixtures/api-client";
 import {
   clearTestData,
   createClass,
@@ -147,12 +147,12 @@ test.describe("Propose an attribute removal with its rule fixes", () => {
     if (createdProposalId) {
       const id = createdProposalId;
       createdProposalId = null;
-      await apiRequest(page, `/api/proposals/${id}/revert`, { method: "POST" });
+      await undoProposal(page, id);
     }
     if (seedProposalId) {
       const id = seedProposalId;
       seedProposalId = null;
-      await apiRequest(page, `/api/proposals/${id}/revert`, { method: "POST" });
+      await undoProposal(page, id);
     }
     await clearTestData(page);
   });

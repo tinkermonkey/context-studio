@@ -3,7 +3,8 @@
 # (arxiv, datasets, langgraph) and without the mypy extra; dev/test tools are in
 # requirements-dev.txt and never come here.
 # tests/unit/test_requirements_runtime.py keeps it in step with requirements.txt:
-# change a pin in both.
+# change a pin in both. constraints.txt pins every one of these (and what they pull in)
+# to the version the tests run; scripts/refresh_constraints.sh re-resolves it.
 fastapi
 uvicorn[standard]
 mcp>=1.30,<2

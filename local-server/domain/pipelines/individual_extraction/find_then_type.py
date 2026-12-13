@@ -57,13 +57,15 @@ from typing import Any
 
 from domain.extraction.chunking import Chunk
 from domain.extraction.entities import Mention
-from domain.extraction.find_then_type import mention_context, typing_triple
+from domain.extraction.attribute_values import AttributeTarget
+from domain.extraction.find_then_type import mention_context, passage_of, typing_triple
 from domain.extraction.prompts import (
     DERIVE_RELATIONSHIPS,
     FIND_MENTIONS,
     FIND_THEN_TYPE_STAGES,
     TYPE_MENTION,
 )
+from domain.extraction.triples import is_typing_triple
 from domain.pipelines.entities import StageProgress
 from domain.pipelines.exceptions import PipelineExecutionError
 from domain.pipelines.individual_extraction.chunk_merge import merge_chunk_triples
@@ -205,7 +207,7 @@ class FindThenTypeOrchestrator(IndividualExtractionOrchestrator):
         chunk_triples, counts = await self._individuals(
             state, chunks, texts, report, spent, warnings, problems
         )
-        return await self._relate_and_merge(
+        triples, warnings, metadata, failures, spent = await self._relate_and_merge(
             state,
             chunks,
             page_starts,
@@ -217,6 +219,64 @@ class FindThenTypeOrchestrator(IndividualExtractionOrchestrator):
             warnings,
             problems,
         )
+        self._fill_attributes(state, triples, warnings, metadata, spent)
+        return triples, warnings, metadata, failures, spent
+
+    def _fill_attributes(
+        self,
+        state: IndividualExtractionState,
+        triples: list[dict[str, Any]],
+        warnings: list[str],
+        metadata: dict[str, Any],
+        spent: list[Any],
+    ) -> None:
+        """
+        Set the attribute values the text states for each typed individual
+        whose class has attributes (the fill_attributes stage, #2071), as
+        ``attribute_values`` on its typing triple. The configuration's
+        ``fill_attributes`` setting may name another model, effort and
+        max_tokens, or turn the stage off with ``enabled: false``. A batch
+        that could not be read leaves its individuals without values (a
+        warning says so); it never fails the run.
+        """
+        setting = self._config.get("fill_attributes")
+        setting = setting if isinstance(setting, dict) else {}
+        if setting.get("enabled") is False:
+            return
+        targets: list[AttributeTarget] = []
+        typings: list[dict[str, Any]] = []
+        for triple in triples:
+            subject, obj = triple.get("subject") or {}, triple.get("object") or {}
+            if subject.get("kind") != "individual" or not is_typing_triple(triple):
+                continue
+            class_ref = obj.get("label") or obj.get("id")
+            title = str(subject.get("label") or "").strip()
+            passage = passage_of(triple, state.source_text)
+            if title and passage and isinstance(class_ref, str) and class_ref:
+                targets.append(AttributeTarget(title, class_ref, passage))
+                typings.append(triple)
+        if not targets:
+            return
+        try:
+            result = self._extraction_service.fill_attributes(
+                targets,
+                state.ontology_id,
+                setting.get("model") or state.model,
+                state.temperature,
+                max_tokens=setting.get("max_tokens"),
+                effort=setting.get("effort"),
+            )
+        except Exception:
+            _logger.exception("Reading attribute values failed for run %s", state.run_id)
+            warnings.append("Attribute values could not be read; the individuals carry none.")
+            return
+        for index, values in result.values.items():
+            typings[index]["attribute_values"] = values
+        warnings.extend(result.warnings)
+        if result.metadata.get("asked"):
+            spent.append(result)
+            metadata.update(_spent(state.model, spent))
+            metadata["attribute_values"] = result.metadata
 
     async def _individuals(
         self,

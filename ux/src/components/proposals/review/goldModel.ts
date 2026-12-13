@@ -7,7 +7,6 @@
  */
 import type { ChangeProposal, ProposedOperation, ReviewAnnotation } from "@/api/services/proposals";
 import type { components } from "@/api/types";
-import { DR_SOURCE } from "../decisionModel";
 import type { ChipVariant } from "../proposalModel";
 
 type ClassResponse = components["schemas"]["ClassResponse"];
@@ -143,11 +142,10 @@ export function goldTierOf(gold: GoldCheck, operation: ProposedOperation): Tier 
   return goldElementOf(gold, operation)?.tier;
 }
 
-/** A class's reference as gold files name it: its DR reference, else its first, else its identifier. */
+/** A class's reference as gold files name it: its first reference, else its identifier. */
 export function classRef(cls: ClassResponse): string {
   const references = cls.external_references ?? [];
-  const dr = references.find((r) => r.source === DR_SOURCE);
-  return (dr ?? references[0])?.identifier ?? cls.identifier;
+  return references[0]?.identifier ?? cls.identifier;
 }
 
 /** The classes these references name, in their order; unknown references are left out. */

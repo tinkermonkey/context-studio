@@ -103,7 +103,7 @@ Loop C (Claude Code refinement — hours/iteration, LLM + agent cost)
 
 ### 4.1 Loop A — knob sweep (deterministic, in-process)
 
-Extends the existing `scripts/quality_loop.py` coordinate ascent:
+Coordinate ascent in `scripts/loop_a.py` (it was `scripts/quality_loop.py` until #2038 removed that script's `open_v1` runner):
 
 - **Objective:** maximize mean **soft-F1 on dev**, subject to strict-F1(dev) ≥ incumbent (never trade the floor metric away).
 
@@ -119,13 +119,13 @@ Output: best knob config for the variant + telemetry rows (existing JSONL emitte
 
 Reintroduces the legacy POC's strongest asset (the `rag_experiments` parallel-variant harness) on the new stack:
 
-- A **variant registry** maps names to (orchestrator implementation, base config, knob space). Today: `default`, `default+grounding` and `open_v1`. Each variant states the pipeline implementation and configuration it runs and takes its orchestrator and model from the pipeline registry (the `default` variants: the `default` implementation with `extraction-default`). No variant runs `find_then_type`: the triple corpus has no recordings of it.
+- A **variant registry** maps names to (orchestrator implementation, base config, knob space). Today: `default` and `default+grounding` (`open_v1` was deleted in #2038). Each variant states the pipeline implementation and configuration it runs and takes its orchestrator and model from the pipeline registry (the `default` variants: the `default` implementation with `extraction-default`). No variant runs `find_then_type`: the triple corpus has no recordings of it.
 
 - The tournament runner evaluates every registered variant on all dev scenarios (Loop A tunes each variant's knobs first), then ranks by soft-F1 with strict-F1 and the §3.1 diagnostics displayed alongside.
 
 - Output: a scoreboard (telemetry JSONL + markdown digest) and the per-variant error reports.
 
-One invocation: `python scripts/quality_tournament.py --pipeline individual` (new script beside `quality_loop.py`).
+One invocation: `python scripts/quality_tournament.py --pipeline individual` .
 
 The run ends with the benchmark pass (§3.4) for the target given by `--implementation` and `--configuration`, and writes its summary beside the digest (`tournament_<run_id>_benchmark.json`): what was run (implementation, configuration, model), the scores, and the triple-corpus guard for that target (`guard`: the dev scores of the variant that runs the target's implementation, or `applies: false` with the reason when no variant does). Telemetry rows and digest sections are labeled with what ran: a row's `model` is the model and its `config_ref` the configuration.
 
@@ -324,7 +324,7 @@ Found while building the benchmark, not loop hypotheses: a response the provider
 ```
 local-server/
 ├── scripts/
-│   ├── quality_loop.py            # Loop A (extended: soft-F1 objective, wider space, restarts)
+│   ├── loop_a.py                  # Loop A coordinate ascent (soft-F1 objective, restarts)
 │   ├── quality_tournament.py      # Loop B; ends with the benchmark pass for --implementation / --configuration
 │   ├── benchmark_replay.py        # an implementation + configuration over the benchmark documents, from cassettes (or --record)
 │   ├── extraction_benchmark.py    # validate / load / score / run against a running server

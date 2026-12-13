@@ -350,6 +350,9 @@ class RevertService:
                 f"The identifier '{snapshot['identifier']}' of {entity_type} {entity_id} is now"
                 f" used by {holder.id}; it can't be restored"
             )
+        taken = self._slot_taken(entity_type, entity_id, snapshot)
+        if taken:
+            raise ValueError(f"{entity_type} {entity_id} can't be restored: its {taken}")
         dataset_id = snapshot.get("dataset_id")
         if dataset_id and self._ontology_repo.get_dataset(dataset_id) is None:
             raise ValueError(f"The dataset {dataset_id} of {entity_type} {entity_id} was deleted")
@@ -365,62 +368,6 @@ class RevertService:
         self._sync_indexes(entity_id, entity_type)
         self._invalidate_graphs([])
         return entity_id
-
-    def preview(self, batch_run_id: str) -> list[OverwrittenEdit]:
-        """
-        The edits made since the run applied that reverting it in place would overwrite.
-
-        For each entity the run updated, a field whose current value differs from
-        the value the run's newest update gave it was edited afterwards, and the
-        revert restores the run's previous value over it. Entities the run
-        created are left out (the revert deletes them), and so are the run's
-        creates and deletes themselves. Read-only; nothing is changed.
-
-        Args:
-            batch_run_id: ID of the batch run a revert would undo
-
-        Returns:
-            One entry per entity and field, in the order the entities were updated
-
-        Raises:
-            ValueError: If batch_run_id is empty
-        """
-        if not batch_run_id:
-            raise ValueError("batch_run_id is required for revert")
-        pending = self.reversible_events(batch_run_id)
-        created = {
-            event.entity_id for event in pending if event.operation == ChangeOperation.CREATE
-        }
-        # Newest first: the first value seen for a field is the one the run left.
-        applied: dict[tuple[str, str], dict[str, Any]] = {}
-        for event in pending:
-            if event.operation != ChangeOperation.UPDATE or event.entity_id in created:
-                continue
-            entity_type = self._normalize_entity_type(event.entity_type)
-            fields_left = applied.setdefault((event.entity_id, entity_type), {})
-            for name, value in (event.new_state or {}).items():
-                fields_left.setdefault(name, value)
-
-        overwritten: list[OverwrittenEdit] = []
-        for (entity_id, entity_type), values in reversed(list(applied.items())):
-            entity = self._current_entity(entity_id, entity_type)
-            if entity is None:
-                continue
-            current = entity_snapshot(entity)
-            label = current.get("title") or current.get("identifier") or entity_id
-            overwritten.extend(
-                OverwrittenEdit(
-                    entity_id=entity_id,
-                    entity_type=entity_type,
-                    label=str(label),
-                    field=name,
-                    applied_value=value,
-                    current_value=current[name],
-                )
-                for name, value in values.items()
-                if name in current and current[name] != value
-            )
-        return overwritten
 
     def _current_entity(self, entity_id: str, entity_type: str) -> Any:
         """The entity as it is now, or None when it no longer exists."""
@@ -625,22 +572,30 @@ class RevertService:
             }
         else:
             return None
+        taken = self._slot_taken(entity_type, event.entity_id, scope)
+        return f"{event.entity_id}: {taken} when the revert would give it back" if taken else None
+
+    def _slot_taken(self, entity_type: str, entity_id: str, scope: dict) -> str | None:
+        """
+        Whether the unique key `scope` gives an entity another context owns (a
+        mapping's identifier in its source taxonomy, ...) is held by another
+        one: what holds it, as a phrase, or None when it is free.
+        """
+        slot = self._unique_slots().get(entity_type)
+        if slot is None:
+            return None
+        keys, siblings = slot
         owner, value = (scope.get(key) for key in keys)
         if not owner or not value:
             return None
         held_by = next(
-            (
-                e.id
-                for e in siblings(owner)
-                if getattr(e, keys[1]) == value and e.id != event.entity_id
-            ),
+            (e.id for e in siblings(owner) if getattr(e, keys[1]) == value and e.id != entity_id),
             None,
         )
         if held_by is None:
             return None
         return (
-            f"{event.entity_id}: {entity_type.replace('_', ' ')} {keys[1]} '{value}' in"
-            f" {owner} is taken by {held_by} when the revert would give it back"
+            f"{entity_type.replace('_', ' ')} {keys[1]} '{value}' in {owner} is taken by {held_by}"
         )
 
     def _unique_slots(
@@ -1338,15 +1293,3 @@ class RevertResult:
     taxonomies_deleted: int = 0
     concept_schemes_deleted: int = 0
     entities_restored: int = 0
-
-
-@dataclass
-class OverwrittenEdit:
-    """A field edited after a run applied it, which reverting the run in place would overwrite."""
-
-    entity_id: str
-    entity_type: str
-    label: str
-    field: str
-    applied_value: Any
-    current_value: Any

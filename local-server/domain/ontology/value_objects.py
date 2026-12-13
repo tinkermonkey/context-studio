@@ -422,5 +422,29 @@ class DatasetDeletion:
     relationship_count: int
 
 
+@dataclass(frozen=True)
+class IndividualMerge:
+    """
+    What merging individuals into a survivor did.
+
+    Attributes:
+        survivor_id: The individual that kept its id
+        merged_ids: The individuals merged into it and deleted
+        repointed: Ids of the relationships now running to or from the survivor
+        folded: Ids of the relationships deleted because the survivor already
+            had the same one (same source, type and target)
+        dropped: Ids of the relationships deleted because the merge made them
+            run from the survivor to itself
+        alternative_labels: The labels the survivor gained
+    """
+
+    survivor_id: str
+    merged_ids: tuple[str, ...]
+    repointed: tuple[str, ...] = ()
+    folded: tuple[str, ...] = ()
+    dropped: tuple[str, ...] = ()
+    alternative_labels: tuple[str, ...] = ()
+
+
 # A relationship type's structure (see PropertyDefinition): cardinality, hierarchy, symmetric
 STRUCTURE_FIELDS = ("min_per_source", "max_per_source", "max_per_target", "hierarchy", "symmetric")

@@ -2987,7 +2987,7 @@ api.operation.export-bundle:
   type: operation
   layer_id: api
   name: Export Bundle
-  description: Export one taxonomy as a Context Studio bundle (v3), with the mappings it owns.
+  description: Export one taxonomy as a Context Studio bundle (v3), with the mappings it owns. The export is always the current version; a new optional key never bumps it (consumers ignore unknown keys), and a bump is only for a breaking change.
   attributes:
     operationId: export_bundle_api_v1_interchange_bundles__taxonomy_id__get
     summary: Export Bundle
@@ -3171,7 +3171,7 @@ api.operation.create-proposal:
   type: operation
   layer_id: api
   name: Create Proposal
-  description: Propose changes to a taxonomy; every operation starts pending.
+  description: Propose changes to a taxonomy; every operation starts pending. An operation may name the claims it resolves (#2022). An operation may leave out seq (its position in the list, from 1), and a stored create answers with review_url, the proposal's review page (#2062).
   attributes:
     operationId: create_proposal_api_proposals_post
     summary: Create Proposal
@@ -3194,7 +3194,7 @@ api.operation.get-proposal:
   type: operation
   layer_id: api
   name: Get Proposal
-  description: A proposal; each pending or failed operation says whether it is stale.
+  description: A proposal; each pending or failed operation says whether it is stale. The id may be the start of it (4 or more characters, as the UI shows it) when exactly one proposal starts with it; none or several answer 404 saying to pass the full id (#2003).
   attributes:
     operationId: get_proposal_api_proposals__proposal_id__get
     summary: Get Proposal
@@ -3206,29 +3206,6 @@ api.operation.get-proposal:
     locations:
       - file: local-server/adapters/web/proposals_routes.py
         symbol: get_proposal
-  metadata:
-    created_at: 2026-11-19T14:46:21.105Z
-    updated_at: 2026-11-19T14:46:21.105Z
-    version: 1
-api.operation.get-proposal-decisions:
-  id: 8a552d3c-45ec-420b-afff-d47e4bb52849
-  path: api.operation.get-proposal-decisions
-  spec_node_id: api.operation
-  type: operation
-  layer_id: api
-  name: Get Proposal Decisions
-  description: The decisions on a DR reflection-plan proposal, for DR's client.
-  attributes:
-    operationId: get_proposal_decisions_api_proposals__proposal_id__decisions_get
-    summary: Get Proposal Decisions
-    tags: proposals
-    http_method: GET
-    http_path: /api/proposals/{proposal_id}/decisions
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/proposals_routes.py
-        symbol: get_proposal_decisions
   metadata:
     created_at: 2026-11-19T14:46:21.105Z
     updated_at: 2026-11-19T14:46:21.105Z
@@ -3298,29 +3275,6 @@ api.operation.reopen-operations:
     locations:
       - file: local-server/adapters/web/proposals_routes.py
         symbol: reopen_operations
-  metadata:
-    created_at: 2026-11-19T14:46:21.105Z
-    updated_at: 2026-11-19T14:46:21.105Z
-    version: 1
-api.operation.revert-proposal:
-  id: 2acd9814-ff1e-47fa-b015-5edea590df0d
-  path: api.operation.revert-proposal
-  spec_node_id: api.operation
-  type: operation
-  layer_id: api
-  name: Revert Proposal
-  description: Undo everything applied from the proposal and mark it reverted.
-  attributes:
-    operationId: revert_proposal_api_proposals__proposal_id__revert_post
-    summary: Revert Proposal
-    tags: proposals
-    http_method: POST
-    http_path: /api/proposals/{proposal_id}/revert
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/proposals_routes.py
-        symbol: revert_proposal
   metadata:
     created_at: 2026-11-19T14:46:21.105Z
     updated_at: 2026-11-19T14:46:21.105Z
@@ -3539,7 +3493,7 @@ api.operation.list-claims:
   type: operation
   layer_id: api
   name: List Claims
-  description: The taxonomy's claims, oldest first.
+  description: "The taxonomy's claims, oldest first. Filters include proposal_id (#2023: claims split from a proposal's operation notes and decision reasons; #2024: and its advocates' opinions), note_source (#2024: maintainer, reviewer or agent, so measures include or exclude the agents' claims) and, since #2028, state: needs_attention (the default when state is omitted: open, triaged and judged), all, or one of open, triaged, judged, resolved, not_a_defect, superseded. Pass state=all for the view before #2028. A claim carries note_agent, and for an advocate's opinion note_advocate_id and note_advocate_version."
   attributes:
     operationId: list_claims_api_taxonomies__taxonomy_id__claims_get
     summary: List Claims
@@ -3562,7 +3516,7 @@ api.operation.submit-claims:
   type: operation
   layer_id: api
   name: Submit Claims
-  description: Add claims, or replace those whose key the taxonomy already has.
+  description: Add claims, or replace those whose key the taxonomy already has. A line that carries superseded_at (an export read back in) is stored as a superseded claim with its verdict and verdict_history, and does not count toward repeated keys (#2028); a claim new to the workspace keeps the verdict_history it carries.
   attributes:
     operationId: submit_claims_api_taxonomies__taxonomy_id__claims_post
     summary: Submit Claims
@@ -3585,7 +3539,7 @@ api.operation.export-claims:
   type: operation
   layer_id: api
   name: Export Claims
-  description: The taxonomy's claims as JSONL.
+  description: The taxonomy's claims as JSONL, one ClaimResponse per line, each with its state, verdict history, supersession and resolving operation (#2028). The list route's filters apply, but state defaults to all (superseded claims included), so a taxonomy's claims travel and back up as one file. Submitting the lines back (POST /api/taxonomies/{id}/claims) restores superseded claims with their verdicts and history, keeps the history of a claim new to the workspace, and leaves claims already there unchanged.
   attributes:
     operationId: export_claims_api_taxonomies__taxonomy_id__claims_export_get
     summary: Export Claims
@@ -3631,7 +3585,7 @@ api.operation.set-claim-verdict:
   type: operation
   layer_id: api
   name: Set Claim Verdict
-  description: Record a person's verdict on a claim, replacing any earlier one.
+  description: Record a person's verdict on a claim; an earlier verdict is kept in the claim's verdict history (#2028).
   attributes:
     operationId: set_claim_verdict_api_claims__claim_id__verdict_put
     summary: Set Claim Verdict
@@ -3654,6 +3608,7 @@ api.operation.clear-claim-verdict:
   type: operation
   layer_id: api
   name: Clear Claim Verdict
+  description: Clear a claim's verdict; the cleared verdict stays in its history, with who cleared it and when (#2028).
   attributes:
     operationId: clear_claim_verdict_api_claims__claim_id__verdict_delete
     summary: Clear Claim Verdict
@@ -3814,7 +3769,7 @@ api.operation.import-bundle:
   type: operation
   layer_id: api
   name: Import Bundle
-  description: Plan a Context Studio bundle, its mappings included, and propose it.
+  description: "Plan a Context Studio bundle, its mappings included, and propose it. review_only=true keeps the approval policy off the proposal (422 with apply=true); summary=true answers with the proposal's id, status, review_only and one line per operation. supersedes names the earlier open proposals' operations the import rejects because the plan repeats them (a dry run: would reject)."
   attributes:
     operationId: import_bundle_api_v1_interchange_bundles_post
     summary: Import Bundle
@@ -3826,29 +3781,6 @@ api.operation.import-bundle:
     locations:
       - file: local-server/adapters/web/bundle_routes.py
         symbol: import_bundle
-  metadata:
-    created_at: 2026-11-19T14:46:21.105Z
-    updated_at: 2026-11-19T14:46:21.105Z
-    version: 1
-api.operation.dr-spec-drift:
-  id: 8d72630e-9d66-4bc6-b49d-68390599f130
-  path: api.operation.dr-spec-drift
-  spec_node_id: api.operation
-  type: operation
-  layer_id: api
-  name: Dr Spec Drift
-  description: Report, or propose, the drift between the DR spec and its taxonomy.
-  attributes:
-    operationId: dr_spec_drift_api_v1_interchange_dr_spec_drift_post
-    summary: Dr Spec Drift
-    tags: interchange
-    http_method: POST
-    http_path: /api/v1/interchange/dr-spec/drift
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/drift_routes.py
-        symbol: dr_spec_drift
   metadata:
     created_at: 2026-11-19T14:46:21.105Z
     updated_at: 2026-11-19T14:46:21.105Z
@@ -3906,7 +3838,7 @@ api.operation.amend-proposal:
   type: operation
   layer_id: api
   name: Amend Proposal
-  description: Replace, add or remove pending operations of an open proposal (dry_run validates only). 409 when the proposal is not open or a named operation is decided.
+  description: Replace, add or remove pending operations of an open proposal, and restate its title and rationale (dry_run validates only). 409 when the proposal is not open; 422 for an invalid amendment (a decided or unknown seq, an invalid operation, a blank title).
   attributes:
     operationId: amend_proposal_api_proposals__proposal_id__amend_post
     summary: Amend Proposal
@@ -3952,7 +3884,7 @@ api.operation.propose-reversal:
   type: operation
   layer_id: api
   name: Propose Reversal
-  description: "Propose the reversal of a landed proposal: a new proposal built from its run's change events that restores deleted entities with their ids. 409 while an open reversal of it exists or when it is not landed."
+  description: "Propose the reversal of a decided proposal (409 while it is open): a new proposal built from its run's change events that restores deleted entities with their ids."
   attributes:
     operationId: propose_reversal_api_proposals__proposal_id__reversal_post
     summary: Propose Reversal
@@ -3978,44 +3910,6 @@ api.operation.propose-reversal:
       reason: Every API request is traced by the generic FastAPI request span (apm.span.api-request-span); the model wires no span per operation and this one needs no custom span.
       decided_by: agent
       decided_at: 2026-11-19T17:03:14.500Z
-      changeset: changeset-1795107225483-xwgktrnaj
-  metadata:
-    created_at: 2026-11-19T16:59:46.682Z
-    updated_at: 2026-11-19T16:59:46.682Z
-    version: 1
-api.operation.preview-revert:
-  id: 16fefbe6-b1fc-4ce7-84e3-da7c7b9595e4
-  path: api.operation.preview-revert
-  spec_node_id: api.operation
-  type: operation
-  layer_id: api
-  name: Preview Revert
-  description: List the fields an in-place revert of this proposal would overwrite (edited since the apply), for the revert confirm dialog.
-  attributes:
-    operationId: preview_revert_api_proposals__proposal_id__revert_preview_get
-    summary: Preview Revert
-    tags: proposals
-    http_method: GET
-    http_path: /api/proposals/{proposal_id}/revert/preview
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/proposals_routes.py
-        symbol: preview_revert
-  accepted_gaps:
-    - direction: outgoing
-      predicate: composes
-      other_spec_node_id: api.requestbody
-      reason: A GET with only the proposal id in the path; no body.
-      decided_by: agent
-      decided_at: 2026-11-19T17:02:33.629Z
-      changeset: changeset-1795107225483-xwgktrnaj
-    - direction: incoming
-      predicate: monitors
-      other_spec_node_id: apm.span
-      reason: Every API request is traced by the generic FastAPI request span (apm.span.api-request-span); the model wires no span per operation and this read needs no custom span.
-      decided_by: agent
-      decided_at: 2026-11-19T17:03:15.102Z
       changeset: changeset-1795107225483-xwgktrnaj
   metadata:
     created_at: 2026-11-19T16:59:46.682Z
@@ -4310,7 +4204,7 @@ api.operation.ask-advocates:
   type: operation
   layer_id: api
   name: Ask advocates
-  description: "POST /api/proposals/{proposal_id}/opinions/runs: start an advocate_review run in the background on a proposal (202, the pending run) for its taxonomy's panel or named advocate_ids, about its pending operations or named seqs. Refused before a run starts with 404 for no such proposal and 422 when there is nobody to ask (an empty panel, an unknown or retired advocate); 503 when background runs are off."
+  description: "POST /api/proposals/{proposal_id}/opinions/runs: start an advocate_review run in the background on a proposal (202, the pending run) for its taxonomy's panel or named advocate_ids, about its pending operations or named seqs; claims (split or triage, #2024) ends the run by taking the oppose and concern opinions into claims. Refused before a run starts with 404 for no such proposal and 422 when there is nobody to ask (an empty panel, an unknown or retired advocate) or claims is another value; 503 when background runs are off."
   attributes:
     operationId: ask_advocates
     summary: Ask the advocates about a proposal
@@ -4356,7 +4250,7 @@ api.operation.list-advocates:
   type: operation
   layer_id: api
   name: List Advocates
-  description: GET /api/advocates — the workspace's advocates by name; retired ones with include_retired=true.
+  description: GET /api/advocates — the workspace's advocates by name; retired ones with include_retired=true. Each carries its hit rate per persona version from judged claims (#2025).
   attributes:
     operationId: list_advocates
     summary: List the workspace's advocates
@@ -4402,7 +4296,7 @@ api.operation.get-advocate:
   type: operation
   layer_id: api
   name: Get Advocate
-  description: GET /api/advocates/{advocate_id} — one advocate, retired or not, with its version and persona digest; 404 when there is none.
+  description: GET /api/advocates/{advocate_id} — one advocate, retired or not, with its version, persona digest and hit rate per persona version (#2025); 404 when there is none.
   attributes:
     operationId: get_advocate
     summary: Read one advocate
@@ -4663,4 +4557,25 @@ api.operation.propose-review-why:
   metadata:
     created_at: 2026-12-05T01:07:56.325Z
     updated_at: 2026-12-05T01:07:56.325Z
+    version: 1
+api.operation.agree-with-claim:
+  id: 09efd7fc-1551-4389-b2cf-46e2be09486e
+  path: api.operation.agree-with-claim
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Agree With Claim
+  description: "#2023, #2058: POST /api/claims/{claim_id}/agree records the person's verdict on a claim split from their own decision reason (note_decided_by user), following the claim's triage: its validity, category, severity and fix scope, with the reason's text as rationale and adjudicated_by user; 422 for a claim from any other note and for an untriaged claim (triage it first), 404 for none."
+  attributes:
+    operationId: agree_with_claim
+    summary: Agree with a claim split from your own reason
+    tags: claims
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/claims_routes.py
+        symbol: agree_with_claim
+  metadata:
+    created_at: 2026-12-05T13:11:08.312Z
+    updated_at: 2026-12-05T13:11:08.312Z
     version: 1

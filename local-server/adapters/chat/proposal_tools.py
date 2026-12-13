@@ -7,8 +7,7 @@ proposals. Accepting, rejecting, applying or reverting operations, and setting a
 taxonomy's approval policy or mirrored flag, are a person's decisions in the app
 and are never offered as tools. The one exception is `mark_proposal_landed`, MCP
 only: a client mirroring a taxonomy reports that it wrote a decided proposal into
-its source, which decides nothing. `dr_spec_drift` (MCP only too) re-imports
-the DR spec as a drift report or proposal: what it proposes waits for review.
+its source, which decides nothing.
 
 `build_proposal_tools` is instantiated once per caller with its ProposalSource
 (chat or MCP). Every result names its proposals with kind "proposal", so chat
@@ -37,7 +36,6 @@ from adapters.chat.tools import (
 from adapters.serialization.views import proposal_response
 from domain.chat.value_objects import EntityRef, ToolOutcome
 from domain.ontology.value_objects import SourceRevision
-from domain.versioning.drift import DriftEntry, DriftError, DriftImportService
 from domain.versioning.exceptions import (
     ChangeProposalNotFoundError,
     ChangeProposalStateError,
@@ -91,9 +89,6 @@ MAX_BLOCKER_EDGES = 10
 # Dropped from get_proposal's operations first when a result is too large; fields and
 # applied_fields stay, and the operations page instead.
 BULKY_OPERATION_KEYS = ("base", "evidence")
-# What dr_spec_drift entries can be filtered by.
-DRIFT_KINDS = ("taxonomy", "scheme", "class", "property", "attribute", "predicate")
-DRIFT_CHANGES = ("create", "update", "move", "delete")
 
 
 def proposal_ref(proposal: ChangeProposal) -> EntityRef:
@@ -305,7 +300,8 @@ OPERATION_SCHEMA: dict[str, Any] = {
             "type": "object",
             "description": (
                 "Create: every field (* required); update: only the changed ones; move: the"
-                " new parent or scheme; delete: none. An update may give description,"
+                " new parent or scheme, or a relationship's new source_id and target_id;"
+                " delete: none. An update may give description,"
                 " vision or standard_reference as anchored edits instead of the whole text:"
                 ' {"edits": [{"after":'
                 ' anchor, "insert": text}, {"replace": anchor, "with": text}, {"delete":'
@@ -332,6 +328,15 @@ OPERATION_SCHEMA: dict[str, Any] = {
                 " (0 included), pipelines' operations too; a person decides it"
             ),
         },
+        "resolves_claim_ids": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": (
+                "Ids of the taxonomy's claims (list_claims) this change resolves: once it"
+                " applies they read resolved, with this proposal named. While it is pending,"
+                " rejected or withdrawn they stay open"
+            ),
+        },
         "replacement": {
             "type": "string",
             "description": (
@@ -351,6 +356,20 @@ OPERATION_SCHEMA: dict[str, Any] = {
 OPERATION_KEYS = frozenset(OPERATION_SCHEMA["properties"])
 
 
+# What to do once a proposal's operations are decided (#2023); the server's
+# instructions and get_proposal say it the same way
+SPLIT_REASONS_STEP = (
+    " Once its operations are decided, split its reasons into claims: run_refinement with"
+    ' pipeline "notes_to_claims" and scope {"proposal_id": <this id>} (it reads the'
+    " operations' notes, the reviewers' reasons and the advocates' concerns), follow it with"
+    " get_run, then"
+    ' run_refinement with pipeline "claim_triage" and scope {"proposal_id": <this id>,'
+    ' "untriaged": true}; list_claims with proposal_id then lists them with their triage.'
+    " A claim split from a person's own decision reason waits for their verdict on the"
+    " Claims page: never record one for them."
+)
+
+
 class _ProposalTool(ToolBase):
     """Base for proposal tools: a missing proposal is an error outcome."""
 
@@ -361,10 +380,8 @@ class _ProposalTool(ToolBase):
     def _run_safely(self, args: dict[str, Any]) -> ToolOutcome:
         try:
             return super()._run_safely(args)
-        except ChangeProposalNotFoundError:
-            return error_outcome(
-                f"No proposal found with id {args.get('id')!r}.", "Proposal not found"
-            )
+        except ChangeProposalNotFoundError as exc:
+            return error_outcome(f"{exc}.", "Proposal not found")
 
 
 class ProposeChangesTool(_ProposalTool):
@@ -424,7 +441,12 @@ class ProposeChangesTool(_ProposalTool):
         " map attribute identifiers (of its classes, inherited ones included) to values"
         " of the attribute's datatype (a number is an integer or decimal, a date is"
         ' "YYYY-MM-DD" text); on an update, only those given change and null'
-        " removes one. A class's operational definition: distinguish_from is"
+        " removes one. To merge duplicate individuals, propose op merge on kind individual:"
+        ' target_id is the survivor, fields {"merged_ids": [the others]}; applying it moves'
+        " their relationships, sources, external references and attribute values (the"
+        " survivor's win) to the survivor, which also takes a description it lacks, keeps"
+        " their titles as its alternative_labels and deletes them. A person reviews it; reverting it proposes a reversal that restores them."
+        " A class's operational definition: distinguish_from is"
         ' [{"class_id": a class of the taxonomy (or "$<ref>" of an earlier class create in'
         ' the same proposal), "when": when to use it instead}]; for two new classes that'
         ' name each other, create both, then update the first by target_id "$<ref>"'
@@ -525,7 +547,13 @@ class ProposeChangesTool(_ProposalTool):
                 ),
             },
             "title": {"type": "string", "description": "A short summary of the proposal"},
-            "rationale": {"type": "string", "description": "Why these changes, as a whole"},
+            "rationale": {
+                "type": "string",
+                "description": (
+                    "Why these changes, as a whole, in markdown (code spans, lists,"
+                    " emphasis, links): the review page renders it above the operations"
+                ),
+            },
             "operations": {
                 "type": "array",
                 "minItems": 1,
@@ -649,7 +677,9 @@ class AmendProposalTool(_ProposalTool):
     name = "amend_proposal"
     description = (
         "Change your open proposal in place instead of proposing it again: replace"
-        " pending (or failed) operations by seq, add operations, remove pending ones."
+        " pending (or failed) operations by seq, add operations, remove pending ones,"
+        " restate its title or rationale (say what a rebase changed there, not in an"
+        " operation's rationale)."
         " A replace item gives seq and what changes (e.g. just fields); anything it"
         " leaves out is kept from the operation it replaces, and its fields merge key by"
         " key over the operation's. Only your own proposals (this client's source). Each changed operation is"
@@ -662,6 +692,14 @@ class AmendProposalTool(_ProposalTool):
         "type": "object",
         "properties": {
             "id": {"type": "string", "description": "The proposal's id"},
+            "title": {"type": "string", "description": "Its new title (left out: kept)"},
+            "rationale": {
+                "type": "string",
+                "description": (
+                    "Its new rationale as a whole (left out: kept; empty: cleared). Neither"
+                    " title nor rationale sends an operation back for review"
+                ),
+            },
             "replace": {
                 "type": "array",
                 "items": {"type": "object"},
@@ -690,6 +728,12 @@ class AmendProposalTool(_ProposalTool):
         dry_run = args.get("dry_run", False)
         if not isinstance(dry_run, bool):
             raise ToolArgumentError("'dry_run' must be true or false")
+        title = args.get("title")
+        rationale = args.get("rationale")
+        if title is not None and not isinstance(title, str):
+            raise ToolArgumentError("'title' must be a string")
+        if rationale is not None and not isinstance(rationale, str):
+            raise ToolArgumentError("'rationale' must be a string")
         remove = args.get("remove") or []
         if not isinstance(remove, list) or not all(
             isinstance(s, int) and not isinstance(s, bool) for s in remove
@@ -717,7 +761,13 @@ class AmendProposalTool(_ProposalTool):
             return _not_amended([*replace_errors, *add_errors])
         try:
             amended = self._service.amend(
-                proposal_id, replace=replace, add=add, remove=remove, dry_run=dry_run
+                proposal_id,
+                replace=replace,
+                add=add,
+                remove=remove,
+                dry_run=dry_run,
+                title=title,
+                rationale=rationale,
             )
         except ProposalValidationError as exc:
             return _not_amended(exc.errors)
@@ -753,6 +803,7 @@ def _merged(item: dict[str, Any], operation: Any) -> dict[str, Any]:
         "probability": operation.probability,
         "replacement": operation.proposed_replacement_id,
         "alternatives": operation.alternatives,
+        "resolves_claim_ids": operation.resolves_claim_ids,
     }
     merged = {**kept, **item}
     if isinstance(item.get("fields"), dict):
@@ -874,6 +925,7 @@ def _drafts(raw: Sequence[Any]) -> tuple[list[OperationDraft], list[OperationErr
                 probability=item.get("probability"),
                 replacement=item.get("replacement"),
                 alternatives=item.get("alternatives") or [],
+                resolves_claim_ids=item.get("resolves_claim_ids") or [],
             )
         )
     return drafts, errors
@@ -934,7 +986,6 @@ _DRY_RUN_KEYS = (
     "blockers",
     "domain_range_mismatch",
     "mapping_in_use",
-    "dataset_impact",
 )
 
 
@@ -1105,18 +1156,24 @@ class GetProposalTool(_ProposalTool):
         " probability; no_passage is true on an extraction's operation that cites no"
         " passage in its source. An individual create may list alternatives (near matches: existing"
         " individuals with title and similarity), and matched is true once it was applied as"
-        " one of them; once decided, applied_fields (a reviewer's edit),"
+        " one of them. A pending or failed individual create also has possible_duplicates:"
+        " individuals in its dataset now that it may duplicate (how each matched and where"
+        " it came from), evidence for the reviewer, who decides; once decided, applied_fields (a reviewer's edit),"
         " resolution (what happened to a delete's relationships) and reason. Empty"
         " values are left out. A large proposal leaves out base and evidence, keeps"
         " fields, and pages its operations: pass the offset its truncated note gives."
         " When advocates gave opinions, an operation has panel, one line on each"
         " advocate's latest opinion (e.g. 2 support, 1 concern (1 stale)), and the"
         " proposal has panel for opinions on it as a whole; get_opinions has them in full."
+        + SPLIT_REASONS_STEP
     )
     input_schema = {
         "type": "object",
         "properties": {
-            "id": {"type": "string", "description": "Proposal id"},
+            "id": {
+                "type": "string",
+                "description": "Proposal id, or its first 4 or more characters if they are unique",
+            },
             "offset": {
                 "type": "integer",
                 "minimum": 0,
@@ -1338,167 +1395,6 @@ class MarkProposalLandedTool(_ProposalTool):
             summary=f"Proposal marked landed: {proposal.title}",
             entities=(proposal_ref(proposal),),
         )
-
-
-class DrSpecDriftTool(ToolBase):
-    """Report, or propose, the drift between the DR spec on disk and its taxonomy."""
-
-    name = "dr_spec_drift"
-    description = (
-        "Compare the DR spec on disk with Context Studio's dr_spec taxonomy, matched by"
-        " DR id (node types moved to another layer are followed), and list what differs:"
-        " each entry has kind (taxonomy, scheme, class, property, attribute, predicate),"
-        " source_id (the DR id; an attribute is '<node id>#<name>'), change (create,"
-        " update, move, delete) and fields: each differing field's taxonomy and source"
-        " value (null where one side has none; a create lists what it would set)."
-        " groups counts every entry by kind, change and field names, whatever page is"
-        " shown. Entries page: pass the offset the truncated note gives, and kind or"
-        " change to narrow them. With dry_run true (the default) nothing is stored; with"
-        " dry_run false the drift is proposed as one change proposal for a person to"
-        " review (it supersedes the open proposal of an earlier re-import). Pass the"
-        " spec/ directory of your DR checkout, the one holding dist/manifest.json."
-    )
-    input_schema = {
-        "type": "object",
-        "properties": {
-            "spec_dir": {
-                "type": "string",
-                "description": "Absolute path of the DR checkout's spec/ directory",
-            },
-            "dry_run": {
-                "type": "boolean",
-                "description": "Report only (default true); false proposes the drift",
-            },
-            "kind": {
-                "type": "string",
-                "enum": list(DRIFT_KINDS),
-                "description": "Only entries of this kind",
-            },
-            "change": {
-                "type": "string",
-                "enum": list(DRIFT_CHANGES),
-                "description": "Only entries with this change",
-            },
-            "offset": {
-                "type": "integer",
-                "minimum": 0,
-                "description": "First entry to show, among those matching kind and change",
-            },
-        },
-        "required": ["spec_dir"],
-    }
-
-    def __init__(self, service: DriftImportService) -> None:
-        self._service = service
-
-    def run(self, args: dict[str, Any]) -> ToolOutcome:
-        spec_dir = required_str(args, "spec_dir")
-        dry_run = args.get("dry_run", True)
-        if not isinstance(dry_run, bool):
-            raise ToolArgumentError("'dry_run' must be true or false")
-        kind = _optional_choice(args, "kind", DRIFT_KINDS)
-        change = _optional_choice(args, "change", DRIFT_CHANGES)
-        try:
-            result = self._service.reimport(spec_dir, dry_run=dry_run)
-        except DriftError as exc:
-            return error_outcome(str(exc), "Drift not checked")
-        except ProposalValidationError as exc:
-            errors = [{"seq": e.seq, "code": e.code, "message": e.message} for e in exc.errors]
-            return error_outcome(
-                dumps({"stored": False, "errors": errors}), "Drift proposal invalid"
-            )
-        plan, proposal = result.plan, result.proposal
-        revision = plan.source_revision
-        stored_proposal = proposal if proposal is not None and not result.dry_run else None
-        stored = stored_proposal is not None
-        payload: dict[str, Any] = _compact(
-            {
-                "taxonomy_id": plan.taxonomy_id,
-                "source_revision": revision.to_dict() if revision else None,
-                "dry_run": result.dry_run,
-                "total": len(plan.entries),
-                "proposal": _proposal_summary(stored_proposal) if stored_proposal else None,
-                "operations": len(proposal.operations) if proposal and not stored else None,
-            }
-        )
-        payload["groups"] = _drift_groups(plan.entries)
-        matching = [
-            entry
-            for entry in plan.entries
-            if (kind is None or entry.kind == kind) and (change is None or entry.change == change)
-        ]
-        offset = int_arg(args, "offset", 0, 0, len(matching))
-        if kind or change:
-            payload["matching"] = len(matching)
-        if offset:
-            payload["offset"] = offset
-
-        def note(kept: int) -> str:
-            rest = f"pass offset {offset + kept} for the next page"
-            return f"{rest}; the proposal's review page lists every change" if stored else rest
-
-        # Entries stay even when empty: "no drift" is the answer.
-        payload["entries"] = [_drift_entry(entry) for entry in matching[offset:]]
-        whole = (
-            "the review page shows them whole"
-            if stored
-            else "the REST drift route returns them whole"
-        )
-        content, _ = _capped(payload, "entries", note, len(matching), offset, whole)
-        summary = f"{len(plan.entries)} entities differ" + (
-            f"; proposed as {stored_proposal.title}" if stored_proposal else ""
-        )
-        return ToolOutcome(
-            content=content,
-            summary=summary,
-            entities=(proposal_ref(stored_proposal),) if stored_proposal else (),
-        )
-
-
-def _optional_choice(args: dict[str, Any], name: str, choices: Sequence[str]) -> Optional[str]:
-    """An optional argument that must be one of the choices, or None when absent."""
-    value = args.get(name)
-    if value is None:
-        return None
-    if value not in choices:
-        raise ToolArgumentError(f"'{name}' must be one of {', '.join(choices)}")
-    return str(value)
-
-
-def _drift_entry(entry: DriftEntry) -> dict[str, Any]:
-    """
-    A drift entry for the tool. Unlike _compact, it keeps nulls inside fields,
-    so a value one side lacks shows as null rather than vanishing.
-    """
-    view: dict[str, Any] = {
-        "kind": entry.kind,
-        "source_id": entry.source_id,
-        "change": entry.change,
-    }
-    if entry.entity_id:
-        view["entity_id"] = entry.entity_id
-    if entry.fields:
-        view["fields"] = entry.fields
-    return view
-
-
-def _drift_groups(entries: Sequence[DriftEntry]) -> list[dict[str, Any]]:
-    """
-    Every entry counted by kind, change and, for an update or move, the names
-    of the fields that differ; largest group first.
-    """
-    counts: dict[tuple[str, str, tuple[str, ...]], int] = {}
-    for entry in entries:
-        names = tuple(sorted(entry.fields)) if entry.change in ("update", "move") else ()
-        key = (entry.kind, entry.change, names)
-        counts[key] = counts.get(key, 0) + 1
-    groups = []
-    for (kind, change, names), count in sorted(counts.items(), key=lambda item: -item[1]):
-        group: dict[str, Any] = {"kind": kind, "change": change, "count": count}
-        if names:
-            group["fields"] = list(names)
-        groups.append(group)
-    return groups
 
 
 def _revision(value: Any, name: str) -> Optional[SourceRevision]:

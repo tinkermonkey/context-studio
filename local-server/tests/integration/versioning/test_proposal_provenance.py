@@ -33,6 +33,7 @@ from domain.versioning.proposals import OperationType as T
 from domain.versioning.revert_service import RevertService
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
+from tests.utils.reverted_proposals import revert
 
 SOURCE = "src-whirlpool-manual"
 
@@ -201,14 +202,14 @@ def test_use_existing_repoints_the_relationship_records_provenance_and_reverts(p
     }
     assert decisions[ids[0]].applied_fields == {}
 
-    service.revert(proposal.id)
+    revert(service, proposal.id)
 
     assert repo.get_relationship(relationship.id) is None
     assert repo.get_individual(house["fridge"]).title == "Kitchen refrigerator"
     assert repo.get_individual(house["whirlpool"]) is not None
     assert service.sources_of(house["fridge"]) == []
     assert service.sources_of(relationship.id) == []
-    assert service.get(proposal.id).status is ProposalStatus.REVERTED
+    assert service.get(proposal.id).status is ProposalStatus.REVERSED
 
 
 def test_accepting_without_a_choice_creates_new_individuals_and_revert_removes_them(parts, house):
@@ -229,7 +230,7 @@ def test_accepting_without_a_choice_creates_new_individuals_and_revert_removes_t
     assert len(service.sources_of(first.result_entity_id)) == 2
     assert service.sources_of(house["fridge"]) == []
 
-    service.revert(proposal.id)
+    revert(service, proposal.id)
 
     assert repo.get_individual(first.result_entity_id) is None
     assert ontology.count_individuals() == individuals_before
@@ -255,7 +256,7 @@ def test_a_mixed_choice_points_each_end_at_its_own_entity(parts, house):
     assert [s.quote for s in service.sources_of(house["whirlpool"])] == ["Whirlpool"]
 
 
-def test_provenance_of_other_proposals_survives_a_revert(parts, house):
+def test_provenance_of_other_proposals_survives_a_withdraw(parts, house):
     _, _, service = parts
     kept = extraction(service, house)
     kept_ids = [o.id for o in kept.operations]
@@ -270,7 +271,7 @@ def test_provenance_of_other_proposals_survives_a_revert(parts, house):
         chosen_alternatives={reverted_ids[0]: existing(house["fridge"])},
     )
 
-    service.revert(reverted.id)
+    service.withdraw(reverted.id)
 
     assert {s.proposal_id for s in service.sources_of(house["fridge"])} == {kept.id}
 

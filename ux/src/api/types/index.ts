@@ -1012,7 +1012,7 @@ export interface paths {
     get: operations["get_individual_api_individuals__individual_id__get"];
     /**
      * Update Individual
-     * @description Update an individual's title and/or description.
+     * @description Update an individual's title, description and/or alternative labels.
      *
      *     Note: class membership changes use dedicated endpoints; this endpoint is for data updates only.
      *
@@ -3497,6 +3497,11 @@ export interface paths {
      *     Loading the returned bundle back into this workspace changes nothing.
      *     See domain/interchange/bundle.py for the format.
      *
+     *     Compatibility: the export is always the current version, named in `version`. A new
+     *     optional key never bumps it, so a consumer ignores the keys it does not know; the
+     *     version is bumped only for a breaking change (a key removed or renamed, its meaning
+     *     changed, or a new required key). The format's docstring lists what each version added.
+     *
      *     Raises:
      *         HTTPException: 404 if the taxonomy or dataset does not exist; 409 if the
      *             workspace cannot be expressed as a bundle (an entity has no stored identifier)
@@ -3810,28 +3815,6 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/api/proposals/{proposal_id}/decisions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Get Proposal Decisions
-     * @description The decisions on a DR reflection-plan proposal, for DR's
-     *     `proposal-import.ts --decisions`: the same JSON as
-     *     `scripts/export_dr_decisions.py` writes, joined to DR's plan by seq.
-     */
-    get: operations["get_proposal_decisions_api_proposals__proposal_id__decisions_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
   "/api/proposals/{proposal_id}/document": {
     parameters: {
       query?: never;
@@ -3920,6 +3903,7 @@ export interface paths {
      *     operations by seq, add operations, remove pending ones (#1624). A replaced
      *     operation goes back to pending and keeps what it replaced in amendments;
      *     a removed one is withdrawn. The approval policy runs over what changed.
+     *     title and rationale restate the proposal's own (#2077).
      */
     post: operations["amend_proposal_api_proposals__proposal_id__amend_post"];
     delete?: never;
@@ -4064,15 +4048,9 @@ export interface paths {
      *
      *     edits corrects property-definition updates and deletes before they apply:
      *     each replaces the operation's proposed fields, applied as an update. A field
-     *     problem, or a breach of the taxonomy's rules (for dr_spec: both classes are
-     *     DR spec classes, the predicate is in its predicate catalog, and no other
-     *     relationship type or operation has the triple), fails only that operation
-     *     with "invalid_edit: ..."; it stays open, to apply again with a corrected
-     *     edit or reject. For dr_spec the identifier and DR external reference follow
-     *     from the triple. What was applied is returned as the operation's
-     *     applied_fields. (An unedited property create between DR spec classes that
-     *     gives no DR external reference is created with the one its triple names;
-     *     it has no applied_fields.)
+     *     problem fails only that operation with "invalid_edit: ..."; it stays open,
+     *     to apply again with a corrected edit or reject. What was applied is
+     *     returned as the operation's applied_fields.
      *
      *     resolutions lets a relationship-type delete apply although relationships
      *     still use the type (its blockers list them): "move" gives each the
@@ -4113,7 +4091,12 @@ export interface paths {
      *     chosen_alternative), e.g. a reflection's answers when accepted with an edit.
      *     For an individual create with near matches, {"kind": "existing",
      *     "entity_id"} applies it as that existing individual: nothing is created,
-     *     and relationships that name it by "$ref" point at the existing one.
+     *     and relationships that name it by "$ref" point at the existing one. The
+     *     individual may be one of its possible_duplicates (found since it was
+     *     proposed) as well as a near match. An individual create is still created
+     *     when it has possible duplicates nobody chose; the response shows them on
+     *     its operation, and a create that fails on an exact title clash lists the
+     *     clashing individual there (matched_by title, same_class).
      */
     post: operations["apply_proposal_api_proposals__proposal_id__apply_post"];
     delete?: never;
@@ -4173,32 +4156,6 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/api/proposals/{proposal_id}/revert": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Revert Proposal
-     * @description Undo everything applied from the proposal and mark it reverted.
-     *
-     *     Pending and failed operations are rejected, in the same transaction. A
-     *     refused revert is a 409 and changes nothing: entities made outside the
-     *     proposal depend on ones it created (detail.blocking names them), or an event
-     *     can't be undone. Any other error (including an aborted transaction) is a
-     *     logged 500; the revert's transaction is rolled back.
-     */
-    post: operations["revert_proposal_api_proposals__proposal_id__revert_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
   "/api/proposals/{proposal_id}/reversal": {
     parameters: {
       query?: never;
@@ -4210,40 +4167,18 @@ export interface paths {
     put?: never;
     /**
      * Propose Reversal
-     * @description Propose the reversal of a landed proposal: a new proposal, built from its
-     *     run's change events, that undoes them (a create is deleted, an update set
-     *     back, a move moved back, a delete restored with the entity's old id).
+     * @description Revert a decided proposal: propose its reversal, a new proposal built from
+     *     its run's change events against the state as it is now, that undoes them (a
+     *     create is deleted, an update set back, a move moved back, a delete restored
+     *     with the entity's old id). A proposal is never undone in place: later
+     *     proposals build on what it applied (#2078).
      *
-     *     A landed proposal can't be reverted in place, because its client's source
-     *     would bring the change back. The reversal is decided like any proposal; the
-     *     approval policy never applies it. Once it lands, the original is reversed.
+     *     The reversal is decided like any proposal; the approval policy never
+     *     applies it. Once it is decided with a change applied, the original is
+     *     reversed; an original its client landed in its source is reversed once the
+     *     reversal lands too.
      */
     post: operations["propose_reversal_api_proposals__proposal_id__reversal_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/proposals/{proposal_id}/revert/preview": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Preview Revert
-     * @description List the fields an in-place revert of the proposal would overwrite.
-     *
-     *     These are fields edited after the proposal applied them: their current value
-     *     differs from the one the proposal's newest update set. Read-only; empty when
-     *     no field it updated was edited since (or nothing was applied). Entities the
-     *     proposal created are not checked: the revert deletes them whole.
-     */
-    get: operations["preview_revert_api_proposals__proposal_id__revert_preview_get"];
-    put?: never;
-    post?: never;
     delete?: never;
     options?: never;
     head?: never;
@@ -4463,15 +4398,17 @@ export interface paths {
     };
     /**
      * List Claims
-     * @description The taxonomy's claims, oldest first.
+     * @description The taxonomy's claims still needing attention (open, triaged and judged), oldest
+     *     first; pass state for one state, or all.
      */
     get: operations["list_claims_api_taxonomies__taxonomy_id__claims_get"];
     put?: never;
     /**
      * Submit Claims
      * @description Add claims, or replace those whose key the taxonomy already has. A replaced
-     *     claim keeps its triage and verdict only if its text is unchanged. Affected
-     *     ids that match no entity move to unresolved_refs.
+     *     claim keeps its triage and verdict only if its text is unchanged; if it changed,
+     *     a claim that was triaged or judged is kept as superseded and the new text is a
+     *     new claim. Affected ids that match no entity move to unresolved_refs.
      */
     post: operations["submit_claims_api_taxonomies__taxonomy_id__claims_post"];
     delete?: never;
@@ -4489,7 +4426,9 @@ export interface paths {
     };
     /**
      * Export Claims
-     * @description The taxonomy's claims as JSONL: the list route's claims and filters, all of them.
+     * @description The taxonomy's claims as JSONL, with the list route's filters but every claim unless
+     *     state says otherwise, superseded ones included. Each line carries the claim's state,
+     *     its verdict history, what superseded it and the operation that resolved it.
      */
     get: operations["export_claims_api_taxonomies__taxonomy_id__claims_export_get"];
     put?: never;
@@ -4552,16 +4491,40 @@ export interface paths {
     get?: never;
     /**
      * Set Claim Verdict
-     * @description Record a person's verdict on a claim, replacing any earlier one: benchmark gold.
-     *     A verdict given through the API is a person's (adjudicated_by "user").
+     * @description Record a person's verdict on a claim: benchmark gold. It replaces any earlier
+     *     one, which stays in the claim's verdict history. A verdict given through the API
+     *     is a person's (adjudicated_by "user").
      */
     put: operations["set_claim_verdict_api_claims__claim_id__verdict_put"];
     post?: never;
     /**
      * Clear Claim Verdict
-     * @description Clear a claim's verdict.
+     * @description Clear a claim's verdict. It stays in the claim's history, with who cleared it.
      */
     delete: operations["clear_claim_verdict_api_claims__claim_id__verdict_delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/claims/{claim_id}/agree": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Agree With Claim
+     * @description Agree with a claim split from your own decision reason, as written: records
+     *     your verdict as the claim's triage read it (its validity, category, severity
+     *     and fix scope, the reason as the rationale), replacing any earlier one.
+     *     Refused for a claim from any other note, and for one not yet triaged.
+     */
+    post: operations["agree_with_claim_api_claims__claim_id__agree_post"];
+    delete?: never;
     options?: never;
     head?: never;
     patch?: never;
@@ -4710,26 +4673,6 @@ export interface paths {
      * @description Plan a bundle and propose it; see the module docstring.
      */
     post: operations["import_bundle_api_v1_interchange_bundles_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/interchange/dr-spec/drift": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Dr Spec Drift
-     * @description Report, or propose, the drift between the DR spec and its taxonomy; see the module.
-     */
-    post: operations["dr_spec_drift_api_v1_interchange_dr_spec_drift_post"];
     delete?: never;
     options?: never;
     head?: never;
@@ -5246,6 +5189,13 @@ export interface components {
        * Format: date-time
        */
       updated_at: string;
+      /** @description Of the claims its oppose and concern opinions became that a person has judged, the share that were real defects, over all its versions */
+      hit_rate: components["schemas"]["HitRateResponse"];
+      /**
+       * Version Hit Rates
+       * @description The same per persona version, oldest first; versions with no judged claim are left out
+       */
+      version_hit_rates: components["schemas"]["VersionHitRateResponse"][];
     };
     /**
      * AdvocateUpdateRequest
@@ -5563,6 +5513,11 @@ export interface components {
       advocate_ids?: string[] | null;
       /** Seqs */
       seqs?: number[] | null;
+      /**
+       * Claims
+       * @description End the run by taking the opinions into claims: split runs notes_to_claims on the proposal (each oppose and concern opinion becomes claims of an agent's note), triage also runs claim_triage on its untriaged claims. A step that fails is a warning and the opinions stand
+       */
+      claims?: ("split" | "triage") | null;
     };
     /**
      * AttributeDefinitionCreateRequest
@@ -5964,8 +5919,15 @@ export interface components {
        * @description The entities the plan deletes, described
        */
       deletes?: string[];
-      /** @description The proposal (not stored on a dry run); None when the workspace already matches the bundle, or on a dry run that would create the taxonomy */
+      /**
+       * Supersedes
+       * @description The earlier open proposals of this bundle source that the import rejects operations of (on a dry run: would), because the new plan repeats them; when the plan is empty, every undecided operation of the same source and dataset
+       */
+      supersedes?: components["schemas"]["BundleSuperseded"][];
+      /** @description The proposal (not stored on a dry run); None when the workspace already matches the bundle, on a dry run that would create the taxonomy, or when `summary=true` asked for it in brief (see `proposal_summary`) */
       proposal?: components["schemas"]["ChangeProposalResponse"] | null;
+      /** @description With `summary=true`, the proposal in brief; None otherwise or when there is no proposal */
+      proposal_summary?: components["schemas"]["BundleProposalSummary"] | null;
     };
     /**
      * BundleKindCounts
@@ -5992,6 +5954,74 @@ export interface components {
        * @description Entities that already match the bundle
        */
       unchanged: number;
+    };
+    /**
+     * BundleProposalSummary
+     * @description A proposal in brief: what a caller needs to find it and see what it changes.
+     */
+    BundleProposalSummary: {
+      /**
+       * Id
+       * @description The proposal's id (not stored on a dry run)
+       */
+      id: string;
+      /**
+       * Status
+       * @description The proposal's status
+       */
+      status: string;
+      /**
+       * Review Only
+       * @description A person decides every operation; the approval policy never applies
+       */
+      review_only: boolean;
+      /**
+       * Operations
+       * @description One line per operation: its type, the kind of entity and its identifier (else its target id), as `create class cat`
+       */
+      operations?: string[];
+    };
+    /**
+     * BundleSuperseded
+     * @description An earlier import's open proposal that this import supersedes, in whole or in part.
+     */
+    BundleSuperseded: {
+      /**
+       * Proposal Id
+       * @description The earlier proposal
+       */
+      proposal_id: string;
+      /**
+       * Title
+       * @description Its title
+       */
+      title: string;
+      /**
+       * Operations
+       * @description Its undecided operations the import rejects as superseded
+       */
+      operations: components["schemas"]["BundleSupersededOperation"][];
+      /**
+       * Closes All
+       * @description Nothing is left of it to decide: it ends withdrawn (linked to the new proposal), not done. False: the rest stays open for its reviewer
+       */
+      closes_all: boolean;
+    };
+    /**
+     * BundleSupersededOperation
+     * @description An undecided operation of an earlier proposal that the import rejects.
+     */
+    BundleSupersededOperation: {
+      /**
+       * Id
+       * @description The operation's id
+       */
+      id: string;
+      /**
+       * Summary
+       * @description The operation's type, kind and identifier, as in `proposal_summary`
+       */
+      summary: string;
     };
     /**
      * CancelBatchResponse
@@ -6077,9 +6107,20 @@ export interface components {
     /**
      * ChangeProposalAmendRequest
      * @description Change an open proposal in place, as its proposer (#1624): replace pending
-     *     or failed operations by seq, add operations, remove pending ones.
+     *     or failed operations by seq, add operations, remove pending ones, restate
+     *     its title and rationale (#2077).
      */
     ChangeProposalAmendRequest: {
+      /**
+       * Title
+       * @description Its new title; left out, the title is kept
+       */
+      title?: string | null;
+      /**
+       * Rationale
+       * @description Its new rationale as a whole (an empty string clears it); left out, it is kept. Restating title or rationale sends no operation back for review
+       */
+      rationale?: string | null;
       /**
        * Replace
        * @description Whole operations, each replacing the pending or failed operation with its seq; validated and scoped as on create. The replaced version is kept in the operation's amendments
@@ -6092,7 +6133,7 @@ export interface components {
       add?: components["schemas"]["ProposedOperationRequest"][];
       /**
        * Remove
-       * @description Seqs of pending or failed operations to withdraw (not a decision)
+       * @description Seqs of pending operations to withdraw (not a decision); replace a failed one instead
        */
       remove?: number[];
     };
@@ -6120,7 +6161,7 @@ export interface components {
       force_stale?: string[];
       /**
        * Edits
-       * @description Operation id -> the reviewer's corrections, for ops in operation_ids. A property update/delete's edit is the complete Context Studio fields to apply as a property-definition update instead of the proposed ones (an edited delete applies as an update); for a dr_spec proposal the identifier and DR external reference follow from the triple (canonical_predicate, domain_class_id, range_class_id). An individual create's edit sets only title (non-empty) and/or class_ids (a non-empty list of class ids of the proposal's taxonomy), overriding the proposed values; the individual is created with the merged fields, recorded as applied_fields. An individual create applied as an existing near match (chosen_alternatives {"kind": "existing"}) takes no edit
+       * @description Operation id -> the reviewer's corrections, for ops in operation_ids. A property update/delete's edit is the complete Context Studio fields to apply as a property-definition update instead of the proposed ones (an edited delete applies as an update). An individual create's edit sets only title (non-empty) and/or class_ids (a non-empty list of class ids of the proposal's taxonomy), overriding the proposed values; the individual is created with the merged fields, recorded as applied_fields. An individual create applied as an existing near match (chosen_alternatives {"kind": "existing"}) takes no edit
        */
       edits?: {
         [key: string]: {
@@ -6175,7 +6216,7 @@ export interface components {
       title: string;
       /**
        * Rationale
-       * @description Why these changes, as a whole
+       * @description Why these changes, as a whole, in markdown: the review page renders it
        */
       rationale?: string | null;
       /**
@@ -6194,7 +6235,7 @@ export interface components {
        * Operations
        * @description The operations
        */
-      operations: components["schemas"]["ProposedOperationRequest"][];
+      operations: components["schemas"]["NewProposedOperationRequest"][];
       /**
        * Dataset Id
        * @description The dataset its individual and relationship operations are in; may be omitted while the taxonomy has at most one dataset
@@ -6293,11 +6334,19 @@ export interface components {
        * @description Also the batch run id its applied changes are tagged with
        */
       id: string;
+      /**
+       * Review Url
+       * @description The proposal's review page; set on the answer to a create (not a dry run), and left out when server.ui_base_url is null
+       */
+      review_url?: string | null;
       /** Taxonomy Id */
       taxonomy_id: string;
       /** Title */
       title: string;
-      /** Rationale */
+      /**
+       * Rationale
+       * @description Why these changes, in markdown
+       */
       rationale?: string | null;
       source: components["schemas"]["ProposalSource"];
       /** Source Detail */
@@ -6346,7 +6395,7 @@ export interface components {
       dataset_id?: string | null;
       /**
        * Client Metadata
-       * @description What the proposing client keeps on the proposal for itself (e.g. a DR reflection plan's predicate_retirements: [{from, to, note}]); Context Studio acts on none of it
+       * @description What the proposing client keeps on the proposal for itself; Context Studio acts on none of it
        */
       client_metadata?: {
         [key: string]: unknown;
@@ -6356,7 +6405,7 @@ export interface components {
     };
     /**
      * ChangeProposalRevertConflictDetail
-     * @description Why a proposal can't be reverted; nothing was changed.
+     * @description Why what a proposal applied can't be undone; nothing was changed.
      */
     ChangeProposalRevertConflictDetail: {
       /** Message */
@@ -6366,54 +6415,10 @@ export interface components {
     };
     /**
      * ChangeProposalRevertConflictResponse
-     * @description 409 body of POST /api/proposals/{id}/revert.
+     * @description 409 body of withdrawing a proposal or reopening its operations.
      */
     ChangeProposalRevertConflictResponse: {
       detail: components["schemas"]["ChangeProposalRevertConflictDetail"];
-    };
-    /**
-     * ChangeProposalRevertResponse
-     * @description What reverting a proposal undid, and the proposal afterwards.
-     */
-    ChangeProposalRevertResponse: {
-      /** Events Reverted */
-      events_reverted: number;
-      /**
-       * Classes Deleted
-       * @default 0
-       */
-      classes_deleted: number;
-      /**
-       * Individuals Deleted
-       * @default 0
-       */
-      individuals_deleted: number;
-      /**
-       * Relationships Deleted
-       * @default 0
-       */
-      relationships_deleted: number;
-      /**
-       * Properties Deleted
-       * @default 0
-       */
-      properties_deleted: number;
-      /**
-       * Taxonomies Deleted
-       * @default 0
-       */
-      taxonomies_deleted: number;
-      /**
-       * Concept Schemes Deleted
-       * @default 0
-       */
-      concept_schemes_deleted: number;
-      /**
-       * Entities Restored
-       * @default 0
-       */
-      entities_restored: number;
-      proposal: components["schemas"]["ChangeProposalResponse"];
     };
     /**
      * ChangeProposalValidationDetail
@@ -6561,8 +6566,13 @@ export interface components {
        * @description The note it came from
        */
       note_ref: string;
-      /** @description maintainer or reviewer */
+      /** @description maintainer, reviewer or agent */
       note_source: components["schemas"]["NoteSource"];
+      /**
+       * Note Agent
+       * @description The agent that wrote the note (an advocate and its persona version, or a client such as Claude Code); required when note_source is agent, and only then
+       */
+      note_agent?: string | null;
       /**
        * Note Text
        * @description The note's full text
@@ -6584,6 +6594,23 @@ export interface components {
       unresolved_refs?: string[];
       /** Proposed Change */
       proposed_change?: string | null;
+      /**
+       * Superseded At
+       * @description When a re-split of the claim's note dropped it; null while current. A claim that carries it is stored as superseded, with its verdict and history
+       */
+      superseded_at?: string | null;
+      /**
+       * Superseded By
+       * @description The run of that re-split, if a run did it
+       */
+      superseded_by?: string | null;
+      /** @description Kept only on a claim stored new (its first verdict) */
+      verdict?: components["schemas"]["ClaimVerdictSchema"] | null;
+      /**
+       * Verdict History
+       * @description Every verdict given on the claim and every clearing of one, oldest first; kept only on a claim stored new
+       */
+      verdict_history?: components["schemas"]["ClaimVerdictEntrySchema"][];
     };
     /**
      * ClaimResponse
@@ -6605,8 +6632,13 @@ export interface components {
        * @description The note it came from
        */
       note_ref: string;
-      /** @description maintainer or reviewer */
+      /** @description maintainer, reviewer or agent */
       note_source: components["schemas"]["NoteSource"];
+      /**
+       * Note Agent
+       * @description The agent that wrote the note (an advocate and its persona version, or a client such as Claude Code); required when note_source is agent, and only then
+       */
+      note_agent?: string | null;
       /**
        * Note Text
        * @description The note's full text
@@ -6628,14 +6660,61 @@ export interface components {
       unresolved_refs?: string[];
       /** Proposed Change */
       proposed_change?: string | null;
+      /**
+       * Superseded At
+       * @description When a re-split of the claim's note dropped it; null while current
+       */
+      superseded_at?: string | null;
+      /**
+       * Superseded By
+       * @description The run of that re-split, if a run did it
+       */
+      superseded_by?: string | null;
+      verdict?: components["schemas"]["ClaimVerdictSchema"] | null;
+      /**
+       * Verdict History
+       * @description Every verdict given on the claim and every clearing of one, oldest first
+       */
+      verdict_history?: components["schemas"]["ClaimVerdictEntrySchema"][];
       /** Id */
       id: string;
       /** Taxonomy Id */
       taxonomy_id: string;
       /** Source Run Id */
       source_run_id?: string | null;
+      /** @description superseded once a re-split of its note no longer produced it, else resolved once an applied proposal operation names it, else not_a_defect or judged once a person judged it (not a real defect, or a real one), else triaged once a decision model answered about it, else open */
+      state: components["schemas"]["ClaimState"];
+      /**
+       * Resolved By Operation Id
+       * @description The applied operation that resolved it; null while none has
+       */
+      resolved_by_operation_id?: string | null;
+      /**
+       * Resolved By Proposal Id
+       * @description The proposal of that operation
+       */
+      resolved_by_proposal_id?: string | null;
+      /**
+       * Note Proposal Id
+       * @description The proposal the claim's note came from (an operation's note or a decision's reason); null for a client's note
+       */
+      note_proposal_id?: string | null;
+      /**
+       * Note Decided By
+       * @description Who made the decision whose reason the claim was split from ("user" when a person did, so they may agree with it); null for any other note
+       */
+      note_decided_by?: string | null;
+      /**
+       * Note Advocate Id
+       * @description The advocate whose opinion the claim's note is; null for any other note
+       */
+      note_advocate_id?: string | null;
+      /**
+       * Note Advocate Version
+       * @description The persona version of that advocate the opinion was given under
+       */
+      note_advocate_version?: number | null;
       triage?: components["schemas"]["ClaimTriageSchema"] | null;
-      verdict?: components["schemas"]["ClaimVerdictSchema"] | null;
       /**
        * Created At
        * Format: date-time
@@ -6647,6 +6726,38 @@ export interface components {
        */
       updated_at: string;
     };
+    /**
+     * ClaimState
+     * @description Where a claim stands, from the first matching line:
+     *
+     *     - `superseded`: a re-split of its note no longer produced it (stored)
+     *     - `resolved`: an applied proposal operation names it (a rejected, withdrawn
+     *       or reverted one leaves it standing)
+     *     - `not_a_defect`: a person judged it something other than a real defect
+     *     - `judged`: a person judged it a real defect
+     *     - `triaged`: a decision model answered about it
+     *     - `open`: none of the above
+     *
+     *     Only superseded is stored; the rest are derived when a claim is read.
+     * @enum {string}
+     */
+    ClaimState: "open" | "triaged" | "judged" | "resolved" | "not_a_defect" | "superseded";
+    /**
+     * ClaimStateFilter
+     * @description Which claims a list shows: the claims in one state, those still needing
+     *     attention (open, triaged and judged: the default of the Claims page and the
+     *     list routes), or all of them, superseded ones included.
+     * @enum {string}
+     */
+    ClaimStateFilter:
+      | "needs_attention"
+      | "all"
+      | "open"
+      | "triaged"
+      | "judged"
+      | "resolved"
+      | "not_a_defect"
+      | "superseded";
     /**
      * ClaimTriageSchema
      * @description A decision model's answers about a claim.
@@ -6693,6 +6804,35 @@ export interface components {
        * Format: date-time
        */
       triaged_at: string;
+    };
+    /**
+     * ClaimVerdictEntrySchema
+     * @description One line of a claim's verdict history: a verdict a person gave, or their clearing of one.
+     */
+    ClaimVerdictEntrySchema: {
+      /** @description What the person judged; null when they cleared the verdict */
+      validity?: components["schemas"]["Validity"] | null;
+      /**
+       * Adjudicated By
+       * @description Who gave or cleared the verdict
+       */
+      adjudicated_by: string;
+      /**
+       * Adjudicated At
+       * Format: date-time
+       */
+      adjudicated_at: string;
+      /**
+       * Rationale
+       * @default
+       */
+      rationale: string;
+      /** Category */
+      category?: string | null;
+      /** Severity */
+      severity?: number | null;
+      /** Fix Scope */
+      fix_scope?: number | null;
     };
     /**
      * ClaimVerdictRequest
@@ -7405,48 +7545,6 @@ export interface components {
       relationship_count: number;
     };
     /**
-     * DatasetImpactResponse
-     * @description What a schema operation will do to the data of a dataset that yields to the
-     *     schema. Information only: such data never blocks the operation.
-     */
-    DatasetImpactResponse: {
-      /** Dataset Id */
-      dataset_id: string;
-      /** Identifier */
-      identifier: string;
-      /** Title */
-      title: string;
-      /**
-       * Relationships Moved
-       * @description Moved to the delete's replacement type
-       * @default 0
-       */
-      relationships_moved: number;
-      /**
-       * Relationships Dropped
-       * @default 0
-       */
-      relationships_dropped: number;
-      /**
-       * Individuals Untyped
-       * @description Lose the deleted class, keep others
-       * @default 0
-       */
-      individuals_untyped: number;
-      /**
-       * Individuals Dropped
-       * @description The deleted class was their only one
-       * @default 0
-       */
-      individuals_dropped: number;
-      /**
-       * Values Dropped
-       * @description Values of the deleted attribute
-       * @default 0
-       */
-      values_dropped: number;
-    };
-    /**
      * DatasetResponse
      * @description A named body of data over one taxonomy's schema, with its size.
      */
@@ -7462,12 +7560,6 @@ export interface components {
       identifier: string;
       /** Title */
       title: string;
-      /**
-       * Yields To Schema
-       * @description Schema operations never block on its data, which follows them instead (set by the DR model loader; no UI toggle)
-       * @default false
-       */
-      yields_to_schema: boolean;
       /**
        * Individual Count
        * @description Individuals in the dataset
@@ -7687,128 +7779,11 @@ export interface components {
       when: string;
     };
     /**
-     * DrDecisionResponse
-     * @description One operation's decision, as DR's `proposal-import.ts --decisions` reads it.
-     *
-     *     `fields` is present only on an operation a reviewer edited before applying
-     *     it: the triple that was applied. `resolution` is present only on a
-     *     relationship-type delete applied with the relationships using it moved or
-     *     deleted.
+     * DuplicateMatch
+     * @description How an individual create was found to resemble one already in its dataset.
+     * @enum {string}
      */
-    DrDecisionResponse: {
-      /** Seq */
-      seq: number;
-      /** Op Id */
-      op_id: string;
-      status: components["schemas"]["OperationStatus"];
-      /** @description Only on an edited operation; absent (not null) otherwise */
-      fields?: components["schemas"]["DrTripleFields"] | null;
-      /** @description Only on a delete or retarget applied with a resolution: the strategy, the replacement type and the relationships moved or deleted; absent (not null) otherwise */
-      resolution?: components["schemas"]["InUseResolutionResponse"] | null;
-      /** Reason */
-      reason?: string | null;
-      /** Result Entity Id */
-      result_entity_id?: string | null;
-      /**
-       * Decided At
-       * @description When the operation was decided (ISO 8601); null if undecided
-       */
-      decided_at?: string | null;
-      /**
-       * Decided By
-       * @description Who decided: user, policy, an agent source, or unknown (decided before decisions were recorded); null if undecided
-       */
-      decided_by?: string | null;
-    };
-    /**
-     * DrSpecDriftRequest
-     * @description Where the DR spec is, and whether to store anything.
-     */
-    DrSpecDriftRequest: {
-      /**
-       * Spec Dir
-       * @description The DR checkout's spec/ directory on this machine (holds dist/manifest.json)
-       */
-      spec_dir: string;
-      /**
-       * Dry Run
-       * @description Report the drift only; store nothing
-       * @default true
-       */
-      dry_run: boolean;
-    };
-    /**
-     * DrTripleFields
-     * @description A DR relationship's triple in DR's vocabulary.
-     */
-    DrTripleFields: {
-      /** Predicate */
-      predicate: string;
-      /** Source Spec Node Id */
-      source_spec_node_id: string;
-      /** Destination Spec Node Id */
-      destination_spec_node_id: string;
-    };
-    /**
-     * DriftEntryResponse
-     * @description One entity that differs between the taxonomy and its source.
-     */
-    DriftEntryResponse: {
-      /**
-       * Kind
-       * @description taxonomy, scheme, class, property, attribute or predicate
-       */
-      kind: string;
-      /**
-       * Source Id
-       * @description Its id in the source (a DR id; an attribute's is '<node id>#<name>')
-       */
-      source_id: string;
-      /**
-       * Change
-       * @description create (only in the source), update, move (it changed layer in the source) or delete (only in the taxonomy)
-       */
-      change: string;
-      /**
-       * Entity Id
-       * @description The taxonomy's entity (None for a create)
-       */
-      entity_id?: string | null;
-      /**
-       * Fields
-       * @description Each differing field's value: {name: {taxonomy, source}}. A create lists what it would set (taxonomy null); a delete lists nothing.
-       */
-      fields?: {
-        [key: string]: {
-          [key: string]: unknown;
-        };
-      };
-    };
-    /**
-     * DriftResponse
-     * @description The drift between a mirrored taxonomy and its source, and its proposal.
-     */
-    DriftResponse: {
-      /**
-       * Taxonomy Id
-       * @description The mirrored taxonomy
-       */
-      taxonomy_id: string;
-      /** @description The source's revision as read */
-      source_revision?: components["schemas"]["SourceRevisionSchema"] | null;
-      /**
-       * Dry Run
-       * @description Nothing was stored
-       */
-      dry_run: boolean;
-      /**
-       * Entries
-       * @description What differs, by entity
-       */
-      entries: components["schemas"]["DriftEntryResponse"][];
-      /** @description The proposal that removes the drift; None when nothing differs. On a dry run it is not stored, so its id can't be fetched */
-      proposal?: components["schemas"]["ChangeProposalResponse"] | null;
-    };
+    DuplicateMatch: "title" | "key" | "similarity";
     /**
      * EdgeEndResponse
      * @description One end of a relationship, with the classes it is typed by.
@@ -8660,6 +8635,30 @@ export interface components {
       detail?: components["schemas"]["ValidationError"][];
     };
     /**
+     * HitRateResponse
+     * @description How an advocate's judged claims came out (see domain.advocacy.entities.HitRate).
+     */
+    HitRateResponse: {
+      /**
+       * Judged
+       * @description Judged claims behind the rate, by current verdict
+       */
+      judged: number;
+      /** Real Defect */
+      real_defect: number;
+      /** Works As Designed */
+      works_as_designed: number;
+      /** Judgment Call */
+      judgment_call: number;
+      /** Out Of Scope */
+      out_of_scope: number;
+      /**
+       * Rate
+       * @description real_defect / judged, 0 to 1; null until a claim is judged
+       */
+      rate?: number | null;
+    };
+    /**
      * ImplementationResponse
      * @description Response containing implementation metadata.
      */
@@ -8948,6 +8947,11 @@ export interface components {
       /** External References */
       external_references?: components["schemas"]["ExternalReferenceResponse"][];
       /**
+       * Alternative Labels
+       * @description Other names for the individual; the duplicate checks match them like the title
+       */
+      alternative_labels?: string[];
+      /**
        * Created At
        * @description Creation timestamp
        */
@@ -8986,6 +8990,11 @@ export interface components {
        * @description New description
        */
       description?: string | null;
+      /**
+       * Alternative Labels
+       * @description The complete new list of other names (replaces the current one)
+       */
+      alternative_labels?: string[] | null;
     };
     /**
      * InterchangeChangeEventResponse
@@ -10301,6 +10310,77 @@ export interface components {
       outgoing: string[];
     };
     /**
+     * NewProposedOperationRequest
+     * @description An operation of a new proposal: its seq may be left out.
+     */
+    NewProposedOperationRequest: {
+      /**
+       * Seq
+       * @description Position in the proposal; operations apply in this order. Left out, it is the operation's position in the list, counting from 1
+       */
+      seq?: number | null;
+      /** @description create, update, move, delete, or merge (individuals only: fold the individuals in fields.merged_ids into the target) */
+      op: components["schemas"]["OperationType"];
+      /** @description The kind of entity targeted */
+      kind: components["schemas"]["OperationKind"];
+      /**
+       * Target Id
+       * @description The existing entity (update, move, delete); for a merge, the individual that survives; omit for a create
+       */
+      target_id?: string | null;
+      /**
+       * Ref
+       * @description A name a create gives its new entity; later operations point at it as "$<ref>"
+       */
+      ref?: string | null;
+      /**
+       * Fields
+       * @description For a create, every field; for an update, only the changed ones; for a move, the new parent, scheme or taxonomy; for a merge, only merged_ids (a list of existing individual ids of the target's dataset). An update may give description, vision or standard_reference as anchored edits instead of a whole value: {"edits": [{"after": anchor, "insert": text} | {"replace": anchor, "with": text} | {"delete": anchor}, ...]}, applied in order; each anchor must appear exactly once in the current text. An operation read back has the text they made in fields and the edits in text_edits: to keep them as edits on amend, send them here again
+       */
+      fields?: {
+        [key: string]: unknown;
+      };
+      /**
+       * Rationale
+       * @description Why this change
+       */
+      rationale?: string | null;
+      /**
+       * Notes
+       * @description Free-text notes kept with the operation (e.g. a maintainer's notes); never applied to the entity. Blank notes are stored as null
+       */
+      notes?: string | null;
+      /**
+       * Evidence
+       * @description Supporting {"quote", "url", "entity_id"} items (text values), or passages in a source: {"source_id", "page", "start", "end", "quote"}, where start and end are character offsets into the source's text (integers from 0 to 2147483647, end exclusive and not before start) and page is such an integer or null. An applied individual, relationship or class operation records each source passage as the entity's provenance
+       */
+      evidence?: {
+        [key: string]: unknown;
+      }[];
+      /**
+       * Probability
+       * @description The proposer's confidence, 0 to 1
+       */
+      probability?: number | null;
+      /**
+       * Alternatives
+       * @description An individual create only: its near matches, individuals already in the dataset it may be. Applying it with chosen_alternatives {"kind": "existing", "entity_id"} creates nothing and points its "$ref" uses at that individual
+       */
+      alternatives?: components["schemas"]["AlternativeRequest"][];
+      /** @description A claimed scope; it can only make the computed scope stricter */
+      scope?: components["schemas"]["ChangeScope"] | null;
+      /**
+       * Replacement
+       * @description A property (relationship type) or class delete only: what replaces it, by id, identifier or "$<ref>" of an earlier create of the same kind. A relationship type's domain and range are compared with the deleted type's (see replacement_check); a class's replacement tells a mirroring client what to migrate its elements to
+       */
+      replacement?: string | null;
+      /**
+       * Resolves Claim Ids
+       * @description Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were. Each must be a claim of the proposal's taxonomy
+       */
+      resolves_claim_ids?: string[];
+    };
+    /**
      * NodeReference
      * @description Reference to an extracted node (individual/class/literal) in individual extraction.
      *
@@ -10346,10 +10426,12 @@ export interface components {
     };
     /**
      * NoteSource
-     * @description Whose note a claim came from.
+     * @description Whose note a claim came from: a maintainer's or a reviewer's (people), or an
+     *     agent's (an advocate's concern or a client's own observation), kept apart
+     *     from the people's in gold and measures.
      * @enum {string}
      */
-    NoteSource: "maintainer" | "reviewer";
+    NoteSource: "maintainer" | "reviewer" | "agent";
     /**
      * OperationCountResponse
      * @description How many of a proposal's operations share one op, kind, status and scope.
@@ -10425,7 +10507,7 @@ export interface components {
      * @description What an operation does to its target.
      * @enum {string}
      */
-    OperationType: "create" | "update" | "move" | "delete";
+    OperationType: "create" | "update" | "move" | "delete" | "merge";
     /**
      * OpinionResponse
      * @description One advocate's opinion, marked stale when what it was given on has changed.
@@ -11072,6 +11154,64 @@ export interface components {
       };
     };
     /**
+     * PossibleDuplicateResponse
+     * @description An individual already in the dataset that an individual create may duplicate.
+     */
+    PossibleDuplicateResponse: {
+      /**
+       * Individual Id
+       * @description The existing individual
+       */
+      individual_id: string;
+      /**
+       * Title
+       * @description Its title
+       */
+      title: string;
+      /**
+       * Class Ids
+       * @description Its classes
+       */
+      class_ids: string[];
+      /**
+       * Class Titles
+       * @description Their titles, in the same order
+       */
+      class_titles: string[];
+      /** @description Why it was flagged: title (the same title, ignoring case, in any class of the dataset), key (the same individual_key among the create's classes: 'Mastodon' and 'Mastodon Inc.') or similarity (a title embedding at least as close as the recognition threshold) */
+      matched_by: components["schemas"]["DuplicateMatch"];
+      /**
+       * Similarity
+       * @description The title similarity, 0 to 1, when matched_by is similarity
+       */
+      similarity?: number | null;
+      /**
+       * Same Class
+       * @description It is in one of the create's classes; with matched_by title, applying the create as proposed fails (duplicate title)
+       */
+      same_class: boolean;
+      /**
+       * Offered
+       * @description It was among the create's alternatives (near matches) when proposed; false when it is new since
+       */
+      offered: boolean;
+      /**
+       * Created At
+       * @description When it was created
+       */
+      created_at?: string | null;
+      /**
+       * Proposal Id
+       * @description The proposal whose apply created it, when the history says
+       */
+      proposal_id?: string | null;
+      /**
+       * Proposal Title
+       * @description That proposal's title
+       */
+      proposal_title?: string | null;
+    };
+    /**
      * PredicateReference
      * @description Reference to a property/predicate in individual extraction.
      *
@@ -11546,13 +11686,13 @@ export interface components {
        * @description Position in the proposal; operations apply in this order
        */
       seq: number;
-      /** @description create, update, move or delete */
+      /** @description create, update, move, delete, or merge (individuals only: fold the individuals in fields.merged_ids into the target) */
       op: components["schemas"]["OperationType"];
       /** @description The kind of entity targeted */
       kind: components["schemas"]["OperationKind"];
       /**
        * Target Id
-       * @description The existing entity (update, move, delete); omit for a create
+       * @description The existing entity (update, move, delete); for a merge, the individual that survives; omit for a create
        */
       target_id?: string | null;
       /**
@@ -11562,7 +11702,7 @@ export interface components {
       ref?: string | null;
       /**
        * Fields
-       * @description For a create, every field; for an update, only the changed ones; for a move, the new parent, scheme or taxonomy. An update may give description, vision or standard_reference as anchored edits instead of a whole value: {"edits": [{"after": anchor, "insert": text} | {"replace": anchor, "with": text} | {"delete": anchor}, ...]}, applied in order; each anchor must appear exactly once in the current text. An operation read back has the text they made in fields and the edits in text_edits: to keep them as edits on amend, send them here again
+       * @description For a create, every field; for an update, only the changed ones; for a move, the new parent, scheme or taxonomy; for a merge, only merged_ids (a list of existing individual ids of the target's dataset). An update may give description, vision or standard_reference as anchored edits instead of a whole value: {"edits": [{"after": anchor, "insert": text} | {"replace": anchor, "with": text} | {"delete": anchor}, ...]}, applied in order; each anchor must appear exactly once in the current text. An operation read back has the text they made in fields and the edits in text_edits: to keep them as edits on amend, send them here again
        */
       fields?: {
         [key: string]: unknown;
@@ -11601,6 +11741,11 @@ export interface components {
        * @description A property (relationship type) or class delete only: what replaces it, by id, identifier or "$<ref>" of an earlier create of the same kind. A relationship type's domain and range are compared with the deleted type's (see replacement_check); a class's replacement tells a mirroring client what to migrate its elements to
        */
       replacement?: string | null;
+      /**
+       * Resolves Claim Ids
+       * @description Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were. Each must be a claim of the proposal's taxonomy
+       */
+      resolves_claim_ids?: string[];
     };
     /**
      * ProposedOperationResponse
@@ -11649,6 +11794,18 @@ export interface components {
        * @description An individual create only: its near matches, individuals already in the dataset it may be. Choose one at apply with chosen_alternatives {"kind": "existing", "entity_id"}
        */
       alternatives?: components["schemas"]["AlternativeResponse"][];
+      /**
+       * Merged Titles
+       * @description A merge only: the title of each merged individual by id, from the individual or, once deleted, from its delete change event
+       */
+      merged_titles?: {
+        [key: string]: string;
+      };
+      /**
+       * Possible Duplicates
+       * @description An individual create that is pending or failed, or was applied by this call: the individuals already in the dataset, as it is now, that it may duplicate, strongest first, with how each matched and where it came from. Evidence only: applying the create still creates it, and nothing merges or rejects it. To use an existing one instead, apply with chosen_alternatives {"kind": "existing", "entity_id"} (an individual flagged since the proposal was made is accepted too). Empty when a read leaves it out (a list) and for a decided create
+       */
+      possible_duplicates?: components["schemas"]["PossibleDuplicateResponse"][];
       scope: components["schemas"]["ChangeScope"];
       status: components["schemas"]["OperationStatus"];
       /**
@@ -11684,11 +11841,6 @@ export interface components {
        * @default false
        */
       stale: boolean;
-      /**
-       * Dataset Impact
-       * @description A pending or failed schema operation (relationship-type delete or retarget, class or attribute delete): what it will do to the data of each dataset that yields to the schema. Information only; that data never blocks it
-       */
-      dataset_impact?: components["schemas"]["DatasetImpactResponse"][];
       /** @description A pending or failed relationship-type update that keeps its pair (a rename or reverse) while relationships use the type: those relationships and the types they all fit. Applying it as proposed needs nothing, but an edit that retargets the type needs a resolution of them. Null otherwise */
       type_usage?: components["schemas"]["DeleteBlockersResponse"] | null;
       /** @description A pending or failed relationship-type delete, or update that retargets the type, whose type relationships still use: applying it as proposed fails; it needs a resolution. Null otherwise. The proposed replacement, when it fits, is listed first */
@@ -11741,6 +11893,11 @@ export interface components {
       amendments?: {
         [key: string]: unknown;
       }[];
+      /**
+       * Resolves Claim Ids
+       * @description Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were
+       */
+      resolves_claim_ids?: string[];
       /**
        * Text Edits
        * @description An update only: the anchored edits it was proposed with, by field (description, vision or standard_reference). fields holds the text they make and base the text they were applied to; applying it applies them again to the text as it is then, and it is stale only when an anchor no longer matches. Empty otherwise
@@ -12376,47 +12533,6 @@ export interface components {
        * @description The entity the proposal created
        */
       referenced_id: string;
-    };
-    /**
-     * RevertPreviewItem
-     * @description A field edited after the proposal applied it, which an in-place revert would overwrite.
-     */
-    RevertPreviewItem: {
-      /** Entity Id */
-      entity_id: string;
-      /**
-       * Entity Type
-       * @description class, individual, relationship, ...
-       */
-      entity_type: string;
-      /**
-       * Label
-       * @description The entity's title or identifier, as it is now
-       */
-      label: string;
-      /** Field */
-      field: string;
-      /**
-       * Applied Value
-       * @description What the proposal's newest update set it to
-       */
-      applied_value?: unknown;
-      /**
-       * Current Value
-       * @description What it is now; the revert replaces it
-       */
-      current_value?: unknown;
-    };
-    /**
-     * RevertPreviewResponse
-     * @description The later edits an in-place revert of a proposal would overwrite.
-     */
-    RevertPreviewResponse: {
-      /**
-       * Overwritten
-       * @description One per entity and field the proposal updated that was edited since the apply; empty when none was. Entities it created are not checked
-       */
-      overwritten?: components["schemas"]["RevertPreviewItem"][];
     };
     /**
      * RevertRunResponse
@@ -13906,7 +14022,7 @@ export interface components {
       color?: string | null;
       /**
        * External References
-       * @description References to the source it was imported from (dr_spec: the DR spec, whose metadata holds the predicate catalog)
+       * @description References to the source it was imported from
        */
       external_references?: components["schemas"]["ExternalReferenceResponse"][];
       /**
@@ -14201,6 +14317,32 @@ export interface components {
      * @enum {string}
      */
     Verdict: "keep" | "a_class" | "b_class" | "not_element";
+    /**
+     * VersionHitRateResponse
+     * @description The hit rate of one persona version.
+     */
+    VersionHitRateResponse: {
+      /**
+       * Judged
+       * @description Judged claims behind the rate, by current verdict
+       */
+      judged: number;
+      /** Real Defect */
+      real_defect: number;
+      /** Works As Designed */
+      works_as_designed: number;
+      /** Judgment Call */
+      judgment_call: number;
+      /** Out Of Scope */
+      out_of_scope: number;
+      /**
+       * Rate
+       * @description real_defect / judged, 0 to 1; null until a claim is judged
+       */
+      rate?: number | null;
+      /** Version */
+      version: number;
+    };
     /**
      * VersioningChangeEventResponse
      * @description Response representing a versioning change event
@@ -18735,7 +18877,7 @@ export interface operations {
       query?: {
         /** @description Only proposals about this taxonomy */
         taxonomy_id?: string | null;
-        /** @description open, done or reverted */
+        /** @description open, done, withdrawn, reversed or reverted (in place, before #2078) */
         status?: components["schemas"]["ProposalStatus"] | null;
         /** @description Who or what proposed them */
         source?: components["schemas"]["ProposalSource"] | null;
@@ -18851,51 +18993,6 @@ export interface operations {
       };
       /** @description Change proposal not found */
       404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  get_proposal_decisions_api_proposals__proposal_id__decisions_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        proposal_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description The decisions, one per operation in seq order */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DrDecisionResponse"][];
-        };
-      };
-      /** @description Change proposal not found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description The proposal was reverted, so none of its decisions stand, or an edited operation's applied fields carry no DR relationship id */
-      409: {
         headers: {
           [name: string]: unknown;
         };
@@ -19094,7 +19191,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description The amendment is invalid (an unknown or decided seq, an invalid operation); detail.errors lists every problem by seq, and nothing changed */
+      /** @description The amendment is invalid (an unknown or decided seq, an invalid operation, a blank title); detail.errors lists every problem by seq, and nothing changed */
       422: {
         headers: {
           [name: string]: unknown;
@@ -19134,7 +19231,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description The proposal is not open, or what it applied can't be rolled back (detail.blocking, as for revert) */
+      /** @description The proposal is not open, or what it applied can't be rolled back (detail.message, and in detail.blocking the entities that depend on it) */
       409: {
         headers: {
           [name: string]: unknown;
@@ -19433,53 +19530,6 @@ export interface operations {
       };
     };
   };
-  revert_proposal_api_proposals__proposal_id__revert_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        proposal_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ChangeProposalRevertResponse"];
-        };
-      };
-      /** @description Change proposal not found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Refused, nothing changed: entities outside the proposal depend on ones it created (detail.blocking lists them), or an event can't be undone (blocking is empty) */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ChangeProposalRevertConflictResponse"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
   propose_reversal_api_proposals__proposal_id__reversal_post: {
     parameters: {
       query?: never;
@@ -19507,46 +19557,8 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description It has not landed (revert it in place instead), is already reversed, has an open reversal, has changes a proposal can't undo, or has nothing left to undo */
+      /** @description It is still open (decide its pending operations first), is already reversed, reverted or withdrawn, is itself a reversal, has an open reversal, has changes a proposal can't undo, or has nothing left to undo */
       409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  preview_revert_api_proposals__proposal_id__revert_preview_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        proposal_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RevertPreviewResponse"];
-        };
-      };
-      /** @description Change proposal not found */
-      404: {
         headers: {
           [name: string]: unknown;
         };
@@ -20031,6 +20043,12 @@ export interface operations {
         has_verdict?: boolean | null;
         /** @description Only claims triaged as this */
         validity?: components["schemas"]["Validity"] | null;
+        /** @description Only claims split from a note of this proposal: its operations' notes, its decisions' reasons and its advocates' opinions */
+        proposal_id?: string | null;
+        /** @description Only claims from notes of this source (maintainer, reviewer, agent) */
+        note_source?: components["schemas"]["NoteSource"] | null;
+        /** @description Which claims: those in one state (open, triaged, judged, resolved, not_a_defect, superseded), needs_attention (open, triaged and judged) or all (superseded ones included) */
+        state?: components["schemas"]["ClaimStateFilter"];
       };
       header?: never;
       path: {
@@ -20120,6 +20138,12 @@ export interface operations {
         has_verdict?: boolean | null;
         /** @description Only claims triaged as this */
         validity?: components["schemas"]["Validity"] | null;
+        /** @description Only claims split from a note of this proposal: its operations' notes, its decisions' reasons and its advocates' opinions */
+        proposal_id?: string | null;
+        /** @description Only claims from notes of this source (maintainer, reviewer, agent) */
+        note_source?: components["schemas"]["NoteSource"] | null;
+        /** @description Which claims: those in one state (open, triaged, judged, resolved, not_a_defect, superseded), needs_attention (open, triaged and judged) or all (superseded ones included) */
+        state?: components["schemas"]["ClaimStateFilter"];
       };
       header?: never;
       path: {
@@ -20129,7 +20153,7 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
-      /** @description Every matching claim, one ClaimResponse JSON object per line */
+      /** @description Every matching claim (all states unless state is given), one ClaimResponse JSON object per line */
       200: {
         headers: {
           [name: string]: unknown;
@@ -20309,6 +20333,42 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["HTTPValidationError"];
         };
+      };
+    };
+  };
+  agree_with_claim_api_claims__claim_id__agree_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        claim_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ClaimResponse"];
+        };
+      };
+      /** @description Taxonomy or claim not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The claim is not from your own decision reason, or is not triaged */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
@@ -20669,6 +20729,10 @@ export interface operations {
         apply?: boolean;
         /** @description Plan and validate only; store nothing */
         dry_run?: boolean;
+        /** @description Keep the approval policy off the proposal: a person decides every operation. Not with `apply=true` (422) */
+        review_only?: boolean;
+        /** @description Answer with the counts, operation count, deletes and `proposal_summary` (the proposal's id, status, review_only and one line per operation) in place of the full proposal */
+        summary?: boolean;
         /** @description The file the bundle came from, for the rationale */
         file_name?: string | null;
         /** @description The dataset (identifier or id) to import the data into; defaults to the one the bundle's `dataset` names, else the taxonomy's only dataset */
@@ -20703,37 +20767,6 @@ export interface operations {
         content?: never;
       };
       /** @description The bundle is malformed, conflicts with the workspace, or its plan does not validate; nothing is stored */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  dr_spec_drift_api_v1_interchange_dr_spec_drift_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DrSpecDriftRequest"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DriftResponse"];
-        };
-      };
-      /** @description The directory isn't a DR spec, the DR spec hasn't been imported yet, or the planned proposal doesn't validate; nothing is stored */
       422: {
         headers: {
           [name: string]: unknown;

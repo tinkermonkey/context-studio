@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 import { test, expect } from "../../fixtures/app-test";
-import { apiRequest } from "../../fixtures/api-client";
+import { apiRequest, undoProposal } from "../../fixtures/api-client";
 import {
   clearTestData,
   createClass,
@@ -97,7 +97,7 @@ test.describe("An apply failure points to the fix", () => {
   async function revertIfApplied(page: Page, id: string) {
     const proposal = await readProposal(page, id);
     if (proposal.operations.some((o) => o.status === "applied")) {
-      await apiRequest(page, `/api/proposals/${id}/revert`, { method: "POST" });
+      await undoProposal(page, id);
     }
   }
 
@@ -115,7 +115,7 @@ test.describe("An apply failure points to the fix", () => {
     if (seedProposalId) {
       const id = seedProposalId;
       seedProposalId = null;
-      await apiRequest(page, `/api/proposals/${id}/revert`, { method: "POST" });
+      await undoProposal(page, id);
     }
     await clearTestData(page);
   });
@@ -437,7 +437,7 @@ test.describe("An apply failure points to the fix", () => {
 
       await expect(failure).toHaveAttribute("data-state", "clear");
       await expect(failure.getByTestId("mapping-apply-failure-text")).toContainText(
-        "Nothing names it any more.",
+        "Nothing names it any more",
       );
       await expect(failure.getByTestId("review-blocked-fixes")).toHaveCount(0);
       await expect(failure.getByTestId("mapping-apply-failure-retry")).toHaveText("Retry");

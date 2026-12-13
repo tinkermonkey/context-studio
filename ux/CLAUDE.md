@@ -49,6 +49,7 @@ Claude Code loads this file when you work in `ux/`. The repo-wide rules are in t
 
 - Write clean, readable, and maintainable code
 - When API signatures change, run `npm run generate-types` to regenerate API types, then update hooks and services
+- `src/routeTree.gen.ts` is generated: never edit it by hand. The Vite plugin rewrites it on `npm run dev` and `npm run build`; after adding, renaming or removing a file in `src/routes/`, run `npm run generate-routes` to rewrite it without a build. `@tanstack/router-cli` is pinned to the release that uses the same `@tanstack/router-generator` as `@tanstack/router-plugin`, so both write the same file; move them together
 - **UX design reference**: `ux/design/Context Studio.html` is the authoritative prototype — open in a browser and compare before implementing any page. The source is in `ux/design/cs/pages.jsx` (pages) and `ux/design/cs/app.jsx` (shell). Every JSX tag maps 1:1 to a `@tinkermonkey/heimdall-ui` import. Run `/context-studio-ux` for the full guide.
 
 ## CSS Architecture
@@ -120,7 +121,7 @@ The skill files are copied from the installed package (`ux/node_modules/@tinkerm
 4. **Error Handling**: Implement error catching within user workflows utilizing tools like useButterToast to communicate errors
 5. **Asynchronous**: Where possible, user interactions should be asynchronous to maintain performance and statelessness
 6. **CSS over inline styles**: Style with classes from `src/design-system/`. Before adding `style={{}}`, check for an existing utility class. If a pattern recurs more than once, add a class. Inline styles are only acceptable for values computed at runtime.
-7. **New component checklist**: Every new interactive component must have: CSS class-based styling, `data-testid` on the root element, and ARIA roles (`role`, `aria-selected`, `aria-controls`, etc.) on any interactive element.
+7. **New component checklist**: Every new interactive component must have: CSS class-based styling, `data-testid` on the root element, and ARIA roles (`role`, `aria-selected`, `aria-controls`, etc.) on any interactive element. A new `data-testid` fails the commit hook (`validate-selectors`) until it is registered: run `npm run validate-selectors -- --write` in `ux/`, replace the TODO descriptions it adds to `selector-registry.yaml`, and stage that file.
 
 ## Layout Patterns
 

@@ -1,9 +1,0 @@
-{
-  "2ce1cdb010d617c995c94769e2371a4f74c12c4ca01ab43a123d9251bc6b5908": {
-    "content": "```json\n{\n  \"address_sub_schema\": \"Address Sub-Schema\",\n  \"api\": \"api\",\n  \"api_contract\": \"api_contract\",\n  \"broad_goal\": \"broad_goal\",\n  \"customer\": \"customer\",\n  \"definition\": \"definition\",\n  \"field\": \"field\",\n  \"job_api_schema\": \"Job API Schema\",\n  \"job_core_object_schema\": \"Job Core Object Schema\",\n  \"job_payload_schema\": \"Job Payload Schema\",\n  \"openapi\": \"OpenAPI\",\n  \"property\": \"property\",\n  \"required_optional_field\": \"required_optional_field\",\n  \"single_schema_change\": \"Single Schema Change\",\n  \"specific_requirement\": \"specific_requirement\",\n  \"status\": \"status\",\n  \"what\": \"what\"\n}\n```",
-    "tokens_in": 1051,
-    "tokens_out": 1127,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  }
-}

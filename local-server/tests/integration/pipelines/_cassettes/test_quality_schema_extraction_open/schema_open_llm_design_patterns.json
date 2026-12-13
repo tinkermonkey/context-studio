@@ -1,9 +1,0 @@
-{
-  "e2ce49b639c4d7f9302b4dc24d47130f084551fb59b84b1b150e34b4b444752f": {
-    "content": "{\"Design patterns\": {\"label\": \"DesignPattern\", \"definition\": \"A reusable solution to a commonly occurring problem in software design. It describes a general arrangement of classes and objects that can be adapted to specific contexts.\"}, \"Creational patterns\": {\"label\": \"CreationalPattern\", \"definition\": \"A category of design patterns that address how objects are created, abstracting or controlling the instantiation process.\"}, \"Structural patterns\": {\"label\": \"StructuralPattern\", \"definition\": \"A category of design patterns that address how classes and objects are composed to form larger structures.\"}, \"Behavioral patterns\": {\"label\": \"BehavioralPattern\", \"definition\": \"A category of design patterns that focus on communication and the assignment of responsibilities between objects.\"}, \"The Factory pattern\": {\"label\": \"FactoryPattern\", \"definition\": \"A creational design pattern that abstracts object creation, delegating the choice of concrete class to a factory rather than the client.\"}, \"The Observer pattern\": {\"label\": \"ObserverPattern\", \"definition\": \"A behavioral design pattern in which objects are notified of state changes in other objects they depend on, enabling loose coupling between them.\"}, \"The Strategy pattern\": {\"label\": \"StrategyPattern\", \"definition\": \"A behavioral design pattern that encapsulates interchangeable algorithms or behaviors so they can be selected and varied at runtime.\"}, \"The Singleton pattern\": {\"label\": \"SingletonPattern\", \"definition\": \"A creational design pattern that restricts instantiation of a class to a single instance and provides a global point of access to it.\"}}",
-    "tokens_in": 400,
-    "tokens_out": 519,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  }
-}

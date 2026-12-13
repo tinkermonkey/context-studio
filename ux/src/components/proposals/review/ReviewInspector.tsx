@@ -6,7 +6,6 @@ import type { Opinion } from "@/api/services/advocates";
 import { OpinionList } from "./AdvocateOpinions";
 import { latestPerAdvocate } from "./opinionModel";
 import {
-  datasetImpactText,
   decidedRecord,
   decisionState,
   mappingFailureOf,
@@ -27,6 +26,7 @@ import {
   type TripleSource,
 } from "../proposalModel";
 import type { OptionDefinition, Picks, ReflectionOption } from "../tieredModel";
+import { AcceptWithTitle } from "./AcceptWithTitle";
 import { BlockedChangeFixes } from "./BlockedChangeFixes";
 import { MappingApplyFailure } from "./MappingApplyFailure";
 import { ReplacementBlock } from "./ReplacementBlock";
@@ -35,6 +35,7 @@ import { EvidencePack, TypeQuestions } from "./TypeQuestions";
 import type { OperationContext } from "../useOperationContext";
 import { CaptionedEvidence, ChangeBlock, ClassRefs, WhyBlock, newInProposal } from "./ReviewChange";
 import { NearMatchChoice } from "../SourcePassage";
+import { PossibleDuplicates } from "./PossibleDuplicates";
 import {
   CREATE_NEW,
   isNearMatch,
@@ -70,6 +71,7 @@ import type { GoldDraft, Tier } from "./goldModel";
 import {
   END_REJECTED_REASON,
   carriedBySplit,
+  classChanged,
   isSplit,
   partsOf,
   reasonsFor,
@@ -84,6 +86,7 @@ import {
   relationshipsOf,
   seqList,
   shownClassId,
+  titleChanged,
   shownFields,
   verdictLabel,
   verdictOf,
@@ -135,7 +138,7 @@ export interface ReviewInspectorProps {
   reverted?: boolean;
   /** Open one of the operation's long text changes in the wide diff (#1661). */
   onWide?: (field: string) => void;
-  /** A DR relationship type's operation (#1662): its decision, triple editor and questions. */
+  /** A relationship type's operation (#1662): its decision, triple editor and questions. */
   type?: TypeInspector;
   operations: ProposedOperation[];
   names: ReviewNames;
@@ -169,7 +172,13 @@ export interface ReviewInspectorProps {
    * "Not an element" button does. The value the inspector mounts with opens nothing.
    */
   rejectPrompt?: number;
+  /** Bumped by the page on key T: each new value opens the corrected-title form. */
+  titlePrompt?: number;
+  /** Accept it with a corrected title and, when picked, another class (#2069). */
+  onAcceptWithTitle?: (title: string, classId?: string) => void;
   onCorrect: () => void;
+  /** Accept an individual create as an existing individual it may duplicate (#2067). */
+  onUseExisting?: (individualId: string) => void;
   onPickClass: (classId: string) => void;
   /** Accept a relationship with another predicate, source or target. */
   onAcceptEdited: (edit: Record<string, string>) => void;
@@ -195,7 +204,7 @@ export interface ReviewInspectorProps {
   opinions?: Opinion[];
 }
 
-/** What a DR relationship type's operation adds to the inspector (#1662). */
+/** What a relationship type's operation adds to the inspector (#1662). */
 export interface TypeInspector {
   /** DECIDE: Accept (plan, picks, anyway, again), the triple editor, the in-use resolution. */
   decision: Omit<TypeDecisionProps, "operation" | "onReject">;
@@ -314,6 +323,7 @@ function Decided({
   const element = isElement(operation);
   const reason = reasonLabel(operation.reason_code);
   const shown = shownClassId(operation);
+  const retitled = element && titleChanged(operation);
   let body;
   if (verdict === "withdrawn") {
     body = operation.split_from ? (
@@ -402,8 +412,19 @@ function Decided({
     body = (
       <span className="review-chips">
         {verdict === "added" ? "Added by you as" : "Accepted as"}
+        {retitled && (
+          <>
+            <strong data-testid="review-decided-title">
+              {String(shownFields(operation).title)}
+            </strong>
+            <span className="review-muted">proposed</span>
+            <em className="review-muted" data-testid="review-decided-proposed-title">
+              {String(operation.fields?.title)}
+            </em>
+          </>
+        )}
         <ClassPill classId={shown} data-testid="review-decided-class" />
-        {verdict === "changed" && (
+        {verdict === "changed" && classChanged(operation) && (
           <>
             <span className="review-muted">proposed</span>
             <ClassPill classId={proposedClassId(operation)} />
@@ -521,7 +542,10 @@ export function ReviewInspector({
   deciding,
   busy,
   rejectPrompt = 0,
+  titlePrompt = 0,
+  onAcceptWithTitle,
   onCorrect,
+  onUseExisting,
   onPickClass,
   onAcceptEdited,
   onReject,
@@ -559,7 +583,7 @@ export function ReviewInspector({
   // any other operation reads as its change.
   const relationship = !element && isRelationship(operation) && operation.op === "create";
   const change = !element && !relationship;
-  // A DR relationship type reads as its triple, with its own decision and questions.
+  // A relationship type reads as its triple, with its own decision and questions.
   const relationshipType = operation.kind === "property";
   const triple = relationshipType
     ? (() => {
@@ -736,16 +760,6 @@ export function ReviewInspector({
           />
         </>
       )}
-      {!!operation.dataset_impact?.length && (
-        <FormCallout variant="info" icon="info" data-testid="review-dataset-impact">
-          Data that yields to the schema follows this change, without blocking it.
-          <ul className="review-impact" aria-label="Data that follows the change">
-            {operation.dataset_impact.map((impact) => (
-              <li key={impact.dataset_id}>{datasetImpactText(impact)}</li>
-            ))}
-          </ul>
-        </FormCallout>
-      )}
       {ends.rejected.length > 0 ? (
         <FormCallout variant="warn" icon="alert" data-testid="review-ends-callout">
           {seqList(ends.rejected)} {ends.rejected.length === 1 ? "was" : "were"} rejected, so this
@@ -758,6 +772,9 @@ export function ReviewInspector({
             {ends.undecided.length === 1 ? "its choice" : "their choices"}.
           </FormCallout>
         )
+      )}
+      {element && canDecide && onUseExisting && (
+        <PossibleDuplicates operation={operation} onUse={onUseExisting} busy={busy} />
       )}
       {nearMatch && (
         <NearMatchChoice
@@ -820,7 +837,7 @@ export function ReviewInspector({
         {keyed && (
           <span className="review-keys">
             {element
-              ? "A · 1-3 · X · J / K next"
+              ? "A · T · 1-3 · X · J / K next"
               : endRejected
                 ? "X · J / K next"
                 : "A · X · J / K next"}
@@ -939,6 +956,25 @@ export function ReviewInspector({
         disabled={busy || usingExisting}
         loading={classesLoading}
         onPick={onPickClass}
+      />
+    </Block>
+  );
+
+  const anotherTitle = canDecide && element && onAcceptWithTitle && (
+    <Block label="Or another title" data-testid="review-another-title">
+      <Eyebrow>OR ANOTHER TITLE</Eyebrow>
+      {usingExisting && (
+        <span className="review-muted" data-testid="review-title-locked">
+          The existing individual keeps its title. Choose Create new to give this one another title.
+        </span>
+      )}
+      <AcceptWithTitle
+        title={shownFields(operation).title as string}
+        classes={pickable}
+        classLabel={names.classLabel}
+        busy={busy || usingExisting}
+        onAccept={onAcceptWithTitle}
+        openSignal={titlePrompt}
       />
     </Block>
   );
@@ -1350,6 +1386,7 @@ export function ReviewInspector({
             </Block>
           )}
           {betterClass}
+          {anotherTitle}
           {canDecide && awaiting && element && extraction && onSplit && (
             <Block label="Or split it" data-testid="review-split">
               <Eyebrow>OR SPLIT IT</Eyebrow>

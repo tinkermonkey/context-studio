@@ -6,8 +6,7 @@ import { ReviewTripleEditor } from "./ReviewTripleEditor";
 import { InUseResolver } from "../InUseResolver";
 import {
   blockersOf,
-  datasetImpactText,
-  isDrEditable,
+  isTripleEditable,
   staleCauseText,
   type StaleCause,
 } from "../decisionModel";
@@ -47,7 +46,7 @@ export interface TypeDecisionProps {
 }
 
 /**
- * DECIDE in the review inspector for a DR relationship type (#1662): Accept
+ * DECIDE in the review inspector for a relationship type (#1662): Accept
  * (Apply anyway when stale, Apply again when failed, Accept plan or Accept with
  * my picks for a reflection), "Edit, then accept" or "Replace instead" (the
  * triple editor, as Or correct it), and Reject, which opens the inspector's
@@ -79,7 +78,7 @@ export function TypeDecision({
   onReject,
 }: TypeDecisionProps) {
   const [editing, setEditing] = useState(false);
-  const editable = !!taxonomy && isDrEditable(operation, taxonomy.identifier);
+  const editable = !!taxonomy && isTripleEditable(operation);
   const failed = operation.status === "failed";
   const blockers = blockersOf(operation);
   // While the reviewer's answers differ from the plan's, every action applies them: the
@@ -170,21 +169,6 @@ export function TypeDecision({
             </FormCallout>
           )}
 
-        {!!operation.dataset_impact?.length && (
-          <FormCallout variant="info" icon="info" data-testid="operation-dataset-impact">
-            Data that yields to the schema follows this change, without blocking it.
-            <ul className="op-decision__impact" aria-label="Data that follows the change">
-              {operation.dataset_impact.map((impact) => (
-                <li
-                  key={impact.dataset_id}
-                  data-testid={`operation-dataset-impact-${impact.identifier}`}
-                >
-                  {datasetImpactText(impact)}
-                </li>
-              ))}
-            </ul>
-          </FormCallout>
-        )}
         {withPicks && picks && (
           <FormCallout variant="info" icon="info" data-testid="operation-picks-callout">
             Your picks make {picks.triple} instead of the plan&apos;s {picks.planTriple}. It applies

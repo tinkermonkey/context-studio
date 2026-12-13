@@ -28,6 +28,7 @@ from adapters.sources.file_store import LocalSourceFileStore
 from adapters.sources.readers import source_readers
 from adapters.web.schemas.proposals import _operation
 from adapters.web.sources_routes import router
+from domain.extraction.attribute_values import AttributeValuesResult
 from domain.extraction.entities import FoundIndividual, Mention
 from domain.extraction.sources import SourceService
 from domain.litmus.advice import LitmusAdvisor, advice_from_evidence
@@ -80,6 +81,10 @@ class SingleCallExtraction:
                 )
             )
         return self._result(individuals=individuals)
+
+    def fill_attributes(self, targets, ontology_id, model, temperature, **_):
+        """No class of the fake ontology has attributes."""
+        return AttributeValuesResult()
 
     def relate(self, text, typing_triples, ontology_id, model, temperature, **_):
         return self._result(triples=[])

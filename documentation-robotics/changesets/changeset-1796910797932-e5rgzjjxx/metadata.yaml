@@ -1,0 +1,10 @@
+id: changeset-1796910797932-e5rgzjjxx
+name: bundle-milestone-completed
+description: Mark product.milestone.bundle-import-and-export-are-safe-for-agents completed in the DR model, mirroring the House milestone reached 2026-12-10 (GitHub milestone 29).
+created: 2026-12-10T13:53:17.974Z
+modified: 2026-12-10T13:53:31.581Z
+status: committed
+baseSnapshot: v2:sha256:f1b6ebc37c8fc458854021a37058e761386c31b5942c4d7c0acfd28efc037816
+origin:
+  kind: plan
+purpose: plan

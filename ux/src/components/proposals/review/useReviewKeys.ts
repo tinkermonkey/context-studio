@@ -58,13 +58,15 @@ interface ReviewKeysOptions {
   paused?: boolean;
   /** The reason step, as Not an element or Reject opens it. */
   onReasons: () => void;
+  /** The corrected-title form, as key T opens it on an element. */
+  onTitle: () => void;
   /** Whether A accepts this one as it stands; default: anything awaiting. */
   acceptsByKey?: (operation: ProposedOperation) => boolean;
 }
 
 /**
  * The review keys, on the window: J / K next and previous, A accept (correct),
- * X the reasons, 1-3 a suggested class for an element. On a relationship whose
+ * T accept with another title, X the reasons, 1-3 a suggested class for an element. On a relationship whose
  * end was rejected, X rejects it too and A says why it can't be accepted.
  * Holding a key down decides once.
  */
@@ -81,6 +83,7 @@ export function useReviewKeys(options: ReviewKeysOptions) {
       model,
       paused,
       onReasons,
+      onTitle,
       acceptsByKey,
     } = options;
     if (paused || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
@@ -115,6 +118,9 @@ export function useReviewKeys(options: ReviewKeysOptions) {
     } else if (key === "x") {
       event.preventDefault();
       onReasons();
+    } else if (key === "t" && isElement(selected) && !model.existingOf(selected)) {
+      event.preventDefault();
+      onTitle();
     } else if (
       ["1", "2", "3"].includes(key) &&
       isElement(selected) &&

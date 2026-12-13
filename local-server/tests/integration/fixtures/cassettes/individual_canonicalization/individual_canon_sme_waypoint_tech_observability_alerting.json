@@ -1,9 +1,0 @@
-{
-  "2b7eba9ea802a23bdefd464d3a5451d055595da1d9373fde9af48e3ee22621af": {
-    "content": "```json\n{\n  \"alert\": \"alert\",\n  \"database_health\": \"database_health\",\n  \"database_health_dashboard\": \"Database Health Dashboard\",\n  \"dedicated_alerting\": \"dedicated_alerting\",\n  \"field_ops_compute_cluster\": \"Field Ops Compute Cluster\",\n  \"gauge\": \"gauge\",\n  \"job_event_store\": \"Job Event Store\",\n  \"job_event_store_resource\": \"Job Event Store Resource\",\n  \"request_failures\": \"Request Failures\",\n  \"resource\": \"resource\",\n  \"resource_record\": \"resource_record\",\n  \"scope\": \"scope\",\n  \"specific_requirement\": \"Connection Pool Saturation Must Be Visible Before It Causes Request Failures\"\n}\n```",
-    "tokens_in": 960,
-    "tokens_out": 1417,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  }
-}

@@ -94,8 +94,9 @@ import { Sidebar } from '@tinkermonkey/heimdall-ui'
 | ---- | ---- | ------- | ----------- |
 | `sections` | `SidebarSection[]` | required | Titled groups of items |
 | `activeItemId` | `string` | — | Id of the highlighted item or child |
-| `collapsed` | `boolean` | `false` | Icon-only 64px mode; controlled by the parent |
-| `onCollapse` | `(collapsed: boolean) => void` | — | Toggle clicked; receives the next value |
+| `collapsed` | `boolean` | — | Controlled collapsed state (icon-only 64px mode). When omitted, the sidebar keeps its own state |
+| `defaultCollapsed` | `boolean` | `false` | Initial collapsed state when `collapsed` is not provided (uncontrolled) |
+| `onCollapse` | `(collapsed: boolean) => void` | — | Toggle clicked; receives the next value, controlled or not |
 | `onSelectItem` | `(itemId: string, event: React.MouseEvent) => void` | — | Leaf item or child clicked. For a link, plain clicks only (not cmd/ctrl/shift/alt or middle clicks, or ones already `preventDefault`ed), before the browser follows it |
 | `defaultExpandedIds` | `string[]` | — | Parents expanded on first render (uncontrolled) |
 | `expandedIds` | `string[]` | — | Controlled set of expanded parents |
@@ -111,7 +112,7 @@ import { Sidebar } from '@tinkermonkey/heimdall-ui'
 
 | Field | Type | Description |
 | ----- | ---- | ----------- |
-| `title` | `string` | Mono uppercase eyebrow; also the React key, so keep unique |
+| `title` | `string` | Mono uppercase eyebrow, also the React key when set, so keep unique. Optional: leave it out for a section with no heading |
 | `items` | `SidebarItem[]` | Items in the section |
 
 #### SidebarItem
@@ -120,10 +121,15 @@ import { Sidebar } from '@tinkermonkey/heimdall-ui'
 | ----- | ---- | ----------- |
 | `id` | `string` | Passed to `onSelectItem`; matched against `activeItemId` |
 | `label` | `string` | Display text; becomes the `title` tooltip when collapsed |
-| `icon` | `IconName` | 18px icon; the only thing visible when collapsed |
+| `icon` | `IconName` | 18px icon on top-level items; the only thing visible when collapsed |
 | `count` | `number` | Mono count, right-aligned |
-| `href` | `string` | Renders the item as `<a href>` (same classes, `aria-current="page"` when active); ignored on a parent with `children` |
-| `children` | `Array<{ id: string; label: string; count?: number; href?: string }>` | One level of sub-items; makes the item an expandable parent. A child with `href` renders as a link |
+| `href` | `string` | Renders the item as `<a href>` (same classes, `aria-current="page"` when active). On a parent with `children`, the label is the link and the chevron is a separate expand/collapse button |
+| `children` | `SidebarItem[]` | Sub-items, nested to any depth, each level indented one step further; makes the item an expandable parent. Without `href` or `selectable` the whole parent is the toggle. Collapsed, only the top level shows |
+| `selectable` | `boolean` | A parent without `href` that also selects: its label calls `onSelectItem` (and `activeItemId` can highlight it) and its chevron, a separate button, expands and collapses. A parent with `href` already does this. No effect without `children` |
+| `kind` | `'item' \| 'status'` | `'status'` makes the row polite status text (`role="status"`) such as "Loading…": `label` is the text; no icon, count, chevron or click; `children` ignored. Hidden when collapsed. Default `'item'` |
+| `title` | `string` | Tooltip for the row; defaults to `label` while collapsed |
+| `ariaLabel` | `string` | Accessible name when it should say more than `label` ("Containers, 3 parts"). The chevron button of a link or selectable parent still names `label` |
+| `attributes` | `SidebarItemAttributes` | `data-*` attributes set on the row's link or button (its text element for a status row), e.g. `{ 'data-testid': 'nav-home' }` |
 
 ### Usage
 
@@ -215,7 +221,7 @@ import { Sidebar } from '@tinkermonkey/heimdall-ui'
 - A link item (`href`) calls `onSelectItem` on a plain click and lets the browser navigate; it does not call `preventDefault` itself. Modifier and middle clicks (open in a new tab) don't call `onSelectItem`. For client-side routing keep `href` (so the link still works without JavaScript and in a new tab) and route in the callback: `onSelectItem={(id, event) => { event.preventDefault(); navigate(hrefOf(id)) }}`.
 - Without JavaScript (server HTML before hydration), parent items can't expand. Pass the parent of the current page in `defaultExpandedIds` so its children render in the server HTML.
 - Expansion is uncontrolled by default. `defaultExpandedIds` is read once on mount. Passing `expandedIds` switches to controlled mode: the component only reflects that prop, so update it in `onExpandedChange` or toggles do nothing.
-- `collapsed` is fully controlled. The toggle only calls `onCollapse(!collapsed)`; without `onCollapse` it does nothing, so hide it with `showCollapseToggle={false}`.
+- `collapsed` is optional-controlled. Without it the sidebar holds its own state (seeded from `defaultCollapsed`) and the toggle works with no handler; with it, the toggle only calls `onCollapse(!collapsed)`. `onCollapse` is called either way. Hide the toggle with `showCollapseToggle={false}`.
 - Collapsed mode hides section titles, labels, counts, chevrons, and child items. Items without an `icon` render as empty buttons, so give every top-level item an icon when collapse is enabled. Clicking a parent while collapsed still flips its expansion state, which shows up after expanding the sidebar.
 - With `appTitle`: when expanded, the toggle sits in the AppTitle `action` slot; when collapsed, the AppTitle shows the mark only and the toggle renders below it. The AppTitle's `collapsed` always follows the sidebar's. Passing `appTitle.action` replaces the toggle while expanded, which leaves no collapse control in that state.
 - The root uses `flex: 1; min-height: 0` with a fixed `width` (200ms width transition). Place it in a flex **column** container that has a height, as above. As a direct child of a flex row it grows past 256px to fill the free width.

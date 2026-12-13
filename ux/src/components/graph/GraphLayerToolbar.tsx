@@ -85,7 +85,7 @@ export function GraphLayerToolbar({
           layers: view.layers.filter((layer) => layer.taxonomy_id === taxonomy.id),
         }))
         .filter((section) => section.layers.length > 0)
-        // The layered model (most layers, e.g. DR's 12) first.
+        // The layered model (the most layers) first.
         .sort((a, b) => b.layers.length - a.layers.length),
     [view.taxonomies, view.layers],
   );

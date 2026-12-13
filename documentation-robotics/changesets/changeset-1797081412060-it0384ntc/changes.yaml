@@ -1,0 +1,411 @@
+- type: delete
+  elementId: application.applicationcomponent.dr-reflection-plan-importer
+  layerName: application
+  before:
+    id: 1f734932-1486-4714-a166-da116d42235d
+    path: application.applicationcomponent.dr-reflection-plan-importer
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: DR Reflection Plan Importer
+    description: Turns a DR reflection plan into one change proposal on the dr_spec taxonomy.
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/interchange/dr_reflection_plan.py
+          symbol: import_reflection_plan
+    metadata:
+      created_at: 2026-11-19T14:51:26.963Z
+      updated_at: 2026-11-19T14:51:26.963Z
+      version: 1
+  timestamp: 2026-12-12T13:17:00.619Z
+  sequenceNumber: 0
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.dr-reflection-plan-importer::realizes::application.applicationservice.proposal-service
+  layerName: application
+  before:
+    source: application.applicationcomponent.dr-reflection-plan-importer
+    target: application.applicationservice.proposal-service
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-12T13:17:00.624Z
+  sequenceNumber: 1
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.interchange-chat-tools::uses::application.applicationcomponent.dr-reflection-plan-importer
+  layerName: application
+  before:
+    source: application.applicationcomponent.interchange-chat-tools
+    target: application.applicationcomponent.dr-reflection-plan-importer
+    predicate: uses
+    layer: application
+  timestamp: 2026-12-12T13:17:00.637Z
+  sequenceNumber: 2
+#
+- type: relationship-delete
+  elementId: application.applicationservice.ontology-repository::serves::application.applicationcomponent.dr-reflection-plan-importer
+  layerName: application
+  before:
+    source: application.applicationservice.ontology-repository
+    target: application.applicationcomponent.dr-reflection-plan-importer
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-12T13:17:00.642Z
+  sequenceNumber: 3
+#
+- type: relationship-delete
+  elementId: application.applicationservice.proposal-service::serves::application.applicationcomponent.dr-reflection-plan-importer
+  layerName: application
+  before:
+    source: application.applicationservice.proposal-service
+    target: application.applicationcomponent.dr-reflection-plan-importer
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-12T13:17:00.676Z
+  sequenceNumber: 4
+#
+- type: delete
+  elementId: application.applicationcomponent.dr-decisions-exporter
+  layerName: application
+  before:
+    id: 75c30cb4-bfb5-4ff2-93c2-5ea075af0203
+    path: application.applicationcomponent.dr-decisions-exporter
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: DR Decisions Exporter
+    description: The decisions on a reflection-plan proposal, joined to the client's plan by seq.
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/interchange/dr_decisions.py
+          symbol: decisions_for
+    metadata:
+      created_at: 2026-11-19T14:51:26.964Z
+      updated_at: 2026-11-19T14:51:26.964Z
+      version: 1
+  timestamp: 2026-12-12T13:17:00.697Z
+  sequenceNumber: 5
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.dr-decisions-exporter::realizes::application.applicationservice.proposal-service
+  layerName: application
+  before:
+    source: application.applicationcomponent.dr-decisions-exporter
+    target: application.applicationservice.proposal-service
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-12T13:17:00.718Z
+  sequenceNumber: 6
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.interchange-chat-tools::uses::application.applicationcomponent.dr-decisions-exporter
+  layerName: application
+  before:
+    source: application.applicationcomponent.interchange-chat-tools
+    target: application.applicationcomponent.dr-decisions-exporter
+    predicate: uses
+    layer: application
+  timestamp: 2026-12-12T13:17:00.725Z
+  sequenceNumber: 7
+#
+- type: delete
+  elementId: api.operation.get-proposal-decisions
+  layerName: api
+  before:
+    id: 8a552d3c-45ec-420b-afff-d47e4bb52849
+    path: api.operation.get-proposal-decisions
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Proposal Decisions
+    description: The decisions on a DR reflection-plan proposal, for DR's client.
+    attributes:
+      operationId: get_proposal_decisions_api_proposals__proposal_id__decisions_get
+      summary: Get Proposal Decisions
+      tags: proposals
+      http_method: GET
+      http_path: /api/proposals/{proposal_id}/decisions
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: get_proposal_decisions
+    metadata:
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  timestamp: 2026-12-12T13:17:00.735Z
+  sequenceNumber: 8
+#
+- type: relationship-delete
+  elementId: api.operation.get-proposal-decisions::composes::api.responses.get-proposal-decisions-responses
+  layerName: api
+  before:
+    source: api.operation.get-proposal-decisions
+    target: api.responses.get-proposal-decisions-responses
+    predicate: composes
+    layer: api
+  timestamp: 2026-12-12T13:17:00.747Z
+  sequenceNumber: 9
+#
+- type: relationship-delete
+  elementId: api.operation.get-proposal-decisions::exposes::product.feature.proposal-queue-and-detail
+  layerName: api
+  before:
+    source: api.operation.get-proposal-decisions
+    target: product.feature.proposal-queue-and-detail
+    predicate: exposes
+    layer: api
+    targetLayer: product
+  timestamp: 2026-12-12T13:17:00.753Z
+  sequenceNumber: 10
+#
+- type: relationship-delete
+  elementId: api.operation.get-proposal-decisions::references::application.applicationservice.proposal-service
+  layerName: api
+  before:
+    source: api.operation.get-proposal-decisions
+    target: application.applicationservice.proposal-service
+    predicate: references
+    layer: api
+    targetLayer: application
+  timestamp: 2026-12-12T13:17:00.758Z
+  sequenceNumber: 11
+#
+- type: delete
+  elementId: api.responses.get-proposal-decisions-responses
+  layerName: api
+  before:
+    id: 5533a971-6df7-42ba-9992-cc37774d2dde
+    path: api.responses.get-proposal-decisions-responses
+    spec_node_id: api.responses
+    type: responses
+    layer_id: api
+    name: get-proposal-decisions-responses
+    metadata:
+      created_at: 2026-11-19T15:16:15.178Z
+      updated_at: 2026-11-19T15:16:15.178Z
+      version: 1
+  timestamp: 2026-12-12T13:17:00.771Z
+  sequenceNumber: 12
+#
+- type: relationship-delete
+  elementId: api.responses.get-proposal-decisions-responses::composes::api.response.dr-decision-response
+  layerName: api
+  before:
+    source: api.responses.get-proposal-decisions-responses
+    target: api.response.dr-decision-response
+    predicate: composes
+    layer: api
+  timestamp: 2026-12-12T13:17:00.777Z
+  sequenceNumber: 13
+#
+- type: delete
+  elementId: api.response.dr-decision-response
+  layerName: api
+  before:
+    id: e5534f49-b4da-49be-a7c1-18ba3eb985ae
+    path: api.response.dr-decision-response
+    spec_node_id: api.response
+    type: response
+    layer_id: api
+    name: DrDecisionResponse
+    attributes:
+      description: DrDecisionResponse
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/schemas/proposals.py
+          symbol: DrDecisionResponse
+    metadata:
+      created_at: 2026-11-19T15:15:02.501Z
+      updated_at: 2026-11-19T15:15:02.501Z
+      version: 1
+  timestamp: 2026-12-12T13:17:00.807Z
+  sequenceNumber: 14
+#
+- type: relationship-delete
+  elementId: ux.dataconfig.use-export-proposal-decisions::maps-to::api.response.dr-decision-response
+  layerName: ux
+  before:
+    source: ux.dataconfig.use-export-proposal-decisions
+    target: api.response.dr-decision-response
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+  timestamp: 2026-12-12T13:17:00.818Z
+  sequenceNumber: 15
+#
+- type: delete
+  elementId: ux.dataconfig.use-export-proposal-decisions
+  layerName: ux
+  before:
+    id: 235804c4-42f5-42d6-9de6-96fbbe0f5d9d
+    path: ux.dataconfig.use-export-proposal-decisions
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useExportProposalDecisions
+    description: GET /api/proposals/{proposal_id}/decisions.
+    attributes:
+      source: api
+      target: api.operation.get-proposal-decisions
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+          symbol: useExportProposalDecisions
+    metadata:
+      created_at: 2026-11-19T15:50:49.277Z
+      updated_at: 2026-11-19T15:50:49.277Z
+      version: 1
+  timestamp: 2026-12-12T13:17:00.856Z
+  sequenceNumber: 16
+#
+- type: relationship-delete
+  elementId: ux.view.proposal-detail-view::binds-to::ux.dataconfig.use-export-proposal-decisions
+  layerName: ux
+  before:
+    source: ux.view.proposal-detail-view
+    target: ux.dataconfig.use-export-proposal-decisions
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-12T13:17:00.866Z
+  sequenceNumber: 17
+#
+- type: update
+  elementId: application.applicationcomponent.interchange-chat-tools
+  layerName: application
+  before:
+    id: 3d52bad2-ab5d-472b-9caf-f39cdd0451d6
+    path: application.applicationcomponent.interchange-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Interchange Chat Tools
+    description: "Chat/MCP tools for clients: submit a proposal document and read any proposal as one (submit_proposal_document, get_proposal_document); and, until DR moves to the document, submit a DR reflection plan and read its decisions."
+    attributes: &a1
+      type: internal
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/chat/interchange_tools.py
+          symbol: build_interchange_tools
+    metadata: &a3
+      created_at: 2026-11-19T14:51:26.964Z
+      updated_at: 2026-11-19T14:51:26.964Z
+      version: 1
+  after:
+    id: 3d52bad2-ab5d-472b-9caf-f39cdd0451d6
+    path: application.applicationcomponent.interchange-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Interchange Chat Tools
+    description: "Chat/MCP tools for clients: submit a proposal document and read any proposal as one (submit_proposal_document, get_proposal_document)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-12T13:17:09.386Z
+  sequenceNumber: 20
+#
+- type: update
+  elementId: business.contract.dr-interchange-contract
+  layerName: business
+  before:
+    id: 749019d0-471a-43fc-8a71-00e4b1ce5be4
+    path: business.contract.dr-interchange-contract
+    spec_node_id: business.contract
+    type: contract
+    layer_id: business
+    name: DR Interchange Contract
+    description: "dr-reflection-plan/1 in; decisions out. The cs-dr-spec-changes/1 export was removed (#1911): the proposal document replaces it. Agreed with DR on 2026-10-27 and extended since."
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: rearchitecture/ontology_workbench_proposal.md
+    metadata: &a2
+      created_at: 2026-11-19T16:16:28.348Z
+      updated_at: 2026-11-19T16:16:28.348Z
+      version: 1
+  after:
+    id: 749019d0-471a-43fc-8a71-00e4b1ce5be4
+    path: business.contract.dr-interchange-contract
+    spec_node_id: business.contract
+    type: contract
+    layer_id: business
+    name: DR Interchange Contract
+    description: "The proposal document in, the same document with each operation's decision out. The dr-reflection-plan/1 plan and the decisions export were removed (#1912), as was the cs-dr-spec-changes/1 export (#1911): the proposal document replaces them. Agreed with DR on 2026-10-27 and extended since."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T13:17:23.833Z
+  sequenceNumber: 22
+#
+- type: update
+  elementId: product.softwarecapability.client-interchange
+  layerName: product
+  before:
+    id: 67c30149-722f-42b7-9a30-9d268e4b4cc7
+    path: product.softwarecapability.client-interchange
+    spec_node_id: product.softwarecapability
+    type: softwarecapability
+    layer_id: product
+    name: Client Interchange
+    description: Bundle import and export, DR reflection plans, drift checks, decisions and landing records.
+    attributes: &a1
+      status: delivered
+    metadata: &a2
+      created_at: 2026-11-19T16:21:41.306Z
+      updated_at: 2026-11-19T16:21:41.306Z
+      version: 1
+  after:
+    id: 67c30149-722f-42b7-9a30-9d268e4b4cc7
+    path: product.softwarecapability.client-interchange
+    spec_node_id: product.softwarecapability
+    type: softwarecapability
+    layer_id: product
+    name: Client Interchange
+    description: Bundle import and export, the proposal document both ways, drift checks and landing records.
+    attributes: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T13:17:25.676Z
+  sequenceNumber: 23
+#
+- type: update
+  elementId: business.businessactor.documentation-robotics-project
+  layerName: business
+  before:
+    id: 77669409-d859-4625-b63b-376a6c9a18b7
+    path: business.businessactor.documentation-robotics-project
+    spec_node_id: business.businessactor
+    type: businessactor
+    layer_id: business
+    name: Documentation Robotics Project
+    description: Client project whose spec is the mirrored dr_spec taxonomy; its maintainer agent submits reflection plans and lands decisions.
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: documentation/field-guide/index.html
+    metadata: &a2
+      created_at: 2026-11-19T16:16:28.347Z
+      updated_at: 2026-11-19T16:16:28.347Z
+      version: 1
+  after:
+    id: 77669409-d859-4625-b63b-376a6c9a18b7
+    path: business.businessactor.documentation-robotics-project
+    spec_node_id: business.businessactor
+    type: businessactor
+    layer_id: business
+    name: Documentation Robotics Project
+    description: Client project whose spec is the mirrored dr_spec taxonomy; its maintainer agent submits proposal documents and lands decisions.
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-12T13:17:27.502Z
+  sequenceNumber: 24
+#

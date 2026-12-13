@@ -60,7 +60,7 @@ from typing import Any
 
 from domain.extraction.chunking import Chunk
 from domain.extraction.entities import Mention
-from domain.extraction.find_then_type import mention_context, typing_triple
+from domain.extraction.find_then_type import passage_of, typing_triple
 from domain.extraction.pre_review import apply_verdicts, verdict_counts
 from domain.extraction.prompts import FIND_INDIVIDUALS, SINGLE_CALL_STAGES
 from domain.extraction.single_call import name_spans
@@ -154,7 +154,7 @@ class SingleCallOrchestrator(FindThenTypeOrchestrator):
             class_ref = (triple.get("object") or {}).get("id") or (triple.get("object") or {}).get(
                 "label"
             )
-            passage = _passage(triple, state.source_text)
+            passage = passage_of(triple, state.source_text)
             if isinstance(class_ref, str) and class_ref and passage:
                 targets.append(AdviceTarget(key=str(index), class_ref=class_ref, passage=passage))
         if not targets:
@@ -320,33 +320,6 @@ class SingleCallOrchestrator(FindThenTypeOrchestrator):
         for answer, count in verdict_counts(result.verdicts).items():
             reviewed[answer] = reviewed.get(answer, 0) + count
         return apply_verdicts(found, result.verdicts)
-
-
-def _passage(triple: dict[str, Any], text: str) -> str:
-    """
-    The text a typed individual was found in, as the litmus tests read it: its
-    passages' quotes (as a reviewer's example snippet is made), leaving out a
-    quote that is only its name (a chunk that names it); without another, the
-    text around its first placed passage, or around its name.
-    """
-    name = str((triple.get("subject") or {}).get("label") or "").strip()
-    quotes = [
-        passage["quote"].strip()
-        for passage in triple.get("passages") or []
-        if isinstance(passage, dict)
-        and isinstance(passage.get("quote"), str)
-        and passage["quote"].strip()
-        and passage["quote"].strip().lower() != name.lower()
-    ]
-    if quotes:
-        return "\n…\n".join(dict.fromkeys(quotes))
-    if not name:
-        return ""
-    provenance = triple.get("provenance") or {}
-    start, end = provenance.get("start"), provenance.get("end")
-    placed = isinstance(start, int) and isinstance(end, int)
-    mention = Mention(name, "thing", None, start if placed else None, end if placed else None)
-    return mention_context(text, mention).strip()
 
 
 def sections(text: str, chunks: list[Chunk]) -> list[list[int]]:

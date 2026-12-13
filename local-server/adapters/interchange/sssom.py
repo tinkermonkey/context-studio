@@ -17,7 +17,7 @@ none), and its curation fills mapping_justification (semapv:ManualMappingCuratio
 when unset), confidence, author_id, reviewer_id, mapping_date and comment. SSSOM
 wants author and reviewer ids to be URIs or CURIEs, so a curation's author or
 reviewer that is not a URI (a name, say) goes in author_label or reviewer_label.
-Terms are CURIEs behind their taxonomy's identifier (`dr_spec:security_actor`,
+Terms are CURIEs behind their taxonomy's identifier (`software:service`,
 `c4:person`).
 """
 

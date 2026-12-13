@@ -5,13 +5,7 @@ from typing import Any, Optional
 from opentelemetry import trace
 from opentelemetry.trace import Status, StatusCode
 
-from domain.extraction.ports import (
-    NLPEntity,
-    NLPResult,
-    NounChunkSpan,
-    OpenExtractionResult,
-    OpenToken,
-)
+from domain.extraction.ports import NLPEntity, NLPResult
 from utils.async_executor import run_sync_in_executor
 from utils.logger import get_logger
 
@@ -42,13 +36,12 @@ class SpacyNLPProcessor:
 
         Args:
             model_name: spaCy model to load (e.g. 'en_core_web_sm', 'en_core_web_lg').
-                Defaults to MODEL_NAME. Exposed so the open-extraction pipeline can
-                tune the model as an optimization knob.
+                Defaults to MODEL_NAME.
         """
         self._model_name = model_name or self.MODEL_NAME
         self._nlp: Optional[Any] = None
         try:
-            # Deferred: spaCy is heavy and only the open-extraction pipeline needs it
+            # Deferred: spaCy is heavy and only this adapter needs it
             import spacy
         except ImportError:
             logger.warning("spaCy not installed. NLP processing will be unavailable.")
@@ -173,115 +166,6 @@ class SpacyNLPProcessor:
             )
 
         return entities
-
-    def process_open(self, text: str) -> OpenExtractionResult:
-        """
-        Perform open-extraction NLP processing on text.
-
-        Produces per-token POS + dependency metadata and noun-chunk spans for
-        the open knowledge-graph extraction flow. Returns an empty result if the
-        processor is not ready.
-
-        Args:
-            text: Text to process
-
-        Returns:
-            OpenExtractionResult with tokens, noun-chunk spans, sentence count,
-            and language.
-        """
-        with tracer.start_as_current_span("nlp.process_open") as span:
-            span.set_attribute("nlp.model", self._model_name)
-            span.set_attribute("nlp.text_length", len(text))
-
-            try:
-                if not self.is_ready():
-                    logger.warning(
-                        "NLP processor not ready. Returning empty open result for text:"
-                        f" {text[:100]}"
-                    )
-                    return OpenExtractionResult(
-                        tokens=(), noun_chunks=(), sentence_count=0, language="unknown"
-                    )
-
-                assert self._nlp is not None
-                doc = self._nlp(text)
-                return self._build_open_result(doc)
-            except Exception as e:
-                span.set_status(Status(StatusCode.ERROR))
-                span.record_exception(e)
-                raise
-
-    def _build_open_result(self, doc) -> OpenExtractionResult:
-        """
-        Build an OpenExtractionResult from a processed spaCy Doc.
-
-        Args:
-            doc: Processed spaCy Doc object
-
-        Returns:
-            OpenExtractionResult with per-token POS/dependency metadata and
-            noun-chunk spans.
-        """
-        # Map each token index to the index of its sentence.
-        sentence_index_by_token: dict[int, int] = {}
-        sentence_count = 0
-        for sentence_count, sent in enumerate(doc.sents):
-            for tok in sent:
-                sentence_index_by_token[tok.i] = sentence_count
-        sentence_count = sentence_count + 1 if sentence_index_by_token else 0
-
-        tokens = tuple(
-            OpenToken(
-                index=tok.i,
-                text=tok.text,
-                lemma=tok.lemma_.lower(),
-                pos=tok.pos_,
-                tag=tok.tag_,
-                dep=tok.dep_,
-                head_index=tok.head.i,
-                start=tok.idx,
-                end=tok.idx + len(tok.text),
-                sentence_index=sentence_index_by_token.get(tok.i, 0),
-                is_stop=bool(tok.is_stop),
-                is_alpha=bool(tok.is_alpha),
-            )
-            for tok in doc
-        )
-
-        noun_chunks = tuple(
-            NounChunkSpan(
-                text=chunk.text,
-                start_token=chunk.start,
-                end_token=chunk.end,
-                root_index=chunk.root.i,
-                start=chunk.start_char,
-                end=chunk.end_char,
-                sentence_index=sentence_index_by_token.get(chunk.root.i, 0),
-            )
-            for chunk in doc.noun_chunks
-        )
-
-        return OpenExtractionResult(
-            tokens=tokens,
-            noun_chunks=noun_chunks,
-            sentence_count=sentence_count,
-            language="en",
-        )
-
-    async def process_open_async(self, text: str) -> OpenExtractionResult:
-        """
-        Perform open-extraction NLP processing on text (async version).
-
-        Runs the processing in a thread pool to avoid blocking the event loop.
-
-        Args:
-            text: Text to process
-
-        Returns:
-            OpenExtractionResult with tokens, noun-chunk spans, sentence count,
-            and language.
-        """
-        return await run_sync_in_executor(self.process_open, text)
 
     async def process_async(self, text: str) -> NLPResult:
         """

@@ -17,6 +17,7 @@ from domain.versioning.proposals import (
     ProposalStatus,
     RejectionReason,
 )
+from tests.utils.reverted_proposals import reverted_before_2078
 from tests.fakes.fake_entity_source_repository import FakeEntitySourceRepository
 from tests.unit.domain.versioning.test_proposal_service import (  # noqa: F401 - fixtures
     K,
@@ -177,7 +178,7 @@ class TestReopen:
         proposal = propose(service, graph, create_study(graph))
         op = proposal.operations[0]
         service.apply(proposal.id, [op.id])
-        service.revert(proposal.id)
+        reverted_before_2078(service, proposal.id)
 
         with pytest.raises(ChangeProposalStateError, match="reverted"):
             service.reopen(proposal.id, [op.id])

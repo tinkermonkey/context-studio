@@ -7,7 +7,7 @@ Version Control & Collaboration bounded context.
 
 import uuid
 from datetime import datetime, timezone
-from typing import Optional, cast
+from typing import Optional, Sequence, cast
 
 from sqlalchemy import func, literal_column, select
 from sqlalchemy.exc import SQLAlchemyError
@@ -145,6 +145,24 @@ class SQLiteChangeRepository:
 
             events = [self._to_domain_change_event(e) for e in orm_events]
             return ChangeHistoryResult(events=tuple(events), total=total_count)
+
+    def creation_runs(self, entity_ids: Sequence[str]) -> dict[str, Optional[str]]:
+        """The batch run of each entity's earliest create event, in one query."""
+        if not entity_ids:
+            return {}
+        query = (
+            select(ChangeEvent.entity_id, ChangeEvent.batch_run_id)
+            .where(
+                ChangeEvent.entity_id.in_(list(entity_ids)),
+                ChangeEvent.operation == ChangeOperation.CREATE.value,
+            )
+            .order_by(ChangeEvent.timestamp.asc(), literal_column("change_events.rowid").asc())
+        )
+        runs: dict[str, Optional[str]] = {}
+        with self.session_factory() as session:
+            for entity_id, run_id in session.execute(query):
+                runs.setdefault(str(entity_id), run_id)
+        return runs
 
     def mark_processed(self, event_ids: list[str]) -> None:
         """

@@ -1,0 +1,176 @@
+- type: delete
+  elementId: application.applicationcomponent.dr-relationship-rules
+  layerName: application
+  before:
+    id: 981e288c-80ee-4f13-94ac-be86f50df214
+    path: application.applicationcomponent.dr-relationship-rules
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: DR Relationship Rules
+    description: "ProposalApplyRules for the DR spec's relationship types: refuses edits and unedited creates or updates whose triple, classes, predicate or cardinality the DR spec can't hold, and completes them with what the triple implies (identifier, DR external reference). A create between DR spec classes that gives no DR reference gets the one its triple names (#2029)."
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/interchange/dr_relationships.py
+          symbol: DrRelationshipRules
+    metadata:
+      created_at: 2026-11-19T14:51:26.963Z
+      updated_at: 2026-11-19T14:51:26.963Z
+      version: 1
+  timestamp: 2026-12-12T17:27:28.120Z
+  sequenceNumber: 0
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.dr-relationship-rules::realizes::application.applicationservice.proposal-apply-rules
+  layerName: application
+  before:
+    source: application.applicationcomponent.dr-relationship-rules
+    target: application.applicationservice.proposal-apply-rules
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-12T17:27:28.128Z
+  sequenceNumber: 1
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.dr-relationship-rules::realizes::application.applicationservice.proposal-service
+  layerName: application
+  before:
+    source: application.applicationcomponent.dr-relationship-rules
+    target: application.applicationservice.proposal-service
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-12T17:27:28.199Z
+  sequenceNumber: 2
+#
+- type: relationship-delete
+  elementId: application.applicationservice.ontology-repository::serves::application.applicationcomponent.dr-relationship-rules
+  layerName: application
+  before:
+    source: application.applicationservice.ontology-repository
+    target: application.applicationcomponent.dr-relationship-rules
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-12T17:27:28.217Z
+  sequenceNumber: 3
+#
+- type: delete
+  elementId: application.applicationcomponent.dr-predicate-rules
+  layerName: application
+  before:
+    id: 9c3bd2fa-e90d-4e78-bbd5-ce5e7c5df8a3
+    path: application.applicationcomponent.dr-predicate-rules
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: DR Predicate Rules
+    description: ProposalApplyRules for DR predicates on the dr_spec taxonomy.
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/interchange/dr_predicates.py
+          symbol: DrPredicateRules
+    metadata:
+      created_at: 2026-11-19T14:51:26.963Z
+      updated_at: 2026-11-19T14:51:26.963Z
+      version: 1
+  timestamp: 2026-12-12T17:27:28.225Z
+  sequenceNumber: 4
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.dr-predicate-rules::realizes::application.applicationservice.proposal-apply-rules
+  layerName: application
+  before:
+    source: application.applicationcomponent.dr-predicate-rules
+    target: application.applicationservice.proposal-apply-rules
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-12T17:27:28.228Z
+  sequenceNumber: 5
+#
+- type: relationship-delete
+  elementId: application.applicationcomponent.dr-predicate-rules::realizes::application.applicationservice.proposal-service
+  layerName: application
+  before:
+    source: application.applicationcomponent.dr-predicate-rules
+    target: application.applicationservice.proposal-service
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-12T17:27:28.232Z
+  sequenceNumber: 6
+#
+- type: relationship-delete
+  elementId: application.applicationservice.ontology-repository::serves::application.applicationcomponent.dr-predicate-rules
+  layerName: application
+  before:
+    source: application.applicationservice.ontology-repository
+    target: application.applicationcomponent.dr-predicate-rules
+    predicate: serves
+    layer: application
+  timestamp: 2026-12-12T17:27:28.245Z
+  sequenceNumber: 7
+#
+- type: delete
+  elementId: application.applicationservice.proposal-apply-rules
+  layerName: application
+  before:
+    id: 311d8710-9eba-4993-8e68-f8a1b0294102
+    path: application.applicationservice.proposal-apply-rules
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: ProposalApplyRules
+    description: "Hexagonal port: rules some property definitions or predicates are under (e.g. the DR spec's relationship types and predicates), checked when a proposal applies. They refuse an operation or return the fields to apply, completed with any they derive (an edit's identifier, a create's DR reference)."
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/ports.py
+          symbol: ProposalApplyRules
+    metadata:
+      created_at: 2026-11-19T16:26:38.991Z
+      updated_at: 2026-11-19T16:26:38.991Z
+      version: 1
+  timestamp: 2026-12-12T17:27:28.257Z
+  sequenceNumber: 8
+#
+- type: relationship-delete
+  elementId: application.applicationservice.proposal-apply-rules::satisfies::motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client
+  layerName: application
+  before:
+    source: application.applicationservice.proposal-apply-rules
+    target: motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+  timestamp: 2026-12-12T17:27:28.270Z
+  sequenceNumber: 9
+#
+- type: relationship-delete
+  elementId: application.applicationservice.proposal-apply-rules::satisfies::motivation.requirement.relationships-limited-to-allowed-types
+  layerName: application
+  before:
+    source: application.applicationservice.proposal-apply-rules
+    target: motivation.requirement.relationships-limited-to-allowed-types
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+  timestamp: 2026-12-12T17:27:28.285Z
+  sequenceNumber: 10
+#
+- type: relationship-delete
+  elementId: application.applicationservice.proposal-service::depends-on::application.applicationservice.proposal-apply-rules
+  layerName: application
+  before:
+    source: application.applicationservice.proposal-service
+    target: application.applicationservice.proposal-apply-rules
+    predicate: depends-on
+    layer: application
+  timestamp: 2026-12-12T17:27:28.294Z
+  sequenceNumber: 11
+#

@@ -1705,7 +1705,7 @@ async def update_individual(
     service: OntologyService = Depends(get_ontology_service),
 ) -> IndividualResponse:
     """
-    Update an individual's title and/or description.
+    Update an individual's title, description and/or alternative labels.
 
     Note: class membership changes use dedicated endpoints; this endpoint is for data updates only.
 
@@ -1726,6 +1726,7 @@ async def update_individual(
             individual_id,
             request.title,
             request.description,
+            alternative_labels=request.alternative_labels,
         )
         return IndividualResponse.model_validate(individual)
     except Exception as exc:
@@ -1909,7 +1910,6 @@ def _dataset_response(service: OntologyService, dataset: Dataset) -> DatasetResp
         taxonomy_id=dataset.taxonomy_id,
         identifier=dataset.identifier,
         title=dataset.title,
-        yields_to_schema=dataset.yields_to_schema,
         individual_count=service.count_individuals(dataset_id=dataset.id),
         relationship_count=service.count_relationships(dataset_id=dataset.id),
         created_at=dataset.created_at,

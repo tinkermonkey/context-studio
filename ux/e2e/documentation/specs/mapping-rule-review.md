@@ -16,7 +16,7 @@ This plan follows the pattern in `ux/e2e/tests/proposals/proposal-review-page.sp
   - Seed: `POST /api/taxonomies`, `POST /api/taxonomies/{id}/schemes`, `POST /api/schemes/{id}/classes` (via factories), `POST /api/proposals`
   - Page reads: `GET /api/proposals/{id}`, `GET /api/mappings?taxonomy_id=`, `GET /api/mappings/{id}`, the mapping check, the mapping-uses lookup behind `MappingUsedBy`
   - Decisions (UI): `POST /api/proposals/{id}/apply` (one operation per click on `review-correct`)
-  - Verification and cleanup: `GET /api/proposals/{id}`, `GET /api/mappings/{id}`, `POST /api/proposals/{id}/revert`
+  - Verification and cleanup: `GET /api/proposals/{id}`, `GET /api/mappings/{id}`, `undoProposal` (e2e/fixtures/api-client.ts: withdraws an open proposal, reverts a decided one by applying its reversal)
 - **DB state**: `fixtures/app-test` runs `clearTestData` before each test. Proposals have no delete route: address the proposal by the id the seed returned and never assert global proposal counts. Mappings have no delete route and `clearTestData` does not drain them (see Cleanup).
 
 ## Shared Test Data
@@ -148,7 +148,7 @@ A class named by an applied rule cannot be deleted through the public API (in-us
 
 `clearTestData` does not drain mappings, and a class named by a rule cannot be deleted while the rule exists, so it alone can leave classes and taxonomies behind. In `afterEach`:
 
-1. If the proposal exists, POST to `/api/proposals/{proposal.id}/revert` via `apiRequest` to remove the mapping and rule (and reject anything still pending). Guard on the proposal variable being set.
+1. If the proposal exists, call `undoProposal(page, proposal.id)` (e2e/fixtures/api-client.ts) to remove the mapping and rule (withdrawing it while anything is still pending). Guard on the proposal variable being set.
 2. Then `await clearTestData(page)`.
 
 `fixtures/app-test` also runs `clearTestData` before the next test, so a crash mid-test is recovered then.
