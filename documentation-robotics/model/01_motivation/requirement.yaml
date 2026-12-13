@@ -1295,18 +1295,18 @@ motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema:
     created_at: 2026-12-13T15:22:15.063Z
     updated_at: 2026-12-13T15:22:15.063Z
     version: 1
-motivation.requirement.a-decided-element-can-still-be-split:
-  id: 09b8fe3c-f7d3-4879-aa7f-76c6330fed86
-  path: motivation.requirement.a-decided-element-can-still-be-split
+motivation.requirement.review-has-one-duplicate-workflow:
+  id: 1d321f11-3546-4e11-b75f-d284e68821eb
+  path: motivation.requirement.review-has-one-duplicate-workflow
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: A decided element can still be split
-  description: "#2137: a reviewer who accepted or rejected an individual and then sees that it names several things can split it, from 'Change the decision', as an awaiting one is split. The earlier decision is superseded and kept in the decision history, never erased; the split is one call, so a refusal changes nothing; in gold a split after a decision reads exactly as a split before one."
+  name: Review has one duplicate workflow
+  description: "#2135: an individual create's possible duplicates, whether extraction found them or they landed since it was proposed, are offered in one place, the card's near-match choice, each with how it matched and where it came from; choosing one applies the create as that individual, a create that failed on a title clash offers the clashing individual there, bulk accept leaves any such create for the reviewer, and write-gold writes it as an alias of that individual's gold key."
   attributes:
     requirementType: functional
-    priority: high
+    priority: medium
   metadata:
-    created_at: 2026-12-13T16:21:34.715Z
-    updated_at: 2026-12-13T16:21:34.715Z
+    created_at: 2026-12-13T16:08:32.250Z
+    updated_at: 2026-12-13T16:08:32.250Z
     version: 1

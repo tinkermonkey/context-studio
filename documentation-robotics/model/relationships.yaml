@@ -3801,12 +3801,6 @@
   layer: api
   targetLayer: application
   category: structural
-- source: api.operation.split-individual
-  target: motivation.requirement.a-decided-element-can-still-be-split
-  predicate: satisfies
-  layer: api
-  targetLayer: motivation
-  category: structural
 - source: api.operation.start-from-scratch-review
   target: api.requestbody.source-from-scratch-request
   predicate: composes
@@ -4755,11 +4749,6 @@
   predicate: composes
   layer: api
   category: structural
-- source: api.responses.preview-recognition-responses
-  target: api.response.recognition-preview-response
-  predicate: composes
-  layer: api
-  category: structural
 - source: api.responses.propose-reversal-responses
   target: api.response.change-proposal-response
   predicate: composes
@@ -5006,7 +4995,37 @@
   layer: apm
   category: structural
 - source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.advocate-chat-tools
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
   target: application.applicationcomponent.background-run-executor
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.cached-reference-source
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.caching-embedding-service
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.canon-demo-dataset-loader
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.change-event-recorder
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.claim-chat-tools
   predicate: aggregates
   layer: application
   category: structural
@@ -5016,12 +5035,162 @@
   layer: application
   category: structural
 - source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.dbpedia-reference-source
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.http-page-fetcher
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.interchange-chat-tools
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.json-file-config-store
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.litmus-chat-tools
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.llm-provider-router
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
   target: application.applicationcomponent.mcp-server
   predicate: aggregates
   layer: application
   category: structural
 - source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.network-x-graph-engine-adapter
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.ontology-chat-tools
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.proposal-chat-tools
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.query-parameter-guard
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
   target: application.applicationcomponent.request-guard
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.run-chat-tools
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sentence-transformer-embedding-adapter
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.source-chat-tools
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.spa-cy-nlp-processor
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sqlite-advocate-repository
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sqlite-approval-policy-repository
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sqlite-batch-repository
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sqlite-change-proposal-repository
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sqlite-change-repository
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sqlite-claim-repository
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sqlite-conversation-repository
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sqlite-entity-source-repository
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sqlite-extraction-repository
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sqlite-extraction-run-repository
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sqlite-litmus-repository
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sqlite-ontology-repository
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sqlite-pipeline-configuration-repository
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sqlite-pipeline-repository
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sqlite-schema-vector-index
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.sqlite-source-repository
   predicate: aggregates
   layer: application
   category: structural
@@ -5037,6 +5206,11 @@
   category: structural
 - source: application.applicationcollaboration.hexagonal-port-adapter-wiring
   target: application.applicationcomponent.ui-static-route
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.wikidata-reference-source
   predicate: aggregates
   layer: application
   category: structural
@@ -5076,6 +5250,12 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.advocate-chat-tools
+  target: data-model.objectschema.advocate-hit-rate
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationcomponent.advocate-chat-tools
   target: application.applicationfunction.advocate-hit-rate
   predicate: assigned-to
   layer: application
@@ -5088,6 +5268,16 @@
 - source: application.applicationcomponent.advocate-chat-tools
   target: application.applicationservice.chat-tool
   predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.advocate-chat-tools
+  target: application.applicationcomponent.background-run-executor
+  predicate: uses
+  layer: application
+  category: structural
+- source: application.applicationcomponent.advocate-chat-tools
+  target: application.applicationcomponent.pipeline-orchestrator-factory
+  predicate: uses
   layer: application
   category: structural
 - source: application.applicationcomponent.anthropic-chat-model
@@ -5259,6 +5449,18 @@
   predicate: satisfies
   layer: application
   targetLayer: motivation
+  category: structural
+- source: application.applicationcomponent.claims-file-importer
+  target: data-model.objectschema.claim-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationcomponent.claims-file-importer
+  target: data-model.objectschema.claim-verdict
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
   category: structural
 - source: application.applicationcomponent.claims-file-importer
   target: data-model.objectschema.claims-file-claim
@@ -5845,6 +6047,18 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.proposal-chat-tools
+  target: data-model.objectschema.operation-draft
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationcomponent.proposal-chat-tools
+  target: data-model.objectschema.schema-change-annotation
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationcomponent.proposal-chat-tools
   target: application.applicationfunction.mapping-check
   predicate: assigned-to
   layer: application
@@ -5941,6 +6155,21 @@
 - source: application.applicationcomponent.run-chat-tools
   target: application.applicationservice.chat-tool
   predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.run-chat-tools
+  target: application.applicationcomponent.background-run-executor
+  predicate: uses
+  layer: application
+  category: structural
+- source: application.applicationcomponent.run-chat-tools
+  target: application.applicationcomponent.pipeline-orchestrator-factory
+  predicate: uses
+  layer: application
+  category: structural
+- source: application.applicationcomponent.run-chat-tools
+  target: application.applicationcomponent.sqlite-pipeline-repository
+  predicate: uses
   layer: application
   category: structural
 - source: application.applicationcomponent.s3-sync-adapter
@@ -6074,6 +6303,12 @@
   targetLayer: data-model
   category: structural
 - source: application.applicationcomponent.sqlite-advocate-repository
+  target: data-store.collection.advocate-opinions
+  predicate: accesses
+  layer: application
+  targetLayer: data-store
+  category: structural
+- source: application.applicationcomponent.sqlite-advocate-repository
   target: application.applicationfunction.advocate-hit-rate
   predicate: assigned-to
   layer: application
@@ -6128,6 +6363,12 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.sqlite-change-proposal-repository
+  target: data-model.objectschema.operation-count
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationcomponent.sqlite-change-proposal-repository
   target: data-model.objectschema.proposal
   predicate: accesses
   layer: application
@@ -6152,6 +6393,12 @@
   targetLayer: data-model
   category: structural
 - source: application.applicationcomponent.sqlite-change-proposal-repository
+  target: data-model.objectschema.proposal-link
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationcomponent.sqlite-change-proposal-repository
   target: data-model.objectschema.proposed-operation
   predicate: accesses
   layer: application
@@ -6165,6 +6412,12 @@
   category: structural
 - source: application.applicationcomponent.sqlite-change-proposal-repository
   target: data-store.collection.proposal-decisions
+  predicate: accesses
+  layer: application
+  targetLayer: data-store
+  category: structural
+- source: application.applicationcomponent.sqlite-change-proposal-repository
+  target: data-store.collection.proposal-links
   predicate: accesses
   layer: application
   targetLayer: data-store
@@ -6900,6 +7153,12 @@
   targetLayer: motivation
   category: structural
 - source: application.applicationfunction.definition-enrichment
+  target: data-model.objectschema.operation-draft
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.definition-enrichment
   target: application.applicationservice.pipeline-selection-service
   predicate: realizes
   layer: application
@@ -7047,6 +7306,11 @@
   category: structural
 - source: application.applicationfunction.mapping-rule-fix-suggestions
   target: application.applicationfunction.mapping-in-use-check
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.mapping-rule-fix-suggestions
+  target: application.applicationfunction.mapping-rule-replacement-candidates
   predicate: depends-on
   layer: application
   category: structural
@@ -7351,6 +7615,12 @@
   layer: application
   category: structural
 - source: application.applicationfunction.tool-loop
+  target: data-model.objectschema.chat-message-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.tool-loop
   target: application.applicationservice.chat-service
   predicate: realizes
   layer: application
@@ -7415,6 +7685,18 @@
   layer: application
   targetLayer: motivation
   category: structural
+- source: application.applicationprocess.background-task-executor
+  target: data-model.objectschema.background-task
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationprocess.background-task-executor
+  target: data-model.objectschema.system-health
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
 - source: application.applicationprocess.benchmark-gold-write-back
   target: data-model.objectschema.benchmark-gold-schema-change
   predicate: accesses
@@ -7461,6 +7743,11 @@
   layer: application
   category: structural
 - source: application.applicationprocess.find-then-type-individual-extraction
+  target: application.applicationprocess.individual-extraction-pipeline
+  predicate: flows-to
+  layer: application
+  category: structural
+- source: application.applicationprocess.find-then-type-individual-extraction
   target: application.applicationservice.pipeline-selection-service
   predicate: realizes
   layer: application
@@ -7475,6 +7762,11 @@
   predicate: realizes
   layer: application
   targetLayer: business
+  category: structural
+- source: application.applicationprocess.individual-extraction-pipeline
+  target: application.applicationfunction.boilerplate-section-skip
+  predicate: depends-on
+  layer: application
   category: structural
 - source: application.applicationprocess.individual-extraction-pipeline
   target: application.applicationservice.pipeline-selection-service
@@ -7619,6 +7911,16 @@
   layer: application
   category: structural
 - source: application.applicationprocess.schema-extraction-pipeline
+  target: application.applicationfunction.boilerplate-section-skip
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationprocess.schema-extraction-pipeline
+  target: application.applicationfunction.schema-extraction-apply
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationprocess.schema-extraction-pipeline
   target: application.applicationservice.pipeline-selection-service
   predicate: realizes
   layer: application
@@ -7665,6 +7967,16 @@
   layer: application
   category: structural
 - source: application.applicationprocess.single-call-individual-extraction
+  target: application.applicationprocess.find-then-type-individual-extraction
+  predicate: flows-to
+  layer: application
+  category: structural
+- source: application.applicationprocess.single-call-individual-extraction
+  target: application.applicationprocess.individual-extraction-pipeline
+  predicate: flows-to
+  layer: application
+  category: structural
+- source: application.applicationprocess.single-call-individual-extraction
   target: application.applicationservice.pipeline-selection-service
   predicate: realizes
   layer: application
@@ -7695,6 +8007,18 @@
   predicate: realizes
   layer: application
   targetLayer: product
+  category: structural
+- source: application.applicationservice.advocate-service
+  target: business.businessobject.advocate
+  predicate: accesses
+  layer: application
+  targetLayer: business
+  category: structural
+- source: application.applicationservice.advocate-service
+  target: business.businessobject.advocate-opinion
+  predicate: accesses
+  layer: application
+  targetLayer: business
   category: structural
 - source: application.applicationservice.advocate-service
   target: data-model.objectschema.advocate
@@ -7740,6 +8064,17 @@
   predicate: serves
   layer: application
   category: structural
+- source: application.applicationservice.advocate-service
+  target: application.applicationprocess.notes-to-claims-pipeline
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.approval-policy-service
+  target: data-model.objectschema.approval-policy-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
 - source: application.applicationservice.approval-policy-service
   target: application.applicationservice.approval-policy-repository
   predicate: depends-on
@@ -7778,6 +8113,12 @@
   target: application.applicationcomponent.background-run-executor
   predicate: serves
   layer: application
+  category: structural
+- source: application.applicationservice.bundle-export-service
+  target: data-model.objectschema.operation-draft
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
   category: structural
 - source: application.applicationservice.bundle-export-service
   target: data-model.objectschema.predicate-entity
@@ -7819,6 +8160,11 @@
   predicate: accesses
   layer: application
   targetLayer: data-model
+  category: structural
+- source: application.applicationservice.bundle-import-service
+  target: application.applicationservice.bundle-export-service
+  predicate: depends-on
+  layer: application
   category: structural
 - source: application.applicationservice.bundle-import-service
   target: application.applicationservice.ontology-repository
@@ -7935,6 +8281,11 @@
   layer: application
   category: structural
 - source: application.applicationservice.change-repository
+  target: application.applicationfunction.possible-duplicate-finder
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.change-repository
   target: application.applicationfunction.reversal-planning
   predicate: serves
   layer: application
@@ -7953,6 +8304,18 @@
   target: application.applicationprocess.advocate-review-pipeline
   predicate: serves
   layer: application
+  category: structural
+- source: application.applicationservice.chat-service
+  target: data-model.objectschema.chat-message-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.chat-service
+  target: data-model.objectschema.conversation-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
   category: structural
 - source: application.applicationservice.chat-service
   target: application.applicationservice.chat-model
@@ -8118,6 +8481,11 @@
   layer: application
   category: structural
 - source: application.applicationservice.claim-service
+  target: application.applicationfunction.advocate-hit-rate
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.claim-service
   target: application.applicationfunction.schema-change-flag
   predicate: serves
   layer: application
@@ -8231,6 +8599,11 @@
   predicate: serves
   layer: application
   category: structural
+- source: application.applicationservice.embedding-service
+  target: application.applicationfunction.possible-duplicate-finder
+  predicate: serves
+  layer: application
+  category: structural
 - source: application.applicationservice.extraction-port
   target: application.applicationfunction.individual-pre-review
   predicate: serves
@@ -8262,6 +8635,24 @@
   predicate: realizes
   layer: application
   targetLayer: product
+  category: structural
+- source: application.applicationservice.extraction-service
+  target: data-model.objectschema.extracted-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.extraction-service
+  target: data-model.objectschema.extraction-run
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.extraction-service
+  target: data-model.objectschema.triple-extraction-result
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
   category: structural
 - source: application.applicationservice.extraction-service
   target: application.applicationservice.embedding-service
@@ -8366,6 +8757,11 @@
   layer: application
   category: structural
 - source: application.applicationservice.from-scratch-review-service
+  target: application.applicationservice.source-extraction-service
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.from-scratch-review-service
   target: application.applicationservice.source-repository
   predicate: depends-on
   layer: application
@@ -8381,6 +8777,42 @@
   predicate: realizes
   layer: application
   targetLayer: product
+  category: structural
+- source: application.applicationservice.graph-analysis-service
+  target: data-model.objectschema.graph-metrics
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.graph-analysis-service
+  target: data-model.objectschema.graph-view
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.graph-analysis-service
+  target: data-model.objectschema.knowledge-graph
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.graph-analysis-service
+  target: data-model.objectschema.path-result
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.graph-analysis-service
+  target: data-model.objectschema.subgraph
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.graph-analysis-service
+  target: data-model.objectschema.subgraph-result
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
   category: structural
 - source: application.applicationservice.graph-analysis-service
   target: application.applicationservice.graph-engine
@@ -8414,6 +8846,11 @@
   layer: application
   targetLayer: product
   category: structural
+- source: application.applicationservice.graph-analysis-service
+  target: application.applicationcomponent.ontology-chat-tools
+  predicate: serves
+  layer: application
+  category: structural
 - source: application.applicationservice.grounding-adapter-port
   target: product.softwarecapability.reference-grounding
   predicate: realizes
@@ -8439,6 +8876,12 @@
   target: application.applicationcomponent.system-metrics-collector-adapter
   predicate: serves
   layer: application
+  category: structural
+- source: application.applicationservice.import-run-service
+  target: data-model.objectschema.import-run-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
   category: structural
 - source: application.applicationservice.import-run-service
   target: application.applicationservice.batch-run-repository
@@ -8496,6 +8939,11 @@
   category: structural
 - source: application.applicationservice.individual-vector-index
   target: application.applicationcomponent.ontology-chat-tools
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.individual-vector-index
+  target: application.applicationfunction.possible-duplicate-finder
   predicate: serves
   layer: application
   category: structural
@@ -8737,6 +9185,11 @@
   layer: application
   category: structural
 - source: application.applicationservice.ontology-repository
+  target: application.applicationfunction.possible-duplicate-finder
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.ontology-repository
   target: application.applicationfunction.proposal-document-export
   predicate: serves
   layer: application
@@ -8810,6 +9263,60 @@
   target: application.applicationprocess.schema-relationship-reflection-pipeline
   predicate: serves
   layer: application
+  category: structural
+- source: application.applicationservice.ontology-service
+  target: data-model.objectschema.attribute-definition-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.ontology-service
+  target: data-model.objectschema.concept-scheme-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.ontology-service
+  target: data-model.objectschema.dataset-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.ontology-service
+  target: data-model.objectschema.individual-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.ontology-service
+  target: data-model.objectschema.ontology-class-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.ontology-service
+  target: data-model.objectschema.predicate-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.ontology-service
+  target: data-model.objectschema.property-definition-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.ontology-service
+  target: data-model.objectschema.relationship-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.ontology-service
+  target: data-model.objectschema.taxonomy-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
   category: structural
 - source: application.applicationservice.ontology-service
   target: application.applicationservice.embedding-service
@@ -8896,7 +9403,22 @@
   targetLayer: motivation
   category: structural
 - source: application.applicationservice.ontology-service
+  target: application.applicationcomponent.ontology-chat-tools
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.ontology-service
   target: application.applicationcomponent.ontology-workspace-context
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.ontology-service
+  target: application.applicationcomponent.run-chat-tools
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.ontology-service
+  target: application.applicationfunction.advocate-lookup-tools
   predicate: serves
   layer: application
   category: structural
@@ -8904,6 +9426,12 @@
   target: application.applicationprocess.notes-to-claims-pipeline
   predicate: serves
   layer: application
+  category: structural
+- source: application.applicationservice.pipeline-registry
+  target: data-model.objectschema.pipeline-configuration-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
   category: structural
 - source: application.applicationservice.pipeline-registry
   target: product.softwarecapability.pipeline-configuration-and-selection
@@ -8978,6 +9506,11 @@
   layer: application
   category: structural
 - source: application.applicationservice.pipeline-selection-service
+  target: application.applicationservice.pipeline-registry
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.pipeline-selection-service
   target: product.softwarecapability.pipeline-configuration-and-selection
   predicate: realizes
   layer: application
@@ -8993,6 +9526,17 @@
   target: application.applicationcomponent.background-run-executor
   predicate: serves
   layer: application
+  category: structural
+- source: application.applicationservice.pipeline-selection-service
+  target: application.applicationcomponent.pipeline-orchestrator-factory
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.proposal-comparison-service
+  target: data-model.objectschema.proposed-operation
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
   category: structural
 - source: application.applicationservice.proposal-comparison-service
   target: application.applicationservice.ontology-repository
@@ -9017,7 +9561,25 @@
   targetLayer: product
   category: structural
 - source: application.applicationservice.proposal-service
+  target: data-model.objectschema.claim-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: data-model.objectschema.entity-source-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.proposal-service
   target: data-model.objectschema.operation-draft
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: data-model.objectschema.proposal-entity
   predicate: accesses
   layer: application
   targetLayer: data-model
@@ -9029,13 +9591,42 @@
   targetLayer: data-model
   category: structural
 - source: application.applicationservice.proposal-service
+  target: data-model.objectschema.proposal-link
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: data-model.objectschema.proposed-operation
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: data-model.objectschema.schema-change-annotation
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.proposal-service
   target: data-model.objectschema.suggested-fix
   predicate: accesses
   layer: application
   targetLayer: data-model
   category: structural
 - source: application.applicationservice.proposal-service
+  target: data-model.objectschema.text-edit
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.proposal-service
   target: application.applicationservice.approval-policy-repository
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: application.applicationservice.approval-policy-service
   predicate: depends-on
   layer: application
   category: structural
@@ -9051,6 +9642,11 @@
   category: structural
 - source: application.applicationservice.proposal-service
   target: application.applicationservice.entity-source-repository
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: application.applicationservice.import-run-service
   predicate: depends-on
   layer: application
   category: structural
@@ -9117,12 +9713,6 @@
   category: structural
 - source: application.applicationservice.proposal-service
   target: motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces
-  predicate: satisfies
-  layer: application
-  targetLayer: motivation
-  category: structural
-- source: application.applicationservice.proposal-service
-  target: motivation.requirement.a-decided-element-can-still-be-split
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -9243,6 +9833,11 @@
   category: structural
 - source: application.applicationservice.proposal-service
   target: application.applicationcomponent.advocate-chat-tools
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: application.applicationcomponent.interchange-chat-tools
   predicate: serves
   layer: application
   category: structural
@@ -9377,6 +9972,11 @@
   targetLayer: motivation
   category: structural
 - source: application.applicationservice.review-value-service
+  target: application.applicationservice.from-scratch-review-service
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.review-value-service
   target: application.applicationservice.pipeline-run-repository
   predicate: depends-on
   layer: application
@@ -9412,6 +10012,12 @@
   category: structural
 - source: application.applicationservice.review-why-service
   target: data-model.objectschema.litmus-test
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.review-why-service
+  target: data-model.objectschema.operation-draft
   predicate: accesses
   layer: application
   targetLayer: data-model
@@ -9515,6 +10121,11 @@
   layer: application
   targetLayer: motivation
   category: structural
+- source: application.applicationservice.source-extraction-service
+  target: application.applicationcomponent.source-chat-tools
+  predicate: serves
+  layer: application
+  category: structural
 - source: application.applicationservice.source-file-store
   target: product.softwarecapability.source-extraction
   predicate: realizes
@@ -9576,6 +10187,11 @@
   layer: application
   targetLayer: product
   category: structural
+- source: application.applicationservice.source-service
+  target: application.applicationcomponent.source-chat-tools
+  predicate: serves
+  layer: application
+  category: structural
 - source: application.applicationservice.sssom-export-service
   target: application.applicationservice.ontology-repository
   predicate: depends-on
@@ -9598,6 +10214,16 @@
   predicate: realizes
   layer: application
   targetLayer: product
+  category: structural
+- source: application.applicationservice.transaction-scope
+  target: application.applicationcomponent.canon-demo-dataset-loader
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.transaction-scope
+  target: application.applicationfunction.merge-individuals
+  predicate: serves
+  layer: application
   category: structural
 - source: application.applicationservice.versioning-service
   target: application.applicationservice.change-repository
@@ -9803,6 +10429,12 @@
   category: structural
 - source: business.businessprocess.check-benchmark-gold
   target: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
+  predicate: satisfies
+  layer: business
+  targetLayer: motivation
+  category: structural
+- source: business.businessprocess.check-benchmark-gold
+  target: motivation.requirement.review-has-one-duplicate-workflow
   predicate: satisfies
   layer: business
   targetLayer: motivation
@@ -11949,11 +12581,6 @@
   predicate: realizes
   layer: motivation
   category: structural
-- source: motivation.requirement.a-decided-element-can-still-be-split
-  target: motivation.goal.every-decision-becomes-data
-  predicate: realizes
-  layer: motivation
-  category: structural
 - source: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
   target: motivation.goal.every-decision-becomes-data
   predicate: realizes
@@ -12280,6 +12907,11 @@
   layer: motivation
   category: structural
 - source: motivation.requirement.review-columns-go-full-screen-together
+  target: motivation.goal.one-review-surface
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.review-has-one-duplicate-workflow
   target: motivation.goal.one-review-surface
   predicate: realizes
   layer: motivation
@@ -12735,6 +13367,11 @@
   layer: product
   category: structural
 - source: product.feature.advocates-page
+  target: product.feature.advocate-hit-rate
+  predicate: depends-on
+  layer: product
+  category: structural
+- source: product.feature.advocates-page
   target: motivation.requirement.advocates-advise-and-people-decide
   predicate: satisfies
   layer: product
@@ -13033,6 +13670,11 @@
 - source: product.feature.extraction-pre-review
   target: product.persona.ontology-curator
   predicate: serves
+  layer: product
+  category: structural
+- source: product.feature.fix-blocked-rules-from-review
+  target: product.feature.propose-mapping-rule-changes
+  predicate: depends-on
   layer: product
   category: structural
 - source: product.feature.fix-blocked-rules-from-review
@@ -13861,12 +14503,6 @@
   layer: product
   category: structural
 - source: product.milestone.extraction-you-can-trust-on-real-documents
-  target: motivation.requirement.a-decided-element-can-still-be-split
-  predicate: satisfies
-  layer: product
-  targetLayer: motivation
-  category: structural
-- source: product.milestone.extraction-you-can-trust-on-real-documents
   target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
   predicate: satisfies
   layer: product
@@ -14080,12 +14716,6 @@
 - source: product.softwarecapability.pipeline-configuration-and-selection
   target: motivation.goal.trustworthy-extraction-into-datasets
   predicate: supports
-  layer: product
-  targetLayer: motivation
-  category: structural
-- source: product.softwarecapability.proposal-review-and-apply
-  target: motivation.requirement.a-decided-element-can-still-be-split
-  predicate: satisfies
   layer: product
   targetLayer: motivation
   category: structural
@@ -15746,29 +16376,17 @@
   predicate: references
   layer: testing
   category: structural
-- source: testing.testcasesketch.a-decided-element-is-reopened-then-split
-  target: motivation.requirement.a-decided-element-can-still-be-split
-  predicate: satisfies
-  layer: testing
-  targetLayer: motivation
-  category: structural
-- source: testing.testcasesketch.a-decided-element-is-reopened-then-split
-  target: api.operation.split-individual
-  predicate: tests
-  layer: testing
-  targetLayer: api
-  category: structural
-- source: testing.testcasesketch.a-decided-element-is-reopened-then-split
-  target: application.applicationservice.proposal-service
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
 - source: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims
   target: api.operation.agree-with-claim
   predicate: tests
   layer: testing
   targetLayer: api
+  category: structural
+- source: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims
+  target: application.applicationcomponent.run-chat-tools
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims
   target: application.applicationprocess.claim-triage-pipeline
@@ -15860,18 +16478,6 @@
   layer: testing
   targetLayer: api
   category: structural
-- source: testing.testcasesketch.a-split-after-a-decision-writes-the-same-gold
-  target: motivation.requirement.a-decided-element-can-still-be-split
-  predicate: satisfies
-  layer: testing
-  targetLayer: motivation
-  category: structural
-- source: testing.testcasesketch.a-split-after-a-decision-writes-the-same-gold
-  target: application.applicationprocess.benchmark-gold-write-back
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
 - source: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
   target: api.operation.get-proposal-document
   predicate: tests
@@ -15883,6 +16489,12 @@
   predicate: tests
   layer: testing
   targetLayer: api
+  category: structural
+- source: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
+  target: application.applicationcomponent.interchange-chat-tools
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
   target: application.applicationfunction.proposal-document-export
@@ -15961,6 +16573,12 @@
   predicate: tests
   layer: testing
   targetLayer: business
+  category: structural
+- source: testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle
+  target: application.applicationcomponent.sqlite-ontology-repository
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle
   target: business.businessservice.pipeline-benchmarking-service
@@ -16226,6 +16844,24 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.late-matches-join-the-near-match-choice
+  target: motivation.requirement.review-has-one-duplicate-workflow
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.late-matches-join-the-near-match-choice
+  target: ux.actioncomponent.near-match-choice
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.late-matches-join-the-near-match-choice
+  target: ux.subview.near-match-card
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet
   target: ux.subview.litmus-operation
   predicate: tests
@@ -16383,6 +17019,12 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.rules-at-risk-read
+  target: data-model.objectschema.operation-draft
+  predicate: tests
+  layer: testing
+  targetLayer: data-model
+  category: structural
+- source: testing.testcasesketch.rules-at-risk-read
   target: product.feature.mapping-rules-at-risk
   predicate: tests
   layer: testing
@@ -16423,6 +17065,12 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.seeded-errors-are-built-and-scored-offline
+  target: data-model.objectschema.pre-review-verdict
+  predicate: tests
+  layer: testing
+  targetLayer: data-model
   category: structural
 - source: testing.testcasesketch.short-id-route-opens-the-one-matching-proposal
   target: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
@@ -16521,6 +17169,12 @@
   targetLayer: motivation
   category: structural
 - source: testing.testcasesketch.url-sources-refuse-private-addresses
+  target: application.applicationcomponent.http-page-fetcher
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.url-sources-refuse-private-addresses
   target: security.countermeasure.connect-time-address-check-for-url-sources
   predicate: tests
   layer: testing
@@ -16545,6 +17199,12 @@
   targetLayer: product
   category: structural
 - source: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule
+  target: ux.subview.mapping-rules
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule
   target: ux.view.propose-mapping-change-drawer
   predicate: tests
   layer: testing
@@ -16555,6 +17215,18 @@
   predicate: tests
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.write-gold-aliases-every-match
+  target: motivation.requirement.review-has-one-duplicate-workflow
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.write-gold-aliases-every-match
+  target: business.businessprocess.check-benchmark-gold
+  predicate: tests
+  layer: testing
+  targetLayer: business
   category: structural
 - source: testing.testcasesketch.write-gold-carries-schema-changes-and-scoring-counts-them-apart
   target: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
@@ -17561,6 +18233,23 @@
   targetLayer: motivation
   category: structural
 - source: ux.actioncomponent.gold-mark-correct
+  target: api.operation.apply-proposal
+  predicate: triggers
+  layer: ux
+  targetLayer: api
+  category: structural
+- source: ux.actioncomponent.near-match-choice
+  target: ux.dataconfig.use-inspector-model
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.actioncomponent.near-match-choice
+  target: motivation.requirement.review-has-one-duplicate-workflow
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.actioncomponent.near-match-choice
   target: api.operation.apply-proposal
   predicate: triggers
   layer: ux
@@ -19136,6 +19825,21 @@
   category: structural
 - source: ux.subview.metrics-panel
   target: ux.dataconfig.use-graph-metrics
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.subview.near-match-card
+  target: ux.dataconfig.use-classes-by-ids
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.subview.near-match-card
+  target: ux.dataconfig.use-individual
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.subview.near-match-card
+  target: ux.dataconfig.use-relationships-touching
   predicate: binds-to
   layer: ux
   category: structural
@@ -21125,6 +21829,11 @@
   layer: ux
   category: structural
 - source: ux.view.proposal-detail-view
+  target: ux.actioncomponent.near-match-choice
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.proposal-detail-view
   target: ux.actioncomponent.not-an-element-button
   predicate: composes
   layer: ux
@@ -21151,11 +21860,6 @@
   category: structural
 - source: ux.view.proposal-detail-view
   target: ux.actioncomponent.review-focus-toggle
-  predicate: composes
-  layer: ux
-  category: structural
-- source: ux.view.proposal-detail-view
-  target: ux.actioncomponent.use-possible-duplicate
   predicate: composes
   layer: ux
   category: structural
@@ -21221,6 +21925,11 @@
   category: structural
 - source: ux.view.proposal-detail-view
   target: ux.subview.mapping-rule-line
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: ux.subview.near-match-card
   predicate: composes
   layer: ux
   category: structural
@@ -21341,6 +22050,12 @@
   category: structural
 - source: ux.view.proposal-detail-view
   target: motivation.requirement.review-columns-go-full-screen-together
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: motivation.requirement.review-has-one-duplicate-workflow
   predicate: satisfies
   layer: ux
   targetLayer: motivation

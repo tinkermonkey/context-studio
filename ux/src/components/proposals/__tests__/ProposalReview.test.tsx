@@ -1029,8 +1029,12 @@ describe("the review page", () => {
     });
     const user = await renderPage();
 
-    expect(screen.getByTestId("review-possible-duplicates")).toHaveTextContent("Edit Checker");
-    await user.click(screen.getByTestId("review-use-possible-duplicate-ind-9"));
+    // One workflow (#2135): it is a near match like extraction's, chosen in the same place.
+    expect(screen.queryByTestId("review-possible-duplicates")).not.toBeInTheDocument();
+    expect(
+      within(screen.getByTestId("operation-near-match-option-ind-9")).getByRole("radio"),
+    ).toBeChecked();
+    await user.click(screen.getByTestId("review-correct"));
 
     await waitFor(() => expect(applies).toHaveLength(1));
     expect(applies[0]).toMatchObject({

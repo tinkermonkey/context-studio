@@ -90,6 +90,28 @@ body.dark-canvas .form-callout--error .form-callout__icon {
   min-width: 0;
 }
 
+/* The body carries the shell's light text colour (studio.css), so anything
+   that sits on a canvas surface and sets no colour of its own (the label
+   beside a checkbox, a native select, plain text in a modal) inherited
+   near-white text on the light canvas. The canvas surfaces, including the
+   modals, drawers and dropdown panels that render in a portal outside the
+   canvas element, take the canvas's text colour in both modes. Native
+   checkboxes, radios and range sliders take the accent on both canvases. */
+.shell-layout__canvas,
+.modal,
+.drawer,
+.dropdown-panel {
+  color: rgb(var(--canvas-fg-1));
+  accent-color: rgb(var(--accent-primary));
+}
+
+/* Native controls (checkbox, radio, range, date, file, scrollbar, select
+   list) draw their own chrome from the page's colour scheme. Without this the
+   dark canvas shows them as white boxes. */
+body.dark-canvas {
+  color-scheme: dark;
+}
+
 /* With chat open, the page pane is the scroller for page content, and an
    absolutely positioned element with no positioned ancestor in the page (a
    visually hidden live region) was laid out against the document instead,
