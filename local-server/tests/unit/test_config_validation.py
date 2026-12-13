@@ -414,7 +414,7 @@ class TestEmbeddingConfig:
     """The embedding.provider setting."""
 
     def test_defaults_to_the_real_model(self) -> None:
-        assert Settings().embedding.provider == EmbeddingProvider.SENTENCE_TRANSFORMER
+        assert Settings().embedding.provider == EmbeddingProvider.ONNX
 
     def test_accepts_fake(self) -> None:
         settings = Settings.model_validate({"embedding": {"provider": "fake"}})

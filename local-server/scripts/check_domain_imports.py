@@ -29,6 +29,8 @@ BANNED_IMPORTS = {
     "fastapi",
     "pydantic",
     "sentence_transformers",
+    "onnxruntime",
+    "tokenizers",
     "spacy",
     "networkx",
     "rdflib",
@@ -87,9 +89,6 @@ KNOWN_EXCEPTIONS: dict[tuple[str, str], frozenset[str]] = {
 # comment, so it is not paid for on every start. Keep this list short.
 DEFERRED_IMPORTS: dict[str, frozenset[str]] = {
     # Heavy packages kept off the start-up path
-    "adapters/embedding/sentence_transformer.py": frozenset(
-        {"sentence_transformers", "numpy", "sklearn.metrics.pairwise"}
-    ),
     "adapters/llm/anthropic_chat.py": frozenset({"anthropic"}),
     "adapters/llm/anthropic_provider.py": frozenset({"anthropic"}),
     "adapters/llm/provider_router.py": frozenset({"anthropic"}),

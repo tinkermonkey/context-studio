@@ -86,3 +86,15 @@ def test_every_requirement_is_pinned_in_the_constraints_file(name: str) -> None:
             unpinned.append(str(requirement))
 
     assert unpinned == []
+
+
+# The embedding model runs on onnxruntime (adapters/embedding/onnx_embedding.py, #1880). Nothing
+# may bring PyTorch back into the tests or the desktop payload, even as a transitive package.
+PYTORCH_PACKAGES = {"torch", "sentence-transformers", "transformers", "safetensors", "triton"}
+
+
+def test_constraints_pin_no_pytorch_or_sentence_transformers() -> None:
+    pinned = {canonicalize_name(c.name) for c in parsed_requirements("constraints.txt")}
+
+    assert pinned & PYTORCH_PACKAGES == set()
+    assert [name for name in pinned if name.startswith(("nvidia-", "cuda-"))] == []

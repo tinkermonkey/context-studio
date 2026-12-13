@@ -137,7 +137,7 @@ class EmbeddingService(Protocol):
 
 | Adapter | Location | Notes |
 |---|---|---|
-| `SentenceTransformerEmbedding` | `adapters/embedding/sentence_transformer.py` | Wraps existing `all-MiniLM-L12-v2` singleton. Thread-safe with retry logic. |
+| `OnnxEmbedding` | `adapters/embedding/onnx_embedding.py` | Runs the ONNX export of `all-MiniLM-L12-v2` with onnxruntime and tokenizers (no PyTorch). Thread-safe, lazy load, warm-up. |
 | `OpenAIEmbeddingAdapter` | (future) | Uses OpenAI's embedding API for higher-quality embeddings. |
 | `FakeEmbeddingService` | `tests/fakes/` | Returns deterministic fake embeddings for testing. |
 
@@ -815,7 +815,7 @@ This table maps every significant current source file to its destination in the 
 | `reference_api/sources/` | `adapters/reference/` | |
 | `reference_api/cache.py` | `adapters/reference/cache.py` | |
 | `reference_db/` | `adapters/persistence/sqlite/reference_repo.py` | |
-| `embeddings/generate_embeddings.py` | `adapters/embedding/sentence_transformer.py` | |
+| `embeddings/generate_embeddings.py` | `adapters/embedding/onnx_embedding.py` | |
 | `config.py` | `adapters/config/json_store.py` + `config.py` (minimal bootstrap) | |
 | `api/*.py` | `adapters/web/*.py` | Routes become thin adapters |
 | `api/admin/*.py` | `adapters/web/admin_routes.py` | |

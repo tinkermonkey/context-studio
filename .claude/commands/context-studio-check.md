@@ -12,7 +12,7 @@ Run all four in this order. Do not stop on the first failure — collect every r
 cd local-server && source .venv/bin/activate && python scripts/check_domain_imports.py
 ```
 
-Exit 0 = clean. Any output = a `domain/` file imports infrastructure (banned: `adapters`, `sqlalchemy`, `fastapi`, `pydantic`, `sentence_transformers`, `spacy`, `networkx`, `rdflib`, `duckdb`, `openai`, `anthropic`, `httpx`, `uvicorn`, `utils`).
+Exit 0 = clean. Any output = a `domain/` file imports infrastructure (banned: `adapters`, `sqlalchemy`, `fastapi`, `pydantic`, `sentence_transformers`, `onnxruntime`, `tokenizers`, `spacy`, `networkx`, `rdflib`, `duckdb`, `openai`, `anthropic`, `httpx`, `uvicorn`, `utils`).
 
 ## 2. Selector contract (frontend)
 

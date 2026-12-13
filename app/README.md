@@ -21,7 +21,7 @@ The shell runs what it finds in `payload/` (copied into the app bundle as `Conte
 payload/python/bin/python3        relocatable CPython (python-build-standalone, pinned and checked by digest) with the packages of local-server/requirements-runtime.txt, each at the version in local-server/constraints.txt
 payload/server/desktop_entry.py   the server: local-server's code, migrations, pipeline configs and data files
 payload/ui/                       the same-origin UI build (npm run build:desktop in ux/)
-payload/model/                    the sentence-transformer model, loaded from disk and never downloaded
+payload/model/                    the embedding model (its ONNX export and tokenizer), loaded from disk and never downloaded
 ```
 
 The shell starts the server with
@@ -33,7 +33,7 @@ payload/python/bin/python3 -I -B payload/server/desktop_entry.py \
 
 ### The pinned packages
 
-`local-server/constraints.txt` pins every package, direct and transitive, to one version: the versions CI runs the tests on and the ones the payload ships. `build_payload.sh` and both CI installs pass it to pip with `-c`, so a package that is newer on build day does not get into the app. It is resolved for Python 3.14 across platforms (uv's `--universal`), so the one file serves this macOS arm64 build and the Linux CI runners: packages only Linux needs (CUDA wheels for PyTorch) carry an environment marker and are skipped here.
+`local-server/constraints.txt` pins every package, direct and transitive, to one version: the versions CI runs the tests on and the ones the payload ships. `build_payload.sh` and both CI installs pass it to pip with `-c`, so a package that is newer on build day does not get into the app. It is resolved for Python 3.14 across platforms (uv's `--universal`), so the one file serves this macOS arm64 build and the Linux CI runners: packages only one platform needs (the Windows terminal colour package, say) carry an environment marker and are skipped where they do not apply.
 
 To move to newer releases, run `local-server/scripts/refresh_constraints.sh` (`--keep` re-pins only what a requirements file changed), run the unit tests, rebuild the payload and run `app/check_payload.py`, then commit the file. A unit test (`tests/unit/test_requirements_runtime.py`) fails when a requirement is not pinned in it.
 
@@ -50,14 +50,19 @@ cd app && npm ci          # once: the Tauri CLI
 
 It builds the payload, ad-hoc signs every Mach-O file in it (`.so`, `.dylib`, executables; Tauri leaves the files in Resources alone), runs `tauri build --bundles app,dmg` (which signs the app over them: `bundle.macOS.signingIdentity` is `-`), then runs `codesign --verify --deep --strict` and prints the app and DMG sizes and the file count.
 
-There is no size limit. On each release, watch the app size and the download (DMG) size, and look for unused dependencies and files that can be removed. The main known saving is dropping PyTorch by running embeddings without it ([#1880](https://github.com/tinkermonkey/context-studio/issues/1880)).
+There is no size limit. On each release, watch the app size and the download (DMG) size, and look for unused dependencies and files that can be removed. Embeddings run on onnxruntime, not PyTorch ([#1880](https://github.com/tinkermonkey/context-studio/issues/1880)); the biggest packages left are pyarrow, onnxruntime, scipy, DuckDB and gRPC.
 
-Measured on 2026-12-02 (PR #1876, release build, Apple silicon, one MacBook; the numbers move with the payload and the machine):
+Measured on 2026-12-13 (#1880, release build, Apple silicon, one MacBook; the numbers move with the payload and the machine). The "before" column is `main` at the commit before #1880, built the same way:
 
-| What | Measured | Start-up target |
+| What | Before #1880 (PyTorch) | After (onnxruntime) | Start-up target |
+|---|---|---|---|
+| App | 1583 MiB apparent size (`du -sA`), 36,414 files | 879 MiB, 21,867 files | none |
+| DMG | 560 MiB | 371 MiB | none |
+
+The DMGs were made from each .app with `hdiutil` at `zlib-level=9`, the format and level Tauri uses, because Tauri's own DMG step needs Finder to answer AppleScript and timed out here. The start-up times below were measured on 2026-12-02 (PR #1876), before the payload changed; they have not been measured again.
+
+| What | Measured 2026-12-02 | Start-up target |
 |---|---|---|
-| App | 1596 MiB apparent size (`du -sA`), 40,473 files; 1675 MiB allocated | none |
-| DMG | 556 MiB | none |
 | First launch, no data folder: window shows the UI | 5.0 s | 10 s ([#1721](https://github.com/tinkermonkey/context-studio/issues/1721)) |
 | Warm launches | 3.6 s and 4.2 s | 10 s |
 

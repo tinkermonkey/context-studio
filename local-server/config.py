@@ -526,7 +526,7 @@ class SyncConfig(BaseModel):
 class EmbeddingProvider(str, Enum):
     """Which embedding service the back end runs."""
 
-    SENTENCE_TRANSFORMER = "sentence_transformer"
+    ONNX = "onnx"
     FAKE = "fake"
 
 
@@ -534,17 +534,18 @@ class EmbeddingConfig(BaseModel):
     """Embedding service configuration."""
 
     provider: EmbeddingProvider = Field(
-        default=EmbeddingProvider.SENTENCE_TRANSFORMER,
+        default=EmbeddingProvider.ONNX,
         description=(
-            "'sentence_transformer' loads the real model (downloaded from huggingface.co "
-            "on first use); 'fake' uses a deterministic hash embedding with no semantic "
+            "'onnx' runs the real model (all-MiniLM-L12-v2's ONNX export, downloaded from "
+            "huggingface.co on first use); 'fake' uses a deterministic hash embedding with no semantic "
             "similarity, for tests and the E2E back end"
         ),
     )
     model_path: Optional[str] = Field(
         default=None,
         description=(
-            "Folder holding the sentence-transformer model, loaded from disk instead of "
+            "Folder holding the embedding model's files (its ONNX export, tokenizer and "
+            "pooling settings), loaded from disk instead of "
             "downloaded from huggingface.co; null downloads it on first use. The desktop "
             "app sets it to the model in its bundle"
         ),

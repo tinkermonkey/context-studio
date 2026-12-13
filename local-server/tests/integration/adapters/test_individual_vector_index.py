@@ -155,13 +155,13 @@ class TestRealEmbeddingRecognition:
         # model isn't cached in this environment.
         os.environ.setdefault("HF_HUB_OFFLINE", "1")
         os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
-        from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
+        from adapters.embedding.onnx_embedding import OnnxEmbedding
 
         try:
-            emb = SentenceTransformerEmbedding()
+            emb = OnnxEmbedding()
             emb.embed("warmup")
         except Exception as exc:  # model not cached offline in this env
-            pytest.skip(f"SentenceTransformer model unavailable offline: {exc}")
+            pytest.skip(f"Embedding model unavailable offline: {exc}")
         _seed(
             factory,
             [

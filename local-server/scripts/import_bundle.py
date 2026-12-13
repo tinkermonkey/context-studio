@@ -26,7 +26,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from sqlalchemy.orm import sessionmaker
 
-from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
+from adapters.embedding.onnx_embedding import OnnxEmbedding
 from adapters.events.change_recorder import ChangeEventRecorder
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.approval_policy_repo import SQLiteApprovalPolicyRepository
@@ -167,7 +167,7 @@ def main() -> int:
         operations_db_url=f"sqlite:///{settings.database.operations_db_path}",
     )
     session_factory = db_manager.get_local_session_factory()
-    embedding_service = SentenceTransformerEmbedding(model_name="all-MiniLM-L12-v2")
+    embedding_service = OnnxEmbedding(model_name="all-MiniLM-L12-v2")
     importer = build_bundle_importer(session_factory, embedding_service)
 
     print(f"Importing bundle {args.bundle} into {settings.database.local_db_path} ...")

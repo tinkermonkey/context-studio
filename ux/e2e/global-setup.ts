@@ -45,19 +45,19 @@ async function waitForUrl(url: string, timeoutMs: number, label: string): Promis
  */
 function checkEmbeddingModelAvailable(): void {
   const config = JSON.parse(readFileSync(resolve(BACKEND_DIR, "config.e2e.json"), "utf-8"));
-  const provider = config.embedding?.provider ?? "sentence_transformer";
-  if (provider !== "sentence_transformer") {
+  const provider = config.embedding?.provider ?? "onnx";
+  if (provider !== "onnx") {
     console.log(`[e2e] embedding provider: ${provider} (no model download needed)`);
     return;
   }
   try {
     execSync(
-      `${VENV_PYTHON} -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L12-v2')"`,
+      `${VENV_PYTHON} -c "from adapters.embedding.onnx_embedding import OnnxEmbedding; OnnxEmbedding()._ensure_model_loaded()"`,
       { cwd: BACKEND_DIR, stdio: "pipe" },
     );
   } catch {
     throw new Error(
-      "[e2e] config.e2e.json sets embedding.provider to 'sentence_transformer', but the model " +
+      "[e2e] config.e2e.json sets embedding.provider to 'onnx', but the model " +
         "all-MiniLM-L12-v2 can't be loaded here (huggingface.co unreachable and no local cache?). " +
         'Set "embedding": {"provider": "fake"} in local-server/config.e2e.json, or make the model available.',
     );

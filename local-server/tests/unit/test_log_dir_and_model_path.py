@@ -1,13 +1,12 @@
 """Unit tests for the two settings the desktop app needs: the log folder and the model folder."""
 
-import sys
 from pathlib import Path
-from types import ModuleType
 from unittest.mock import MagicMock
 
 import pytest
 
-from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
+from adapters.embedding import onnx_embedding
+from adapters.embedding.onnx_embedding import OnnxEmbedding
 from config import EmbeddingConfig
 from utils import logger as logger_module
 
@@ -48,23 +47,22 @@ class TestModelPath:
     def test_a_model_path_is_loaded_from_disk_instead_of_by_name(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        loaded = MagicMock()
-        sentence_transformers = ModuleType("sentence_transformers")
-        sentence_transformers.SentenceTransformer = loaded  # type: ignore[attr-defined]
-        monkeypatch.setitem(sys.modules, "sentence_transformers", sentence_transformers)
+        download = MagicMock()
+        monkeypatch.setattr(onnx_embedding, "snapshot_download", download)
 
-        service = SentenceTransformerEmbedding(model_path="/bundle/models/all-MiniLM-L12-v2")
-        service.warm_up()
-        loaded.assert_called_once_with("/bundle/models/all-MiniLM-L12-v2")
+        service = OnnxEmbedding(model_path="/bundle/models/all-MiniLM-L12-v2")
+
+        assert service._model_dir() == Path("/bundle/models/all-MiniLM-L12-v2")
         assert service.model_name == "all-MiniLM-L12-v2"
+        download.assert_not_called()
 
-    def test_with_no_model_path_the_model_is_loaded_by_name(
+    def test_with_no_model_path_the_model_files_come_from_the_hub_by_name(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        loaded = MagicMock()
-        sentence_transformers = ModuleType("sentence_transformers")
-        sentence_transformers.SentenceTransformer = loaded  # type: ignore[attr-defined]
-        monkeypatch.setitem(sys.modules, "sentence_transformers", sentence_transformers)
+        download = MagicMock(return_value="/hub/cache/all-MiniLM-L12-v2")
+        monkeypatch.setattr(onnx_embedding, "snapshot_download", download)
 
-        SentenceTransformerEmbedding().warm_up()
-        loaded.assert_called_once_with("all-MiniLM-L12-v2")
+        assert OnnxEmbedding()._model_dir() == Path("/hub/cache/all-MiniLM-L12-v2")
+        download.assert_called_once_with(
+            "sentence-transformers/all-MiniLM-L12-v2", allow_patterns=onnx_embedding.MODEL_FILES
+        )

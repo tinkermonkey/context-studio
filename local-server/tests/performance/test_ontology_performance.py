@@ -142,17 +142,14 @@ def test_update_classes(num_classes: int, max_time: float) -> None:
 @pytest.mark.performance
 @pytest.mark.nlp
 def test_bulk_insert_100_classes_real_embedding() -> None:
-    """Measure throughput of inserting 100 classes with real SentenceTransformer embedding.
+    """Measure throughput of inserting 100 classes with real ONNX embedding.
 
-    This test requires the sentence-transformers library to be installed.
+    This test requires the embedding model to be available.
     """
-    try:
-        from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
-    except ImportError:
-        pytest.skip("SentenceTransformer not installed")
+    from adapters.embedding.onnx_embedding import OnnxEmbedding
 
     repository = FakeOntologyRepository()
-    embedding_service = SentenceTransformerEmbedding()
+    embedding_service = OnnxEmbedding()
     event_publisher = FakeEventPublisher()
     service = OntologyService(
         cast(OntologyRepository, repository), embedding_service, event_publisher

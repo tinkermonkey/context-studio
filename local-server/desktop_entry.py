@@ -69,7 +69,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> DesktopPaths:
     parser.add_argument(
         "--model-dir",
         type=Path,
-        help="folder with the sentence-transformer model; loaded from disk, never downloaded",
+        help="folder with the embedding model's ONNX export and tokenizer files; loaded from disk, never downloaded",
     )
     parser.add_argument(
         "--exit-on-stdin-eof",
