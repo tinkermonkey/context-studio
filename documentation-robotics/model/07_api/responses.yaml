@@ -1934,7 +1934,7 @@ api.responses.split-individual-responses:
   type: responses
   layer_id: api
   name: split-individual-responses
-  description: "201: the proposal after the split (ChangeProposalResponse); 404 no proposal; 409 the proposal or operation can't be split; 422 the parts or carry are invalid (ChangeProposalValidationErrorResponse)."
+  description: "201: the proposal after the split (ChangeProposalResponse); 404 no proposal; 409 the proposal or operation can't be split, or reopening the decided element is refused (detail.blocking lists what uses it); nothing changed; 422 the parts or carry are invalid (ChangeProposalValidationErrorResponse)."
   source_reference:
     provenance: manual
     locations:

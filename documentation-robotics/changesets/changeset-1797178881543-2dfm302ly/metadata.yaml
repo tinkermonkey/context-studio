@@ -12,7 +12,8 @@ description: |-
 
   **Done when:** splitting an accepted element from the inspector gives the same proposal state and the same gold as splitting it before accepting, with the earlier decision superseded, not deleted; tests cover the service, the route, the inspector and write-gold.
 created: 2026-12-13T16:21:21.580Z
-status: staged
+modified: 2026-12-13T17:01:08.490Z
+status: committed
 baseSnapshot: v2:sha256:dd661b8c58819a4be1a930a8c5c229329904da4e1ccfea6a97db9d257eeb48cb
 origin:
   kind: plan
