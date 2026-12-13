@@ -36,7 +36,12 @@
      "start": 39,
      "end": 105
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:22:45.822589Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "mastodon-front-end",
@@ -57,7 +62,12 @@
      "start": 84,
      "end": 104
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:22:48.245621Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "ruby-on-rails",
@@ -82,7 +92,12 @@
    ],
    "acceptable_classes": [
     "technology.artifact"
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:22:58.892520Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "react-js",
@@ -99,7 +114,12 @@
    ],
    "acceptable_classes": [
     "technology.artifact"
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:23:00.602203Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "ruby",
@@ -113,7 +133,12 @@
      "start": 404,
      "end": 520
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:23:02.704723Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "node-js",
@@ -127,7 +152,12 @@
      "start": 404,
      "end": 520
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:23:04.310647Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "postgresql",
@@ -141,7 +171,12 @@
      "start": 404,
      "end": 520
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:23:05.697476Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "redis",
@@ -155,7 +190,12 @@
      "start": 404,
      "end": 520
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:23:06.283449Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "vite",
@@ -169,7 +209,12 @@
      "start": 1728,
      "end": 1827
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:23:08.566843Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "docker",
@@ -183,21 +228,23 @@
      "start": 2051,
      "end": 2111
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:23:10.494579Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "development-environment",
    "title": "development environment",
-   "class": "technology.artifact",
+   "class": "technology.node",
    "tier": "core",
    "description": "The set of configuration values for changing and maintaining the application locally; the default, shipped with Mastodon.",
    "aliases": [
     "development",
     "development mode"
    ],
-   "data": {
-    "artifact_type": "configuration"
-   },
    "evidence": [
     {
      "quote": "`development` -- for changing and maintaining the application locally",
@@ -210,22 +257,22 @@
      "end": 1128
     }
    ],
-   "acceptable_classes": [
-    "technology.node"
-   ]
+   "acceptable_classes": [],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:23:45.150486Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "production-environment",
    "title": "production environment",
-   "class": "technology.artifact",
+   "class": "technology.node",
    "tier": "core",
    "description": "The set of configuration values for real world deployment and usage; shipped with Mastodon.",
    "aliases": [
     "production"
    ],
-   "data": {
-    "artifact_type": "configuration"
-   },
    "evidence": [
     {
      "quote": "`production` -- for real world deployment and usage",
@@ -238,23 +285,23 @@
      "end": 1077
     }
    ],
-   "acceptable_classes": [
-    "technology.node"
-   ]
+   "acceptable_classes": [],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:23:49.175529Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "test-environment",
    "title": "test environment",
-   "class": "technology.artifact",
+   "class": "technology.node",
    "tier": "supporting",
    "description": "The set of configuration values for running the automated test suite; shipped with Mastodon.",
    "aliases": [
     "test",
     "testing"
    ],
-   "data": {
-    "artifact_type": "configuration"
-   },
    "evidence": [
     {
      "quote": "`test` -- for running the automated test suite",
@@ -262,9 +309,12 @@
      "end": 894
     }
    ],
-   "acceptable_classes": [
-    "technology.node"
-   ]
+   "acceptable_classes": [],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:23:51.802339Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "env-file",
@@ -284,7 +334,12 @@
      "start": 1305,
      "end": 1374
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:23:54.477268Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "top-level-docker-configuration",
@@ -301,7 +356,12 @@
      "start": 2051,
      "end": 2155
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:23:57.751758Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "devcontainer-docker-configuration",
@@ -322,7 +382,12 @@
      "start": 2205,
      "end": 2338
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:24:02.307466Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "development-admin-account",
@@ -340,7 +405,12 @@
      "start": 1899,
      "end": 1954
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:24:08.606518Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "follow-framework-standard-practices",
@@ -357,7 +427,12 @@
      "start": 106,
      "end": 190
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:24:13.719835Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "db-seed",
@@ -374,7 +449,12 @@
      "start": 1984,
      "end": 2025
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:24:19.828947Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "key": "docker-config-unfit-for-development",
@@ -388,7 +468,12 @@
      "start": 2164,
      "end": 2203
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:24:42.244975Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   }
  ],
  "relationships": [
@@ -403,7 +488,12 @@
      "start": 39,
      "end": 105
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:24:46.028792Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "source": "ruby-on-rails",
@@ -416,7 +506,12 @@
      "start": 39,
      "end": 105
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:24:47.972232Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "source": "react-js",
@@ -429,7 +524,12 @@
      "start": 39,
      "end": 105
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:24:51.799777Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "source": "ruby",
@@ -442,7 +542,12 @@
      "start": 404,
      "end": 520
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:24:58.734000Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "source": "node-js",
@@ -455,7 +560,12 @@
      "start": 404,
      "end": 520
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:24:59.745638Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "source": "postgresql",
@@ -468,7 +578,12 @@
      "start": 404,
      "end": 520
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:25:00.566068Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "source": "redis",
@@ -481,7 +596,12 @@
      "start": 404,
      "end": 520
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:25:01.334086Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   },
   {
    "source": "vite",
@@ -494,7 +614,12 @@
      "start": 1728,
      "end": 1827
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:25:03.329271Z",
+    "proposal": "ef173b4d-8c0a-48da-8694-dbe6a58f4b92"
+   }
   }
  ],
  "excluded": [
