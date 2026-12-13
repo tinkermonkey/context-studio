@@ -1,0 +1,14 @@
+id: changeset-1797184686466-feyhcf8gx
+name: extract-1448-final
+description: "As-built record of the data graph on Heimdall's layer-lanes layout with searchable selectors (#1448, #1318) at the PR's final commit; verifies the plan data-graph-heimdall-components."
+created: 2026-12-13T17:58:06.480Z
+modified: 2026-12-13T17:59:03.660Z
+status: recorded
+baseSnapshot: v2:sha256:86e2f098bfa271d15b9efa1d8a6ed365a31a8b38f91743886fbf4a6572f8547f
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797183907579-0n6aib9mj
+scope:
+  since: origin/main
+  codeCommit: 2953059ba1f34188f08c2404dd5eeca6f463b093

@@ -119,12 +119,12 @@ ux.subview.graph-canvas:
   type: subview
   layer_id: ux
   name: Graph Canvas
-  description: Interactive ontology graph (Heimdall GraphCanvas) with layers and layouts.
+  description: Interactive ontology graph (Heimdall GraphCanvas) with layers and layouts. Organic, clustered and orthogonal are Heimdall layout engines; Layered is Heimdall's layer-lanes layout (one lane per layer in legend colors, links categorized cross-layer or within-layer, reach highlighting on the selected node).
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
       - file: ux/src/components/graph/GraphCanvas.tsx
-        symbol: GraphCanvas
+        symbol: GraphCanvasComponent
   metadata:
     created_at: 2026-11-19T15:02:28.473Z
     updated_at: 2026-11-19T15:02:28.473Z
@@ -873,4 +873,29 @@ ux.subview.near-match-card:
   metadata:
     created_at: 2026-12-13T16:33:18.009Z
     updated_at: 2026-12-13T16:33:18.009Z
+    version: 1
+ux.subview.graph-layer-toolbar:
+  id: 9b6d2970-725a-46fa-98c9-2771b8b23317
+  path: ux.subview.graph-layer-toolbar
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Graph Layer Toolbar
+  description: "Filter toolbar of the graph view: searchable Layers and Classes selectors (Heimdall FilterDropdown), node kind, layout, and the focus controls while a node is focused."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/graph/GraphLayerToolbar.tsx
+        symbol: GraphLayerToolbar
+  accepted_gaps:
+    - direction: outgoing
+      predicate: binds-to
+      other_spec_node_id: ux.dataconfig
+      reason: "Props-only subview: the toolbar takes the view and the filter as props and calls no hooks; the data comes from graph-view's use-graph-view binding."
+      decided_by: agent
+      decided_at: 2026-12-13T17:57:30.022Z
+      changeset: changeset-1797183907579-0n6aib9mj
+  metadata:
+    created_at: 2026-12-13T17:45:18.512Z
+    updated_at: 2026-12-13T17:45:18.512Z
     version: 1

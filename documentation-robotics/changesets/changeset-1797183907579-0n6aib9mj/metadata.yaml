@@ -1,0 +1,15 @@
+id: changeset-1797183907579-0n6aib9mj
+name: data-graph-heimdall-components
+description: |-
+  Move the data graph (/app/graph) onto Heimdall 0.24's current graph components and make its Layers and Classes selectors searchable (#1448, #1318).
+
+  **In scope:** `ux.subview.graph-canvas` (the Layered layout becomes Heimdall's `layer-lanes` layout with lane colors and link categories; our layout code and layer-header pseudo-nodes go), `ux.view.graph-view` (searchable Layers and Classes selectors in the filter toolbar), the `graph.css` measurement workaround for heimdall#331 (removed), and the dev-only fix to the `ece7e0bf5998` operations migration (#2147).
+
+  **Done when:** the model describes the lanes-based Layered layout and the searchable selectors, and the registry no longer lists the layer-header test id.
+created: 2026-12-13T17:45:07.592Z
+modified: 2026-12-13T17:59:03.635Z
+status: committed
+baseSnapshot: v2:sha256:0bff8601729f5c488e27c8dafa440f5c5ca4f31ca60ac676c91d5aab9811c917
+origin:
+  kind: plan
+purpose: plan

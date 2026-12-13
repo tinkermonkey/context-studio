@@ -1,0 +1,14 @@
+id: changeset-1797184388058-ner4pv2rf
+name: extract-c19d694..8c40dcb
+description: "As-built record of the data graph on Heimdall's layer-lanes layout with searchable Layers and Classes selectors (#1448, #1318); verifies the plan data-graph-heimdall-components."
+created: 2026-12-13T17:53:08.067Z
+modified: 2026-12-13T17:59:03.659Z
+status: recorded
+baseSnapshot: v2:sha256:0bff8601729f5c488e27c8dafa440f5c5ca4f31ca60ac676c91d5aab9811c917
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797183907579-0n6aib9mj
+scope:
+  since: main
+  codeCommit: 8c40dcb88034001521bae9c51adb126730281c95

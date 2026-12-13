@@ -5106,11 +5106,6 @@
   layer: application
   category: structural
 - source: application.applicationcollaboration.hexagonal-port-adapter-wiring
-  target: application.applicationcomponent.sentence-transformer-embedding-adapter
-  predicate: aggregates
-  layer: application
-  category: structural
-- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
   target: application.applicationcomponent.source-chat-tools
   predicate: aggregates
   layer: application
@@ -21138,6 +21133,11 @@
   category: structural
 - source: ux.view.graph-view
   target: ux.subview.graph-canvas
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.graph-view
+  target: ux.subview.graph-layer-toolbar
   predicate: composes
   layer: ux
   category: structural
