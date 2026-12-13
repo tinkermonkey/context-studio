@@ -537,7 +537,7 @@ api.response.reference-search-response-schema:
   type: response
   layer_id: api
   name: ReferenceSearchResponseSchema
-  description: Response containing paginated external reference search results with total count
+  description: Response containing external reference search results with total count; sources_failed lists each source that failed or timed out with the reason, and the other sources' results still come back.
   attributes:
     description: API response schema for reference  search  response
   source_reference:
@@ -556,7 +556,7 @@ api.response.reference-relations-response-schema:
   type: response
   layer_id: api
   name: ReferenceRelationsResponseSchema
-  description: Response containing typed relations for a concept from external knowledge sources
+  description: Response containing typed relations for a concept from external knowledge sources; sources_failed lists each source that failed or timed out with the reason, and the other sources' relations still come back.
   attributes:
     description: API response schema for reference  relations  response
   source_reference:
@@ -1301,24 +1301,6 @@ api.response.proposal-comparison-response:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
-api.response.recognition-preview-response:
-  id: 6135a995-d81f-4831-a3ef-fd328c90537a
-  path: api.response.recognition-preview-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: RecognitionPreviewResponse
-  attributes:
-    description: RecognitionPreviewResponse
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/extraction.py
-        symbol: RecognitionPreviewResponse
-  metadata:
-    created_at: 2026-11-19T15:15:02.501Z
-    updated_at: 2026-11-19T15:15:02.501Z
-    version: 1
 api.response.resume-batch-response:
   id: a86f4a1a-27ac-44f8-b9ac-e39c41a9044e
   path: api.response.resume-batch-response
@@ -1470,7 +1452,7 @@ api.response.gold-decision-response:
   type: response
   layer_id: api
   name: GoldDecisionResponse
-  description: One reviewer or policy decision on a proposal operation (gold), returned in a paged list and the JSONL export; carries the origin (pipeline, version, model) of the proposal it decides.
+  description: One reviewer or policy decision on a proposal operation (gold), returned in a paged list and the JSONL export; carries the origin (pipeline, version, model) of the proposal it decides, and its annotations, with schema_change {claim_id, claim_key, text, intended_class} when the review flagged one (#2131).
   attributes:
     description: One reviewer or policy decision on a proposal operation (gold)
   source_reference:

@@ -35,7 +35,6 @@ import { EvidencePack, TypeQuestions } from "./TypeQuestions";
 import type { OperationContext } from "../useOperationContext";
 import { CaptionedEvidence, ChangeBlock, ClassRefs, WhyBlock, newInProposal } from "./ReviewChange";
 import { NearMatchChoice } from "../SourcePassage";
-import { PossibleDuplicates } from "./PossibleDuplicates";
 import {
   CREATE_NEW,
   isNearMatch,
@@ -67,7 +66,8 @@ import {
 import { LitmusAdvice, litmusSuggestion } from "./LitmusAdvice";
 import { LitmusChange } from "./LitmusChange";
 import type { ReviewSchema } from "./reviewSchema";
-import type { GoldDraft, Tier } from "./goldModel";
+import type { GoldDraft, SchemaChangeLink, Tier } from "./goldModel";
+import { SchemaChangeFlag } from "./SchemaChangeFlag";
 import {
   END_REJECTED_REASON,
   carriedBySplit,
@@ -136,6 +136,12 @@ export interface ReviewInspectorProps {
   decidedBy?: string;
   /** The proposal was reverted: what it applied reads as reverted. */
   reverted?: boolean;
+  /**
+   * A decided operation's schema finding (#2131): the proposal to record it
+   * on, and the flag its decision already links. Absent where it can't be
+   * flagged (undecided, or the proposal was reverted).
+   */
+  schemaChange?: { proposalId: string; link?: SchemaChangeLink };
   /** Open one of the operation's long text changes in the wide diff (#1661). */
   onWide?: (field: string) => void;
   /** A relationship type's operation (#1662): its decision, triple editor and questions. */
@@ -177,8 +183,6 @@ export interface ReviewInspectorProps {
   /** Accept it with a corrected title and, when picked, another class (#2069). */
   onAcceptWithTitle?: (title: string, classId?: string) => void;
   onCorrect: () => void;
-  /** Accept an individual create as an existing individual it may duplicate (#2067). */
-  onUseExisting?: (individualId: string) => void;
   onPickClass: (classId: string) => void;
   /** Accept a relationship with another predicate, source or target. */
   onAcceptEdited: (edit: Record<string, string>) => void;
@@ -523,6 +527,7 @@ export function ReviewInspector({
   staleCause,
   decidedBy,
   reverted = false,
+  schemaChange,
   onWide,
   type,
   operations,
@@ -545,7 +550,6 @@ export function ReviewInspector({
   titlePrompt = 0,
   onAcceptWithTitle,
   onCorrect,
-  onUseExisting,
   onPickClass,
   onAcceptEdited,
   onReject,
@@ -773,9 +777,6 @@ export function ReviewInspector({
           </FormCallout>
         )
       )}
-      {element && canDecide && onUseExisting && (
-        <PossibleDuplicates operation={operation} onUse={onUseExisting} busy={busy} />
-      )}
       {nearMatch && (
         <NearMatchChoice
           operation={operation}
@@ -784,6 +785,7 @@ export function ReviewInspector({
           choice={nearChoice}
           onChoose={onNearChoice}
           disabled={busy}
+          cardBeside="#review-inspector"
         />
       )}
       <div className="review-chips">
@@ -1092,6 +1094,16 @@ export function ReviewInspector({
                 : "Changing it reopens this relationship."}
           </span>
         </>
+      )}
+      {schemaChange && !reverted && (
+        <SchemaChangeFlag
+          key={schemaChange.link?.claim_id ?? "none"}
+          proposalId={schemaChange.proposalId}
+          taxonomyId={taxonomyId}
+          operationId={operation.id}
+          link={schemaChange.link}
+          busy={busy}
+        />
       )}
     </Block>
   );

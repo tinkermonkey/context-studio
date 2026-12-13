@@ -27,6 +27,8 @@ export interface SchemaNodeGroundingOutputSummary {
     match_rationale?: string;
   }>;
   total_candidates_evaluated?: number;
+  /** Reference sources that could not be queried during the run, each with its reason. */
+  failed_sources?: Array<{ source: string; reason: string }>;
 }
 
 export interface SchemaNodeDefinitionRefinementOutputSummary {

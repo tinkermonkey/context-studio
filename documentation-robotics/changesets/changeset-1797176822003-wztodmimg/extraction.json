@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797176822003-wztodmimg",
+  "changesetName": "schema-change-review-outcome-as-built",
+  "gitHead": "279b225c37631316a19d35edc46bb9140aebb4f0",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-13T15:50:59.107Z",
+  "staged": [
+    {
+      "id": "application.applicationfunction.flag-schema-change-tool",
+      "file": "local-server/adapters/chat/proposal_tools.py",
+      "symbol": "FlagSchemaChangeTool",
+      "name": "FlagSchemaChangeTool",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "api.requestbody.schema-change-request",
+      "file": "local-server/adapters/web/schemas/proposals.py",
+      "symbol": "SchemaChangeRequest",
+      "name": "SchemaChangeRequest",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-a-re-split-of-the-reason-keeps-the-schema-change",
+      "file": "local-server/tests/integration/versioning/test_schema_change_flag.py",
+      "symbol": "test_a_re_split_of_the_reason_keeps_the_schema_change",
+      "name": "test_a_re_split_of_the_reason_keeps_the_schema_change",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-route-test-a-bad-body-is-422",
+      "file": "local-server/tests/integration/versioning/test_schema_change_flag.py",
+      "symbol": "TestRoute.test_a_bad_body_is_422",
+      "name": "TestRoute.test_a_bad_body_is_422",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-route-test-an-undecided-operation-is-409",
+      "file": "local-server/tests/integration/versioning/test_schema_change_flag.py",
+      "symbol": "TestRoute.test_an_undecided_operation_is_409",
+      "name": "TestRoute.test_an_undecided_operation_is_409",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-route-test-an-unknown-operation-is-422-and-unknown-proposal-404",
+      "file": "local-server/tests/integration/versioning/test_schema_change_flag.py",
+      "symbol": "TestRoute.test_an_unknown_operation_is_422_and_unknown_proposal_404",
+      "name": "TestRoute.test_an_unknown_operation_is_422_and_unknown_proposal_404",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-route-test-applying-with-a-schema-change-annotation",
+      "file": "local-server/tests/integration/versioning/test_schema_change_flag.py",
+      "symbol": "TestRoute.test_applying_with_a_schema_change_annotation",
+      "name": "TestRoute.test_applying_with_a_schema_change_annotation",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-route-test-flagging-a-decided-operation-records-the-claim-and-link",
+      "file": "local-server/tests/integration/versioning/test_schema_change_flag.py",
+      "symbol": "TestRoute.test_flagging_a_decided_operation_records_the_claim_and_link",
+      "name": "TestRoute.test_flagging_a_decided_operation_records_the_claim_and_link",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-tool-test-an-undecided-operation-is-an-error-outcome",
+      "file": "local-server/tests/integration/versioning/test_schema_change_flag.py",
+      "symbol": "TestTool.test_an_undecided_operation_is_an_error_outcome",
+      "name": "TestTool.test_an_undecided_operation_is_an_error_outcome",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-tool-test-an-unknown-seq-is-an-argument-error",
+      "file": "local-server/tests/integration/versioning/test_schema_change_flag.py",
+      "symbol": "TestTool.test_an_unknown_seq_is_an_argument_error",
+      "name": "TestTool.test_an_unknown_seq_is_an_argument_error",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-tool-test-the-tool-flags-by-seq",
+      "file": "local-server/tests/integration/versioning/test_schema_change_flag.py",
+      "symbol": "TestTool.test_the_tool_flags_by_seq",
+      "name": "TestTool.test_the_tool_flags_by_seq",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-carried-forward-test-a-new-flag-given-with-the-new-decision-wins",
+      "file": "local-server/tests/unit/domain/versioning/test_schema_change_flag.py",
+      "symbol": "TestCarriedForward.test_a_new_flag_given_with_the_new_decision_wins",
+      "name": "TestCarriedForward.test_a_new_flag_given_with_the_new_decision_wins",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-carried-forward-test-deciding-again-after-a-reopen-keeps-the-flag",
+      "file": "local-server/tests/unit/domain/versioning/test_schema_change_flag.py",
+      "symbol": "TestCarriedForward.test_deciding_again_after_a_reopen_keeps_the_flag",
+      "name": "TestCarriedForward.test_deciding_again_after_a_reopen_keeps_the_flag",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-flag-a-decided-operation-test-an-undecided-operation-is-a-state-error",
+      "file": "local-server/tests/unit/domain/versioning/test_schema_change_flag.py",
+      "symbol": "TestFlagADecidedOperation.test_an_undecided_operation_is_a_state_error",
+      "name": "TestFlagADecidedOperation.test_an_undecided_operation_is_a_state_error",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-flag-a-decided-operation-test-an-unknown-operation-is-a-value-error",
+      "file": "local-server/tests/unit/domain/versioning/test_schema_change_flag.py",
+      "symbol": "TestFlagADecidedOperation.test_an_unknown_operation_is_a_value_error",
+      "name": "TestFlagADecidedOperation.test_an_unknown_operation_is_a_value_error",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-flag-a-decided-operation-test-flagging-after-the-decision-links-it",
+      "file": "local-server/tests/unit/domain/versioning/test_schema_change_flag.py",
+      "symbol": "TestFlagADecidedOperation.test_flagging_after_the_decision_links_it",
+      "name": "TestFlagADecidedOperation.test_flagging_after_the_decision_links_it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-flag-a-decided-operation-test-flagging-again-replaces-the-text-on-the-same-claim",
+      "file": "local-server/tests/unit/domain/versioning/test_schema_change_flag.py",
+      "symbol": "TestFlagADecidedOperation.test_flagging_again_replaces_the_text_on_the_same_claim",
+      "name": "TestFlagADecidedOperation.test_flagging_again_replaces_the_text_on_the_same_claim",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-flag-a-decided-operation-test-without-claims-it-is-a-state-error",
+      "file": "local-server/tests/unit/domain/versioning/test_schema_change_flag.py",
+      "symbol": "TestFlagADecidedOperation.test_without_claims_it_is_a_state_error",
+      "name": "TestFlagADecidedOperation.test_without_claims_it_is_a_state_error",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-flag-with-the-decision-test-a-schema-change-without-text-is-refused",
+      "file": "local-server/tests/unit/domain/versioning/test_schema_change_flag.py",
+      "symbol": "TestFlagWithTheDecision.test_a_schema_change_without_text_is_refused",
+      "name": "TestFlagWithTheDecision.test_a_schema_change_without_text_is_refused",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-flag-with-the-decision-test-applying-with-a-schema-change-records-a-reviewer-claim",
+      "file": "local-server/tests/unit/domain/versioning/test_schema_change_flag.py",
+      "symbol": "TestFlagWithTheDecision.test_applying_with_a_schema_change_records_a_reviewer_claim",
+      "name": "TestFlagWithTheDecision.test_applying_with_a_schema_change_records_a_reviewer_claim",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-flag-with-the-decision-test-rejecting-with-a-schema-change-records-it-too",
+      "file": "local-server/tests/unit/domain/versioning/test_schema_change_flag.py",
+      "symbol": "TestFlagWithTheDecision.test_rejecting_with_a_schema_change_records_it_too",
+      "name": "TestFlagWithTheDecision.test_rejecting_with_a_schema_change_records_it_too",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-flag-with-the-decision-test-the-element-is-still-decided-under-todays-schema",
+      "file": "local-server/tests/unit/domain/versioning/test_schema_change_flag.py",
+      "symbol": "TestFlagWithTheDecision.test_the_element_is_still_decided_under_todays_schema",
+      "name": "TestFlagWithTheDecision.test_the_element_is_still_decided_under_todays_schema",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-re-split-test-retiring-a-decision-notes-claims-keeps-its-schema-change",
+      "file": "local-server/tests/unit/domain/versioning/test_schema_change_flag.py",
+      "symbol": "TestReSplit.test_retiring_a_decision_notes_claims_keeps_its_schema_change",
+      "name": "TestReSplit.test_retiring_a_decision_notes_claims_keeps_its_schema_change",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-a-schema-change-is-validated-and-counted-apart",
+      "file": "local-server/tests/unit/scripts/test_extraction_benchmark_gold_check.py",
+      "symbol": "test_a_schema_change_is_validated_and_counted_apart",
+      "name": "test_a_schema_change_is_validated_and_counted_apart",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-schema-change-test-a-rejected-individual-is-excluded-with-it",
+      "file": "local-server/tests/unit/scripts/test_extraction_benchmark_gold_check.py",
+      "symbol": "TestSchemaChange.test_a_rejected_individual_is_excluded_with_it",
+      "name": "TestSchemaChange.test_a_rejected_individual_is_excluded_with_it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-schema-change-test-a-review-without-one-leaves-an-earlier-one",
+      "file": "local-server/tests/unit/scripts/test_extraction_benchmark_gold_check.py",
+      "symbol": "TestSchemaChange.test_a_review_without_one_leaves_an_earlier_one",
+      "name": "TestSchemaChange.test_a_review_without_one_leaves_an_earlier_one",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-schema-change-test-an-applied-individual-keeps-it",
+      "file": "local-server/tests/unit/scripts/test_extraction_benchmark_gold_check.py",
+      "symbol": "TestSchemaChange.test_an_applied_individual_keeps_it",
+      "name": "TestSchemaChange.test_an_applied_individual_keeps_it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-schema-change-test-an-applied-relationship-keeps-it",
+      "file": "local-server/tests/unit/scripts/test_extraction_benchmark_gold_check.py",
+      "symbol": "TestSchemaChange.test_an_applied_relationship_keeps_it",
+      "name": "TestSchemaChange.test_an_applied_relationship_keeps_it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.names-of-and-claim-href-splits-names-on-commas-and-lines-and-links-the-claim-on-the-claims-page",
+      "file": "ux/src/components/proposals/review/__tests__/SchemaChangeFlag.test.tsx",
+      "symbol": "namesOf and claimHref > splits names on commas and lines, and links the claim on the Claims page",
+      "name": "namesOf and claimHref > splits names on commas and lines, and links the claim on the Claims page",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.schema-change-flag-needs-what-needs-to-change-and-the-error-clears-as-it-is-typed",
+      "file": "ux/src/components/proposals/review/__tests__/SchemaChangeFlag.test.tsx",
+      "symbol": "SchemaChangeFlag > needs what needs to change, and the error clears as it is typed",
+      "name": "SchemaChangeFlag > needs what needs to change, and the error clears as it is typed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.schema-change-flag-offers-the-action-on-an-unflagged-decision-with-its-classes-and-roles",
+      "file": "ux/src/components/proposals/review/__tests__/SchemaChangeFlag.test.tsx",
+      "symbol": "SchemaChangeFlag > offers the action on an unflagged decision, with its classes and roles",
+      "name": "SchemaChangeFlag > offers the action on an unflagged decision, with its classes and roles",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.schema-change-flag-records-the-finding-and-closes-the-form",
+      "file": "ux/src/components/proposals/review/__tests__/SchemaChangeFlag.test.tsx",
+      "symbol": "SchemaChangeFlag > records the finding and closes the form",
+      "name": "SchemaChangeFlag > records the finding and closes the form",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.schema-change-flag-says-why-the-server-refused-it",
+      "file": "ux/src/components/proposals/review/__tests__/SchemaChangeFlag.test.tsx",
+      "symbol": "SchemaChangeFlag > says why the server refused it",
+      "name": "SchemaChangeFlag > says why the server refused it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.schema-change-flag-shows-the-flag-with-its-intended-class-and-a-link-to-its-claim",
+      "file": "ux/src/components/proposals/review/__tests__/SchemaChangeFlag.test.tsx",
+      "symbol": "SchemaChangeFlag > shows the flag with its intended class and a link to its claim",
+      "name": "SchemaChangeFlag > shows the flag with its intended class and a link to its claim",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.schema-change-of-reads-the-link-from-a-decisions-annotations-else-undefined",
+      "file": "ux/src/components/proposals/review/__tests__/SchemaChangeFlag.test.tsx",
+      "symbol": "schemaChangeOf > reads the link from a decision's annotations, else undefined",
+      "name": "schemaChangeOf > reads the link from a decision's annotations, else undefined",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.dataconfig.use-flag-schema-change",
+      "file": "ux/src/api/hooks/proposals/useProposalMutations.ts",
+      "symbol": "useFlagSchemaChange",
+      "name": "useFlagSchemaChange",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.subview.schema-change-flag",
+      "file": "ux/src/components/proposals/review/SchemaChangeFlag.tsx",
+      "symbol": "SchemaChangeFlag",
+      "name": "SchemaChangeFlag",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "data-model.objectschema.schema-change-link",
+      "file": "ux/src/components/proposals/review/goldModel.ts",
+      "symbol": "SchemaChangeLink",
+      "name": "SchemaChangeLink",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "api.operation.flag-schema-change",
+      "file": "local-server/adapters/web/proposals_routes.py",
+      "symbol": "flag_schema_change",
+      "name": "flag_schema_change",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "data-model.objectschema.schema-change",
+      "file": "local-server/domain/versioning/gold.py",
+      "symbol": "SchemaChange",
+      "name": "SchemaChange",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "application.applicationfunction.proposal-service-flag-schema-change",
+      "file": "local-server/domain/versioning/proposal_service.py",
+      "symbol": "ProposalService.flag_schema_change",
+      "name": "ProposalService.flag_schema_change",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationcollaboration.hexagonal-port-adapter-wiring::aggregates::application.applicationcomponent.sqlite-change-proposal-repository",
+    "application.applicationcollaboration.hexagonal-port-adapter-wiring::aggregates::application.applicationcomponent.sqlite-claim-repository",
+    "application.applicationfunction.claim-ref-resolution::realizes::application.applicationservice.proposal-service",
+    "application.applicationservice.claim-service::serves::application.applicationcomponent.sqlite-claim-repository",
+    "application.applicationservice.proposal-service::depends-on::application.applicationservice.import-run-service",
+    "application.applicationservice.proposal-service::serves::application.applicationcomponent.interchange-chat-tools",
+    "application.applicationservice.proposal-service::serves::application.applicationfunction.flag-schema-change-tool",
+    "application.applicationservice.proposal-service::serves::application.applicationprocess.schema-definition-refinement-pipeline",
+    "testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names::tests::application.applicationcomponent.sqlite-change-proposal-repository",
+    "testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names::tests::application.applicationcomponent.sqlite-claim-repository",
+    "testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names::tests::application.applicationservice.claim-service",
+    "testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet::tests::ux.actioncomponent.review-focus-toggle",
+    "ux.actioncomponent.review-focus-toggle::composes::ux.actioncomponent.bulk-select",
+    "ux.actioncomponent.review-focus-toggle::composes::ux.actioncomponent.gold-mark-correct",
+    "ux.actioncomponent.review-focus-toggle::composes::ux.actioncomponent.proposal-short-id",
+    "ux.actioncomponent.review-focus-toggle::composes::ux.actioncomponent.reject-reason-picker",
+    "ux.actioncomponent.review-focus-toggle::composes::ux.actioncomponent.revert-control",
+    "ux.subview.review-inspector::composes::ux.actioncomponent.accept-with-another-title",
+    "ux.subview.review-inspector::composes::ux.actioncomponent.reverse-relationship-button",
+    "ux.subview.review-inspector::composes::ux.actioncomponent.use-possible-duplicate"
+  ],
+  "suggestedDeletes": []
+}

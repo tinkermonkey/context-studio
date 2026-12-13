@@ -64,6 +64,7 @@ from tests.integration.pipelines._harness.benchmark import (
     Passage,
     Predicted,
     PredictedRelationship,
+    SCHEMA_CHANGE_KEY,
     SchemaSnapshot,
     benchmark_documents,
     load_gold,
@@ -542,6 +543,17 @@ class GoldRewrite:
     origins: dict[str, str] = field(default_factory=dict)
 
 
+def _accepted_as_existing(operation: dict[str, Any], candidate: dict[str, Any]) -> bool:
+    """
+    An applied candidate the reviewer accepted as an individual already in the
+    dataset: one of its near matches, or one found since it was proposed (#2135).
+    """
+    entity_id = operation.get("result_entity_id")
+    return bool(entity_id) and (
+        bool(operation.get("matched")) or entity_id in (candidate.get("alternatives") or {})
+    )
+
+
 def _by_reviewer(decision: dict[str, Any] | None) -> TypeGuard[dict[str, Any]]:
     return decision is not None and decision.get("decided_by") not in NOT_A_REVIEWER
 
@@ -594,6 +606,29 @@ def _classes(
     return classes
 
 
+def _schema_change(decision: dict[str, Any]) -> dict[str, str] | None:
+    """
+    A decision's finding that the schema needs to change (#2131), as gold keeps
+    it: what needs to change, its claim and the intended class. None when the
+    review found none.
+    """
+    link = (decision.get("annotations") or {}).get(SCHEMA_CHANGE_KEY)
+    if not isinstance(link, dict) or not link.get("text"):
+        return None
+    return {k: str(link[k]) for k in ("text", "claim_key", "intended_class") if link.get(k)}
+
+
+def _mark_schema_change(item: dict[str, Any], decision: dict[str, Any]) -> None:
+    """
+    Record a decision's schema change on a gold item. One an earlier review
+    wrote stays: a finding is withdrawn by judging its claim, not by a review
+    that doesn't repeat it.
+    """
+    change = _schema_change(decision)
+    if change:
+        item[SCHEMA_CHANGE_KEY] = change
+
+
 def _apply_verdict(
     item: dict[str, Any],
     operation: dict[str, Any],
@@ -627,6 +662,7 @@ def _apply_verdict(
     _extend(item, "acceptable_classes", defensible, {item["class"]})
     if annotations.get("tier"):
         item["tier"] = annotations["tier"]
+    _mark_schema_change(item, decision)
     item["checked"] = _checked(decision, proposal_id)
 
 
@@ -681,6 +717,7 @@ def _added_individual(
         for e in operation.get("evidence", ())
         if isinstance(e.get("start"), int) and isinstance(e.get("end"), int)
     ]
+    _mark_schema_change(item, decision)
     item["checked"] = _checked(decision, proposal_id)
     return item
 
@@ -705,6 +742,7 @@ def rewrite_gold(
     class_ref: dict[str, str],
     class_attributes: Mapping[str, Collection[str]] | None = None,
     property_predicate: Mapping[str, str] | None = None,
+    gold_keys: Mapping[str, str] | None = None,
 ) -> GoldRewrite:
     """
     A gold file with a gold check's review written back; the input is left as it is.
@@ -719,7 +757,9 @@ def rewrite_gold(
     edit replaces the title, the old one becoming an alias; a tier annotation
     sets the tier, also defensible classes join acceptable_classes. Rejected
     ones move to `excluded` with the note (else the reason code's label), with
-    every relationship touching them. Ones the reviewer added become new
+    every relationship touching them. A decision that found the schema needs
+    to change (#2131) writes `schema_change` ({text, claim_key, intended_class})
+    on the individual, relationship or excluded entry it decided. Ones the reviewer added become new
     individuals (tier from the annotation, else "supporting"). Relationships:
     applied are marked checked (and take a tier annotation), rejected removed;
     applied with an edited type or ends replace the gold relationship with the
@@ -727,9 +767,14 @@ def rewrite_gold(
     individual of the gold check and the type's predicate is known (else it is
     left as it is, noted).
     Spurious candidates (check --spurious): accepted as proposed or edited, a
-    new individual as one the reviewer added; accepted as one of its near
-    matches, its title becomes an alias of that gold individual; rejected, it
-    goes to `excluded` with the note (else the reason code's label).
+    new individual as one the reviewer added; accepted as an existing
+    individual, its title becomes an alias of that individual's gold key,
+    whether it was one of the near matches it was offered or one found since
+    (#2135: a gold individual, or one another decision of this review made,
+    whatever order the operations are in); rejected, it goes to `excluded`
+    with the note (else the reason code's label). A gold element accepted as
+    another gold individual merges into it: its title and aliases become that
+    individual's aliases, and its relationships move to it.
     Pending and failed operations change nothing, so a proposal nobody reviewed
     gives the gold back unchanged; and writing the same review again changes
     nothing more.
@@ -743,6 +788,10 @@ def rewrite_gold(
             it a class edit keeps every `data` value
         property_predicate: Relationship type id -> its predicate in gold
             ("realizes"); without it an edited relationship is left as it is
+        gold_keys: Entity id -> gold key, for the gold check dataset's
+            individuals under a gold name; with the candidates' near matches
+            and what this review made, how an accepted-as-existing create finds
+            its gold individual
     """
     result = copy.deepcopy(gold)
     rewrite = GoldRewrite(result)
@@ -759,8 +808,64 @@ def rewrite_gold(
     checked_relationships: dict[tuple[str, str, str], tuple[dict[str, Any], str]] = {}
     excluded_labels = {str(e.get("label")) for e in result.get("excluded", ())}
     added: list[dict[str, Any]] = []
-    # Entity id -> its gold key, for the ends of edited relationships.
-    key_of: dict[str, str] = {}
+    # Entity id -> its gold key: for the ends of edited relationships, and the
+    # individual a create was accepted as. Gold elements that made an entity
+    # and the candidates' near matches are known before the walk, so the order
+    # of the operations doesn't matter; individuals this review adds join as
+    # they are written, and a match to one waits for the walk to end.
+    key_of: dict[str, str] = dict(gold_keys or {})
+    for candidate in candidates.values():
+        key_of.update(candidate.get("alternatives") or {})
+    for operation in proposal["operations"]:
+        element = elements.get(operation.get("ref"))
+        if (
+            element is not None
+            and operation["kind"] == "individual"
+            and operation["status"] == "applied"
+            and not operation.get("matched")
+            and operation.get("result_entity_id")
+        ):
+            key_of[operation["result_entity_id"]] = element["key"]
+    # (operation, its decision, title, its own gold key or None) accepted as an
+    # individual not known yet
+    waiting: list[tuple[dict[str, Any], dict[str, Any], str, str | None]] = []
+    # Gold key of an element accepted as another gold individual -> that individual's key
+    merged: dict[str, str] = {}
+
+    def moved(key: str) -> str:
+        """Where a gold key went: the individual a merged element became, else itself."""
+        while key in merged:
+            key = merged[key]
+        return key
+
+    def alias(operation: dict[str, Any], title: str, own: str | None, key: str) -> bool:
+        """
+        Write a create accepted as gold individual `key`, followed through the
+        merges already written so the order of the operations doesn't matter:
+        the candidate's title becomes its alias, or the element `own` merges
+        into it. False when `key` is the element itself (nothing to merge).
+        """
+        key = moved(key)
+        if key == own:
+            return False
+        matched = items.get(key) or next((i for i in added if i["key"] == key), None)
+        if matched is None or matched["key"] in removed:
+            notes.append(
+                f"{_origin(operation)}: was accepted as gold individual {key!r}, "
+                "which is no longer in the file; not written"
+            )
+            return True
+        names = [title]
+        if own is not None:
+            item = items[own]
+            names = [item["title"], *item.get("aliases", ())]
+            removed.add(own)
+            merged[own] = key
+        origins[key] = _origin(operation)
+        known = {name_key(n) for n in (matched["title"], *matched.get("aliases", ()))}
+        _extend(matched, "aliases", [n for n in names if name_key(n) not in known], set())
+        return True
+
     edited: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = []
     for operation in sorted(proposal["operations"], key=lambda o: o["seq"]):
         decision = by_operation.get(operation["id"])
@@ -795,24 +900,15 @@ def rewrite_gold(
                     elif title not in excluded_labels:
                         origins[title] = _origin(operation)
                         excluded_labels.add(title)
-                        result.setdefault("excluded", []).append(
-                            {"label": title, "reason": _excluded_reason(operation, decision)}
-                        )
-                elif status == "applied" and operation.get("result_entity_id") in (
-                    candidate.get("alternatives") or {}
-                ):
-                    key = candidate["alternatives"][operation["result_entity_id"]]
-                    matched = items.get(key)
-                    if matched is None or matched["key"] in removed:
-                        notes.append(
-                            f"{_origin(operation)}: was accepted as gold individual {key!r}, "
-                            "which is no longer in the file; not written"
-                        )
-                        continue
-                    origins[key] = _origin(operation)
-                    names = {name_key(n) for n in (matched["title"], *matched.get("aliases", ()))}
-                    if name_key(candidate["title"]) not in names:
-                        _extend(matched, "aliases", [candidate["title"]], set())
+                        entry = {"label": title, "reason": _excluded_reason(operation, decision)}
+                        _mark_schema_change(entry, decision)
+                        result.setdefault("excluded", []).append(entry)
+                elif status == "applied" and _accepted_as_existing(operation, candidate):
+                    key = key_of.get(operation["result_entity_id"])
+                    if key is None:
+                        waiting.append((operation, decision, candidate["title"], None))
+                    else:
+                        alias(operation, candidate["title"], None, key)
                 elif status == "applied":
                     new_item = _added_individual(
                         operation, decision, class_ref, taken, proposal_id, notes
@@ -822,21 +918,31 @@ def rewrite_gold(
                     taken.add(new_item["key"])
                     origins[new_item["key"]] = _origin(operation)
                     added.append(new_item)
+                    if operation.get("result_entity_id"):
+                        key_of[operation["result_entity_id"]] = new_item["key"]
                 continue
             element = elements.get(operation.get("ref"))
             item = items.get(element["key"]) if element else None
             if item is None:
                 continue
             origins[item["key"]] = _origin(operation)
-            if status == "applied" and operation.get("result_entity_id"):
-                key_of[operation["result_entity_id"]] = item["key"]
+            if status == "applied" and operation.get("matched"):
+                key = key_of.get(operation.get("result_entity_id") or "")
+                if key is None:
+                    waiting.append((operation, decision, item["title"], item["key"]))
+                    continue
+                if alias(operation, item["title"], item["key"], key):
+                    continue
             if status == "rejected":
                 removed.add(item["key"])
                 if item["title"] not in excluded_labels:
                     excluded_labels.add(item["title"])
-                    result.setdefault("excluded", []).append(
-                        {"label": item["title"], "reason": _excluded_reason(operation, decision)}
-                    )
+                    entry = {
+                        "label": item["title"],
+                        "reason": _excluded_reason(operation, decision),
+                    }
+                    _mark_schema_change(entry, decision)
+                    result.setdefault("excluded", []).append(entry)
             elif status == "applied":
                 _apply_verdict(
                     item, operation, decision, class_ref, class_attributes, proposal_id, notes
@@ -849,17 +955,38 @@ def rewrite_gold(
             origins[" ".join(triple)] = f"seq {operation['seq']} ({' '.join(triple)})"
             if status == "rejected":
                 removed_relationships.add(triple)
+                if _schema_change(decision):
+                    notes.append(
+                        f"seq {operation['seq']} ({' '.join(triple)}) was rejected with a schema"
+                        " change; the relationship is removed and its claim keeps the finding"
+                    )
             elif status == "applied" and operation.get("applied_fields"):
                 edited.append((rel, operation, decision))
             elif status == "applied":
                 checked_relationships[triple] = (decision, proposal_id)
 
+    for operation, decision, title, own in waiting:
+        key = key_of.get(operation.get("result_entity_id") or "")
+        if key is not None and alias(operation, title, own, key):
+            continue
+        if own is not None:
+            # A gold element accepted as an individual that is no other gold
+            # individual is still the reviewer's verdict on the element
+            _apply_verdict(
+                items[own], operation, decision, class_ref, class_attributes, proposal_id, notes
+            )
+        else:
+            notes.append(
+                f"{_origin(operation)}: was accepted as individual "
+                f"{operation.get('result_entity_id')}, which is no gold individual; not written"
+            )
+
     def end_key(value: Any) -> str | None:
         """An end's gold key: the "$ref" of a gold element, or the entity an element made."""
         if isinstance(value, str) and value.startswith("$"):
             element = elements.get(value[1:])
-            return element["key"] if element else None
-        return key_of.get(value) if isinstance(value, str) else None
+            return moved(element["key"]) if element else None
+        return moved(key_of[value]) if isinstance(value, str) and value in key_of else None
 
     replacements: dict[tuple[str, str, str], tuple[str, str, str]] = {}
     for rel, operation, decision in edited:
@@ -890,15 +1017,32 @@ def rewrite_gold(
             result["relationships"].append(
                 {**rel, "source": source, "predicate": predicate, "target": target}
             )
+    kept: set[tuple[str, str, str]] = set()
     for rel in result["relationships"]:
         triple = (rel["source"], rel["predicate"], rel["target"])
-        if rel["source"] in removed or rel["target"] in removed or triple in removed_relationships:
+        if triple in removed_relationships:
             continue
-        if triple in checked_relationships:
-            decision, _ = checked_relationships[triple]
+        if rel["source"] in merged or rel["target"] in merged:
+            # A merged element's relationships move to the individual it became.
+            rel = {**rel, "source": moved(rel["source"]), "target": moved(rel["target"])}
+            if rel["source"] == rel["target"]:
+                notes.append(
+                    f"{' '.join(triple)}: its ends merged into one individual; not written"
+                )
+                continue
+        if rel["source"] in removed or rel["target"] in removed:
+            continue
+        written = (rel["source"], rel["predicate"], rel["target"])
+        if written in kept:
+            continue
+        kept.add(written)
+        checked = checked_relationships.get(triple) or checked_relationships.get(written)
+        if checked is not None:
+            decision, _ = checked
             tier = (decision.get("annotations") or {}).get("tier")
             if tier:
                 rel["tier"] = tier
+            _mark_schema_change(rel, decision)
             rel["checked"] = _checked(decision, proposal_id)
         relationships.append(rel)
     result["relationships"] = relationships
@@ -1167,14 +1311,7 @@ def check_candidates(
                 f"{document_id}/gold.json is still the version it checked. Run write-gold --document "
                 f"{document_id} first"
             )
-    names = {name: g.key for g in gold.individuals for name in g.names}
-    entity_of: dict[str, str] = {}
-    for individual in _items(
-        api.get("/api/individuals", dataset_id=dataset["id"], limit=LIST_LIMIT)
-    ):
-        key = names.get(name_key(individual["title"]))
-        if key is not None:
-            entity_of.setdefault(key, individual["id"])
+    entity_of = _gold_entities(api, gold, dataset["id"])
     unmatched = len(gold.individuals) - len(entity_of)
     if unmatched:
         print(
@@ -1312,6 +1449,17 @@ def _with_origins(problems: list[str], origins: dict[str, str]) -> list[str]:
     return named
 
 
+def _gold_entities(api: Any, gold: Gold, dataset_id: str) -> dict[str, str]:
+    """Gold key -> the entity id of the dataset's individual under one of its gold names."""
+    names = {name: g.key for g in gold.individuals for name in g.names}
+    entity_of: dict[str, str] = {}
+    for individual in _items(api.get("/api/individuals", dataset_id=dataset_id, limit=LIST_LIMIT)):
+        key = names.get(name_key(individual["title"]))
+        if key is not None:
+            entity_of.setdefault(key, individual["id"])
+    return entity_of
+
+
 def cmd_write_gold(args: argparse.Namespace) -> int:
     document_id = _documents([args.document])[0]
     api = Api(args.base_url)
@@ -1338,6 +1486,17 @@ def cmd_write_gold(args: argparse.Namespace) -> int:
         schema.class_ref,
         SchemaSnapshot.load().attributes,
         {property_id: triple[1] for property_id, triple in schema.property_triple.items()},
+        # A create accepted as any gold individual of the dataset finds its key (#2135)
+        (
+            {
+                entity_id: key
+                for key, entity_id in _gold_entities(
+                    api, load_gold(document_id), proposal["dataset_id"]
+                ).items()
+            }
+            if proposal.get("dataset_id")
+            else None
+        ),
     )
     for note in rewrite.notes:
         print(f"  note: {note}")
@@ -1445,6 +1604,15 @@ def report_markdown(result: BenchmarkScore, details: dict[str, Any]) -> str:
         f"({c['typed']} with an acceptable type) "
         f"from {c['predicted']} predictions; {c['spurious']} match nothing, "
         f"{c['excluded_hits']} are known distractors, {c['duplicates']} repeat one already found.",
+        *(
+            [
+                f"{c['schema_dependent']} gold individuals need a schema change: "
+                f"{c['schema_dependent_found']} found, {c['schema_dependent_typed']} with an "
+                "acceptable type under today's schema."
+            ]
+            if c.get("schema_dependent")
+            else []
+        ),
         "",
         "| measure | value |",
         "|---|---|",
@@ -1460,6 +1628,7 @@ def report_markdown(result: BenchmarkScore, details: dict[str, Any]) -> str:
         "## Missed (core first)",
         *(
             f"- {item['title']} [{item['class']}] ({item['tier']})"
+            + (" (needs a schema change)" if item.get("schema_dependent") else "")
             for item in sorted(result.missed, key=lambda i: i["tier"])
         ),
         "",
@@ -1467,6 +1636,7 @@ def report_markdown(result: BenchmarkScore, details: dict[str, Any]) -> str:
         *(
             f"- {item['title']}: gold {item['gold']}, "
             f"predicted {', '.join(item['predicted']) or 'none'}"
+            + (" (needs a schema change)" if item.get("schema_dependent") else "")
             for item in result.mistyped
         ),
         "",
@@ -1487,6 +1657,12 @@ def print_summary(result: BenchmarkScore) -> None:
         f"precision {m['precision']:.3f}, type accuracy {m['type_accuracy']:.3f}, "
         f"typed F1 {m['typed_f1']:.3f}, relationship recall {m['relationship_recall']:.3f}"
     )
+    c = result.counts
+    if c.get("schema_dependent"):
+        print(
+            f"  {c['schema_dependent']} gold individuals need a schema change: "
+            f"{c['schema_dependent_found']} found, {c['schema_dependent_typed']} typed"
+        )
 
 
 def cmd_score(args: argparse.Namespace) -> int:

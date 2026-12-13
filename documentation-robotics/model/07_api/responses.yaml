@@ -1236,17 +1236,6 @@ api.responses.get-pipeline-run-change-events-responses:
     created_at: 2026-11-19T15:16:15.178Z
     updated_at: 2026-11-19T15:16:15.178Z
     version: 1
-api.responses.list-extraction-examples-responses:
-  id: ce6fdb53-2caf-4d90-b45f-209328ce529a
-  path: api.responses.list-extraction-examples-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-extraction-examples-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
 api.responses.apply-pipeline-run-responses:
   id: bd57b1fb-aabc-4c56-9f94-d4ce883d993a
   path: api.responses.apply-pipeline-run-responses
@@ -1254,17 +1243,6 @@ api.responses.apply-pipeline-run-responses:
   type: responses
   layer_id: api
   name: apply-pipeline-run-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.preview-recognition-responses:
-  id: 5b95bc0f-ce7d-476f-a99c-05cc4a58d84d
-  path: api.responses.preview-recognition-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: preview-recognition-responses
   metadata:
     created_at: 2026-11-19T15:16:15.178Z
     updated_at: 2026-11-19T15:16:15.178Z
@@ -2048,4 +2026,16 @@ api.responses.agree-with-claim-responses:
   metadata:
     created_at: 2026-12-05T13:12:59.437Z
     updated_at: 2026-12-05T13:12:59.437Z
+    version: 1
+api.responses.flag-schema-change-responses:
+  id: baa94bec-59ec-406b-8bd4-4f57ec3ce0f8
+  path: api.responses.flag-schema-change-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: flag-schema-change-responses
+  description: "Responses map of the flag-schema-change operation: 200 GoldDecisionResponse, 404, 409, 422."
+  metadata:
+    created_at: 2026-12-13T15:22:15.064Z
+    updated_at: 2026-12-13T15:22:15.064Z
     version: 1

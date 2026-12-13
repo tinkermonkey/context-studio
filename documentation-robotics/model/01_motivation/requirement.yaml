@@ -1265,3 +1265,48 @@ motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
     created_at: 2026-12-10T02:32:23.476Z
     updated_at: 2026-12-10T02:32:23.476Z
     version: 1
+motivation.requirement.a-review-can-conclude-the-schema-needs-to-change:
+  id: 5194fd3e-50a7-4214-b5f9-5a30a1ee54c1
+  path: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A review can conclude the schema needs to change
+  description: '#2131: flagging a proposal operation in review as "Schema needs to change" is a first-class outcome. It records a claim on the taxonomy straight away (a reviewer claim when a person flags it, an agent claim naming the agent when an agent does), with no split run: key decision:<decision id>#schema, note ref decision:<decision id> (the note''s text is not written, so the decision''s reason stays the note), affected_ids the classes, predicates or attributes it names, text the reviewer''s words, proposed_change the change it suggests. The claim then follows the existing lifecycle: triage, verdict, resolved by an applied operation that names it in resolves_claim_ids. A re-split of the decision''s reason never retires it. Works for any taxonomy and dataset.'
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-13T15:22:15.062Z
+    updated_at: 2026-12-13T15:22:15.062Z
+    version: 1
+motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema:
+  id: 6c4e6970-f2f4-42ce-8eca-0e85c0c09a95
+  path: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A flagged element is still decided under today's schema
+  description: "Owner decision 2026-12-13 (#2131): flagging a schema change does not hold or defer the element. It is still applied as the best fit or rejected under the schema as it is, and the flag records the intended typing (a class by name, which may not exist yet), so gold stays scoreable now and is re-typed once the schema change lands. There is no held or deferred decision state."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-13T15:22:15.063Z
+    updated_at: 2026-12-13T15:22:15.063Z
+    version: 1
+motivation.requirement.review-has-one-duplicate-workflow:
+  id: 1d321f11-3546-4e11-b75f-d284e68821eb
+  path: motivation.requirement.review-has-one-duplicate-workflow
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Review has one duplicate workflow
+  description: "#2135: an individual create's possible duplicates, whether extraction found them or they landed since it was proposed, are offered in one place, the card's near-match choice, each with how it matched and where it came from; choosing one applies the create as that individual, a create that failed on a title clash offers the clashing individual there, bulk accept leaves any such create for the reviewer, and write-gold writes it as an alias of that individual's gold key."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-13T16:08:32.250Z
+    updated_at: 2026-12-13T16:08:32.250Z
+    version: 1

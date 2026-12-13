@@ -28,8 +28,11 @@ button {
   cursor: pointer;
 }
 a {
-  color: inherit;
   text-decoration: none;
+}
+/* An anchor styled as a Heimdall button takes the button's colors, not the text's. */
+:where(a:not(.btn)) {
+  color: inherit;
 }
 ::selection {
   background: color-mix(in oklab, rgb(var(--accent-primary)) 25%, transparent);

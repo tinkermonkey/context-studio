@@ -22,6 +22,7 @@ from uuid import uuid4
 
 import pytest
 
+from domain.pipelines.schema_node_grounding.ports import GroundingQueryResult
 from domain.pipelines.entities import PipelineRunStatus, PipelineType
 from domain.pipelines.schema_node_grounding.orchestrator import (
     SchemaGroundingOrchestrator,
@@ -78,7 +79,9 @@ def canon_adapter_for(request):
     def _build(class_identifier: str):
         candidates = _candidates_from_canon_refs(_canon_external_refs_for(class_identifier))
         mock = AsyncMock()
-        mock.query_sources = AsyncMock(return_value=candidates)
+        mock.query_sources = AsyncMock(
+            return_value=GroundingQueryResult(candidates=candidates, failed_sources=[])
+        )
         return mock
 
     return _build
@@ -189,7 +192,9 @@ class TestGroundingCanon:
     def test_empty_candidate_set_completes_with_empty_groundings(self, passthrough_scorer):
         """If the adapter returns nothing, the pipeline completes cleanly with [] groundings."""
         empty_adapter = AsyncMock()
-        empty_adapter.query_sources = AsyncMock(return_value=[])
+        empty_adapter.query_sources = AsyncMock(
+            return_value=GroundingQueryResult(candidates=[], failed_sources=[])
+        )
         orchestrator = SchemaGroundingOrchestrator(
             llm_provider=MagicMock(),
             grounding_adapter=empty_adapter,

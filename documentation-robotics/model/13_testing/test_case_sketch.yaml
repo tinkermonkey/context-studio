@@ -85,10 +85,10 @@ testing.testcasesketch.not-an-element-opens-the-reason-step:
     status: automated
     implementationFormat: automated
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: ux/src/components/proposals/review/__tests__/ReviewPage.test.tsx
-        symbol: "opens the reason step on Not an element: prompt, highlight, focus, nothing sent"
+      - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
+        symbol: "the review page > opens the reason step on Not an element: prompt, highlight, focus, nothing sent"
   metadata:
     created_at: 2026-11-24T12:33:48.269Z
     updated_at: 2026-11-24T12:33:48.269Z
@@ -124,10 +124,10 @@ testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-
     status: automated
     implementationFormat: automated
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: ux/src/components/proposals/review/__tests__/ReviewPage.test.tsx
-        symbol: a relationship's ends on a fresh extraction (#1673)
+      - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
+        symbol: a relationship's ends on a fresh extraction (#1673) > finds this proposal's pending elements, and won't accept until the one picked applies
   metadata:
     created_at: 2026-11-24T13:18:56.353Z
     updated_at: 2026-11-24T13:18:56.353Z
@@ -244,10 +244,10 @@ testing.testcasesketch.bulk-is-hidden-on-gold-checks:
     status: draft
     implementationFormat: automated
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
       - file: ux/src/components/proposals/__tests__/ProposalReviewList.test.tsx
-        symbol: "are hidden on a gold check: no Select, no checkboxes, no bulk bar"
+        symbol: bulk decisions > on a gold check mark the checked rows correct, one apply each with its own time (#1978)
   metadata:
     created_at: 2026-11-19T17:01:49.996Z
     updated_at: 2026-11-19T17:01:49.996Z
@@ -1002,6 +1002,11 @@ testing.testcasesketch.a-forced-re-split-supersedes-judged-claims:
   attributes:
     status: draft
     implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/integration/pipelines/test_notes_to_claims.py
+        symbol: test_a_forced_resplit_leaves_judged_claims_in_place_as_superseded
   metadata:
     created_at: 2026-12-05T13:11:08.313Z
     updated_at: 2026-12-05T13:11:08.313Z
@@ -1037,6 +1042,11 @@ testing.testcasesketch.advocate-concerns-split-into-agent-claims:
   attributes:
     status: automated
     implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/integration/pipelines/test_advocate_concerns_become_claims.py
+        symbol: test_oppose_and_concern_opinions_become_triaged_claims_naming_their_advocate
   metadata:
     created_at: 2026-12-05T13:11:08.314Z
     updated_at: 2026-12-05T13:11:08.314Z
@@ -1170,12 +1180,10 @@ testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values:
   attributes:
     status: implemented
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
       - file: local-server/tests/unit/domain/extraction/test_attribute_values.py
-        symbol: TestAttributeValues
-      - file: local-server/tests/unit/domain/extraction/test_attribute_values.py
-        symbol: TestTheCall
+        symbol: TestReadingTheAnswer
   metadata:
     created_at: 2026-12-08T21:16:52.416Z
     updated_at: 2026-12-08T21:16:52.416Z
@@ -1199,4 +1207,150 @@ testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle:
   metadata:
     created_at: 2026-12-12T11:27:59.625Z
     updated_at: 2026-12-12T11:27:59.625Z
+    version: 1
+testing.testcasesketch.flagging-a-schema-change-records-a-claim-linked-from-the-decision:
+  id: d29a33e0-14a1-4ed9-968f-b03b01a32c54
+  path: testing.testcasesketch.flagging-a-schema-change-records-a-claim-linked-from-the-decision
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Flagging a schema change records a claim linked from the decision
+  description: "Unit (tests/unit/domain/versioning/test_schema_change_flag.py) and integration (tests/integration/versioning/test_schema_change_flag.py): apply and reject with annotations {schema_change} record the decision, a claim keyed decision:<id>#schema (reviewer when a person decided or flagged it; an agent decision or flag makes an agent claim naming the agent) with note ref decision:<id> and the decision's reason as its note, the affected ids (unknown ones in unresolved_refs) and proposed_change, and annotations.schema_change with the claim id and intended class; the element is still applied or rejected; flagging a decided operation later links it, keeping the tier; flagging again replaces the text on the same claim; an undecided operation is 409, an unknown one 422, an unknown proposal 404. Carried forward: decided again after a reopen, the new decision keeps the flag; a new flag given with the new decision wins."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/versioning/test_schema_change_flag.py
+        symbol: TestFlagWithTheDecision
+      - file: local-server/tests/integration/versioning/test_schema_change_flag.py
+        symbol: TestRoute
+  metadata:
+    created_at: 2026-12-13T15:22:15.067Z
+    updated_at: 2026-12-13T15:22:15.067Z
+    version: 1
+testing.testcasesketch.a-re-split-of-a-decisions-reason-keeps-its-schema-change-claim:
+  id: 7cfaa678-6b38-461b-a4c8-01b59e920473
+  path: testing.testcasesketch.a-re-split-of-a-decisions-reason-keeps-its-schema-change-claim
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: A re-split of a decision's reason keeps its schema-change claim
+  description: Retiring a flagged decision's reason claims (ClaimService.retire_note_claims, as a notes_to_claims re-split does) leaves the decision:<id>#schema claim in place, with its note text, on the fake and on SQLite.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/versioning/test_schema_change_flag.py
+        symbol: TestReSplit
+      - file: local-server/tests/integration/versioning/test_schema_change_flag.py
+        symbol: test_a_re_split_of_the_reason_keeps_the_schema_change
+  metadata:
+    created_at: 2026-12-13T15:22:15.067Z
+    updated_at: 2026-12-13T15:22:15.067Z
+    version: 1
+testing.testcasesketch.flag-schema-change-over-mcp-flags-a-decided-operation:
+  id: 70958fb2-cfcb-4cd8-ba02-1dccf0c7b42a
+  path: testing.testcasesketch.flag-schema-change-over-mcp-flags-a-decided-operation
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: flag_schema_change over MCP flags a decided operation
+  description: "Integration: FlagSchemaChangeTool with proposal id, seq, text, affected names and intended class records an agent claim naming the agent it is given, else mcp (unknown names unresolved) and returns the link; an undecided operation is an error outcome saying it is not decided; an unknown seq is an argument error."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/versioning/test_schema_change_flag.py
+        symbol: TestTool
+  metadata:
+    created_at: 2026-12-13T15:22:15.067Z
+    updated_at: 2026-12-13T15:22:15.067Z
+    version: 1
+testing.testcasesketch.write-gold-carries-schema-changes-and-scoring-counts-them-apart:
+  id: 65e4d535-9890-4ba6-936e-e39f4cad513f
+  path: testing.testcasesketch.write-gold-carries-schema-changes-and-scoring-counts-them-apart
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Write-gold carries schema changes and scoring counts them apart
+  description: "tests/unit/scripts/test_extraction_benchmark_gold_check.py: rewrite_gold writes schema_change {text, claim_key, intended_class} on an applied individual, an applied relationship and a rejected individual's excluded entry, and keeps an earlier one a later review doesn't repeat; validate_gold refuses one without text; score() counts schema_dependent, schema_dependent_found and schema_dependent_typed without changing the main scores."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/scripts/test_extraction_benchmark_gold_check.py
+        symbol: TestSchemaChange
+  metadata:
+    created_at: 2026-12-13T15:22:15.067Z
+    updated_at: 2026-12-13T15:22:15.067Z
+    version: 1
+testing.testcasesketch.schema-needs-to-change-from-the-review-inspector:
+  id: d6432c75-f7a1-436a-bdcf-8319788088e4
+  path: testing.testcasesketch.schema-needs-to-change-from-the-review-inspector
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Schema needs to change from the Review inspector
+  description: "Vitest (SchemaChangeFlag.test.tsx): the action on an unflagged decision; a flagged one shows its text, intended class and a link to its claim on the Claims page with how to close a mistaken flag; the form needs the text and the error clears as it is typed; it posts flag-schema-change with the names split and closes; the server's refusal is shown."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/__tests__/SchemaChangeFlag.test.tsx
+        symbol: SchemaChangeFlag
+  metadata:
+    created_at: 2026-12-13T15:22:15.067Z
+    updated_at: 2026-12-13T15:22:15.067Z
+    version: 1
+testing.testcasesketch.late-matches-join-the-near-match-choice:
+  id: a5e1b42a-6a6c-4d95-b916-5bfebf778d9f
+  path: testing.testcasesketch.late-matches-join-the-near-match-choice
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Late Matches Join The Near Match Choice
+  description: A create with possible_duplicates not already offered lists them in the near-match choice with how they matched and where they came from, counts as a near match (bulk accept holds it), and choosing one applies it as that individual; a failed title clash offers the clashing individual.
+  attributes:
+    status: draft
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalSourcePassages.test.tsx
+        symbol: "a near match found since it was proposed (#2135: one duplicate workflow)"
+      - file: ux/src/components/proposals/__tests__/sourceModel.test.ts
+        symbol: near matches found since a create was proposed (#2135)
+  metadata:
+    created_at: 2026-12-13T16:08:32.252Z
+    updated_at: 2026-12-13T16:08:32.252Z
+    version: 1
+testing.testcasesketch.write-gold-aliases-every-match:
+  id: 2be4dc51-ab1d-49aa-acec-575acd47e5bc
+  path: testing.testcasesketch.write-gold-aliases-every-match
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Write Gold Aliases Every Match
+  description: write-gold writes a candidate applied as a gold individual it wasn't offered (one landed earlier in the review, or created new by another candidate, in any operation order) as an alias of that individual's gold key, not a new gold individual; a gold element applied as another gold individual merges into it.
+  attributes:
+    status: draft
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/scripts/test_extraction_benchmark_gold_check.py
+        symbol: TestAcceptedAsAnotherGoldIndividual
+      - file: local-server/tests/unit/scripts/test_extraction_benchmark_spurious.py
+        symbol: TestWriteGoldCandidates
+  metadata:
+    created_at: 2026-12-13T16:08:32.252Z
+    updated_at: 2026-12-13T16:08:32.252Z
     version: 1

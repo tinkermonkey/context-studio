@@ -271,25 +271,49 @@ ux.actioncomponent.accept-with-another-title:
     created_at: 2026-12-08T17:02:06.286Z
     updated_at: 2026-12-08T17:02:06.286Z
     version: 1
-ux.actioncomponent.use-possible-duplicate:
-  id: 5e5ec0e7-6056-4e69-994a-b460b3a01b47
-  path: ux.actioncomponent.use-possible-duplicate
+ux.actioncomponent.schema-needs-to-change:
+  id: 56d1f107-c87a-4e12-ac9e-5976193795d7
+  path: ux.actioncomponent.schema-needs-to-change
   spec_node_id: ux.actioncomponent
   type: actioncomponent
   layer_id: ux
-  name: Use Possible Duplicate
-  description: "Possible duplicate callout in the review inspector, on an individual create awaiting a decision: each match found since the proposal was made, why it matched and the proposal that landed it, with Use this one, which applies the create as that individual through chosen_alternatives so its relationships follow it. A create that failed on an exact title clash offers the clashing one as Use the existing one (#2067)."
+  name: Schema Needs To Change
+  description: 'The "Schema needs to change" action (SchemaChangeFlag.tsx) in the decided record of the Review inspector, in review and gold mode, while the proposal isn''t reverted: opens the schema change form and calls flag-schema-change through useFlagSchemaChange. On a flagged decision it reads "Change the schema finding". The element is decided first, under today''s schema; schema_change on apply and reject is there for API and MCP clients.'
   attributes:
     type: button
-    label: Use this one
-    style: secondary
-    channel: web
   source_reference:
     provenance: manual
     locations:
-      - file: ux/src/components/proposals/review/PossibleDuplicates.tsx
-        symbol: PossibleDuplicates
+      - file: ux/src/components/proposals/review/SchemaChangeFlag.tsx
+        symbol: SchemaChangeFlag
+  accepted_gaps:
+    - direction: incoming
+      predicate: composes
+      other_spec_node_id: ux.view
+      reason: The action is placed in the Review inspector (ux.subview.review-inspector composes it), which the proposal detail view composes; composes takes one parent.
+      decided_by: agent
+      decided_at: 2026-12-13T15:23:41.660Z
+      changeset: changeset-1797175284212-ywm1n66d1
   metadata:
-    created_at: 2026-12-08T17:39:22.005Z
-    updated_at: 2026-12-08T17:39:22.005Z
+    created_at: 2026-12-13T15:22:15.064Z
+    updated_at: 2026-12-13T15:22:15.064Z
+    version: 1
+ux.actioncomponent.near-match-choice:
+  id: b4c2e7b3-b56f-4994-9ae8-955ea2fab16f
+  path: ux.actioncomponent.near-match-choice
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Near Match Choice
+  description: "The one place a reviewer settles whether a proposed create is already in the dataset: a radio choice of the extraction's near matches plus individuals that landed since the create was proposed (with how each matched and the proposal it landed from), and Create new. A create that failed on an exact title clash opens on the clashing individual. Hovering or focusing a candidate opens its card (NearMatchCard, in the app's hover overlay): title, classes, description, other names, how it matched, where it landed from and a few of its relationships. Choosing a candidate applies the create as that individual."
+  attributes:
+    type: menu
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/SourcePassage.tsx
+        symbol: NearMatchChoice
+  metadata:
+    created_at: 2026-12-13T16:08:37.021Z
+    updated_at: 2026-12-13T16:08:37.021Z
     version: 1

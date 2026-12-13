@@ -225,6 +225,9 @@ class ReferenceSource(Protocol):
         """
         Search for entities matching a term.
 
+        An empty list means the source answered and has no match. A source that
+        cannot be queried raises instead, so callers can tell the two apart.
+
         Args:
             term: Search query
             limit: Maximum number of results
@@ -237,6 +240,9 @@ class ReferenceSource(Protocol):
     def get_relations(self, uri: str, limit: int = 10) -> list[ReferenceRelation]:
         """
         Get relationships connected to a URI.
+
+        As with search(), a source that cannot be queried raises rather than
+        returning an empty list.
 
         Args:
             uri: URI of the resource to find relations for

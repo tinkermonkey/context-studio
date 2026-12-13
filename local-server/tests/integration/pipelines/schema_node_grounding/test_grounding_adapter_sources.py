@@ -63,7 +63,8 @@ class TestGroundingAdapterSourceCoverage:
     @pytest.mark.asyncio
     async def test_schema_org_returns_candidates_with_required_fields(self, adapter):
         """Verify schema.org returns results with uri, label, description, source."""
-        candidates = await adapter.query_sources(label="Person", sources=["schema.org"])
+        result = await adapter.query_sources(label="Person", sources=["schema.org"])
+        candidates = result.candidates
         assert len(candidates) > 0, "schema.org should return at least one candidate for 'Person'"
 
         for candidate in candidates:
@@ -76,8 +77,8 @@ class TestGroundingAdapterSourceCoverage:
     @pytest.mark.asyncio
     async def test_all_registered_sources_queried_by_default(self, adapter):
         """Verify all registered sources are queried when none specified."""
-        candidates = await adapter.query_sources(label="thing")
-        sources = {c.source for c in candidates}
+        result = await adapter.query_sources(label="thing")
+        sources = {c.source for c in result.candidates}
 
         expected_sources = {"DBpedia", "ConceptNet", "Wikidata", "schema.org"}
         assert (

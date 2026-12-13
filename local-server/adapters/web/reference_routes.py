@@ -32,6 +32,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from adapters.persistence.sqlite.models import GroundingWorkflow, WorkflowRun
+from adapters.reference.exceptions import failure_reason
 from adapters.web.dependencies import get_local_db_session, get_reference_sources
 from adapters.web.schemas.reference import (
     GroundingWorkflowCreate,
@@ -43,6 +44,7 @@ from adapters.web.schemas.reference import (
     ReferenceResultSchema,
     ReferenceSearchRequest,
     ReferenceSearchResponseSchema,
+    ReferenceSourceFailureSchema,
     ReferenceSourceStatusSchema,
     ReferenceStatusResponseSchema,
     WorkflowRunResponse,
@@ -63,6 +65,11 @@ STATUS_CHECK_TIMEOUT_SECONDS = 3.0
 # Each call goes through the reference proxy, which may hold a request for up to
 # MAX_THROTTLE_DELAY_SECONDS (5s) to stay under a rate limit, so this sits above that.
 SOURCE_QUERY_TIMEOUT_SECONDS = 10.0
+
+
+def _no_answer_reason(source: ReferenceSource) -> str:
+    """The reason listed for a source that outlasted SOURCE_QUERY_TIMEOUT_SECONDS."""
+    return f"{source.source_name} did not answer within {SOURCE_QUERY_TIMEOUT_SECONDS:g}s"
 
 
 # ==================== Status Endpoint ====================
@@ -168,9 +175,9 @@ async def search_references(
     Aggregates results from all sources (or the requested ones), queried at once.
     There is no availability pre-check: each call goes through the reference proxy,
     so a repeated search is a cache hit. A source that raises or doesn't answer
-    within SOURCE_QUERY_TIMEOUT_SECONDS is listed as failed and doesn't hold the
-    response. The source adapters return no results on network errors, so a source
-    that fails fast is listed as searched with no results.
+    within SOURCE_QUERY_TIMEOUT_SECONDS is listed in sources_failed with the reason,
+    and the other sources' results still come back. A source with no match is
+    listed as searched.
 
     Args:
         request: ReferenceSearchRequest with search parameters
@@ -200,8 +207,8 @@ async def search_references(
 
     async def search_single_source(
         source: ReferenceSource,
-    ) -> tuple[list[ReferenceResultSchema], str, bool]:
-        """Search a single source and return results or error."""
+    ) -> tuple[list[ReferenceResultSchema], str, str | None]:
+        """Search a single source: its results and name, and the reason it failed (or None)."""
         try:
             source_results = await asyncio.wait_for(
                 source.search_async(request.term, limit=request.limit),
@@ -218,16 +225,16 @@ async def search_references(
                 )
                 for result in source_results
             ]
-            return results, source.source_name, True
+            return results, source.source_name, None
         except asyncio.TimeoutError:
             logger.warning(
                 f"{source.source_name} did not answer a search for '{request.term}' within "
                 f"{SOURCE_QUERY_TIMEOUT_SECONDS:g}s; listing it as failed"
             )
-            return [], source.source_name, False
+            return [], source.source_name, _no_answer_reason(source)
         except Exception as e:
             logger.error(f"Error searching {source.source_name} for '{request.term}': {e}")
-            return [], source.source_name, False
+            return [], source.source_name, failure_reason(source.source_name, e)
 
     # Run all searches concurrently
     search_results = await asyncio.gather(*[search_single_source(s) for s in sources_to_query])
@@ -236,12 +243,12 @@ async def search_references(
     sources_searched = []
     sources_failed = []
 
-    for source_results, source_name, success in search_results:
-        if success:
+    for source_results, source_name, failure in search_results:
+        if failure is None:
             sources_searched.append(source_name)
             results.extend(source_results)
         else:
-            sources_failed.append(source_name)
+            sources_failed.append(ReferenceSourceFailureSchema(name=source_name, reason=failure))
 
     return ReferenceSearchResponseSchema(
         term=request.term,
@@ -269,7 +276,8 @@ async def get_reference_relations(
 
     Aggregates relationships from all sources (or the requested ones), queried at
     once. As with search, there is no availability pre-check; a source that raises or
-    doesn't answer within SOURCE_QUERY_TIMEOUT_SECONDS is listed as failed.
+    doesn't answer within SOURCE_QUERY_TIMEOUT_SECONDS is listed in sources_failed with
+    the reason.
 
     Args:
         request: ReferenceRelationsRequest with URI to query
@@ -299,8 +307,8 @@ async def get_reference_relations(
 
     async def get_relations_from_source(
         source: ReferenceSource,
-    ) -> tuple[list[ReferenceRelationSchema], str, bool]:
-        """Get relations from a single source."""
+    ) -> tuple[list[ReferenceRelationSchema], str, str | None]:
+        """Get relations from a single source, with the reason it failed (or None)."""
         try:
             source_relations = await asyncio.wait_for(
                 source.get_relations_async(request.uri, limit=request.limit),
@@ -317,18 +325,18 @@ async def get_reference_relations(
                 )
                 for relation in source_relations
             ]
-            return relations, source.source_name, True
+            return relations, source.source_name, None
         except asyncio.TimeoutError:
             logger.warning(
                 f"{source.source_name} did not answer a relations query for '{request.uri}' "
                 f"within {SOURCE_QUERY_TIMEOUT_SECONDS:g}s; listing it as failed"
             )
-            return [], source.source_name, False
+            return [], source.source_name, _no_answer_reason(source)
         except Exception as e:
             logger.error(
                 f"Error getting relations from {source.source_name} for" f" '{request.uri}': {e}"
             )
-            return [], source.source_name, False
+            return [], source.source_name, failure_reason(source.source_name, e)
 
     # Run all relation queries concurrently
     relation_results = await asyncio.gather(
@@ -339,12 +347,12 @@ async def get_reference_relations(
     sources_queried = []
     sources_failed = []
 
-    for source_relations, source_name, success in relation_results:
-        if success:
+    for source_relations, source_name, failure in relation_results:
+        if failure is None:
             sources_queried.append(source_name)
             relations.extend(source_relations)
         else:
-            sources_failed.append(source_name)
+            sources_failed.append(ReferenceSourceFailureSchema(name=source_name, reason=failure))
 
     return ReferenceRelationsResponseSchema(
         uri=request.uri,

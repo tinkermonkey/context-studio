@@ -1,0 +1,10 @@
+id: changeset-1797181278726-ql1zywgwc
+name: reconcile-after-2136
+description: "Extend the #2140 reconcile over PR 2136 (reference sources say when they are down), merged into main after cb043977, so the model counts as matching the code at the new main."
+created: 2026-12-13T17:01:18.739Z
+modified: 2026-12-13T17:03:44.632Z
+status: committed
+baseSnapshot: v2:sha256:f0ebe38b43aa07fb540476c7fff9805d2c2a90c0e088ba886c2e5e5d2fcaddac
+origin:
+  kind: extract
+purpose: reconcile

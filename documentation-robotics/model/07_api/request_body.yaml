@@ -509,7 +509,7 @@ api.requestbody.change-proposal-apply-request:
   type: requestbody
   layer_id: api
   name: ChangeProposalApplyRequest
-  description: Which operations to apply, with optional edits, chosen alternatives, resolutions, review times and annotations. A relationship create's edit may name one of its ends as another element of the proposal by its "$ref", resolved when that element has applied.
+  description: 'Which operations to apply, with optional edits, chosen alternatives, resolutions, review times and annotations (tier, also_defensible and, #2131, schema_change as SchemaChangeRequest). A relationship create''s edit may name one of its ends as another element of the proposal by its "$ref", resolved when that element has applied.'
   source_reference:
     provenance: extracted
     locations:
@@ -680,22 +680,6 @@ api.requestbody.pair-decision-request:
     created_at: 2026-11-19T15:15:02.502Z
     updated_at: 2026-11-19T15:15:02.502Z
     version: 1
-api.requestbody.recognition-preview-request:
-  id: 437c9908-e722-471d-86c3-083744fe7dec
-  path: api.requestbody.recognition-preview-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: RecognitionPreviewRequest
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/extraction.py
-        symbol: RecognitionPreviewRequest
-  metadata:
-    created_at: 2026-11-19T15:15:02.502Z
-    updated_at: 2026-11-19T15:15:02.502Z
-    version: 1
 api.requestbody.send-message-request:
   id: 33d4fbd1-e722-4297-8f0f-384958440df0
   path: api.requestbody.send-message-request
@@ -735,7 +719,7 @@ api.requestbody.change-proposal-reject-request:
   type: requestbody
   layer_id: api
   name: ChangeProposalRejectRequest
-  description: Operations to reject (all pending or failed ones when omitted), one reason code for every rejected operation (RejectionReason, now including incorrect, keep_current and outdated) and an optional note.
+  description: "Operations to reject (all pending or failed ones when omitted), one reason code for every rejected operation (RejectionReason, now including incorrect, keep_current and outdated), an optional note and annotations per operation (#2131: schema_change, so a rejected element can still say the schema needs to change)."
   attributes:
     required: true
   source_reference:
@@ -913,4 +897,21 @@ api.requestbody.source-from-scratch-request:
   metadata:
     created_at: 2026-12-04T23:34:29.633Z
     updated_at: 2026-12-04T23:34:29.633Z
+    version: 1
+api.requestbody.schema-change-request:
+  id: a175428d-ed5f-4ceb-879a-a823ec5a1cd2
+  path: api.requestbody.schema-change-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: SchemaChangeRequest
+  description: "{text, affected_ids?, proposed_change?, intended_class?, decided_by?}: the schema-change annotation, as the apply and reject annotations also take it under schema_change."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/schemas/proposals.py
+        symbol: SchemaChangeRequest
+  metadata:
+    created_at: 2026-12-13T15:22:15.063Z
+    updated_at: 2026-12-13T15:22:15.063Z
     version: 1

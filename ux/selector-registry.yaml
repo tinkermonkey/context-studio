@@ -1151,6 +1151,9 @@ selectors:
   - selector: node-inspector-focus-button
     component: components/graph/GraphNodeInspector.tsx
     description: Button that focuses the graph on the selected node's neighborhood
+  - selector: node-inspector-open-page-link
+    component: components/graph/GraphNodeInspector.tsx
+    description: Link from the selected class or individual node to its entity page (#1320)
   - selector: graph-metrics-panel
     component: components/graph/MetricsPanel.tsx
     description: Graph metrics panel showing analytics and statistics
@@ -2095,6 +2098,9 @@ selectors:
   - selector: grounding-empty
     component: src/components/pipeline/review/GroundingReview.tsx
     description: Empty state message when no grounding candidates are available
+  - selector: grounding-failed-sources
+    component: src/components/pipeline/review/GroundingReview.tsx
+    description: Alert strip naming each reference source that was down during a grounding run, with its reason (#1877)
   - selector: grounding-review
     component: src/components/pipeline/review/GroundingReview.tsx
     description: Root container for grounding review component with per-node candidate lists
@@ -4075,22 +4081,25 @@ selectors:
     description: "Decision: a relationship create whose end is an undecided (or rejected) create in the proposal; Accept is disabled"
   - selector: operation-near-match
     component: src/components/proposals/SourcePassage.tsx
-    description: 'Decision: "Already in dataset …?" radio group of a near match (each existing individual with its similarity, or Create new)'
+    description: 'Decision: "Already in dataset …?" radio group of a near match (each existing individual: the ones extraction offered with their similarity, ones found since with how they matched and where they came from; or Create new)'
   - selector: operation-near-match-option-*
     component: src/components/proposals/SourcePassage.tsx
     description: 'Near-match choice: one option by existing individual id, or "new" for Create new'
-  - selector: review-possible-duplicates
-    component: src/components/proposals/review/PossibleDuplicates.tsx
-    description: '"Possible duplicate" callout (#2067) on an individual create awaiting its decision (pending or failed) that matches individuals already in the dataset as it is now: each match, why it matched and where it came from; evidence only'
-  - selector: review-possible-duplicate-*
-    component: src/components/proposals/review/PossibleDuplicates.tsx
-    description: "One possible duplicate, by existing individual id (its title, how it matched, the origin line, the use button)"
-  - selector: review-possible-duplicate-origin-*
-    component: src/components/proposals/review/PossibleDuplicates.tsx
-    description: '"landed 10m ago from proposal <link>" for a possible duplicate, by individual id; the link opens that proposal'
-  - selector: review-use-possible-duplicate-*
-    component: src/components/proposals/review/PossibleDuplicates.tsx
-    description: '"Use this one" (or "Use the existing one" on an exact title clash that failed the create), by individual id: applies the create as that individual with chosen_alternatives, so relationships follow it'
+  - selector: near-match-card
+    component: src/components/proposals/SourcePassage.tsx
+    description: "The hover overlay (role=tooltip, .definition-overlay) a near-match candidate opens on hover or keyboard focus (#2135); the radio's aria-describedby names it"
+  - selector: near-match-card-*
+    component: src/components/proposals/NearMatchCard.tsx
+    description: "A near-match candidate's card, by individual id: title, classes, description, other names, how it matched, where it landed from, and a few of its relationships"
+  - selector: near-match-card-classes
+    component: src/components/proposals/NearMatchCard.tsx
+    description: "The candidate's class titles in its card (.near-match-card__class each)"
+  - selector: near-match-card-relationships
+    component: src/components/proposals/NearMatchCard.tsx
+    description: "A few of the candidate's relationships in its card (predicate and other end), with and more when there are others"
+  - selector: operation-near-match-origin-*
+    component: src/components/proposals/SourcePassage.tsx
+    description: '"landed 10m ago from proposal <link>" under a near match found since the create was proposed (#2135), by individual id; the link opens that proposal'
   - selector: operation-near-match-chip-*
     component: src/components/proposals/review/RowFlags.tsx
     description: 'Operations table status cell: "near match" on an individual create with alternatives, "used existing" once it applied as one'
@@ -4859,3 +4868,43 @@ selectors:
   - selector: "claim-note-source"
     component: "src/components/claims/ClaimInspector.tsx"
     description: "The claim's note source chip; an agent note shows the agent's name (#2024)"
+
+  - selector: "review-schema-change"
+    component: "src/components/proposals/review/SchemaChangeFlag.tsx"
+    description: "SCHEMA NEEDS TO CHANGE on a decided operation (#2131): the flag and its action"
+  - selector: "review-schema-change-flag"
+    component: "src/components/proposals/review/SchemaChangeFlag.tsx"
+    description: "The schema finding a decision links: what needs to change and the intended class (#2131)"
+  - selector: "review-schema-change-claim"
+    component: "src/components/proposals/review/SchemaChangeFlag.tsx"
+    description: "Link to the finding's claim on the Claims page, where a mistaken flag is judged not a defect (#2131)"
+  - selector: "review-schema-change-open"
+    component: "src/components/proposals/review/SchemaChangeFlag.tsx"
+    description: 'Opens the schema finding form: "Schema needs to change", or "Change the schema finding" (#2131)'
+  - selector: "review-schema-change-form"
+    component: "src/components/proposals/review/SchemaChangeFlag.tsx"
+    description: 'The schema finding form (aria-label "Schema needs to change") (#2131)'
+  - selector: "review-schema-change-text"
+    component: "src/components/proposals/review/SchemaChangeFlag.tsx"
+    description: "What needs to change, in the reviewer's words (required) (#2131)"
+  - selector: "review-schema-change-text-error"
+    component: "src/components/proposals/review/SchemaChangeFlag.tsx"
+    description: "Says what needs to change is required; clears as it is typed (#2131)"
+  - selector: "review-schema-change-class"
+    component: "src/components/proposals/review/SchemaChangeFlag.tsx"
+    description: "How the element would be typed once the schema changes: a class name (#2131)"
+  - selector: "review-schema-change-affected"
+    component: "src/components/proposals/review/SchemaChangeFlag.tsx"
+    description: "The classes, predicates or attributes the finding names, comma separated (#2131)"
+  - selector: "review-schema-change-proposed"
+    component: "src/components/proposals/review/SchemaChangeFlag.tsx"
+    description: "The change the finding suggests (#2131)"
+  - selector: "review-schema-change-error"
+    component: "src/components/proposals/review/SchemaChangeFlag.tsx"
+    description: "The server's refusal of the schema finding (#2131)"
+  - selector: "review-schema-change-save"
+    component: "src/components/proposals/review/SchemaChangeFlag.tsx"
+    description: "Records the schema finding (submit) (#2131)"
+  - selector: "review-schema-change-cancel"
+    component: "src/components/proposals/review/SchemaChangeFlag.tsx"
+    description: "Closes the schema finding form unsaved (#2131)"

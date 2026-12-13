@@ -157,7 +157,7 @@ application.applicationservice.proposal-service:
   type: applicationservice
   layer_id: application
   name: Proposal Service
-  description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Update operations may set the identifier of a class, attribute, relationship type or predicate (a predicate rename is checked against the taxonomy's catalog). A proposal records the source revision it was proposed from. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed. An operation may name the claims it resolves (checked to be claims of the proposal's taxonomy); when it applies, those claims read resolved (#2022)."
+  description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Update operations may set the identifier of a class, attribute, relationship type or predicate (a predicate rename is checked against the taxonomy's catalog). A proposal records the source revision it was proposed from. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed. An operation may name the claims it resolves (checked to be claims of the proposal's taxonomy); when it applies, those claims read resolved (#2022). A review can conclude that the schema needs to change (#2131): an apply or reject annotation may carry schema_change, and flag_schema_change adds one to an operation already decided; either records a claim through the claim service (reviewer-sourced when a person decided or flagged it, agent-sourced naming the agent otherwise) and links it from the decision's annotations, while the element is still decided under today's schema."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -197,7 +197,7 @@ application.applicationservice.claim-service:
   type: applicationservice
   layer_id: application
   name: Claim Service
-  description: "A taxonomy's claims: submit by key (a changed text on a triaged or judged claim supersedes it and starts a new claim; a line with superseded_at is restored as superseded), retire_note_claims (a re-split supersedes the claims it dropped that were triaged, judged, ever judged or resolved, and deletes the rest), triage, set_verdict and clear_verdict (each keeps the earlier verdict in the claim's history; the same answer again is a no-op), agree_with_reason (#2023, #2058: a person's verdict on a claim split from their own decision reason, following the claim's triage: validity, category, severity and fix scope, with the reason as rationale; refused for an untriaged claim), and list/count by state (states None means every state but superseded). Claims read with their state, the proposal their note came from (note_proposal_id) and who decided (note_decided_by)."
+  description: "A taxonomy's claims: submit by key (a changed text on a triaged or judged claim supersedes it and starts a new claim; a line with superseded_at is restored as superseded), retire_note_claims (a re-split supersedes the claims it dropped that were triaged, judged, ever judged or resolved, and deletes the rest; never a decision's schema-change claim, key decision:<id>#schema, #2131), triage, set_verdict and clear_verdict (each keeps the earlier verdict in the claim's history; the same answer again is a no-op), agree_with_reason (#2023, #2058: a person's verdict on a claim split from their own decision reason, following the claim's triage: validity, category, severity and fix scope, with the reason as rationale; refused for an untriaged claim), and list/count by state (states None means every state but superseded). Claims read with their state, the proposal their note came from (note_proposal_id) and who decided (note_decided_by)."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -847,7 +847,7 @@ application.applicationservice.grounding-adapter-port:
   type: applicationservice
   layer_id: application
   name: GroundingAdapterPort
-  description: "Hexagonal port: external knowledge-source adapter used by the grounding orchestrator."
+  description: "Hexagonal port: external knowledge-source adapter used by the grounding orchestrator. query_sources answers the candidates and the sources that failed with their reasons (GroundingQueryResult)."
   attributes:
     serviceType: asynchronous
   source_reference:
@@ -1018,7 +1018,7 @@ application.applicationservice.change-proposal-repository:
   type: applicationservice
   layer_id: application
   name: ChangeProposalRepository
-  description: "Port for storing and querying change proposals. The list and count queries share one filter, ProposalFilter (taxonomy, status, source, landed with nothing-to-land left out, implementation, dataset, source, pipeline type, and the search text: words in the title or rationale or the start of the id); operation_tallies counts operations by op, kind, status and scope without loading them."
+  description: "Port for storing and querying change proposals. The list and count queries share one filter, ProposalFilter (taxonomy, status, source, landed with nothing-to-land left out, implementation, dataset, source, pipeline type, and the search text: words in the title or rationale or the start of the id); operation_tallies counts operations by op, kind, status and scope without loading them. set_decision_annotations (#2131) replaces one standing decision's annotations, the only change a decision takes after it is recorded (a schema-change flag on a decided operation)."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -1113,7 +1113,7 @@ application.applicationservice.reference-source:
   type: applicationservice
   layer_id: application
   name: ReferenceSource
-  description: "Hexagonal port: an external reference knowledge source (search, relations, availability)."
+  description: "Hexagonal port: an external reference knowledge source (search, relations, availability). An empty result means the source answered with no match; a source that cannot be queried raises, so callers can tell the two apart."
   attributes:
     serviceType: synchronous
   source_reference:

@@ -195,7 +195,7 @@ application.applicationcomponent.concept-net-reference-source:
   type: applicationcomponent
   layer_id: application
   name: ConceptNet Reference Source
-  description: Infrastructure adapter fetching semantic relation data from the ConceptNet knowledge graph API for ontology enrichment
+  description: Infrastructure adapter fetching semantic relation data from the ConceptNet knowledge graph API (default upstream https://api.conceptnet.io) for ontology enrichment. An upstream failure (timeout, connection error, HTTP error, unreadable body) raises the typed ReferenceSource*Error with a plain reason; it is never returned as an empty result.
   attributes:
     type: service-component
   source_reference:
@@ -214,7 +214,7 @@ application.applicationcomponent.dbpedia-reference-source:
   type: applicationcomponent
   layer_id: application
   name: DBpedia Reference Source
-  description: Infrastructure adapter fetching entity data from DBpedia SPARQL endpoint for ontology enrichment
+  description: Infrastructure adapter fetching entity data from the DBpedia Lookup API for ontology enrichment. An upstream failure (timeout, connection error, HTTP error, unreadable body) raises the typed ReferenceSource*Error with a plain reason; it is never returned as an empty result.
   attributes:
     type: service-component
   source_reference:
@@ -233,7 +233,7 @@ application.applicationcomponent.wikidata-reference-source:
   type: applicationcomponent
   layer_id: application
   name: Wikidata Reference Source
-  description: Infrastructure adapter fetching entity data from Wikidata SPARQL endpoint for ontology enrichment
+  description: Infrastructure adapter fetching entity data from the Wikidata API for ontology enrichment. An upstream failure (timeout, connection error, HTTP error, unreadable body) raises the typed ReferenceSource*Error with a plain reason; it is never returned as an empty result.
   attributes:
     type: service-component
   source_reference:
@@ -708,7 +708,7 @@ application.applicationcomponent.proposal-chat-tools:
   type: applicationcomponent
   layer_id: application
   name: Proposal Chat Tools
-  description: Chat/MCP tools to list, read, propose, land proposals and report DR spec drift. propose_changes and amend take, per operation, the claims it resolves (#2022). The proposal tools' descriptions say to split a decided proposal's reasons into claims and triage them (#2023).
+  description: Chat/MCP tools to list, read, propose, land proposals and report DR spec drift. propose_changes and amend take, per operation, the claims it resolves (#2022). The proposal tools' descriptions say to split a decided proposal's reasons into claims and triage them (#2023). flag_schema_change (#2131) flags that the schema needs to change on a decided operation (proposal, operation by id or seq, text, affected entities by identifier, proposed change, intended class by name), recording the agent's claim (note_source agent, note_agent the agent it names, else mcp) and the decision's link to it; an undecided operation is refused with a message to decide it first.
   attributes:
     type: internal
   source_reference:
@@ -974,7 +974,7 @@ application.applicationcomponent.sqlite-change-proposal-repository:
   type: applicationcomponent
   layer_id: application
   name: SQLite Change Proposal Repository
-  description: "ChangeProposalRepository over local.db: proposals, their operations and decisions. Its list and count queries apply ProposalFilter in SQL, the search text as case-insensitive LIKE on title and rationale per word (wildcards escaped) or a prefix match on the lower-cased id."
+  description: "ChangeProposalRepository over local.db: proposals, their operations and decisions. Its list and count queries apply ProposalFilter in SQL, the search text as case-insensitive LIKE on title and rationale per word (wildcards escaped) or a prefix match on the lower-cased id. set_decision_annotations (#2131) writes proposal_decisions.annotations (JSON, no migration)."
   attributes:
     type: service-component
   source_reference:
@@ -1088,7 +1088,7 @@ application.applicationcomponent.grounding-adapter:
   type: applicationcomponent
   layer_id: application
   name: Grounding Adapter
-  description: Queries external reference sources for grounding candidates (GroundingAdapterPort).
+  description: Queries external reference sources for grounding candidates (GroundingAdapterPort). Returns the candidates together with each source that failed and its reason; raises PipelineExternalServiceError only when every queried source fails.
   attributes:
     type: service-component
   source_reference:

@@ -193,7 +193,7 @@ ux.subview.graph-node-inspector:
   type: subview
   layer_id: ux
   name: Graph Node Inspector
-  description: Inspector for the selected graph node.
+  description: "Inspector for the selected graph node: its metadata and relationships, a Focus neighborhood button, and an Open page link to the node's class or individual page."
   source_reference:
     provenance: extracted
     locations:
@@ -398,7 +398,7 @@ ux.subview.grounding-review:
   type: subview
   layer_id: ux
   name: Grounding Review
-  description: Review a grounding run's candidates.
+  description: Review a grounding run's candidates. Names each reference source that failed during the run, with its reason, above the candidates; when no candidates came back and some sources failed, the empty message says only the sources that answered had none.
   source_reference:
     provenance: extracted
     locations:
@@ -837,4 +837,40 @@ ux.subview.litmus-operation:
   metadata:
     created_at: 2026-12-05T01:45:29.344Z
     updated_at: 2026-12-05T01:45:29.344Z
+    version: 1
+ux.subview.schema-change-form:
+  id: 6d1ca416-496a-441a-b481-9907e12f52dd
+  path: ux.subview.schema-change-form
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Schema Change Form
+  description: 'SchemaChangeFlag.tsx (components/proposals/review/): what needs to change (required), the intended typing (a class name, which may not exist yet), the classes, predicates or attributes it names (comma separated ids or identifiers) and the change it suggests. The decided record shows a flagged decision''s finding with its intended class and a link to its claim on the Claims page, where a mistaken flag is closed by judging it "not a defect".'
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/SchemaChangeFlag.tsx
+        symbol: SchemaChangeFlag
+  metadata:
+    created_at: 2026-12-13T15:22:15.066Z
+    updated_at: 2026-12-13T15:22:15.066Z
+    version: 1
+ux.subview.near-match-card:
+  id: d40a315a-42ab-421d-addf-2eb3fd63d3d1
+  path: ux.subview.near-match-card
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Near Match Card
+  description: "The card a near-match candidate opens on hover or keyboard focus, beside the review inspector: the individual's title, classes, description, other names, how it matched, where it landed from and a few of its relationships, so a reviewer need not guess which individual a candidate is."
+  attributes:
+    title: Near match card
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/NearMatchCard.tsx
+        symbol: NearMatchCard
+  metadata:
+    created_at: 2026-12-13T16:33:18.009Z
+    updated_at: 2026-12-13T16:33:18.009Z
     version: 1

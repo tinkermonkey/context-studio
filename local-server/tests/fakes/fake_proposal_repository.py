@@ -175,6 +175,12 @@ class FakeChangeProposalRepository:
             raise ValueError(f"Operation {operation_id} has no standing decision")
         standing[-1].comparison = copy.deepcopy(comparison)
 
+    def set_decision_annotations(self, decision_id: str, annotations: dict | None) -> None:
+        found = [d for d in self.decisions if d.id == decision_id]
+        if not found:
+            raise ValueError(f"No decision {decision_id}")
+        found[0].annotations = copy.deepcopy(annotations) if annotations else None
+
     def supersede_decisions(self, proposal_id: str, superseded_at: datetime, by: str) -> int:
         standing = [
             d
@@ -236,6 +242,7 @@ def _matches(decision: ProposalDecision, f: DecisionFilter) -> bool:
     return (
         (f.taxonomy_id is None or decision.taxonomy_id == f.taxonomy_id)
         and (f.proposal_id is None or decision.proposal_id == f.proposal_id)
+        and (f.operation_ids is None or decision.operation_id in f.operation_ids)
         and (f.kind is None or decision.kind is f.kind)
         and (f.op is None or decision.op is f.op)
         and (f.decision is None or decision.decision is f.decision)

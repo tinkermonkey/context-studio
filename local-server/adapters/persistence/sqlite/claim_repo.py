@@ -27,6 +27,9 @@ from domain.versioning.claims import (
     ClaimTriage,
     ClaimVerdict,
     ClaimVerdictEntry,
+    DECISION_NOTE_PREFIX,
+    OPERATION_NOTE_PREFIX,
+    OPINION_NOTE_PREFIX,
     NoteSource,
     RetiredClaims,
     Validity,
@@ -104,11 +107,6 @@ def _resolvers(session: Session, claim_ids: Sequence[str]) -> dict[str, tuple[st
     for claim_id, operation_id, proposal_id in rows:
         found.setdefault(str(claim_id), (str(operation_id), str(proposal_id)))
     return found
-
-
-OPERATION_NOTE_PREFIX = "op:"
-DECISION_NOTE_PREFIX = "decision:"
-OPINION_NOTE_PREFIX = "opinion:"
 
 
 @dataclass(frozen=True)

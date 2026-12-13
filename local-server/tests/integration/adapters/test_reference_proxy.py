@@ -21,6 +21,7 @@ from fastapi.testclient import TestClient
 from adapters.reference import proxy as proxy_module
 from adapters.reference.conceptnet import ConceptNetSource
 from adapters.reference.dbpedia import DBpediaSource
+from adapters.reference.exceptions import ReferenceSourceHTTPError
 from adapters.reference.grounding import GroundingAdapter
 from adapters.reference.http_headers import USER_AGENT
 from adapters.reference.proxy import ReferenceProxy
@@ -206,7 +207,9 @@ async def test_search_route_does_not_wait_on_a_hanging_upstream(tmp_path, upstre
         assert elapsed < 1.5
         data = response.json()
         assert data["sources_searched"] == ["DBpedia", "Wikidata"]
-        assert data["sources_failed"] == ["ConceptNet"]
+        assert data["sources_failed"] == [
+            {"name": "ConceptNet", "reason": "ConceptNet did not answer within 0.5s"}
+        ]
         assert data["total_results"] == 2
     finally:
         reference_proxy.stop()
@@ -221,8 +224,8 @@ def test_repeated_grounding_run_is_served_from_the_cache(make_proxy, upstream):
 
     async def run_twice():
         return (
-            await grounding.query_sources("water"),
-            await grounding.query_sources("water"),
+            (await grounding.query_sources("water")).candidates,
+            (await grounding.query_sources("water")).candidates,
         )
 
     first, second = asyncio.run(run_twice())
@@ -279,11 +282,12 @@ def test_a_source_can_set_only_its_rate_limit():
     assert config.sources.wikidata.upstream == "https://www.wikidata.org"
 
 
-def test_throttled_search_returns_no_results(make_proxy, upstream):
+def test_throttled_search_raises_the_source_error(make_proxy, upstream):
     conceptnet, _, _ = _sources(make_proxy(requests_per_hour=1))
 
     assert conceptnet.search("first", limit=5)
-    assert conceptnet.search("second", limit=5) == []
+    with pytest.raises(ReferenceSourceHTTPError, match="ConceptNet answered HTTP 429"):
+        conceptnet.search("second", limit=5)
     assert len(upstream.requests) == 1
 
 
@@ -309,7 +313,8 @@ def test_upstream_errors_are_not_cached(make_proxy, upstream):
     upstream.statuses = [500]
     conceptnet, _, _ = _sources(make_proxy())
 
-    assert conceptnet.search("water", limit=5) == []
+    with pytest.raises(ReferenceSourceHTTPError, match="ConceptNet answered HTTP 500"):
+        conceptnet.search("water", limit=5)
     assert conceptnet.search("water", limit=5)
     assert len(upstream.requests) == 2
 

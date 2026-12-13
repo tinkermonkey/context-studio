@@ -689,7 +689,7 @@ data-model.objectschema.proposal-decision-entity:
   type: objectschema
   layer_id: data-model
   name: Proposal Decision Entity
-  description: "Domain entity: a reviewer's or policy's decision on a proposal operation, with reason code (one set for every operation kind: not_in_text, mentioned_only…), timing, and the origin (pipeline, implementation, configuration version, model) of the proposal it decides; null for decisions recorded before origins were kept."
+  description: "Domain entity: a reviewer's or policy's decision on a proposal operation, with reason code (one set for every operation kind: not_in_text, mentioned_only…), timing, and the origin (pipeline, implementation, configuration version, model) of the proposal it decides; null for decisions recorded before origins were kept. Its annotations hold tier, also_defensible and (#2131) schema_change, the link to the claim that the schema needs to change."
   attributes:
     type: object
   source_reference:
@@ -1372,4 +1372,51 @@ data-model.objectschema.advocate-hit-rate:
   metadata:
     created_at: 2026-12-05T13:11:08.311Z
     updated_at: 2026-12-05T13:11:08.311Z
+    version: 1
+data-model.objectschema.schema-change-annotation:
+  id: bd44cbae-e7df-4ac7-9cb7-1731ec14be04
+  path: data-model.objectschema.schema-change-annotation
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Schema Change Annotation
+  description: "annotations.schema_change on a ProposalDecision, beside tier and also_defensible (ANNOTATION_KEYS gains schema_change). In: {text (required), affected_ids?: [entity id], proposed_change?, intended_class?: class name, existing or not}. Stored: {claim_id, claim_key, text, intended_class?}; the claim keeps affected_ids and proposed_change."
+  attributes:
+    type: object
+    required:
+      - text
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/gold.py
+        symbol: SchemaChange
+      - file: ux/src/components/proposals/review/goldModel.ts
+        symbol: SchemaChangeLink
+  metadata:
+    created_at: 2026-12-13T15:22:15.063Z
+    updated_at: 2026-12-13T15:22:15.063Z
+    version: 1
+data-model.objectschema.benchmark-gold-schema-change:
+  id: c005ed25-b22a-4fd5-b4ef-fb915148e90f
+  path: data-model.objectschema.benchmark-gold-schema-change
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Benchmark Gold Schema Change
+  description: "schema_change on a gold.json item (individual or relationship) that a flagged decision wrote back: {claim_key, text, intended_class?}. validate_gold accepts it; score() counts items carrying it as schema-dependent, reported apart (how many there are and how many the run found), and the main scores are unchanged."
+  attributes:
+    type: object
+    required:
+      - claim_key
+      - text
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/extraction_benchmark.py
+        symbol: _mark_schema_change
+      - file: local-server/tests/integration/pipelines/_harness/benchmark.py
+        symbol: validate_gold
+  metadata:
+    created_at: 2026-12-13T15:22:15.063Z
+    updated_at: 2026-12-13T15:22:15.063Z
     version: 1

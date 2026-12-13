@@ -6,6 +6,7 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
+from domain.pipelines.schema_node_grounding.ports import GroundingQueryResult
 from domain.pipelines.entities import PipelineType
 from domain.pipelines.schema_node_grounding.orchestrator import (
     SchemaGroundingOrchestrator,
@@ -90,7 +91,9 @@ class TestE2ESchemaNodeGrounding:
         mock_adapter = AsyncMock()
         all_candidates = fixture["dbpedia_candidates"] + fixture["conceptnet_candidates"]
         candidates = [GroundingCandidate(**c) for c in all_candidates]
-        mock_adapter.query_sources = AsyncMock(return_value=candidates)
+        mock_adapter.query_sources = AsyncMock(
+            return_value=GroundingQueryResult(candidates=candidates, failed_sources=[])
+        )
 
         # Create real scorer
         scorer = GroundingScorer()
@@ -137,7 +140,9 @@ class TestE2ESchemaNodeGrounding:
         mock_adapter = AsyncMock()
         all_candidates = fixture["dbpedia_candidates"] + fixture["conceptnet_candidates"]
         candidates = [GroundingCandidate(**c) for c in all_candidates]
-        mock_adapter.query_sources = AsyncMock(return_value=candidates)
+        mock_adapter.query_sources = AsyncMock(
+            return_value=GroundingQueryResult(candidates=candidates, failed_sources=[])
+        )
 
         scorer = GroundingScorer()
         orchestrator = SchemaGroundingOrchestrator(
@@ -173,7 +178,9 @@ class TestE2ESchemaNodeGrounding:
         mock_adapter = AsyncMock()
         all_candidates = fixture["dbpedia_candidates"] + fixture["conceptnet_candidates"]
         candidates = [GroundingCandidate(**c) for c in all_candidates]
-        mock_adapter.query_sources = AsyncMock(return_value=candidates)
+        mock_adapter.query_sources = AsyncMock(
+            return_value=GroundingQueryResult(candidates=candidates, failed_sources=[])
+        )
 
         scorer = GroundingScorer()
         orchestrator = SchemaGroundingOrchestrator(
@@ -207,7 +214,9 @@ class TestE2ESchemaNodeGrounding:
 
         mock_adapter = AsyncMock()
         candidates = [GroundingCandidate(**c) for c in fixture["dbpedia_candidates"][:1]]
-        mock_adapter.query_sources = AsyncMock(return_value=candidates)
+        mock_adapter.query_sources = AsyncMock(
+            return_value=GroundingQueryResult(candidates=candidates, failed_sources=[])
+        )
 
         scorer = GroundingScorer()
         orchestrator = SchemaGroundingOrchestrator(
@@ -246,7 +255,9 @@ class TestE2ESchemaNodeGrounding:
     async def test_zero_candidates_edge_case(self):
         """Test edge case with zero matching candidates."""
         mock_adapter = AsyncMock()
-        mock_adapter.query_sources = AsyncMock(return_value=[])
+        mock_adapter.query_sources = AsyncMock(
+            return_value=GroundingQueryResult(candidates=[], failed_sources=[])
+        )
 
         scorer = GroundingScorer()
         orchestrator = SchemaGroundingOrchestrator(
@@ -280,7 +291,9 @@ class TestE2ESchemaNodeGrounding:
         mock_adapter = AsyncMock()
         all_candidates = fixture["dbpedia_candidates"] + fixture["conceptnet_candidates"]
         candidates = [GroundingCandidate(**c) for c in all_candidates]
-        mock_adapter.query_sources = AsyncMock(return_value=candidates)
+        mock_adapter.query_sources = AsyncMock(
+            return_value=GroundingQueryResult(candidates=candidates, failed_sources=[])
+        )
 
         scorer = GroundingScorer()
         orchestrator = SchemaGroundingOrchestrator(

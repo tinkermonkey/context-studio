@@ -36,8 +36,80 @@ DECIDED_BY_UNKNOWN = "unknown"
 
 # The tiers a review annotation can give an element (the extraction benchmark's)
 ANNOTATION_TIERS = ("core", "supporting")
+# The annotation key a decision's schema change is kept under (#2131)
+SCHEMA_CHANGE = "schema_change"
 # The keys a review annotation may have
-ANNOTATION_KEYS = frozenset({"tier", "also_defensible"})
+ANNOTATION_KEYS = frozenset({"tier", "also_defensible", SCHEMA_CHANGE})
+# The fields a schema change is given with
+SCHEMA_CHANGE_FIELDS = frozenset({"text", "affected_ids", "proposed_change", "intended_class"})
+
+
+@dataclass(frozen=True)
+class SchemaChange:
+    """
+    A reviewer's finding that the schema needs to change for an element (#2131).
+
+    The element is still decided under today's schema (applied as the best
+    fit, or rejected); this records what should change and how the element
+    would be typed once it has.
+
+    Attributes:
+        text: What needs to change, in the reviewer's words
+        affected_ids: The classes, predicates or attributes it names, by id or
+            identifier (a name that matches nothing is kept as unresolved)
+        proposed_change: The change it suggests, if it suggests one
+        intended_class: How the element would be typed once the change lands:
+            a class by name, which may not exist yet
+    """
+
+    text: str
+    affected_ids: tuple[str, ...] = ()
+    proposed_change: str | None = None
+    intended_class: str | None = None
+
+    @classmethod
+    def from_json(cls, value: Any) -> SchemaChange:
+        """
+        A schema change from its JSON form ({text, affected_ids?,
+        proposed_change?, intended_class?}); one already parsed is returned as is.
+
+        Raises:
+            ValueError: Naming what is wrong
+        """
+        if isinstance(value, SchemaChange):
+            return value
+        if not isinstance(value, dict):
+            raise ValueError("schema_change must be an object")
+        unknown = sorted(set(value) - SCHEMA_CHANGE_FIELDS)
+        if unknown:
+            raise ValueError(
+                "schema_change takes only text, affected_ids, proposed_change and"
+                f" intended_class, not {unknown}"
+            )
+        text = value.get("text")
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError("schema_change needs text: what needs to change")
+        affected = value.get("affected_ids") or []
+        if not isinstance(affected, list) or not all(
+            isinstance(a, str) and a.strip() for a in affected
+        ):
+            raise ValueError("schema_change.affected_ids must be a list of ids or identifiers")
+        for name in ("proposed_change", "intended_class"):
+            if value.get(name) is not None and not isinstance(value[name], str):
+                raise ValueError(f"schema_change.{name} must be a string")
+        return cls(
+            text=text.strip(),
+            affected_ids=tuple(dict.fromkeys(a.strip() for a in affected)),
+            proposed_change=(value.get("proposed_change") or "").strip() or None,
+            intended_class=(value.get("intended_class") or "").strip() or None,
+        )
+
+    def link(self, claim_id: str, claim_key: str) -> dict[str, Any]:
+        """What a decision's annotations keep of it: the claim it is, and the typing."""
+        kept: dict[str, Any] = {"claim_id": claim_id, "claim_key": claim_key, "text": self.text}
+        if self.intended_class:
+            kept["intended_class"] = self.intended_class
+        return kept
 
 
 class DecisionKind(str, Enum):
@@ -82,8 +154,11 @@ class ProposalDecision:
         added: The operation was added by the reviewer (an element the
             extraction missed), not proposed
         annotations: What the reviewer noted for gold beside the decision:
-            {tier?: "core" | "supporting", also_defensible?: [class id, ...]}
-            (classes that would also be right); None when nothing was noted
+            {tier?: "core" | "supporting", also_defensible?: [class id, ...]
+            (classes that would also be right), schema_change?: {claim_id,
+            claim_key, text, intended_class?} (the reviewer claim that the
+            schema needs to change, and how the element would then be typed,
+            #2131)}; None when nothing was noted
         comparison: Set when the decision was taken comparing two proposals of
             the same source (domain.pipelines.proposal_comparison):
             {with_proposal_id, with_operation_id (the other proposal's copy, or
@@ -239,10 +314,12 @@ class DecisionFilter:
         decided_from: Decided at or after (inclusive)
         decided_to: Decided before (exclusive)
         include_superseded: Also decisions a revert superseded
+        operation_ids: Only the decisions on these operations
     """
 
     taxonomy_id: str | None = None
     proposal_id: str | None = None
+    operation_ids: tuple[str, ...] | None = None
     kind: OperationKind | None = None
     op: OperationType | None = None
     decision: DecisionKind | None = None

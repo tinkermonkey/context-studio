@@ -24,6 +24,7 @@ export type SplitIndividualRequest = components["schemas"]["SplitIndividualReque
 export type ReviewWhyRequest = components["schemas"]["ReviewWhyRequest"];
 /** What a reviewer notes for benchmark gold on a decision: the tier, and also defensible classes. */
 export type ReviewAnnotation = components["schemas"]["ReviewAnnotationRequest"];
+export type SchemaChangeRequest = components["schemas"]["SchemaChangeRequest"];
 /** Why a reviewer rejected an operation, as a code (sent with a reject, kept on the operation). */
 export type RejectionReason = components["schemas"]["RejectionReason"];
 export type RevertBlocker = components["schemas"]["RevertBlocker"];
@@ -187,6 +188,22 @@ class ProposalsService extends BaseService {
    */
   async reopenOperations(id: string, data: ChangeProposalReopenRequest): Promise<ChangeProposal> {
     return this.post<ChangeProposal>(`/api/proposals/${id}/reopen`, data);
+  }
+
+  /**
+   * Record that the schema needs to change for a decided operation (#2131):
+   * a reviewer claim, linked from its decision, which stands. Returns the
+   * decision. 409 while the operation is undecided.
+   */
+  async flagSchemaChange(
+    id: string,
+    operationId: string,
+    data: SchemaChangeRequest,
+  ): Promise<GoldDecision> {
+    return this.post<GoldDecision>(
+      `/api/proposals/${id}/operations/${encodeURIComponent(operationId)}/schema-change`,
+      data,
+    );
   }
 
   /**

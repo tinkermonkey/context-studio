@@ -4,6 +4,7 @@ import re
 
 import httpx
 
+from adapters.reference.exceptions import raise_reference_source_errors
 from adapters.reference.http_headers import REFERENCE_HEADERS
 from domain.extraction.ports import ReferenceRelation, ReferenceResult
 from utils.async_executor import run_sync_in_executor
@@ -30,7 +31,7 @@ class DBpediaSource:
     Reference source adapter for DBpedia.
 
     Queries the DBpedia Lookup API for entity enrichment and relationship discovery.
-    Gracefully handles network failures without raising exceptions.
+    A failed query raises a ReferenceSourceError rather than returning no results.
     """
 
     DEFAULT_BASE_URL = "https://lookup.dbpedia.org"
@@ -132,9 +133,13 @@ class DBpediaSource:
             limit: Maximum number of results to return
 
         Returns:
-            List of ReferenceResult objects. Returns empty list on network failures.
+            List of ReferenceResult objects
+
+        Raises:
+            ReferenceSourceError: DBpedia could not be queried (timeout, network
+                error, HTTP error status or unreadable answer)
         """
-        try:
+        with raise_reference_source_errors(self.source_name, f"search for '{term}'"):
             response = httpx.get(
                 self._search_url,
                 params={
@@ -148,23 +153,6 @@ class DBpediaSource:
             response.raise_for_status()
             data = response.json()
             return self._parse_search_response(data, limit)
-        except httpx.TimeoutException as e:
-            logger.warning(f"DBpedia search timed out for '{term}': {e}")
-            return []
-        except httpx.NetworkError as e:
-            logger.warning(f"DBpedia network error during search for '{term}': {e}")
-            return []
-        except httpx.HTTPStatusError as e:
-            logger.warning(
-                f"DBpedia HTTP {e.response.status_code} error during search for" f" '{term}': {e}"
-            )
-            return []
-        except httpx.HTTPError as e:
-            logger.warning(f"DBpedia HTTP error during search for '{term}': {e}")
-            return []
-        except ValueError as e:
-            logger.warning(f"DBpedia JSON parse error during search for '{term}': {e}")
-            return []
 
     def get_relations(self, uri: str, limit: int = 10) -> list[ReferenceRelation]:
         """
@@ -209,12 +197,16 @@ class DBpediaSource:
             limit: Maximum number of results to return
 
         Returns:
-            List of ReferenceResult objects. Returns empty list on network failures.
+            List of ReferenceResult objects
+
+        Raises:
+            ReferenceSourceError: DBpedia could not be queried (timeout, network
+                error, HTTP error status or unreadable answer)
         """
         if self._async_client is None:
             return await run_sync_in_executor(self.search, term, limit)
 
-        try:
+        with raise_reference_source_errors(self.source_name, f"search for '{term}'"):
             response = await self._async_client.get(
                 self._search_url,
                 params={
@@ -228,23 +220,6 @@ class DBpediaSource:
             response.raise_for_status()
             data = response.json()
             return self._parse_search_response(data, limit)
-        except httpx.TimeoutException as e:
-            logger.warning(f"DBpedia search timed out for '{term}': {e}")
-            return []
-        except httpx.NetworkError as e:
-            logger.warning(f"DBpedia network error during search for '{term}': {e}")
-            return []
-        except httpx.HTTPStatusError as e:
-            logger.warning(
-                f"DBpedia HTTP {e.response.status_code} error during search for '{term}': {e}"
-            )
-            return []
-        except httpx.HTTPError as e:
-            logger.warning(f"DBpedia HTTP error during search for '{term}': {e}")
-            return []
-        except ValueError as e:
-            logger.warning(f"DBpedia JSON parse error during search for '{term}': {e}")
-            return []
 
     async def get_relations_async(self, uri: str, limit: int = 10) -> list[ReferenceRelation]:
         """

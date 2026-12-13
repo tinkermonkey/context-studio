@@ -20,6 +20,10 @@ import pytest
 from fastapi import FastAPI, status
 from fastapi.testclient import TestClient
 
+from adapters.reference.exceptions import (
+    ReferenceSourceHTTPError,
+    ReferenceSourceNetworkError,
+)
 from adapters.web import reference_routes
 from adapters.web.dependencies import get_reference_sources
 from adapters.web.reference_routes import router
@@ -196,7 +200,7 @@ class TestReferenceSearchEndpoint:
 
         data = response.json()
         assert "sources_failed" in data
-        assert "source-3-down" in data["sources_failed"]
+        assert [f["name"] for f in data["sources_failed"]] == ["source-3-down"]
 
     def test_reference_search_filters_by_source_names(self, client_with_sources):
         """Search endpoint respects source filter in request."""
@@ -251,8 +255,37 @@ class TestReferenceSearchEndpoint:
         # Should still return 200 OK with results from working sources
         assert response.status_code == status.HTTP_200_OK
         data = response.json()
-        assert "source-1" in data["sources_failed"]
+        assert [f["name"] for f in data["sources_failed"]] == ["source-1", "source-3-down"]
         assert "source-2" in data["sources_searched"]
+
+    def test_reference_search_gives_each_failed_source_its_reason(self, app):
+        """A source down for a typed reason says so; the other sources' results still return."""
+        app.state.reference_sources = [
+            FakeReferenceSource(name="up"),
+            FakeReferenceSource(
+                name="ConceptNet",
+                should_fail=True,
+                failure=ReferenceSourceHTTPError("ConceptNet answered HTTP 502"),
+            ),
+            FakeReferenceSource(
+                name="Wikidata",
+                should_fail=True,
+                failure=ReferenceSourceNetworkError("Could not reach Wikidata"),
+            ),
+            FakeReferenceSource(name="defective", should_fail=True),
+        ]
+
+        response = TestClient(app).post("/api/reference/search", json={"term": "water"})
+
+        assert response.status_code == status.HTTP_200_OK
+        data = response.json()
+        assert data["sources_searched"] == ["up"]
+        assert data["sources_failed"] == [
+            {"name": "ConceptNet", "reason": "ConceptNet answered HTTP 502"},
+            {"name": "Wikidata", "reason": "Could not reach Wikidata"},
+            {"name": "defective", "reason": "defective failed unexpectedly (RuntimeError)"},
+        ]
+        assert [r["source"] for r in data["results"]] == ["up"]
 
     def test_reference_search_does_not_check_availability(self, app):
         """Search goes straight to each source; it never probes the upstream first (#1506)."""
@@ -280,7 +313,9 @@ class TestReferenceSearchEndpoint:
         assert response.status_code == status.HTTP_200_OK
         data = response.json()
         assert data["sources_searched"] == ["fast"]
-        assert data["sources_failed"] == ["hung"]
+        assert data["sources_failed"] == [
+            {"name": "hung", "reason": "hung did not answer within 0.05s"}
+        ]
         assert [r["source"] for r in data["results"]] == ["fast"]
 
 
@@ -316,7 +351,7 @@ class TestReferenceRelationsEndpoint:
 
         data = response.json()
         assert "sources_failed" in data
-        assert "source-3-down" in data["sources_failed"]
+        assert [f["name"] for f in data["sources_failed"]] == ["source-3-down"]
 
     def test_reference_relations_filters_by_source_names(self, client_with_sources):
         """Relations endpoint respects source filter in request."""
@@ -368,8 +403,27 @@ class TestReferenceRelationsEndpoint:
         # Should still return 200 OK with results from working sources
         assert response.status_code == status.HTTP_200_OK
         data = response.json()
-        assert "source-1" in data["sources_failed"]
+        assert [f["name"] for f in data["sources_failed"]] == ["source-1", "source-3-down"]
         assert "source-2" in data["sources_queried"]
+
+    def test_reference_relations_gives_each_failed_source_its_reason(self, app):
+        app.state.reference_sources = [
+            FakeReferenceSource(name="up"),
+            FakeReferenceSource(
+                name="ConceptNet",
+                should_fail=True,
+                failure=ReferenceSourceHTTPError("ConceptNet answered HTTP 502"),
+            ),
+        ]
+
+        response = TestClient(app).post("/api/reference/relations", json={"uri": "fake://water"})
+
+        assert response.status_code == status.HTTP_200_OK
+        data = response.json()
+        assert data["sources_queried"] == ["up"]
+        assert data["sources_failed"] == [
+            {"name": "ConceptNet", "reason": "ConceptNet answered HTTP 502"}
+        ]
 
     def test_reference_relations_does_not_check_availability(self, app):
         """Relations go straight to each source; nothing probes the upstream first (#1506)."""
@@ -394,4 +448,6 @@ class TestReferenceRelationsEndpoint:
         assert response.status_code == status.HTTP_200_OK
         data = response.json()
         assert data["sources_queried"] == ["fast"]
-        assert data["sources_failed"] == ["hung"]
+        assert data["sources_failed"] == [
+            {"name": "hung", "reason": "hung did not answer within 0.05s"}
+        ]
