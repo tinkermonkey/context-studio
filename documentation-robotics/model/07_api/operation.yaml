@@ -4037,7 +4037,7 @@ api.operation.split-individual:
   type: operation
   layer_id: api
   name: Split Individual
-  description: POST /api/proposals/{proposal_id}/split — split an individual create that names several things into one individual per part (#1679); the element is rejected with reason code split, its relationship creates carried to the parts. 409 when the proposal is not an open extraction of individuals or the operation is decided; 422 for bad parts.
+  description: "POST /api/proposals/{proposal_id}/split — split an individual create that names several things into one individual per part (#1679); the element is rejected with reason code split, its relationship creates carried to the parts. A decided element (applied, applied as a near match, or rejected) is reopened first in the same transaction, as POST /reopen does: its apply undone and its decision superseded, kept in the history (#2137). 409 when the proposal is not an open extraction of individuals, the operation is withdrawn, or reopening it is refused (something outside the proposal uses what it created); 422 for bad parts."
   attributes:
     operationId: split_individual_api_proposals__proposal_id__split_post
     summary: Split Individual
