@@ -16592,6 +16592,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.a-split-part-keeping-the-title-stays-in-gold-as-the-element
+  target: application.applicationprocess.benchmark-gold-write-back
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
   target: api.operation.get-proposal-document
   predicate: tests

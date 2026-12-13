@@ -735,6 +735,67 @@ def _already_there(added: dict[str, Any], individuals: list[dict[str, Any]]) -> 
     return False
 
 
+# A relationship create's ends.
+_ENDS = ("source_id", "target_id")
+
+
+def _final_title(operation: dict[str, Any]) -> str:
+    """An individual create's title as it was applied (a corrected one included)."""
+    fields = {**operation["fields"], **(operation.get("applied_fields") or {})}
+    return str(fields.get("title", ""))
+
+
+def _split_leaves(
+    original: dict[str, Any],
+    operations: list[dict[str, Any]],
+    by_operation: Mapping[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """
+    The parts a split of `original` ends in, in seq order: its parts a reviewer
+    applied, and for a part split again, that split's parts in turn.
+    """
+    leaves = []
+    for part in sorted(operations, key=lambda o: o["seq"]):
+        if part.get("split_from") != original["id"] or part["kind"] != "individual":
+            continue
+        if part["status"] == "rejected" and part.get("reason_code") == "split":
+            leaves += _split_leaves(part, operations, by_operation)
+        elif part["status"] == "applied" and _by_reviewer(by_operation.get(part["id"])):
+            leaves.append(part)
+    return leaves
+
+
+def _part_keeping(item: dict[str, Any], leaves: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """
+    The part of a split that keeps its gold individual's title, else one that
+    keeps an alias (#2139); None if no part does.
+    """
+    for names in ([item["title"]], item.get("aliases", ())):
+        keys = {name_key(n) for n in names}
+        for part in leaves:
+            if name_key(_final_title(part)) in keys:
+                return part
+    return None
+
+
+def _relationship_copies(
+    relationship: dict[str, Any], operations: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """
+    The copies a split carried `relationship` over in, and their copies in
+    turn when a part was split again: the ones that weren't carried on.
+    """
+    copies = []
+    for copy_ in operations:
+        if copy_.get("split_from") != relationship["id"] or copy_["kind"] != "relationship":
+            continue
+        if copy_["status"] == "rejected" and copy_.get("reason_code") == "split":
+            copies += _relationship_copies(copy_, operations)
+        else:
+            copies.append(copy_)
+    return copies
+
+
 def rewrite_gold(
     gold: dict[str, Any],
     proposal: dict[str, Any],
@@ -757,7 +818,13 @@ def rewrite_gold(
     edit replaces the title, the old one becoming an alias; a tier annotation
     sets the tier, also defensible classes join acceptable_classes. Rejected
     ones move to `excluded` with the note (else the reason code's label), with
-    every relationship touching them. A decision that found the schema needs
+    every relationship touching them. A split one whose part keeps its title,
+    else an alias (#2139; through a part split again too), stays, as that
+    part: it takes the part's verdict as an accept with the part's fields
+    (its class and title), drops the aliases other parts take as titles, and
+    the other parts are added as the reviewer added them; nothing is
+    excluded. Its relationships take the verdict on their copy carried to
+    that part; one carried only to other parts is removed (noted). A decision that found the schema needs
     to change (#2131) writes `schema_change` ({text, claim_key, intended_class})
     on the individual, relationship or excluded entry it decided. Ones the reviewer added become new
     individuals (tier from the annotation, else "supporting"). Relationships:
@@ -767,7 +834,8 @@ def rewrite_gold(
     individual of the gold check and the type's predicate is known (else it is
     left as it is, noted).
     Spurious candidates (check --spurious): accepted as proposed or edited, a
-    new individual as one the reviewer added; accepted as an existing
+    new individual as one the reviewer added; split with a part keeping its
+    title, not excluded (its parts are added); accepted as an existing
     individual, its title becomes an alias of that individual's gold key,
     whether it was one of the near matches it was offered or one found since
     (#2135: a gold individual, or one another decision of this review made,
@@ -867,12 +935,84 @@ def rewrite_gold(
         return True
 
     edited: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = []
+    # Split parts written as the gold individual they keep the title of (#2139),
+    # and the relationship copies that carry a gold relationship's verdict.
+    kept_parts: set[str] = set()
+    kept_refs: dict[str, str] = {}
+    copy_of: dict[str, str] = {}
+
+    def _keep_as_part(
+        item: dict[str, Any],
+        original: dict[str, Any],
+        part: dict[str, Any],
+        leaves: list[dict[str, Any]],
+    ) -> None:
+        """
+        Write a split element as the part that keeps its title: the part's
+        verdict, the relationships carried to it, and none of the names its
+        other parts take.
+        """
+        kept_parts.add(part["id"])
+        if part.get("result_entity_id"):
+            key_of[part["result_entity_id"]] = item["key"]
+        if part.get("ref"):
+            kept_refs[f"${part['ref']}"] = item["key"]
+        _apply_verdict(
+            item,
+            part,
+            {
+                **by_operation[part["id"]],
+                "decision": "applied_with_edits",
+                "applied_fields": {**part["fields"], **(part.get("applied_fields") or {})},
+            },
+            class_ref,
+            class_attributes,
+            proposal_id,
+            notes,
+        )
+        others = {name_key(_final_title(p)) for p in leaves if p is not part}
+        taken_names = [a for a in item.get("aliases", ()) if name_key(a) in others]
+        if taken_names:
+            item["aliases"] = [a for a in item["aliases"] if a not in taken_names]
+            if not item["aliases"]:
+                del item["aliases"]
+            notes.append(
+                f"{_origin(original)}: aliases {taken_names} of {item['key']!r} are now the"
+                " titles of other parts of its split; dropped from it"
+            )
+        named = f"${original['ref']}"
+        here = f"${part['ref']}"
+        for relationship in proposal["operations"]:
+            rel = gold_relationships.get(str(relationship["seq"]))
+            if (
+                rel is None
+                or relationship.get("reason_code") != "split"
+                or named not in (relationship["fields"].get(end) for end in _ENDS)
+            ):
+                continue
+            copies = [
+                c
+                for c in _relationship_copies(relationship, proposal["operations"])
+                if here in (c["fields"].get(end) for end in _ENDS)
+            ]
+            if copies:
+                copy_of[copies[0]["id"]] = str(relationship["seq"])
+                continue
+            triple = (rel["source"], rel["predicate"], rel["target"])
+            removed_relationships.add(triple)
+            notes.append(
+                f"seq {relationship['seq']} ({' '.join(triple)}) was carried only to other"
+                f" parts of {item['key']!r}'s split; removed, add it to them by hand"
+            )
+
     for operation in sorted(proposal["operations"], key=lambda o: o["seq"]):
         decision = by_operation.get(operation["id"])
         if operation["op"] != "create" or not _by_reviewer(decision):
             continue
         status = operation["status"]
         if operation["kind"] == "individual":
+            if operation["id"] in kept_parts:
+                continue
             if operation.get("added_by_reviewer"):
                 if status == "applied":
                     new_item = _added_individual(
@@ -888,7 +1028,17 @@ def rewrite_gold(
                 continue
             candidate = candidates.get(operation.get("ref"))
             if candidate is not None:
-                if status == "rejected":
+                # A split whose part keeps its title: that part is added as the
+                # reviewer added it, so the title is not excluded (#2139).
+                kept_title = (
+                    status == "rejected"
+                    and operation.get("reason_code") == "split"
+                    and any(
+                        name_key(_final_title(p)) == name_key(candidate["title"])
+                        for p in _split_leaves(operation, proposal["operations"], by_operation)
+                    )
+                )
+                if status == "rejected" and not kept_title:
                     title = candidate["title"]
                     if " / " in title:
                         # An excluded label's " / " separates names, so this title would
@@ -933,7 +1083,15 @@ def rewrite_gold(
                     continue
                 if alias(operation, item["title"], item["key"], key):
                     continue
-            if status == "rejected":
+            leaves = (
+                _split_leaves(operation, proposal["operations"], by_operation)
+                if status == "rejected" and operation.get("reason_code") == "split"
+                else []
+            )
+            part = _part_keeping(item, leaves)
+            if part is not None:
+                _keep_as_part(item, operation, part, leaves)
+            elif status == "rejected":
                 removed.add(item["key"])
                 if item["title"] not in excluded_labels:
                     excluded_labels.add(item["title"])
@@ -948,7 +1106,7 @@ def rewrite_gold(
                     item, operation, decision, class_ref, class_attributes, proposal_id, notes
                 )
         elif operation["kind"] == "relationship":
-            rel = gold_relationships.get(str(operation["seq"]))
+            rel = gold_relationships.get(copy_of.get(operation["id"], str(operation["seq"])))
             if rel is None:
                 continue
             triple = (rel["source"], rel["predicate"], rel["target"])
@@ -983,6 +1141,8 @@ def rewrite_gold(
 
     def end_key(value: Any) -> str | None:
         """An end's gold key: the "$ref" of a gold element, or the entity an element made."""
+        if isinstance(value, str) and value in kept_refs:
+            return kept_refs[value]
         if isinstance(value, str) and value.startswith("$"):
             element = elements.get(value[1:])
             return moved(element["key"]) if element else None
