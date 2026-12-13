@@ -44,7 +44,11 @@ export function EntityHistory({ entityId }: EntityHistoryProps) {
   return (
     <Panel
       title={`History · ${formatCount(data?.total)}`}
-      subtitle="Every recorded change, newest first"
+      subtitle={
+        data && data.total > events.length
+          ? `The latest ${events.length} of ${data.total} recorded changes, newest first`
+          : "Every recorded change, newest first"
+      }
       data-testid="entity-history-panel"
     >
       {error ? (

@@ -4910,7 +4910,6 @@ selectors:
     component: "src/routes/app/index.tsx"
     description: "The demo datasets for users that an empty Dashboard offers to load (#1939)"
 
-  # ── Auto-added by `validate-selectors --write` — review the TODO descriptions ──
   - selector: "entity-history-panel"
     component: "src/components/entity/EntityHistory.tsx"
     description: "History section on the class, taxonomy, scheme, individual and mapping pages: the entity's recorded changes (#2153); the title carries the count"

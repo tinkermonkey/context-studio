@@ -69,6 +69,17 @@ describe("EntityHistory", () => {
     expect(within(timeline).getByText("published")).toBeInTheDocument();
   });
 
+  it("says so when the list is only the latest of more", async () => {
+    serve(EVENTS, 250);
+    render(<EntityHistory entityId="class-1" />);
+
+    await screen.findByTestId("entity-history");
+    expect(screen.getByTestId("entity-history-panel")).toHaveTextContent("History · 250");
+    expect(
+      screen.getByText("The latest 3 of 250 recorded changes, newest first"),
+    ).toBeInTheDocument();
+  });
+
   it("says when nothing was recorded", async () => {
     serve([]);
     render(<EntityHistory entityId="class-1" />);
