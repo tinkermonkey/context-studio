@@ -122,6 +122,10 @@ scores (a renamed or split class changes what "correct" means).
    `apm.metricinstrument`; DR links it to what it measures with `measures-outcome`.
 6. Named policies an organisation adopts are `motivation.constraint`, not `security.securitypolicy`
    (which is a set of access rules).
+7. A risk stated in general ("risk of PHI escape", "LLVM may grow less nimble") is a
+   `motivation.driver`; a specific problem, weakness or gap that puts something at risk ("one Redis
+   instance can take the whole server down") is a `motivation.assessment`, linked `associated-with`
+   to the driver it threatens where the text names one (the reviewer's rule, 2026-12-13).
 
 ## How they were made
 
