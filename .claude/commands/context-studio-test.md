@@ -15,7 +15,7 @@ Pick the matching scope from `$ARGUMENTS`:
 | `integration` | Backend integration only |
 | `frontend` or `ux` | Frontend vitest suites |
 | `e2e` | Smoke + full Playwright suite |
-| `smoke` | E2E smoke suite only (5 tests, < 30s) |
+| `smoke` | E2E shell specs only (`e2e/tests/shell/`: the app opens, the command palette, the chat panel and the status bar work) |
 | `validate` | `npm run validate-selectors` only |
 | `all` (default) | Everything in CI order |
 
@@ -46,7 +46,7 @@ cd ux && npm run test:run
 
 ### E2E smoke (must pass before trusting other E2E results)
 ```bash
-cd ux && npx playwright test e2e/tests/smoke/smoke.spec.ts
+cd ux && npx playwright test e2e/tests/shell
 ```
 
 ### E2E full
