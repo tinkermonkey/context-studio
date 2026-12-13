@@ -90,7 +90,8 @@
    "description": "Access to the Enterprise APIs at no cost through a free account, with lower rates and less frequent snapshots.",
    "aliases": [
     "free account",
-    "free accounts"
+    "free accounts",
+    "Free account access"
    ],
    "acceptable_classes": [
     "business.product",
@@ -157,7 +158,10 @@
     "by": "user",
     "at": "2026-12-04T18:07:53.013251Z",
     "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
-   }
+   },
+   "aliases": [
+    "Customer support services"
+   ]
   },
   {
    "key": "sla",
@@ -759,7 +763,10 @@
     "by": "user",
     "at": "2026-12-04T18:18:41.074211Z",
     "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
-   }
+   },
+   "aliases": [
+    "Exceptional access request review"
+   ]
   },
   {
    "key": "human-rights-assessment",
@@ -1017,7 +1024,9 @@
    "tier": "core",
    "description": "Streaming (firehose) updates of every change as it occurs.",
    "aliases": [
-    "Streaming"
+    "Streaming",
+    "Streaming firehose updates",
+    "Streaming updates"
    ],
    "acceptable_classes": [
     "product.softwarecapability"
@@ -1042,7 +1051,8 @@
    "tier": "core",
    "description": "Hourly compressed files of all the articles that changed.",
    "aliases": [
-    "Batch"
+    "Batch",
+    "Batch download feature"
    ],
    "acceptable_classes": [
     "product.softwarecapability"
@@ -1080,7 +1090,12 @@
     "by": "user",
     "at": "2026-12-04T18:20:58.582637Z",
     "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
-   }
+   },
+   "aliases": [
+    "Event filtering by Project or Namespace",
+    "Filtering of events",
+    "Filtering of events by Project or Namespace"
+   ]
   },
   {
    "key": "structured-contents",
@@ -1089,7 +1104,9 @@
    "tier": "supporting",
    "description": "Beta datasets of structured content, also downloadable from third-party platforms.",
    "aliases": [
-    "Structured Contents"
+    "Structured Contents",
+    "Structured Contents datasets",
+    "Structured Contents (beta) datasets"
    ],
    "acceptable_classes": [
     "product.softwarecapability"
@@ -1115,7 +1132,9 @@
    "description": "The structured JSON every API returns: article data such as summary, image, Wikidata QID and licence, plus metadata about the last revision.",
    "aliases": [
     "structured JSON response format",
-    "schema"
+    "schema",
+    "API response payload",
+    "Article data payload"
    ],
    "acceptable_classes": [
     "api.schema",
@@ -1148,7 +1167,8 @@
    "description": "The compressed file containing everything in a supported project that the Snapshot API delivers.",
    "aliases": [
     "database dump file",
-    "compressed dumps"
+    "compressed dumps",
+    "Compressed project dumps"
    ],
    "acceptable_classes": [
     "business.businessobject"
@@ -2231,7 +2251,8 @@
    "tier": "supporting",
    "description": "Who is requesting exceptional access.",
    "aliases": [
-    "Who"
+    "Who",
+    "Who criterion"
    ],
    "acceptable_classes": [
     "motivation.constraint"
@@ -2410,6 +2431,500 @@
     "by": "user",
     "at": "2026-12-04T18:19:30.064167Z",
     "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
+  },
+  {
+   "key": "universities-and-university-researchers",
+   "title": "Universities and university researchers",
+   "class": "motivation.stakeholder",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "but also for universities and university researchers; archives and archivists; along with the wider Wikimedia movement.",
+     "start": 3092,
+     "end": 3211
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:49:27.152950Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "wikimedia-foundation-governance-website",
+   "title": "Wikimedia Foundation Governance website",
+   "class": "business.businessinterface",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "All reports and official documents of the LLC are published on a dedicated Wikimedia Enterprise page on the **Wikimedia Foundation Governance** website.",
+     "start": 21722,
+     "end": 21874
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:18:30.196078Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "99-sla-for-contracted-accounts",
+   "title": "99% SLA for contracted accounts",
+   "class": "business.contract",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Contracted accounts receive 99% SLA and support response-time guarantees.",
+     "start": 19926,
+     "end": 19999
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:18:52.929342Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "demonstrate-commitment-to-open-knowledge",
+   "title": "Demonstrate commitment to open knowledge",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "in order to receive free access to a paid account, the user should also be able to demonstrate a commitment to open knowledge, transparency, and/or public-benefit mission",
+     "start": 15497,
+     "end": 15667
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:50:01.594397Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "enterprise-use-not-required-for-for-profit-reuse",
+   "title": "Enterprise use not required for for-profit reuse",
+   "class": "motivation.constraint",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Use of this offering will not be required for for-profit content reuse; companies can continue to use the current tools available at no cost.",
+     "start": 8048,
+     "end": 8189
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:50:13.931052Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "exceptional-access-only-when-standard-options-exhausted",
+   "title": "Exceptional access only when standard options exhausted",
+   "class": "motivation.constraint",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Exceptional free access to a paid account can only be granted when all standard options are exhausted – including the free account of the Enterprise services.",
+     "start": 12607,
+     "end": 12765
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:50:17.540659Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "reject-non-commercial-licenses",
+   "title": "Reject non-commercial licenses",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "It is why we reject ‘non-commercial’ licenses, as they would limit the kinds of reuse possible.",
+     "start": 5849,
+     "end": 5944
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:50:32.503985Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "october-2021-release",
+   "title": "October 2021 Release",
+   "class": "product.milestone",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "launched in October 2021 (Press release, OpenFutures article)",
+     "start": 431,
+     "end": 492
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:51:25.535852Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "special-consideration-for-marginalized-communities",
+   "title": "Special consideration for marginalized communities",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Special consideration would be given to organizations serving marginalized communities, underrepresented languages, or Wikimedia sister projects.",
+     "start": 14715,
+     "end": 14860
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:53:21.059086Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "business-model-not-in-conflict-with-wikimedia-values",
+   "title": "Business model not in conflict with Wikimedia values",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "The business-model should at the very least not be in conflict with Wikimedia’s values",
+     "start": 15964,
+     "end": 16050
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:53:29.613357Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "exceptional-access-is-in-kind-support",
+   "title": "Exceptional access is in-kind support",
+   "class": "motivation.meaning",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Providing exceptional access is effectively a form of in-kind support.",
+     "start": 13390,
+     "end": 13460
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:53:58.507627Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "free-access-requires-commitment-to-open-knowledge",
+   "title": "Free access requires commitment to open knowledge",
+   "class": "motivation.requirement",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "the user should also be able to demonstrate a commitment to open knowledge, transparency, and/or public-benefit mission",
+     "start": 15548,
+     "end": 15667
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:55:32.006133Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "business-model-must-not-conflict-with-values",
+   "title": "Business model must not conflict with values",
+   "class": "motivation.constraint",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "The business-model should at the very least not be in conflict with Wikimedia’s values",
+     "start": 15964,
+     "end": 16050
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:55:46.724198Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "business-model-must-not-conflict-with-wikimedia-values",
+   "title": "Business model must not conflict with Wikimedia values",
+   "class": "motivation.constraint",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "The business-model should at the very least not be in conflict with Wikimedia’s values",
+     "start": 15964,
+     "end": 16050
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:55:55.006975Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "content-hard-for-machines-to-segment-and-understand",
+   "title": "Content hard for machines to segment and understand",
+   "class": "motivation.driver",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "This is because the content is hard for machines to segment and understand, which in turn affects how far Wikimedia project data reaches beyond our own ecosystem",
+     "start": 1194,
+     "end": 1355
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:56:23.644385Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "enterprise-offering-not-mandatory",
+   "title": "Enterprise offering not mandatory",
+   "class": "motivation.constraint",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Use of this offering will not be required for for-profit content reuse; companies can continue to use the current tools available at no cost.",
+     "start": 8048,
+     "end": 8189
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:56:31.605370Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "enterprise-offering-not-required-for-commercial-reuse",
+   "title": "Enterprise offering not required for commercial reuse",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Use of this offering will not be required for for-profit content reuse; companies can continue to use the current tools available at no cost.",
+     "start": 8048,
+     "end": 8189
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:56:37.868290Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "full-corpus-available-for-reuse-at-no-cost",
+   "title": "Full corpus available for reuse at no cost",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "The full corpus of Wikimedia content always has been, and will continue to be, made available for reuse in various forms (including but not limited to database dumps, APIs, and scraping) at no cost.",
+     "start": 6454,
+     "end": 6652
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:56:43.764177Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "make-wikimedia-api-suite-more-comprehensive-and-reliable",
+   "title": "Make Wikimedia API suite more comprehensive and reliable",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Make the Wikimedia API suite more comprehensive, reliable, secure and fast, in partnership with large scale users",
+     "start": 1742,
+     "end": 1855
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:56:52.441520Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "near-real-time-ingestion-without-excessive-api-calls",
+   "title": "Near real-time ingestion without excessive API calls",
+   "class": "product.softwarecapability",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "we have created a solution to ingest Wikimedia content in near real-time without excessive API calls (On-demand API) or maintaining hooks into our infrastructure (Realtime).",
+     "start": 17392,
+     "end": 17565
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:03:21.531082Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "no-closed-knowledge-silos-or-proprietary-forks",
+   "title": "No closed knowledge silos or proprietary forks",
+   "class": "motivation.constraint",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "The proposed use-case should not deliberately create or reinforce closed knowledge silos, proprietary forks of the content, or circumvent community norms or policies.",
+     "start": 14861,
+     "end": 15027
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:57:02.263577Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "retrieve-documents-by-name",
+   "title": "Retrieve documents by name",
+   "class": "product.feature",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Make standard HTTP requests to retrieve documents by name from all supported projects and languages with filters available to limit response",
+     "start": 18612,
+     "end": 18752
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:03:11.516743Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "sustainable-approach-with-clearer-enterprise-relationship",
+   "title": "Sustainable approach with clearer enterprise relationship",
+   "class": "motivation.goal",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "This led to the idea of developing a new approach that is more sustainable in the long term and provides a much clearer relationship between Wikimedia and enterprise users.",
+     "start": 2371,
+     "end": 2543
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:57:39.183375Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "use-case-must-not-create-closed-knowledge-silos",
+   "title": "Use case must not create closed knowledge silos",
+   "class": "motivation.constraint",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "The proposed use-case should not deliberately create or reinforce closed knowledge silos, proprietary forks of the content",
+     "start": 14861,
+     "end": 14983
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:57:47.825449Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "wikimedia-api-suite",
+   "title": "Wikimedia API suite",
+   "class": "technology.technologyservice",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "Make the Wikimedia API suite more comprehensive, reliable, secure and fast, in partnership with large scale users.",
+     "start": 1742,
+     "end": 1856
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:59:29.618724Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
+   }
+  },
+  {
+   "key": "wikimedia-cloud-services-access",
+   "title": "Wikimedia Cloud Services access",
+   "class": "business.businessservice",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "You get the same access as a paid account when making a call to any Enterprise API endpoint from within PAWS, Wikimedia Cloud VPS, or Toolforge.",
+     "start": 10424,
+     "end": 10568
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T15:59:40.910998Z",
+    "proposal": "23968751-958a-4126-8c74-9e892c8ff005"
    }
   }
  ],
@@ -3477,6 +3992,26 @@
   {
    "label": "Launch (October 2021)",
    "reason": "This is most accurately an attribute, the launch date, of the product more than a milestone."
+  },
+  {
+   "label": "Exceptional access only after standard options exhausted",
+   "reason": "Duplicate"
+  },
+  {
+   "label": "Service announced March 2021",
+   "reason": "This is an announcement only, not a milestone"
+  },
+  {
+   "label": "Rejection of non-commercial licenses",
+   "reason": "Duplicate"
+  },
+  {
+   "label": "Use-case must not create closed knowledge silos",
+   "reason": "Duplicate of the constraint"
+  },
+  {
+   "label": "Wikimedia Cloud Services free access",
+   "reason": "Duplicate"
   }
  ]
 }
