@@ -1,0 +1,9 @@
+id: changeset-1797171668487-y7atcamb1
+name: 1858-review-fixes
+description: "Review of PR #2129: the refresh process reads only requirements.txt and requirements-dev.txt, so it no longer accesses Runtime Requirements; the constraints artifact names every file that reads or checks it (the two CI workflows, the unit test); Runtime Site Packages says each package is at its pinned version. **Done when** dr validate is clean and the changeset lands as the PR's last commit."
+created: 2026-12-13T14:21:08.508Z
+status: committed
+baseSnapshot: v2:sha256:98b8587a47c022c076c8e305d10f00ca9fb8e7e88ef2a94bf2bea72f6dc6e56f
+origin:
+  kind: cli
+purpose: plan

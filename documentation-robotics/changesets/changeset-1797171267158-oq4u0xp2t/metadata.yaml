@@ -1,0 +1,17 @@
+id: changeset-1797171267158-oq4u0xp2t
+name: 1858-payload-pinned-to-tested-versions
+description: |-
+  Issue #1858, milestone 0.2.0 — Desktop app ready to distribute (workstream: Payload pinned to the tested versions). The desktop payload's packages float: `app/build_payload.sh` installs `requirements-runtime.txt` with no lock, so torch, transformers, spacy, fastapi and numpy resolve to whatever is newest on build day, not what the tests ran on.
+
+  **What changes:** a constraints file `local-server/constraints.txt`, resolved with `uv pip compile --universal` for Python 3.14 from `requirements.txt` + `requirements-dev.txt`, pins every direct and transitive package once (platform markers let the one file serve the macOS arm64 payload and the Linux CI runners). `build_payload.sh` and both CI installs pass it with `-c`, so the versions the tests run are the versions the payload ships. `scripts/refresh_constraints.sh` re-resolves it. A unit test fails when a requirement is missing from, or not pinned in, the constraints file.
+
+  **Model:** a new artifact for the constraints file, a process that refreshes it, the existing payload build and requirements elements described accurately. Also the 0.2.0 milestone mirrored from House (active); Design system and visualization (folded into 0.2.0, dropped in House) becomes cancelled; Notarized public release follows 0.2.0 and its definition and criteria are brought up to date; the four reached or finished milestones 0.2.0 waits for precede it.
+
+  **Done when:** `dr validate` is clean, the elements' source references point at the files as built, and the changeset lands as the PR's last commit.
+created: 2026-12-13T14:14:27.239Z
+modified: 2026-12-13T14:17:55.554Z
+status: committed
+baseSnapshot: v2:sha256:c7d6137a7ea961d7f61f65df02a2d28861ed46175a17ca7a4853c0456edf4814
+origin:
+  kind: cli
+purpose: plan

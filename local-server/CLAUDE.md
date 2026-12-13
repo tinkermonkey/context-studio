@@ -142,12 +142,13 @@ All Python work — virtual environment, dependency installation, running the se
 cd local-server
 uv venv --seed --python 3.14 .venv   # or: python3.14 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt -r requirements-dev.txt
+pip install -c constraints.txt -r requirements.txt -r requirements-dev.txt
 python app.py
 ```
 
 - The `.venv` directory lives at `local-server/.venv` and is gitignored. It must run the Python pinned in `local-server/.python-version` (3.14), not whatever `python3` is installed; `./dev.sh` refuses a venv on another version
 - `requirements-dev.txt` holds `pytest`, `pytest-asyncio`, `black` and `mypy`; the tests need it
+- `constraints.txt` pins every package, direct and transitive, to the version CI runs the tests on and the desktop payload ships (`-c constraints.txt` on the install, as above). Change a requirement, then run `scripts/refresh_constraints.sh --keep` to re-pin it; `scripts/refresh_constraints.sh` alone moves everything to today's releases (see `app/README.md`). `tests/unit/test_requirements_runtime.py` fails on a requirement the file doesn't pin, but not on a package a new requirement or extra pulls in, so re-pin after every requirement change
 - Format with `black` (the version pinned in `requirements-dev.txt`; settings in `pyproject.toml`) from `local-server/`, on the files you touched: `black <files>`. CI runs `black --check .` and fails on any file black would change. The repo uses no other formatter or linter: don't run `ruff format` or another tool, which rewrites unrelated files
 - Type-check with `mypy` from `local-server/` (venv active). `mypy.ini` sets `files = .`, so it checks the whole tree (`domain/`, `adapters/`, `experiments/`, `scripts/`, `tests/`) in about two minutes; CI runs the same command and fails on any error. Fix the type; where a `# type: ignore[code]` is unavoidable, add a one-line reason
 - Server logs are at `local-server/logs/context_studio.log`

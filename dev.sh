@@ -216,7 +216,7 @@ build_main_venv() {
   version="$(pinned_python "$MAIN/local-server")"
   require_free_disk "$MAIN" "$MIN_FREE_GB_VENV"
   create_venv "$main_venv" "$version"
-  if ! "$main_venv/bin/pip" install -q -r "$MAIN/local-server/requirements.txt" -r "$MAIN/local-server/requirements-dev.txt"; then
+  if ! "$main_venv/bin/pip" install -q -c "$MAIN/local-server/constraints.txt" -r "$MAIN/local-server/requirements.txt" -r "$MAIN/local-server/requirements-dev.txt"; then
     rm -rf "$main_venv"
     fail "pip install failed; removed the partial venv in the main checkout"
   fi
@@ -254,7 +254,7 @@ setup_links() {
         # A venv uv made without --seed has no pip, so name uv's install when there is uv.
         local install="$MAIN/local-server/.venv/bin/python -m pip install"
         command -v uv >/dev/null 2>&1 && install="uv pip install --python $MAIN/local-server/.venv/bin/python"
-        echo "      the linked venv may lack them; install them with: $install -r local-server/$req"
+        echo "      the linked venv may lack them; install them with: $install -c local-server/constraints.txt -r local-server/$req"
       fi
     done
   fi
