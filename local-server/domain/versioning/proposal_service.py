@@ -1122,6 +1122,8 @@ class ProposalService:
                 dataset_id = self._proposal_dataset(taxonomy_id, dataset_id, dry_run)
             except _Invalid as exc:
                 errors.append(OperationError(None, exc.code, exc.message))
+                # Without its dataset a filter would match individuals of every dataset
+                bulk = ()
         else:
             dataset_id = None
         if bulk and taxonomy is not None:
@@ -1474,6 +1476,15 @@ class ProposalService:
                 continue
             covered.update({str(d.target_id): what for d in drafts})
             expanded += drafts
+        if expanded and expanded[-1].seq > MAX_SEQ:
+            errors.append(
+                OperationError(
+                    None,
+                    "invalid",
+                    f"The bulk filters would number their operations past seq {MAX_SEQ}",
+                )
+            )
+            return [], covered
         return expanded, covered
 
     def _bulk_class(self, taxonomy_id: str, class_id: str, destination: bool = False) -> str:
@@ -5645,6 +5656,11 @@ class ProposalService:
                 continue
             partner, why = conflict
             if seq in changed_seqs:
+                # A filter can't leave an individual out, so what a person already
+                # decided on it doesn't conflict with the operation the filter made
+                decided = by_seq.get(partner)
+                if operation.bulk and decided is not None and decided.decided:
+                    continue
                 errors.append(OperationError(seq, "conflicting_op", why))
             elif partner in changed_seqs:
                 errors.append(

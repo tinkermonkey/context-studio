@@ -237,6 +237,19 @@ class TestRefusals:
         assert codes(raised) == [(None, "invalid")]
 
 
+class TestDataset:
+    def test_a_failed_dataset_lookup_expands_nothing(self, service, graph, rooms, monkeypatch):
+        def refuse(*args, **kwargs):
+            raise service_module._Invalid("dataset_required", "Name a dataset")
+
+        monkeypatch.setattr(service, "_proposal_dataset", refuse)
+
+        with pytest.raises(ProposalValidationError) as raised:
+            propose(service, graph, bulk=[bulk_of(graph, "delete")])
+
+        assert codes(raised) == [(None, "dataset_required")]
+
+
 class TestOverlap:
     @pytest.mark.parametrize(
         "make",
@@ -388,6 +401,60 @@ class TestAmend:
         )
 
         assert sum(1 for o in amended.operations if o.bulk) == 3
+
+    def test_a_rejected_delete_of_a_member_does_not_block_a_delete_filter(
+        self, service, graph, rooms
+    ):
+        proposal = propose(
+            service,
+            graph,
+            [
+                draft(1, T.DELETE, K.INDIVIDUAL, rooms["lounge"]),
+                draft(2, T.UPDATE, K.CLASS, graph["place"], title="A"),
+            ],
+        )
+        service.reject(proposal.id, [by_seq(proposal)[1].id])
+
+        amended = service.amend(proposal.id, add_bulk=[bulk_of(graph, "delete")])
+
+        assert sum(1 for o in amended.operations if o.bulk) == 3
+
+    def test_an_applied_title_change_does_not_block_a_delete_filter(self, service, graph, rooms):
+        proposal = propose(
+            service,
+            graph,
+            [
+                draft(1, T.UPDATE, K.INDIVIDUAL, rooms["lounge"], title="Parlour"),
+                draft(2, T.UPDATE, K.CLASS, graph["place"], title="A"),
+            ],
+        )
+        service.apply(proposal.id, [by_seq(proposal)[1].id])
+
+        amended = service.amend(proposal.id, add_bulk=[bulk_of(graph, "delete")])
+
+        assert sum(1 for o in amended.operations if o.bulk) == 3
+
+    def test_a_pending_operation_still_conflicts_with_the_expansion(self, service, graph, rooms):
+        proposal = propose(
+            service,
+            graph,
+            [draft(1, T.UPDATE, K.INDIVIDUAL, rooms["lounge"], title="Parlour")],
+        )
+
+        with pytest.raises(ProposalValidationError) as raised:
+            service.amend(proposal.id, add_bulk=[bulk_of(graph, "delete")])
+
+        assert codes(raised) == [(1, "conflicting_op")]
+
+    def test_seqs_past_the_limit_are_one_clear_error(self, service, graph, rooms):
+        proposal = propose(
+            service, graph, [draft(1_000_000, T.UPDATE, K.CLASS, graph["place"], title="A")]
+        )
+
+        with pytest.raises(ProposalValidationError) as raised:
+            service.amend(proposal.id, add_bulk=[bulk_of(graph, "delete")])
+
+        assert codes(raised) == [(None, "invalid")]
 
     def test_the_limit_counts_the_proposals_operations(self, service, graph, rooms, monkeypatch):
         monkeypatch.setattr(service_module, "MAX_OPERATIONS", 4)
