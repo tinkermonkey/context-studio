@@ -1,0 +1,14 @@
+id: changeset-1797182784067-zpy8ggdkn
+name: extract-7e0cd47..805f9bf
+description: As-built record of embeddings-run-without-pytorch (#1880)
+created: 2026-12-13T17:26:24.082Z
+modified: 2026-12-13T17:35:44.048Z
+status: recorded
+baseSnapshot: v2:sha256:1221b53baeab3d89a11c8824c3a58f0c9903b7c2b36601fa8ef5eaddfa6403cb
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797180322211-yrt6e9zwl
+scope:
+  since: origin/main
+  codeCommit: 805f9bf46a50d3661a392528fc82ad0d628789dc

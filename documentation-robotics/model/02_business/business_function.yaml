@@ -5,7 +5,7 @@ business.businessfunction.semantic-search:
   type: businessfunction
   layer_id: business
   name: Semantic Search
-  description: Semantic and name search over schema and individuals (MCP and chat search_entities, extraction recognition). Embeddings are SentenceTransformer vectors stored in SQLite and compared by brute-force cosine.
+  description: Semantic and name search over schema and individuals (MCP and chat search_entities, extraction recognition). Embeddings are all-MiniLM-L12-v2 vectors computed with onnxruntime, stored in SQLite and compared by brute-force cosine.
   source_reference:
     provenance: extracted
     locations:
