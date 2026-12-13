@@ -2512,8 +2512,6 @@ class Dataset(Base):
         taxonomy_id: The taxonomy whose schema the dataset's data uses
         identifier: Machine-readable slug, unique within the taxonomy
         title: Display name
-        yields_to_schema: Schema operations never block on this dataset's data;
-            its data follows them instead
         created_at: Timestamp of creation (UTC)
         last_modified: Timestamp of last modification (UTC)
     """
@@ -2532,13 +2530,6 @@ class Dataset(Base):
         String(255), nullable=False, doc="Slug, unique within the taxonomy"
     )
     title: Mapped[str] = mapped_column(String(255), nullable=False)
-    yields_to_schema: Mapped[bool] = mapped_column(
-        Boolean,
-        nullable=False,
-        default=False,
-        server_default=text("0"),
-        doc="Schema operations never block on this dataset's data",
-    )
     created_at: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,

@@ -333,7 +333,6 @@ export function createDataset(
     taxonomy_id: "tax-123",
     identifier: "default",
     title: "Default",
-    yields_to_schema: false,
     individual_count: 0,
     relationship_count: 0,
     created_at: new Date().toISOString(),

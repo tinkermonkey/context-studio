@@ -86,7 +86,6 @@ def test_datasets_are_listed_per_taxonomy_with_their_size(parts, model):
         ("alpha", 2, 1),
         ("beta", 2, 1),
     ]
-    assert listed[0]["yields_to_schema"] is False
 
 
 def test_a_duplicate_identifier_is_refused(parts, model):

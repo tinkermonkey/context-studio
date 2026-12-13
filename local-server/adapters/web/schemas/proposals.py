@@ -41,7 +41,6 @@ from domain.versioning.proposals import (
     ResolutionStrategy,
     count_operations,
 )
-from domain.versioning.yielding import DatasetImpact
 
 logger = logging.getLogger(__name__)
 
@@ -559,26 +558,6 @@ class BlockingEdgeResponse(BaseModel):
     )
 
 
-class DatasetImpactResponse(BaseModel):
-    """
-    What a schema operation will do to the data of a dataset that yields to the
-    schema. Information only: such data never blocks the operation.
-    """
-
-    model_config = ConfigDict(from_attributes=True)
-
-    dataset_id: str
-    identifier: str
-    title: str
-    relationships_moved: int = Field(
-        default=0, description="Moved to the delete's replacement type"
-    )
-    relationships_dropped: int = 0
-    individuals_untyped: int = Field(default=0, description="Lose the deleted class, keep others")
-    individuals_dropped: int = Field(default=0, description="The deleted class was their only one")
-    values_dropped: int = Field(default=0, description="Values of the deleted attribute")
-
-
 class ReplacementTypeResponse(BaseModel):
     """A relationship type every blocking relationship fits."""
 
@@ -962,12 +941,6 @@ class ProposedOperationResponse(BaseModel):
         description="Pending or failed, and its target is gone or a field it touches "
         "changed since proposed; applying it needs force_stale",
     )
-    dataset_impact: list[DatasetImpactResponse] = Field(
-        default_factory=list,
-        description="A pending or failed schema operation (relationship-type delete or "
-        "retarget, class or attribute delete): what it will do to the data of each dataset "
-        "that yields to the schema. Information only; that data never blocks it",
-    )
     type_usage: Optional[DeleteBlockersResponse] = Field(
         default=None,
         description="A pending or failed relationship-type update that keeps its pair (a "
@@ -1222,7 +1195,6 @@ class ChangeProposalResponse(BaseModel):
         replacement_checks: Optional[dict[str, ReplacementCheck]] = None,
         auto_apply_ids: Optional[Collection[str]] = None,
         type_usage: Optional[dict[str, DeleteBlockers]] = None,
-        dataset_impacts: Optional[dict[str, list[DatasetImpact]]] = None,
         alternative_titles: Optional[dict[str, str]] = None,
         merged_titles: Optional[dict[str, str]] = None,
         domain_range_mismatches: Optional[dict[str, str]] = None,
@@ -1238,7 +1210,6 @@ class ChangeProposalResponse(BaseModel):
                 ProposalService.auto_apply_operation_ids); given, the response
                 is a dry run and each operation says whether it would auto-apply
             type_usage: See ProposalService.type_usage
-            dataset_impacts: See ProposalService.dataset_impacts
             alternative_titles: See ProposalService.alternative_titles
             domain_range_mismatches: See ProposalService.domain_range_mismatches
             mapping_uses: See ProposalService.mapping_uses
@@ -1272,7 +1243,6 @@ class ChangeProposalResponse(BaseModel):
                     blockers.get(o.id),
                     checks.get(o.id),
                     (type_usage or {}).get(o.id),
-                    (dataset_impacts or {}).get(o.id, []),
                 )
                 for o in proposal.operations
             ],
@@ -1344,7 +1314,6 @@ def _operation(
     blockers: Optional[DeleteBlockers],
     check: Optional[ReplacementCheck],
     usage: Optional[DeleteBlockers] = None,
-    impacts: Collection[DatasetImpact] = (),
 ) -> ProposedOperationResponse:
     response = ProposedOperationResponse.model_validate(operation)
     response.stale = stale
@@ -1354,7 +1323,6 @@ def _operation(
         response.replacement_check = ReplacementCheckResponse.model_validate(check)
     if usage is not None:
         response.type_usage = DeleteBlockersResponse.model_validate(usage)
-    response.dataset_impact = [DatasetImpactResponse.model_validate(i) for i in impacts]
     response.reflection = _reflection(operation)
     advice = advice_from_evidence(operation.evidence)
     response.litmus = LitmusAdviceResponse.from_advice(advice) if advice is not None else None

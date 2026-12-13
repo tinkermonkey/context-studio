@@ -3500,9 +3500,6 @@ selectors:
   - selector: review-domain-range-callout
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "DECIDE: a relationship that doesn't fit its type, why applying it fails; the plain failure block is left out"
-  - selector: review-dataset-impact
-    component: src/components/proposals/review/ReviewInspector.tsx
-    description: "DECIDE: data that yields to the schema and follows this change, one line per dataset"
   - selector: review-no-passage
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "An operation the extraction couldn't place in its source (role=note): bulk accept holds it back; accept it here"
@@ -3987,12 +3984,6 @@ selectors:
   - selector: proposal-selection-note
     component: src/components/proposals/review/ReviewBulk.tsx
     description: "Selection bar text: stale, blocked and would-fail-at-apply operations Accept selected leaves out, else how it applies"
-  - selector: operation-dataset-impact
-    component: src/components/proposals/review/TypeDecision.tsx
-    description: "Information callout: what a schema operation does to data of datasets that yield to the schema (#1485)"
-  - selector: operation-dataset-impact-*
-    component: src/components/proposals/review/TypeDecision.tsx
-    description: "One yielding dataset's impact line, suffixed by the dataset identifier"
   - selector: operation-in-use
     component: src/components/proposals/InUseResolver.tsx
     description: "Decision panel part for a blocked delete: the relationships using the type and how to resolve them"

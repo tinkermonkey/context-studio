@@ -203,7 +203,6 @@ def _dataset_from_orm(orm_dataset: DatasetORM) -> Dataset:
         taxonomy_id=cast(str, orm_dataset.taxonomy_id),
         identifier=cast(str, orm_dataset.identifier),
         title=cast(str, orm_dataset.title),
-        yields_to_schema=bool(orm_dataset.yields_to_schema),
         created_at=cast(datetime | None, orm_dataset.created_at),
         last_modified=cast(datetime | None, orm_dataset.last_modified),
     )
@@ -2231,7 +2230,6 @@ class SQLiteOntologyRepository:
                 session.add(orm_dataset)
             orm_dataset.identifier = dataset.identifier
             orm_dataset.title = dataset.title
-            orm_dataset.yields_to_schema = dataset.yields_to_schema
             orm_dataset.last_modified = now
             try:
                 session.commit()

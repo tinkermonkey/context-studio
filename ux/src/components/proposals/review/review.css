@@ -1835,11 +1835,6 @@
     overflow-wrap: anywhere;
   }
 
-  .review-impact {
-    margin: 4px 0 0;
-    padding-left: 16px;
-  }
-
   /* A create's possible duplicates (#2067): the match and why, then its button */
   .review-duplicates {
     display: flex;

@@ -7545,48 +7545,6 @@ export interface components {
       relationship_count: number;
     };
     /**
-     * DatasetImpactResponse
-     * @description What a schema operation will do to the data of a dataset that yields to the
-     *     schema. Information only: such data never blocks the operation.
-     */
-    DatasetImpactResponse: {
-      /** Dataset Id */
-      dataset_id: string;
-      /** Identifier */
-      identifier: string;
-      /** Title */
-      title: string;
-      /**
-       * Relationships Moved
-       * @description Moved to the delete's replacement type
-       * @default 0
-       */
-      relationships_moved: number;
-      /**
-       * Relationships Dropped
-       * @default 0
-       */
-      relationships_dropped: number;
-      /**
-       * Individuals Untyped
-       * @description Lose the deleted class, keep others
-       * @default 0
-       */
-      individuals_untyped: number;
-      /**
-       * Individuals Dropped
-       * @description The deleted class was their only one
-       * @default 0
-       */
-      individuals_dropped: number;
-      /**
-       * Values Dropped
-       * @description Values of the deleted attribute
-       * @default 0
-       */
-      values_dropped: number;
-    };
-    /**
      * DatasetResponse
      * @description A named body of data over one taxonomy's schema, with its size.
      */
@@ -7602,12 +7560,6 @@ export interface components {
       identifier: string;
       /** Title */
       title: string;
-      /**
-       * Yields To Schema
-       * @description Schema operations never block on its data, which follows them instead (no UI toggle)
-       * @default false
-       */
-      yields_to_schema: boolean;
       /**
        * Individual Count
        * @description Individuals in the dataset
@@ -11889,11 +11841,6 @@ export interface components {
        * @default false
        */
       stale: boolean;
-      /**
-       * Dataset Impact
-       * @description A pending or failed schema operation (relationship-type delete or retarget, class or attribute delete): what it will do to the data of each dataset that yields to the schema. Information only; that data never blocks it
-       */
-      dataset_impact?: components["schemas"]["DatasetImpactResponse"][];
       /** @description A pending or failed relationship-type update that keeps its pair (a rename or reverse) while relationships use the type: those relationships and the types they all fit. Applying it as proposed needs nothing, but an edit that retargets the type needs a resolution of them. Null otherwise */
       type_usage?: components["schemas"]["DeleteBlockersResponse"] | null;
       /** @description A pending or failed relationship-type delete, or update that retargets the type, whose type relationships still use: applying it as proposed fails; it needs a resolution. Null otherwise. The proposed replacement, when it fits, is listed first */

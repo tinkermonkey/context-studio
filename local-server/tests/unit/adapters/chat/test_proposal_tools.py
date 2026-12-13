@@ -151,9 +151,6 @@ class FakeProposalService:
     def in_use(self, proposal, with_usage=True):
         return self.blockers, {}
 
-    def dataset_impacts(self, proposal):
-        return {}
-
     def alternative_titles(self, proposal):
         return {}
 
