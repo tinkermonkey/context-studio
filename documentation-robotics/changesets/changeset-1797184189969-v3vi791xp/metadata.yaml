@@ -1,0 +1,15 @@
+id: changeset-1797184189969-v3vi791xp
+name: ten-document-benchmark
+description: |-
+  PR #2150 (#1968, #1982) grows the extraction benchmark from three documents to ten, every gold file checked by a person, with `microservices` and `activitypub` as the holdout. The assessment that the benchmark gold is thin still described three documents.
+
+  **In scope:** the description of `motivation.assessment.benchmark-gold-is-thin-and-mostly-model-made`.
+
+  **Done when:** it states the ten-document benchmark and what still limits it. The extract since main found two changed test functions, neither a model element, and nothing else model-relevant.
+created: 2026-12-13T17:49:49.980Z
+modified: 2026-12-13T17:50:33.792Z
+status: committed
+baseSnapshot: v2:sha256:0bff8601729f5c488e27c8dafa440f5c5ca4f31ca60ac676c91d5aab9811c917
+origin:
+  kind: plan
+purpose: plan
