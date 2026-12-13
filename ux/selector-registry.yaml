@@ -1106,9 +1106,6 @@ selectors:
   - selector: graph-legend-cross-layer-count
     component: components/graph/GraphCanvas.tsx
     description: Number of visible cross-layer (highlighted) edges
-  - selector: graph-layer-header-*
-    component: components/graph/GraphCanvas.tsx
-    description: Layer band header in layered layout (pattern matches graph-layer-header-{conceptSchemeId})
   - selector: graph-layer-toolbar
     component: components/graph/GraphLayerToolbar.tsx
     description: Graph filter toolbar (layers, classes, node kind, layout, focus controls)

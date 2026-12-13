@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797184686466-feyhcf8gx",
+  "changesetName": "extract-1448-final",
+  "gitHead": "2953059ba1f34188f08c2404dd5eeca6f463b093",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-13T17:58:25.536Z",
+  "staged": [
+    {
+      "id": "ux.subview.graph-layer-toolbar",
+      "file": "ux/src/components/graph/GraphLayerToolbar.tsx",
+      "symbol": "GraphLayerToolbar",
+      "name": "GraphLayerToolbar",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

@@ -4,12 +4,13 @@ import { render } from "@/test/test-utils";
 import type { EdgeGeometry, GraphNodeData, GraphEdgeData } from "@tinkermonkey/heimdall-ui";
 import { createGraphView } from "@/api/services/__tests__/fixtures/graph.fixtures";
 import { GraphCanvasComponent, truncateLabel } from "../GraphCanvas";
-import { LAYER_HEADER_PREFIX } from "../graphLayers";
 
 interface CapturedProps {
   nodes: GraphNodeData[];
   edges: GraphEdgeData[];
   layout: string;
+  layering?: { layerBy: string; layers?: { id: string; label?: string; color?: string }[] };
+  layeredGraphOptions?: { selectedId?: string | null };
   selectedNodeId?: string;
   fitView?: boolean;
   onNodeSelect?: (nodeId: string) => void;
@@ -19,7 +20,7 @@ interface CapturedProps {
     hierarchy: undefined,
     props: { nodeId: string; onSelect?: (nodeId: string) => void },
   ) => React.ReactNode;
-  renderEdge: (edge: GraphEdgeData, geometry: EdgeGeometry) => React.ReactNode;
+  renderEdge?: (edge: GraphEdgeData, geometry: EdgeGeometry) => React.ReactNode;
 }
 
 const { captured } = vi.hoisted(() => ({ captured: { props: null as unknown } }));
@@ -88,16 +89,35 @@ describe("GraphCanvasComponent", () => {
     expect(canvas).toHaveAttribute("data-layout", "layered");
   });
 
-  it("pins every node and adds one layer header per band in layered mode", () => {
-    renderCanvas();
+  it("hands layered mode to Heimdall's layer-lanes layout, one lane per visible layer in legend colors", () => {
+    renderCanvas({ selectedNodeId: "svc" });
     const props = lastProps();
-    expect(props.layout).toBe("manual");
-    expect(props.nodes.every((n) => typeof n.x === "number" && typeof n.y === "number")).toBe(true);
-    const headers = props.nodes.filter((n) => n.id.startsWith(LAYER_HEADER_PREFIX));
-    expect(headers.map((h) => h.label)).toEqual(["Business Layer", "API Layer"]);
-    expect(screen.getByTestId("graph-layer-header-layer-business")).toHaveClass(
-      "graph-layer-header",
+    expect(props.layout).toBe("layer-lanes");
+    expect(props.fitView).toBe(true);
+    // No pinned coordinates and no header pseudo-nodes: the layout draws the lanes.
+    expect(props.nodes).toHaveLength(businessAndApi.length);
+    expect(props.nodes.some((n) => n.x !== undefined)).toBe(false);
+    expect(new Map(props.nodes.map((n) => [n.id, n.attributes?.layer])).get("svc")).toBe(
+      "layer-business",
     );
+    expect(props.layering?.layerBy).toBe("layer");
+    expect(props.layering?.layers).toEqual([
+      { id: "layer-business", label: "Business Layer", color: "rgb(var(--graph-layer-1))" },
+      { id: "layer-api", label: "API Layer", color: "rgb(var(--graph-layer-2))" },
+      // Heimdall drops a listed layer that no node uses; this one colors nodes with no layer.
+      { id: "", label: "No layer", color: "rgb(var(--canvas-fg-3))" },
+    ]);
+    expect(props.layeredGraphOptions?.selectedId).toBe("svc");
+  });
+
+  it("categorizes links as cross-layer or within-layer and labels them with their predicate in layered mode", () => {
+    renderCanvas();
+    const byId = new Map(lastProps().edges.map((e) => [e.id, e]));
+    expect(byId.get("e-svc-op")?.attributes?.category).toBe("cross-layer");
+    expect(byId.get("checkout:instance_of:svc")?.attributes?.category).toBe("within-layer");
+    expect(byId.get("checkout:instance_of:svc")?.label).toBe("instance of");
+    // The lanes layout draws its own links and labels; no custom edge renderer.
+    expect(lastProps().renderEdge).toBeUndefined();
   });
 
   it.each([
@@ -105,14 +125,14 @@ describe("GraphCanvasComponent", () => {
     ["clustered", "force-clustered"],
     ["orthogonal", "orthogonal"],
   ] as const)(
-    "hands %s mode to Heimdall's %s engine without pinned coordinates or headers",
+    "hands %s mode to Heimdall's %s engine without pinned coordinates or lane settings",
     (layout, engine) => {
       renderCanvas({ layout });
       const props = lastProps();
       expect(props.layout).toBe(engine);
       expect(props.fitView).toBe(true);
       expect(props.nodes.some((n) => n.x !== undefined)).toBe(false);
-      expect(props.nodes.some((n) => n.id.startsWith(LAYER_HEADER_PREFIX))).toBe(false);
+      expect(props.layering).toBeUndefined();
       expect(screen.getByTestId("graph-canvas")).toHaveAttribute("data-layout", layout);
     },
   );
@@ -133,6 +153,26 @@ describe("GraphCanvasComponent", () => {
     const second = lastProps();
     expect(second.edges).toBe(first.edges);
     expect(second.renderNode).toBe(first.renderNode);
+  });
+
+  it("keeps the lane inputs stable when the selection changes, so the lanes are not laid out again", () => {
+    const { rerender } = renderCanvas({ selectedNodeId: "svc" });
+    const first = lastProps();
+    rerender(
+      <GraphCanvasComponent
+        nodes={businessAndApi}
+        edges={edges}
+        layers={view.layers}
+        layout="layered"
+        selectedNodeId="checkout"
+        onNodeSelect={vi.fn()}
+      />,
+    );
+    const second = lastProps();
+    expect(second.nodes).toBe(first.nodes);
+    expect(second.edges).toBe(first.edges);
+    expect(second.layering).toBe(first.layering);
+    expect(second.layeredGraphOptions?.selectedId).toBe("checkout");
   });
 
   it("colors nodes by layer index and badges classes vs individuals", () => {
@@ -164,7 +204,7 @@ describe("GraphCanvasComponent", () => {
   });
 
   it("draws cross-layer edges hot and same-layer edges default", () => {
-    renderCanvas();
+    renderCanvas({ layout: "organic" });
     const variants = new Map(lastProps().edges.map((e) => [e.id, e.variant]));
     expect(variants.get("e-svc-op")).toBe("hot");
     expect(variants.get("e-checkout-post")).toBe("hot");
@@ -172,7 +212,7 @@ describe("GraphCanvasComponent", () => {
   });
 
   it("labels only edges incident to the selected node or hovered, truncating long predicates", () => {
-    renderCanvas({ selectedNodeId: "svc" });
+    renderCanvas({ layout: "organic", selectedNodeId: "svc" });
     const props = lastProps();
     // Labels stay out of the layout input; renderEdge draws them.
     expect(props.edges.every((e) => e.label === undefined)).toBe(true);
@@ -180,7 +220,7 @@ describe("GraphCanvasComponent", () => {
     const labelOf = (id: string, hovered = false) => {
       const { container, unmount } = renderRaw(
         <svg>
-          {props.renderEdge(edgeById.get(id)!, {
+          {props.renderEdge!(edgeById.get(id)!, {
             path: "M0 0 L10 10",
             mid: { x: 5, y: 5 },
             labelPos: { x: 5, y: 5 },

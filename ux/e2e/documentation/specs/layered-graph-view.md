@@ -5,7 +5,7 @@
 The `/app/graph` page renders the ontology as a layered graph built from `GET /api/graph/view`
 (`GraphAnalysisService.get_graph_view`). **Concept schemes are layers.** Only **classes and
 individuals become nodes**: taxonomies and concept schemes are _not_ nodes (taxonomies group the
-layer filter; schemes become layer bands/headers). Edges come from asserted relationships
+layer filter; schemes become the lanes of the layered layout). Edges come from asserted relationships
 (`edge_type: relationship`), property-definition domain to range (`schema`), individual to class
 membership (`instance_of`) and class to parent (`subclass_of`). An individual's layer is the
 `concept_scheme_id` of its first class.
@@ -27,9 +27,10 @@ clustered, orthogonal and layered).
   the focus node are skipped), and treats edges as undirected. While focused the toolbar swaps the
   layer/class filters for `graph-focus-bar`; the focused node's `GraphNode` gets class
   `graph-node--focus`.
-- **Layer headers** are only rendered in layered layout
-  (`data-testid="graph-layer-header-<conceptSchemeId>"`). The other layouts (organic, the default,
-  clustered and orthogonal) have no headers.
+- **Layer lanes** are only rendered in layered layout, by Heimdall's `layer-lanes` layout: one
+  `.graph-lane[data-layer-id="<conceptSchemeId>"]` per layer, labelled with its title and node
+  count. They carry no `data-testid`, so locate one by that class and attribute, scoped to
+  `graph-canvas`. The other layouts (organic, the default, clustered and orthogonal) have no lanes.
 - **Selection cannot be cleared**: the page has no deselect path (no close button, background click
   does not deselect, exiting focus keeps the selection). See Open Questions. "Closing" is covered as
   the initial empty inspector state plus _switching_ the selection.
@@ -45,9 +46,8 @@ clustered, orthogonal and layered).
   `page.getByTestId("graph-canvas").getByRole("button", { name: "CRM System (individual)" })`.
   Labels are fixed seed titles, not mutable content.
 - Heimdall renders a hidden measurement copy of every node (`.graph-measure`, `visibility:hidden`,
-  `aria-hidden`). Role locators skip it automatically, but **`getByTestId("graph-layer-header-...")`
-  matches twice**. Use `.filter({ visible: true })` for presence/text assertions and
-  `toHaveCount(0)` on the unfiltered locator for absence.
+  `aria-hidden`). Role locators skip it automatically. Lanes are not duplicated, so the lane
+  locator needs no visibility filter.
 - Assert edges through `graph-visible-counts` text (`"<n> nodes · <m> edges"`) and
   `graph-legend-cross-layer-count`, never via SVG paths.
 - Segmented controls (`graph-layout-toggle`, `graph-node-kind-filter`, `graph-focus-depth`) render
@@ -111,10 +111,11 @@ Then `page.goto("/app/graph")` and wait for `graph-canvas` to be visible.
 
 ## Test Cases
 
-Header test ids below are written `graph-layer-header-<app.id>`, meaning the prefix
-`graph-layer-header-` followed by the factory-returned scheme id.
+Lanes below are written `lane(<app.id>)`, meaning
+`graph-canvas` `.graph-lane[data-layer-id="<scheme id>"]` for the factory-returned scheme id. The
+lane text is the layer title then its node count (e.g. "Application" and "1").
 
-### Test Case 1: Layered layout renders one band per concept scheme with the default individual slice
+### Test Case 1: Layered layout renders one lane per concept scheme with the default individual slice
 
 - **Preconditions**: seed data; on `/app/graph`.
 - **Steps**:
@@ -123,8 +124,8 @@ Header test ids below are written `graph-layer-header-<app.id>`, meaning the pre
 - **Expected Result**:
   - After 1: `graph-canvas` has `data-layout="layered"`; `graph-layout-toggle` radio "Layered" has
     `aria-checked="true"`; `graph-node-kind-filter` radio "Individuals" has `aria-checked="true"`.
-  - `graph-layer-header-<app.id>` (visible-filtered) is visible and contains "Application" and "1";
-    `graph-layer-header-<biz.id>` (visible-filtered) is visible and contains "Business" and "2".
+  - `lane(<app.id>)` is visible and contains "Application" and "1";
+    `lane(<biz.id>)` is visible and contains "Business" and "2".
   - Node buttons visible: "CRM System (individual)", "Billing Service (individual)",
     "Order Handling (individual)". Class node buttons have count 0, e.g.
     "Application Component (class)", "Business Service (class)".
@@ -133,10 +134,10 @@ Header test ids below are written `graph-layer-header-<app.id>`, meaning the pre
     `graph-legend-cross-layer-count` has text `1`.
   - `graph-layer-filter` contains "2 selected".
   - After 2: `graph-visible-counts` = `7 nodes · 5 edges`; "Customer Service (class)" and
-    "Application Component (class)" visible; `graph-layer-header-<biz.id>` (visible) contains "5";
+    "Application Component (class)" visible; `lane(<biz.id>)` contains "5";
     `graph-legend-cross-layer-count` still `1`.
 - **Selectors Used**: `graph-page`, `graph-canvas`, `graph-layout-toggle`, `graph-node-kind-filter`,
-  `graph-layer-header-{conceptSchemeId}`, `graph-visible-counts`, `graph-layer-legend`,
+  the layer lane (`.graph-lane[data-layer-id]`), `graph-visible-counts`, `graph-layer-legend`,
   `graph-legend-layer`, `graph-legend-cross-layer-count`, `graph-layer-filter` (+ role locators)
 - **Invariants Verified**: schemes are layers; only classes/individuals are nodes (no taxonomy or
   scheme node buttons); an individual's layer is its first class's scheme; relationship,
@@ -145,7 +146,7 @@ Header test ids below are written `graph-layer-header-<app.id>`, meaning the pre
 ### Test Case 2: Layer filter hides and restores a layer and the nodes it contains
 
 - **Preconditions**: seed data; default view (kind = Individuals); click `graph-layout-toggle`
-  radio "Layered" so layer headers render.
+  radio "Layered" so the lanes render.
 - **Steps**:
   1. Click `graph-layer-filter`; assert `graph-layer-filter-panel` visible.
   2. In the panel, assert options `/^Application/` and `/^Business/` have `aria-selected="true"`.
@@ -154,17 +155,17 @@ Header test ids below are written `graph-layer-header-<app.id>`, meaning the pre
   5. Re-open the panel, click option `/^Application/` again, close the panel.
   6. Re-open, click options `/^Application/` and `/^Business/` (both deselected), close the panel.
 - **Expected Result**:
-  - After 3-4: `graph-layer-header-<app.id>` has count 0; "CRM System (individual)" count 0;
+  - After 3-4: `lane(<app.id>)` has count 0; "CRM System (individual)" count 0;
     "Billing Service (individual)" and "Order Handling (individual)" visible;
     `graph-visible-counts` = `2 nodes · 0 edges`; `graph-legend-cross-layer-count` = `0`;
     `graph-legend-layer` count 1; `graph-layer-filter` contains "Business".
-  - After 5: `graph-layer-header-<app.id>` (visible) visible again; "CRM System (individual)"
+  - After 5: `lane(<app.id>)` visible again; "CRM System (individual)"
     visible; counts back to `3 nodes · 1 edges`; cross-layer `1`.
   - After 6: `graph-canvas-empty` visible; no node buttons inside `graph-canvas`;
     `graph-layer-legend` count 0; `graph-visible-counts` = `0 nodes · 0 edges`;
     `graph-layer-filter` contains "None".
 - **Selectors Used**: `graph-layer-filter`, `graph-layer-filter-panel`,
-  `graph-layer-header-{conceptSchemeId}`, `graph-canvas`, `graph-canvas-empty`,
+  the layer lane (`.graph-lane[data-layer-id]`), `graph-canvas`, `graph-canvas-empty`,
   `graph-visible-counts`, `graph-legend-layer`, `graph-legend-cross-layer-count`, `graph-layer-legend`
 - **Invariants Verified**: hiding a layer removes every node in it and every edge touching it;
   re-showing restores them; an empty selection shows an explicit status, not a blank canvas.
@@ -234,20 +235,20 @@ Header test ids below are written `graph-layer-header-<app.id>`, meaning the pre
 - **Preconditions**: seed data; default view.
 - **Steps**:
   1. Assert `graph-canvas` `data-layout="organic"`, radio "Organic" `aria-checked="true"`, and
-     `graph-layer-header-<app.id>` count 0.
+     `lane(<app.id>)` count 0.
   2. Click `graph-layout-toggle` radios "Clustered", "Orthogonal" and "Organic" in turn.
   3. Click `graph-layout-toggle` radio "Layered".
 - **Expected Result**:
   - After each click in 2: `graph-canvas` `data-layout` is `clustered` / `orthogonal` /
-    `organic`; that radio has `aria-checked="true"`; `graph-layer-header-<app.id>` and
-    `graph-layer-header-<biz.id>` count 0; CRM, Billing and Order Handling node buttons still
+    `organic`; that radio has `aria-checked="true"`; `lane(<app.id>)` and
+    `lane(<biz.id>)` count 0; CRM, Billing and Order Handling node buttons still
     visible; `graph-visible-counts` still `3 nodes · 1 edges`; `graph-legend-layer` count still 2.
-  - After 3: `data-layout="layered"`; radio "Layered" `aria-checked="true"`; both layer headers
+  - After 3: `data-layout="layered"`; radio "Layered" `aria-checked="true"`; both lanes
     visible again; counts unchanged.
-- **Selectors Used**: `graph-canvas`, `graph-layout-toggle`, `graph-layer-header-{conceptSchemeId}`,
+- **Selectors Used**: `graph-canvas`, `graph-layout-toggle`, the layer lane (`.graph-lane[data-layer-id]`),
   `graph-visible-counts`, `graph-legend-layer` (+ role locators)
 - **Invariants Verified**: layout mode changes positioning only (identical node/edge set); layer
-  bands exist only in layered mode. Every layout is enabled because 3 nodes is below each
+  lanes exist only in layered mode. Every layout is enabled because 3 nodes is below each
   `LAYOUT_MAX_NODES` limit.
 
 ## Coverage Analysis
@@ -272,7 +273,7 @@ Header test ids below are written `graph-layer-header-<app.id>`, meaning the pre
 
 - ✓ No fixed timeouts without conditions: every step waits on a DOM condition (visibility,
   `aria-checked`, `aria-pressed`, `aria-selected`, `data-layout`, counts text).
-- ✓ No hardcoded UUIDs: header ids are built from factory-returned scheme ids.
+- ✓ No hardcoded UUIDs: lane ids are built from factory-returned scheme ids.
 - ✓ No invented selectors: only registered test ids; Heimdall-internal ids (`graph-node-*`,
   `graph-edge-*`, `inspector-*`, `graph-viewport`) deliberately unused; nodes located by role +
   aria-label.
@@ -293,8 +294,9 @@ Non-blocking; the plan proceeds with role/text locators.
    `graph-viewport`, `inspector-title`, `inspector-id`, `inspector-empty`, `inspector-description`,
    `inspector-metadata`, `inspector-outgoing`, `inspector-incoming`, `inspector-rel-{edgeId}`.
    Register them as patterns if id-based node/edge assertions are wanted.
-3. **Duplicate `graph-layer-header-*` in the DOM** (Heimdall's hidden measurement layer): the
-   generator must use a visible filter for presence and `toHaveCount(0)` for absence.
+3. **Lanes have no `data-testid`** (Heimdall's `layer-lanes` layout emits `.graph-lane`): the tests
+   locate them by class and `data-layer-id`. Ask Heimdall to emit a test id if a registered
+   selector is wanted.
 4. **Schema (domain to range) edges are untestable via factories**: `createPropertyDefinition` and
    `POST /api/properties` take no domain/range class ids. Add a factory option to cover that edge type.
 5. **Planner inputs missing in this tree**: `ux/e2e/documentation/app-context.md` (exists only

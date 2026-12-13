@@ -2,16 +2,12 @@ import { describe, it, expect } from "vitest";
 import { createGraphView } from "@/api/services/__tests__/fixtures/graph.fixtures";
 import {
   DEFAULT_LAYER_COUNT,
-  LAYERED_CELL_WIDTH,
-  LAYERED_MAX_COLUMNS,
-  LAYER_HEADER_PREFIX,
   LAYER_PALETTE_SIZE,
   defaultLayerIds,
   defaultNodeKind,
   filterGraphView,
   isCrossLayer,
   layerColorKey,
-  layeredLayout,
   neighborhood,
 } from "../graphLayers";
 
@@ -187,60 +183,6 @@ describe("graphLayers", () => {
     it("is false for edges inside one layer", () => {
       const edge = view.edges.find((e) => e.id === "e-goal-outcome")!;
       expect(isCrossLayer(edge, nodeById)).toBe(false);
-    });
-  });
-
-  describe("layeredLayout", () => {
-    it("places every node and one header per layer, in layer order", () => {
-      const { positions, headers } = layeredLayout(view.nodes, view.layers);
-      expect(positions.size).toBe(view.nodes.length);
-      expect(headers.map((h) => h.layerId)).toEqual([
-        "layer-motivation",
-        "layer-business",
-        "layer-api",
-        "layer-side",
-      ]);
-      expect(headers.every((h) => h.id.startsWith(LAYER_HEADER_PREFIX))).toBe(true);
-      // Bands stack downward.
-      const ys = headers.map((h) => h.y);
-      expect([...ys].sort((a, b) => a - b)).toEqual(ys);
-    });
-
-    it("keeps each node below its layer header and above the next one", () => {
-      const { positions, headers } = layeredLayout(view.nodes, view.layers);
-      const goal = positions.get("goal")!;
-      expect(goal.y).toBeGreaterThan(headers[0].y);
-      expect(goal.y).toBeLessThan(headers[1].y);
-    });
-
-    it("lists classes before individuals within a band", () => {
-      const { positions } = layeredLayout(view.nodes, view.layers);
-      // business band: svc (class) first column, checkout (individual) second
-      expect(positions.get("svc")!.x).toBeLessThan(positions.get("checkout")!.x);
-    });
-
-    it("wraps a band after LAYERED_MAX_COLUMNS columns, centred on x = 0", () => {
-      const nodes = Array.from({ length: LAYERED_MAX_COLUMNS + 1 }, (_, i) => ({
-        id: `n${i}`,
-        label: `Node ${String(i).padStart(2, "0")}`,
-        node_type: "class" as const,
-        concept_scheme_id: "layer-api",
-        taxonomy_id: "tax-dr",
-        class_ids: [],
-      }));
-      const { positions } = layeredLayout(nodes, view.layers);
-      const firstRow = nodes.slice(0, LAYERED_MAX_COLUMNS).map((n) => positions.get(n.id)!);
-      const xs = firstRow.map((p) => p.x);
-      expect(xs[1] - xs[0]).toBe(LAYERED_CELL_WIDTH);
-      expect(xs[0] + xs[xs.length - 1]).toBe(0);
-      const wrapped = positions.get(`n${LAYERED_MAX_COLUMNS}`)!;
-      expect(wrapped.y).toBeGreaterThan(firstRow[0].y);
-    });
-
-    it("puts nodes without a known layer into a trailing band", () => {
-      const orphan = { ...view.nodes[0], id: "orphan", concept_scheme_id: null };
-      const { headers } = layeredLayout([orphan, view.nodes[0]], view.layers);
-      expect(headers.map((h) => h.title)).toEqual(["Motivation Layer", "No layer"]);
     });
   });
 });
