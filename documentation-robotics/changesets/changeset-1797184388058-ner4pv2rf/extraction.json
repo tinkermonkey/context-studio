@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797184388058-ner4pv2rf",
+  "changesetName": "extract-c19d694..8c40dcb",
+  "gitHead": "8c40dcb88034001521bae9c51adb126730281c95",
+  "since": "main",
+  "layers": null,
+  "writtenAt": "2026-12-13T17:53:08.559Z",
+  "staged": [
+    {
+      "id": "ux.subview.graph-layer-toolbar",
+      "file": "ux/src/components/graph/GraphLayerToolbar.tsx",
+      "symbol": "GraphLayerToolbar",
+      "name": "Graph Layer Toolbar",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationcollaboration.hexagonal-port-adapter-wiring::aggregates::application.applicationcomponent.concept-net-reference-source",
+    "application.applicationcollaboration.hexagonal-port-adapter-wiring::aggregates::application.applicationcomponent.grounding-adapter",
+    "application.applicationcomponent.cascade-individual-recognizer::accesses::data-model.objectschema.benchmark-gold-schema-change",
+    "application.applicationcomponent.claims-file-importer::accesses::data-model.objectschema.benchmark-gold-schema-change",
+    "application.applicationcomponent.llm-decision-model::accesses::data-model.objectschema.benchmark-gold-schema-change",
+    "application.applicationcomponent.ontology-chat-tools::accesses::data-model.objectschema.benchmark-gold-schema-change",
+    "application.applicationcomponent.sqlite-individual-vector-index::accesses::data-model.objectschema.benchmark-gold-schema-change",
+    "application.applicationcomponent.sqlite-schema-vector-index::accesses::data-model.objectschema.benchmark-gold-schema-change",
+    "application.applicationfunction.claim-ref-resolution::realizes::application.applicationservice.proposal-service",
+    "application.applicationfunction.individual-extraction-apply::accesses::data-model.objectschema.benchmark-gold-schema-change",
+    "application.applicationfunction.possible-duplicate-finder::accesses::data-model.objectschema.benchmark-gold-schema-change",
+    "application.applicationprocess.claim-triage-pipeline::accesses::data-model.objectschema.benchmark-gold-schema-change",
+    "application.applicationservice.change-proposal-repository::serves::application.applicationfunction.schema-change-flag",
+    "application.applicationservice.claim-service::serves::application.applicationcomponent.sqlite-claim-repository",
+    "application.applicationservice.extraction-service::accesses::data-model.objectschema.benchmark-gold-schema-change",
+    "application.applicationservice.grounding-adapter-port::serves::application.applicationcomponent.grounding-adapter",
+    "application.applicationservice.litmus-advice::accesses::data-model.objectschema.benchmark-gold-schema-change",
+    "application.applicationservice.proposal-service::serves::application.applicationprocess.schema-definition-refinement-pipeline",
+    "testing.testcasesketch.a-re-split-of-a-decisions-reason-keeps-its-schema-change-claim::tests::data-model.objectschema.operation-draft",
+    "testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends::tests::ux.actioncomponent.review-focus-toggle",
+    "testing.testcasesketch.flag-schema-change-over-mcp-flags-a-decided-operation::tests::application.applicationservice.claim-service",
+    "testing.testcasesketch.flag-schema-change-over-mcp-flags-a-decided-operation::tests::data-model.objectschema.operation-draft",
+    "testing.testcasesketch.flagging-a-schema-change-records-a-claim-linked-from-the-decision::tests::application.applicationservice.claim-service",
+    "testing.testcasesketch.flagging-a-schema-change-records-a-claim-linked-from-the-decision::tests::data-model.objectschema.operation-draft",
+    "testing.testcasesketch.gold-notes-show-for-a-spurious-candidate::tests::ux.actioncomponent.review-focus-toggle",
+    "testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet::tests::ux.actioncomponent.review-focus-toggle",
+    "testing.testcasesketch.not-an-element-opens-the-reason-step::tests::ux.actioncomponent.review-focus-toggle",
+    "testing.testcasesketch.schema-needs-to-change-from-the-review-inspector::tests::data-model.objectschema.schema-change-annotation",
+    "testing.testcasesketch.seeded-errors-are-built-and-scored-offline::tests::data-model.objectschema.benchmark-gold-schema-change",
+    "ux.actioncomponent.review-focus-toggle::composes::ux.actioncomponent.bulk-select",
+    "ux.actioncomponent.review-focus-toggle::composes::ux.actioncomponent.gold-mark-correct",
+    "ux.actioncomponent.review-focus-toggle::composes::ux.actioncomponent.proposal-short-id",
+    "ux.actioncomponent.review-focus-toggle::composes::ux.actioncomponent.reject-reason-picker",
+    "ux.actioncomponent.review-focus-toggle::composes::ux.actioncomponent.revert-control",
+    "ux.subview.review-inspector::composes::ux.actioncomponent.accept-with-another-title",
+    "ux.subview.review-inspector::composes::ux.actioncomponent.near-match-choice",
+    "ux.subview.review-inspector::composes::ux.actioncomponent.reverse-relationship-button"
+  ],
+  "suggestedDeletes": []
+}

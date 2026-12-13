@@ -19,11 +19,10 @@ import {
  *
  * Plan: ux/e2e/documentation/specs/layered-graph-view.md
  *
- * Heimdall renders a hidden measurement copy of every canvas node, so
- * graph-layer-header-* test ids match twice: presence assertions use
- * `.filter({ visible: true })`, absence assertions use toHaveCount(0) on the
- * unfiltered locator. Nodes are located by role + aria-label (role locators
- * skip the aria-hidden measurement copy).
+ * The layered layout is Heimdall's layer-lanes: each lane is an SVG group
+ * `.graph-lane[data-layer-id]` titled "<LAYER> <count>". Heimdall renders a
+ * hidden measurement copy of every canvas node, so nodes are located by role +
+ * aria-label (role locators skip the aria-hidden measurement copy).
  */
 
 interface Seed {
@@ -106,7 +105,7 @@ function measureEdgeEndpoints(page: Page): Promise<{ edges: number; maxGap: numb
     let edges = 0;
     let maxGap = 0;
     for (const path of canvas.querySelectorAll<SVGPathElement>(
-      "g.graph-edge path.graph-edge__line",
+      "g.graph-edge path.graph-edge__line, g.graph-lane-link path.graph-lane-link__line",
     )) {
       const length = path.getTotalLength();
       const ctm = path.getScreenCTM();
@@ -123,8 +122,9 @@ function measureEdgeEndpoints(page: Page): Promise<{ edges: number; maxGap: numb
   });
 }
 
-function layerHeader(page: Page, schemeId: string) {
-  return page.getByTestId(`graph-layer-header-${schemeId}`);
+/** The lane of a layer in the layered layout; its text is the upper-cased title then the node count. */
+function layerLane(page: Page, schemeId: string) {
+  return page.getByTestId("graph-canvas").locator(`.graph-lane[data-layer-id="${schemeId}"]`);
 }
 
 test.describe("Layered Graph View", () => {
@@ -143,7 +143,7 @@ test.describe("Layered Graph View", () => {
     await clearTestData(page);
   });
 
-  test("layered layout renders one band per concept scheme with the default individual slice", async ({
+  test("layered layout renders one lane per concept scheme with the default individual slice", async ({
     page,
   }) => {
     const canvas = page.getByTestId("graph-canvas");
@@ -161,12 +161,12 @@ test.describe("Layered Graph View", () => {
       "true",
     );
 
-    const appHeader = layerHeader(page, seed.app.id).filter({ visible: true });
-    const bizHeader = layerHeader(page, seed.biz.id).filter({ visible: true });
-    await expect(appHeader).toBeVisible();
-    await expect(appHeader).toHaveText(/^\s*Application\s*1\s*$/);
-    await expect(bizHeader).toBeVisible();
-    await expect(bizHeader).toHaveText(/^\s*Business\s*2\s*$/);
+    const appLane = layerLane(page, seed.app.id);
+    const bizLane = layerLane(page, seed.biz.id);
+    await expect(appLane).toBeVisible();
+    await expect(appLane).toHaveText(/^\s*APPLICATION\s*1\s*$/);
+    await expect(bizLane).toBeVisible();
+    await expect(bizLane).toHaveText(/^\s*BUSINESS\s*2\s*$/);
 
     await expect(canvasNode(page, "CRM System (individual)")).toBeVisible();
     await expect(canvasNode(page, "Billing Service (individual)")).toBeVisible();
@@ -189,7 +189,7 @@ test.describe("Layered Graph View", () => {
     await expect(page.getByTestId("graph-visible-counts")).toHaveText("7 nodes · 5 edges");
     await expect(canvasNode(page, "Customer Service (class)")).toBeVisible();
     await expect(canvasNode(page, "Application Component (class)")).toBeVisible();
-    await expect(bizHeader).toHaveText(/^\s*Business\s*5\s*$/);
+    await expect(bizLane).toHaveText(/^\s*BUSINESS\s*5\s*$/);
     await expect(page.getByTestId("graph-legend-cross-layer-count")).toHaveText("1");
   });
 
@@ -199,7 +199,7 @@ test.describe("Layered Graph View", () => {
     const appOption = panel.getByRole("option", { name: /^Application/ });
     const bizOption = panel.getByRole("option", { name: /^Business/ });
 
-    // Layer headers (one per visible layer) exist only in the layered layout.
+    // Layer lanes (one per visible layer) exist only in the layered layout.
     await page.getByTestId("graph-layout-toggle").getByRole("radio", { name: "Layered" }).click();
 
     // 1-2: open the panel, both layers selected.
@@ -215,7 +215,7 @@ test.describe("Layered Graph View", () => {
     await trigger.click();
     await expect(panel).toBeHidden();
 
-    await expect(layerHeader(page, seed.app.id)).toHaveCount(0);
+    await expect(layerLane(page, seed.app.id)).toHaveCount(0);
     await expect(canvasNode(page, "CRM System (individual)")).toHaveCount(0);
     await expect(canvasNode(page, "Billing Service (individual)")).toBeVisible();
     await expect(canvasNode(page, "Order Handling (individual)")).toBeVisible();
@@ -232,7 +232,7 @@ test.describe("Layered Graph View", () => {
     await trigger.click();
     await expect(panel).toBeHidden();
 
-    await expect(layerHeader(page, seed.app.id).filter({ visible: true })).toBeVisible();
+    await expect(layerLane(page, seed.app.id)).toBeVisible();
     await expect(canvasNode(page, "CRM System (individual)")).toBeVisible();
     await expect(page.getByTestId("graph-visible-counts")).toHaveText("3 nodes · 1 edges");
     await expect(page.getByTestId("graph-legend-cross-layer-count")).toHaveText("1");
@@ -430,15 +430,15 @@ test.describe("Layered Graph View", () => {
     const layoutToggle = page.getByTestId("graph-layout-toggle");
     const counts = page.getByTestId("graph-visible-counts");
 
-    // 1: default organic layout — no layer headers.
+    // 1: default organic layout — no layer lanes.
     await expect(canvas).toHaveAttribute("data-layout", "organic");
     await expect(layoutToggle.getByRole("radio", { name: "Organic" })).toHaveAttribute(
       "aria-checked",
       "true",
     );
-    await expect(layerHeader(page, seed.app.id)).toHaveCount(0);
+    await expect(layerLane(page, seed.app.id)).toHaveCount(0);
 
-    // 2: each engine layout shows the same node/edge set without layer headers.
+    // 2: each engine layout shows the same node/edge set without layer lanes.
     for (const [name, layout] of [
       ["Clustered", "clustered"],
       ["Orthogonal", "orthogonal"],
@@ -450,8 +450,8 @@ test.describe("Layered Graph View", () => {
         "aria-checked",
         "true",
       );
-      await expect(layerHeader(page, seed.app.id)).toHaveCount(0);
-      await expect(layerHeader(page, seed.biz.id)).toHaveCount(0);
+      await expect(layerLane(page, seed.app.id)).toHaveCount(0);
+      await expect(layerLane(page, seed.biz.id)).toHaveCount(0);
       await expect(canvasNode(page, "CRM System (individual)")).toBeVisible();
       await expect(canvasNode(page, "Billing Service (individual)")).toBeVisible();
       await expect(canvasNode(page, "Order Handling (individual)")).toBeVisible();
@@ -459,15 +459,15 @@ test.describe("Layered Graph View", () => {
       await expect(page.getByTestId("graph-legend-layer")).toHaveCount(2);
     }
 
-    // 3: layered — headers appear, counts unchanged.
+    // 3: layered — lanes appear, counts unchanged.
     await layoutToggle.getByRole("radio", { name: "Layered" }).click();
     await expect(canvas).toHaveAttribute("data-layout", "layered");
     await expect(layoutToggle.getByRole("radio", { name: "Layered" })).toHaveAttribute(
       "aria-checked",
       "true",
     );
-    await expect(layerHeader(page, seed.app.id).filter({ visible: true })).toBeVisible();
-    await expect(layerHeader(page, seed.biz.id).filter({ visible: true })).toBeVisible();
+    await expect(layerLane(page, seed.app.id)).toBeVisible();
+    await expect(layerLane(page, seed.biz.id)).toBeVisible();
     await expect(counts).toHaveText("3 nodes · 1 edges");
     await expect(page.getByTestId("graph-legend-layer")).toHaveCount(2);
   });

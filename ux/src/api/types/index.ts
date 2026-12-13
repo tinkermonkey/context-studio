@@ -3904,7 +3904,8 @@ export interface paths {
      *     operations by seq, add operations, remove pending ones (#1624). A replaced
      *     operation goes back to pending and keeps what it replaced in amendments;
      *     a removed one is withdrawn. The approval policy runs over what changed.
-     *     title and rationale restate the proposal's own (#2077).
+     *     title and rationale restate the proposal's own (#2077). add_bulk adds bulk
+     *     filters (delete or move every individual of a class), expanded as on create (#1468).
      */
     post: operations["amend_proposal_api_proposals__proposal_id__amend_post"];
     delete?: never;
@@ -5916,6 +5917,63 @@ export interface components {
       resolutions?: string | null;
     };
     /**
+     * BulkAction
+     * @description What a bulk filter does to every individual it matches.
+     * @enum {string}
+     */
+    BulkAction: "delete" | "move";
+    /**
+     * BulkFilterRequest
+     * @description Delete or move every individual of a class with one filter (#1468). It matches
+     *     the class's direct members (not those of its subclasses) in the proposal's dataset, and
+     *     is expanded into ordinary individual operations when the proposal is written:
+     *     the set is frozen then, and each operation is reviewed, applied and found stale
+     *     as if it had been written out. The expanded operations count toward the
+     *     500-operation limit; over it, use the bundle import.
+     */
+    BulkFilterRequest: {
+      /** @description delete: delete every individual; move: replace class_id by to_class_id in each one's class_ids */
+      op: components["schemas"]["BulkAction"];
+      /**
+       * Class Id
+       * @description The class whose direct members match
+       */
+      class_id: string;
+      /**
+       * To Class Id
+       * @description A move only: the class they take instead
+       */
+      to_class_id?: string | null;
+      /**
+       * Rationale
+       * @description Why, kept on every operation it expands into; left out, it says what the filter does
+       */
+      rationale?: string | null;
+    };
+    /**
+     * BulkFilterResponse
+     * @description The bulk filter an individual operation was expanded from (#1468).
+     */
+    BulkFilterResponse: {
+      op: components["schemas"]["BulkAction"];
+      /** Class Id */
+      class_id: string;
+      /**
+       * Class Title
+       * @description The class's title now
+       */
+      class_title?: string | null;
+      /** To Class Id */
+      to_class_id?: string | null;
+      /**
+       * To Class Title
+       * @description A move's class, by title
+       */
+      to_class_title?: string | null;
+      /** Dataset Id */
+      dataset_id?: string | null;
+    };
+    /**
      * BundleImportResponse
      * @description The plan for a bundle and the proposal made from it.
      */
@@ -6174,6 +6232,11 @@ export interface components {
        * @description Seqs of pending operations to withdraw (not a decision); replace a failed one instead
        */
       remove?: number[];
+      /**
+       * Add Bulk
+       * @description Bulk filters to add, expanded into operations numbered after every seq the proposal has. The expanded operations count toward the 500-operation limit, and an operation (new or kept) on an individual a filter covers is refused
+       */
+      add_bulk?: components["schemas"]["BulkFilterRequest"][];
     };
     /**
      * ChangeProposalApplyRequest
@@ -6271,9 +6334,14 @@ export interface components {
       source_revision?: components["schemas"]["SourceRevisionSchema"] | null;
       /**
        * Operations
-       * @description The operations
+       * @description The operations; a proposal needs at least one, counting what its bulk filters expand into
        */
-      operations: components["schemas"]["NewProposedOperationRequest"][];
+      operations?: components["schemas"]["NewProposedOperationRequest"][];
+      /**
+       * Bulk
+       * @description Bulk filters: delete or move every individual of a class. Each is expanded into ordinary operations numbered after the others' seqs; an operation on an individual a filter covers is refused (conflicting_op)
+       */
+      bulk?: components["schemas"]["BulkFilterRequest"][];
       /**
        * Dataset Id
        * @description The dataset its individual and relationship operations are in; may be omitted while the taxonomy has at most one dataset
@@ -11839,6 +11907,8 @@ export interface components {
       merged_titles?: {
         [key: string]: string;
       };
+      /** @description An individual delete or class_ids update that a bulk filter expanded into: the filter. Operations with the same filter are one group (the review list's header names it); an operation an amendment replaced has none. Null otherwise */
+      bulk?: components["schemas"]["BulkFilterResponse"] | null;
       /**
        * Possible Duplicates
        * @description An individual create that is pending or failed, or was applied by this call: the individuals already in the dataset, as it is now, that it may duplicate, strongest first, with how each matched and where it came from. Evidence only: applying the create still creates it, and nothing merges or rejects it. To use an existing one instead, apply with chosen_alternatives {"kind": "existing", "entity_id"} (an individual flagged since the proposal was made is accepted too). Empty when a read leaves it out (a list) and for a decided create

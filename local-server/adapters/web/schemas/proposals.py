@@ -24,6 +24,8 @@ from domain.versioning.in_use import DeleteBlockers, PairMatch, ReplacementCheck
 from domain.versioning.proposal_service import MAX_REVIEW_MS
 from domain.versioning.proposals import (
     RUN_METADATA_KEYS,
+    BulkAction,
+    BulkDraft,
     ChangeProposal,
     ChangeScope,
     DuplicateMatch,
@@ -177,6 +179,41 @@ class LandingResponse(BaseModel):
         )
 
 
+class BulkFilterRequest(BaseModel):
+    """
+    Delete or move every individual of a class with one filter (#1468). It matches
+    the class's direct members (not those of its subclasses) in the proposal's dataset, and
+    is expanded into ordinary individual operations when the proposal is written:
+    the set is frozen then, and each operation is reviewed, applied and found stale
+    as if it had been written out. The expanded operations count toward the
+    500-operation limit; over it, use the bundle import.
+    """
+
+    op: BulkAction = Field(
+        ...,
+        description="delete: delete every individual; move: replace class_id by to_class_id "
+        "in each one's class_ids",
+    )
+    class_id: str = Field(..., description="The class whose direct members match")
+    to_class_id: Optional[str] = Field(
+        default=None, description="A move only: the class they take instead"
+    )
+    rationale: Optional[str] = Field(
+        default=None,
+        description="Why, kept on every operation it expands into; left out, it says what the "
+        "filter does",
+    )
+
+    def to_domain(self) -> BulkDraft:
+        """The filter as ProposalService takes it."""
+        return BulkDraft(
+            op=self.op,
+            class_id=self.class_id,
+            to_class_id=self.to_class_id,
+            rationale=self.rationale,
+        )
+
+
 class ChangeProposalCreateRequest(BaseModel):
     """A new change proposal, validated as a whole; nothing is stored if any operation fails."""
 
@@ -197,7 +234,17 @@ class ChangeProposalCreateRequest(BaseModel):
             " against; defaults to the revision the taxonomy was last imported at"
         ),
     )
-    operations: list[NewProposedOperationRequest] = Field(..., description="The operations")
+    operations: list[NewProposedOperationRequest] = Field(
+        default_factory=list,
+        description="The operations; a proposal needs at least one, counting what its bulk "
+        "filters expand into",
+    )
+    bulk: list[BulkFilterRequest] = Field(
+        default_factory=list,
+        description="Bulk filters: delete or move every individual of a class. Each is "
+        "expanded into ordinary operations numbered after the others' seqs; an operation on "
+        "an individual a filter covers is refused (conflicting_op)",
+    )
     dataset_id: Optional[str] = Field(
         default=None,
         description="The dataset its individual and relationship operations are in; may be "
@@ -397,6 +444,12 @@ class ChangeProposalAmendRequest(BaseModel):
         default_factory=list,
         description="Seqs of pending operations to withdraw (not a decision); replace a "
         "failed one instead",
+    )
+    add_bulk: list[BulkFilterRequest] = Field(
+        default_factory=list,
+        description="Bulk filters to add, expanded into operations numbered after every seq "
+        "the proposal has. The expanded operations count toward the 500-operation limit, and "
+        "an operation (new or kept) on an individual a filter covers is refused",
     )
 
 
@@ -900,6 +953,19 @@ class PossibleDuplicateResponse(BaseModel):
     proposal_title: Optional[str] = Field(default=None, description="That proposal's title")
 
 
+class BulkFilterResponse(BaseModel):
+    """The bulk filter an individual operation was expanded from (#1468)."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    op: BulkAction
+    class_id: str
+    class_title: Optional[str] = Field(default=None, description="The class's title now")
+    to_class_id: Optional[str] = None
+    to_class_title: Optional[str] = Field(default=None, description="A move's class, by title")
+    dataset_id: Optional[str] = None
+
+
 class ProposedOperationResponse(BaseModel):
     """One proposed operation and its outcome."""
 
@@ -933,6 +999,12 @@ class ProposedOperationResponse(BaseModel):
         default_factory=dict,
         description="A merge only: the title of each merged individual by id, from the "
         "individual or, once deleted, from its delete change event",
+    )
+    bulk: Optional[BulkFilterResponse] = Field(
+        default=None,
+        description="An individual delete or class_ids update that a bulk filter expanded "
+        "into: the filter. Operations with the same filter are one group (the review list's "
+        "header names it); an operation an amendment replaced has none. Null otherwise",
     )
     possible_duplicates: list[PossibleDuplicateResponse] = Field(
         default_factory=list,
@@ -1234,6 +1306,7 @@ class ChangeProposalResponse(BaseModel):
         type_usage: Optional[dict[str, DeleteBlockers]] = None,
         alternative_titles: Optional[dict[str, str]] = None,
         merged_titles: Optional[dict[str, str]] = None,
+        bulk_class_titles: Optional[dict[str, str]] = None,
         domain_range_mismatches: Optional[dict[str, str]] = None,
         links: Collection[ProposalLinkResponse] = (),
         mapping_uses: Optional[dict[str, list[MappingUse]]] = None,
@@ -1248,6 +1321,7 @@ class ChangeProposalResponse(BaseModel):
                 is a dry run and each operation says whether it would auto-apply
             type_usage: See ProposalService.type_usage
             alternative_titles: See ProposalService.alternative_titles
+            bulk_class_titles: See ProposalService.bulk_class_titles
             domain_range_mismatches: See ProposalService.domain_range_mismatches
             mapping_uses: See ProposalService.mapping_uses
             possible_duplicates: See ProposalService.possible_duplicates
@@ -1303,6 +1377,12 @@ class ChangeProposalResponse(BaseModel):
             operation.merged_titles = {
                 i: named[i] for i in operation.fields.get("merged_ids") or [] if i in named
             }
+        class_titles = bulk_class_titles or {}
+        for operation in response.operations:
+            if operation.bulk is not None:
+                operation.bulk.class_title = class_titles.get(operation.bulk.class_id)
+                if operation.bulk.to_class_id:
+                    operation.bulk.to_class_title = class_titles.get(operation.bulk.to_class_id)
         titles = alternative_titles or {}
         for operation in response.operations:
             for alternative in operation.alternatives:

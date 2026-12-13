@@ -1,6 +1,6 @@
 /**
  * Pure helpers for the layered graph view: layer filtering, focus
- * neighborhoods, layer colors and the layered (banded) layout.
+ * neighborhoods and layer colors.
  *
  * Layers are concept schemes. Every node (class or individual) belongs to at
  * most one layer via `concept_scheme_id`.
@@ -28,19 +28,19 @@ export interface GraphSearchParams {
 
 export type NodeKindFilter = "all" | "class" | "individual";
 /**
- * Graph layouts. `layered` is ours (one band per layer, pinned positions); the
- * rest are Heimdall layout engines.
+ * Graph layouts: each is a Heimdall `GraphCanvas` layout. `layered` is Heimdall's
+ * layer-lanes layout (one lane per layer).
  */
 export type GraphLayoutMode = "organic" | "clustered" | "orthogonal" | "layered";
 
 export const DEFAULT_LAYOUT: GraphLayoutMode = "organic";
 
-/** Heimdall `GraphCanvas` layout for each mode; layered positions every node itself. */
+/** Heimdall `GraphCanvas` layout for each mode. */
 export const HEIMDALL_LAYOUT = {
   organic: "organic",
   clustered: "force-clustered",
   orthogonal: "orthogonal",
-  layered: "manual",
+  layered: "layer-lanes",
 } as const satisfies Record<GraphLayoutMode, string>;
 
 /**
@@ -69,35 +69,6 @@ export interface GraphSlice {
   nodes: GraphViewNode[];
   edges: GraphViewEdge[];
 }
-
-export interface Point {
-  x: number;
-  y: number;
-}
-
-export interface LayerHeader {
-  id: string;
-  layerId: string;
-  title: string;
-  count: number;
-  x: number;
-  y: number;
-}
-
-export interface LayeredLayout {
-  positions: Map<string, Point>;
-  headers: LayerHeader[];
-}
-
-/** Grid geometry for the layered layout, in canvas units. */
-export const LAYERED_CELL_WIDTH = 168;
-const LAYERED_ROW_HEIGHT = 42;
-const LAYERED_BAND_GAP = 64;
-const LAYERED_HEADER_OFFSET = 44;
-/** Four columns keep a band inside a ~700px canvas pane at 1× zoom. */
-export const LAYERED_MAX_COLUMNS = 4;
-
-export const LAYER_HEADER_PREFIX = "layer-header:";
 
 /** Heimdall domain key for a layer, matching `[data-domain="layer-N"]` rules in graph.css. */
 export function layerColorKey(layerIndex: number): string {
@@ -229,65 +200,4 @@ export function isCrossLayer(edge: GraphViewEdge, nodeById: Map<string, GraphVie
   const source = nodeById.get(edge.source)?.concept_scheme_id;
   const target = nodeById.get(edge.target)?.concept_scheme_id;
   return Boolean(source && target && source !== target);
-}
-
-function byLabel(a: GraphViewNode, b: GraphViewNode): number {
-  return a.label.localeCompare(b.label);
-}
-
-/**
- * Layered layout: one horizontal band per layer (in `layers` order), classes
- * first then individuals, laid out in a centred grid. Every node gets a
- * position, so the canvas can run in manual layout mode. Nodes without a
- * known layer go into a trailing band.
- */
-export function layeredLayout(nodes: GraphViewNode[], layers: GraphViewLayer[]): LayeredLayout {
-  const indexById = layerIndexById(layers);
-  const groups = new Map<string, GraphViewNode[]>();
-  for (const node of nodes) {
-    const key =
-      node.concept_scheme_id && indexById.has(node.concept_scheme_id) ? node.concept_scheme_id : "";
-    groups.set(key, [...(groups.get(key) ?? []), node]);
-  }
-
-  const orderedKeys = [...groups.keys()].sort((a, b) => {
-    const ia = a === "" ? Number.MAX_SAFE_INTEGER : (indexById.get(a) ?? 0);
-    const ib = b === "" ? Number.MAX_SAFE_INTEGER : (indexById.get(b) ?? 0);
-    return ia - ib;
-  });
-
-  const positions = new Map<string, Point>();
-  const headers: LayerHeader[] = [];
-  let top = 0;
-  for (const key of orderedKeys) {
-    const members = groups.get(key) ?? [];
-    const classes = members.filter((n) => n.node_type === "class").sort(byLabel);
-    const individuals = members.filter((n) => n.node_type !== "class").sort(byLabel);
-    const ordered = [...classes, ...individuals];
-    const columns = Math.min(ordered.length, LAYERED_MAX_COLUMNS);
-    const rows = Math.ceil(ordered.length / columns);
-    const layer = key ? layers[indexById.get(key) ?? 0] : undefined;
-
-    headers.push({
-      id: `${LAYER_HEADER_PREFIX}${key || "none"}`,
-      layerId: key,
-      title: layer?.title ?? "No layer",
-      count: ordered.length,
-      x: 0,
-      y: top,
-    });
-
-    ordered.forEach((node, index) => {
-      const column = index % columns;
-      const row = Math.floor(index / columns);
-      positions.set(node.id, {
-        x: (column - (columns - 1) / 2) * LAYERED_CELL_WIDTH,
-        y: top + LAYERED_HEADER_OFFSET + row * LAYERED_ROW_HEIGHT,
-      });
-    });
-
-    top += LAYERED_HEADER_OFFSET + rows * LAYERED_ROW_HEIGHT + LAYERED_BAND_GAP;
-  }
-
-  return { positions, headers };
 }

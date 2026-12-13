@@ -52,7 +52,10 @@ from domain.versioning.proposal_service import (
     ProposalService,
 )
 from domain.versioning.proposals import (
+    MAX_OPERATIONS,
     MOVE_FIELDS,
+    BulkAction,
+    BulkDraft,
     ChangeProposal,
     OperationDraft,
     OperationKind,
@@ -77,8 +80,6 @@ SOURCE_REVISION_SCHEMA: dict[str, Any] = {
 }
 
 PROPOSAL_KIND = "proposal"
-# A cleanup pass reached 477 operations (#1466); a larger pass is a bundle import.
-MAX_OPERATIONS = 500
 # A propose or get_proposal result longer than this pages its operations.
 MAX_PROPOSAL_CHARS = 16000
 # A result too large even with one entry has its texts cut to this length.
@@ -357,6 +358,42 @@ OPERATION_SCHEMA: dict[str, Any] = {
 # The keys an operation takes; anything else is refused, never dropped (#1962).
 OPERATION_KEYS = frozenset(OPERATION_SCHEMA["properties"])
 
+BULK_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "op": {
+            "type": "string",
+            "enum": [a.value for a in BulkAction],
+            "description": (
+                "delete: delete every individual of the class; move: replace the class by"
+                " to_class_id in each one's class_ids"
+            ),
+        },
+        "class_id": {
+            "type": "string",
+            "description": "The class whose direct members match (not its subclasses')",
+        },
+        "to_class_id": {"type": "string", "description": "A move only: the class they take"},
+        "rationale": {
+            "type": "string",
+            "description": "Why; kept on every operation the filter expands into",
+        },
+    },
+    "required": ["op", "class_id"],
+    "additionalProperties": False,
+}
+BULK_KEYS = frozenset(BULK_SCHEMA["properties"])
+BULK_DESCRIPTION = (
+    "Bulk filters: delete or move every individual of a class with one entry instead of one"
+    " operation each. It matches the class's direct members in the proposal's dataset, and is"
+    " expanded into ordinary delete (or class_ids update) operations numbered after the"
+    " others' seqs: the set is frozen when you propose, and anything changed or deleted"
+    " afterwards is stale, as for any operation. The expanded operations count toward the"
+    f" {MAX_OPERATIONS}-operation limit, and review lists them under one header. An operation"
+    " of your own on an individual a filter covers is refused (conflicting_op); leave it to"
+    " the filter or narrow the filter. dry_run shows what a filter expands into."
+)
+
 
 # What to do once a proposal's operations are decided (#2023); the server's
 # instructions and get_proposal say it the same way
@@ -515,10 +552,13 @@ class ProposeChangesTool(_ProposalTool):
         " operation is refused (anchor_not_found, anchor_not_unique). Accepting applies"
         " them to the text as it is then, keeping changes made since; the operation is"
         " stale only if an anchor no longer matches.\n"
-        f"At most {MAX_OPERATIONS} operations per proposal. For a larger pass, export"
+        f"At most {MAX_OPERATIONS} operations per proposal (what bulk filters expand into"
+        " counts). For a larger pass, export"
         " the taxonomy's bundle (GET /api/v1/interchange/bundles/{taxonomy_id}), edit"
         " it and import it (POST /api/v1/interchange/bundles): the import proposes"
-        " every change it plans as one proposal."
+        " every change it plans as one proposal.\n"
+        "To delete or move every individual of a class, send a bulk filter instead of one"
+        " operation per individual."
     )
     input_schema = {
         "type": "object",
@@ -558,10 +598,11 @@ class ProposeChangesTool(_ProposalTool):
             },
             "operations": {
                 "type": "array",
-                "minItems": 1,
                 "maxItems": MAX_OPERATIONS,
                 "items": OPERATION_SCHEMA,
+                "description": "The operations; at least one, counting what 'bulk' expands into",
             },
+            "bulk": {"type": "array", "items": BULK_SCHEMA, "description": BULK_DESCRIPTION},
             "dry_run": {
                 "type": "boolean",
                 "description": "Validate and preview only; store and apply nothing",
@@ -588,9 +629,12 @@ class ProposeChangesTool(_ProposalTool):
             raise ToolArgumentError("'review_only' must be true or false")
         if not isinstance(dry_run, bool):
             raise ToolArgumentError("'dry_run' must be true or false")
-        raw = args.get("operations")
-        if not isinstance(raw, list) or not 1 <= len(raw) <= MAX_OPERATIONS:
-            raise ToolArgumentError(f"'operations' must be a list of 1 to {MAX_OPERATIONS} items")
+        raw = args.get("operations", [])
+        bulk = _bulk_drafts(args.get("bulk"))
+        if not isinstance(raw, list) or not (1 if not bulk else 0) <= len(raw) <= MAX_OPERATIONS:
+            raise ToolArgumentError(
+                f"'operations' must be a list of {1 if not bulk else 0} to {MAX_OPERATIONS} items"
+            )
 
         revision = _revision(args.get("source_revision"), "source_revision")
         drafts, errors = _drafts(raw)
@@ -616,6 +660,7 @@ class ProposeChangesTool(_ProposalTool):
                 dataset_id=optional_str(args, "dataset"),
                 review_only=review_only,
                 supersedes=supersedes,
+                bulk=bulk,
             )
         except ProposalValidationError as exc:
             return _not_stored(exc.errors, drafts)
@@ -720,6 +765,14 @@ class AmendProposalTool(_ProposalTool):
                 "items": {"type": "integer"},
                 "description": "Seqs of pending operations to withdraw (not failed ones)",
             },
+            "add_bulk": {
+                "type": "array",
+                "items": BULK_SCHEMA,
+                "description": (
+                    BULK_DESCRIPTION + " They are numbered after every seq the proposal has, and"
+                    " the limit counts the proposal's operations after they expand."
+                ),
+            },
             "dry_run": {"type": "boolean", "description": "Validate only (default false)"},
         },
         "required": ["id"],
@@ -759,6 +812,7 @@ class AmendProposalTool(_ProposalTool):
             else raw_replace
         )
         add, add_errors = _drafts(raw_add)
+        add_bulk = _bulk_drafts(args.get("add_bulk"))
         if replace_errors or add_errors:
             return _not_amended([*replace_errors, *add_errors])
         try:
@@ -770,6 +824,7 @@ class AmendProposalTool(_ProposalTool):
                 dry_run=dry_run,
                 title=title,
                 rationale=rationale,
+                add_bulk=add_bulk,
             )
         except ProposalValidationError as exc:
             return _not_amended(exc.errors)
@@ -874,6 +929,33 @@ class WithdrawProposalTool(_ProposalTool):
             summary=f"Proposal withdrawn: {proposal.title}",
             entities=(proposal_ref(proposal),),
         )
+
+
+def _bulk_drafts(raw: Any) -> list[BulkDraft]:
+    """Bulk filters from tool input (none when absent)."""
+    if raw is None:
+        return []
+    if not isinstance(raw, list):
+        raise ToolArgumentError("'bulk' must be a list of filters")
+    filters: list[BulkDraft] = []
+    for index, item in enumerate(raw):
+        if not isinstance(item, dict):
+            raise ToolArgumentError(f"bulk[{index}] is not an object")
+        unknown = sorted(set(item) - BULK_KEYS)
+        if unknown:
+            raise ToolArgumentError(
+                f"bulk[{index}] has keys a filter doesn't take: {unknown}; its keys are"
+                f" {sorted(BULK_KEYS)}"
+            )
+        filters.append(
+            BulkDraft(
+                op=item.get("op", ""),
+                class_id=item.get("class_id", ""),
+                to_class_id=item.get("to_class_id"),
+                rationale=item.get("rationale"),
+            )
+        )
+    return filters
 
 
 def _drafts(raw: Sequence[Any]) -> tuple[list[OperationDraft], list[OperationError]]:

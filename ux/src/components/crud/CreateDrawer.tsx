@@ -473,6 +473,8 @@ export function CreateDrawer({
     onClose,
   ]);
 
+  // Escape closes Heimdall's own overlays through a shared stack, but this drawer is our own
+  // markup, not a Heimdall Drawer: it is not on that stack, so it handles Escape itself.
   useEffect(() => {
     if (!isOpen) return;
     const handler = (e: KeyboardEvent) => {

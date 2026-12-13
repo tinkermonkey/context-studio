@@ -7800,7 +7800,7 @@
           "proposals"
         ],
         "summary": "Amend Proposal",
-        "description": "Change an open proposal in place, as its proposer: replace pending or failed\noperations by seq, add operations, remove pending ones (#1624). A replaced\noperation goes back to pending and keeps what it replaced in amendments;\na removed one is withdrawn. The approval policy runs over what changed.\ntitle and rationale restate the proposal's own (#2077).",
+        "description": "Change an open proposal in place, as its proposer: replace pending or failed\noperations by seq, add operations, remove pending ones (#1624). A replaced\noperation goes back to pending and keeps what it replaced in amendments;\na removed one is withdrawn. The approval policy runs over what changed.\ntitle and rationale restate the proposal's own (#2077). add_bulk adds bulk\nfilters (delete or move every individual of a class), expanded as on create (#1468).",
         "operationId": "amend_proposal_api_proposals__proposal_id__amend_post",
         "parameters": [
           {
@@ -12966,6 +12966,123 @@
         ],
         "title": "Body_import_ontology_api_v1_interchange_import_post"
       },
+      "BulkAction": {
+        "type": "string",
+        "enum": [
+          "delete",
+          "move"
+        ],
+        "title": "BulkAction",
+        "description": "What a bulk filter does to every individual it matches."
+      },
+      "BulkFilterRequest": {
+        "properties": {
+          "op": {
+            "$ref": "#/components/schemas/BulkAction",
+            "description": "delete: delete every individual; move: replace class_id by to_class_id in each one's class_ids"
+          },
+          "class_id": {
+            "type": "string",
+            "title": "Class Id",
+            "description": "The class whose direct members match"
+          },
+          "to_class_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To Class Id",
+            "description": "A move only: the class they take instead"
+          },
+          "rationale": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rationale",
+            "description": "Why, kept on every operation it expands into; left out, it says what the filter does"
+          }
+        },
+        "type": "object",
+        "required": [
+          "op",
+          "class_id"
+        ],
+        "title": "BulkFilterRequest",
+        "description": "Delete or move every individual of a class with one filter (#1468). It matches\nthe class's direct members (not those of its subclasses) in the proposal's dataset, and\nis expanded into ordinary individual operations when the proposal is written:\nthe set is frozen then, and each operation is reviewed, applied and found stale\nas if it had been written out. The expanded operations count toward the\n500-operation limit; over it, use the bundle import."
+      },
+      "BulkFilterResponse": {
+        "properties": {
+          "op": {
+            "$ref": "#/components/schemas/BulkAction"
+          },
+          "class_id": {
+            "type": "string",
+            "title": "Class Id"
+          },
+          "class_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Class Title",
+            "description": "The class's title now"
+          },
+          "to_class_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To Class Id"
+          },
+          "to_class_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To Class Title",
+            "description": "A move's class, by title"
+          },
+          "dataset_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "op",
+          "class_id"
+        ],
+        "title": "BulkFilterResponse",
+        "description": "The bulk filter an individual operation was expanded from (#1468)."
+      },
       "BundleImportResponse": {
         "properties": {
           "source": {
@@ -13362,6 +13479,14 @@
             "type": "array",
             "title": "Remove",
             "description": "Seqs of pending operations to withdraw (not a decision); replace a failed one instead"
+          },
+          "add_bulk": {
+            "items": {
+              "$ref": "#/components/schemas/BulkFilterRequest"
+            },
+            "type": "array",
+            "title": "Add Bulk",
+            "description": "Bulk filters to add, expanded into operations numbered after every seq the proposal has. The expanded operations count toward the 500-operation limit, and an operation (new or kept) on an individual a filter covers is refused"
           }
         },
         "type": "object",
@@ -13514,7 +13639,15 @@
             },
             "type": "array",
             "title": "Operations",
-            "description": "The operations"
+            "description": "The operations; a proposal needs at least one, counting what its bulk filters expand into"
+          },
+          "bulk": {
+            "items": {
+              "$ref": "#/components/schemas/BulkFilterRequest"
+            },
+            "type": "array",
+            "title": "Bulk",
+            "description": "Bulk filters: delete or move every individual of a class. Each is expanded into ordinary operations numbered after the others' seqs; an operation on an individual a filter covers is refused (conflicting_op)"
           },
           "dataset_id": {
             "anyOf": [
@@ -13559,8 +13692,7 @@
         "type": "object",
         "required": [
           "taxonomy_id",
-          "title",
-          "operations"
+          "title"
         ],
         "title": "ChangeProposalCreateRequest",
         "description": "A new change proposal, validated as a whole; nothing is stored if any operation fails."
@@ -23728,6 +23860,17 @@
             "type": "object",
             "title": "Merged Titles",
             "description": "A merge only: the title of each merged individual by id, from the individual or, once deleted, from its delete change event"
+          },
+          "bulk": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BulkFilterResponse"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "An individual delete or class_ids update that a bulk filter expanded into: the filter. Operations with the same filter are one group (the review list's header names it); an operation an amendment replaced has none. Null otherwise"
           },
           "possible_duplicates": {
             "items": {

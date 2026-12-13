@@ -51,7 +51,8 @@ describe("GraphLayerToolbar", () => {
     renderToolbar();
     const trigger = screen.getByTestId("graph-layer-filter");
     expect(trigger).toHaveTextContent("2 selected");
-    expect(trigger).toHaveAttribute("aria-haspopup", "listbox");
+    // A searchable dropdown's panel is a dialog holding the listbox.
+    expect(trigger).toHaveAttribute("aria-haspopup", "dialog");
     expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
 
@@ -60,8 +61,8 @@ describe("GraphLayerToolbar", () => {
     const props = renderToolbar();
     await user.click(screen.getByTestId("graph-layer-filter"));
     const panel = screen.getByTestId("graph-layer-filter-panel");
-    expect(panel).toHaveAttribute("role", "listbox");
-    expect(panel).toHaveAttribute("aria-multiselectable", "true");
+    expect(panel).toHaveAttribute("role", "dialog");
+    expect(within(panel).getByRole("listbox")).toHaveAttribute("aria-multiselectable", "true");
     expect(within(panel).getByText("DOCUMENTATION ROBOTICS")).toBeInTheDocument();
     expect(within(panel).getByText("SIDE TAXONOMY")).toBeInTheDocument();
 
@@ -97,6 +98,42 @@ describe("GraphLayerToolbar", () => {
       .getAllByRole("option")
       .map((o) => o.textContent);
     expect(options).toEqual(["Business Service", "Operation"]);
+  });
+
+  it("filters the layer options as the user types and keeps the selection", async () => {
+    const user = userEvent.setup();
+    const props = renderToolbar();
+    await user.click(screen.getByTestId("graph-layer-filter"));
+    const panel = screen.getByTestId("graph-layer-filter-panel");
+    const search = within(panel).getByRole("textbox", { name: "Search layers" });
+    expect(search).toHaveFocus();
+
+    await user.type(search, "motiv");
+    expect(
+      within(panel)
+        .getAllByRole("option")
+        .map((o) => o.textContent),
+    ).toEqual([expect.stringContaining("Motivation Layer")]);
+    // A section with no match hides, title included.
+    expect(within(panel).getByText("SIDE TAXONOMY")).not.toBeVisible();
+    expect(props.onFilterChange).not.toHaveBeenCalled();
+
+    await user.clear(search);
+    await user.type(search, "zzz");
+    expect(within(panel).getByText("No layers match.")).toBeInTheDocument();
+  });
+
+  it("filters the class options as the user types", async () => {
+    const user = userEvent.setup();
+    renderToolbar();
+    await user.click(screen.getByTestId("graph-class-filter"));
+    const panel = screen.getByTestId("graph-class-filter-panel");
+    await user.type(within(panel).getByRole("textbox", { name: "Search classes" }), "oper");
+    expect(
+      within(panel)
+        .getAllByRole("option")
+        .map((o) => o.textContent),
+    ).toEqual(["Operation"]);
   });
 
   it("switches node kind through an accessible radio group", async () => {

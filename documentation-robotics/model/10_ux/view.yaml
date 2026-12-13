@@ -264,7 +264,7 @@ ux.view.graph-view:
   type: view
   layer_id: ux
   name: Graph View
-  description: Graph view of the ontology (Heimdall GraphCanvas).
+  description: Graph view of the ontology (Heimdall GraphCanvas), with searchable Layers and Classes selectors in its filter toolbar.
   attributes:
     type: page
     routable: true

@@ -1577,3 +1577,22 @@ api.response.review-value-response:
     created_at: 2026-12-04T21:41:06.739Z
     updated_at: 2026-12-04T21:41:06.739Z
     version: 1
+api.response.bulk-filter-response:
+  id: f8f8ab29-3c14-401e-a3ad-4f18c9a396ea
+  path: api.response.bulk-filter-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: BulkFilterResponse
+  description: "The bulk filter an individual operation was expanded from, on ProposedOperationResponse.bulk: op, class_id and its title, to_class_id and its title, dataset_id. Null for any other operation."
+  attributes:
+    description: The bulk filter an operation came from, or null.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/schemas/proposals.py
+        symbol: BulkFilterResponse
+  metadata:
+    created_at: 2026-12-13T17:47:18.219Z
+    updated_at: 2026-12-13T17:47:18.219Z
+    version: 1
