@@ -194,6 +194,10 @@ In review:
 - **Reject** what is not an element: it moves to `excluded` with the note (or the reason code),
   and the relationships that use it go too. To merge two elements, reject one as a duplicate
   with a note.
+- **Split** an element that names several: each part is added as a new individual and the
+  element is excluded as split. When a part keeps the element's title (or an alias), the element
+  stays as that part instead (it was right, only incomplete): it takes the part's class and title,
+  is marked checked, and is not excluded; only the other parts are added.
 - **Add** what the text says and gold lacks: a new individual with the selected passage as its
   evidence and the tier noted (supporting when none is), marked checked.
 - Relationships: accepted ones are marked checked (and take a tier noted on them), rejected ones

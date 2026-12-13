@@ -724,6 +724,33 @@ def _already_there(added: dict[str, Any], individuals: list[dict[str, Any]]) -> 
     return False
 
 
+def _part_keeping(
+    item: dict[str, Any],
+    original: dict[str, Any],
+    operations: list[dict[str, Any]],
+    by_operation: Mapping[str, dict[str, Any]],
+) -> tuple[dict[str, Any], dict[str, Any]] | None:
+    """
+    The part of a split of `original` that keeps its gold individual's title
+    (or an alias), applied by a reviewer, with its decision (#2139); None if
+    no part does.
+    """
+    if original.get("reason_code") != "split":
+        return None
+    names = {name_key(n) for n in (item["title"], *item.get("aliases", ()))}
+    for part in operations:
+        decision = by_operation.get(part["id"])
+        fields = {**part["fields"], **(part.get("applied_fields") or {})}
+        if (
+            part.get("split_from") == original["id"]
+            and part["status"] == "applied"
+            and _by_reviewer(decision)
+            and name_key(str(fields.get("title", ""))) in names
+        ):
+            return part, decision
+    return None
+
+
 def rewrite_gold(
     gold: dict[str, Any],
     proposal: dict[str, Any],
@@ -745,7 +772,10 @@ def rewrite_gold(
     edit replaces the title, the old one becoming an alias; a tier annotation
     sets the tier, also defensible classes join acceptable_classes. Rejected
     ones move to `excluded` with the note (else the reason code's label), with
-    every relationship touching them. A decision that found the schema needs
+    every relationship touching them. A split one whose part keeps its title
+    (#2139) stays, as that part: it takes the part's verdict as an accept
+    with the part's fields (its class and title), and the other parts are
+    added as the reviewer added them; nothing is excluded. A decision that found the schema needs
     to change (#2131) writes `schema_change` ({text, claim_key, intended_class})
     on the individual, relationship or excluded entry it decided. Ones the reviewer added become new
     individuals (tier from the annotation, else "supporting"). Relationships:
@@ -790,12 +820,16 @@ def rewrite_gold(
     # Entity id -> its gold key, for the ends of edited relationships.
     key_of: dict[str, str] = {}
     edited: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = []
+    # Split parts written as the gold individual they keep the title of (#2139).
+    kept_parts: set[str] = set()
     for operation in sorted(proposal["operations"], key=lambda o: o["seq"]):
         decision = by_operation.get(operation["id"])
         if operation["op"] != "create" or not _by_reviewer(decision):
             continue
         status = operation["status"]
         if operation["kind"] == "individual":
+            if operation["id"] in kept_parts:
+                continue
             if operation.get("added_by_reviewer"):
                 if status == "applied":
                     new_item = _added_individual(
@@ -858,7 +892,33 @@ def rewrite_gold(
             origins[item["key"]] = _origin(operation)
             if status == "applied" and operation.get("result_entity_id"):
                 key_of[operation["result_entity_id"]] = item["key"]
-            if status == "rejected":
+            kept = (
+                _part_keeping(item, operation, proposal["operations"], by_operation)
+                if status == "rejected"
+                else None
+            )
+            if kept is not None:
+                part, part_decision = kept
+                kept_parts.add(part["id"])
+                if part.get("result_entity_id"):
+                    key_of[part["result_entity_id"]] = item["key"]
+                _apply_verdict(
+                    item,
+                    part,
+                    {
+                        **part_decision,
+                        "decision": "applied_with_edits",
+                        "applied_fields": {
+                            **part["fields"],
+                            **(part.get("applied_fields") or {}),
+                        },
+                    },
+                    class_ref,
+                    class_attributes,
+                    proposal_id,
+                    notes,
+                )
+            elif status == "rejected":
                 removed.add(item["key"])
                 if item["title"] not in excluded_labels:
                     excluded_labels.add(item["title"])
