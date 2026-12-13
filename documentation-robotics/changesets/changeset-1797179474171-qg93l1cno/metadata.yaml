@@ -2,7 +2,8 @@ id: changeset-1797179474171-qg93l1cno
 name: one-duplicate-workflow-as-built
 description: "As-built record of #2135 (one duplicate workflow), to verify the one-duplicate-workflow plan."
 created: 2026-12-13T16:31:14.183Z
-status: staged
+modified: 2026-12-13T16:44:25.765Z
+status: recorded
 baseSnapshot: v2:sha256:dd661b8c58819a4be1a930a8c5c229329904da4e1ccfea6a97db9d257eeb48cb
 origin:
   kind: extract

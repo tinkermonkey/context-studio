@@ -10,7 +10,8 @@ description: |-
 
   **Done when:** the alert is gone, its matches are chosen through the near-match choice (failed clashes too), bulk accept leaves them for the reviewer, and write-gold writes every match as an alias, each with tests.
 created: 2026-12-13T16:05:47.717Z
-status: staged
+modified: 2026-12-13T16:44:25.719Z
+status: committed
 baseSnapshot: v2:sha256:dd661b8c58819a4be1a930a8c5c229329904da4e1ccfea6a97db9d257eeb48cb
 origin:
   kind: plan

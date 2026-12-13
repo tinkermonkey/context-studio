@@ -9795,6 +9795,12 @@
   layer: business
   targetLayer: motivation
   category: structural
+- source: business.businessprocess.check-benchmark-gold
+  target: motivation.requirement.review-has-one-duplicate-workflow
+  predicate: satisfies
+  layer: business
+  targetLayer: motivation
+  category: structural
 - source: business.businessprocess.client-round-trip
   target: business.businessobject.change-proposal
   predicate: accesses
@@ -12263,6 +12269,11 @@
   layer: motivation
   category: structural
 - source: motivation.requirement.review-columns-go-full-screen-together
+  target: motivation.goal.one-review-surface
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.review-has-one-duplicate-workflow
   target: motivation.goal.one-review-surface
   predicate: realizes
   layer: motivation
@@ -16167,6 +16178,24 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.late-matches-join-the-near-match-choice
+  target: motivation.requirement.review-has-one-duplicate-workflow
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.late-matches-join-the-near-match-choice
+  target: ux.actioncomponent.near-match-choice
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.late-matches-join-the-near-match-choice
+  target: ux.subview.near-match-card
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet
   target: ux.subview.litmus-operation
   predicate: tests
@@ -16496,6 +16525,18 @@
   predicate: tests
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.write-gold-aliases-every-match
+  target: motivation.requirement.review-has-one-duplicate-workflow
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.write-gold-aliases-every-match
+  target: business.businessprocess.check-benchmark-gold
+  predicate: tests
+  layer: testing
+  targetLayer: business
   category: structural
 - source: testing.testcasesketch.write-gold-carries-schema-changes-and-scoring-counts-them-apart
   target: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
@@ -17502,6 +17543,23 @@
   targetLayer: motivation
   category: structural
 - source: ux.actioncomponent.gold-mark-correct
+  target: api.operation.apply-proposal
+  predicate: triggers
+  layer: ux
+  targetLayer: api
+  category: structural
+- source: ux.actioncomponent.near-match-choice
+  target: ux.dataconfig.use-inspector-model
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.actioncomponent.near-match-choice
+  target: motivation.requirement.review-has-one-duplicate-workflow
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.actioncomponent.near-match-choice
   target: api.operation.apply-proposal
   predicate: triggers
   layer: ux
@@ -19077,6 +19135,21 @@
   category: structural
 - source: ux.subview.metrics-panel
   target: ux.dataconfig.use-graph-metrics
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.subview.near-match-card
+  target: ux.dataconfig.use-classes-by-ids
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.subview.near-match-card
+  target: ux.dataconfig.use-individual
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.subview.near-match-card
+  target: ux.dataconfig.use-relationships-touching
   predicate: binds-to
   layer: ux
   category: structural
@@ -21066,6 +21139,11 @@
   layer: ux
   category: structural
 - source: ux.view.proposal-detail-view
+  target: ux.actioncomponent.near-match-choice
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.proposal-detail-view
   target: ux.actioncomponent.not-an-element-button
   predicate: composes
   layer: ux
@@ -21092,11 +21170,6 @@
   category: structural
 - source: ux.view.proposal-detail-view
   target: ux.actioncomponent.review-focus-toggle
-  predicate: composes
-  layer: ux
-  category: structural
-- source: ux.view.proposal-detail-view
-  target: ux.actioncomponent.use-possible-duplicate
   predicate: composes
   layer: ux
   category: structural
@@ -21162,6 +21235,11 @@
   category: structural
 - source: ux.view.proposal-detail-view
   target: ux.subview.mapping-rule-line
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: ux.subview.near-match-card
   predicate: composes
   layer: ux
   category: structural
@@ -21282,6 +21360,12 @@
   category: structural
 - source: ux.view.proposal-detail-view
   target: motivation.requirement.review-columns-go-full-screen-together
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: motivation.requirement.review-has-one-duplicate-workflow
   predicate: satisfies
   layer: ux
   targetLayer: motivation
