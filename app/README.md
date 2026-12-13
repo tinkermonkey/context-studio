@@ -75,7 +75,7 @@ The release profile builds the proc-macro libraries without `strip` (`Cargo.toml
 ## Run it from the checkout
 
 ```bash
-./dev.sh --setup               # once: the venv for local-server/
+# once: the venv for local-server/ (the README's "Install and start"; from a worktree: ./dev.sh --worktree --setup)
 (cd ux && npm ci && npm run build)   # the UI the server serves
 cd app && npm ci               # the Tauri CLI
 cd src-tauri && cargo run      # or: npm run tauri dev

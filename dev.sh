@@ -4,38 +4,51 @@
 # Usage: ./dev.sh [--migrate]
 #   --migrate   upgrade local.db and operations.db to head before starting
 #
-# Needs curl and lsof (plain ./dev.sh); a worktree instance needs git, curl,
-# and sqlite3 for --from-workspace. A missing tool stops it before it does
-# anything, with a line naming the tool and how to install it.
+# Needs curl and lsof (plain ./dev.sh); a worktree instance needs git, curl, uv
+# (for its venv) and npm (when node_modules is missing or stale), and sqlite3
+# for --from-workspace. A missing tool stops it with a line naming the tool and
+# how to install it.
 #
 # The back end runs from local-server/ so it reads local-server/config.json
 # and local-server/.env. Ctrl-C stops both servers.
 #
 # QA instance from a git worktree, beside the main checkout's servers:
 #   ./dev.sh --worktree [--from-workspace] [--port-offset N]
-#       Link the venv, local-server/.env and node_modules from the main
-#       checkout, create migrated databases in .qa-instance/ (with
-#       --from-workspace: snapshots of the main checkout's workspace), write
+#       Set the worktree up (as --setup does), create migrated databases in
+#       .qa-instance/ (with --from-workspace: snapshots of the main checkout's
+#       workspace; with none there, it stops and says so), write
 #       .qa-instance/config.json (from the main checkout's config.json with
 #       --from-workspace, else this worktree's), start both servers in the background on
 #       8000+N and 3100+N (default N: the first free of 10, 20, ...) and print
-#       the URLs. The main checkout's databases are only ever read.
+#       the URLs. The main checkout's databases are only ever read. A start that
+#       fails removes .qa-instance/ again.
 #   ./dev.sh --worktree --setup [--backend-only]
-#                                           only link the venv, .env and node_modules
-#                                           (enough for tests and the E2E harness).
-#                                           With no venv in the main checkout, builds it
-#                                           there once with the Python pinned in
-#                                           local-server/.python-version (uv, else
-#                                           python<version> on PATH) and links it; a
-#                                           venv on another version stops it; checks free disk
-#                                           before each install; --backend-only skips
-#                                           node_modules and npm ci
+#                                           give the worktree what it runs on:
+#                                           its own local-server/.venv (uv and its managed
+#                                           Python, the version in local-server/.python-version,
+#                                           then requirements.txt and requirements-dev.txt under
+#                                           constraints.txt), a link to the main checkout's
+#                                           local-server/.env, and ux/node_modules (linked per
+#                                           package from the main checkout when it holds this
+#                                           package-lock.json, else npm ci). Enough for tests and
+#                                           the E2E harness. Says what each one is and checks it:
+#                                           a venv on another Python stops it, a kept venv gets
+#                                           the requirements installed again (a no-op when they
+#                                           match), a node_modules
+#                                           that is not what package-lock.json pins is
+#                                           reinstalled, and a venv that is still the link an
+#                                           older version made to the main checkout's is
+#                                           replaced by its own. Checks free disk before each
+#                                           install; --backend-only skips node_modules and npm ci
 #   ./dev.sh --worktree --restart-backend   re-migrate the copies, restart the back end
 #   ./dev.sh --worktree --stop              stop both servers, remove the database copies,
-#                                           config and logs; keep the links, so tests
-#                                           still run without --setup
-#   ./dev.sh --worktree --teardown          --stop, then remove the links the command
-#                                           created: for a worktree that is done with
+#                                           config and logs; keep the venv, .env and
+#                                           node_modules, so tests still run without --setup
+#   ./dev.sh --worktree --teardown          --stop, then remove what --setup made (the venv,
+#                                           the .env link and node_modules): for a worktree
+#                                           that is done with
+#
+# The main checkout keeps its own venv for plain ./dev.sh (README: Install and start).
 
 set -euo pipefail
 
@@ -60,6 +73,7 @@ require_tools() {
       curl) hints+=("curl: apt install curl | brew install curl") ;;
       git) hints+=("git: apt install git | brew install git") ;;
       npm) hints+=("npm: install Node.js from https://nodejs.org or brew install node") ;;
+      uv) hints+=("uv: https://docs.astral.sh/uv/ | brew install uv") ;;
       *) hints+=("$tool") ;;
     esac
   done
@@ -110,6 +124,7 @@ fi
 STATE_DIR="$ROOT/.qa-instance"
 STATE_FILE="$STATE_DIR/state"
 LINKS_FILE="$STATE_DIR/links"
+STARTING=false  # true while worktree_start runs, so a failure cleans up
 
 # Set MAIN to the main checkout, refusing to run in the main checkout itself.
 require_worktree() {
@@ -143,8 +158,8 @@ is_our_server() {
   [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null && ps -o command= -p "$pid" | grep -q -- "$pattern"
 }
 
-record_link() { mkdir -p "$STATE_DIR"; echo "$1" >>"$LINKS_FILE"; }
 is_recorded() { [[ -f "$LINKS_FILE" ]] && grep -qx -- "$1" "$LINKS_FILE"; }
+record_link() { mkdir -p "$STATE_DIR"; is_recorded "$1" || echo "$1" >>"$LINKS_FILE"; }
 
 # Link one path (relative to the repo root) to the main checkout's copy.
 link_from_main() {
@@ -160,8 +175,9 @@ link_from_main() {
   fi
 }
 
-# Free disk space the installs need, in GB (a venv with the ML packages is about 5).
-MIN_FREE_GB_VENV=8
+# Free disk space the installs need, in GB: the venv is about 1 and node_modules
+# under 1; the rest is room for uv's and npm's caches.
+MIN_FREE_GB_VENV=2
 MIN_FREE_GB_NODE=2
 
 # Stop before an install when the disk holding $1 has less than $2 GB free.
@@ -181,22 +197,6 @@ pinned_python() {
   echo "${BASH_REMATCH[0]}"
 }
 
-# Create a venv at $1 with Python $2: through uv when it is installed (it can
-# fetch the interpreter), else with python$2 from PATH.
-create_venv() {
-  local venv="$1" version="$2" install="uv python install $version (https://docs.astral.sh/uv/), or brew install python@$version"
-  if command -v uv >/dev/null 2>&1; then
-    echo "    creating local-server/.venv with Python $version (uv)"
-    uv venv -q --seed --python "$version" "$venv" \
-      || fail "uv found no Python $version for local-server/.venv; install it with: $install"
-  elif command -v "python$version" >/dev/null 2>&1; then
-    echo "    creating local-server/.venv with Python $version ($(command -v "python$version"))"
-    "python$version" -m venv "$venv"
-  else
-    fail "local-server/.python-version pins Python $version, and neither uv nor python$version is installed; install one with: $install"
-  fi
-}
-
 # Stop when the venv at $1 does not run the Python pinned in $2/.python-version
 # (or does not run at all, e.g. its interpreter was uninstalled).
 check_venv_python() {
@@ -209,77 +209,158 @@ check_venv_python() {
   fail "$venv runs $actual, but local-server/.python-version pins $pinned; remove it (rm -rf $venv) and rebuild it: ./dev.sh --worktree --setup from a worktree, or see the README"
 }
 
-# Build the main checkout's venv once; every worktree links it. A failed
-# install removes the partial venv, so the next run starts clean.
-build_main_venv() {
-  local main_venv="$MAIN/local-server/.venv" version
-  version="$(pinned_python "$MAIN/local-server")"
-  require_free_disk "$MAIN" "$MIN_FREE_GB_VENV"
-  create_venv "$main_venv" "$version"
-  if ! "$main_venv/bin/pip" install -q -c "$MAIN/local-server/constraints.txt" -r "$MAIN/local-server/requirements.txt" -r "$MAIN/local-server/requirements-dev.txt"; then
-    rm -rf "$main_venv"
-    fail "pip install failed; removed the partial venv in the main checkout"
-  fi
+# Build this worktree's own venv: uv's managed Python at the pinned version (no
+# Python from the system, so a removed Homebrew Python can't break it), then the
+# requirements under constraints.txt. A failed install removes the partial venv,
+# so the next run starts clean.
+build_worktree_venv() {
+  local venv="$SERVER_DIR/.venv" version
+  version="$(pinned_python "$SERVER_DIR")"
+  require_tools uv
+  require_free_disk "$ROOT" "$MIN_FREE_GB_VENV"
+  echo "    local-server/.venv: building its own, Python $version from uv's managed Pythons"
+  uv venv -q --seed --managed-python --python "$version" "$venv" \
+    || { rm -rf "$venv"; fail "uv could not make a Python $version venv for local-server/.venv; it needs a current uv (uv self update) and, to fetch Python $version, the network, or run: uv python install $version"; }
+  record_link local-server/.venv
+  install_requirements || { rm -rf "$venv"; fail "installing the requirements failed; removed the partial local-server/.venv"; }
 }
 
-# True when the main checkout's node_modules is a finished install: npm writes
-# .package-lock.json last, and a half-finished install leaves empty package
-# folders (or empty scope folders) behind.
-main_node_modules_intact() {
+# Install requirements.txt and requirements-dev.txt under constraints.txt into
+# the worktree's venv. uv leaves what already matches alone, so on a venv that is
+# up to date this does nothing, and one left behind by a rebase onto new
+# requirements gets what it lacks.
+install_requirements() {
+  uv pip install -q --python "$SERVER_DIR/.venv/bin/python" -c "$SERVER_DIR/constraints.txt" \
+    -r "$SERVER_DIR/requirements.txt" -r "$SERVER_DIR/requirements-dev.txt"
+}
+
+# Say what local-server/.venv is, and make it this worktree's own.
+setup_venv() {
+  local venv="$SERVER_DIR/.venv"
+  if [[ -L "$venv" ]]; then
+    # What earlier versions of --setup made: a link to the main checkout's venv,
+    # shared by every worktree. Remove the link only; the main venv is not touched.
+    echo "    local-server/.venv: a link to $(readlink "$venv") (made by an earlier --setup), replacing it with its own venv"
+    rm "$venv"
+    build_worktree_venv
+  elif [[ -d "$venv" ]]; then
+    check_venv_python "$venv" "$SERVER_DIR"
+    echo "    local-server/.venv: its own venv, kept$(is_recorded local-server/.venv && echo " (built by an earlier run)")"
+    if command -v uv >/dev/null 2>&1; then
+      install_requirements || fail "installing the requirements into local-server/.venv failed; the venv is kept as it was"
+    else
+      echo "    local-server/.venv: uv is not installed, so its packages were not checked against requirements.txt"
+    fi
+    return 0
+  else
+    build_worktree_venv
+  fi
+  check_venv_python "$venv" "$SERVER_DIR"
+}
+
+# True when the node_modules folder $1 holds what $UX_DIR/package-lock.json pins:
+# npm writes node_modules/.package-lock.json last, listing every package it
+# installed, and each must be at the version the lockfile pins, with no pinned
+# package (other than an optional one) left out. Prints the first differences.
+node_modules_matches_lockfile() {
+  "$SERVER_DIR/.venv/bin/python" - "$UX_DIR/package-lock.json" "$1/.package-lock.json" <<'PY'
+import json, os, sys
+lock_path, installed_path = sys.argv[1:]
+if not os.path.exists(installed_path):
+    print("no .package-lock.json: the install did not finish")
+    sys.exit(1)
+with open(lock_path) as f:
+    pinned = json.load(f).get("packages", {})
+with open(installed_path) as f:
+    installed = json.load(f).get("packages", {})
+problems = []
+for path, entry in sorted(pinned.items()):
+    if not path or entry.get("link") or entry.get("optional"):
+        continue
+    have = installed.get(path)
+    if have is None:
+        problems.append(f"{path} is not installed")
+    elif have.get("version") != entry.get("version"):
+        problems.append(f"{path} is {have.get('version')}, package-lock.json pins {entry.get('version')}")
+for path, have in sorted(installed.items()):
+    if path not in pinned:
+        problems.append(f"{path} is installed but package-lock.json does not pin it")
+for line in problems[:3]:
+    print(line)
+if len(problems) > 3:
+    print(f"and {len(problems) - 3} more")
+sys.exit(1 if problems else 0)
+PY
+}
+
+# True when the main checkout's node_modules is a finished install of this
+# worktree's package-lock.json: npm writes .package-lock.json last, and a
+# half-finished install leaves empty package folders (or empty scope folders)
+# behind.
+main_node_modules_usable() {
   local main_nm="$1" empty
+  cmp -s "$UX_DIR/package-lock.json" "$MAIN/ux/package-lock.json" || return 1
   [[ -f "$main_nm/.package-lock.json" ]] || return 1
   empty="$(find "$main_nm" -mindepth 1 -maxdepth 2 -type d -empty -not -name ".*" 2>/dev/null | head -1)"
-  [[ -z "$empty" ]]
+  [[ -z "$empty" ]] || return 1
+  node_modules_matches_lockfile "$main_nm" >/dev/null
 }
 
-setup_links() {
-  echo "==> Linking dependencies from the main checkout ($MAIN)"
-  mkdir -p "$STATE_DIR"
-
-  if [[ ! -e "$SERVER_DIR/.venv" && ! -e "$MAIN/local-server/.venv" ]]; then
-    echo "    local-server/.venv: none in the main checkout, building it there once"
-    build_main_venv
-  fi
-  link_from_main local-server/.venv
-  check_venv_python "$SERVER_DIR/.venv" "$MAIN/local-server"
-  if [[ -L "$SERVER_DIR/.venv" ]]; then
-    # Only lines this worktree adds can be missing from the shared venv; a line
-    # only the main checkout has is extra there and harmless.
-    local req added
-    for req in requirements.txt requirements-dev.txt; do
-      added=$(comm -23 <(sort "$SERVER_DIR/$req") <(sort "$MAIN/local-server/$req") | grep -v -e '^#' -e '^$' || true)
-      if [[ -n "$added" ]]; then
-        echo "    warning: $req here asks for what the main checkout's doesn't:"
-        sed 's/^/      /' <<<"$added"
-        # A venv uv made without --seed has no pip, so name uv's install when there is uv.
-        local install="$MAIN/local-server/.venv/bin/python -m pip install"
-        command -v uv >/dev/null 2>&1 && install="uv pip install --python $MAIN/local-server/.venv/bin/python"
-        echo "      the linked venv may lack them; install them with: $install -c local-server/constraints.txt -r local-server/$req"
-      fi
-    done
+# Say what ux/node_modules is (a link or a real directory), check it against
+# package-lock.json, and reinstall it with npm ci when it does not match.
+setup_node_modules() {
+  local nm="$UX_DIR/node_modules" main_nm="$MAIN/ux/node_modules" entry kind="" problems
+  if [[ -L "$nm" ]]; then
+    kind="a link to $(readlink "$nm")"
+  elif [[ -d "$nm" ]]; then
+    if is_recorded ux/node_modules && [[ -n "$(find "$nm" -mindepth 1 -maxdepth 1 -type l | head -1)" ]]; then
+      kind="a folder of per-package links to the main checkout (made by an earlier run)"
+    else
+      kind="a real directory"
+    fi
+  elif [[ -e "$nm" ]]; then
+    kind="not a directory"
   fi
 
-  link_from_main local-server/.env || echo "    local-server/.env: none in the main checkout, skipped"
+  if [[ -n "$kind" ]]; then
+    if problems="$(node_modules_matches_lockfile "$nm")"; then
+      echo "    ux/node_modules: $kind, matches package-lock.json, kept"
+      return 0
+    fi
+    echo "    ux/node_modules: $kind, does not match package-lock.json:"
+    sed 's/^/      /' <<<"$problems"
+    # Remove the link or the folder of links itself, never what a link points to.
+    if [[ -L "$nm" || -f "$nm" ]]; then rm "$nm"; else rm -rf "$nm"; fi
+  fi
 
-  # node_modules: a real folder of per-package links, so Vite's cache
-  # (node_modules/.vite) is written in this worktree, not the main checkout.
-  local nm="$UX_DIR/node_modules" main_nm="$MAIN/ux/node_modules" entry
-  if $backend_only; then
-    echo "    ux/node_modules: skipped (--backend-only)"
-  elif [[ -e "$nm" || -L "$nm" ]]; then
-    echo "    ux/node_modules: already present, kept$(is_recorded ux/node_modules && echo " (linked by an earlier run)")"
-  elif [[ -d "$main_nm" ]] && cmp -s "$UX_DIR/package-lock.json" "$MAIN/ux/package-lock.json" && main_node_modules_intact "$main_nm"; then
+  if [[ -d "$main_nm" ]] && main_node_modules_usable "$main_nm"; then
     mkdir "$nm"
     record_link ux/node_modules
-    for entry in "$main_nm"/* "$main_nm/.bin"; do
+    for entry in "$main_nm"/* "$main_nm/.bin" "$main_nm/.package-lock.json"; do
       if [[ -e "$entry" ]]; then ln -s "$entry" "$nm/$(basename "$entry")"; fi
     done
-    echo "    ux/node_modules -> main checkout (per package)"
+    echo "    ux/node_modules: linked per package to the main checkout's, which matches package-lock.json"
   else
-    echo "    ux/node_modules: the main checkout has no complete install of this package-lock.json (missing, different, or half-installed), running npm ci here"
+    echo "    ux/node_modules: running npm ci here (the main checkout has no complete install of this package-lock.json)"
+    require_tools npm
     require_free_disk "$UX_DIR" "$MIN_FREE_GB_NODE"
     record_link ux/node_modules
     (cd "$UX_DIR" && npm ci --no-audit --no-fund --loglevel=error)
+  fi
+}
+
+setup_worktree() {
+  echo "==> Setting up this worktree (main checkout: $MAIN)"
+  mkdir -p "$STATE_DIR"
+
+  setup_venv
+
+  link_from_main local-server/.env || echo "    local-server/.env: none in the main checkout, skipped"
+
+  if $backend_only; then
+    echo "    ux/node_modules: skipped (--backend-only)"
+  else
+    setup_node_modules
   fi
 }
 
@@ -296,7 +377,7 @@ remove_links() {
     if [[ -L "$dst" ]]; then
       rm "$dst"
     elif [[ -d "$dst" ]]; then
-      rm -rf "$dst"  # our per-package link folder, a created venv or an npm ci install
+      rm -rf "$dst"  # a venv we built, our per-package link folder or an npm ci install
     fi
     echo "    removed $rel"
   done <"$LINKS_FILE"
@@ -324,7 +405,7 @@ snapshot_workspace() {
   paths="$(main_db_paths)"
   src_local="${paths%%$'\t'*}"
   src_ops="${paths#*$'\t'}"
-  [[ -f "$src_local" ]] || fail "the main checkout's local.db was not found"
+  [[ -f "$src_local" ]] || fail "--from-workspace has nothing to copy: the main checkout has no local.db (looked for $src_local). Run ./dev.sh --worktree for fresh databases."
   echo "==> Snapshotting the workspace databases into .qa-instance/ (read only)"
   sqlite3 -readonly "$src_local" ".backup '$STATE_DIR/local.db'"
   if [[ -f "$src_ops" ]]; then
@@ -348,7 +429,7 @@ migrate_copies() {
   (cd "$SERVER_DIR" && .venv/bin/python scripts/run_migrations.py all upgrade head \
     --local-db-url "sqlite:///$STATE_DIR/local.db" \
     --operations-db-url "sqlite:///$STATE_DIR/operations.db") >"$STATE_DIR/migrate.log" 2>&1 \
-    || { tail -20 "$STATE_DIR/migrate.log" >&2; fail "migration failed (log: .qa-instance/migrate.log)"; }
+    || { tail -20 "$STATE_DIR/migrate.log" >&2; fail "migration failed$($STARTING && echo "; removing .qa-instance/" || echo " (log: .qa-instance/migrate.log)")"; }
 }
 
 # Write .qa-instance/config.json from this worktree's config.json, else the
@@ -409,6 +490,16 @@ wait_healthy() {
   return 1
 }
 
+# What a failed server start says about .qa-instance/: a failed first start
+# removes it (see abort_start); a failed restart keeps the databases.
+files_note() {
+  if $STARTING; then
+    echo "; removing .qa-instance/"
+  else
+    echo ". Files are kept; run ./dev.sh --worktree --stop to clean up."
+  fi
+}
+
 start_backend() {
   local port pid
   port="$(state_get BACKEND_PORT)"
@@ -420,7 +511,7 @@ start_backend() {
   if ! wait_healthy "http://127.0.0.1:$port/api/v1/admin/health" "$pid" 180; then
     tail -20 "$STATE_DIR/backend.log" >&2
     stop_server BACKEND_PID app.py
-    fail "back end did not become healthy. Files are kept; run ./dev.sh --worktree --stop to clean up."
+    fail "back end did not become healthy$(files_note)"
   fi
 }
 
@@ -438,7 +529,7 @@ start_frontend() {
     tail -20 "$STATE_DIR/frontend.log" >&2
     stop_server FRONTEND_PID vite
     stop_server BACKEND_PID app.py
-    fail "front end did not start. Files are kept; run ./dev.sh --worktree --stop to clean up."
+    fail "front end did not start$(files_note)"
   fi
 }
 
@@ -484,7 +575,20 @@ print_urls() {
   echo "    API  http://localhost:$(state_get BACKEND_PORT)"
   echo "    Data .qa-instance/ ($(state_get SOURCE))"
   echo "    Restart the back end: ./dev.sh --worktree --restart-backend"
-  echo "    Stop (keeps the links): ./dev.sh --worktree --stop"
+  echo "    Stop (keeps the venv and node_modules): ./dev.sh --worktree --stop"
+}
+
+# The EXIT trap of worktree_start: after a failed start, stop what it started and
+# remove the instance's files, keeping the setup. A finished start does nothing.
+abort_start() {
+  local status=$?
+  trap - EXIT INT TERM
+  if $STARTING && [[ $status -ne 0 ]]; then
+    STARTING=false
+    worktree_stop quiet || true
+    rmdir "$STATE_DIR" 2>/dev/null || true
+  fi
+  exit "$status"
 }
 
 worktree_start() {
@@ -494,9 +598,14 @@ worktree_start() {
     fi
     fail ".qa-instance/ is left from an earlier instance. Run ./dev.sh --worktree --stop first."
   fi
+  # From here a start that fails removes .qa-instance/ (not the venv and links
+  # setup made), so the next run does not refuse on what this one left.
+  STARTING=true
+  trap abort_start EXIT
+  trap 'exit 1' INT TERM
   choose_ports
   [[ "$QA_BACKEND_PORT" != 8000 && "$QA_FRONTEND_PORT" != 3100 ]] || fail "refusing the main ports 8000/3100"
-  setup_links
+  setup_worktree
   [[ -x "$UX_DIR/node_modules/.bin/vite" ]] || fail "ux/node_modules has no vite"
 
   state_set BACKEND_PORT "$QA_BACKEND_PORT"
@@ -511,6 +620,7 @@ worktree_start() {
   write_config "$QA_BACKEND_PORT" "$QA_FRONTEND_PORT"
   start_backend
   start_frontend
+  STARTING=false
   print_urls
 }
 
@@ -527,12 +637,13 @@ worktree_restart_backend() {
 }
 
 # Stop the servers and remove the instance's data (everything in .qa-instance/
-# except the record of the links). The links stay: tests need them.
-# With "quiet", it does not mention the links (--teardown removes them next).
+# except the record of what setup made). The venv, .env and node_modules stay:
+# tests need them. With "quiet", it does not mention them (--teardown removes
+# them next).
 worktree_stop() {
   local quiet="${1:-}"
   if [[ ! -d "$STATE_DIR" ]]; then
-    echo "No QA instance or links in this worktree."
+    echo "No QA instance or setup in this worktree."
     return 0
   fi
   echo "==> Stopping the QA instance"
@@ -543,17 +654,17 @@ worktree_stop() {
   if [[ "$quiet" == quiet ]]; then
     return 0
   elif [[ -f "$LINKS_FILE" ]]; then
-    echo "    kept the links (venv, .env, node_modules); ./dev.sh --worktree --teardown removes them"
+    echo "    kept the venv, .env and node_modules; ./dev.sh --worktree --teardown removes them"
   else
     rmdir "$STATE_DIR"
   fi
 }
 
-# --stop, then remove the links this command made and the rest of .qa-instance/.
+# --stop, then remove what --setup made (venv, .env link, node_modules) and the rest of .qa-instance/.
 worktree_teardown() {
   worktree_stop quiet
   [[ -d "$STATE_DIR" ]] || return 0
-  echo "==> Removing the links"
+  echo "==> Removing what --setup made"
   remove_links
   rm -rf "$STATE_DIR"
 }
@@ -570,18 +681,15 @@ if $worktree; then
   esac
   case "$action" in
     start|setup)
-      # The tools setup_links falls back on when the main checkout has nothing to
-      # link (create_venv names what to install when no pinned Python is found).
-      if ! $backend_only && [[ ! -e "$UX_DIR/node_modules" ]] \
-        && ! { [[ -d "$MAIN/ux/node_modules" ]] && cmp -s "$UX_DIR/package-lock.json" "$MAIN/ux/package-lock.json"; }; then
-        require_tools npm
-      fi
+      # uv builds the venv (and runs the lockfile check); npm is checked where
+      # node_modules turns out to need installing.
+      [[ -d "$SERVER_DIR/.venv" && ! -L "$SERVER_DIR/.venv" ]] || require_tools uv
       ;;
   esac
   if [[ "$action" == start ]] && $from_workspace; then require_tools sqlite3; fi
   case "$action" in
     start) worktree_start ;;
-    setup) setup_links; echo "==> Linked. Run ./dev.sh --worktree --teardown to remove the links." ;;
+    setup) setup_worktree; echo "==> Set up. Run ./dev.sh --worktree --teardown to remove what it made." ;;
     restart-backend) worktree_restart_backend ;;
     stop) worktree_stop ;;
     teardown) worktree_teardown ;;
