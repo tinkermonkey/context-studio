@@ -1,0 +1,15 @@
+id: changeset-1797133832688-f6urfx6r3
+name: milestone-context-studio-holds-nothing-dr-specific-reached
+description: |-
+  Mirror House: the milestone **Context Studio holds nothing DR-specific** was reached on 2026-12-12, when #2124 removed the last DR-specific code (#2123), and GitHub milestone 25 closed.
+
+  **In scope:** `product.milestone.context-studio-holds-nothing-dr-specific` status and criteria.
+
+  **Done when:** the element says reached with all four criteria met.
+created: 2026-12-13T03:50:32.710Z
+modified: 2026-12-13T03:50:42.729Z
+status: committed
+baseSnapshot: v2:sha256:33398e41e4ca98b4cb0c1fdb0a1e69de50842f056720256070aa2301673718f8
+origin:
+  kind: plan
+purpose: plan
