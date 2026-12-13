@@ -1,0 +1,10 @@
+id: changeset-1797196015773-jkob8vufa
+name: 2127-model-states-version-0-2-0
+description: "Close model gaps found reviewing PR 2169: the API and the SPA elements state version 0.2.0, as every version file now does."
+created: 2026-12-13T21:06:55.785Z
+modified: 2026-12-13T21:07:12.610Z
+status: committed
+baseSnapshot: v2:sha256:305ff929e07097a51125376b0f6502024fe383075da5c1a1dcbb33ffbf4a872e
+origin:
+  kind: plan
+purpose: plan

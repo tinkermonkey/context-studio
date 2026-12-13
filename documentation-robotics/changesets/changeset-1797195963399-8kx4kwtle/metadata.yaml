@@ -1,0 +1,12 @@
+id: changeset-1797195963399-8kx4kwtle
+name: extract-7ee5978..eba9e3b
+description: check PR 2169 against the model
+created: 2026-12-13T21:06:03.433Z
+status: staged
+baseSnapshot: v2:sha256:305ff929e07097a51125376b0f6502024fe383075da5c1a1dcbb33ffbf4a872e
+origin:
+  kind: extract
+purpose: verification
+scope:
+  since: 7ee597824beff33cd02a7cc5cc3659613cf7dcfa
+  codeCommit: eba9e3b9570efd3cc6fbf849b1123f61aa78d0d1
