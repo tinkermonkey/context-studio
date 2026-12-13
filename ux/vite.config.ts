@@ -3,6 +3,7 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 import { defineConfig, loadEnv } from "vite";
+import { appVersionDefine } from "./appVersion.define";
 
 const isTest = !!process.env.VITEST;
 
@@ -22,6 +23,7 @@ function apiProxyTarget(mode: string): string {
 }
 
 export default defineConfig(({ mode }) => ({
+  define: appVersionDefine,
   server: {
     // No `host`: Vite's default (localhost) keeps the dev server, `vite preview`
     // and their /api proxy reachable from this machine only. `host: true` would
