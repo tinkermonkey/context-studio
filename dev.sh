@@ -220,7 +220,7 @@ build_worktree_venv() {
   require_free_disk "$ROOT" "$MIN_FREE_GB_VENV"
   echo "    local-server/.venv: building its own, Python $version from uv's managed Pythons"
   uv venv -q --seed --managed-python --python "$version" "$venv" \
-    || fail "uv could not make a Python $version venv for local-server/.venv; check the network, or run: uv python install $version"
+    || { rm -rf "$venv"; fail "uv could not make a Python $version venv for local-server/.venv; it needs a current uv (uv self update) and, to fetch Python $version, the network, or run: uv python install $version"; }
   record_link local-server/.venv
   install_requirements || { rm -rf "$venv"; fail "installing the requirements failed; removed the partial local-server/.venv"; }
 }
