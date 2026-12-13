@@ -774,6 +774,38 @@ class TestAcceptedAsAnotherGoldIndividual:
         assert "editors" not in by_key(result.gold)
         assert by_key(result.gold)["reference-check"]["aliases"] == ["Editors"]
 
+    @pytest.mark.parametrize("swap", [False, True])
+    def test_a_chain_of_merges_ends_in_one_individual_in_any_order(self, swap):
+        gold = gold_file()
+        proposal = proposal_of(gold)
+        decisions = self._decide_all(proposal)
+        ops = {o.get("ref"): o for o in proposal["operations"]}
+        ops["reference-check"].update(result_entity_id="ent:editors", matched=True)
+        ops["editors"].update(result_entity_id="ent:edit-check", matched=True)
+        if swap:
+            ops["reference-check"]["seq"], ops["editors"]["seq"] = (
+                ops["editors"]["seq"],
+                ops["reference-check"]["seq"],
+            )
+
+        # ent:editors is a dataset individual under Editors' gold name
+        result = rewrite_gold(
+            gold, proposal, decisions, CLASS_REF, gold_keys={"ent:editors": "editors"}
+        )
+
+        individuals = by_key(result.gold)
+        assert set(individuals) == {"edit-check"}
+        assert set(individuals["edit-check"]["aliases"]) >= {"Editors", "Reference Check"}
+
+    def test_accepted_as_an_individual_that_is_no_gold_individual_keeps_its_verdict(self):
+        gold = gold_file()
+        proposal = proposal_of(gold)
+        decisions = self._decide_all(proposal, self._seq(proposal, "editors"), "ent-unknown")
+
+        result = rewrite_gold(gold, proposal, decisions, CLASS_REF)
+
+        assert by_key(result.gold)["editors"]["checked"] == CHECKED
+
 
 class TestEditedRelationships:
     """A relationship accepted with another type or end replaces the gold one."""

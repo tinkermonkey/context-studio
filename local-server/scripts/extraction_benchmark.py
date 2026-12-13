@@ -798,23 +798,35 @@ def rewrite_gold(
             and operation.get("result_entity_id")
         ):
             key_of[operation["result_entity_id"]] = element["key"]
-    # (operation, title, its own gold key or None) accepted as an individual not known yet
-    waiting: list[tuple[dict[str, Any], str, str | None]] = []
+    # (operation, its decision, title, its own gold key or None) accepted as an
+    # individual not known yet
+    waiting: list[tuple[dict[str, Any], dict[str, Any], str, str | None]] = []
     # Gold key of an element accepted as another gold individual -> that individual's key
     merged: dict[str, str] = {}
 
-    def alias(operation: dict[str, Any], title: str, own: str | None, key: str) -> None:
+    def moved(key: str) -> str:
+        """Where a gold key went: the individual a merged element became, else itself."""
+        while key in merged:
+            key = merged[key]
+        return key
+
+    def alias(operation: dict[str, Any], title: str, own: str | None, key: str) -> bool:
         """
-        Write a create accepted as gold individual `key`: the candidate's title
-        becomes its alias, or the element `own` merges into it.
+        Write a create accepted as gold individual `key`, followed through the
+        merges already written so the order of the operations doesn't matter:
+        the candidate's title becomes its alias, or the element `own` merges
+        into it. False when `key` is the element itself (nothing to merge).
         """
+        key = moved(key)
+        if key == own:
+            return False
         matched = items.get(key) or next((i for i in added if i["key"] == key), None)
         if matched is None or matched["key"] in removed:
             notes.append(
                 f"{_origin(operation)}: was accepted as gold individual {key!r}, "
                 "which is no longer in the file; not written"
             )
-            return
+            return True
         names = [title]
         if own is not None:
             item = items[own]
@@ -824,6 +836,7 @@ def rewrite_gold(
         origins[key] = _origin(operation)
         known = {name_key(n) for n in (matched["title"], *matched.get("aliases", ()))}
         _extend(matched, "aliases", [n for n in names if name_key(n) not in known], set())
+        return True
 
     edited: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = []
     for operation in sorted(proposal["operations"], key=lambda o: o["seq"]):
@@ -865,7 +878,7 @@ def rewrite_gold(
                 elif status == "applied" and _accepted_as_existing(operation, candidate):
                     key = key_of.get(operation["result_entity_id"])
                     if key is None:
-                        waiting.append((operation, candidate["title"], None))
+                        waiting.append((operation, decision, candidate["title"], None))
                     else:
                         alias(operation, candidate["title"], None, key)
                 elif status == "applied":
@@ -888,10 +901,9 @@ def rewrite_gold(
             if status == "applied" and operation.get("matched"):
                 key = key_of.get(operation.get("result_entity_id") or "")
                 if key is None:
-                    waiting.append((operation, item["title"], item["key"]))
+                    waiting.append((operation, decision, item["title"], item["key"]))
                     continue
-                if key != item["key"]:
-                    alias(operation, item["title"], item["key"], key)
+                if alias(operation, item["title"], item["key"], key):
                     continue
             if status == "rejected":
                 removed.add(item["key"])
@@ -917,21 +929,21 @@ def rewrite_gold(
             elif status == "applied":
                 checked_relationships[triple] = (decision, proposal_id)
 
-    for operation, title, own in waiting:
+    for operation, decision, title, own in waiting:
         key = key_of.get(operation.get("result_entity_id") or "")
-        if key is None:
+        if key is not None and alias(operation, title, own, key):
+            continue
+        if own is not None:
+            # A gold element accepted as an individual that is no other gold
+            # individual is still the reviewer's verdict on the element
+            _apply_verdict(
+                items[own], operation, decision, class_ref, class_attributes, proposal_id, notes
+            )
+        else:
             notes.append(
                 f"{_origin(operation)}: was accepted as individual "
                 f"{operation.get('result_entity_id')}, which is no gold individual; not written"
             )
-        else:
-            alias(operation, title, own, key)
-
-    def moved(key: str) -> str:
-        """Where a gold key went: the individual a merged element became, else itself."""
-        while key in merged:
-            key = merged[key]
-        return key
 
     def end_key(value: Any) -> str | None:
         """An end's gold key: the "$ref" of a gold element, or the entity an element made."""
