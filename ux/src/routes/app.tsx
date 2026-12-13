@@ -8,6 +8,7 @@ import {
   useRouterState,
 } from "@tanstack/react-router";
 import { ShellLayout, Icon, Badge } from "@tinkermonkey/heimdall-ui";
+import { APP_VERSION_LABEL } from "@/appVersion";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { useCommandPaletteActions } from "@/hooks/useCommandPaletteActions";
 import { createStaticPaletteActions } from "@/config/staticPaletteActions";
@@ -204,7 +205,7 @@ function AppShell() {
 
   return (
     <ShellLayout
-      appTitle={{ title: "Context Studio", version: "v0.2.0 · LOCAL" }}
+      appTitle={{ title: "Context Studio", version: APP_VERSION_LABEL }}
       topbar={{
         leadingContent: (
           <button
