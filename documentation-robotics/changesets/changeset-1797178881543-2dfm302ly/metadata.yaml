@@ -1,0 +1,20 @@
+id: changeset-1797178881543-2dfm302ly
+name: 2137-split-after-decision
+description: |-
+  Split an element after it has been decided (#2137). A reviewer who accepted (or rejected) an individual and then sees it names two things can split it from "Change the decision", the same way as an awaiting one. The split reopens the decided create first, under the same lock and in one transaction, with reopen's semantics (apply undone, decisions superseded and kept, dependents reopened, an earlier split undone), then splits it; a refusal changes nothing.
+
+  **In scope:**
+  - `application.applicationservice.proposal-service`: `ProposalService.split` takes an applied or rejected individual create (withdrawn and carried relationships still refused)
+  - `api.operation.split-individual`, `api.responses.split-individual-responses`: the route and its 409 say split works on a decided element
+  - `ux.subview.review-inspector`: the split block shows under "Change the decision" too, saying it replaces the decision; the relationships it lists include the applied ones that reopen with it
+  - New requirement: a decided element can still be split, its decision kept as history
+  - Gold: write-gold (`scripts/extraction_benchmark.py rewrite_gold`) and the gold page read a split after a decision exactly as a split before one
+
+  **Done when:** splitting an accepted element from the inspector gives the same proposal state and the same gold as splitting it before accepting, with the earlier decision superseded, not deleted; tests cover the service, the route, the inspector and write-gold.
+created: 2026-12-13T16:21:21.580Z
+modified: 2026-12-13T17:22:16.235Z
+status: committed
+baseSnapshot: v2:sha256:dd661b8c58819a4be1a930a8c5c229329904da4e1ccfea6a97db9d257eeb48cb
+origin:
+  kind: plan
+purpose: plan

@@ -193,8 +193,9 @@ export interface ReviewInspectorProps {
    */
   onRetry?: (fixIds: string[]) => void;
   /**
-   * Split an element awaiting its decision into parts (#1679): absent where the
-   * proposal takes no additions. Resolves with why the server refused, if it did.
+   * Split an element into parts (#1679), awaiting its decision or decided (the
+   * server reopens a decided one first, #2137): absent where the proposal takes
+   * no additions. Resolves with why the server refused, if it did.
    */
   onSplit?: (parts: string[], carry: Record<string, number[]>) => Promise<string | undefined>;
   /** A rejected element: reject the relationships still awaiting a decision that use it. */
@@ -1399,9 +1400,14 @@ export function ReviewInspector({
           )}
           {betterClass}
           {anotherTitle}
-          {canDecide && awaiting && element && extraction && onSplit && (
+          {canDecide && (awaiting || changing) && element && extraction && onSplit && (
             <Block label="Or split it" data-testid="review-split">
               <Eyebrow>OR SPLIT IT</Eyebrow>
+              {!awaiting && (
+                <span className="review-block__subtitle" data-testid="review-split-replaces">
+                  Splitting it replaces this decision: it is undone and kept in the history.
+                </span>
+              )}
               <SplitElement
                 operation={operation}
                 relationships={carriedBySplit(operation, operations)}

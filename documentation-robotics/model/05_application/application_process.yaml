@@ -317,7 +317,7 @@ application.applicationprocess.benchmark-gold-write-back:
   type: applicationprocess
   layer_id: application
   name: Benchmark Gold Write-Back
-  description: "scripts/extraction_benchmark.py write-gold: reads a gold-check proposal's decisions and rewrites the document's gold.json (rewrite_gold), then validates it (validate_gold in tests/integration/pipelines/_harness/benchmark.py) and restores the file if it is invalid; score compares a proposal's predictions with the gold. #2131: a decision with annotations.schema_change writes schema_change {claim_key, text, intended_class} on its gold item, and score reports schema-dependent items as their own count. #2139: a split element whose part keeps its title (else an alias; followed through a part split again) stays in individuals as that part, taking the part's verdict and dropping aliases other parts take as titles, while the other parts are added and nothing is excluded; its relationships take the verdict on their copy carried to that part, and one carried only to other parts is removed (noted). With no such part it is excluded as split; a split spurious candidate whose part keeps its title is not excluded."
+  description: "scripts/extraction_benchmark.py write-gold: reads a gold-check proposal's decisions and rewrites the document's gold.json (rewrite_gold), then validates it (validate_gold in tests/integration/pipelines/_harness/benchmark.py) and restores the file if it is invalid; score compares a proposal's predictions with the gold. #2131: a decision with annotations.schema_change writes schema_change {claim_key, text, intended_class} on its gold item, and score reports schema-dependent items as their own count."
   source_reference:
     provenance: manual
     locations:

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797179544370-jhbdx9gw8",
+  "changesetName": "asbuilt-2137-split-after-decision",
+  "gitHead": "4187b5be7ebeecbafacae458701d50b2bba19c5d",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-13T16:33:12.437Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationservice.proposal-service::accesses::data-model.objectschema.proposed-operation",
+    "application.applicationservice.proposal-service::serves::application.applicationcomponent.interchange-chat-tools",
+    "application.applicationservice.proposal-service::serves::application.applicationprocess.schema-definition-refinement-pipeline",
+    "ux.subview.review-inspector::composes::ux.actioncomponent.accept-with-another-title",
+    "ux.subview.review-inspector::composes::ux.actioncomponent.reverse-relationship-button",
+    "ux.subview.review-inspector::composes::ux.actioncomponent.use-possible-duplicate"
+  ],
+  "suggestedDeletes": []
+}

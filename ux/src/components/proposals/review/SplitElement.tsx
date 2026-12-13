@@ -8,7 +8,7 @@ const EVERY_PART = "all";
 
 export interface SplitElementProps {
   operation: ProposedOperation;
-  /** The relationships awaiting a decision that use it: they move to the parts. */
+  /** The relationships that use it and move to the parts (see carriedBySplit). */
   relationships: ProposedOperation[];
   /** A relationship as the reviewer reads it ("Den near → this"). */
   relationshipTitle: (relationship: ProposedOperation) => string;

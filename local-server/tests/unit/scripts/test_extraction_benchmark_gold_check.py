@@ -688,6 +688,77 @@ def test_a_split_part_keeping_the_title_validates_on_a_real_gold_file(tmp_path):
     assert len(rewritten["relationships"]) == len(gold["relationships"])
 
 
+class TestSplitInGold:
+    """
+    #2137: a split after a decision (the accept or reject reopened, its
+    decision superseded) writes the same gold as a split before one.
+    """
+
+    @staticmethod
+    def split(proposal, decided_first):
+        """Split Edit Check (seq 1) into two parts; its relationships go to the first."""
+        gold_decisions = []
+        relationships = [
+            o
+            for o in proposal["operations"]
+            if o["kind"] == "relationship" and "$edit-check" in o["fields"].values()
+        ]
+        if decided_first:
+            for seq in [1] + [r["seq"] for r in relationships]:
+                gold_decisions.append({**decide(proposal, seq, "applied"), "superseded_at": AT})
+        gold_decisions.append(
+            decide(
+                proposal,
+                1,
+                "rejected",
+                reason="split into Desktop Edit Check; Paste Check",
+                reason_code="split",
+            )
+        )
+        element = proposal["operations"][0]
+        seq = max(o["seq"] for o in proposal["operations"])
+        for title in ("Desktop Edit Check", "Paste Check"):
+            seq += 1
+            proposal["operations"].append(
+                {
+                    "id": f"op-{seq}",
+                    "seq": seq,
+                    "op": "create",
+                    "kind": "individual",
+                    "status": "applied",
+                    "added_by_reviewer": True,
+                    "split_from": element["id"],
+                    "ref": f"edit-check_part{seq}",
+                    "fields": {"title": title, "class_ids": element["fields"]["class_ids"]},
+                    "evidence": element["evidence"],
+                }
+            )
+            gold_decisions.append({**decide(proposal, seq, "applied"), "added": True})
+        for relationship in relationships:
+            # Carried to the parts with no decision of its own.
+            relationship.update(status="rejected", reason_code="split")
+        return gold_decisions
+
+    def test_a_split_after_a_decision_writes_what_a_split_before_one_does(self):
+        gold = gold_file()
+        before = proposal_of(gold)
+        after = proposal_of(gold)
+
+        split_first = rewrite(gold, before, self.split(before, False), CLASS_REF)
+        decided_first = rewrite(gold, after, self.split(after, True), CLASS_REF)
+
+        assert decided_first == split_first
+        assert "edit-check" not in by_key(decided_first)
+        assert decided_first["excluded"][-1] == {
+            "label": "Edit Check",
+            "reason": "split into Desktop Edit Check; Paste Check",
+        }
+        assert [i["title"] for i in decided_first["individuals"][-2:]] == [
+            "Desktop Edit Check",
+            "Paste Check",
+        ]
+
+
 def test_written_back_on_a_real_gold_file_it_still_validates(tmp_path):
     """Each verdict on edit_check, written as write-gold writes it, passes validate."""
     document = "edit_check"

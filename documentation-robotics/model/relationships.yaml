@@ -3801,6 +3801,12 @@
   layer: api
   targetLayer: application
   category: structural
+- source: api.operation.split-individual
+  target: motivation.requirement.a-decided-element-can-still-be-split
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
+  category: structural
 - source: api.operation.start-from-scratch-review
   target: api.requestbody.source-from-scratch-request
   predicate: composes
@@ -9718,6 +9724,12 @@
   targetLayer: motivation
   category: structural
 - source: application.applicationservice.proposal-service
+  target: motivation.requirement.a-decided-element-can-still-be-split
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.proposal-service
   target: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
   predicate: satisfies
   layer: application
@@ -12581,6 +12593,11 @@
   predicate: realizes
   layer: motivation
   category: structural
+- source: motivation.requirement.a-decided-element-can-still-be-split
+  target: motivation.goal.every-decision-becomes-data
+  predicate: realizes
+  layer: motivation
+  category: structural
 - source: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
   target: motivation.goal.every-decision-becomes-data
   predicate: realizes
@@ -14503,6 +14520,12 @@
   layer: product
   category: structural
 - source: product.milestone.extraction-you-can-trust-on-real-documents
+  target: motivation.requirement.a-decided-element-can-still-be-split
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.milestone.extraction-you-can-trust-on-real-documents
   target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
   predicate: satisfies
   layer: product
@@ -14716,6 +14739,12 @@
 - source: product.softwarecapability.pipeline-configuration-and-selection
   target: motivation.goal.trustworthy-extraction-into-datasets
   predicate: supports
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.softwarecapability.proposal-review-and-apply
+  target: motivation.requirement.a-decided-element-can-still-be-split
+  predicate: satisfies
   layer: product
   targetLayer: motivation
   category: structural
@@ -16376,6 +16405,24 @@
   predicate: references
   layer: testing
   category: structural
+- source: testing.testcasesketch.a-decided-element-is-reopened-then-split
+  target: motivation.requirement.a-decided-element-can-still-be-split
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.a-decided-element-is-reopened-then-split
+  target: api.operation.split-individual
+  predicate: tests
+  layer: testing
+  targetLayer: api
+  category: structural
+- source: testing.testcasesketch.a-decided-element-is-reopened-then-split
+  target: application.applicationservice.proposal-service
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims
   target: api.operation.agree-with-claim
   predicate: tests
@@ -16478,7 +16525,13 @@
   layer: testing
   targetLayer: api
   category: structural
-- source: testing.testcasesketch.a-split-part-keeping-the-title-stays-in-gold-as-the-element
+- source: testing.testcasesketch.a-split-after-a-decision-writes-the-same-gold
+  target: motivation.requirement.a-decided-element-can-still-be-split
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.a-split-after-a-decision-writes-the-same-gold
   target: application.applicationprocess.benchmark-gold-write-back
   predicate: tests
   layer: testing
