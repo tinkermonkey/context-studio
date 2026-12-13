@@ -25,6 +25,7 @@ from adapters.persistence.sqlite.batch_repo import BatchRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.pipeline_run_repo import PipelineRepository
 from adapters.web.pipelines_routes import router
+from domain.pipelines.schema_node_grounding.ports import GroundingQueryResult
 from domain.extraction.exceptions import InvalidInputError
 from domain.pipelines.apply_result import ApplyResult
 from domain.pipelines.entities import PipelineRunStatus, PipelineType, StageProgress
@@ -821,7 +822,9 @@ class TestSchemaGroundingRunFromNodeId:
             source="DBpedia",
             source_score=0.9,
         )
-        state.grounding_adapter.query_sources = AsyncMock(return_value=[candidate])
+        state.grounding_adapter.query_sources = AsyncMock(
+            return_value=GroundingQueryResult(candidates=[candidate], failed_sources=[])
+        )
         state.grounding_scorer.score_candidates = AsyncMock(
             return_value=[
                 ScoredCandidate(

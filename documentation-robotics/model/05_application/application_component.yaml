@@ -195,7 +195,7 @@ application.applicationcomponent.concept-net-reference-source:
   type: applicationcomponent
   layer_id: application
   name: ConceptNet Reference Source
-  description: Infrastructure adapter fetching semantic relation data from the ConceptNet knowledge graph API for ontology enrichment
+  description: Infrastructure adapter fetching semantic relation data from the ConceptNet knowledge graph API (default upstream https://api.conceptnet.io) for ontology enrichment. An upstream failure (timeout, connection error, HTTP error, unreadable body) raises the typed ReferenceSource*Error with a plain reason; it is never returned as an empty result.
   attributes:
     type: service-component
   source_reference:
@@ -214,7 +214,7 @@ application.applicationcomponent.dbpedia-reference-source:
   type: applicationcomponent
   layer_id: application
   name: DBpedia Reference Source
-  description: Infrastructure adapter fetching entity data from DBpedia SPARQL endpoint for ontology enrichment
+  description: Infrastructure adapter fetching entity data from the DBpedia Lookup API for ontology enrichment. An upstream failure (timeout, connection error, HTTP error, unreadable body) raises the typed ReferenceSource*Error with a plain reason; it is never returned as an empty result.
   attributes:
     type: service-component
   source_reference:
@@ -233,7 +233,7 @@ application.applicationcomponent.wikidata-reference-source:
   type: applicationcomponent
   layer_id: application
   name: Wikidata Reference Source
-  description: Infrastructure adapter fetching entity data from Wikidata SPARQL endpoint for ontology enrichment
+  description: Infrastructure adapter fetching entity data from the Wikidata API for ontology enrichment. An upstream failure (timeout, connection error, HTTP error, unreadable body) raises the typed ReferenceSource*Error with a plain reason; it is never returned as an empty result.
   attributes:
     type: service-component
   source_reference:
@@ -1088,7 +1088,7 @@ application.applicationcomponent.grounding-adapter:
   type: applicationcomponent
   layer_id: application
   name: Grounding Adapter
-  description: Queries external reference sources for grounding candidates (GroundingAdapterPort).
+  description: Queries external reference sources for grounding candidates (GroundingAdapterPort). Returns the candidates together with each source that failed and its reason; raises PipelineExternalServiceError only when every queried source fails.
   attributes:
     type: service-component
   source_reference:

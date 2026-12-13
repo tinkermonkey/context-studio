@@ -18,6 +18,7 @@ from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
+from domain.pipelines.schema_node_grounding.ports import GroundingQueryResult
 from domain.ontology.services import OntologyService
 from domain.pipelines.apply_result import ApplyResult
 from domain.pipelines.schema_node_grounding.apply_service import (
@@ -92,15 +93,18 @@ def mock_grounding_adapter():
     """Create a mock grounding adapter."""
     mock = AsyncMock()
     mock.query_sources = AsyncMock(
-        return_value=[
-            GroundingCandidate(
-                uri="http://wikidata.org/entity/Q1",
-                label="Microservice",
-                description="A small, independent service",
-                source="wikidata",
-                source_score=0.9,
-            ),
-        ]
+        return_value=GroundingQueryResult(
+            candidates=[
+                GroundingCandidate(
+                    uri="http://wikidata.org/entity/Q1",
+                    label="Microservice",
+                    description="A small, independent service",
+                    source="wikidata",
+                    source_score=0.9,
+                ),
+            ],
+            failed_sources=[],
+        )
     )
     return mock
 

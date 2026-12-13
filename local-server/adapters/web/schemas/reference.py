@@ -8,6 +8,7 @@ Request schemas (for POST):
 Response schemas (for GET/returns):
 - ReferenceResultSchema
 - ReferenceRelationSchema
+- ReferenceSourceFailureSchema
 - ReferenceSearchResponseSchema
 - ReferenceRelationsResponseSchema
 - ReferenceSourceStatusSchema
@@ -65,6 +66,17 @@ class ReferenceRelationSchema(BaseModel):
     source: str = Field(..., description="Reference source name")
 
 
+class ReferenceSourceFailureSchema(BaseModel):
+    """A reference source that failed to answer, and why."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    name: str = Field(..., description="Source name")
+    reason: str = Field(
+        ..., description="Plain-language reason, e.g. 'ConceptNet answered HTTP 502'"
+    )
+
+
 class ReferenceSearchResponseSchema(BaseModel):
     """Response containing search results aggregated from multiple sources."""
 
@@ -79,9 +91,9 @@ class ReferenceSearchResponseSchema(BaseModel):
         default_factory=list,
         description="Names of sources that were searched",
     )
-    sources_failed: list[str] = Field(
+    sources_failed: list[ReferenceSourceFailureSchema] = Field(
         default_factory=list,
-        description="Names of sources that failed or were unavailable",
+        description="Sources that failed or did not answer in time, each with the reason",
     )
     total_results: int = Field(
         default=0,
@@ -103,9 +115,9 @@ class ReferenceRelationsResponseSchema(BaseModel):
         default_factory=list,
         description="Names of sources that were queried",
     )
-    sources_failed: list[str] = Field(
+    sources_failed: list[ReferenceSourceFailureSchema] = Field(
         default_factory=list,
-        description="Names of sources that failed or were unavailable",
+        description="Sources that failed or did not answer in time, each with the reason",
     )
     total_relations: int = Field(
         default=0,

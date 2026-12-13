@@ -14,9 +14,14 @@ import httpx
 
 from adapters.reference.conceptnet import ConceptNetSource
 from adapters.reference.dbpedia import DBpediaSource
+from adapters.reference.exceptions import failure_reason
 from adapters.reference.schema_org import SchemaOrgSource
 from adapters.reference.wikidata import WikidataSource
 from domain.pipelines.exceptions import PipelineExternalServiceError, PipelineInputError
+from domain.pipelines.schema_node_grounding.ports import (
+    GroundingQueryResult,
+    GroundingSourceFailure,
+)
 from domain.pipelines.schema_node_grounding.scoring import GroundingCandidate
 from utils.logger import get_logger
 
@@ -66,7 +71,7 @@ class GroundingAdapter:
         self,
         label: str,
         sources: list[str] | None = None,
-    ) -> list[GroundingCandidate]:
+    ) -> GroundingQueryResult:
         """
         Query active sources for candidates matching the label.
 
@@ -78,14 +83,15 @@ class GroundingAdapter:
             sources: List of source names to query (default: all)
 
         Returns:
-            List of GroundingCandidate objects from all sources
+            The candidates from the sources that answered, and each source that failed
+            with its reason
 
         Raises:
             PipelineInputError: If unknown source names are requested
             PipelineExternalServiceError: If all queried sources fail
         """
         if not label or not label.strip():
-            return []
+            return GroundingQueryResult(candidates=[], failed_sources=[])
 
         active_sources = sources or list(self._sources.keys())
         queries = []
@@ -108,26 +114,26 @@ class GroundingAdapter:
             )
 
         if not queries:
-            return []
+            return GroundingQueryResult(candidates=[], failed_sources=[])
 
         results = await asyncio.gather(*queries, return_exceptions=True)
 
         candidates: list[GroundingCandidate] = []
-        failures: dict[str, str] = {}
+        failures: list[GroundingSourceFailure] = []
 
         for source_name, result in zip(source_names, results):
             if isinstance(result, Exception):
-                error_msg = str(result)
-                logger.warning(f"Source query failed for {source_name}: {error_msg}")
-                failures[source_name] = error_msg
+                reason = failure_reason(source_name, result)
+                logger.warning(f"Source query failed for {source_name}: {reason}")
+                failures.append(GroundingSourceFailure(source=source_name, reason=reason))
                 continue
             candidates.extend(cast(list[GroundingCandidate], result))
 
         if len(failures) == len(source_names):
-            error_details = "; ".join([f"{name}: {msg}" for name, msg in failures.items()])
+            error_details = "; ".join(failure.reason for failure in failures)
             raise PipelineExternalServiceError(f"All grounding sources failed: {error_details}")
 
-        return candidates
+        return GroundingQueryResult(candidates=candidates, failed_sources=failures)
 
     async def _query_single_source(
         self,

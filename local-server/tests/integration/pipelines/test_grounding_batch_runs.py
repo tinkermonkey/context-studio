@@ -26,6 +26,7 @@ from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.pipeline_run_repo import PipelineRepository
 from adapters.pipelines.run_executor import BackgroundRunExecutor
 from adapters.web.pipelines_routes import router
+from domain.pipelines.schema_node_grounding.ports import GroundingQueryResult
 from domain.pipelines.bootstrap import register_pipelines
 from domain.pipelines.entities import PipelineRunStatus
 from domain.pipelines.registry import (
@@ -45,7 +46,7 @@ class RecordingGroundingAdapter:
 
     async def query_sources(self, label, sources=None):
         self.queries.append({"label": label, "sources": sources})
-        return []
+        return GroundingQueryResult(candidates=[], failed_sources=[])
 
 
 def grounding_spec(node_id: str) -> dict:

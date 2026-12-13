@@ -1,0 +1,22 @@
+id: changeset-1797175949649-f1ea2mxnu
+name: reference-sources-say-when-they-are-down
+description: |-
+  Reference sources say when they are down (#1877). ConceptNet, DBpedia and Wikidata stop turning an upstream failure into an empty result: they raise the typed `ReferenceSource{Network,Timeout,HTTP,Parse}Error` (as schema.org already does), so the reference routes and the grounding run can tell "no results" from "source down".
+
+  **In scope (descriptions only, no new elements):**
+  - `application.applicationservice.reference-source` (port) and `concept-net-/dbpedia-/wikidata-reference-source`: a source that cannot be queried raises with a plain reason, through one shared translation of httpx errors (`raise_reference_source_errors`); an empty list means "answered, no match".
+  - `api.response.reference-search-response-schema` and `reference-relations-response-schema`: `sources_failed` is a list of `{name, reason}` (was names only).
+  - `application.applicationservice.grounding-adapter-port` and `grounding-adapter`: `query_sources` returns `GroundingQueryResult` (candidates plus failed sources with reasons); it still raises only when every source fails.
+  - `application.applicationprocess.schema-node-grounding-pipeline`: the run result carries `failed_sources`; an all-sources-down failure keeps its message (it was hidden behind "unexpected error").
+  - `ux.subview.grounding-review`: shows the failed sources and their reasons above the candidates, and a different empty message when sources failed.
+
+  **Done when:** an upstream 502/timeout/connection failure on ConceptNet, DBpedia or Wikidata is listed with a reason in `sources_failed` and in a grounding run's result and review, the other sources' results still show, and the model matches the code at PR time.
+
+  **Build note:** the code analyzer (codebase-memory-mcp) was not installed in the build session, so this plan was checked by reading the diff, not by codebase_extract/changeset_verify.
+created: 2026-12-13T15:32:29.660Z
+modified: 2026-12-13T16:19:22.846Z
+status: committed
+baseSnapshot: v2:sha256:af74d6fec84dd3b99a2623a6419e42085bf5cf37d5b10b00746604bdcbab620e
+origin:
+  kind: plan
+purpose: plan
