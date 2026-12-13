@@ -12,6 +12,7 @@ import {
   defaultNearMatchChoice,
   isNearMatch,
   lacksPassage,
+  matchText,
   matchedAlternative,
   nearMatchHeldIds,
   nearMatchHeldNote,
@@ -25,6 +26,8 @@ import {
   relationshipEndsNote,
   sectionAt,
   sourcePassagesOf,
+  titleClashOf,
+  type PossibleDuplicate,
   type SourcePassage,
 } from "../sourceModel";
 
@@ -190,6 +193,110 @@ describe("near matches", () => {
     };
     expect(matchedAlternative(applied)?.title).toBe("Kitchen refrigerator");
     expect(matchedAlternative(fridge)).toBeUndefined();
+  });
+});
+
+describe("near matches found since a create was proposed (#2135)", () => {
+  const found = (extra: Partial<PossibleDuplicate> = {}): PossibleDuplicate => ({
+    individual_id: "ind-late",
+    title: "Fridge",
+    class_ids: ["c-1"],
+    class_titles: ["Appliance"],
+    matched_by: "key",
+    similarity: null,
+    same_class: true,
+    offered: false,
+    created_at: "2026-12-08T11:50:00Z",
+    proposal_id: "prop-landed",
+    proposal_title: "First extraction",
+    ...extra,
+  });
+  const plain = createProposedOperation({
+    id: "op-plain",
+    op: "create",
+    kind: "individual",
+    target_id: null,
+    ref: "plain",
+    fields: { title: "Fridges", class_ids: ["c-1"] },
+  });
+
+  it("joins extraction's matches, after them, each with how it was found", () => {
+    const withLate = {
+      ...fridge,
+      possible_duplicates: [found(), found({ individual_id: "ind-1", offered: true })],
+    };
+    const matches = nearMatchesOf(withLate);
+    expect(matches.map((a) => a.entity_id)).toEqual(["ind-1", "ind-2", "ind-late"]);
+    expect(matches[0].found?.offered).toBe(true);
+    expect(matches[2]).toMatchObject({
+      kind: "existing",
+      title: "Fridge",
+      found: { offered: false },
+    });
+  });
+
+  it("makes a create with only a late match a near match, opening on it", () => {
+    const late = { ...plain, possible_duplicates: [found()] };
+    expect(isNearMatch(plain)).toBe(false);
+    expect(isNearMatch(late)).toBe(true);
+    expect(defaultNearMatchChoice(late)).toBe("ind-late");
+  });
+
+  it("opens on Create new when the only late match is in another class", () => {
+    const other = found({ same_class: false, class_titles: ["Room"] });
+    const late = { ...plain, possible_duplicates: [other] };
+    expect(isNearMatch(late)).toBe(true);
+    expect(nearMatchesOf(late).map((a) => a.entity_id)).toEqual(["ind-late"]);
+    expect(defaultNearMatchChoice(late)).toBe(CREATE_NEW);
+    // A same-class late match after it is chosen instead
+    const both = {
+      ...plain,
+      possible_duplicates: [other, found({ individual_id: "ind-same" })],
+    };
+    expect(defaultNearMatchChoice(both)).toBe("ind-same");
+  });
+
+  it("is held by a bulk accept like extraction's near matches", () => {
+    const late = { ...plain, possible_duplicates: [found()] };
+    expect([...nearMatchHeldIds([late, filter])]).toEqual(["op-plain"]);
+    expect(nearMatchHeldNote([late])).toBe("1 near match is left for you to decide.");
+  });
+
+  it("offers a failed create the individual it clashed with on its title, chosen first", () => {
+    const clash = found({ individual_id: "ind-clash", matched_by: "title", title: "Fridges" });
+    const failed = {
+      ...fridge,
+      status: "failed" as const,
+      possible_duplicates: [found({ matched_by: "similarity", similarity: 0.9 }), clash],
+    };
+    expect(titleClashOf(failed)?.entity_id).toBe("ind-clash");
+    expect(defaultNearMatchChoice(failed)).toBe("ind-clash");
+    expect(titleClashOf({ ...failed, status: "pending" })).toBeUndefined();
+  });
+
+  it("knows the individual a create applied as once the server keeps it as an alternative", () => {
+    const applied = {
+      ...plain,
+      status: "applied" as const,
+      matched: true,
+      result_entity_id: "ind-late",
+      alternatives: [{ kind: "existing" as const, entity_id: "ind-late", title: "Fridge" }],
+      possible_duplicates: [],
+    };
+    expect(matchedAlternative(applied)?.title).toBe("Fridge");
+  });
+
+  it("says how each matched", () => {
+    expect(matchText(found({ matched_by: "title" }))).toBe("same title, in Appliance");
+    expect(matchText(found({ matched_by: "title", same_class: false }))).toBe(
+      "same title, but in Appliance: another class",
+    );
+    expect(matchText(found())).toBe(
+      "same name once case, plurals and suffixes are ignored, in Appliance",
+    );
+    expect(matchText(found({ matched_by: "similarity", similarity: 0.912 }))).toBe(
+      "similar title (similarity 0.91), in Appliance",
+    );
   });
 });
 
