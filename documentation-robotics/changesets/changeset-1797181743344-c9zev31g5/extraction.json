@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797181743344-c9zev31g5",
+  "changesetName": "asbuilt-2139-split-part-keeps-title",
+  "gitHead": "9fb9d00e57d93b897bcf47b04a7b8620f5f0e899",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-13T17:24:39.028Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.a-split-part-keeping-the-title-stays-in-gold-as-the-element",
+      "file": "local-server/tests/unit/scripts/test_extraction_benchmark_gold_check.py",
+      "symbol": "TestSplitPartKeepsTheTitle",
+      "name": "A split part keeping the title stays in gold as the element",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "testing.testcasesketch.a-split-part-keeping-the-title-stays-in-gold-as-the-element::tests::application.applicationcomponent.llm-decision-model"
+  ],
+  "suggestedDeletes": []
+}

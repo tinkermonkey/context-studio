@@ -1,0 +1,14 @@
+id: changeset-1797181743344-c9zev31g5
+name: asbuilt-2139-split-part-keeps-title
+description: "As-built record of #2139 (write-gold keeps a split part that keeps the title), to verify the plan 2139-split-part-keeps-title."
+created: 2026-12-13T17:09:03.368Z
+modified: 2026-12-13T17:25:21.725Z
+status: recorded
+baseSnapshot: v2:sha256:1221b53baeab3d89a11c8824c3a58f0c9903b7c2b36601fa8ef5eaddfa6403cb
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797181586081-xh2neubj1
+scope:
+  since: origin/main
+  codeCommit: a2d15a82b74338d842377af3e404031f3285721d
