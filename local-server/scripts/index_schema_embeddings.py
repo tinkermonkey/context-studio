@@ -16,7 +16,7 @@ import sys
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
+from adapters.embedding.onnx_embedding import OnnxEmbedding
 from adapters.persistence.sqlite.connection import DatabaseManager
 from adapters.persistence.sqlite.schema_vector_index import SqliteSchemaVectorIndex
 from config import get_config_manager
@@ -30,7 +30,7 @@ def main() -> int:
         operations_db_url=f"sqlite:///{settings.database.operations_db_path}",
     )
     session_factory = db_manager.get_local_session_factory()
-    embedding_service = SentenceTransformerEmbedding(model_name="all-MiniLM-L12-v2")
+    embedding_service = OnnxEmbedding(model_name="all-MiniLM-L12-v2")
 
     index = SqliteSchemaVectorIndex(session_factory, embedding_service)
     count = index.reindex_all()

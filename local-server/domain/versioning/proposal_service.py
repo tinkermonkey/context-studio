@@ -3035,27 +3035,34 @@ class ProposalService:
         into one individual per part, as the reviewer names them (#1679).
 
         The proposal takes it as it takes an added element (see
-        `add_individual`). The operation must be a pending or failed individual
-        create. Each part becomes an individual create with the next seq, the
-        part's title, the operation's classes and its evidence (the source
-        quote), marked added_by_reviewer and split_from the operation, and is
-        applied at once, as an added element is. The operation is rejected
-        with reason_code split (its decision carries review_ms), its note
-        naming the parts.
+        `add_individual`). The operation must be an individual create, pending
+        or failed, or already decided (applied, applied as a near match, or
+        rejected, a split included): a decided one is reopened first, as
+        `reopen` does (what its apply did undone, its decisions superseded and
+        kept, the operations depending on it reopened, an earlier split of it
+        undone), under the same lock and in the same transaction as the split,
+        so a refusal changes nothing (#2137). Each part becomes an individual
+        create with the next seq, the part's title, the operation's classes
+        (for an accepted one, the classes it was accepted with, a correction
+        included) and its evidence (the source quote), marked
+        added_by_reviewer and split_from the operation, and is applied at
+        once, as an added element is. The operation is rejected with reason_code split (its decision
+        carries review_ms), its note naming the parts.
 
         Each pending or failed relationship create of the proposal that names
-        the operation by "$ref" is carried over: for each part `carry` gives it
-        (part indexes; every part when it isn't named), a copy naming that
-        part instead, pending, split_from the relationship. The relationship
-        itself is rejected with reason_code split and no decision: nobody
-        judged it, and its copies take the decisions. Reopening the operation
-        undoes the split (see `reopen`).
+        the operation by "$ref" (after the reopen, for a decided one) is
+        carried over: for each part `carry` gives it (part indexes; every part
+        when it isn't named), a copy naming that part instead, pending,
+        split_from the relationship. The relationship itself is rejected with
+        reason_code split and no decision: nobody judged it, and its copies
+        take the decisions. Reopening the operation undoes the split (see
+        `reopen`).
 
         Args:
             parts: The parts' titles, at least two, each distinct
             carry: Relationship operation id -> the indexes into parts it is
                 carried to
-            decided_by: Who decided
+            decided_by: Who decided (and, for a decided operation, who reopened it)
             review_ms: The milliseconds the reviewer spent on the split
 
         Returns:
@@ -3064,7 +3071,7 @@ class ProposalService:
         Raises:
             ChangeProposalNotFoundError: If the proposal does not exist
             ChangeProposalStateError: As for `add_individual`, or the operation
-                is already decided
+                is withdrawn, or reopening it is refused (see `reopen`)
             ProposalValidationError: If a part is invalid (as an added
                 individual is: duplicate_title, a derived class); nothing changes
             ValueError: If the operation is not in the proposal or is not an
@@ -3072,106 +3079,161 @@ class ProposalService:
                 repeated, carry names an operation that isn't one of its
                 relationships or a part that isn't there, or review_ms is
                 invalid; nothing changes
+            RevertConflictError, RevertRefusedError: From reopening a decided
+                operation, when something outside the proposal uses what it
+                created; nothing changes
         """
         with self._lock(proposal_id):
             proposal = self._get(proposal_id)
             self._check_takes_additions(proposal)
-            [original] = self._chosen(proposal, [operation_id], "split")
-            if original.op is not OperationType.CREATE or original.kind is not K.INDIVIDUAL:
-                raise ValueError(
-                    f"seq {original.seq} is a {original.kind.value} {original.op.value};"
-                    " only an individual create can be split"
+            original = next((o for o in proposal.operations if o.id == operation_id), None)
+            if original is None or original.status not in (
+                OperationStatus.APPLIED,
+                OperationStatus.REJECTED,
+            ):
+                made = self._split_unlocked(
+                    proposal, operation_id, parts, carry, decided_by, review_ms
                 )
-            if original.restore:
-                raise ValueError(f"seq {original.seq} restores a deleted individual as it was")
-            titles = _split_titles(parts)
-            relationships = _split_relationships(proposal, original)
-            targets = _split_carry(relationships, carry, len(titles))
-            times = _checked_review_ms(
-                [original], {original.id: review_ms} if review_ms is not None else None, "split"
-            )
+            else:
+                # Decided (#2137): what doesn't depend on the reopen is checked first.
+                _check_splits(original)
+                _split_titles(parts)
+                _checked_review_ms(
+                    [original],
+                    {original.id: review_ms} if review_ms is not None else None,
+                    "split",
+                )
+                # The parts take the classes it was accepted with, a correction
+                # included, which the reopen clears.
+                accepted = {**original.fields, **(original.applied_fields or {})}
+                class_ids = list(accepted["class_ids"])
+                made = []
 
-            seq = max((o.seq for o in proposal.operations), default=0)
-            if seq + len(titles) + sum(len(t) for t in targets.values()) > MAX_SEQ:
-                raise ChangeProposalStateError(f"Change proposal {proposal_id} is full")
-            used = {o.ref for o in proposal.operations if o.ref}
-            known = {o.ref: o.kind for o in proposal.operations if o.ref}
-            made: list[ProposedOperation] = []
-            for title in titles:
+                def split_reopened() -> None:
+                    made.extend(
+                        self._split_unlocked(
+                            self._get(proposal_id),
+                            operation_id,
+                            parts,
+                            carry,
+                            decided_by,
+                            review_ms,
+                            class_ids,
+                        )
+                    )
+
+                self._reopen_unlocked(proposal, [operation_id], decided_by, then=split_reopened)
+            return self._apply_unlocked(proposal_id, made, (), None, None, decided_by, None, None)
+
+    def _split_unlocked(
+        self,
+        proposal: ChangeProposal,
+        operation_id: str,
+        parts: Sequence[str],
+        carry: Mapping[str, Sequence[int]] | None,
+        decided_by: str,
+        review_ms: int | None,
+        class_ids: Sequence[str] | None = None,
+    ) -> list[str]:
+        """
+        `split` of an undecided operation, under the lock, up to applying the
+        parts: records the parts, the carried relationships and the original's
+        rejection. The parts take `class_ids`, or the operation's proposed
+        classes when it isn't given. Returns the parts' operation ids, to apply.
+        """
+        [original] = self._chosen(proposal, [operation_id], "split")
+        _check_splits(original)
+        titles = _split_titles(parts)
+        relationships = _split_relationships(proposal, original)
+        targets = _split_carry(relationships, carry, len(titles))
+        times = _checked_review_ms(
+            [original],
+            {original.id: review_ms} if review_ms is not None else None,
+            "split",
+        )
+
+        seq = max((o.seq for o in proposal.operations), default=0)
+        if seq + len(titles) + sum(len(t) for t in targets.values()) > MAX_SEQ:
+            raise ChangeProposalStateError(f"Change proposal {proposal.id} is full")
+        used = {o.ref for o in proposal.operations if o.ref}
+        known = {o.ref: o.kind for o in proposal.operations if o.ref}
+        made: list[ProposedOperation] = []
+        for title in titles:
+            seq += 1
+            ref = _free_ref(f"{original.ref or 'split'}_part", used)
+            try:
+                draft = OperationDraft(
+                    seq=seq,
+                    op=OperationType.CREATE,
+                    kind=K.INDIVIDUAL,
+                    ref=ref,
+                    fields={
+                        "title": title,
+                        "class_ids": list(
+                            original.fields["class_ids"] if class_ids is None else class_ids
+                        ),
+                    },
+                    evidence=[dict(e) for e in original.evidence],
+                )
+                part = self._validated(draft, known)
+                self._check_dataset(part, proposal.dataset_id)
+                self._check_added_classes(part, proposal.taxonomy_id)
+                self._check_added_title(part, proposal.dataset_id)
+            except _Invalid as exc:
+                raise ProposalValidationError([OperationError(seq, exc.code, exc.message)]) from exc
+            part.added_by_reviewer = True
+            part.split_from = original.id
+            known[ref] = K.INDIVIDUAL
+            made.append(part)
+        parts_made = list(made)
+        named = f"{_REF_PREFIX}{original.ref}"
+        for relationship in relationships:
+            for index in targets[relationship.id]:
                 seq += 1
-                ref = _free_ref(f"{original.ref or 'split'}_part", used)
-                try:
-                    draft = OperationDraft(
+                fields = {
+                    name: (
+                        f"{_REF_PREFIX}{parts_made[index].ref}"
+                        if name in _ENDS and value == named
+                        else value
+                    )
+                    for name, value in relationship.fields.items()
+                }
+                made.append(
+                    ProposedOperation(
                         seq=seq,
-                        op=OperationType.CREATE,
-                        kind=K.INDIVIDUAL,
-                        ref=ref,
-                        fields={"title": title, "class_ids": list(original.fields["class_ids"])},
-                        evidence=[dict(e) for e in original.evidence],
+                        op=relationship.op,
+                        kind=relationship.kind,
+                        fields=fields,
+                        base=dict(relationship.base),
+                        rationale=relationship.rationale,
+                        notes=relationship.notes,
+                        evidence=[dict(e) for e in relationship.evidence],
+                        probability=relationship.probability,
+                        scope=relationship.scope,
+                        split_from=relationship.id,
                     )
-                    part = self._validated(draft, known)
-                    self._check_dataset(part, proposal.dataset_id)
-                    self._check_added_classes(part, proposal.taxonomy_id)
-                    self._check_added_title(part, proposal.dataset_id)
-                except _Invalid as exc:
-                    raise ProposalValidationError(
-                        [OperationError(seq, exc.code, exc.message)]
-                    ) from exc
-                part.added_by_reviewer = True
-                part.split_from = original.id
-                known[ref] = K.INDIVIDUAL
-                made.append(part)
-            parts_made = list(made)
-            named = f"{_REF_PREFIX}{original.ref}"
-            for relationship in relationships:
-                for index in targets[relationship.id]:
-                    seq += 1
-                    fields = {
-                        name: (
-                            f"{_REF_PREFIX}{parts_made[index].ref}"
-                            if name in _ENDS and value == named
-                            else value
-                        )
-                        for name, value in relationship.fields.items()
-                    }
-                    made.append(
-                        ProposedOperation(
-                            seq=seq,
-                            op=relationship.op,
-                            kind=relationship.kind,
-                            fields=fields,
-                            base=dict(relationship.base),
-                            rationale=relationship.rationale,
-                            notes=relationship.notes,
-                            evidence=[dict(e) for e in relationship.evidence],
-                            probability=relationship.probability,
-                            scope=relationship.scope,
-                            split_from=relationship.id,
-                        )
-                    )
+                )
 
-            original.status = OperationStatus.REJECTED
-            original.reason = "split into " + "; ".join(titles)
-            original.reason_code = RejectionReason.SPLIT
-            for relationship in relationships:
-                relationship.status = OperationStatus.REJECTED
-                relationship.reason = f"carried over to the parts of seq {original.seq}"
-                relationship.reason_code = RejectionReason.SPLIT
-            decision = decision_of(
-                proposal,
-                original,
-                decided_by,
-                datetime.now(timezone.utc),
-                review_ms=times.get(original.id),
-            )
-            with self._atomic():
-                self._proposals.add_operations(proposal.id, made)
-                self._proposals.save_operations(proposal.id, [original], [decision])
-                if relationships:
-                    self._proposals.save_operations(proposal.id, relationships)
-            return self._apply_unlocked(
-                proposal.id, [p.id for p in parts_made], (), None, None, decided_by, None, None
-            )
+        original.status = OperationStatus.REJECTED
+        original.reason = "split into " + "; ".join(titles)
+        original.reason_code = RejectionReason.SPLIT
+        for relationship in relationships:
+            relationship.status = OperationStatus.REJECTED
+            relationship.reason = f"carried over to the parts of seq {original.seq}"
+            relationship.reason_code = RejectionReason.SPLIT
+        decision = decision_of(
+            proposal,
+            original,
+            decided_by,
+            datetime.now(timezone.utc),
+            review_ms=times.get(original.id),
+        )
+        with self._atomic():
+            self._proposals.add_operations(proposal.id, made)
+            self._proposals.save_operations(proposal.id, [original], [decision])
+            if relationships:
+                self._proposals.save_operations(proposal.id, relationships)
+        return [p.id for p in parts_made]
 
     def _checked_annotations(
         self,
@@ -4942,101 +5004,117 @@ class ProposalService:
                 nothing is changed
         """
         with self._lock(proposal_id):
-            proposal = self._get(proposal_id)
-            _refuse_closed(proposal)
-            if proposal.landed is not None:
-                raise ChangeProposalStateError(
-                    f"Change proposal {proposal_id} has landed; its decisions can't change"
-                )
-            by_id = {o.id: o for o in proposal.operations}
-            ids = list(dict.fromkeys(operation_ids))
-            unknown = [i for i in ids if i not in by_id]
-            if unknown:
-                raise ValueError(f"Change proposal {proposal.id} has no operations {unknown}")
-            chosen = [by_id[i] for i in ids]
-            for operation in chosen:
-                if operation.op is not OperationType.CREATE or operation.kind not in (
-                    K.INDIVIDUAL,
-                    K.RELATIONSHIP,
-                ):
-                    raise ValueError(
-                        f"seq {operation.seq} is a {operation.kind.value} {operation.op.value};"
-                        " only an individual or relationship create can be reopened"
-                    )
-            undecided = [
-                o.seq
-                for o in chosen
-                if o.status not in (OperationStatus.APPLIED, OperationStatus.REJECTED)
-            ]
-            if undecided:
-                raise ChangeProposalStateError(
-                    f"Can't reopen operations of change proposal {proposal.id} that are not"
-                    f" decided (seq {undecided})"
-                )
-            carried = [
-                o.seq
-                for o in chosen
-                if o.kind is K.RELATIONSHIP and o.reason_code is RejectionReason.SPLIT
-            ]
-            if carried:
-                raise ChangeProposalStateError(
-                    f"seq {carried} were carried over to the parts of a split element; reopen"
-                    " the element to undo the split"
-                )
-            split = [o for o in chosen if o.reason_code is RejectionReason.SPLIT]
-            # The relationships a split carried over reopen with it.
-            chosen += [r for o in split for r in _carried_by_split(proposal, o)]
-            # What a split made goes, and what it applied is undone (#1679).
-            made = {o.id for o in split}
-            made |= {r.id for o in split for r in _carried_by_split(proposal, o)}
-            unsplit = [o for o in proposal.operations if o.split_from in made]
-            _check_unsplit(proposal, unsplit)
-            gone = _with_dependents(proposal, unsplit) if unsplit else []
-            reopened = _with_dependents(proposal, chosen)
-            gone_ids = {o.id for o in gone}
-            reopened = [o for o in reopened if o.id not in gone_ids]
-            undo = sorted(
-                {
-                    o.result_entity_id
-                    for o in reopened + gone
-                    if o.status is OperationStatus.APPLIED and o.result_entity_id and not o.matched
-                }
-            )
-
-            def close(_result: RevertResult | None) -> None:
-                # Inside the revert's transaction: the operations reopen with the undo.
-                for operation in reopened + gone:
-                    operation.status = OperationStatus.PENDING
-                    operation.reason = None
-                    operation.reason_code = None
-                    operation.applied_fields = None
-                    operation.result_entity_id = None
-                    operation.resolution = None
-                    operation.type_change = None
-                for operation in gone:
-                    operation.status = OperationStatus.WITHDRAWN
-                    operation.reason = UNSPLIT_REASON
-                changed = sorted(reopened + gone, key=lambda o: o.seq)
-                self._proposals.save_operations(proposal.id, changed)
-                self._proposals.supersede_operation_decisions(
-                    proposal.id,
-                    [o.id for o in changed],
-                    datetime.now(timezone.utc),
-                    reopened_by,
-                )
-                if self._sources is not None:
-                    self._sources.delete_for_operations(proposal.id, [o.seq for o in changed])
-                if proposal.status is ProposalStatus.DONE:
-                    self._proposals.set_status(proposal.id, ProposalStatus.OPEN)
-                    # A reversal decided again no longer stands (#2078)
-                    self._unmark_reversed_by(proposal.id)
-
-            if undo:
-                self._revert.revert_with_summary(proposal.id, on_reverted=close, entity_ids=undo)
-            else:
-                with self._atomic():
-                    close(None)
+            self._reopen_unlocked(self._get(proposal_id), operation_ids, reopened_by)
             return self._get(proposal_id)
+
+    def _reopen_unlocked(
+        self,
+        proposal: ChangeProposal,
+        operation_ids: Iterable[str],
+        reopened_by: str,
+        then: Callable[[], None] | None = None,
+    ) -> None:
+        """
+        `reopen`, under the proposal's lock already held. `then` runs inside
+        the same transaction once the operations are reopened (a split of a
+        decided element, #2137): if it raises, the reopen is rolled back too.
+        """
+        proposal_id = proposal.id
+        _refuse_closed(proposal)
+        if proposal.landed is not None:
+            raise ChangeProposalStateError(
+                f"Change proposal {proposal_id} has landed; its decisions can't change"
+            )
+        by_id = {o.id: o for o in proposal.operations}
+        ids = list(dict.fromkeys(operation_ids))
+        unknown = [i for i in ids if i not in by_id]
+        if unknown:
+            raise ValueError(f"Change proposal {proposal.id} has no operations {unknown}")
+        chosen = [by_id[i] for i in ids]
+        for operation in chosen:
+            if operation.op is not OperationType.CREATE or operation.kind not in (
+                K.INDIVIDUAL,
+                K.RELATIONSHIP,
+            ):
+                raise ValueError(
+                    f"seq {operation.seq} is a {operation.kind.value} {operation.op.value};"
+                    " only an individual or relationship create can be reopened"
+                )
+        undecided = [
+            o.seq
+            for o in chosen
+            if o.status not in (OperationStatus.APPLIED, OperationStatus.REJECTED)
+        ]
+        if undecided:
+            raise ChangeProposalStateError(
+                f"Can't reopen operations of change proposal {proposal.id} that are not"
+                f" decided (seq {undecided})"
+            )
+        carried = [
+            o.seq
+            for o in chosen
+            if o.kind is K.RELATIONSHIP and o.reason_code is RejectionReason.SPLIT
+        ]
+        if carried:
+            raise ChangeProposalStateError(
+                f"seq {carried} were carried over to the parts of a split element; reopen"
+                " the element to undo the split"
+            )
+        split = [o for o in chosen if o.reason_code is RejectionReason.SPLIT]
+        # The relationships a split carried over reopen with it.
+        chosen += [r for o in split for r in _carried_by_split(proposal, o)]
+        # What a split made goes, and what it applied is undone (#1679).
+        made = {o.id for o in split}
+        made |= {r.id for o in split for r in _carried_by_split(proposal, o)}
+        unsplit = [o for o in proposal.operations if o.split_from in made]
+        _check_unsplit(proposal, unsplit)
+        gone = _with_dependents(proposal, unsplit) if unsplit else []
+        reopened = _with_dependents(proposal, chosen)
+        gone_ids = {o.id for o in gone}
+        reopened = [o for o in reopened if o.id not in gone_ids]
+        undo = sorted(
+            {
+                o.result_entity_id
+                for o in reopened + gone
+                if o.status is OperationStatus.APPLIED and o.result_entity_id and not o.matched
+            }
+        )
+
+        def close(_result: RevertResult | None) -> None:
+            # Inside the revert's transaction: the operations reopen with the undo.
+            for operation in reopened + gone:
+                operation.status = OperationStatus.PENDING
+                operation.reason = None
+                operation.reason_code = None
+                operation.applied_fields = None
+                operation.result_entity_id = None
+                operation.resolution = None
+                operation.type_change = None
+            for operation in gone:
+                operation.status = OperationStatus.WITHDRAWN
+                operation.reason = UNSPLIT_REASON
+            changed = sorted(reopened + gone, key=lambda o: o.seq)
+            self._proposals.save_operations(proposal.id, changed)
+            self._proposals.supersede_operation_decisions(
+                proposal.id,
+                [o.id for o in changed],
+                datetime.now(timezone.utc),
+                reopened_by,
+            )
+            if self._sources is not None:
+                self._sources.delete_for_operations(proposal.id, [o.seq for o in changed])
+            if proposal.status is ProposalStatus.DONE:
+                self._proposals.set_status(proposal.id, ProposalStatus.OPEN)
+                # A reversal decided again no longer stands (#2078)
+                self._unmark_reversed_by(proposal.id)
+            if then is not None:
+                then()
+
+        if undo:
+            self._revert.revert_with_summary(proposal.id, on_reverted=close, entity_ids=undo)
+        else:
+            with self._atomic():
+                close(None)
 
     def propose_reversal(self, proposal_id: str) -> ChangeProposal:
         """
@@ -7168,6 +7246,22 @@ def _split_titles(parts: Sequence[str]) -> list[str]:
     return titles
 
 
+def _check_splits(original: ProposedOperation) -> None:
+    """
+    Only an individual create that doesn't restore a deleted one can be split.
+
+    Raises:
+        ValueError: If not
+    """
+    if original.op is not OperationType.CREATE or original.kind is not K.INDIVIDUAL:
+        raise ValueError(
+            f"seq {original.seq} is a {original.kind.value} {original.op.value};"
+            " only an individual create can be split"
+        )
+    if original.restore:
+        raise ValueError(f"seq {original.seq} restores a deleted individual as it was")
+
+
 def _split_relationships(
     proposal: ChangeProposal, original: ProposedOperation
 ) -> list[ProposedOperation]:
@@ -7215,16 +7309,31 @@ def _split_carry(
 def _carried_by_split(
     proposal: ChangeProposal, original: ProposedOperation
 ) -> list[ProposedOperation]:
-    """The relationship creates a split of `original` rejected, carrying them to its parts."""
+    """
+    The relationship creates a split of `original` rejected, carrying them to
+    its parts: each has a copy naming one of those parts. A relationship that
+    names `original` but that the split of its other end carried is not one.
+    """
     if not original.ref:
         return []
     named = f"{_REF_PREFIX}{original.ref}"
+    parts = {
+        f"{_REF_PREFIX}{o.ref}"
+        for o in proposal.operations
+        if o.split_from == original.id and o.ref
+    }
+    carried = {
+        o.split_from
+        for o in proposal.operations
+        if o.split_from and any(o.fields.get(end) in parts for end in _ENDS)
+    }
     return [
         o
         for o in proposal.operations
         if o.kind is K.RELATIONSHIP
         and o.op is OperationType.CREATE
         and o.reason_code is RejectionReason.SPLIT
+        and o.id in carried
         and any(o.fields.get(end) == named for end in _ENDS)
     ]
 

@@ -414,11 +414,15 @@ class TestEmbeddingConfig:
     """The embedding.provider setting."""
 
     def test_defaults_to_the_real_model(self) -> None:
-        assert Settings().embedding.provider == EmbeddingProvider.SENTENCE_TRANSFORMER
+        assert Settings().embedding.provider == EmbeddingProvider.ONNX
 
     def test_accepts_fake(self) -> None:
         settings = Settings.model_validate({"embedding": {"provider": "fake"}})
         assert settings.embedding.provider == EmbeddingProvider.FAKE
+
+    def test_reads_the_name_a_saved_config_used_before_onnx(self) -> None:
+        settings = Settings.model_validate({"embedding": {"provider": "sentence_transformer"}})
+        assert settings.embedding.provider == EmbeddingProvider.ONNX
 
     def test_rejects_unknown_provider(self) -> None:
         with pytest.raises(ValidationError):

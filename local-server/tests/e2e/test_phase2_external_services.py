@@ -3,7 +3,7 @@ E2E tests for Phase 2: External Services integration.
 
 Tests cover integration with real external services for:
 - LLM provider (Anthropic)
-- Embedding services (SentenceTransformer)
+- Embedding services (ONNX embedding)
 - Reference sources (ConceptNet, DBpedia, Wikidata, schema.org)
 - NLP processors (spaCy)
 
@@ -16,7 +16,7 @@ import os
 
 import pytest
 
-from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
+from adapters.embedding.onnx_embedding import OnnxEmbedding
 from adapters.nlp.spacy_processor import SpacyNLPProcessor
 from adapters.reference.conceptnet import ConceptNetSource
 from adapters.reference.dbpedia import DBpediaSource
@@ -38,9 +38,9 @@ except ImportError:
 class TestEmbeddingService:
     """Tests for embedding service integration."""
 
-    def test_sentence_transformer_embed_single_text(self):
+    def test_onnx_embedding_embed_single_text(self):
         """Embed a single text string."""
-        embedding_service = SentenceTransformerEmbedding()
+        embedding_service = OnnxEmbedding()
 
         embedding = embedding_service.embed("Hello world")
 
@@ -49,9 +49,9 @@ class TestEmbeddingService:
         assert len(embedding) > 0
         assert all(isinstance(x, float) for x in embedding)
 
-    def test_sentence_transformer_embed_batch(self):
+    def test_onnx_embedding_embed_batch(self):
         """Embed multiple texts at once."""
-        embedding_service = SentenceTransformerEmbedding()
+        embedding_service = OnnxEmbedding()
 
         texts = ["Hello", "World", "Testing embeddings"]
         embeddings = embedding_service.embed_batch(texts)
@@ -60,9 +60,9 @@ class TestEmbeddingService:
         assert all(isinstance(e, list) for e in embeddings)
         assert all(len(e) > 0 for e in embeddings)
 
-    def test_sentence_transformer_similarity(self):
+    def test_onnx_embedding_similarity(self):
         """Compute similarity between two embeddings."""
-        embedding_service = SentenceTransformerEmbedding()
+        embedding_service = OnnxEmbedding()
 
         text1 = "The cat sat on the mat"
         text2 = "The cat was on the mat"

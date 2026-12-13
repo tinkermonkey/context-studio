@@ -1,0 +1,20 @@
+id: changeset-1797180322211-yrt6e9zwl
+name: embeddings-run-without-pytorch
+description: |-
+  Replace sentence-transformers (and with it PyTorch) with raw `onnxruntime` + `tokenizers` for the same model, `all-MiniLM-L12-v2` (#1880, milestone 0.2.0).
+
+  **In scope:**
+  - `application.applicationcomponent.sentence-transformer-embedding-adapter` becomes an ONNX embedding adapter (`adapters/embedding/onnx_embedding.py`, class `OnnxEmbedding`): tokenizes with `tokenizers`, runs the HF repo's `onnx/model.onnx` with `onnxruntime`, mean-pools with the attention mask and L2-normalises, as the model's `modules.json` and `1_Pooling/config.json` say.
+  - `technology.systemsoftware.sentence-transformers` is removed; `onnxruntime` and `tokenizers` are added as system software.
+  - `technology.artifact.embedding-model-files` (`payload/model`) holds the ONNX export, tokenizer and pooling files instead of safetensors.
+  - `apm.span.embedding-encode-span` follows the adapter's rename.
+  - `embedding.provider` value `sentence_transformer` becomes `onnx`.
+
+  **Done when:** a test compares the adapter's vectors with reference vectors captured from sentence-transformers (cosine >= 0.999); requirements, constraints, CI, `dev.sh` and `build_payload.sh` carry no sentence-transformers or torch; the new .app and DMG sizes are in the PR.
+created: 2026-12-13T16:45:22.301Z
+modified: 2026-12-13T17:35:43.932Z
+status: committed
+baseSnapshot: v2:sha256:1221b53baeab3d89a11c8824c3a58f0c9903b7c2b36601fa8ef5eaddfa6403cb
+origin:
+  kind: plan
+purpose: plan

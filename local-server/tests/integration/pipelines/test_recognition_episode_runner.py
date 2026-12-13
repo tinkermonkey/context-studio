@@ -235,13 +235,13 @@ def real_embedding_service():
     """
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
     os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
-    from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
+    from adapters.embedding.onnx_embedding import OnnxEmbedding
 
     try:
-        emb = SentenceTransformerEmbedding()
+        emb = OnnxEmbedding()
         emb.embed("warmup")
     except OSError as exc:
-        pytest.skip(f"SentenceTransformer unavailable offline: {exc}")
+        pytest.skip(f"Embedding model unavailable offline: {exc}")
     return emb
 
 

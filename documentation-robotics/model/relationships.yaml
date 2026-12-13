@@ -3801,6 +3801,12 @@
   layer: api
   targetLayer: application
   category: structural
+- source: api.operation.split-individual
+  target: motivation.requirement.a-decided-element-can-still-be-split
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
+  category: structural
 - source: api.operation.start-from-scratch-review
   target: api.requestbody.source-from-scratch-request
   predicate: composes
@@ -4955,7 +4961,7 @@
   targetLayer: ux
   category: structural
 - source: apm.span.embedding-encode-span
-  target: application.applicationcomponent.sentence-transformer-embedding-adapter
+  target: application.applicationcomponent.onnx-embedding-adapter
   predicate: monitors
   layer: apm
   targetLayer: application
@@ -5931,6 +5937,30 @@
   properties:
     source_provenance: inferred
     confidence: high
+- source: application.applicationcomponent.onnx-embedding-adapter
+  target: application.applicationfunction.embedding-generation
+  predicate: assigned-to
+  layer: application
+  category: structural
+  properties:
+    source_provenance: inferred
+    confidence: high
+    basis: shared source file
+- source: application.applicationcomponent.onnx-embedding-adapter
+  target: application.applicationservice.embedding-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.onnx-embedding-adapter
+  target: application.applicationservice.extraction-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationcomponent.onnx-embedding-adapter
+  target: application.applicationservice.health-checkable-embedding
+  predicate: realizes
+  layer: application
+  category: structural
 - source: application.applicationcomponent.ontology-chat-tools
   target: application.applicationservice.chat-service
   predicate: realizes
@@ -6203,30 +6233,6 @@
     basis: architectural role
 - source: application.applicationcomponent.schema-org-reference-source
   target: application.applicationservice.reference-source
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.sentence-transformer-embedding-adapter
-  target: application.applicationfunction.embedding-generation
-  predicate: assigned-to
-  layer: application
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
-    basis: shared source file
-- source: application.applicationcomponent.sentence-transformer-embedding-adapter
-  target: application.applicationservice.embedding-service
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.sentence-transformer-embedding-adapter
-  target: application.applicationservice.extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.sentence-transformer-embedding-adapter
-  target: application.applicationservice.health-checkable-embedding
   predicate: realizes
   layer: application
   category: structural
@@ -9718,6 +9724,12 @@
   targetLayer: motivation
   category: structural
 - source: application.applicationservice.proposal-service
+  target: motivation.requirement.a-decided-element-can-still-be-split
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.proposal-service
   target: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
   predicate: satisfies
   layer: application
@@ -12581,6 +12593,11 @@
   predicate: realizes
   layer: motivation
   category: structural
+- source: motivation.requirement.a-decided-element-can-still-be-split
+  target: motivation.goal.every-decision-becomes-data
+  predicate: realizes
+  layer: motivation
+  category: structural
 - source: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
   target: motivation.goal.every-decision-becomes-data
   predicate: realizes
@@ -14503,6 +14520,12 @@
   layer: product
   category: structural
 - source: product.milestone.extraction-you-can-trust-on-real-documents
+  target: motivation.requirement.a-decided-element-can-still-be-split
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.milestone.extraction-you-can-trust-on-real-documents
   target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
   predicate: satisfies
   layer: product
@@ -14716,6 +14739,12 @@
 - source: product.softwarecapability.pipeline-configuration-and-selection
   target: motivation.goal.trustworthy-extraction-into-datasets
   predicate: supports
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.softwarecapability.proposal-review-and-apply
+  target: motivation.requirement.a-decided-element-can-still-be-split
+  predicate: satisfies
   layer: product
   targetLayer: motivation
   category: structural
@@ -15758,7 +15787,17 @@
   layer: technology
   category: structural
 - source: technology.artifact.runtime-site-packages
-  target: technology.systemsoftware.sentence-transformers
+  target: technology.systemsoftware.huggingface-hub
+  predicate: realizes
+  layer: technology
+  category: structural
+- source: technology.artifact.runtime-site-packages
+  target: technology.systemsoftware.onnxruntime
+  predicate: realizes
+  layer: technology
+  category: structural
+- source: technology.artifact.runtime-site-packages
+  target: technology.systemsoftware.scipy
   predicate: realizes
   layer: technology
   category: structural
@@ -15769,6 +15808,11 @@
   category: structural
 - source: technology.artifact.runtime-site-packages
   target: technology.systemsoftware.sqlalchemy
+  predicate: realizes
+  layer: technology
+  category: structural
+- source: technology.artifact.runtime-site-packages
+  target: technology.systemsoftware.tokenizers
   predicate: realizes
   layer: technology
   category: structural
@@ -15960,6 +16004,22 @@
   layer: technology
   targetLayer: application
   category: structural
+- source: technology.systemsoftware.huggingface-hub
+  target: technology.artifact.embedding-model-files
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.systemsoftware.huggingface-hub
+  target: technology.systemsoftware.python
+  predicate: depends-on
+  layer: technology
+  category: structural
+- source: technology.systemsoftware.huggingface-hub
+  target: application.applicationcomponent.onnx-embedding-adapter
+  predicate: serves
+  layer: technology
+  targetLayer: application
+  category: structural
 - source: technology.systemsoftware.mcp-python-sdk
   target: application.applicationcomponent.mcp-server
   predicate: serves
@@ -15976,7 +16036,28 @@
     confidence: high
     basis: import dependency
 - source: technology.systemsoftware.network-x
+  target: technology.systemsoftware.scipy
+  predicate: depends-on
+  layer: technology
+  category: structural
+- source: technology.systemsoftware.network-x
   target: application.applicationcomponent.network-x-graph-engine-adapter
+  predicate: serves
+  layer: technology
+  targetLayer: application
+  category: structural
+- source: technology.systemsoftware.onnxruntime
+  target: technology.artifact.embedding-model-files
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.systemsoftware.onnxruntime
+  target: technology.systemsoftware.python
+  predicate: depends-on
+  layer: technology
+  category: structural
+- source: technology.systemsoftware.onnxruntime
+  target: application.applicationcomponent.onnx-embedding-adapter
   predicate: serves
   layer: technology
   targetLayer: application
@@ -16063,30 +16144,17 @@
   layer: technology
   targetLayer: application
   category: structural
-- source: technology.systemsoftware.sentence-transformers
-  target: technology.artifact.embedding-model-files
-  predicate: accesses
-  layer: technology
-  category: structural
-- source: technology.systemsoftware.sentence-transformers
+- source: technology.systemsoftware.scipy
   target: technology.systemsoftware.python
   predicate: depends-on
   layer: technology
   category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
-    basis: import dependency
-- source: technology.systemsoftware.sentence-transformers
-  target: application.applicationcomponent.sentence-transformer-embedding-adapter
+- source: technology.systemsoftware.scipy
+  target: application.applicationcomponent.network-x-graph-engine-adapter
   predicate: serves
   layer: technology
   targetLayer: application
   category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
-    basis: naming convention
 - source: technology.systemsoftware.spa-cy
   target: technology.systemsoftware.python
   predicate: depends-on
@@ -16097,7 +16165,7 @@
     confidence: high
     basis: import dependency
 - source: technology.systemsoftware.spa-cy
-  target: application.applicationcomponent.sentence-transformer-embedding-adapter
+  target: application.applicationcomponent.onnx-embedding-adapter
   predicate: serves
   layer: technology
   targetLayer: application
@@ -16196,6 +16264,22 @@
   category: structural
 - source: technology.systemsoftware.tauri
   target: application.applicationcomponent.desktop-shell
+  predicate: serves
+  layer: technology
+  targetLayer: application
+  category: structural
+- source: technology.systemsoftware.tokenizers
+  target: technology.artifact.embedding-model-files
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.systemsoftware.tokenizers
+  target: technology.systemsoftware.python
+  predicate: depends-on
+  layer: technology
+  category: structural
+- source: technology.systemsoftware.tokenizers
+  target: application.applicationcomponent.onnx-embedding-adapter
   predicate: serves
   layer: technology
   targetLayer: application
@@ -16376,6 +16460,24 @@
   predicate: references
   layer: testing
   category: structural
+- source: testing.testcasesketch.a-decided-element-is-reopened-then-split
+  target: motivation.requirement.a-decided-element-can-still-be-split
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.a-decided-element-is-reopened-then-split
+  target: api.operation.split-individual
+  predicate: tests
+  layer: testing
+  targetLayer: api
+  category: structural
+- source: testing.testcasesketch.a-decided-element-is-reopened-then-split
+  target: application.applicationservice.proposal-service
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims
   target: api.operation.agree-with-claim
   predicate: tests
@@ -16477,6 +16579,24 @@
   predicate: tests
   layer: testing
   targetLayer: api
+  category: structural
+- source: testing.testcasesketch.a-split-after-a-decision-writes-the-same-gold
+  target: motivation.requirement.a-decided-element-can-still-be-split
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.a-split-after-a-decision-writes-the-same-gold
+  target: application.applicationprocess.benchmark-gold-write-back
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.a-split-part-keeping-the-title-stays-in-gold-as-the-element
+  target: application.applicationprocess.benchmark-gold-write-back
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
   target: api.operation.get-proposal-document

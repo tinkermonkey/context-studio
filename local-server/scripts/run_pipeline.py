@@ -65,7 +65,7 @@ from typing import Any, cast
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from adapters.decision.registry import build_decision_models
-from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
+from adapters.embedding.onnx_embedding import OnnxEmbedding
 from adapters.events.change_recorder import ChangeEventRecorder
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.factories.orchestrator_factory import (
@@ -251,7 +251,7 @@ def main() -> int:
             local_session_factory=db_manager.get_local_session_factory(),
             settings=settings,
             llm_provider=llm_provider,
-            embedding_service=SentenceTransformerEmbedding(model_name="all-MiniLM-L12-v2"),
+            embedding_service=OnnxEmbedding(model_name="all-MiniLM-L12-v2"),
             nlp_processor=SpacyNLPProcessor(),
             reference_proxy=reference_proxy,
         )

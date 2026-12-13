@@ -8,7 +8,7 @@
 #   python/    relocatable CPython, pinned below (python-build-standalone)
 #   server/    local-server's code and migrations, plus desktop_entry.py
 #   ui/        the same-origin UI build (npm run build:desktop)
-#   model/     the sentence-transformer model, as a folder (no download at run time)
+#   model/     the embedding model's ONNX export and tokenizer files, as a folder (no download at run time)
 #
 # The shell starts the server with
 #   payload/python/bin/python3 -I -B payload/server/desktop_entry.py \
@@ -68,7 +68,10 @@ mkdir -p "$PAYLOAD/server"
 # 4. The UI, built for the same origin as the API.
 (cd "$REPO/ux" && npm run build:desktop --silent -- --outDir "$PAYLOAD/ui" --emptyOutDir > /dev/null)
 
-# 5. The embedding model, as a plain folder SentenceTransformer loads from disk.
+# 5. The embedding model, as the plain folder the server loads from disk: the ONNX export
+#    (onnx/model.onnx) and the tokenizer and pooling files. The patterns are the files of
+#    MODEL_FILES in local-server/adapters/embedding/onnx_embedding.py (a unit test keeps them
+#    in step); no safetensors, PyTorch or other ONNX/OpenVINO exports.
 "$PY" - "$EMBEDDING_MODEL" "$PAYLOAD/model" <<'PYEOF'
 import sys
 from huggingface_hub import snapshot_download
@@ -76,8 +79,13 @@ from huggingface_hub import snapshot_download
 snapshot_download(
     sys.argv[1],
     local_dir=sys.argv[2],
-    # one weights format and no ONNX/OpenVINO exports: the server loads the safetensors
-    allow_patterns=["*.json", "*.txt", "*.safetensors", "1_Pooling/*"],
+    allow_patterns=[
+        "onnx/model.onnx",
+        "tokenizer.json",
+        "modules.json",
+        "sentence_bert_config.json",
+        "1_Pooling/config.json",
+    ],
 )
 PYEOF
 rm -rf "$PAYLOAD/model/.cache"

@@ -395,7 +395,7 @@ local-server/
 │   │
 │   ├── embedding/                  # Driven: Embedding generation
 │   │   ├── __init__.py
-│   │   └── sentence_transformer.py # Implements EmbeddingService
+│   │   └── onnx_embedding.py       # Implements EmbeddingService
 │   │
 │   ├── llm/                        # Driven: LLM providers
 │   │   ├── __init__.py
@@ -598,7 +598,7 @@ The `app.py` lifespan function becomes the **composition root** where adapters a
 # Conceptual wiring in app.py
 
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
-from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
+from adapters.embedding.onnx_embedding import OnnxEmbedding
 from adapters.llm.provider_router import LLMProviderRouter
 from domain.ontology.services import OntologyService
 from domain.graph.services import GraphAnalysisService
@@ -607,7 +607,7 @@ async def lifespan(app: FastAPI):
     # Create driven adapters
     db_engine = create_engine(config.database_url)
     ontology_repo = SQLiteOntologyRepository(db_engine)
-    embedding_svc = SentenceTransformerEmbedding()
+    embedding_svc = OnnxEmbedding()
     event_publisher = InProcessEventPublisher()
     llm_provider = LLMProviderRouter(config.llm)
 
@@ -720,7 +720,7 @@ The adapter pattern directly enables future enterprise deployments:
 | Persistence | `SQLiteOntologyRepository` | `PostgresOntologyRepository` |
 | Sync | `S3SyncAdapter` | `KafkaEventSync` |
 | Auth | None (local) | `OIDCAuthAdapter` |
-| Embedding | `SentenceTransformerEmbedding` | `OpenAIEmbeddingAdapter` |
+| Embedding | `OnnxEmbedding` | `OpenAIEmbeddingAdapter` |
 | Config | `JSONFileConfigStore` | `VaultConfigStore` |
 
 Swapping implementations requires only writing a new adapter that satisfies the port interface and changing the wiring in `app.py`. Zero domain code changes.

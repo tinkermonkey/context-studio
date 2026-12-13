@@ -8,7 +8,7 @@
 //! payload/python/bin/python3        the bundled interpreter, with the server's packages
 //! payload/server/desktop_entry.py   the server (the contents of local-server/)
 //! payload/ui/                       the built UI (ux/dist)
-//! payload/model/                    the sentence-transformer model (optional)
+//! payload/model/                    the embedding model: its ONNX export and tokenizer (optional)
 //! ```
 //!
 //! A debug build that finds no `python/bin/python3` there runs against the repository

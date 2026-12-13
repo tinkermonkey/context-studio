@@ -3,7 +3,7 @@ Integration tests for SqliteSchemaVectorIndex.
 
 Uses a real temp SQLite database (full ORM schema) and a deterministic fake
 embedding service with hand-crafted orthogonal vectors, so similarity outcomes
-are predictable without loading the SentenceTransformer model.
+are predictable without loading the embedding model.
 """
 
 import sys

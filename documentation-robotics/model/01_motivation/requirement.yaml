@@ -635,7 +635,7 @@ motivation.requirement.desktop-size-and-start-up-budget:
   type: requirement
   layer_id: motivation
   name: Desktop Size Practice and Start-up Time
-  description: There is no size limit. On each release, watch the app size and the download (DMG) size, and look for unused dependencies and files that can be removed; the main known saving is dropping PyTorch (#1880). The UI is usable within 10 s of a warm start (#1721). The first launch after install is allowed longer for Gatekeeper's first scan, migrations and the first reindex.
+  description: "There is no size limit. On each release, watch the app size and the download (DMG) size, and look for unused dependencies and files that can be removed. The main known saving, dropping PyTorch (#1880), is done: embeddings run on onnxruntime, and the .app went from 1583 MiB to 879 MiB (DMG 560 to 371 MiB). The UI is usable within 10 s of a warm start (#1721). The first launch after install is allowed longer for Gatekeeper's first scan, migrations and the first reindex."
   attributes:
     requirementType: non-functional
     priority: high
@@ -1309,4 +1309,19 @@ motivation.requirement.review-has-one-duplicate-workflow:
   metadata:
     created_at: 2026-12-13T16:08:32.250Z
     updated_at: 2026-12-13T16:08:32.250Z
+    version: 1
+motivation.requirement.a-decided-element-can-still-be-split:
+  id: 09b8fe3c-f7d3-4879-aa7f-76c6330fed86
+  path: motivation.requirement.a-decided-element-can-still-be-split
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A decided element can still be split
+  description: "#2137: a reviewer who accepted or rejected an individual and then sees that it names several things can split it, from 'Change the decision', as an awaiting one is split. The earlier decision is superseded and kept in the decision history, never erased; the split is one call, so a refusal changes nothing; in gold a split after a decision reads exactly as a split before one."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-13T16:21:34.715Z
+    updated_at: 2026-12-13T16:21:34.715Z
     version: 1

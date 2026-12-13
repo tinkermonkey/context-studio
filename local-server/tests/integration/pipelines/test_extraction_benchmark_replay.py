@@ -18,7 +18,7 @@ sys.path.append(
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 )
 
-from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
+from adapters.embedding.onnx_embedding import OnnxEmbedding
 from domain.pipelines.individual_extraction.bootstrap import register_individual_extraction
 from domain.pipelines.ports import LLMResponse
 from domain.pipelines.registry import (
@@ -132,7 +132,7 @@ def ontology():
 
 def test_the_offline_ontology_embeds_without_the_model(ontology):
     """The fixture most tests here use never loads a model, so they run offline."""
-    assert not isinstance(ontology.embedding, SentenceTransformerEmbedding)
+    assert not isinstance(ontology.embedding, OnnxEmbedding)
     assert len(ontology.embedding.embed("Wikimedia Foundation")) > 0
 
 

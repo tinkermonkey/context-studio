@@ -4579,6 +4579,9 @@ selectors:
   - selector: review-split-form
     component: src/components/proposals/review/SplitElement.tsx
     description: The split form (aria-label "Split into parts"); the parts start from the element's title
+  - selector: review-split-replaces
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: On a decided element under "Change the decision", says splitting it replaces the decision (#2137)
   - selector: review-split-part-*
     component: src/components/proposals/review/SplitElement.tsx
     description: A part's title input, by position from 1

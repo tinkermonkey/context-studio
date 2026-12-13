@@ -536,7 +536,10 @@ class SplitIndividualRequest(BaseModel):
     """An individual create that names several things, split into one per part."""
 
     operation_id: str = Field(
-        ..., min_length=1, description="The pending or failed individual create to split"
+        ...,
+        min_length=1,
+        description="The individual create to split: pending or failed, or decided"
+        " (applied or rejected), which is reopened first and its decision superseded",
     )
     parts: list[Annotated[str, Field(min_length=1)]] = Field(
         ...,

@@ -1,0 +1,17 @@
+id: changeset-1797181586081-xh2neubj1
+name: 2139-split-part-keeps-title
+description: |-
+  When a split part keeps the original element's title, write-gold keeps that gold individual as the part (#2139, Austin's decision): it stays in `individuals`, takes the part's verdict (class, title), the other parts are added, and nothing is excluded. When no part keeps the title, the original is excluded as split, as before.
+
+  **In scope:**
+  - `application.applicationprocess.benchmark-gold-write-back`: `rewrite_gold` handles a split whose part keeps the title
+  - A test sketch: the gold file holds the kept part and the added ones, and validates
+
+  **Done when:** writing back a gold check where "Edit Check" was split into "Edit Check" and "Paste Check" keeps Edit Check (checked), adds Paste Check, excludes nothing, and the gold validates.
+created: 2026-12-13T17:06:26.098Z
+modified: 2026-12-13T17:46:20.078Z
+status: committed
+baseSnapshot: v2:sha256:1221b53baeab3d89a11c8824c3a58f0c9903b7c2b36601fa8ef5eaddfa6403cb
+origin:
+  kind: plan
+purpose: plan
