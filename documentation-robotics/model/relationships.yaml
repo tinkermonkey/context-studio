@@ -15383,11 +15383,6 @@
   predicate: accesses
   layer: technology
   category: structural
-- source: technology.technologyprocess.refresh-dependency-constraints
-  target: technology.artifact.runtime-requirements
-  predicate: accesses
-  layer: technology
-  category: structural
 - source: technology.technologyservice.desktop-application-runtime
   target: motivation.goal.packaged-desktop-application
   predicate: realizes

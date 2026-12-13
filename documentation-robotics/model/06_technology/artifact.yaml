@@ -92,7 +92,7 @@ technology.artifact.runtime-site-packages:
   type: artifact
   layer_id: technology
   name: Runtime Site Packages
-  description: The packages of requirements-runtime.txt installed into payload/python, with bytecode compiled at build time. torch is most of its size.
+  description: The packages of requirements-runtime.txt installed into payload/python, each at the version in constraints.txt, with bytecode compiled at build time. torch is most of its size.
   attributes:
     artifactType: library
   metadata:
