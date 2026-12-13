@@ -19083,6 +19083,12 @@
   layer: ux
   targetLayer: api
   category: structural
+- source: ux.dataconfig.use-entity-changes
+  target: api.response.change-history-response
+  predicate: maps-to
+  layer: ux
+  targetLayer: api
+  category: structural
 - source: ux.dataconfig.use-entity-counts
   target: api.response.class-response
   predicate: maps-to
@@ -20009,6 +20015,11 @@
   predicate: binds-to
   layer: ux
   category: structural
+- source: ux.subview.entity-history
+  target: ux.dataconfig.use-entity-changes
+  predicate: binds-to
+  layer: ux
+  category: structural
 - source: ux.subview.entity-navigator
   target: ux.dataconfig.use-classes
   predicate: binds-to
@@ -20764,6 +20775,11 @@
   layer: ux
   category: structural
 - source: ux.view.class-detail-view
+  target: ux.subview.entity-history
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.class-detail-view
   target: ux.subview.entity-navigator
   predicate: composes
   layer: ux
@@ -20996,6 +21012,11 @@
 - source: ux.view.concept-scheme-detail-view
   target: ux.dataconfig.use-update-scheme
   predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.view.concept-scheme-detail-view
+  target: ux.subview.entity-history
+  predicate: composes
   layer: ux
   category: structural
 - source: ux.view.concept-scheme-detail-view
@@ -21552,6 +21573,11 @@
   layer: ux
   category: structural
 - source: ux.view.individual-detail-view
+  target: ux.subview.entity-history
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.individual-detail-view
   target: ux.subview.entity-navigator
   predicate: composes
   layer: ux
@@ -21712,6 +21738,11 @@
 - source: ux.view.mapping-detail-view
   target: ux.dataconfig.use-mapping-rules-at-risk
   predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.view.mapping-detail-view
+  target: ux.subview.entity-history
+  predicate: composes
   layer: ux
   category: structural
 - source: ux.view.mapping-detail-view
@@ -22239,6 +22270,11 @@
   category: structural
 - source: ux.view.proposal-detail-view
   target: ux.componentinstance.merge-change
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: ux.componentinstance.proposal-lineage-rail
   predicate: composes
   layer: ux
   category: structural
@@ -23033,6 +23069,11 @@
 - source: ux.view.taxonomy-detail-view
   target: ux.dataconfig.use-update-taxonomy
   predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.view.taxonomy-detail-view
+  target: ux.subview.entity-history
+  predicate: composes
   layer: ux
   category: structural
 - source: ux.view.taxonomy-detail-view

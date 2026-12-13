@@ -912,6 +912,56 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
     React.createElement("div", { "data-testid": "heimdall-command-palette" }, children),
   Icon: ({ name, ...props }: any) =>
     React.createElement("span", { "data-icon": name, ...props }, name),
+  // The two observability components keep Heimdall's text and aria-label contract: a
+  // clickable node is a button, the head entry carries a "head" chip, a transition reads "from → to".
+  LineageRail: ({ nodes, wrap: _wrap, "aria-label": ariaLabel, ...props }: any) =>
+    nodes.length === 0
+      ? null
+      : React.createElement(
+          "div",
+          {
+            role: "list",
+            "aria-label": ariaLabel ?? `Lineage: ${nodes.map((n: any) => n.label).join(" → ")}`,
+            ...props,
+          },
+          nodes.map((node: any, i: number) =>
+            React.createElement(
+              "span",
+              {
+                key: i,
+                role: "listitem",
+                "aria-current": i === 0 ? "step" : undefined,
+                tabIndex: node.onClick ? 0 : undefined,
+                onClick: node.onClick,
+              },
+              node.label,
+            ),
+          ),
+        ),
+  VersionTimeline: ({ entries, emptyState = "No versions available", ...props }: any) =>
+    React.createElement(
+      "div",
+      props,
+      entries.length === 0
+        ? React.createElement("div", null, emptyState)
+        : entries.map((entry: any) =>
+            React.createElement(
+              "div",
+              { key: entry.id, "data-entry-id": entry.id },
+              React.createElement("span", null, entry.label),
+              entry.head && React.createElement("span", null, "head"),
+              entry.headline && React.createElement("div", null, entry.headline),
+              entry.transition &&
+                React.createElement(
+                  "div",
+                  null,
+                  React.createElement("span", null, entry.transition.from),
+                  " → ",
+                  React.createElement("span", null, entry.transition.to),
+                ),
+            ),
+          ),
+    ),
   NavItem: ({ _icon, label, active = false, ...props }: any) =>
     React.createElement(
       "div",

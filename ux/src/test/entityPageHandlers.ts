@@ -135,6 +135,8 @@ export const entityPageHandlers = [
   http.get("*/api/mappings", () => HttpResponse.json({ items: [], total: 0 })),
   http.get("*/api/mappings/uses", () => HttpResponse.json({ uses: [], total: 0 })),
   http.get("*/api/litmus-tests", () => HttpResponse.json({ items: [], total: 0 })),
+  // No recorded changes; tests of the History section serve their own.
+  http.get("*/api/v1/versioning/changes/:id", () => HttpResponse.json({ events: [], total: 0 })),
   http.get("*/api/taxonomies/:id/scheme-counts", () =>
     HttpResponse.json([
       {
