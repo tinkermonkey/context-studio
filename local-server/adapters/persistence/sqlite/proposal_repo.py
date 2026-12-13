@@ -793,6 +793,7 @@ def _operation_to_orm(proposal_id: str, operation: ProposedOperation) -> Proposa
         text_edits={name: list(edits) for name, edits in operation.text_edits.items()},
         resolves_claim_ids=list(operation.resolves_claim_ids),
         split_from=operation.split_from,
+        bulk=dict(operation.bulk) if operation.bulk else None,
     )
 
 
@@ -842,6 +843,7 @@ def _operation_to_domain(row: ProposalOperation) -> ProposedOperation:
         text_edits=dict(row.text_edits or {}),
         resolves_claim_ids=list(row.resolves_claim_ids or []),
         split_from=row.split_from,
+        bulk=dict(row.bulk) if row.bulk else None,
     )
 
 

@@ -86,6 +86,44 @@ function bySeq(operations: ProposedOperation[]): ProposedOperation[] {
   return [...operations].sort((a, b) => a.seq - b.seq);
 }
 
+/** What a bulk filter does, as the header of the operations it expanded into (#1468). */
+export function bulkLabel(bulk: NonNullable<ProposedOperation["bulk"]>): string {
+  const from = bulk.class_title ?? "a deleted class";
+  return bulk.op === "move"
+    ? `Move every individual of ${from} to ${bulk.to_class_title ?? "another class"}`
+    : `Delete every individual of ${from}`;
+}
+
+/**
+ * Operations a bulk filter expanded into leave their sections for one section
+ * per filter, after the rest, so the reviewer sees the filter once and the
+ * list of what it reached under it.
+ */
+function withBulkSections(sections: ListSection[]): ListSection[] {
+  const groups = new Map<string, ListSection>();
+  const rest = sections
+    .map((section) => ({
+      ...section,
+      items: section.items.filter((item) => {
+        const bulk = item.type === "row" ? item.operation.bulk : null;
+        if (item.type !== "row" || !bulk) return true;
+        const key = `bulk-${bulk.op}-${bulk.class_id}-${bulk.to_class_id ?? ""}`;
+        const group = groups.get(key) ?? { key, label: bulkLabel(bulk), items: [] };
+        group.items.push(item);
+        groups.set(key, group);
+        return false;
+      }),
+    }))
+    .filter((section) => section.items.length > 0);
+  const grouped = [...groups.values()].map((group) => ({
+    ...group,
+    items: [...group.items].sort(
+      (a, b) => (a.type === "row" ? a.operation.seq : 0) - (b.type === "row" ? b.operation.seq : 0),
+    ),
+  }));
+  return [...rest, ...grouped];
+}
+
 /**
  * The sections the list shows for `shown` (what the filters leave), in order:
  * - Layer: elements by layer in the order the layers first appear, then the
@@ -95,6 +133,15 @@ function bySeq(operations: ProposedOperation[]): ProposedOperation[] {
  * - Sequence: one section in seq order.
  */
 export function listSections(
+  shown: ProposedOperation[],
+  all: ProposedOperation[],
+  groupBy: ListGroupBy,
+  layerOf: (operation: ProposedOperation) => Layer,
+): ListSection[] {
+  return withBulkSections(groupedSections(shown, all, groupBy, layerOf));
+}
+
+function groupedSections(
   shown: ProposedOperation[],
   all: ProposedOperation[],
   groupBy: ListGroupBy,

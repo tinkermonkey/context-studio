@@ -630,6 +630,42 @@ class OperationDraft:
     replacement: str | None = None
     alternatives: list[dict[str, Any]] = field(default_factory=list)
     resolves_claim_ids: list[str] = field(default_factory=list)
+    bulk: dict[str, Any] | None = None
+
+
+# The most operations a proposal written by an agent holds, a bulk filter's
+# expansion included: a larger pass is a bundle import (#1466, #1468).
+MAX_OPERATIONS = 500
+
+
+class BulkAction(str, Enum):
+    """What a bulk filter does to every individual it matches."""
+
+    DELETE = "delete"
+    # Swap one class for another in each individual's class_ids
+    MOVE = "move"
+
+
+@dataclass
+class BulkDraft:
+    """
+    A bulk filter as a proposer submits it (#1468): every individual that is a
+    direct member of `class_id` (not of its subclasses), in the proposal's
+    dataset, deleted or moved to `to_class_id`. The proposal expands it into
+    ordinary operations when it is written, and the set is frozen then.
+
+    Attributes:
+        op: Delete the individuals, or move them (class_id replaced by
+            to_class_id in each one's class_ids)
+        class_id: The class whose direct members match
+        to_class_id: A move only: the class they take instead
+        rationale: Why, kept on every operation it expands into
+    """
+
+    op: BulkAction | str
+    class_id: str
+    to_class_id: str | None = None
+    rationale: str | None = None
 
 
 @dataclass
@@ -699,6 +735,11 @@ class ProposedOperation:
             part, the individual create it was split from; for a relationship
             carried over to a part, the relationship create it copies. None
             otherwise
+        bulk: An individual delete or class_ids update that a bulk filter
+            expanded into (#1468): the filter, as {op, class_id, to_class_id,
+            dataset_id}. Operations with the same filter are one group in
+            review. None for an operation written one by one (an amendment
+            that replaces it clears it)
         text_edits: An update only: the anchored edits (see
             `domain.versioning.text_edits`) it was proposed with, by field
             (description, vision or standard_reference). `fields` holds the text they resolved to
@@ -735,12 +776,18 @@ class ProposedOperation:
     text_edits: dict[str, list[dict[str, str]]] = field(default_factory=dict)
     resolves_claim_ids: list[str] = field(default_factory=list)
     split_from: str | None = None
+    bulk: dict[str, Any] | None = None
     # Not stored: set on the proposal an apply returns, for an individual create it
     # applied, from just before it applied (see ProposalService.possible_duplicates)
     possible_duplicates: list[PossibleDuplicate] = field(default_factory=list)
     id: str = field(default_factory=lambda: str(uuid4()))
 
     def __post_init__(self) -> None:
+        if self.bulk is not None and (
+            self.kind is not OperationKind.INDIVIDUAL
+            or self.op not in (OperationType.DELETE, OperationType.UPDATE)
+        ):
+            raise ValueError("Only an individual delete or update can come from a bulk filter")
         if self.text_edits:
             if self.op is not OperationType.UPDATE:
                 raise ValueError("Only an update can carry text edits")

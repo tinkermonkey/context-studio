@@ -9,6 +9,8 @@ from datetime import datetime, timezone
 import pytest
 
 from adapters.chat.proposal_tools import (
+    BULK_SCHEMA,
+    AmendProposalTool,
     CLIPPED_TEXT_CHARS,
     MAX_BLOCKER_EDGES,
     MAX_OPERATIONS,
@@ -118,8 +120,10 @@ class FakeProposalService:
         dataset_id=None,
         review_only=False,
         supersedes=(),
+        bulk=(),
     ):
         self.calls.append(("propose", taxonomy_id, title, list(operations), source, rationale))
+        self.bulk = list(bulk)
         self.review_only = review_only
         self.dry_runs.append(dry_run)
         self.revisions.append(source_revision)
@@ -155,6 +159,9 @@ class FakeProposalService:
         return {}
 
     def merged_titles(self, proposal):
+        return {}
+
+    def bulk_class_titles(self, proposal):
         return {}
 
     def possible_duplicates(self, proposal):
@@ -225,7 +232,8 @@ def test_propose_schema_defines_every_operation_field():
 
     assert schema["required"] == ["taxonomy_id", "title", "operations"]
     operations = schema["properties"]["operations"]
-    assert operations["minItems"] == 1 and operations["maxItems"] == MAX_OPERATIONS == 500
+    assert operations["maxItems"] == MAX_OPERATIONS == 500
+    assert schema["properties"]["bulk"]["items"] is BULK_SCHEMA
     # #1466: a larger pass goes through the bundle import, which the description names.
     assert "POST /api/v1/interchange/bundles" in tool.spec.description
     assert operations["items"] is OPERATION_SCHEMA
@@ -264,6 +272,63 @@ def test_propose_description_has_a_field_guide_for_every_kind():
 # ============================================================================
 # propose_changes
 # ============================================================================
+
+
+class TestBulkFilters:
+    async def test_propose_maps_a_bulk_filter_to_a_draft(self):
+        service = FakeProposalService(proposal=make_proposal([make_operation(1)]))
+
+        outcome, result = await call(
+            service,
+            "propose_changes",
+            taxonomy_id=TAXONOMY,
+            title="Clear out",
+            bulk=[
+                {"op": "delete", "class_id": "cls-1", "rationale": "Obsolete"},
+                {"op": "move", "class_id": "cls-2", "to_class_id": "cls-3"},
+            ],
+        )
+
+        assert result["stored"] is True
+        delete, move = service.bulk
+        assert (delete.op, delete.class_id, delete.to_class_id, delete.rationale) == (
+            "delete",
+            "cls-1",
+            None,
+            "Obsolete",
+        )
+        assert (move.op, move.class_id, move.to_class_id) == ("move", "cls-2", "cls-3")
+        assert service.calls[0][3] == []  # no explicit operations
+
+    async def test_a_proposal_without_operations_or_bulk_is_refused(self):
+        service = FakeProposalService(proposal=make_proposal([make_operation(1)]))
+
+        outcome, _ = await call(service, "propose_changes", taxonomy_id=TAXONOMY, title="Nothing")
+
+        assert outcome.is_error and not service.calls
+
+    async def test_a_bulk_filter_with_an_unknown_key_is_refused(self):
+        service = FakeProposalService(proposal=make_proposal([make_operation(1)]))
+
+        outcome, _ = await call(
+            service,
+            "propose_changes",
+            taxonomy_id=TAXONOMY,
+            title="Clear out",
+            bulk=[{"op": "delete", "class_id": "cls-1", "dataset": "d"}],
+        )
+
+        assert outcome.is_error and not service.calls
+
+    def test_both_tools_describe_the_filter(self):
+        service = FakeProposalService()
+        propose = tools_for(service)["propose_changes"].spec.input_schema["properties"]["bulk"]
+        amend_tool = AmendProposalTool(service, ProposalSource.MCP)
+        amend = amend_tool.spec.input_schema["properties"]["add_bulk"]
+        assert propose["items"] is amend["items"] is BULK_SCHEMA
+        assert BULK_SCHEMA["required"] == ["op", "class_id"]
+        assert "direct members" in propose["description"]
+        assert f"{MAX_OPERATIONS}-operation" in propose["description"]
 
 
 class TestProposeChanges:

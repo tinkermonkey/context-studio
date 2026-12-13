@@ -462,6 +462,7 @@ async def create_proposal(
             dataset_id=request.dataset_id,
             review_only=request.review_only,
             supersedes=request.supersedes,
+            bulk=[b.to_domain() for b in request.bulk],
         )
         created = proposal_response(service, proposal, dry_run=dry_run)
         if not dry_run:
@@ -588,7 +589,8 @@ async def amend_proposal(
     operations by seq, add operations, remove pending ones (#1624). A replaced
     operation goes back to pending and keeps what it replaced in amendments;
     a removed one is withdrawn. The approval policy runs over what changed.
-    title and rationale restate the proposal's own (#2077).
+    title and rationale restate the proposal's own (#2077). add_bulk adds bulk
+    filters (delete or move every individual of a class), expanded as on create (#1468).
     """
 
     def run() -> ChangeProposalResponse:
@@ -600,6 +602,7 @@ async def amend_proposal(
             dry_run=dry_run,
             title=request.title,
             rationale=request.rationale,
+            add_bulk=[b.to_domain() for b in request.add_bulk],
         )
         return proposal_response(service, proposal, dry_run=dry_run)
 

@@ -120,6 +120,72 @@ describe("the sections", () => {
   });
 });
 
+describe("a bulk filter's operations (#1468)", () => {
+  const filtered = (id: string, seq: number, bulk: ProposedOperation["bulk"]) =>
+    createProposedOperation({
+      id,
+      seq,
+      op: "delete",
+      kind: "individual",
+      target_id: `ind-${id}`,
+      fields: {},
+      bulk,
+    });
+  const deletePlaces = {
+    op: "delete" as const,
+    class_id: "place",
+    class_title: "Place",
+  };
+  const movePlaces = {
+    op: "move" as const,
+    class_id: "place",
+    class_title: "Place",
+    to_class_id: "room",
+    to_class_title: "Room",
+  };
+  const ordinary = createProposedOperation({
+    id: "plain",
+    seq: 1,
+    op: "delete",
+    kind: "individual",
+    target_id: "ind-plain",
+    fields: {},
+  });
+
+  it("sit under one header naming the filter, after the other operations, in every grouping", () => {
+    const ops = [filtered("b", 3, deletePlaces), ordinary, filtered("a", 2, deletePlaces)];
+    for (const groupBy of ["sequence", "layer", "kind"] as const) {
+      const sections = listSections(ops, ops, groupBy, layerOf);
+      const group = sections.at(-1)!;
+      expect(group.label).toBe("Delete every individual of Place");
+      expect(group.key).toBe("bulk-delete-place-");
+      expect(group.items.map((i) => (i.type === "row" ? i.operation.id : ""))).toEqual(["a", "b"]);
+      expect(listOrder(sections)).toContain("plain");
+      expect(sections.slice(0, -1).flatMap((s) => listOrder([s]))).toEqual(["plain"]);
+    }
+  });
+
+  it("names both classes of a move, and keeps each filter its own section", () => {
+    const ops = [
+      filtered("m", 1, movePlaces),
+      filtered("d", 2, { ...deletePlaces, class_id: "x" }),
+    ];
+    const sections = listSections(ops, ops, "sequence", layerOf);
+    expect(sections.map((s) => s.label)).toEqual([
+      "Move every individual of Place to Room",
+      "Delete every individual of Place",
+    ]);
+    expect(new Set(sections.map((s) => s.key)).size).toBe(2);
+  });
+
+  it("leave no empty section behind", () => {
+    const ops = [filtered("a", 1, deletePlaces)];
+    expect(listSections(ops, ops, "sequence", layerOf).map((s) => s.key)).toEqual([
+      "bulk-delete-place-",
+    ]);
+  });
+});
+
 describe("a row's status", () => {
   it("reads an element by its verdict and a change by its decision state", () => {
     expect(rowStatus(element("a", 1, "cls-goal"))).toMatchObject({
