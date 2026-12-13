@@ -46,7 +46,12 @@
      "start": 16761,
      "end": 16820
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:27:38.919987Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "web-process",
@@ -76,7 +81,12 @@
      "start": 21212,
      "end": 21290
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:27:55.401475Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "puma",
@@ -95,7 +105,12 @@
      "start": 8567,
      "end": 8676
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:27:57.886700Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "streaming-api",
@@ -124,7 +139,12 @@
      "start": 1676,
      "end": 1777
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:27:59.965868Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "sidekiq",
@@ -152,7 +172,12 @@
      "start": 5242,
      "end": 5340
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:28:03.483288Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "queue-default",
@@ -173,7 +198,12 @@
      "start": 6609,
      "end": 6643
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:28:30.944722Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "queue-push",
@@ -194,7 +224,12 @@
      "start": 6654,
      "end": 6692
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:28:36.729489Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "queue-ingress",
@@ -215,7 +250,12 @@
      "start": 6706,
      "end": 6733
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:28:47.212017Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "queue-mailers",
@@ -236,7 +276,12 @@
      "start": 6859,
      "end": 6879
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:28:58.772398Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "queue-pull",
@@ -257,7 +302,12 @@
      "start": 6890,
      "end": 7001
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:29:01.238473Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "queue-scheduler",
@@ -278,7 +328,12 @@
      "start": 7017,
      "end": 7095
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:29:02.863564Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "queue-fasp",
@@ -298,7 +353,12 @@
      "start": 7183,
      "end": 7237
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:29:04.426295Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "postgresql",
@@ -324,7 +384,12 @@
      "start": 3332,
      "end": 3392
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:29:06.395861Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "primary-db",
@@ -361,7 +426,12 @@
      "start": 10511,
      "end": 10596
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:30:35.947369Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "read-replica",
@@ -396,7 +466,12 @@
      "start": 18189,
      "end": 18259
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:30:53.451148Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "pgbouncer",
@@ -418,7 +493,12 @@
      "start": 10856,
      "end": 10948
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:30:55.677070Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "pgbouncer-ini",
@@ -443,7 +523,12 @@
      "start": 9399,
      "end": 9462
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:30:58.742766Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "userlist-txt",
@@ -468,7 +553,12 @@
      "start": 9464,
      "end": 9545
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:31:05.554622Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "pgbouncer-md5-auth",
@@ -491,7 +581,12 @@
      "start": 9769,
      "end": 9800
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:33:52.177637Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "mastodon-db-user",
@@ -517,7 +612,12 @@
      "start": 9659,
      "end": 9705
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:33:57.668191Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "pgbouncer-admin-user",
@@ -541,7 +641,12 @@
      "start": 11144,
      "end": 11187
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:00.288387Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "pghero",
@@ -564,7 +669,12 @@
      "start": 8679,
      "end": 8712
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:03.306452Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "administration-view",
@@ -589,7 +699,12 @@
      "start": 22175,
      "end": 22243
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:16.088525Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "devops-permission",
@@ -611,7 +726,12 @@
      "start": 8399,
      "end": 8503
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:22.439449Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "redis",
@@ -634,7 +754,12 @@
      "start": 14002,
      "end": 14042
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:26.745720Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "home-feeds",
@@ -651,7 +776,12 @@
      "start": 13754,
      "end": 13845
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:30.722091Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "list-feeds",
@@ -668,7 +798,12 @@
      "start": 13754,
      "end": 13845
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:31.956370Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "cache-redis",
@@ -699,7 +834,12 @@
      "start": 14418,
      "end": 14518
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:37.097604Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "sidekiq-redis",
@@ -730,7 +870,12 @@
      "start": 15755,
      "end": 15834
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:43.266899Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "redis-sentinel",
@@ -749,7 +894,12 @@
      "start": 17031,
      "end": 17154
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:46.753844Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "nginx",
@@ -768,7 +918,12 @@
      "start": 3456,
      "end": 3532
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:48.384042Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "prometheus",
@@ -785,7 +940,12 @@
      "start": 3006,
      "end": 3108
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:50.318064Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "systemd",
@@ -804,7 +964,12 @@
      "start": 7816,
      "end": 7887
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:34:56.164188Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "mastodon-systemd-units",
@@ -826,7 +991,12 @@
      "start": 3759,
      "end": 3854
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:03.935630Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "makara",
@@ -847,7 +1017,12 @@
      "start": 19479,
      "end": 19607
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:07.941750Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "rails",
@@ -867,7 +1042,12 @@
    ],
    "acceptable_classes": [
     "technology.artifact"
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:11.621304Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "replica-support",
@@ -894,7 +1074,12 @@
      "start": 18301,
      "end": 18426
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:23.221029Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "mastodon-4-2",
@@ -912,7 +1097,12 @@
      "start": 18047,
      "end": 18111
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:26.249863Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "metrics-endpoint",
@@ -940,7 +1130,12 @@
      "start": 2181,
      "end": 2272
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:43.735828Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "metric-connected-clients",
@@ -954,7 +1149,12 @@
      "start": 2373,
      "end": 2502
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:47.346149Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "metric-connected-channels",
@@ -968,7 +1168,12 @@
      "start": 2505,
      "end": 2608
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:48.524698Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "metric-messages-sent-total",
@@ -982,7 +1187,12 @@
      "start": 2723,
      "end": 2837
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:49.309176Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "metric-redis-messages-received-total",
@@ -996,7 +1206,12 @@
      "start": 2840,
      "end": 2949
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:49.986128Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "health-web",
@@ -1027,7 +1242,12 @@
      "start": 21899,
      "end": 21992
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:51.884200Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "health-streaming",
@@ -1053,7 +1273,12 @@
      "start": 21850,
      "end": 21897
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:57.031646Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "instance-endpoint",
@@ -1071,7 +1296,12 @@
      "start": 1506,
      "end": 1603
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:35:59.230627Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "load-balancer",
@@ -1100,7 +1330,12 @@
      "start": 21212,
      "end": 21290
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:38:15.451849Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "content-retention",
@@ -1122,7 +1357,12 @@
      "start": 22175,
      "end": 22304
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:38:20.287769Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "media-cache-retention",
@@ -1142,7 +1382,12 @@
      "start": 22419,
      "end": 22519
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:38:22.587956Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "user-archive-retention",
@@ -1162,7 +1407,12 @@
      "start": 22522,
      "end": 22618
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:38:25.549231Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "cleanup-task",
@@ -1183,7 +1433,12 @@
      "start": 22306,
      "end": 22415
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:38:31.812094Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "db-migrate",
@@ -1206,7 +1461,12 @@
      "start": 12950,
      "end": 13038
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:38:33.473156Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "sidekiq-yml",
@@ -1226,7 +1486,12 @@
      "start": 7239,
      "end": 7311
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:38:35.914301Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "env-production",
@@ -1252,7 +1517,12 @@
      "start": 15027,
      "end": 15087
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:38:58.642950Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "database-yml",
@@ -1277,7 +1547,12 @@
      "start": 20852,
      "end": 20924
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:39:04.439784Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "redis-sidekiq-service",
@@ -1297,7 +1572,12 @@
      "start": 15466,
      "end": 15531
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:39:14.217647Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "redis-sidekiq-conf",
@@ -1317,7 +1597,12 @@
      "start": 15904,
      "end": 15967
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:39:16.582833Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "local-users",
@@ -1346,7 +1631,12 @@
      "start": 6773,
      "end": 6844
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:39:26.048284Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "other-servers",
@@ -1371,7 +1661,12 @@
      "start": 6654,
      "end": 6692
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:39:36.153250Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "fasp",
@@ -1398,7 +1693,12 @@
      "start": 7106,
      "end": 7237
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:39:38.843368Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "c-scheduler-once",
@@ -1418,7 +1718,12 @@
      "start": 7999,
      "end": 8091
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:39:58.929060Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "c-transaction-pooling",
@@ -1442,7 +1747,12 @@
      "start": 11225,
      "end": 11360
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:40:02.226418Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "c-no-prepared-statements",
@@ -1462,7 +1772,12 @@
      "start": 12647,
      "end": 12725
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:40:09.713996Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "c-no-migrate-via-pgbouncer",
@@ -1483,7 +1798,12 @@
      "start": 12950,
      "end": 13004
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:40:12.277606Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "c-sidekiq-no-replica",
@@ -1509,7 +1829,12 @@
      "start": 20852,
      "end": 20961
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:15.865685Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "r-db-pool",
@@ -1529,6 +1854,11 @@
    ],
    "data": {
     "requirement_type": "non-functional"
+   },
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:28.698311Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
    }
   },
   {
@@ -1549,6 +1879,11 @@
    ],
    "data": {
     "requirement_type": "non-functional"
+   },
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:31.886732Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
    }
   },
   {
@@ -1570,6 +1905,11 @@
    ],
    "data": {
     "requirement_type": "non-functional"
+   },
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:40.243668Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
    }
   },
   {
@@ -1590,7 +1930,12 @@
      "start": 1506,
      "end": 1603
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:44.920090Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "g-fast-http",
@@ -1608,7 +1953,12 @@
      "start": 5304,
      "end": 5420
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:47.825915Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "g-reduce-pg-load",
@@ -1626,7 +1976,12 @@
      "start": 17883,
      "end": 17927
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:53.001619Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "r-never-lose-postgresql",
@@ -1644,7 +1999,12 @@
      "start": 13937,
      "end": 13998
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:56.142684Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "g-redis-ha",
@@ -1664,7 +2024,12 @@
      "start": 16706,
      "end": 16745
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:41:57.888400Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "a-redis-spof",
@@ -1685,7 +2050,12 @@
      "start": 16921,
      "end": 17011
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:42:02.202116Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "g-stored-assets",
@@ -1703,7 +2073,12 @@
      "start": 22131,
      "end": 22173
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:42:05.446311Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "a-processes-over-threads",
@@ -1720,7 +2095,12 @@
      "start": 753,
      "end": 821
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:42:09.497358Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "a-connections-follow-threads",
@@ -1739,7 +2119,12 @@
      "start": 3282,
      "end": 3392
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:42:10.820522Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "key": "a-queue-delays",
@@ -1756,7 +2141,12 @@
      "start": 7621,
      "end": 7702
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:42:12.128001Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   }
  ],
  "relationships": [
@@ -1771,7 +2161,12 @@
      "start": 51,
      "end": 89
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:41.156972Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "mastodon",
@@ -1784,7 +2179,12 @@
      "start": 51,
      "end": 89
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:41.281446Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "puma",
@@ -1797,7 +2197,12 @@
      "start": 91,
      "end": 103
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:41.465629Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "redis",
@@ -1810,7 +2215,12 @@
      "start": 13754,
      "end": 13845
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:41.616103Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "sidekiq",
@@ -1823,7 +2233,12 @@
      "start": 14827,
      "end": 14889
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:41.767590Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "postgresql",
@@ -1836,7 +2251,12 @@
      "start": 3282,
      "end": 3392
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:41.925305Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "pgbouncer",
@@ -1849,7 +2269,12 @@
      "start": 10597,
      "end": 10725
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:42.081576Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "nginx",
@@ -1862,7 +2287,12 @@
      "start": 1923,
      "end": 1994
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:42.242118Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "redis-sentinel",
@@ -1875,7 +2305,12 @@
      "start": 17031,
      "end": 17154
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:42.393234Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "cache-redis",
@@ -1888,7 +2323,12 @@
      "start": 14130,
      "end": 14197
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:42.550153Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "sidekiq-redis",
@@ -1901,7 +2341,12 @@
      "start": 14948,
      "end": 15024
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:42.699693Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "read-replica",
@@ -1914,7 +2359,12 @@
      "start": 19535,
      "end": 19606
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:42.849043Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "primary-db",
@@ -1927,7 +2377,12 @@
      "start": 10511,
      "end": 10596
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:42.995918Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "pgbouncer",
@@ -1940,7 +2395,12 @@
      "start": 10856,
      "end": 10948
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:43.153646Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "pgbouncer",
@@ -1953,7 +2413,12 @@
      "start": 11028,
      "end": 11114
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:43.318873Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "sidekiq",
@@ -1966,7 +2431,12 @@
      "start": 7239,
      "end": 7311
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:43.473888Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "load-balancer",
@@ -1979,7 +2449,12 @@
      "start": 21212,
      "end": 21290
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:43.650137Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "makara",
@@ -1992,7 +2467,12 @@
      "start": 19479,
      "end": 19533
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:43.819128Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "metric-connected-clients",
@@ -2005,7 +2485,12 @@
      "start": 2251,
      "end": 2369
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:44.201668Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "metric-connected-clients",
@@ -2018,7 +2503,12 @@
      "start": 2181,
      "end": 2272
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:44.364951Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "metric-connected-channels",
@@ -2031,7 +2521,12 @@
      "start": 2251,
      "end": 2369
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:44.528030Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "metric-connected-channels",
@@ -2044,7 +2539,12 @@
      "start": 2181,
      "end": 2272
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:44.687264Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "metric-messages-sent-total",
@@ -2057,7 +2557,12 @@
      "start": 2251,
      "end": 2369
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:44.847658Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "metric-messages-sent-total",
@@ -2070,7 +2575,12 @@
      "start": 2181,
      "end": 2272
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:44.999416Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "metric-redis-messages-received-total",
@@ -2083,7 +2593,12 @@
      "start": 2251,
      "end": 2369
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:45.149648Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "metric-redis-messages-received-total",
@@ -2096,7 +2611,12 @@
      "start": 2181,
      "end": 2272
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:45.284233Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "a-redis-spof",
@@ -2109,7 +2629,12 @@
      "start": 17012,
      "end": 17087
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:45.439425Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "redis",
@@ -2122,7 +2647,12 @@
      "start": 13659,
      "end": 13753
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:45.596194Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "postgresql",
@@ -2135,7 +2665,12 @@
      "start": 8556,
      "end": 8677
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:45.752640Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "sidekiq",
@@ -2148,7 +2683,12 @@
      "start": 6065,
      "end": 6136
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:45.906490Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "pghero",
@@ -2161,7 +2701,12 @@
      "start": 8448,
      "end": 8527
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:46.064964Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "pgbouncer",
@@ -2174,7 +2719,12 @@
      "start": 12727,
      "end": 12812
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:46.227640Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "rails",
@@ -2187,7 +2737,12 @@
      "start": 18189,
      "end": 18299
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:46.374820Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "health-web",
@@ -2200,7 +2755,12 @@
      "start": 21824,
      "end": 21849
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:46.549563Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "health-streaming",
@@ -2213,7 +2773,12 @@
      "start": 21850,
      "end": 21897
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:46.702814Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "replica-support",
@@ -2226,7 +2791,12 @@
      "start": 18047,
      "end": 18111
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:46.870252Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "systemd",
@@ -2239,7 +2809,12 @@
      "start": 3759,
      "end": 3854
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:47.019971Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "pgbouncer-md5-auth",
@@ -2252,7 +2827,12 @@
      "start": 9659,
      "end": 9705
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:47.383703Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   },
   {
    "source": "pgbouncer-md5-auth",
@@ -2265,7 +2845,12 @@
      "start": 10150,
      "end": 10244
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-08T14:44:47.545878Z",
+    "proposal": "311292f5-e0dc-4bb4-84b3-0c6f477c1739"
+   }
   }
  ],
  "excluded": [
