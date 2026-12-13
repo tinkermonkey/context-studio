@@ -203,3 +203,24 @@ class TestGetGraphView:
         )
         view = service.get_graph_view()
         assert (view.taxonomies, view.layers, view.nodes, view.edges) == ([], [], [], [])
+
+
+class TestGetSchemaView:
+    """Tests for the schema graph's read model: the schema alone."""
+
+    def test_nodes_are_classes_only(self, service):
+        view = service.get_schema_view()
+        assert {n.id for n in view.nodes} == {"cls_service", "cls_operation", "cls_sub"}
+        assert all(n.node_type == "class" for n in view.nodes)
+
+    def test_edges_are_schema_and_subclass_only(self, service):
+        edges = {e.id: e.edge_type for e in service.get_schema_view().edges}
+        assert edges == {
+            "prop_realized_by": "schema",
+            "cls_sub:subclass_of:cls_service": "subclass_of",
+        }
+
+    def test_layers_and_taxonomies_match_the_data_view(self, service):
+        schema, data = service.get_schema_view(), service.get_graph_view()
+        assert schema.layers == data.layers
+        assert schema.taxonomies == data.taxonomies

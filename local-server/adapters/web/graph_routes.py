@@ -167,6 +167,34 @@ async def get_graph_view(
         raise HTTPException(status_code=status_code, detail=message)
 
 
+@router.get("/schema-view", response_model=GraphViewResponse)
+async def get_schema_graph_view(
+    service: GraphAnalysisService = Depends(get_graph_service),
+) -> GraphViewResponse:
+    """
+    Get the graph view of the schema alone, for the schema graph.
+
+    Returns every taxonomy, every concept scheme (rendered as a layer), every class with
+    its layer, and the schema (property definition domain -> range) and subclass_of edges.
+    No individuals or asserted relationships.
+
+    Args:
+        service: GraphAnalysisService from dependency injection
+
+    Returns:
+        GraphViewResponse with taxonomies, layers, class nodes and schema edges
+
+    Raises:
+        HTTPException: 422 if a graph error occurs, 500 on unexpected errors
+    """
+    try:
+        view = await run_sync_in_executor(service.get_schema_view)
+        return GraphViewResponse.model_validate(view)
+    except Exception as exc:
+        status_code, message = _handle_graph_error(exc)
+        raise HTTPException(status_code=status_code, detail=message)
+
+
 # ==================== Graph Metrics Endpoint ====================
 
 

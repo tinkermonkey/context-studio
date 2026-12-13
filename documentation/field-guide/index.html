@@ -588,7 +588,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
   </figure>
 
   <div class="box">
-    <div class="box-item"><span class="eyebrow">The app</span><p><a href="#schema">Schema</a>, <a href="#data">Data</a>, <a href="#proposals">Proposals</a>, <a href="#claims">Claims</a>, <a href="#proposals">Advocates</a>, <a href="#sources">Sources</a>, <a href="#pipelines">Pipelines</a> and the <a href="#explore">Graph view</a>, at <code class="inline">localhost:3100</code>.</p></div>
+    <div class="box-item"><span class="eyebrow">The app</span><p><a href="#schema">Schema</a>, <a href="#data">Data</a>, <a href="#proposals">Proposals</a>, <a href="#claims">Claims</a>, <a href="#proposals">Advocates</a>, <a href="#sources">Sources</a>, <a href="#pipelines">Pipelines</a> and the <a href="#explore">data and schema graphs</a>, at <code class="inline">localhost:3100</code>.</p></div>
     <div class="box-item"><span class="eyebrow">The MCP server</span><p><a href="#agents">39 tools and 3 kinds of resource</a> at <code class="inline">:8000/mcp</code>, for Claude Code and client projects.</p></div>
     <div class="box-item"><span class="eyebrow">The chat assistant</span><p><a href="#explore">⌘J anywhere</a>. The same tools as MCP, inside the app.</p></div>
     <div class="box-item"><span class="eyebrow">The source</span><p><a href="https://github.com/tinkermonkey/context-studio" target="_blank" rel="noopener">tinkermonkey/context-studio</a>: FastAPI and SQLite back end, React front end built on <a href="https://github.com/tinkermonkey/heimdall" target="_blank" rel="noopener">Heimdall</a>.</p></div>
@@ -1464,14 +1464,14 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
   <div class="page-head">
     <div class="eyebrow"><span class="tag">Use</span><span>/app/graph · chat ⌘J</span></div>
     <h1>Graph &amp; chat</h1>
-    <p class="lede">See the structure you have curated and ask questions of it. The graph view shows layers, clusters and paths; the chat assistant answers from the workspace using the same tools agents use, and can draft proposals.</p>
+    <p class="lede">See the structure you have curated and ask questions of it. The data graph shows layers, clusters and paths, and the schema graph draws the ontology itself; the chat assistant answers from the workspace using the same tools agents use, and can draft proposals.</p>
   </div>
 
   <div class="grid-2">
     <div class="panel">
-      <div class="panel-head"><span class="eyebrow">Graph view</span><span class="right chip">/app/graph</span></div>
+      <div class="panel-head"><span class="eyebrow">Data graph</span><span class="right chip">/app/graph</span></div>
       <div class="panel-body">
-        <p class="muted">Layers are concept schemes. Filter by layer, class and node kind, then switch layouts.</p>
+        <p class="muted">Layers are concept schemes. Filter by layer, class and node kind, then switch layouts. The schema graph (<code class="inline">/app/graph/schema</code>) draws the ontology alone: one taxonomy's classes in scheme lanes, linked by their property definitions (domain to range) and subclass-of.</p>
         <div class="chips"><span class="chip">Layered</span><span class="chip">Clustered</span><span class="chip">Organic</span><span class="chip">Orthogonal</span></div>
         <div class="table-wrap" style="border: 0">
           <table><tbody>
@@ -1515,7 +1515,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
         <div class="panel-head"><span class="eyebrow">In the app</span></div>
         <div class="panel-body">
           <ol class="steps">
-            <li><span class="k">1</span><div><span class="where">Taxonomy detail › Open in graph</span>Or open Graph view from the sidebar.</div></li>
+            <li><span class="k">1</span><div><span class="where">Taxonomy detail › Open in graph</span>Or open Graph › Data graph from the sidebar.</div></li>
             <li><span class="k">2</span><div><span class="where">Graph filters</span>Pick layers and node kinds; choose a layout.</div></li>
             <li><span class="k">3</span><div><span class="where">Node inspector</span>Select a node, turn on focus mode, set depth.</div></li>
             <li><span class="k">4</span><div><span class="where">Inspector tabs</span>Check metrics, find a path, or run a SPARQL query.</div></li>

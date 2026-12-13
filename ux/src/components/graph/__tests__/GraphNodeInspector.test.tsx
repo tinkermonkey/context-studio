@@ -34,6 +34,12 @@ describe("GraphNodeInspector", () => {
     expect(root).toHaveClass("graph-node-inspector");
   });
 
+  it("offers no focus button when the graph has no focus mode (the schema graph)", () => {
+    renderInspector({ nodeId: "svc", onFocus: undefined, isFocused: undefined });
+    expect(screen.getByTestId("node-inspector-relationship-count")).toBeInTheDocument();
+    expect(screen.queryByTestId("node-inspector-focus-button")).not.toBeInTheDocument();
+  });
+
   it("shows the empty state and no focus button without a selection", () => {
     renderInspector({ nodeId: undefined });
     expect(screen.getByText("No node selected")).toBeInTheDocument();

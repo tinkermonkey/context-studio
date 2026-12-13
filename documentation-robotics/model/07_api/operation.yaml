@@ -4602,3 +4602,26 @@ api.operation.flag-schema-change:
     created_at: 2026-12-13T15:22:15.063Z
     updated_at: 2026-12-13T15:22:15.063Z
     version: 1
+api.operation.get-schema-graph-view:
+  id: 4135d6d6-bdaf-4e13-b6da-93b2d8cfdbd2
+  path: api.operation.get-schema-graph-view
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Get Schema Graph View
+  description: "GET /api/graph/schema-view: the graph view read model of the schema alone (taxonomies, concept schemes as layers, classes, property-definition and subclass-of edges), with no individuals or relationships."
+  attributes:
+    operationId: get_schema_graph_view_api_graph_schema_view_get
+    summary: Get Schema Graph View
+    tags: graph
+    http_method: GET
+    http_path: /api/graph/schema-view
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/graph_routes.py
+        symbol: get_schema_graph_view
+  metadata:
+    created_at: 2026-12-13T19:17:35.802Z
+    updated_at: 2026-12-13T19:17:35.802Z
+    version: 1

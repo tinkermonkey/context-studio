@@ -20,8 +20,9 @@ const PAGE_KIND_BY_NODE_TYPE: Record<string, EntityKind> = {
 interface GraphNodeInspectorProps {
   view: GraphView;
   nodeId?: string;
-  isFocused: boolean;
-  onFocus: (nodeId: string) => void;
+  isFocused?: boolean;
+  /** Focus the graph on the node's neighborhood; without it there is no Focus button. */
+  onFocus?: (nodeId: string) => void;
   /** Called when a relationship endpoint is clicked; the page re-focuses on it. */
   onNavigate: (nodeId: string) => void;
   emptyStateText: string;
@@ -36,7 +37,7 @@ interface GraphNodeInspectorProps {
 export function GraphNodeInspector({
   view,
   nodeId,
-  isFocused,
+  isFocused = false,
   onFocus,
   onNavigate,
   emptyStateText,
@@ -123,17 +124,19 @@ export function GraphNodeInspector({
               </EntityLink>
             )}
           </div>
-          <Button
-            variant={isFocused ? "secondary" : "primary"}
-            size="sm"
-            onClick={() => onFocus(node.id)}
-            disabled={isFocused}
-            aria-pressed={isFocused}
-            data-testid="node-inspector-focus-button"
-          >
-            <Crosshair size={14} />
-            {isFocused ? "Focused" : "Focus neighborhood"}
-          </Button>
+          {onFocus && (
+            <Button
+              variant={isFocused ? "secondary" : "primary"}
+              size="sm"
+              onClick={() => onFocus(node.id)}
+              disabled={isFocused}
+              aria-pressed={isFocused}
+              data-testid="node-inspector-focus-button"
+            >
+              <Crosshair size={14} />
+              {isFocused ? "Focused" : "Focus neighborhood"}
+            </Button>
+          )}
         </div>
       )}
       <GraphInspector

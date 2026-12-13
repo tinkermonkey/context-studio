@@ -28,7 +28,14 @@ interface GraphCanvasComponentProps {
   focusNodeId?: string;
   onNodeSelect?: (nodeId: string) => void;
   emptyText?: string;
+  /**
+   * `data` (default) sets links apart by layer: cross-layer ones are hot. `schema` sets
+   * them apart by edge type: subclass-of links are dashed, property definitions solid.
+   */
+  graphKind?: GraphKind;
 }
+
+export type GraphKind = "data" | "schema";
 
 const KIND_BADGE: Record<GraphViewNode["node_type"], string> = {
   class: "C",
@@ -37,6 +44,11 @@ const KIND_BADGE: Record<GraphViewNode["node_type"], string> = {
 
 const CROSS_LAYER = "cross-layer";
 const WITHIN_LAYER = "within-layer";
+const PROPERTY = "property";
+const SUBCLASS = "subclass";
+
+/** Dash of subclass-of links outside the lanes layout (Heimdall `strokeDash`). */
+const SUBCLASS_DASH: [number, number] = [4, 3];
 
 /**
  * The layer-lanes layout colors links by category. Cross-layer is the legend's amber;
@@ -45,7 +57,25 @@ const WITHIN_LAYER = "within-layer";
 const LINK_STYLES = {
   [CROSS_LAYER]: { color: "rgb(var(--accent-primary))", dash: "" },
   [WITHIN_LAYER]: { color: "rgb(var(--canvas-fg-3))", dash: "" },
+  [PROPERTY]: { color: "rgb(var(--canvas-fg-3))", dash: "" },
+  [SUBCLASS]: { color: "rgb(var(--canvas-fg-3))", dash: "4 3" },
 };
+
+/** The link category an edge falls in: by layer in the data graph, by edge type in the schema graph. */
+function linkCategory(
+  edge: GraphViewEdge,
+  nodeById: Map<string, GraphViewNode>,
+  graphKind: GraphKind,
+): string {
+  if (graphKind === "schema") return edge.edge_type === "subclass_of" ? SUBCLASS : PROPERTY;
+  return isCrossLayer(edge, nodeById) ? CROSS_LAYER : WITHIN_LAYER;
+}
+
+/**
+ * Hot links: cross-layer ones in the data graph. The schema graph has none: nearly every
+ * link is a property definition, and amber is kept for the selection's reach.
+ */
+const HOT_CATEGORIES = new Set([CROSS_LAYER]);
 
 /** Edge labels sit on the canvas; long predicates (e.g. "layer.type verb layer.type") would bury the nodes. */
 const MAX_EDGE_LABEL_LENGTH = 28;
@@ -58,8 +88,10 @@ export function truncateLabel(label: string | null | undefined): string | undefi
 }
 
 /**
- * Layer-aware graph canvas. Nodes are colored by layer (concept scheme), carry
- * a C/I badge for class vs individual, and cross-layer edges are drawn "hot".
+ * Layer-aware graph canvas, for the data graph and the schema graph. Nodes are
+ * colored by layer (concept scheme) and carry a C/I badge for class vs individual.
+ * The data graph draws cross-layer edges "hot"; the schema graph sets subclass-of
+ * links apart from property definitions with a dash.
  * Layered mode is Heimdall's layer-lanes layout: it draws the lanes, the links and
  * their predicate labels itself. The other modes hand placement to a Heimdall
  * layout engine.
@@ -78,6 +110,7 @@ export const GraphCanvasComponent = ({
   focusNodeId,
   onNodeSelect,
   emptyText = "No nodes match the current filters.",
+  graphKind = "data",
 }: GraphCanvasComponentProps) => {
   const lanes = layout === "layered";
   const indexById = useMemo(() => layerIndexById(layers), [layers]);
@@ -105,21 +138,18 @@ export const GraphCanvasComponent = ({
   // layout gets labels in its edge data; it draws them for the links in focus.
   const heimdallEdges: GraphEdgeData[] = useMemo(
     () =>
-      edges.map((edge) => ({
-        id: edge.id,
-        sourceId: edge.source,
-        targetId: edge.target,
-        variant: isCrossLayer(edge, nodeById) ? "hot" : "default",
-        ...(lanes
-          ? {
-              label: truncateLabel(edge.predicate),
-              attributes: {
-                category: isCrossLayer(edge, nodeById) ? CROSS_LAYER : WITHIN_LAYER,
-              },
-            }
-          : {}),
-      })),
-    [edges, nodeById, lanes],
+      edges.map((edge) => {
+        const category = linkCategory(edge, nodeById, graphKind);
+        return {
+          id: edge.id,
+          sourceId: edge.source,
+          targetId: edge.target,
+          variant: HOT_CATEGORIES.has(category) ? "hot" : "default",
+          ...(category === SUBCLASS ? { strokeDash: SUBCLASS_DASH } : {}),
+          ...(lanes ? { label: truncateLabel(edge.predicate), attributes: { category } } : {}),
+        };
+      }),
+    [edges, nodeById, lanes, graphKind],
   );
 
   const labelByEdgeId = useMemo(
@@ -141,6 +171,7 @@ export const GraphCanvasComponent = ({
           mid={geometry.labelPos}
           label={showLabel ? labelByEdgeId.get(edge.id) : undefined}
           variant={edge.variant ?? "default"}
+          strokeDash={edge.strokeDash}
         />
       );
     },
@@ -194,7 +225,7 @@ export const GraphCanvasComponent = ({
       missingValue: "layer",
       missingLayerLabel: "No layer",
       linkCategoryBy: "category",
-      categoryOrder: [CROSS_LAYER, WITHIN_LAYER],
+      categoryOrder: graphKind === "schema" ? [PROPERTY, SUBCLASS] : [CROSS_LAYER, WITHIN_LAYER],
       layers: [
         ...legendLayers.map(({ layer }) => ({
           id: layer.id,
@@ -205,7 +236,7 @@ export const GraphCanvasComponent = ({
         { id: "", label: "No layer", color: "rgb(var(--canvas-fg-3))" },
       ],
     }),
-    [legendLayers, indexById],
+    [legendLayers, indexById, graphKind],
   );
 
   // The lanes layout keeps the selection itself; hand it ours.
@@ -214,7 +245,9 @@ export const GraphCanvasComponent = ({
     [selectedNodeId],
   );
 
-  const crossLayerCount = heimdallEdges.filter((e) => e.variant === "hot").length;
+  const hotCount = heimdallEdges.filter((e) => e.variant === "hot").length;
+  const subclassCount = edges.filter((e) => e.edge_type === "subclass_of").length;
+  const schema = graphKind === "schema";
 
   return (
     <div
@@ -252,42 +285,70 @@ export const GraphCanvasComponent = ({
               </span>
             ))}
             <span className="graph-legend-bar__divider" aria-hidden="true" />
-            <span className="graph-legend-bar__item">
-              <span
-                className="graph-legend-bar__line graph-legend-bar__line--hot"
-                aria-hidden="true"
-              />
-              Cross-layer
-              <span
-                className="graph-legend-bar__count"
-                data-testid="graph-legend-cross-layer-count"
-              >
-                {crossLayerCount}
-              </span>
-            </span>
-            <span className="graph-legend-bar__item">
-              <span className="graph-legend-bar__line" aria-hidden="true" />
-              Within layer
-              <span className="graph-legend-bar__count">
-                {heimdallEdges.length - crossLayerCount}
-              </span>
-            </span>
-            <span className="graph-legend-bar__divider" aria-hidden="true" />
-            <span className="graph-legend-bar__item">
-              <span className="graph-legend-bar__pill" aria-hidden="true">
-                C
-              </span>
-              Class
-            </span>
-            <span className="graph-legend-bar__item">
-              <span
-                className="graph-legend-bar__pill graph-legend-bar__pill--individual"
-                aria-hidden="true"
-              >
-                I
-              </span>
-              Individual
-            </span>
+            {schema ? (
+              <>
+                <span className="graph-legend-bar__item">
+                  <span className="graph-legend-bar__line" aria-hidden="true" />
+                  Property
+                  <span
+                    className="graph-legend-bar__count"
+                    data-testid="graph-legend-property-count"
+                  >
+                    {heimdallEdges.length - subclassCount}
+                  </span>
+                </span>
+                <span className="graph-legend-bar__item">
+                  <span
+                    className="graph-legend-bar__line graph-legend-bar__line--dashed"
+                    aria-hidden="true"
+                  />
+                  Subclass of
+                  <span
+                    className="graph-legend-bar__count"
+                    data-testid="graph-legend-subclass-count"
+                  >
+                    {subclassCount}
+                  </span>
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="graph-legend-bar__item">
+                  <span
+                    className="graph-legend-bar__line graph-legend-bar__line--hot"
+                    aria-hidden="true"
+                  />
+                  Cross-layer
+                  <span
+                    className="graph-legend-bar__count"
+                    data-testid="graph-legend-cross-layer-count"
+                  >
+                    {hotCount}
+                  </span>
+                </span>
+                <span className="graph-legend-bar__item">
+                  <span className="graph-legend-bar__line" aria-hidden="true" />
+                  Within layer
+                  <span className="graph-legend-bar__count">{heimdallEdges.length - hotCount}</span>
+                </span>
+                <span className="graph-legend-bar__divider" aria-hidden="true" />
+                <span className="graph-legend-bar__item">
+                  <span className="graph-legend-bar__pill" aria-hidden="true">
+                    C
+                  </span>
+                  Class
+                </span>
+                <span className="graph-legend-bar__item">
+                  <span
+                    className="graph-legend-bar__pill graph-legend-bar__pill--individual"
+                    aria-hidden="true"
+                  >
+                    I
+                  </span>
+                  Individual
+                </span>
+              </>
+            )}
           </div>
           <GraphCanvas
             key={canvasKey}

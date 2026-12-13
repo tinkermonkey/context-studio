@@ -17,7 +17,8 @@ export const ROUTE_LABELS: Record<string, string[]> = {
   "/app/data/individuals": ["Data", "Individuals"],
   "/app/data/datasets": ["Data", "Datasets"],
   "/app/data/sources": ["Data", "Sources"],
-  "/app/graph": ["Graph view"],
+  "/app/graph": ["Graph", "Data graph"],
+  "/app/graph/schema": ["Graph", "Schema graph"],
   "/app/reference/sources": ["External Reference", "Sources"],
   "/app/reference/workflows": ["External Reference", "Grounding Workflows"],
   "/app/pipelines": ["Pipelines", "Pipeline Types"],
@@ -49,7 +50,8 @@ export const ROUTE_TO_SIDEBAR_ID: Array<{ prefix: string; id: string }> = [
   { prefix: "/app/pipelines/gold", id: "pipelines-gold" },
   { prefix: "/app/pipelines/review-value", id: "pipelines-review-value" },
   { prefix: "/app/pipelines", id: "pipelines-types" },
-  { prefix: "/app/graph", id: "graph" },
+  { prefix: "/app/graph/schema", id: "graph-schema" },
+  { prefix: "/app/graph", id: "graph-data" },
   { prefix: "/app/settings", id: "settings" },
   { prefix: "/app", id: "dashboard" },
 ];
@@ -155,6 +157,18 @@ export const NAV_ACTIONS = [
     to: "/app/pipelines/review-value",
   },
   {
+    id: "nav-data-graph",
+    label: "Data graph",
+    description: "Individuals and their relationships as a graph",
+    to: "/app/graph",
+  },
+  {
+    id: "nav-schema-graph",
+    label: "Schema graph",
+    description: "The ontology's classes and property definitions as a graph",
+    to: "/app/graph/schema",
+  },
+  {
     id: "nav-settings",
     label: "Configuration",
     description: "Go to settings",
@@ -184,6 +198,8 @@ export const SIDEBAR_PATH_MAP: Record<string, string> = {
   "pipelines-gold": "/app/pipelines/gold",
   "pipelines-review-value": "/app/pipelines/review-value",
   graph: "/app/graph",
+  "graph-data": "/app/graph",
+  "graph-schema": "/app/graph/schema",
   settings: "/app/settings",
 };
 

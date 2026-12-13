@@ -144,3 +144,21 @@ class TestGraphViewEndpoint:
         response = _client(repository).get("/api/graph/view")
         assert response.status_code == status.HTTP_200_OK
         assert response.json() == {"taxonomies": [], "layers": [], "nodes": [], "edges": []}
+
+
+class TestSchemaGraphViewEndpoint:
+    """GET /api/graph/schema-view."""
+
+    def test_returns_classes_and_schema_edges_only(self, populated_repository):
+        response = _client(populated_repository).get("/api/graph/schema-view")
+        assert response.status_code == status.HTTP_200_OK
+        body = response.json()
+
+        assert {layer["id"] for layer in body["layers"]} == {LAYER_A, LAYER_B}
+        assert {n["id"] for n in body["nodes"]} == {CLS_SERVICE, CLS_OPERATION}
+        assert {e["id"]: e["edge_type"] for e in body["edges"]} == {PROP_ID: "schema"}
+
+    def test_empty_database_returns_empty_view(self, repository):
+        response = _client(repository).get("/api/graph/schema-view")
+        assert response.status_code == status.HTTP_200_OK
+        assert response.json() == {"taxonomies": [], "layers": [], "nodes": [], "edges": []}

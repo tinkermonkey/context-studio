@@ -1,10 +1,10 @@
 export const COPY = {
   // Page header
-  PAGE_TITLE: "Graph Visualization",
-  PAGE_SUBTITLE: "Explore your knowledge graph",
+  PAGE_TITLE: "Data graph",
 
   PAGE_DESCRIPTION:
-    "Layers are concept schemes. Filter by layer or class, then focus a node to explore its cross-layer neighborhood.",
+    "Individuals and their relationships over the schema. Layers are concept schemes. Filter by layer or class, then focus a node to explore its cross-layer neighborhood.",
+  SCHEMA_GRAPH_LINK: "Schema graph",
 
   // Rebuild Graph button
   BUILD_GRAPH_BUTTON: "Rebuild Graph",
@@ -61,4 +61,17 @@ export const COPY = {
   QUERY_ERROR_DEFAULT: "An error occurred while executing the query",
   QUERY_NO_RESULTS: "Query returned no results",
   QUERY_IDLE_STATE: "Enter a SPARQL query and click Run",
+} as const;
+
+/** The schema graph (/app/graph/schema). */
+export const SCHEMA_COPY = {
+  PAGE_TITLE: "Schema graph",
+  PAGE_DESCRIPTION:
+    "The ontology itself: a taxonomy's classes, one lane per concept scheme, linked by their property definitions (domain to range) and subclass-of.",
+  DATA_GRAPH_LINK: "Data graph",
+  ERROR_MESSAGE: "Failed to load the schema graph",
+  EMPTY_STATE_TITLE: "No schema yet",
+  EMPTY_STATE_DESCRIPTION: "Add a taxonomy with concept schemes and classes to see it here",
+  NO_MATCHING_CLASSES: "No classes in the chosen schemes. Select more schemes.",
+  NO_CLASS_SELECTED: "Select a class to see its properties and relationships",
 } as const;

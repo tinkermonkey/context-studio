@@ -1,0 +1,2 @@
+- {"sequence":28,"removedAt":33,"change":{"type":"relationship-add","elementId":"product.feature.schema-graph-view::depends-on::product.feature.graph-view","layerName":"product","after":{"source":"product.feature.schema-graph-view","target":"product.feature.graph-view","predicate":"depends-on","layer":"product","category":"structural"},"timestamp":"2026-12-13T19:17:55.209Z"}}
+#
