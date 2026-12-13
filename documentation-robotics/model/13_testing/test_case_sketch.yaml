@@ -1207,7 +1207,7 @@ testing.testcasesketch.flagging-a-schema-change-records-a-claim-linked-from-the-
   type: testcasesketch
   layer_id: testing
   name: Flagging a schema change records a claim linked from the decision
-  description: "Unit (tests/unit/domain/versioning/test_schema_change_flag.py) and integration (tests/integration/versioning/test_schema_change_flag.py): apply and reject with annotations {schema_change} record the decision, a reviewer claim keyed decision:<id>#schema with note ref decision:<id> and the decision's reason as its note, the affected ids (unknown ones in unresolved_refs) and proposed_change, and annotations.schema_change with the claim id and intended class; the element is still applied or rejected; flagging a decided operation later links it, keeping the tier; flagging again replaces the text on the same claim; an undecided operation is 409, an unknown one 422, an unknown proposal 404. Carried forward: decided again after a reopen, the new decision keeps the flag; a new flag given with the new decision wins."
+  description: "Unit (tests/unit/domain/versioning/test_schema_change_flag.py) and integration (tests/integration/versioning/test_schema_change_flag.py): apply and reject with annotations {schema_change} record the decision, a claim keyed decision:<id>#schema (reviewer when a person decided or flagged it; an agent decision or flag makes an agent claim naming the agent) with note ref decision:<id> and the decision's reason as its note, the affected ids (unknown ones in unresolved_refs) and proposed_change, and annotations.schema_change with the claim id and intended class; the element is still applied or rejected; flagging a decided operation later links it, keeping the tier; flagging again replaces the text on the same claim; an undecided operation is 409, an unknown one 422, an unknown proposal 404. Carried forward: decided again after a reopen, the new decision keeps the flag; a new flag given with the new decision wins."
   attributes:
     status: draft
     implementationFormat: automated
@@ -1251,7 +1251,7 @@ testing.testcasesketch.flag-schema-change-over-mcp-flags-a-decided-operation:
   type: testcasesketch
   layer_id: testing
   name: flag_schema_change over MCP flags a decided operation
-  description: "Integration: FlagSchemaChangeTool with proposal id, seq, text, affected names and intended class records the claim (unknown names unresolved) and returns the link; an undecided operation is an error outcome saying it is not decided; an unknown seq is an argument error."
+  description: "Integration: FlagSchemaChangeTool with proposal id, seq, text, affected names and intended class records an agent claim naming the agent it is given, else mcp (unknown names unresolved) and returns the link; an undecided operation is an error outcome saying it is not decided; an unknown seq is an argument error."
   attributes:
     status: draft
     implementationFormat: automated

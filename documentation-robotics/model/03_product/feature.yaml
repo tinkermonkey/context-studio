@@ -898,7 +898,7 @@ product.feature.schema-change-as-a-review-outcome:
   type: feature
   layer_id: product
   name: Schema change as a review outcome
-  description: '#2131: "Schema needs to change" on an operation in review (Review page and gold mode) and over MCP (flag_schema_change): the reviewer''s text, the classes, predicates or attributes it names, the change it suggests and the intended typing. Recorded as a reviewer claim linked from the decision; the element is still decided under today''s schema. Carried into benchmark gold (write-gold) and counted apart by scoring.'
+  description: '#2131: "Schema needs to change" on an operation in review (Review page and gold mode) and over MCP (flag_schema_change): the reviewer''s text, the classes, predicates or attributes it names, the change it suggests and the intended typing. Recorded as a claim linked from the decision: a reviewer claim when a person flags it, an agent claim naming the agent when an agent does; the element is still decided under today''s schema. Carried into benchmark gold (write-gold) and counted apart by scoring.'
   attributes:
     status: planned
     priority: high

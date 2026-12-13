@@ -1272,7 +1272,7 @@ motivation.requirement.a-review-can-conclude-the-schema-needs-to-change:
   type: requirement
   layer_id: motivation
   name: A review can conclude the schema needs to change
-  description: '#2131: flagging a proposal operation in review as "Schema needs to change" is a first-class outcome. It records a reviewer claim on the taxonomy straight away, with no split run: key decision:<decision id>#schema, note ref decision:<decision id> (the note''s text is not written, so the decision''s reason stays the note), affected_ids the classes, predicates or attributes it names, text the reviewer''s words, proposed_change the change it suggests. The claim then follows the existing lifecycle: triage, verdict, resolved by an applied operation that names it in resolves_claim_ids. A re-split of the decision''s reason never retires it. Works for any taxonomy and dataset.'
+  description: '#2131: flagging a proposal operation in review as "Schema needs to change" is a first-class outcome. It records a claim on the taxonomy straight away (a reviewer claim when a person flags it, an agent claim naming the agent when an agent does), with no split run: key decision:<decision id>#schema, note ref decision:<decision id> (the note''s text is not written, so the decision''s reason stays the note), affected_ids the classes, predicates or attributes it names, text the reviewer''s words, proposed_change the change it suggests. The claim then follows the existing lifecycle: triage, verdict, resolved by an applied operation that names it in resolves_claim_ids. A re-split of the decision''s reason never retires it. Works for any taxonomy and dataset.'
   attributes:
     requirementType: functional
     priority: high

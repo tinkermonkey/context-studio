@@ -708,7 +708,7 @@ application.applicationcomponent.proposal-chat-tools:
   type: applicationcomponent
   layer_id: application
   name: Proposal Chat Tools
-  description: Chat/MCP tools to list, read, propose, land proposals and report DR spec drift. propose_changes and amend take, per operation, the claims it resolves (#2022). The proposal tools' descriptions say to split a decided proposal's reasons into claims and triage them (#2023). flag_schema_change (#2131) flags that the schema needs to change on a decided operation (proposal, operation by id or seq, text, affected entities by identifier, proposed change, intended class by name), recording the reviewer claim and the decision's link to it; an undecided operation is refused with a message to decide it first.
+  description: Chat/MCP tools to list, read, propose, land proposals and report DR spec drift. propose_changes and amend take, per operation, the claims it resolves (#2022). The proposal tools' descriptions say to split a decided proposal's reasons into claims and triage them (#2023). flag_schema_change (#2131) flags that the schema needs to change on a decided operation (proposal, operation by id or seq, text, affected entities by identifier, proposed change, intended class by name), recording the agent's claim (note_source agent, note_agent the agent it names, else mcp) and the decision's link to it; an undecided operation is refused with a message to decide it first.
   attributes:
     type: internal
   source_reference:
