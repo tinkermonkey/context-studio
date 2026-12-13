@@ -16,7 +16,7 @@ You need Python 3.14, Node.js 24, and an Anthropic API key. Anthropic is the onl
 # Back end
 cd local-server
 uv venv --seed --python 3.14 .venv   # or: python3.14 -m venv .venv
-.venv/bin/pip install -r requirements.txt -r requirements-dev.txt
+.venv/bin/pip install -c constraints.txt -r requirements.txt -r requirements-dev.txt
 cp config.example.json config.json
 cd ..
 

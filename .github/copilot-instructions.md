@@ -95,7 +95,7 @@ Embeddings are stored as BLOB columns and searched in numpy; no SQLite extension
 
 - Set up a Python virtual environment with the version pinned in `.python-version` (3.14): `uv venv --seed --python 3.14 .venv` or `python3.14 -m venv .venv`
 - Activate the environment: `source .venv/bin/activate`
-- Install dependencies: `pip install -r requirements.txt -r requirements-dev.txt`
+- Install dependencies: `pip install -c constraints.txt -r requirements.txt -r requirements-dev.txt`
 - Run the server: `python app.py`
 - Server logs are available at `./logs/context_studio.log`
 

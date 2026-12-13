@@ -13,11 +13,14 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-UPGRADE=(--upgrade)
-if [[ "${1:-}" == "--keep" ]]; then
-  UPGRADE=()
-fi
+compile_constraints() {
+  uv pip compile --universal --python-version 3.14 --no-annotate \
+    --custom-compile-command "scripts/refresh_constraints.sh" \
+    "$@" requirements.txt requirements-dev.txt -o constraints.txt
+}
 
-uv pip compile --universal --python-version 3.14 --no-annotate "${UPGRADE[@]}" \
-  --custom-compile-command "scripts/refresh_constraints.sh" \
-  requirements.txt requirements-dev.txt -o constraints.txt
+case "${1:-}" in
+  "") compile_constraints --upgrade ;;
+  --keep) compile_constraints ;;
+  *) echo "usage: scripts/refresh_constraints.sh [--keep]" >&2; exit 2 ;;
+esac
