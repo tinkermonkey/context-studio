@@ -7,10 +7,18 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 
 from domain.pipelines.entities import PipelineType
-from domain.pipelines.exceptions import PipelineExecutionError, PipelineInputError
+from domain.pipelines.exceptions import (
+    PipelineExecutionError,
+    PipelineExternalServiceError,
+    PipelineInputError,
+)
 from domain.pipelines.schema_node_grounding.orchestrator import (
     SchemaGroundingOrchestrator,
     SchemaGroundingState,
+)
+from domain.pipelines.schema_node_grounding.ports import (
+    GroundingQueryResult,
+    GroundingSourceFailure,
 )
 from domain.pipelines.schema_node_grounding.scoring import (
     GroundingCandidate,
@@ -31,22 +39,25 @@ class TestSchemaGroundingOrchestrator:
         """Create mock grounding adapter."""
         mock = AsyncMock()
         mock.query_sources = AsyncMock(
-            return_value=[
-                GroundingCandidate(
-                    uri="http://dbpedia.org/resource/Person",
-                    label="Person",
-                    description="A human being",
-                    source="DBpedia",
-                    source_score=0.8,
-                ),
-                GroundingCandidate(
-                    uri="http://conceptnet.io/c/en/person",
-                    label="person",
-                    description="a human being",
-                    source="ConceptNet",
-                    source_score=0.7,
-                ),
-            ]
+            return_value=GroundingQueryResult(
+                candidates=[
+                    GroundingCandidate(
+                        uri="http://dbpedia.org/resource/Person",
+                        label="Person",
+                        description="A human being",
+                        source="DBpedia",
+                        source_score=0.8,
+                    ),
+                    GroundingCandidate(
+                        uri="http://conceptnet.io/c/en/person",
+                        label="person",
+                        description="a human being",
+                        source="ConceptNet",
+                        source_score=0.7,
+                    ),
+                ],
+                failed_sources=[],
+            )
         )
         return mock
 
@@ -109,7 +120,9 @@ class TestSchemaGroundingOrchestrator:
     @pytest.mark.asyncio
     async def test_execute_no_candidates(self, mock_adapter, mock_scorer, mock_llm_provider):
         """Test execution with no candidates found."""
-        mock_adapter.query_sources = AsyncMock(return_value=[])
+        mock_adapter.query_sources = AsyncMock(
+            return_value=GroundingQueryResult(candidates=[], failed_sources=[])
+        )
         orchestrator = SchemaGroundingOrchestrator(
             llm_provider=mock_llm_provider,
             grounding_adapter=mock_adapter,
@@ -128,6 +141,97 @@ class TestSchemaGroundingOrchestrator:
         assert result.current_status == "completed"
         assert result.groundings == []
         assert len(result.result["groundings"]) == 0
+
+    @pytest.mark.asyncio
+    async def test_execute_result_lists_the_sources_that_failed(
+        self, mock_adapter, mock_scorer, mock_llm_provider
+    ):
+        """A source that was down is named in the result, beside the others' candidates."""
+        answered = await mock_adapter.query_sources()
+        mock_adapter.query_sources = AsyncMock(
+            return_value=GroundingQueryResult(
+                candidates=answered.candidates,
+                failed_sources=[
+                    GroundingSourceFailure(source="Wikidata", reason="Wikidata answered HTTP 502")
+                ],
+            )
+        )
+        orchestrator = SchemaGroundingOrchestrator(
+            llm_provider=mock_llm_provider,
+            grounding_adapter=mock_adapter,
+            scorer=mock_scorer,
+            config={"top_n": 10},
+        )
+        state = SchemaGroundingState(
+            run_id="run-123",
+            pipeline_type=PipelineType.SCHEMA_NODE_GROUNDING,
+            input_data={"node_label": "Person", "node_type": "Class"},
+        )
+
+        result = await orchestrator.execute(state)
+
+        assert result.current_status == "completed"
+        assert len(result.result["groundings"]) == 2
+        assert result.result["failed_sources"] == [
+            {"source": "Wikidata", "reason": "Wikidata answered HTTP 502"}
+        ]
+
+    @pytest.mark.asyncio
+    async def test_execute_with_no_candidates_still_lists_the_sources_that_failed(
+        self, mock_adapter, mock_scorer, mock_llm_provider
+    ):
+        """No candidates because a source was down is not the same as none found."""
+        mock_adapter.query_sources = AsyncMock(
+            return_value=GroundingQueryResult(
+                candidates=[],
+                failed_sources=[
+                    GroundingSourceFailure(source="ConceptNet", reason="Could not reach ConceptNet")
+                ],
+            )
+        )
+        orchestrator = SchemaGroundingOrchestrator(
+            llm_provider=mock_llm_provider,
+            grounding_adapter=mock_adapter,
+            scorer=mock_scorer,
+            config={"top_n": 10},
+        )
+        state = SchemaGroundingState(
+            run_id="run-123",
+            pipeline_type=PipelineType.SCHEMA_NODE_GROUNDING,
+            input_data={"node_label": "Person", "node_type": "Class"},
+        )
+
+        result = await orchestrator.execute(state)
+
+        assert result.result["groundings"] == []
+        assert result.result["failed_sources"] == [
+            {"source": "ConceptNet", "reason": "Could not reach ConceptNet"}
+        ]
+
+    @pytest.mark.asyncio
+    async def test_execute_keeps_the_reason_when_every_source_is_down(
+        self, mock_adapter, mock_scorer, mock_llm_provider
+    ):
+        """The run fails with the adapter's message, not a generic "unexpected error"."""
+        mock_adapter.query_sources = AsyncMock(
+            side_effect=PipelineExternalServiceError(
+                "All grounding sources failed: ConceptNet answered HTTP 502"
+            )
+        )
+        orchestrator = SchemaGroundingOrchestrator(
+            llm_provider=mock_llm_provider,
+            grounding_adapter=mock_adapter,
+            scorer=mock_scorer,
+            config={"top_n": 10},
+        )
+        state = SchemaGroundingState(
+            run_id="run-123",
+            pipeline_type=PipelineType.SCHEMA_NODE_GROUNDING,
+            input_data={"node_label": "Person", "node_type": "Class"},
+        )
+
+        with pytest.raises(PipelineExternalServiceError, match="ConceptNet answered HTTP 502"):
+            await orchestrator.execute(state)
 
     @pytest.mark.asyncio
     async def test_execute_missing_label(self, mock_adapter, mock_scorer, mock_llm_provider):
@@ -275,7 +379,9 @@ class TestSchemaGroundingOrchestrator:
             )
             for i in range(15)
         ]
-        mock_adapter.query_sources = AsyncMock(return_value=candidates)
+        mock_adapter.query_sources = AsyncMock(
+            return_value=GroundingQueryResult(candidates=candidates, failed_sources=[])
+        )
 
         async def score_fn(cands, node_label, node_type=None):
             return [

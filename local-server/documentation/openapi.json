@@ -5568,7 +5568,7 @@
           "reference"
         ],
         "summary": "Search References",
-        "description": "Search for references across multiple sources.\n\nAggregates results from all sources (or the requested ones), queried at once.\nThere is no availability pre-check: each call goes through the reference proxy,\nso a repeated search is a cache hit. A source that raises or doesn't answer\nwithin SOURCE_QUERY_TIMEOUT_SECONDS is listed as failed and doesn't hold the\nresponse. The source adapters return no results on network errors, so a source\nthat fails fast is listed as searched with no results.\n\nArgs:\n    request: ReferenceSearchRequest with search parameters\n    sources: List of reference sources from dependency injection\n\nReturns:\n    ReferenceSearchResponseSchema with aggregated results from all sources\n\nRaises:\n    HTTPException: 400 if search term is invalid, 500 if no sources configured",
+        "description": "Search for references across multiple sources.\n\nAggregates results from all sources (or the requested ones), queried at once.\nThere is no availability pre-check: each call goes through the reference proxy,\nso a repeated search is a cache hit. A source that raises or doesn't answer\nwithin SOURCE_QUERY_TIMEOUT_SECONDS is listed in sources_failed with the reason,\nand the other sources' results still come back. A source with no match is\nlisted as searched.\n\nArgs:\n    request: ReferenceSearchRequest with search parameters\n    sources: List of reference sources from dependency injection\n\nReturns:\n    ReferenceSearchResponseSchema with aggregated results from all sources\n\nRaises:\n    HTTPException: 400 if search term is invalid, 500 if no sources configured",
         "operationId": "search_references_api_reference_search_post",
         "requestBody": {
           "content": {
@@ -5610,7 +5610,7 @@
           "reference"
         ],
         "summary": "Get Reference Relations",
-        "description": "Get relationships for a reference URI across multiple sources.\n\nAggregates relationships from all sources (or the requested ones), queried at\nonce. As with search, there is no availability pre-check; a source that raises or\ndoesn't answer within SOURCE_QUERY_TIMEOUT_SECONDS is listed as failed.\n\nArgs:\n    request: ReferenceRelationsRequest with URI to query\n    sources: List of reference sources from dependency injection\n\nReturns:\n    ReferenceRelationsResponseSchema with aggregated relationships\n\nRaises:\n    HTTPException: 400 if URI is invalid, 500 if no sources configured",
+        "description": "Get relationships for a reference URI across multiple sources.\n\nAggregates relationships from all sources (or the requested ones), queried at\nonce. As with search, there is no availability pre-check; a source that raises or\ndoesn't answer within SOURCE_QUERY_TIMEOUT_SECONDS is listed in sources_failed with\nthe reason.\n\nArgs:\n    request: ReferenceRelationsRequest with URI to query\n    sources: List of reference sources from dependency injection\n\nReturns:\n    ReferenceRelationsResponseSchema with aggregated relationships\n\nRaises:\n    HTTPException: 400 if URI is invalid, 500 if no sources configured",
         "operationId": "get_reference_relations_api_reference_relations_post",
         "requestBody": {
           "content": {
@@ -24126,11 +24126,11 @@
           },
           "sources_failed": {
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/ReferenceSourceFailureSchema"
             },
             "type": "array",
             "title": "Sources Failed",
-            "description": "Names of sources that failed or were unavailable"
+            "description": "Sources that failed or did not answer in time, each with the reason"
           },
           "total_relations": {
             "type": "integer",
@@ -24257,11 +24257,11 @@
           },
           "sources_failed": {
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/ReferenceSourceFailureSchema"
             },
             "type": "array",
             "title": "Sources Failed",
-            "description": "Names of sources that failed or were unavailable"
+            "description": "Sources that failed or did not answer in time, each with the reason"
           },
           "total_results": {
             "type": "integer",
@@ -24276,6 +24276,27 @@
         ],
         "title": "ReferenceSearchResponseSchema",
         "description": "Response containing search results aggregated from multiple sources."
+      },
+      "ReferenceSourceFailureSchema": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Source name"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason",
+            "description": "Plain-language reason, e.g. 'ConceptNet answered HTTP 502'"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "reason"
+        ],
+        "title": "ReferenceSourceFailureSchema",
+        "description": "A reference source that failed to answer, and why."
       },
       "ReferenceSourceStatusSchema": {
         "properties": {
