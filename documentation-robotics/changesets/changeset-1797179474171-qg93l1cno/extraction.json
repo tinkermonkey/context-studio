@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797179474171-qg93l1cno",
+  "changesetName": "one-duplicate-workflow-as-built",
+  "gitHead": "ae36d56f5e6730b0fe8ea5c3574a11edc6bfc569",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-13T16:33:03.353Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.test-accepted-as-another-gold-individual-test-a-relationship-whose-ends-merge-into-one-is-dropped-ed67e991",
+      "file": "local-server/tests/unit/scripts/test_extraction_benchmark_gold_check.py",
+      "symbol": "TestAcceptedAsAnotherGoldIndividual.test_a_relationship_whose_ends_merge_into_one_is_dropped_and_noted",
+      "name": "TestAcceptedAsAnotherGoldIndividual.test_a_relationship_whose_ends_merge_into_one_is_dropped_and_noted",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-accepted-as-another-gold-individual-test-accepted-as-an-individual-found-by-its-gold-name",
+      "file": "local-server/tests/unit/scripts/test_extraction_benchmark_gold_check.py",
+      "symbol": "TestAcceptedAsAnotherGoldIndividual.test_accepted_as_an_individual_found_by_its_gold_name",
+      "name": "TestAcceptedAsAnotherGoldIndividual.test_accepted_as_an_individual_found_by_its_gold_name",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-accepted-as-another-gold-individual-test-its-names-become-aliases-and-its-relationships-move",
+      "file": "local-server/tests/unit/scripts/test_extraction_benchmark_gold_check.py",
+      "symbol": "TestAcceptedAsAnotherGoldIndividual.test_its_names_become_aliases_and_its_relationships_move",
+      "name": "TestAcceptedAsAnotherGoldIndividual.test_its_names_become_aliases_and_its_relationships_move",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-write-gold-candidates-test-accepted-as-a-gold-individual-it-was-not-offered-is-an-alias-of-it",
+      "file": "local-server/tests/unit/scripts/test_extraction_benchmark_spurious.py",
+      "symbol": "TestWriteGoldCandidates.test_accepted_as_a_gold_individual_it_was_not_offered_is_an_alias_of_it",
+      "name": "TestWriteGoldCandidates.test_accepted_as_a_gold_individual_it_was_not_offered_is_an_alias_of_it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-write-gold-candidates-test-accepted-as-an-individual-that-is-no-gold-individual-is-noted",
+      "file": "local-server/tests/unit/scripts/test_extraction_benchmark_spurious.py",
+      "symbol": "TestWriteGoldCandidates.test_accepted_as_an_individual_that_is_no_gold_individual_is_noted",
+      "name": "TestWriteGoldCandidates.test_accepted_as_an_individual_that_is_no_gold_individual_is_noted",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-write-gold-candidates-test-accepted-as-one-another-candidate-made-is-an-alias-of-it-in-any-6400a690",
+      "file": "local-server/tests/unit/scripts/test_extraction_benchmark_spurious.py",
+      "symbol": "TestWriteGoldCandidates.test_accepted_as_one_another_candidate_made_is_an_alias_of_it_in_any_order",
+      "name": "TestWriteGoldCandidates.test_accepted_as_one_another_candidate_made_is_an_alias_of_it_in_any_order",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.the-review-page-applies-a-create-as-the-individual-it-may-duplicate-found-since-it-was-proposed",
+      "file": "ux/src/components/proposals/__tests__/ProposalReview.test.tsx",
+      "symbol": "the review page > applies a create as the individual it may duplicate, found since it was proposed",
+      "name": "the review page > applies a create as the individual it may duplicate, found since it was proposed",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.a-near-match-found-since-it-was-proposed-2135-one-duplicate-workflow-applies-the-create-as-that-282832f4",
+      "file": "ux/src/components/proposals/__tests__/ProposalSourcePassages.test.tsx",
+      "symbol": "a near match found since it was proposed (#2135: one duplicate workflow) > applies the create as that individual when chosen",
+      "name": "a near match found since it was proposed (#2135: one duplicate workflow) > applies the create as that individual when chosen",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.a-near-match-found-since-it-was-proposed-2135-one-duplicate-workflow-has-a-card-too-with-how-it-e32557c9",
+      "file": "ux/src/components/proposals/__tests__/ProposalSourcePassages.test.tsx",
+      "symbol": "a near match found since it was proposed (#2135: one duplicate workflow) > has a card too, with how it matched and where it landed from",
+      "name": "a near match found since it was proposed (#2135: one duplicate workflow) > has a card too, with how it matched and where it landed from",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.a-near-match-found-since-it-was-proposed-2135-one-duplicate-workflow-is-offered-in-the-near-match-402ffee8",
+      "file": "ux/src/components/proposals/__tests__/ProposalSourcePassages.test.tsx",
+      "symbol": "a near match found since it was proposed (#2135: one duplicate workflow) > is offered in the near-match choice with how it matched and where it came from",
+      "name": "a near match found since it was proposed (#2135: one duplicate workflow) > is offered in the near-match choice with how it matched and where it came from",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.a-near-match-found-since-it-was-proposed-2135-one-duplicate-workflow-offers-a-create-that-failed-on-a4ce3c7d",
+      "file": "ux/src/components/proposals/__tests__/ProposalSourcePassages.test.tsx",
+      "symbol": "a near match found since it was proposed (#2135: one duplicate workflow) > offers a create that failed on a title clash the clashing individual, chosen",
+      "name": "a near match found since it was proposed (#2135: one duplicate workflow) > offers a create that failed on a title clash the clashing individual, chosen",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.a-near-matchs-card-2135-has-no-card-for-create-new",
+      "file": "ux/src/components/proposals/__tests__/ProposalSourcePassages.test.tsx",
+      "symbol": "a near match's card (#2135) > has no card for Create new",
+      "name": "a near match's card (#2135) > has no card for Create new",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.a-near-matchs-card-2135-opens-on-hover-with-the-individuals-classes-description-and-relationships",
+      "file": "ux/src/components/proposals/__tests__/ProposalSourcePassages.test.tsx",
+      "symbol": "a near match's card (#2135) > opens on hover with the individual's classes, description and relationships",
+      "name": "a near match's card (#2135) > opens on hover with the individual's classes, description and relationships",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.a-near-matchs-card-2135-opens-on-keyboard-focus-too",
+      "file": "ux/src/components/proposals/__tests__/ProposalSourcePassages.test.tsx",
+      "symbol": "a near match's card (#2135) > opens on keyboard focus too",
+      "name": "a near match's card (#2135) > opens on keyboard focus too",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.near-matches-found-since-a-create-was-proposed-2135-is-held-by-a-bulk-accept-like-extractions-near-9db9a1fd",
+      "file": "ux/src/components/proposals/__tests__/sourceModel.test.ts",
+      "symbol": "near matches found since a create was proposed (#2135) > is held by a bulk accept like extraction's near matches",
+      "name": "near matches found since a create was proposed (#2135) > is held by a bulk accept like extraction's near matches",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.near-matches-found-since-a-create-was-proposed-2135-joins-extractions-matches-after-them-each-with-70a615fb",
+      "file": "ux/src/components/proposals/__tests__/sourceModel.test.ts",
+      "symbol": "near matches found since a create was proposed (#2135) > joins extraction's matches, after them, each with how it was found",
+      "name": "near matches found since a create was proposed (#2135) > joins extraction's matches, after them, each with how it was found",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.near-matches-found-since-a-create-was-proposed-2135-knows-the-individual-a-create-applied-as-once-fcad28c1",
+      "file": "ux/src/components/proposals/__tests__/sourceModel.test.ts",
+      "symbol": "near matches found since a create was proposed (#2135) > knows the individual a create applied as once the server keeps it as an alternative",
+      "name": "near matches found since a create was proposed (#2135) > knows the individual a create applied as once the server keeps it as an alternative",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.near-matches-found-since-a-create-was-proposed-2135-makes-a-create-with-only-a-late-match-a-near-3165f5b5",
+      "file": "ux/src/components/proposals/__tests__/sourceModel.test.ts",
+      "symbol": "near matches found since a create was proposed (#2135) > makes a create with only a late match a near match, opening on it",
+      "name": "near matches found since a create was proposed (#2135) > makes a create with only a late match a near match, opening on it",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.near-matches-found-since-a-create-was-proposed-2135-offers-a-failed-create-the-individual-it-e3543069",
+      "file": "ux/src/components/proposals/__tests__/sourceModel.test.ts",
+      "symbol": "near matches found since a create was proposed (#2135) > offers a failed create the individual it clashed with on its title, chosen first",
+      "name": "near matches found since a create was proposed (#2135) > offers a failed create the individual it clashed with on its title, chosen first",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.near-matches-found-since-a-create-was-proposed-2135-says-how-each-matched",
+      "file": "ux/src/components/proposals/__tests__/sourceModel.test.ts",
+      "symbol": "near matches found since a create was proposed (#2135) > says how each matched",
+      "name": "near matches found since a create was proposed (#2135) > says how each matched",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.subview.near-match-card",
+      "file": "ux/src/components/proposals/NearMatchCard.tsx",
+      "symbol": "NearMatchCard",
+      "name": "Near Match Card",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.actioncomponent.near-match-choice",
+      "file": "ux/src/components/proposals/SourcePassage.tsx",
+      "symbol": "NearMatchChoice",
+      "name": "Near Match Choice",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "ux.actioncomponent.use-possible-duplicate"
+  ],
+  "suggestedLinks": [
+    "ux.subview.review-inspector::composes::ux.actioncomponent.accept-with-another-title",
+    "ux.subview.review-inspector::composes::ux.actioncomponent.near-match-choice",
+    "ux.subview.review-inspector::composes::ux.actioncomponent.reverse-relationship-button"
+  ],
+  "suggestedDeletes": []
+}
