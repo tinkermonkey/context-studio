@@ -46,7 +46,12 @@
      "start": 15201,
      "end": 15264
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:51:48.791436Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "architectural-analysis",
@@ -67,7 +72,12 @@
      "start": 15442,
      "end": 15605
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:52:26.138716Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "architectural-synthesis",
@@ -88,7 +98,12 @@
      "start": 16459,
      "end": 16540
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:52:30.202493Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "architecture-evaluation",
@@ -108,7 +123,12 @@
      "start": 16735,
      "end": 16891
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:52:32.461567Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "architecture-evolution",
@@ -128,7 +148,12 @@
      "start": 17421,
      "end": 17573
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:52:36.587820Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "knowledge-management-and-communication",
@@ -154,7 +179,12 @@
      "start": 18942,
      "end": 19051
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:52:19.044358Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "design-reasoning-and-decision-making",
@@ -181,7 +211,12 @@
      "start": 14392,
      "end": 14627
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:52:56.058488Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "documentation",
@@ -202,7 +237,12 @@
      "start": 20333,
      "end": 20437
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:03.081198Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "architecture-recovery",
@@ -224,7 +264,12 @@
      "start": 24997,
      "end": 25239
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:10.093900Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "requirements-engineering",
@@ -246,7 +291,12 @@
      "start": 26723,
      "end": 26791
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:13.311141Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "architectural-kata",
@@ -269,7 +319,12 @@
      "start": 1054,
      "end": 1192
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:29.225271Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "component-right-sizing-cycle",
@@ -296,7 +351,12 @@
      "start": 21619,
      "end": 21679
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:42.855760Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "software-architect",
@@ -330,7 +390,12 @@
      "start": 14629,
      "end": 14770
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:47.424604Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "development-team",
@@ -357,7 +422,12 @@
      "start": 22324,
      "end": 22396
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:49.882308Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "business-managers",
@@ -374,7 +444,12 @@
      "start": 6927,
      "end": 7008
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:51.698333Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "owners",
@@ -391,7 +466,12 @@
      "start": 6927,
      "end": 7008
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:57.672784Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "users",
@@ -411,7 +491,12 @@
      "start": 6927,
      "end": 7008
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:53:58.991607Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "operators",
@@ -428,7 +513,12 @@
      "start": 6927,
      "end": 7008
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:00.140886Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "project-management",
@@ -446,7 +536,12 @@
      "start": 466,
      "end": 587
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:04.251680Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "agile-proponents",
@@ -463,7 +558,12 @@
      "start": 22653,
      "end": 22710
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:08.900612Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "everything-is-a-trade-off",
@@ -483,7 +583,12 @@
      "start": 877,
      "end": 905
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:13.163661Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "why-over-how",
@@ -503,7 +608,12 @@
      "start": 906,
      "end": 941
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:16.702187Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "separation-of-concerns",
@@ -517,7 +627,12 @@
      "start": 7321,
      "end": 7455
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:21.097364Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "conceptual-integrity",
@@ -534,12 +649,17 @@
      "start": 8898,
      "end": 9091
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:23.224461Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "last-responsible-moment",
    "title": "Decide at the last responsible moment",
-   "class": "motivation.principle",
+   "class": "motivation.driver",
    "tier": "core",
    "description": "Make an architectural decision only when there is enough information to justify and validate it, without delaying so long that the team is held up.",
    "aliases": [
@@ -551,7 +671,12 @@
      "start": 5577,
      "end": 5748
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:39.488259Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "fitness-functions",
@@ -568,7 +693,12 @@
      "start": 2304,
      "end": 2402
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:50.346872Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "collaborate-with-development-team",
@@ -582,7 +712,12 @@
      "start": 5401,
      "end": 5562
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:54:55.602938Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "single-decision-record",
@@ -604,7 +739,12 @@
      "start": 6549,
      "end": 6611
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:55:00.756821Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "reconsider-decisions-without-business-value",
@@ -618,7 +758,12 @@
      "start": 6626,
      "end": 6792
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:55:08.743609Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "decision-avoidance",
@@ -638,7 +783,12 @@
      "start": 5297,
      "end": 5400
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:09:53.484949Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "forgotten-decisions",
@@ -658,7 +808,12 @@
    ],
    "aliases": [
     "Anti-pattern: decisions forgotten, undocumented or not understood"
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:10:46.840437Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "multitude-of-stakeholders",
@@ -692,11 +847,16 @@
    ],
    "data": {
     "category": "architecture"
+   },
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:56:52.477155Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
    }
   },
   {
    "key": "quality-driven",
-   "title": "Quality-driven",
+   "title": "Architecture is related to quality",
    "class": "motivation.principle",
    "tier": "core",
    "description": "The current insight that a system's architecture is more closely related to its quality attributes than to its functionality and data flow.",
@@ -712,10 +872,16 @@
     }
    ],
    "aliases": [
-    "Quality-driven architecture"
+    "Quality-driven architecture",
+    "Quality-driven"
    ],
    "data": {
     "category": "architecture"
+   },
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:57:41.132219Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
    }
   },
   {
@@ -733,7 +899,12 @@
      "start": 8446,
      "end": 8591
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:58:02.991579Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "conways-law",
@@ -760,7 +931,12 @@
      "start": 9632,
      "end": 9655
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:58:31.375159Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "synchronous-communication-entangles",
@@ -778,7 +954,12 @@
      "start": 1295,
      "end": 1427
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:58:37.645151Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "growing-complexity",
@@ -795,7 +976,12 @@
      "start": 2242,
      "end": 2303
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:58:42.944186Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "big-design-up-front",
@@ -816,7 +1002,12 @@
      "start": 22563,
      "end": 22651
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:58:48.155935Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "architecture-erosion",
@@ -842,7 +1033,12 @@
      "start": 24144,
      "end": 24272
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:58:54.354206Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "architectural-violations",
@@ -859,7 +1055,12 @@
      "start": 23606,
      "end": 23632
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:59:02.853759Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "technical-debt",
@@ -879,7 +1080,12 @@
      "start": 23634,
      "end": 23670
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:59:05.318295Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "knowledge-vaporization",
@@ -896,7 +1102,12 @@
      "start": 23676,
      "end": 23700
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T16:59:07.613089Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "value-basis-for-analysis",
@@ -914,7 +1125,12 @@
      "start": 9812,
      "end": 9907
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:02:18.180294Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "value-reuse",
@@ -937,7 +1153,12 @@
      "start": 1570,
      "end": 1624
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:02:25.072788Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "value-early-decisions",
@@ -955,7 +1176,12 @@
      "start": 10574,
      "end": 10680
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:02:29.486308Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "value-communication",
@@ -978,7 +1204,12 @@
      "start": 1430,
      "end": 1510
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:03:00.372997Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "value-risk-management",
@@ -996,7 +1227,12 @@
      "start": 11227,
      "end": 11257
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:03:03.635308Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "value-cost-reduction",
@@ -1017,7 +1253,12 @@
      "start": 11327,
      "end": 11355
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:03:05.490456Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "scope-macroscopic-structure",
@@ -1031,7 +1272,12 @@
      "start": 2474,
      "end": 2586
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:03:24.669526Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "scope-important-stuff",
@@ -1048,7 +1294,12 @@
      "start": 2732,
      "end": 2927
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:03:30.528966Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "scope-fundamental-to-understanding",
@@ -1062,7 +1313,12 @@
      "start": 2930,
      "end": 3004
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:03:42.158149Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "scope-hard-to-change",
@@ -1084,7 +1340,12 @@
      "start": 590,
      "end": 702
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:03:54.441794Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "scope-design-decisions",
@@ -1101,7 +1362,12 @@
      "start": 3369,
      "end": 3604
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:04:15.591008Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "architecture-pattern",
@@ -1119,7 +1385,12 @@
      "start": 3954,
      "end": 4178
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:04:20.920000Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "architecture-style",
@@ -1138,7 +1409,12 @@
      "start": 4516,
      "end": 4736
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:04:25.321680Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "architecture-decision-record",
@@ -1156,7 +1432,12 @@
      "start": 6224,
      "end": 6314
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:04:29.524992Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "architectural-views",
@@ -1182,11 +1463,16 @@
      "start": 20438,
      "end": 20484
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:04:31.284947Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "static-view",
-   "title": "Static view",
+   "title": "Static code view",
    "class": "business.businessobject",
    "tier": "supporting",
    "description": "The view showing the code structure of the system.",
@@ -1199,7 +1485,15 @@
      "start": 20509,
      "end": 20563
     }
-   ]
+   ],
+   "aliases": [
+    "Static view"
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:04:50.322271Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "dynamic-view",
@@ -1216,7 +1510,12 @@
      "start": 20565,
      "end": 20630
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:28.749880Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "deployment-view",
@@ -1233,7 +1532,12 @@
      "start": 20636,
      "end": 20710
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:30.085480Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "availability",
@@ -1250,7 +1554,12 @@
      "start": 14824,
      "end": 14872
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:34.677032Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "fault-tolerance",
@@ -1270,7 +1579,12 @@
      "start": 14824,
      "end": 14872
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:36.702394Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "security",
@@ -1287,7 +1601,12 @@
      "start": 14824,
      "end": 14872
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:38.858862Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "testability",
@@ -1304,7 +1623,12 @@
      "start": 14864,
      "end": 14940
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:40.447891Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "recoverability",
@@ -1321,7 +1645,12 @@
      "start": 14864,
      "end": 14940
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:41.591926Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "agility",
@@ -1338,7 +1667,12 @@
      "start": 14864,
      "end": 14940
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:43.142409Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "performance",
@@ -1363,7 +1697,12 @@
    ],
    "aliases": [
     "Performance efficiency"
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:44.670055Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "extensibility",
@@ -1380,7 +1719,12 @@
      "start": 14981,
      "end": 15052
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:47.447882Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "scalability",
@@ -1397,7 +1741,12 @@
      "start": 14981,
      "end": 15052
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:49.581277Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "adaptability",
@@ -1414,7 +1763,12 @@
      "start": 14981,
      "end": 15052
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:50.548053Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "interoperability",
@@ -1431,7 +1785,12 @@
      "start": 14981,
      "end": 15052
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:51.428925Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "feasibility",
@@ -1448,7 +1807,12 @@
      "start": 15083,
      "end": 15118
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:52.191725Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "simplicity",
@@ -1465,7 +1829,12 @@
      "start": 15083,
      "end": 15118
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:53.205810Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "maintainability",
@@ -1482,7 +1851,12 @@
      "start": 15143,
      "end": 15198
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:54.193732Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "deployability",
@@ -1499,7 +1873,12 @@
      "start": 15143,
      "end": 15198
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:54.876069Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "reliability",
@@ -1516,7 +1895,12 @@
      "start": 15834,
      "end": 15951
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:56.143363Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "operability",
@@ -1533,7 +1917,12 @@
      "start": 15834,
      "end": 15951
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:56.788195Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "compatibility",
@@ -1550,7 +1939,12 @@
      "start": 15834,
      "end": 15951
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:57.490533Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "transferability",
@@ -1567,7 +1961,12 @@
      "start": 15993,
      "end": 16084
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:05:58.597476Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "backward-compatibility",
@@ -1584,7 +1983,12 @@
      "start": 8041,
      "end": 8187
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:06:00.155527Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "usability",
@@ -1601,7 +2005,12 @@
      "start": 8041,
      "end": 8187
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:06:36.475793Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "high-customer-satisfaction",
@@ -1622,7 +2031,12 @@
      "start": 14787,
      "end": 14845
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:06:41.576292Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "mergers-and-acquisitions",
@@ -1643,7 +2057,12 @@
      "start": 14944,
      "end": 15003
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:06:46.869682Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "constrained-budget-and-time",
@@ -1661,7 +2080,12 @@
      "start": 15055,
      "end": 15118
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:06:50.829083Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "faster-time-to-market",
@@ -1682,7 +2106,12 @@
      "start": 15121,
      "end": 15199
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:06:57.403524Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "key": "locality-criterion",
@@ -1702,7 +2131,12 @@
      "start": 26161,
      "end": 26312
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:02.197882Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   }
  ],
  "relationships": [
@@ -1717,7 +2151,12 @@
      "start": 15201,
      "end": 15264
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:07.105595Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "software-architect",
@@ -1730,7 +2169,12 @@
      "start": 18280,
      "end": 18396
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:34.924301Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "software-architecture",
@@ -1743,7 +2187,12 @@
      "start": 15201,
      "end": 15264
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:39.041502Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "software-architect",
@@ -1756,7 +2205,12 @@
      "start": 18280,
      "end": 18396
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:41.846767Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "software-architecture",
@@ -1769,7 +2223,12 @@
      "start": 15201,
      "end": 15264
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:43.367757Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "software-architect",
@@ -1782,7 +2241,12 @@
      "start": 18280,
      "end": 18396
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:44.591987Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "software-architecture",
@@ -1795,7 +2259,12 @@
      "start": 15201,
      "end": 15264
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:45.809788Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "software-architect",
@@ -1808,7 +2277,12 @@
      "start": 18280,
      "end": 18396
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:47.002746Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "software-architecture",
@@ -1821,7 +2295,12 @@
      "start": 18023,
      "end": 18132
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:51.468203Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "software-architect",
@@ -1834,7 +2313,12 @@
      "start": 18411,
      "end": 18503
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:53.816498Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "software-architecture",
@@ -1847,7 +2331,12 @@
      "start": 18023,
      "end": 18132
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:55.417327Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "software-architect",
@@ -1860,7 +2349,12 @@
      "start": 18411,
      "end": 18503
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:56.694284Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "software-architecture",
@@ -1873,7 +2367,12 @@
      "start": 18023,
      "end": 18132
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:58.278108Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "software-architect",
@@ -1886,7 +2385,12 @@
      "start": 18411,
      "end": 18503
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:07:59.618100Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "documentation",
@@ -1899,7 +2403,12 @@
      "start": 20438,
      "end": 20484
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:00.539202Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "architectural-violations",
@@ -1912,7 +2421,12 @@
      "start": 23537,
      "end": 23605
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:01.440907Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "technical-debt",
@@ -1925,7 +2439,12 @@
      "start": 23537,
      "end": 23605
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:02.674761Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "knowledge-vaporization",
@@ -1938,7 +2457,12 @@
      "start": 23537,
      "end": 23605
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:03.460420Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "availability",
@@ -1951,7 +2475,12 @@
      "start": 14787,
      "end": 14941
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:04.205989Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "fault-tolerance",
@@ -1964,7 +2493,12 @@
      "start": 14787,
      "end": 14941
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:05.060653Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "security",
@@ -1977,7 +2511,12 @@
      "start": 14787,
      "end": 14941
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:05.960214Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "testability",
@@ -1990,7 +2529,12 @@
      "start": 14787,
      "end": 14941
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:06.833009Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "recoverability",
@@ -2003,7 +2547,12 @@
      "start": 14787,
      "end": 14941
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:10.978553Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "agility",
@@ -2016,7 +2565,12 @@
      "start": 14787,
      "end": 14941
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:13.416594Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "performance",
@@ -2029,7 +2583,12 @@
      "start": 14787,
      "end": 14941
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:14.805438Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "mergers-and-acquisitions",
@@ -2042,7 +2601,12 @@
      "start": 14944,
      "end": 15052
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:15.931161Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "mergers-and-acquisitions",
@@ -2055,7 +2619,12 @@
      "start": 14944,
      "end": 15052
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:17.016224Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "mergers-and-acquisitions",
@@ -2068,7 +2637,12 @@
      "start": 14944,
      "end": 15052
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:18.178725Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "mergers-and-acquisitions",
@@ -2081,7 +2655,12 @@
      "start": 14944,
      "end": 15052
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:20.252336Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "constrained-budget-and-time",
@@ -2094,7 +2673,12 @@
      "start": 15055,
      "end": 15118
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:21.711397Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "constrained-budget-and-time",
@@ -2107,7 +2691,12 @@
      "start": 15055,
      "end": 15118
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:23.369747Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "maintainability",
@@ -2120,7 +2709,12 @@
      "start": 15121,
      "end": 15199
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:25.482069Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "testability",
@@ -2133,7 +2727,12 @@
      "start": 15121,
      "end": 15199
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:28.104275Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "deployability",
@@ -2146,7 +2745,12 @@
      "start": 15121,
      "end": 15199
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:31.768155Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "business-managers",
@@ -2159,7 +2763,12 @@
      "start": 6893,
      "end": 7009
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:34.018406Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "owners",
@@ -2172,7 +2781,12 @@
      "start": 6893,
      "end": 7009
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:35.464227Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "users",
@@ -2185,7 +2799,12 @@
      "start": 6893,
      "end": 7009
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:36.652433Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "operators",
@@ -2198,7 +2817,12 @@
      "start": 6893,
      "end": 7009
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:37.537899Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "architectural-analysis",
@@ -2211,7 +2835,12 @@
      "start": 16541,
      "end": 16618
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:38.468835Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "architecture-evaluation",
@@ -2224,33 +2853,12 @@
      "start": 16656,
      "end": 16733
     }
-   ]
-  },
-  {
-   "source": "decision-avoidance",
-   "predicate": "influence",
-   "target": "collaborate-with-development-team",
-   "tier": "supporting",
-   "evidence": [
-    {
-     "quote": "To address this, ongoing and close collaboration with the development team is often necessary",
-     "start": 5401,
-     "end": 5494
-    }
-   ]
-  },
-  {
-   "source": "decision-avoidance",
-   "predicate": "influence",
-   "target": "last-responsible-moment",
-   "tier": "supporting",
-   "evidence": [
-    {
-     "quote": "Additionally, decisions are typically made at the \"last responsible moment,\"",
-     "start": 5563,
-     "end": 5639
-    }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:08:39.261743Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "forgotten-decisions",
@@ -2263,7 +2871,12 @@
      "start": 6060,
      "end": 6160
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:10:51.944815Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "growing-complexity",
@@ -2276,7 +2889,12 @@
      "start": 2242,
      "end": 2402
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:10:53.843322Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   },
   {
    "source": "agile-proponents",
@@ -2289,7 +2907,12 @@
      "start": 22563,
      "end": 22711
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-13T17:10:55.290566Z",
+    "proposal": "d57fa171-8d4b-487f-9842-8b162ee8aed7"
+   }
   }
  ],
  "excluded": [
