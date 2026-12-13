@@ -256,7 +256,7 @@ def decide(proposal, seq, status, decision=None, **fields):
     """Set an operation's outcome and return its decision, as the gold API lists it."""
     operation = next(o for o in proposal["operations"] if o["seq"] == seq)
     operation["status"] = status
-    for name in ("reason", "reason_code", "applied_fields", "result_entity_id"):
+    for name in ("reason", "reason_code", "applied_fields", "result_entity_id", "matched"):
         if fields.get(name) is not None:
             operation[name] = fields[name]
     return {
@@ -397,6 +397,44 @@ class TestWriteGoldCandidates:
 
         assert result.gold["individuals"] == []
         assert any("'gitaly', which is no longer in the file" in note for note in result.notes)
+
+    def test_accepted_as_a_gold_individual_it_was_not_offered_is_an_alias_of_it(self):
+        # #2135: a near match found since it was proposed, not one of its alternatives
+        proposal = candidates_proposal()
+        decision = decide(proposal, 2, "applied", result_entity_id="ent-gitaly", matched=True)
+
+        result = rewrite_gold(
+            gold_file(), proposal, [decision], CLASS_REF, gold_keys={"ent-gitaly": "gitaly"}
+        )
+
+        assert [i["key"] for i in result.gold["individuals"]] == ["gitaly"]
+        assert result.gold["individuals"][0]["aliases"] == ["Puma"]
+
+    @pytest.mark.parametrize("new_first", [True, False])
+    def test_accepted_as_one_another_candidate_made_is_an_alias_of_it_in_any_order(self, new_first):
+        # #2135: one landed earlier in the same review; the seqs decide nothing
+        proposal = candidates_proposal()
+        made, matched = (2, 1) if new_first else (1, 2)
+        decisions = [
+            decide(proposal, made, "applied", result_entity_id="ent-made"),
+            decide(proposal, matched, "applied", result_entity_id="ent-made", matched=True),
+        ]
+
+        written = rewrite(gold_file(), proposal, decisions)
+
+        titles = {1: "Gitaly service", 2: "Puma"}
+        added = written["individuals"][1:]
+        assert [i["title"] for i in added] == [titles[made]]
+        assert added[0]["aliases"] == [titles[matched]]
+
+    def test_accepted_as_an_individual_that_is_no_gold_individual_is_noted(self):
+        proposal = candidates_proposal()
+        decision = decide(proposal, 2, "applied", result_entity_id="ent-other", matched=True)
+
+        result = rewrite_gold(gold_file(), proposal, [decision], CLASS_REF)
+
+        assert result.gold == gold_file()
+        assert any("ent-other, which is no gold individual" in n for n in result.notes)
 
     def test_undecided_candidates_change_nothing_and_writing_again_adds_nothing(self):
         proposal = candidates_proposal()

@@ -415,15 +415,10 @@ export function useInspectorModel(
     return outcome.proposal.operations;
   };
 
-  const decide = async (
-    decided: ProposedOperation,
-    decision: Decision,
-    /** An existing individual to apply the create as, in place of the near match chosen (#2067). */
-    useExisting?: string,
-  ) => {
+  const decide = async (decided: ProposedOperation, decision: Decision) => {
     if (!deciding || actions.busy) return;
     const edit = decision.kind === "edit" ? decision.edit : undefined;
-    const existing = useExisting ? chosenAlternative(useExisting) : existingOf(decided);
+    const existing = existingOf(decided);
     // The server takes an existing individual or a class or title edit, never both.
     if ((decision.kind === "class" || decision.kind === "title") && existing) return;
     // A decided one is decided again: checked first, so a refusal reopens nothing.
@@ -604,7 +599,6 @@ export function useInspectorModel(
       deciding,
       busy: actions.busy || splitIndividual.isPending,
       onCorrect: () => void decide(operation, { kind: "correct" }),
-      onUseExisting: (individualId) => void decide(operation, { kind: "correct" }, individualId),
       onPickClass: (classId) => void decide(operation, { kind: "class", classId }),
       onAcceptWithTitle: (title, classId) =>
         void decide(operation, { kind: "title", title, classId }),

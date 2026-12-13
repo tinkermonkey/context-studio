@@ -4,12 +4,7 @@ import type { ChangeProposal, ProposedOperation } from "@/api/services/proposals
 import type { components } from "@/api/types";
 import { ReviewTripleEditor } from "./ReviewTripleEditor";
 import { InUseResolver } from "../InUseResolver";
-import {
-  blockersOf,
-  isTripleEditable,
-  staleCauseText,
-  type StaleCause,
-} from "../decisionModel";
+import { blockersOf, isTripleEditable, staleCauseText, type StaleCause } from "../decisionModel";
 import type { TripleSource } from "../proposalModel";
 import { NearMatchChoice } from "../SourcePassage";
 import {
@@ -226,6 +221,7 @@ export function TypeDecision({
                 choice={nearChoice}
                 onChoose={setNearChoice}
                 disabled={actions.busy}
+                cardBeside="#review-inspector"
               />
             )}
             {resolver && (
