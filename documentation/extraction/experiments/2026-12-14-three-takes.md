@@ -64,11 +64,10 @@ Written on 2026-12-14, before the first paid take.
 - Budget: approved by the owner on 2026-12-14 (three takes of each implementation on the ten
   documents); the script's cap is $150. Actual cost **$23.10** by the ledger of every paid call:
   6,596 calls, 6.42M input tokens, 0.17M written to the prompt cache, 121.7M read from it, and
-  3.04M output tokens. `single_call` $20.23 (about $6.70 a take of ten documents, $0.67 a
-  document), `find_then_type` $2.87 (about $0.96 a take, $0.10 a document). $1.61 of it is calls
-  lost when the Anthropic workspace's usage limit stopped the first run partway through
-  `edit_check` (a take that fails saves nothing, so that document was recorded again once the
-  limit was raised).
+  3.04M output tokens. `single_call` $20.22 (about $6.70 a take of ten documents, $0.67 a
+  document), `find_then_type` $2.88 (about $0.96 a take, $0.10 a document). The Anthropic
+  workspace's usage limit stopped the first run at `edit_check`; the calls it refused were not
+  answered and are not in the ledger, and the document was recorded once the limit was raised.
 
 ## Results
 
@@ -129,8 +128,8 @@ new.
 | `wikimedia_enterprise` | 0.654 (0.050) | 0.479 (0.067) |
 
 - **`single_call` stays well ahead.** Over takes 2-4 it leads `find_then_type` by 0.250 typed F1 on
-  dev and 0.360 on the holdout, every take by at least 0.242 and 0.347: three to four times the
-  noise threshold.
+  dev and 0.360 on the holdout, every take by at least 0.242 and 0.347: three times the noise
+  threshold on dev and four and a half on the holdout.
 - **A whole take of `single_call` moves its split means little.** Dev typed F1 ranges over 0.033
   across the four takes and the holdout's over 0.053; dev relationship recall over 0.018. Its new
   takes score a little above the committed one (dev 0.598 against 0.576), within that range.
@@ -162,8 +161,8 @@ By the rule set in advance:
 
 - **`single_call` is confirmed** as the default: it leads by 0.250 (dev) and 0.360 (holdout) typed
   F1, at least 0.08 on both, and every take is ahead on both.
-- **The noise threshold of 0.08 holds on ten documents.** The largest move of a split mean between
-  any two takes of either implementation is 0.053 (`single_call`'s holdout typed F1); on dev it is
+- **The noise threshold of 0.08 holds on ten documents.** The largest move of a split's mean typed F1
+  between any two takes of either implementation is 0.053 (`single_call`'s holdout typed F1); on dev it is
   0.033. The threshold stays as stated on [the current state](../README.md#how-quality-is-measured).
 - **Gardening.** `open_v1` was already deleted (#2038). The other two implementations lose by far
   more than the threshold and stay on stated grounds, so three remain selectable:

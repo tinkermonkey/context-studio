@@ -6,12 +6,13 @@ over takes is measured, and how the ledger of paid calls is summed.
 import json
 import os
 import sys
+from types import SimpleNamespace
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 from scripts import benchmark_takes
 from scripts.benchmark_replay import cassette_path, resolve_target
-from scripts.benchmark_takes import ledger_cost, recorded_takes, spread, take_path
+from scripts.benchmark_takes import ledger_cost, recorded_takes, score_takes, spread, take_path
 
 
 def test_take_one_is_the_committed_recording_and_later_takes_have_folders_of_their_own():
@@ -62,3 +63,40 @@ def test_ledger_cost_sums_calls_tokens_and_dollars_by_take(tmp_path, monkeypatch
     }
     assert cost["total"]["calls"] == 3
     assert cost["total"]["usd"] == 0.875
+
+
+def test_only_takes_scored_whole_count_toward_the_spread_and_the_paired_deltas(monkeypatch):
+    # take 2 of find_then_type was not recorded: it must not move either implementation's
+    # spread, nor appear among the paired deltas; take 3 is scored for both.
+    typed = {("single_call", 2): 0.6, ("single_call", 3): 0.5, ("find_then_type", 3): 0.3}
+    measures = {"typed_f1": 0.0, "f1": 0.0, "relationship_recall": 0.0}
+
+    async def replay(target, take):
+        value = typed.get((target.implementation, take))
+        if value is None:
+            return []
+        return [
+            SimpleNamespace(document_id="a", score=SimpleNamespace(metrics={"typed_f1": value}))
+        ]
+
+    def summarize(results, target):
+        if not results:
+            return {"status": "not_recorded", "documents": 0, "dev": {}, "holdout": {}}
+        value = results[0].score.metrics["typed_f1"]
+        split = {**measures, "typed_f1": value}
+        return {"status": "scored", "documents": 1, "dev": split, "holdout": split}
+
+    monkeypatch.setattr(benchmark_takes, "recorded_takes", lambda target: [2, 3])
+    monkeypatch.setattr(benchmark_takes, "replay_take", replay)
+    monkeypatch.setattr(benchmark_takes, "summarize", summarize)
+    monkeypatch.setattr(benchmark_takes, "benchmark_documents", lambda: ["a"])
+
+    report = score_takes()
+
+    single, find = report["targets"]["single_call"], report["targets"]["find_then_type"]
+    assert single["spread"]["dev_typed_f1"] == {"mean": 0.55, "range": 0.1, "sd": 0.0707}
+    assert find["takes"][2]["status"] == "not_recorded"
+    assert find["spread"]["dev_typed_f1"] == {"mean": 0.3, "range": 0.0, "sd": 0.0}
+    assert find["document_spread"] == {"a": {"mean": 0.3, "range": 0.0, "sd": 0.0}}
+    assert list(report["paired_deltas"]["by_take"]) == [3]
+    assert report["paired_deltas"]["by_take"][3]["dev_typed_f1"] == 0.2
