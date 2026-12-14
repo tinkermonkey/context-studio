@@ -794,19 +794,21 @@ product.milestone.n-0-2-0-desktop-app-ready-to-distribute:
   name: 0.2.0 — Desktop app ready to distribute
   description: "The macOS desktop app in a state worth handing to someone else, short of Apple signing: a pinned, smaller payload, clear upstream errors, demo data from the repo, readable UI in both canvas modes, graph views on Heimdall's current components, and bulk proposal operations. GitHub milestone 30; takes in the former Design system and visualization milestone."
   attributes:
-    status: active
+    status: completed
     documentation: |-
       The macOS desktop app in a state worth handing to someone else, short of Apple signing: a pinned, smaller payload, clear upstream errors, demo data from the repo, readable UI in both canvas modes, graph views on Heimdall's current components, and bulk proposal operations. GitHub milestone 30; takes in the former Design system and visualization milestone.
 
-      - [ ] The payload's packages are pinned to the versions the tests run (#1858)
-      - [ ] Embeddings run without PyTorch, or the payload size it costs is justified (#1880)
-      - [ ] A reference service that is down gives the user a clear error (#1877)
-      - [ ] A fresh workspace reaches the demo state from the repo's demo datasets, and first run offers the user-facing ones (#1939)
-      - [ ] Drawer labels, inputs and checkboxes read correctly in both canvas modes (#1545, #1321)
-      - [ ] The graph views use Heimdall's current graph components, with searchable selectors, a labelled data graph, a schema graph and nodes linked to entity pages (#1448, #1318, #1319, #1320)
-      - [ ] Proposal authors can delete or move by filter as one reviewed operation (#1468)
-      - [ ] The UX runs on Heimdall 0.24.0 or later (#2126)
-      - [ ] A changelog covers the milestone and every version file says 0.2.0 (#2127)
+      Reached 2026-12-13, released as v0.2.0 (a tag and a GitHub release with the changelog's notes, no DMG until the notarized release).
+
+      - [x] The payload's packages are pinned to the versions the tests run (#1858)
+      - [x] Embeddings run without PyTorch, or the payload size it costs is justified (#1880)
+      - [x] A reference service that is down gives the user a clear error (#1877)
+      - [x] A fresh workspace reaches the demo state from the repo's demo datasets, and first run offers the user-facing ones (#1939)
+      - [x] Drawer labels, inputs and checkboxes read correctly in both canvas modes (#1545, #1321)
+      - [x] The graph views use Heimdall's current graph components, with searchable selectors, a labelled data graph, a schema graph and nodes linked to entity pages (#1448, #1318, #1319, #1320)
+      - [x] Proposal authors can delete or move by filter as one reviewed operation (#1468)
+      - [x] The UX runs on Heimdall 0.24.0 or later (#2126)
+      - [x] A changelog covers the milestone and every version file says 0.2.0 (#2127)
   metadata:
     created_at: 2026-12-13T14:16:30.745Z
     updated_at: 2026-12-13T14:16:30.745Z
