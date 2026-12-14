@@ -1,6 +1,6 @@
 # Extraction pipelines: current state
 
-**As of 2026-12-13.** This is the single place that says what the extraction pipelines are, how good they are, and what is undecided. Experiments and their results are in [experiments/](experiments/README.md). When something here changes, update this page in the same pull request.
+**As of 2026-12-14.** This is the single place that says what the extraction pipelines are, how good they are, and what is undecided. Experiments and their results are in [experiments/](experiments/README.md). When something here changes, update this page in the same pull request.
 
 ## The task
 
@@ -67,7 +67,7 @@ An older corpus of short test passages (`fixtures/pipelines/individual_extractio
 
 ## Best current numbers
 
-**On all ten documents** ([the ten-document benchmark](experiments/2026-12-05-ten-document-benchmark.md), one take each, the pinned scores since 2026-12-13): `single_call` typed F1 0.574 dev, 0.581 holdout, relationship recall 0.286 / 0.107; `find_then_type` 0.367 dev, 0.219 holdout, relationship recall 0.064 / 0.000. `find_then_type` proposes nothing on `software_design_pattern`. These are not comparable with the three-document numbers below.
+**On all ten documents** ([the ten-document benchmark](experiments/2026-12-05-ten-document-benchmark.md), one take each, the pinned scores since 2026-12-13): `single_call` typed F1 0.574 dev, 0.581 holdout, relationship recall 0.286 / 0.107; `find_then_type` 0.367 dev, 0.219 holdout, relationship recall 0.064 / 0.000. `find_then_type` proposes nothing on `software_design_pattern`: its typing answers "none" to every mention. These are not comparable with the three-document numbers below.
 
 On the first three documents: three takes per arm, mean typed F1, from the [head-to-head](experiments/2026-11-15-head-to-head.md) unless noted.
 
@@ -122,7 +122,7 @@ In user terms, in its first take `single_call` finds about 65% of what the gold 
 - **As an implementation, the single call holds up** (three takes on the checked gold, typed F1 0.560 dev and 0.607 holdout): through the app's path it scores within noise of the head-to-head's single call and above every `find_then_type` take. It listed more individuals than the head-to-head's call did, trading precision for recall; why is not established.
 - **Relationships are unsolved, but the relate step after the single call is the best yet.** A single call proposes 92% schema-invalid relationships when it is not told which class pairs each predicate allows, though it links the right pairs more often than the pipeline. The schema-constrained relate step on Opus after the single call reaches relationship recall 0.27 dev and 0.14 holdout (three takes), against near zero for every approach before it; one Opus call given the allowed types (R1) is within noise of it (+0.04 dev, −0.02 holdout). The [relationship experiment](experiments/2026-11-17-relationships.md) separates part of it: the same per-chunk step on Haiku over Opus's individuals scored 0.164 dev (three takes), so Opus in the relate step roughly doubles dev recall.
 - **Relationships follow the individuals, and a model given the allowed types keeps to them.** The per-chunk relate stage scores holdout recall 0.018 over `find_then_type`'s individuals and 0.152 over Opus's. A single call given only the predicates proposes 92% invalid relationships; given the allowed (source class, predicate, target class) types it proposed none in 466, and dev recall rose from 0.04 to 0.32. Given the gold individuals, a whole-document Opus call recovers 0.65-0.77 of gold relationships, the per-chunk Haiku stage 0.31-0.61: what limits relationships now is mostly the individuals.
-- **Typing says "none" too often** for about a quarter of gold-named mentions, partly because each mention is typed from its first occurrence only. Rewording the rule trades misses for mistypes. Whole definitions did not help.
+- **Typing says "none" too often** for about a quarter of gold-named mentions on the first three documents, partly because each mention is typed from its first occurrence only. Rewording the rule trades misses for mistypes. Whole definitions did not help. On the ten documents it is worst where a document describes a general subject rather than one system: the three encyclopedia articles keep a sixth or less of the gold individuals the find stage surfaced, and `software_design_pattern` none ([ten-document benchmark](experiments/2026-12-05-ten-document-benchmark.md#why-find_then_type-proposes-nothing-on-software_design_pattern)).
 - **Decision models (Clef)** type worse than Haiku against the full catalog and did not help as a final chooser. Agreement between two models identifies a subset (63-70% of mentions) that is about 90% right; this gating has not been built.
 - **Local NLP mention finding** (spaCy, GLiNER2) finds many candidates at low precision and cannot type; [parse, shortlist, pick](experiments/2026-11-14-parse-shortlist-pick.md) scored 0.13.
 

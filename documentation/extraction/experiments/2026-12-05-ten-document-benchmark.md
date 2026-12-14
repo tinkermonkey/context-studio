@@ -66,11 +66,58 @@ The holdout is reported only as its means.
 
 - **`single_call` leads by about 0.21 typed F1 on dev and 0.36 on the holdout**, more than the
   three-document benchmark showed (0.09 dev, 0.13 holdout, one take each).
-- **`find_then_type` proposes nothing on `software_design_pattern`.** Its recording answers every
-  prompt (142 calls), and no individual reaches the plan. Why is not established.
+- **`find_then_type` proposes nothing on `software_design_pattern`, because its typing stage
+  answers "none" to every mention** (#2151; see [below](#why-find_then_type-proposes-nothing-on-software_design_pattern)).
+  Its find stage surfaced 14 of the 20 gold individuals.
 - **`software_design_pattern` is hard for both.** Its gold shrank from 28 to 20 when the reviewer
   excluded ten pattern categories as a schema gap, and `single_call`'s precision there is 0.09: 9 of
   every 10 things it proposes match nothing in gold.
+
+### Why `find_then_type` proposes nothing on `software_design_pattern`
+
+Found on 2026-12-14 (#2151) by replaying the recording, free. The recording's 142 calls are 4 find
+calls, one per chunk, and 138 typing calls, one per distinct mention. All 138 typing answers are
+`{"class": "none"}`, so no typing triple is made, the relate stage has nothing to relate, and the
+plan is empty. The individuals are not lost in merging or planning: replayed with every mention
+typed as one class, the same run plans 136 creates.
+
+It is not a defect in what the stage is sent. Each typing prompt holds the whole class catalog,
+including the classes gold uses (`motivation.value`, `motivation.assessment`, `motivation.meaning`,
+`motivation.stakeholder`), a passage around the mention, and the mention's quote. Claude Haiku 5.5
+declined them all, the 14 that name a gold individual among them: "Patterns speed up development"
+(gold `motivation.value`), "Inappropriate use increases complexity" and "No single standard
+documentation format" (`motivation.assessment`), "Software design pattern" (`motivation.meaning`).
+The typing rule asks for "none" when a mention is "a passing example, a generic term, or a repeat
+of a heading", and in an encyclopedia article about a kind of software practice, rather than about
+one system, the model reads nearly every mention as a generic term. Most of the mentions are in
+fact the pattern names the gold excludes as a schema gap (84 of the 136), but the model declined
+the rest too.
+
+The same reading costs `find_then_type` most of its recall on the other general documents. Gold
+individuals the find stage surfaced (scored with every mention typed as one class, relationships
+left out) against those still matched after typing, from the recordings:
+
+| document | gold | surfaced by find | kept after typing | kept |
+|---|---|---|---|---|
+| `gitlab_architecture` | 151 | 98 | 90 | 92% |
+| `edit_check` | 73 | 47 | 37 | 79% |
+| `mastodon_scaling` | 78 | 54 | 41 | 76% |
+| `wikimedia_enterprise` | 124 | 85 | 60 | 71% |
+| `mastodon_overview` | 20 | 18 | 12 | 67% |
+| `activitypub` (holdout) | 135 | 82 | 34 | 41% |
+| `aosa_llvm` | 89 | 48 | 14 | 29% |
+| `software_architecture` | 86 | 57 | 9 | 16% |
+| `microservices` (holdout) | 73 | 56 | 9 | 16% |
+| `software_design_pattern` | 20 | 14 | 0 | 0% |
+
+The documents about one product or deployment keep two-thirds or more of what was found. The
+three encyclopedia articles keep a sixth or less, and the specification and the LLVM chapter, which
+spends much of its length on compilers in general, fall in between. This is the known limit
+"typing says none too often" ([current state](../README.md#what-we-know)) at its strongest. The
+typing-catalog experiments found on three documents that rewording the rule recovers misses but
+mistypes many of them ([2026-11-14](2026-11-14-typing-catalog-experiments.md)). Changing the rule
+or the typing model needs new recordings, so it is not tried here. The find stage surfaces more of
+this document's gold (0.70) than `single_call` matches (0.30), so the loss sits in one stage.
 
 ## Limits
 
@@ -96,7 +143,35 @@ python scripts/benchmark_replay.py --implementation single_call
 python scripts/benchmark_replay.py --implementation find_then_type
 ```
 
+The table of what typing keeps, from the same recordings (paste into `python -` from
+`local-server/`; it types every found mention as one class and relates nothing):
+
+```python
+import asyncio
+from domain.extraction.entities import TripleExtractionResult, TypingResult
+from domain.extraction.services import ExtractionService
+from scripts.benchmark_replay import (
+    benchmark_ontology, cassette_path, extract_document, replay_document, resolve_target)
+from tests.integration.pipelines._harness.benchmark import benchmark_documents, load_gold, score
+from tests.integration.pipelines._harness.cassettes import CassetteLLMProvider
+
+class EveryMentionTyped(ExtractionService):
+    def type_mention(self, *args, **kwargs):  # every mention gets one class
+        return TypingResult("motivation.meaning", 1.0, {})
+    def relate(self, *args, **kwargs):  # no relationships
+        return TripleExtractionResult(triples=[], warnings=[], metadata={})
+
+target, ontology = resolve_target("find_then_type"), benchmark_ontology()
+for doc in benchmark_documents():
+    provider = CassetteLLMProvider(cassette_path(doc, target))
+    found = asyncio.run(extract_document(ontology, provider, doc, target, EveryMentionTyped))
+    surfaced = score(load_gold(doc), *found).counts["matched"]
+    kept = asyncio.run(replay_document(doc, target, ontology)).score.counts["matched"]
+    print(doc, surfaced, kept)
+```
+
 ## Links
 
 - Pull requests: #1968's (the benchmark's growth, its gold checks and these recordings)
+- Issues: #2151 (why `find_then_type` proposes nothing on `software_design_pattern`)
 - Ledger entries: the `baseline_reset` of 2026-12-13
