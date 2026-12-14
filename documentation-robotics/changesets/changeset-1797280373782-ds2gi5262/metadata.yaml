@@ -1,0 +1,18 @@
+id: changeset-1797280373782-ds2gi5262
+name: carry-individuals-review-fixes
+description: |-
+  Bring the model in step with review fixes to `carry_individuals` in PR #2184 (#1572): a chunk with no individual of its own carries none, and `single_call` names the setting it shares.
+
+  **In scope:**
+  - `application.applicationprocess.find-then-type-individual-extraction`: description names the rule that a chunk with no individual of its own carries none.
+  - `application.applicationprocess.single-call-individual-extraction`: description names the `carry_individuals` setting of the relate step it shares.
+  - `testing.testcasesketch.carried-individuals-reach-later-chunks-relate-calls`: description names the new case; `tests` link to the single-call process, whose tests it cites.
+
+  **Done when:** the three elements say what the code on the branch does, and the changeset lands as the PR's last commit.
+created: 2026-12-14T20:32:53.797Z
+modified: 2026-12-14T20:33:08.718Z
+status: committed
+baseSnapshot: v2:sha256:4c21e3fa52db748f8af872adaad6da4a9e76ac0f79eae1842d71eae1ea1957b7
+origin:
+  kind: plan
+purpose: plan

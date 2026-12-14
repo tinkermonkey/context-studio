@@ -16999,6 +16999,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.carried-individuals-reach-later-chunks-relate-calls
+  target: application.applicationprocess.single-call-individual-extraction
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.check-problems-carry-suggested-fixes
   target: application.applicationfunction.mapping-check
   predicate: tests

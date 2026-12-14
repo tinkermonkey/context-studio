@@ -1907,7 +1907,7 @@ testing.testcasesketch.carried-individuals-reach-later-chunks-relate-calls:
   type: testcasesketch
   layer_id: testing
   name: Carried individuals reach later chunks' relate calls
-  description: "Unit, fake extraction service (TestCarryingIndividualsIntoLaterChunks in test_find_then_type_orchestrator.py; TestCarryingIndividuals in test_single_call_orchestrator.py): off by default and for anything but a positive whole number; with carry_individuals N each later chunk's relate call lists its own individuals, then up to N of the nearest earlier chunk's that it does not name, without their passages; a relationship with a carried individual merges once and does not place it in the carrying chunk; the run's metadata records the setting."
+  description: "Unit, fake extraction service (TestCarryingIndividualsIntoLaterChunks in test_find_then_type_orchestrator.py; TestCarryingIndividuals in test_single_call_orchestrator.py): off by default and for anything but a positive whole number; with carry_individuals N each later chunk's relate call lists its own individuals, then up to N of the nearest earlier chunk's that it does not name, without their passages; a chunk with no individual of its own carries none and gets no relate call; a relationship with a carried individual merges once and does not place it in the carrying chunk; the run's metadata records the setting."
   attributes:
     status: implemented
   source_reference:
