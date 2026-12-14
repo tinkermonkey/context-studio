@@ -1,0 +1,16 @@
+id: changeset-1797214350210-j0lifs91m
+name: house-milestones-2026-12-13-0-2-0-reached
+description: |-
+  Mirror House's milestone **0.2.0 — Desktop app ready to distribute**, reached on 2026-12-13 with 9 of 9 criteria met, into the model.
+
+  **In scope:**
+  - `product.milestone.n-0-2-0-desktop-app-ready-to-distribute`: status `active → completed`. Its documentation ticks every criterion and records the reached date and the `v0.2.0` release (tag at 854288e6, no DMG).
+
+  **Done when:** the element says completed, and its documentation matches House.
+created: 2026-12-14T02:12:30.220Z
+modified: 2026-12-14T02:12:51.892Z
+status: committed
+baseSnapshot: v2:sha256:63fd198adefca96808a62fe0efe50c7ac5cd49601fdd5506e682c34d49441581
+origin:
+  kind: plan
+purpose: plan
