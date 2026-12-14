@@ -109,8 +109,8 @@ def single_call_placements(
             placed.append({i for i, _ in _placements(mention, offset, members, chunks, texts)})
     gold = load_gold(document)
     owners: dict[str, set[int]] = {}
-    for index, individual in match_individuals(gold, predicted).items():
-        owners.setdefault(individual.key, set()).add(index)
+    for index, match in match_individuals(gold, predicted).items():
+        owners.setdefault(match.key, set()).add(index)
     # Duplicates under a gold individual's name are placed too, and merge with it
     for key, indexes in named_groups(gold, predicted).items():
         owners.setdefault(key, set()).update(indexes)
