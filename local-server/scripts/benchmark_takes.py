@@ -41,7 +41,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from domain.pipelines.exceptions import PipelineExecutionError  # noqa: E402
 from domain.pipelines.ports import LLMProvider  # noqa: E402
 from scripts.benchmark_external import Ledger  # noqa: E402
-from scripts.benchmark_pre_review import _metered_router  # noqa: E402
+from scripts.benchmark_pre_review import metered_router  # noqa: E402
 from scripts.benchmark_replay import (  # noqa: E402
     CASSETTE_DIR,
     BenchmarkTarget,
@@ -103,7 +103,7 @@ def record(implementation: str, take: int, documents: list[str], budget: float) 
     target = resolve_target(implementation)
     ledger = Ledger(LEDGER, budget)
     where: dict[str, Any] = {"implementation": implementation, "take": take}
-    router = _metered_router(ledger, where, 0)
+    router = metered_router(ledger, where, 0)
     for document_id in documents:
         path = take_path(target, document_id, take)
         if path.exists():
