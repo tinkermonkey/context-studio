@@ -7,7 +7,7 @@ Context Studio is a local-first application for creating and curating knowledge 
 Context Studio is local-first, designed to be packaged as a desktop app and run locally on end-user workstations.
 
 - **Back End:** Python, FastAPI, SQLite (embeddings as BLOB columns, searched by brute-force cosine in numpy), configurable LLM pipelines, remote sync via duckdb & parquet
-- **Front End:** React, Vite, Flowbite-React, TanStack Router/Query/Tables/Forms, Tailwind CSS
+- **Front End:** React, Vite, Heimdall (`@tinkermonkey/heimdall-ui`), TanStack Router/Query/Tables/Forms, Tailwind CSS
 - **Architecture Pattern:** Hexagonal (ports & adapters) with bounded contexts — see `rearchitecture/` for full design
 
 ## Repository Structure
@@ -16,7 +16,8 @@ Context Studio is local-first, designed to be packaged as a desktop app and run 
 /app                # Tauri desktop shell: starts local-server, shows the UI it serves (payload build: #1722)
 /brand              # The logo and app icon: SVG sources, the scripts that make every other size (see brand/README.md)
 /documentation      # Product documentation
-/legacy-server      # REFERENCE ONLY — the previous back-end implementation (frozen)
+/documentation-robotics  # This repo's Documentation Robotics model
+/legacy             # REFERENCE ONLY — the previous back end (legacy-server/) and front end (legacy_ux/), frozen
 /local-server       # Python back-end for the desktop app (active greenfield build)
 /rearchitecture     # Architecture design documents for the new back-end
 /ux                 # React front-end for the desktop app (Vite build)
@@ -26,19 +27,11 @@ Context Studio is local-first, designed to be packaged as a desktop app and run 
 
 **Dev builds never use the release app's folders.** A debug build has its own bundle identifier (`com.tinkermonkey.contextstudio.dev`, from `app/src-tauri/dev-identity.conf.json`, merged by `build.rs`), so its app-data, log and cache folders and its single-instance lock are separate from the release app's (`com.tinkermonkey.contextstudio`). Pass the shell's folders to `desktop_entry.py` only through the shell, never a hand-typed release path. `src/identity.rs` checks this at start and in `cargo test`; keep it passing when you touch the identifier, the build script or the folders.
 
-### Important: `legacy-server/` is reference only
+### Important: `legacy/` is reference only
 
-**Do not run tests in `legacy-server/`.** Do not modify code there. It exists solely as a functional reference for what the new server needs to implement. Its tests are useful as a reference for expected behavior, but are not part of the active test suite.
+**Do not run tests in `legacy/legacy-server/`.** Do not modify code there. It exists solely as a functional reference for what the new server needs to implement. Its tests are useful as a reference for expected behavior, but are not part of the active test suite.
 
-**There is no backwards compatibility requirement.** The new server defines new API contracts and a new database schema. Nothing in `legacy-server/` constrains the design of `local-server/`.
-
-## Specialized Sub-Agents
-
-| Agent | Domain | When to Use |
-|-------|---------|-------------|
-| local-server-engineer | back-end implementation specialist | implementing features, domain entities, adapters, routes, or tests in local-server/ |
-| local-server-reviewer | back-end code reviewer | reviewing any local-server/ code after implementation |
-| local-server-architect | back-end architecture specialist | designing what to build before implementation begins — new contexts, ports, API contracts |
+**There is no backwards compatibility requirement.** The new server defines new API contracts and a new database schema. Nothing in `legacy/legacy-server/` constrains the design of `local-server/`.
 
 ---
 

@@ -7,7 +7,7 @@ Context Studio is a local-first application for creating and curating knowledge 
 Context Studio is local-first, designed to be packaged as a desktop app and run locally on end-user workstations.
 
 - **Back End:** Python, FastAPI, SQLite (embeddings as BLOB columns, searched by brute-force cosine in numpy), configurable LLM pipelines, remote sync via duckdb & parquet
-- **Front End:** React, Vite, Flowbite-React, TanStack Router/Query/Tables/Forms, Tailwind CSS
+- **Front End:** React, Vite, Heimdall (`@tinkermonkey/heimdall-ui`), TanStack Router/Query/Tables/Forms, Tailwind CSS
 
 ## Repository Structure
 
@@ -174,14 +174,14 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 - **Language**: TypeScript
 - **Build Tool**: Vite
 - **Framework**: React
-- **Components**: Flowbite React, TanStack Tables, TanStack Forms
+- **Components**: Heimdall (`@tinkermonkey/heimdall-ui`), TanStack Tables, TanStack Forms
 - **Routing**: TanStack Router
 - **State Management**: TanStack Query
 - **UI State**: Zustand for complex UI state management
 - **CSS Framework**: Tailwind CSS
 - **Icons**: Lucide React
 - **API Client**: Type-safe API client built with Axios and OpenAPI
-- **Testing**: Jest, React Testing Library
+- **Testing**: Vitest and React Testing Library; Playwright for E2E
 
 ### Code Structure
 
@@ -227,7 +227,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ### UI Architecture
 
 1. **React**: All UX must be React components
-2. **Flowbite React**: Use Flowbite React components for interface elements where possible
+2. **Heimdall**: Use Heimdall (`@tinkermonkey/heimdall-ui`) components for interface elements where possible
 3. **Promote User Focus**: UX should be clean and focused without extraneous elements and decoration
 4. **Error Handling**: Implement error catching within user workflows utilizing tools like useButterToast to communicate errors
 5. **Asynchronous**: Where possible, user interactions should be asynchronous to maintain performance and statelessness

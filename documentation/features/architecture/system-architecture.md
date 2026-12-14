@@ -233,7 +233,7 @@ sequenceDiagram
 | Build Tool | Vite | Fast development and building |
 | Routing | TanStack Router | Type-safe routing with search params |
 | State Management | TanStack Query | Server state management and caching |
-| UI Components | Flowbite-React | Tailwind CSS component library |
+| UI Components | Heimdall (`@tinkermonkey/heimdall-ui`) | Component library and design tokens |
 | Styling | Tailwind CSS | Utility-first CSS framework |
 | Testing | Vitest + Testing Library | Component and integration testing |
 

@@ -7,14 +7,14 @@ Claude Code loads this file when you work in `ux/`. The repo-wide rules are in t
 - **Language**: TypeScript
 - **Build Tool**: Vite
 - **Framework**: React
-- **Components**: Flowbite React, TanStack Tables, TanStack Forms
+- **Components**: Heimdall (`@tinkermonkey/heimdall-ui`), TanStack Tables, TanStack Forms
 - **Routing**: TanStack Router
 - **State Management**: TanStack Query
 - **UI State**: Zustand for complex UI state management
 - **CSS Framework**: Tailwind CSS
 - **Icons**: Lucide React
 - **API Client**: Type-safe API client built with Axios and OpenAPI
-- **Testing**: Jest, React Testing Library
+- **Testing**: Vitest and React Testing Library; Playwright for E2E
 
 ## Code Structure
 
@@ -116,7 +116,7 @@ The skill files are copied from the installed package (`ux/node_modules/@tinkerm
 ## UI Architecture
 
 1. **React**: All UX must be React components
-2. **Flowbite React**: Use Flowbite React components for interface elements where possible
+2. **Heimdall**: Use Heimdall (`@tinkermonkey/heimdall-ui`) components for interface elements where possible
 3. **Promote User Focus**: UX should be clean and focused without extraneous elements and decoration
 4. **Error Handling**: Implement error catching within user workflows utilizing tools like useButterToast to communicate errors
 5. **Asynchronous**: Where possible, user interactions should be asynchronous to maintain performance and statelessness

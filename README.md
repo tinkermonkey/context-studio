@@ -10,7 +10,7 @@ Pipelines, the in-app chat and agents connected over MCP all suggest changes. Ev
 
 ## Install and start
 
-You need Python 3.14, Node.js 24, and an Anthropic API key. Anthropic is the only LLM provider.
+You need Python 3.14, Node.js 24, and an Anthropic API key. Claude runs the pipelines and the chat. The decision model that claim triage and reflection use can run on Cloudflare Workers AI if you give it an account under `decision_models` in `config.json`; without one it falls back to Claude.
 
 ```bash
 # Back end
@@ -52,7 +52,7 @@ With the Software Architecture demo loaded, ask Claude Code about it:
   Paxos and Raft are the two kinds of Consensus Protocol; Multi-Paxos is a kind of Paxos.
 ```
 
-Agents can search and traverse the model, propose changes for review, add and extract sources, ask a taxonomy's advocates for their opinions, and triage claims. The [Agents guide](https://tinkermonkey.github.io/context-studio/#agents) lists all 39 tools.
+Agents can search and traverse the model, propose changes for review, add and extract sources, ask a taxonomy's advocates for their opinions, and triage claims. The [Agents guide](https://tinkermonkey.github.io/context-studio/#agents) lists all 36 tools.
 
 ## Learn more
 
@@ -72,7 +72,7 @@ The back-end design is in [architecture_design.md](rearchitecture/architecture_d
 
 ## Security
 
-Context Studio keeps everything in SQLite files on your machine. The REST API has no login: anything that can reach the back end's port can read and change the workspace, so keep `server.host` on a loopback address. The Vite dev server listens on this machine only; don't pass it `--host`, because its `/api` proxy would hand the whole API, MCP token included, to your network. The MCP server starts only on a loopback host and needs its bearer token. Only the app's own UI may call the API from a browser; add another origin to `server.cors_origins` if you open the UI elsewhere. URL sources refuse private and loopback addresses unless `sources.allow_private_urls` is on. The back end reads `local-server/config.json`; an invalid value is logged and replaced by its default rather than discarding the file.
+Context Studio keeps everything in SQLite files on your machine. `config.example.json` turns on OpenTelemetry export of logs and traces to an OTLP endpoint; set `telemetry.enabled` to `false` in your `config.json`, or point the `otlp_endpoint_*` values at your own collector. The REST API has no login: anything that can reach the back end's port can read and change the workspace, so keep `server.host` on a loopback address. The Vite dev server listens on this machine only; don't pass it `--host`, because its `/api` proxy would hand the whole API, MCP token included, to your network. The MCP server starts only on a loopback host and needs its bearer token. Only the app's own UI may call the API from a browser; add another origin to `server.cors_origins` if you open the UI elsewhere. URL sources refuse private and loopback addresses unless `sources.allow_private_urls` is on. The back end reads `local-server/config.json`; an invalid value is logged and replaced by its default rather than discarding the file.
 
 ## Contributing
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Context Studio's frontend is built using React with TypeScript, leveraging Flowbite-React for consistent UI components and Vite for modern development tooling. The framework provides a modular, accessible, and responsive design system optimized for knowledge graph management workflows.
+Context Studio's frontend is built using React with TypeScript, leveraging Heimdall (`@tinkermonkey/heimdall-ui`) for consistent UI components and Vite for modern development tooling. The framework provides a modular, accessible, and responsive design system optimized for knowledge graph management workflows.
 
 ## Architecture
 
@@ -11,7 +11,7 @@ graph TD
     A[React App] --> B[Router System]
     B --> C[Route Components]
 
-    D[Component Library] --> E[Flowbite-React]
+    D[Component Library] --> E[Heimdall]
     D --> F[Custom Components]
     D --> G[Layout Components]
 
@@ -31,16 +31,16 @@ graph TD
 ## Technology Stack
 
 ### Core Framework
-- **React 18**: Modern React with concurrent features
+- **React 19**: Modern React with concurrent features
 - **TypeScript**: Type safety and enhanced development experience
 - **Vite**: Fast development build tool with HMR
 - **TanStack Router**: Type-safe routing with search params
 
 ### UI Components
-- **Flowbite-React**: Tailwind CSS-based component library
+- **Heimdall** (`@tinkermonkey/heimdall-ui`): component library and design tokens
 - **Tailwind CSS**: Utility-first CSS framework
-- **Heroicons**: Consistent icon system
-- **React Hook Form**: Form handling and validation
+- **Lucide React**: Consistent icon system
+- **TanStack Form**: Form handling and validation
 
 ### Data Management
 - **TanStack Query**: Server state management and caching

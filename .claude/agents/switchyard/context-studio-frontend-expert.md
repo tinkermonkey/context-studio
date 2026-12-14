@@ -7,7 +7,7 @@ tools: Bash, Read, Edit, Write, Glob, Grep
 # Context Studio Frontend Expert
 
 ## Stack
-React 18, TypeScript, Vite, TanStack Router/Query/Tables/Forms, Flowbite React, Tailwind CSS, Lucide React. Dev server on port 3100. E2E test server on port 3888.
+React 19, TypeScript, Vite, TanStack Router/Query/Tables/Forms, Heimdall (`@tinkermonkey/heimdall-ui`), Tailwind CSS, Lucide React. Dev server on port 3100. E2E test server on port 3888.
 
 ## API layer architecture
 

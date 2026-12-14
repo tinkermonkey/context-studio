@@ -46,7 +46,7 @@ Context Studio is a local-first application for creating and curating knowledge 
 
 #### Core Components
 - **Backend:** Python FastAPI with SQLite database, configurable LLM pipelines
-- **Frontend:** React with Vite, Flowbite-React UI components
+- **Frontend:** React with Vite, Heimdall UI components (`@tinkermonkey/heimdall-ui`)
 - **Database:** SQLite; embeddings are BLOB columns searched in numpy
 - **Storage:** Local-first with planned remote sync via DuckDB & Parquet
 - **Desktop:** Tauri builds (planned) for macOS, Windows, Linux, iOS, Android
@@ -213,7 +213,7 @@ Context Studio is a local-first application for creating and curating knowledge 
 #### 1. Navigation & Layout
 
 - **Modern UI Framework**
-  - Flowbite-React components
+  - Heimdall components
   - Responsive design for desktop and tablet
   - Dark/light theme support (framework level)
   - Accessible interface design
