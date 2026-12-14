@@ -344,6 +344,14 @@ class TestCorsOriginsDefault:
         with open(EXAMPLE_CONFIG) as f:
             assert not Settings(**json.load(f)).mcp.auth_token
 
+    def test_example_config_exports_no_telemetry(self) -> None:
+        """A new install exports nothing until its owner names a collector; the example points at none."""
+        with open(EXAMPLE_CONFIG) as f:
+            telemetry = Settings(**json.load(f)).telemetry
+        assert telemetry.enabled is False
+        assert telemetry.otlp_endpoint_grpc == "http://localhost:4317"
+        assert telemetry.otlp_endpoint_http == "http://localhost:4318"
+
 
 class TestSourcesConfig:
     def test_allowed_roots_default_to_none(self) -> None:
