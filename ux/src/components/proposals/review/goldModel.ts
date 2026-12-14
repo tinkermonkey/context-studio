@@ -142,6 +142,21 @@ export function goldTierOf(gold: GoldCheck, operation: ProposedOperation): Tier 
   return goldElementOf(gold, operation)?.tier;
 }
 
+/**
+ * What a gold check operation's note tells the reviewer, if anything: a
+ * spurious candidate's says which recorded runs proposed it, a near
+ * duplicate's why it may fold into another individual (#2155). A gold
+ * element's note that only gives its tier ("benchmark tier: core") is left
+ * out: the tier is shown beside it.
+ */
+export function goldNoteOf(
+  goldTier: Tier | undefined,
+  notes: string | null | undefined,
+): string | undefined {
+  if (!notes) return undefined;
+  return goldTier && /^benchmark tier: \w+$/.test(notes) ? undefined : notes;
+}
+
 /** A class's reference as gold files name it: its first reference, else its identifier. */
 export function classRef(cls: ClassResponse): string {
   const references = cls.external_references ?? [];

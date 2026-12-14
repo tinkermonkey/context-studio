@@ -321,3 +321,30 @@ written back. On the Gold page the proposal is marked
 
 Accepted or rejected, a candidate is no longer spurious, so running `check --spurious` again
 after `write-gold` proposes only the ones still undecided.
+
+### Folding near duplicates
+
+Gold can hold two individuals that say nearly the same thing, or an individual and an excluded
+label that name the same thing. A run that finds one of them is then scored as missing the other
+(or as a distractor). Each such set is proposed with one individual to keep, and a person decides
+it in the app:
+
+```bash
+python scripts/extraction_benchmark.py check --document gitlab_architecture --duplicates sets.json
+# review the proposal it prints at /app/proposals/<id>
+python scripts/extraction_benchmark.py write-gold --document gitlab_architecture --proposal <id>
+```
+
+`sets.json` is `{"sets": [{"keep": key, "merge": [key, ...], "excluded": [label, ...], "why":
+text}]}`. `check --duplicates` puts each kept individual in the document's `gold-check-<document>`
+dataset (an applied proposal of its own that write-gold never reads), then proposes each
+individual to fold in as its gold element, and each excluded label as a candidate, with the kept
+individual as its one near match and the reason in its note. In review:
+
+- **Use existing** on an individual folds it into the kept one: its title and aliases become
+  aliases, and its relationships move. A class noted as also defensible joins the kept
+  individual's `acceptable_classes`.
+- **Use existing** on an excluded label makes it an alias of the kept individual, and the label
+  is no longer excluded.
+- **Accept as new** keeps an individual apart (marked checked); **reject** excludes it, or
+  leaves an excluded label as it was.

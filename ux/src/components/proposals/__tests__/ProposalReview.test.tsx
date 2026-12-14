@@ -1589,17 +1589,26 @@ describe("gold mode", () => {
     );
   });
 
-  it("shows the note of an element not in gold (a spurious candidate), not of one in gold", async () => {
+  it("shows the note of an element not in gold (a spurious candidate), not a gold element's tier note", async () => {
     makeGoldCheck();
     const gold = proposal.client_metadata!.gold_check as { elements: Record<string, unknown> };
     delete gold.elements.edit;
     for (const operation of proposal.operations) {
-      operation.notes = `note of ${operation.ref}`;
+      operation.notes = operation.ref === "edit" ? "note of edit" : "benchmark tier: core";
     }
     const user = await renderPage();
     expect(screen.getByTestId("review-gold-notes")).toHaveTextContent("note of edit");
     await user.click(screen.getByTestId("review-row-op-ref"));
     expect(screen.queryByTestId("review-gold-notes")).not.toBeInTheDocument();
+  });
+
+  it("shows the note of a gold element that says more than its tier (a near duplicate)", async () => {
+    makeGoldCheck();
+    for (const operation of proposal.operations) {
+      operation.notes = `Set 1, proposed: fold into ${operation.ref}`;
+    }
+    await renderPage();
+    expect(screen.getByTestId("review-gold-notes")).toHaveTextContent("Set 1, proposed: fold into");
   });
 
   it("shows the aliases and tier, offers the acceptable classes, and sends what is noted", async () => {
