@@ -4444,8 +4444,6 @@ api.operation.get-review-value:
     provenance: extracted
     locations:
       - file: local-server/adapters/web/review_value_routes.py
-        symbol: GET /review-value
-      - file: local-server/adapters/web/review_value_routes.py
         symbol: get_review_value
   metadata:
     created_at: 2026-12-04T21:40:57.735Z
@@ -4463,6 +4461,8 @@ api.operation.list-litmus-tests:
     operationId: list_litmus_tests
     summary: GET /api/litmus-tests
     tags: litmus-tests
+    http_method: GET
+    http_path: /api/litmus-tests
   source_reference:
     provenance: extracted
     locations:
@@ -4593,6 +4593,8 @@ api.operation.flag-schema-change:
     operationId: flag_schema_change
     summary: Flag that the schema needs to change on a decided operation
     tags: proposals
+    http_method: POST
+    http_path: /api/proposals/{proposal_id}/operations/{operation_id}/schema-change
   source_reference:
     provenance: extracted
     locations:

@@ -5115,6 +5115,11 @@
   layer: application
   category: structural
 - source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.onnx-embedding-adapter
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
   target: application.applicationcomponent.ontology-chat-tools
   predicate: aggregates
   layer: application
@@ -7212,6 +7217,12 @@
   targetLayer: data-model
   category: structural
 - source: application.applicationfunction.bulk-operation-expansion
+  target: data-model.objectschema.operation-draft
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.bulk-operation-expansion
   target: application.applicationservice.proposal-service
   predicate: realizes
   layer: application
@@ -8329,6 +8340,11 @@
   layer: application
   targetLayer: motivation
   category: structural
+- source: application.applicationservice.change-proposal-repository
+  target: application.applicationfunction.proposal-amendment
+  predicate: serves
+  layer: application
+  category: structural
 - source: application.applicationservice.change-record-port
   target: motivation.requirement.every-applied-proposal-is-revertible
   predicate: satisfies
@@ -8671,6 +8687,11 @@
   category: structural
 - source: application.applicationservice.embedding-service
   target: application.applicationfunction.possible-duplicate-finder
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.entity-source-repository
+  target: application.applicationfunction.proposal-amendment
   predicate: serves
   layer: application
   category: structural
@@ -9736,6 +9757,11 @@
   layer: application
   category: structural
 - source: application.applicationservice.proposal-service
+  target: application.applicationservice.revert-service
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.proposal-service
   target: application.applicationservice.source-repository
   predicate: depends-on
   layer: application
@@ -9995,6 +10021,11 @@
   category: structural
 - source: application.applicationservice.proposal-service
   target: application.applicationprocess.notes-to-claims-pipeline
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: application.applicationprocess.schema-definition-refinement-pipeline
   predicate: serves
   layer: application
   category: structural
@@ -11527,6 +11558,11 @@
   predicate: maps-to
   layer: data-model
   targetLayer: data-store
+  category: structural
+- source: data-model.objectschema.proposal-entity
+  target: data-model.objectschema.proposed-operation
+  predicate: references
+  layer: data-model
   category: structural
 - source: data-model.objectschema.proposal-entity
   target: motivation.requirement.reversed-proposal-status
@@ -16621,6 +16657,30 @@
   predicate: references
   layer: testing
   category: structural
+- source: testing.testcasesketch.a-bulk-filter-expands-into-individual-operations
+  target: motivation.requirement.proposal-authors-delete-or-move-by-filter
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.a-bulk-filter-expands-into-individual-operations
+  target: application.applicationfunction.bulk-operation-expansion
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.a-bulk-filter-is-refused-when-it-matches-nothing-or-overlaps
+  target: motivation.requirement.proposal-authors-delete-or-move-by-filter
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.a-bulk-filter-is-refused-when-it-matches-nothing-or-overlaps
+  target: application.applicationfunction.bulk-operation-expansion
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.a-decided-element-is-reopened-then-split
   target: motivation.requirement.a-decided-element-can-still-be-split
   predicate: satisfies
@@ -16813,6 +16873,24 @@
   layer: testing
   targetLayer: product
   category: structural
+- source: testing.testcasesketch.an-amendment-adds-a-bulk-filter
+  target: motivation.requirement.proposal-authors-delete-or-move-by-filter
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.an-amendment-adds-a-bulk-filter
+  target: application.applicationfunction.bulk-operation-expansion
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.an-amendment-adds-a-bulk-filter
+  target: application.applicationfunction.proposal-amendment
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.an-edited-end-names-an-element-by-its-ref
   target: api.operation.apply-proposal
   predicate: tests
@@ -16879,6 +16957,24 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.bulk-filters-through-the-proposal-api
+  target: motivation.requirement.proposal-authors-delete-or-move-by-filter
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.bulk-filters-through-the-proposal-api
+  target: api.operation.amend-proposal
+  predicate: tests
+  layer: testing
+  targetLayer: api
+  category: structural
+- source: testing.testcasesketch.bulk-filters-through-the-proposal-api
+  target: api.operation.create-proposal
+  predicate: tests
+  layer: testing
+  targetLayer: api
+  category: structural
 - source: testing.testcasesketch.bulk-is-hidden-on-gold-checks
   target: motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks
   predicate: satisfies
@@ -16908,6 +17004,12 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.class-open-properties-lists-properties-with-no-range-class
+  target: ux.subview.class-open-properties
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette
   target: ux.view.command-palette
@@ -16999,6 +17101,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.entity-history-lists-changes-newest-first
+  target: ux.subview.entity-history
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus
   target: motivation.requirement.wide-side-by-side-diff
   predicate: satisfies
@@ -17010,6 +17118,12 @@
   predicate: tests
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.every-version-file-states-the-same-version
+  target: application.applicationcomponent.local-server
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values
   target: motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
@@ -17245,6 +17359,24 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.onnx-embedding-refuses-a-model-it-does-not-pool
+  target: application.applicationcomponent.onnx-embedding-adapter
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.onnx-embedding-warms-up-once
+  target: application.applicationcomponent.onnx-embedding-adapter
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.onnx-embeddings-match-sentence-transformers
+  target: application.applicationcomponent.onnx-embedding-adapter
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.owning-taxonomy-fix-proposal-is-linked-to-the-blocked-change
   target: application.applicationfunction.fix-on-the-owning-taxonomy
   predicate: tests
@@ -17275,11 +17407,29 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.payload-bundles-the-files-the-embedding-adapter-loads
+  target: motivation.requirement.desktop-app-bundles-its-own-runtime
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.payload-bundles-the-files-the-embedding-adapter-loads
+  target: application.applicationcomponent.onnx-embedding-adapter
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly
   target: application.applicationfunction.individual-pre-review
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.proposal-lineage-steps-run-newest-first
+  target: ux.view.proposal-detail-view
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.proposal-list-searches-and-copies-short-ids
   target: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
@@ -17304,6 +17454,18 @@
   predicate: tests
   layer: testing
   targetLayer: product
+  category: structural
+- source: testing.testcasesketch.propose-and-amend-tools-take-a-bulk-filter
+  target: motivation.requirement.proposal-authors-delete-or-move-by-filter
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.propose-and-amend-tools-take-a-bulk-filter
+  target: application.applicationcomponent.proposal-chat-tools
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.retry-a-mapping-in-use-failure-once-its-rule-is-fixed
   target: product.feature.apply-failures-point-to-the-fix
@@ -17370,6 +17532,48 @@
   predicate: tests
   layer: testing
   targetLayer: product
+  category: structural
+- source: testing.testcasesketch.schema-graph-opens-on-the-taxonomy-with-the-most-schemes
+  target: ux.view.schema-graph-view
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.schema-graph-page
+  target: navigation.route.schema-graph-route
+  predicate: tests
+  layer: testing
+  targetLayer: navigation
+  category: structural
+- source: testing.testcasesketch.schema-graph-page
+  target: ux.view.schema-graph-view
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.schema-graph-toolbar-picks-a-taxonomy-and-its-schemes
+  target: ux.subview.schema-graph-toolbar
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.schema-graph-view-end-to-end
+  target: product.feature.schema-graph-view
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: testing.testcasesketch.schema-graph-view-end-to-end
+  target: ux.view.schema-graph-view
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.schema-graph-view-refetches-on-every-mount
+  target: ux.view.schema-graph-view
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.schema-needs-to-change-from-the-review-inspector
   target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
@@ -17508,6 +17712,12 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.the-header-shows-the-package-version
+  target: ux.view.app-shell-view
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
 - source: testing.testcasesketch.unblock-a-delete-from-review
   target: product.feature.fix-blocked-rules-from-review
@@ -17779,6 +17989,21 @@
   targetLayer: application
   category: structural
 - source: testing.testcoveragetarget.adapter-unit-tests
+  target: testing.testcasesketch.onnx-embedding-refuses-a-model-it-does-not-pool
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.adapter-unit-tests
+  target: testing.testcasesketch.onnx-embedding-warms-up-once
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.adapter-unit-tests
+  target: testing.testcasesketch.onnx-embeddings-match-sentence-transformers
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.adapter-unit-tests
   target: application.applicationcomponent.spa-cy-nlp-processor
   predicate: covers
   layer: testing
@@ -17911,6 +18136,11 @@
   targetLayer: ux
   category: structural
 - source: testing.testcoveragetarget.chat-and-mcp-integration-tests
+  target: testing.testcasesketch.propose-and-amend-tools-take-a-bulk-filter
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.chat-and-mcp-integration-tests
   target: application.applicationcomponent.mcp-server
   predicate: covers
   layer: testing
@@ -18000,6 +18230,11 @@
   predicate: covers
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.graph-analysis
+  target: testing.testcasesketch.schema-graph-opens-on-the-taxonomy-with-the-most-schemes
+  predicate: composes
+  layer: testing
   category: structural
 - source: testing.testcoveragetarget.graph-analysis
   target: ux.view.graph-view
@@ -18276,6 +18511,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.playwright-e2e-tests
+  target: testing.testcasesketch.schema-graph-view-end-to-end
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.playwright-e2e-tests
   target: ux.view.classes-view
   predicate: covers
   layer: testing
@@ -18292,6 +18532,11 @@
   predicate: covers
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.proposal-amend-withdraw-and-links
+  target: testing.testcasesketch.an-amendment-adds-a-bulk-filter
+  predicate: composes
+  layer: testing
   category: structural
 - source: testing.testcoveragetarget.proposal-amend-withdraw-and-links
   target: api.operation.amend-proposal
@@ -18397,6 +18642,11 @@
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.revert-and-reversal-ui
+  target: testing.testcasesketch.proposal-lineage-steps-run-newest-first
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.revert-and-reversal-ui
   target: ux.view.propose-reversal-dialog
   predicate: covers
   layer: testing
@@ -18404,6 +18654,11 @@
   category: structural
 - source: testing.testcoveragetarget.route-integration-tests
   target: testing.coveragerequirement.route-integration-test-coverage
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.route-integration-tests
+  target: testing.testcasesketch.bulk-filters-through-the-proposal-api
   predicate: composes
   layer: testing
   category: structural
@@ -18442,13 +18697,38 @@
   predicate: composes
   layer: testing
   category: structural
+- source: testing.testcoveragetarget.ux-api-client-tests
+  target: testing.testcasesketch.schema-graph-view-refetches-on-every-mount
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.ux-component-tests
+  target: testing.testcasesketch.class-open-properties-lists-properties-with-no-range-class
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.ux-component-tests
+  target: testing.testcasesketch.entity-history-lists-changes-newest-first
+  predicate: composes
+  layer: testing
+  category: structural
 - source: testing.testcoveragetarget.ux-component-tests
   target: testing.testcasesketch.proposal-list-searches-and-copies-short-ids
   predicate: composes
   layer: testing
   category: structural
 - source: testing.testcoveragetarget.ux-component-tests
+  target: testing.testcasesketch.schema-graph-toolbar-picks-a-taxonomy-and-its-schemes
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.ux-component-tests
   target: testing.testcasesketch.short-id-route-opens-the-one-matching-proposal
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.ux-component-tests
+  target: testing.testcasesketch.the-header-shows-the-package-version
   predicate: composes
   layer: testing
   category: structural
@@ -18475,6 +18755,11 @@
   predicate: covers
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.ux-route-tests
+  target: testing.testcasesketch.schema-graph-page
+  predicate: composes
+  layer: testing
   category: structural
 - source: testing.testcoveragetarget.ux-route-tests
   target: ux.view.dashboard-view
@@ -18511,6 +18796,16 @@
   predicate: covers
   layer: testing
   targetLayer: business
+  category: structural
+- source: testing.testcoveragetarget.versioning-workflow
+  target: testing.testcasesketch.a-bulk-filter-expands-into-individual-operations
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.versioning-workflow
+  target: testing.testcasesketch.a-bulk-filter-is-refused-when-it-matches-nothing-or-overlaps
+  predicate: composes
+  layer: testing
   category: structural
 - source: testing.testcoveragetarget.versioning-workflow
   target: ux.view.datasets-view
@@ -20333,6 +20628,21 @@
 - source: ux.subview.review-inspector
   target: ux.dataconfig.use-taxonomies-by-ids
   predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.subview.review-inspector
+  target: ux.actioncomponent.accept-with-another-title
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.subview.review-inspector
+  target: ux.actioncomponent.near-match-choice
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.subview.review-inspector
+  target: ux.actioncomponent.reverse-relationship-button
+  predicate: composes
   layer: ux
   category: structural
 - source: ux.subview.review-inspector
@@ -22279,11 +22589,6 @@
   layer: ux
   category: structural
 - source: ux.view.proposal-detail-view
-  target: ux.actioncomponent.accept-with-another-title
-  predicate: composes
-  layer: ux
-  category: structural
-- source: ux.view.proposal-detail-view
   target: ux.actioncomponent.bulk-select
   predicate: composes
   layer: ux
@@ -22294,22 +22599,12 @@
   layer: ux
   category: structural
 - source: ux.view.proposal-detail-view
-  target: ux.actioncomponent.near-match-choice
-  predicate: composes
-  layer: ux
-  category: structural
-- source: ux.view.proposal-detail-view
   target: ux.actioncomponent.not-an-element-button
   predicate: composes
   layer: ux
   category: structural
 - source: ux.view.proposal-detail-view
   target: ux.actioncomponent.reject-reason-picker
-  predicate: composes
-  layer: ux
-  category: structural
-- source: ux.view.proposal-detail-view
-  target: ux.actioncomponent.reverse-relationship-button
   predicate: composes
   layer: ux
   category: structural

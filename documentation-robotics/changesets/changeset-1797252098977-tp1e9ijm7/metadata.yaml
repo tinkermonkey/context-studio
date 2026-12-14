@@ -1,0 +1,18 @@
+id: changeset-1797252098977-tp1e9ijm7
+name: close-model-gaps-pr-2174
+description: |-
+  Close model gaps found reviewing PR #2174 (the reconcile after 0.2.0). None of them comes from that PR.
+
+  **In scope:**
+  - `api.requestbody.change-proposal-create-request` and `api.requestbody.proposal-amend-request` name their bulk fields (`bulk`, `add_bulk`), which came in with #2149
+  - `api.operation.get-review-value` drops its `GET /review-value` location and keeps `get_review_value`
+  - `api.operation.list-litmus-tests` gets `GET /api/litmus-tests`
+
+  **Done when:** the model validates with 0 errors.
+created: 2026-12-14T12:41:38.992Z
+modified: 2026-12-14T12:41:54.099Z
+status: committed
+baseSnapshot: v2:sha256:d83d8710dba6bf010044b559ac37011cba152dde979cefb236298bdb25780dec
+origin:
+  kind: plan
+purpose: plan

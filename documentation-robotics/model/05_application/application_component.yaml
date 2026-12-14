@@ -1438,7 +1438,7 @@ application.applicationcomponent.onnx-embedding-adapter:
   type: applicationcomponent
   layer_id: application
   name: ONNX Embedding Adapter
-  description: "Infrastructure adapter that runs all-MiniLM-L12-v2 from the model's ONNX export with onnxruntime and tokenizers (no PyTorch): tokenizes, mean-pools with the attention mask and L2-normalises, as the model's modules.json says. Lazy-loaded, with sync and async interfaces for single and batch text encoding. With embedding.model_path set (the desktop app's bundled model) it loads from that folder; otherwise it fetches the model's files from the Hugging Face hub once."
+  description: "Infrastructure adapter that runs all-MiniLM-L12-v2 from the model's ONNX export with onnxruntime and tokenizers (no PyTorch): tokenizes, mean-pools with the attention mask and L2-normalises, as the model's modules.json says, and refuses a model folder whose modules pool another way or skip the normalise step. Lazy-loaded, with sync and async interfaces for single and batch text encoding; warm_up loads it in the background at start, and a request made meanwhile waits for that load instead of starting another. With embedding.model_path set (the desktop app's bundled model) it loads from that folder; otherwise it fetches the model's files (MODEL_FILES, the same list build_payload.sh downloads) from the Hugging Face hub once."
   attributes:
     type: service-component
   source_reference:

@@ -142,7 +142,7 @@ ux.view.app-shell-view:
   type: view
   layer_id: ux
   name: App Shell View
-  description: "Application shell: titlebar, sidebar navigation, command palette, chat panel, status bar (daemon health and counts, sync state) and the outlet for /app pages."
+  description: "Application shell: titlebar (the title and APP_VERSION_LABEL, 'v<version> · LOCAL', where the version is ux/package.json's, defined at build time as __APP_VERSION__ by appVersion.define.ts, #2127), sidebar navigation (its Graph group holds Data graph and Schema graph), command palette, chat panel, status bar (daemon health and counts, sync state) and the outlet for /app pages."
   attributes:
     type: full-screen
     routable: true
@@ -151,6 +151,10 @@ ux.view.app-shell-view:
     locations:
       - file: ux/src/routes/app.tsx
         symbol: AppShell
+      - file: ux/src/appVersion.ts
+        symbol: APP_VERSION_LABEL
+      - file: ux/src/routes/-app-navigation.ts
+        symbol: ROUTE_TO_SIDEBAR_ID
   metadata:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
@@ -273,6 +277,8 @@ ux.view.graph-view:
     locations:
       - file: ux/src/routes/app/graph/index.tsx
         symbol: GraphRoute
+      - file: ux/src/components/graph/graphLayers.ts
+        symbol: filterGraphView
   metadata:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
@@ -1191,6 +1197,8 @@ ux.view.schema-graph-view:
     locations:
       - file: ux/src/routes/app/graph/schema.tsx
         symbol: SchemaGraphPage
+      - file: ux/src/components/graph/schemaGraph.ts
+        symbol: schemaSlice
   metadata:
     created_at: 2026-12-13T19:17:35.802Z
     updated_at: 2026-12-13T19:17:35.802Z

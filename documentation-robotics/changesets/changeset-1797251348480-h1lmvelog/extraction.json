@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797251348480-h1lmvelog",
+  "changesetName": "reconcile-after-0.2.0",
+  "gitHead": "03c5463f6aa545b088f6971b0bb64b9b12489161",
+  "since": "290be46",
+  "layers": null,
+  "writtenAt": "2026-12-14T12:34:29.249Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.bulk-filters-through-the-proposal-api",
+      "file": "local-server/tests/integration/routes/test_proposal_bulk_routes.py",
+      "symbol": "TestCreate",
+      "name": "Bulk filters through the proposal API",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.propose-and-amend-tools-take-a-bulk-filter",
+      "file": "local-server/tests/integration/routes/test_proposal_bulk_routes.py",
+      "symbol": "TestTools",
+      "name": "Propose and amend tools take a bulk filter",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.onnx-embeddings-match-sentence-transformers",
+      "file": "local-server/tests/unit/adapters/test_onnx_embedding.py",
+      "symbol": "TestMatchesSentenceTransformers",
+      "name": "ONNX embeddings match sentence-transformers",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.onnx-embedding-refuses-a-model-it-does-not-pool",
+      "file": "local-server/tests/unit/adapters/test_onnx_embedding.py",
+      "symbol": "TestModelSettings",
+      "name": "ONNX embedding refuses a model it does not pool",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.an-amendment-adds-a-bulk-filter",
+      "file": "local-server/tests/unit/domain/versioning/test_proposal_bulk.py",
+      "symbol": "TestAmend",
+      "name": "An amendment adds a bulk filter",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.a-bulk-filter-expands-into-individual-operations",
+      "file": "local-server/tests/unit/domain/versioning/test_proposal_bulk.py",
+      "symbol": "TestExpansion",
+      "name": "A bulk filter expands into individual operations",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.a-bulk-filter-is-refused-when-it-matches-nothing-or-overlaps",
+      "file": "local-server/tests/unit/domain/versioning/test_proposal_bulk.py",
+      "symbol": "TestOverlap",
+      "name": "A bulk filter is refused when it matches nothing or overlaps",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.onnx-embedding-warms-up-once",
+      "file": "local-server/tests/unit/adapters/test_onnx_embedding_warm_up.py",
+      "symbol": "test_is_loading_while_warming_and_a_request_waits_instead_of_loading_again",
+      "name": "ONNX embedding warms up once",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.every-version-file-states-the-same-version",
+      "file": "local-server/tests/unit/test_app_version.py",
+      "symbol": "test_every_version_file_agrees_with_pyproject",
+      "name": "Every version file states the same version",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.payload-bundles-the-files-the-embedding-adapter-loads",
+      "file": "local-server/tests/unit/test_payload_model_files.py",
+      "symbol": "test_build_payload_downloads_the_files_the_adapter_loads",
+      "name": "Payload bundles the files the embedding adapter loads",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.schema-graph-view-end-to-end",
+      "file": "ux/e2e/tests/graph/schema-graph-view.spec.ts",
+      "symbol": "Schema Graph View",
+      "name": "Schema graph view end to end",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.the-header-shows-the-package-version",
+      "file": "ux/src/__tests__/appVersion.test.ts",
+      "symbol": "app version",
+      "name": "The header shows the package version",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.entity-history-lists-changes-newest-first",
+      "file": "ux/src/components/entity/__tests__/EntityHistory.test.tsx",
+      "symbol": "EntityHistory",
+      "name": "Entity history lists changes newest first",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.proposal-lineage-steps-run-newest-first",
+      "file": "ux/src/components/proposals/__tests__/lineageModel.test.ts",
+      "symbol": "lineageSteps",
+      "name": "Proposal lineage steps run newest first",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "testing.testcasesketch.a-bulk-filter-expands-into-individual-operations::tests::api.operation.create-dataset",
+    "testing.testcasesketch.a-bulk-filter-expands-into-individual-operations::tests::api.operation.update-individual",
+    "testing.testcasesketch.a-bulk-filter-expands-into-individual-operations::tests::data-model.objectschema.bulk-draft",
+    "testing.testcasesketch.a-bulk-filter-expands-into-individual-operations::tests::data-model.objectschema.operation-draft",
+    "testing.testcasesketch.a-bulk-filter-is-refused-when-it-matches-nothing-or-overlaps::tests::data-model.objectschema.bulk-draft",
+    "testing.testcasesketch.a-bulk-filter-is-refused-when-it-matches-nothing-or-overlaps::tests::data-model.objectschema.operation-draft",
+    "testing.testcasesketch.an-amendment-adds-a-bulk-filter::tests::data-model.objectschema.bulk-draft",
+    "testing.testcasesketch.an-amendment-adds-a-bulk-filter::tests::data-model.objectschema.operation-draft",
+    "testing.testcasesketch.bulk-filters-through-the-proposal-api::tests::api.operation.create-class"
+  ],
+  "suggestedDeletes": []
+}

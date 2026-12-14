@@ -1,0 +1,10 @@
+id: changeset-1797251348480-h1lmvelog
+name: reconcile-after-0.2.0
+description: "Reconcile the model with the code after the 0.2.0 milestone (PRs #2129-#2169), from 290be46 to 03c5463"
+created: 2026-12-14T12:29:08.489Z
+modified: 2026-12-14T12:36:21.555Z
+status: committed
+baseSnapshot: v2:sha256:103446f9a72221221b566f56aa394bda3306200e73f16c833431d6b87c94ee5f
+origin:
+  kind: extract
+purpose: reconcile
