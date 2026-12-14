@@ -40,7 +40,7 @@ from domain.pipelines.exceptions import PipelineExecutionError  # noqa: E402
 from domain.pipelines.individual_extraction.find_then_type import CARRY_SETTING  # noqa: E402
 from domain.pipelines.ports import LLMProvider, LLMResponse  # noqa: E402
 from scripts.benchmark_external import Ledger  # noqa: E402
-from scripts.benchmark_pre_review import _metered_router  # noqa: E402
+from scripts.benchmark_pre_review import metered_router  # noqa: E402
 from scripts.benchmark_replay import (  # noqa: E402
     CASSETTE_DIR,
     BenchmarkTarget,
@@ -175,7 +175,7 @@ def record(take: int, documents: list[str], budget: float, base: Path | None) ->
     target = carry_target()
     ledger = Ledger(LEDGER, budget)
     where: dict[str, Any] = {"implementation": "single_call", CARRY_SETTING: CARRY, "take": take}
-    router = _metered_router(ledger, where, 0)
+    router = metered_router(ledger, where, 0)
     for document_id in documents:
         path = take_path(document_id, take)
         if path.exists():
