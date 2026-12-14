@@ -23,7 +23,7 @@ motivation.assessment.benchmark-gold-is-thin-and-mostly-model-made:
   type: assessment
   layer_id: motivation
   name: Benchmark Gold Is Thin
-  description: "The extraction benchmark has ten documents (eight dev; holdout microservices and activitypub since 2026-12-13, #1968), 849 gold individuals and 395 relationships covering 68 of DR's 193 classes. Every gold file was drafted by models and then checked by a person, who confirmed the model's reading more often than they changed it. Scores rest on one take per implementation; differences under 0.08 typed F1 were noise on the three-document benchmark and are not yet re-measured on ten (#2152)."
+  description: "The extraction benchmark has ten documents (eight dev; holdout microservices and activitypub since 2026-12-13, #1968), 836 gold individuals (near duplicates folded into aliases, #2155) and 395 relationships covering 68 of DR's 193 classes. Every gold file was drafted by models and then checked by a person, who confirmed the model's reading more often than they changed it. Scores are means of three takes since 2026-12-14 (#1969): over four takes an implementation's split mean typed F1 moved by at most 0.033 on dev and 0.053 on the holdout, so the 0.08 noise threshold holds on ten documents (#2152), though one document's typed F1 moves by up to 0.13."
   attributes:
     assessmentType: risk
   source_reference:

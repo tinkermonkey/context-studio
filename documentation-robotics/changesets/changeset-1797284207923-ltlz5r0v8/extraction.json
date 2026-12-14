@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797284207923-ltlz5r0v8",
+  "changesetName": "extract-ee092b8..447653b",
+  "gitHead": "447653b6bb945d243b03e253bdcef00c397c5d62",
+  "since": "ee092b8c7936725ba1121c0e7397b43438b7c591",
+  "layers": null,
+  "writtenAt": "2026-12-14T21:36:48.360Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
