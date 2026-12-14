@@ -42,6 +42,10 @@ const GATE_MARGINS = {
   // PROVISIONAL since #2037 made Anthropic the only LLM provider: the figures
   // were measured with the Gemini configuration (extraction-openrouter-default),
   // which is gone, and the implementation has no benchmark recordings now.
+  // Left provisional by #2152 (2026-12-14): re-measuring them on the ten
+  // documents needs paid two-pass recordings, which were not approved, and the
+  // owner kept the two-pass implementation only until #2182 removes it with
+  // Loops A and B (documentation/extraction/experiments/2026-12-14-three-takes.md).
   default: {
     configuration: 'extraction-default',
     epsilon: 0.02,
