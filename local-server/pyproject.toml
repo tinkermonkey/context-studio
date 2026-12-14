@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "context-studio-local-server"
-version = "0.2.0"
+version = "0.3.0"
 description = "Local-first knowledge graph application"
 
 [tool.setuptools.packages.find]
