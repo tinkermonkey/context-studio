@@ -666,7 +666,7 @@ class TestPossibleDuplicates:
             proposal=make_proposal([create]), duplicates={create.id: [flag]}
         )
 
-        _, result = await call(service, "get_proposal", id="prop-1")
+        _, result = await call(service, "get_proposal", proposal_id="prop-1")
 
         [shown] = result["operations"][0]["possible_duplicates"]
         assert shown["individual_id"] == "ind-1"
@@ -677,7 +677,7 @@ class TestPossibleDuplicates:
     async def test_an_operation_without_any_has_no_key(self):
         service = FakeProposalService(proposal=make_proposal([make_operation(1)]))
 
-        _, result = await call(service, "get_proposal", id="prop-1")
+        _, result = await call(service, "get_proposal", proposal_id="prop-1")
 
         assert "possible_duplicates" not in result["operations"][0]
 
@@ -741,7 +741,7 @@ class TestReplacements:
             proposal=make_proposal([make_operation(1), row_17]), checks={row_17.id: check}
         )
 
-        _, result = await call(service, "get_proposal", id="prop-1")
+        _, result = await call(service, "get_proposal", proposal_id="prop-1")
 
         plain, flagged = result["operations"]
         assert "replacement_check" not in plain
@@ -787,7 +787,7 @@ class TestReplacements:
         )
         service = FakeProposalService(proposal=make_proposal([eight]), checks={eight.id: check})
 
-        _, result = await call(service, "get_proposal", id="prop-1")
+        _, result = await call(service, "get_proposal", proposal_id="prop-1")
 
         flagged = result["operations"][0]["replacement_check"]
         assert flagged["replacement_deleted"] is True
@@ -805,7 +805,7 @@ class TestGetProposal:
         proposal = make_proposal([stale_op, applied, rejected])
         service = FakeProposalService(proposal=proposal, stale={stale_op.id})
 
-        outcome, result = await call(service, "get_proposal", id="prop-1")
+        outcome, result = await call(service, "get_proposal", proposal_id="prop-1")
 
         assert outcome.is_error is False
         assert outcome.entities == (EntityRef("prop-1", "proposal", "Clarify classes"),)
@@ -838,7 +838,7 @@ class TestGetProposal:
         assert (third["status"], third["reason"]) == ("rejected", "Not in the vision")
 
     async def test_unknown_id_is_a_tool_error(self):
-        outcome, result = await call(FakeProposalService(), "get_proposal", id="missing")
+        outcome, result = await call(FakeProposalService(), "get_proposal", proposal_id="missing")
 
         assert outcome.is_error is True
         assert "missing" in result["error"]
@@ -859,7 +859,7 @@ class TestGetProposal:
 
         offset, seen = 0, []
         while offset < count:
-            outcome, page = await call(service, "get_proposal", id="prop-1", offset=offset)
+            outcome, page = await call(service, "get_proposal", proposal_id="prop-1", offset=offset)
             assert len(outcome.content) <= MAX_PROPOSAL_CHARS
             assert page["offset"] == offset
             for operation in page["operations"]:
@@ -879,9 +879,9 @@ class TestGetProposal:
         ]
         service = FakeProposalService(proposal=make_proposal(operations))
 
-        _, first = await call(service, "get_proposal", id="prop-1")
+        _, first = await call(service, "get_proposal", proposal_id="prop-1")
         kept = len(first["operations"])
-        _, second = await call(service, "get_proposal", id="prop-1", offset=kept)
+        _, second = await call(service, "get_proposal", proposal_id="prop-1", offset=kept)
 
         assert first["truncated"].startswith(f"showing {kept} of 100;")
         shown = len(second["operations"])
@@ -892,7 +892,7 @@ class TestGetProposal:
         operations = [make_operation(1, fields={"data_properties": huge}), make_operation(2)]
         service = FakeProposalService(proposal=make_proposal(operations))
 
-        outcome, result = await call(service, "get_proposal", id="prop-1")
+        outcome, result = await call(service, "get_proposal", proposal_id="prop-1")
 
         assert len(outcome.content) <= MAX_PROPOSAL_CHARS
         assert result["fields_omitted_seqs"] == [1]
@@ -903,7 +903,7 @@ class TestGetProposal:
     async def test_a_small_proposal_keeps_fields(self):
         service = FakeProposalService(proposal=make_proposal([make_operation(1)]))
 
-        _, result = await call(service, "get_proposal", id="prop-1")
+        _, result = await call(service, "get_proposal", proposal_id="prop-1")
 
         assert "fields_omitted" not in result and "truncated" not in result
         assert result["offset"] == 0
@@ -928,7 +928,7 @@ class TestRestParityFields:
         proposal.source_detail = "claude-code"
         service = FakeProposalService(proposal=proposal)
 
-        _, result = await call(service, "get_proposal", id="prop-1")
+        _, result = await call(service, "get_proposal", proposal_id="prop-1")
 
         assert result["source_detail"] == "claude-code"
         (operation,) = result["operations"]
@@ -945,7 +945,7 @@ class TestRestParityFields:
             proposal=make_proposal([delete]), blockers={delete.id: blockers(1)}
         )
 
-        _, result = await call(service, "get_proposal", id="prop-1")
+        _, result = await call(service, "get_proposal", proposal_id="prop-1")
 
         assert result["operations"][0]["blockers"] == {
             "edges": [edge_dict(0)],
@@ -995,7 +995,7 @@ class TestRestParityFields:
             proposal=make_proposal([delete]), blockers={delete.id: blockers(25)}
         )
 
-        _, result = await call(service, "get_proposal", id="prop-1")
+        _, result = await call(service, "get_proposal", proposal_id="prop-1")
 
         found = result["operations"][0]["blockers"]
         assert len(found["edges"]) == MAX_BLOCKER_EDGES
@@ -1009,7 +1009,7 @@ class TestRestParityFields:
         )
         service = FakeProposalService(proposal=make_proposal([delete]), blockers={delete.id: many})
 
-        _, result = await call(service, "get_proposal", id="prop-1")
+        _, result = await call(service, "get_proposal", proposal_id="prop-1")
 
         found = result["operations"][0]["blockers"]
         assert len(found["replacements"]) == MAX_BLOCKER_EDGES
@@ -1018,7 +1018,7 @@ class TestRestParityFields:
     async def test_get_proposal_shows_dry_run_only_when_true(self):
         service = FakeProposalService(proposal=make_proposal([make_operation(1)]))
 
-        _, result = await call(service, "get_proposal", id="prop-1")
+        _, result = await call(service, "get_proposal", proposal_id="prop-1")
 
         assert "dry_run" not in result
         assert "auto_apply" not in result["operations"][0]
@@ -1338,7 +1338,7 @@ class TestHardCap:
         )
         service = FakeProposalService(proposal=make_proposal([operation]))
 
-        get_outcome, detail = await call(service, "get_proposal", id="prop-1")
+        get_outcome, detail = await call(service, "get_proposal", proposal_id="prop-1")
         propose_outcome, proposed = await call(
             service, "propose_changes", taxonomy_id=TAXONOMY, title="t", operations=[update_op(1)]
         )

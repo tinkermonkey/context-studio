@@ -114,7 +114,7 @@ def test_mcp_propose_and_amend_take_edits(client, ontology, house):
     # Amending another field keeps the description as its edits, applied to the text now.
     ontology.update_individual(house["attic"], description="Under the roof. Damp.")
     amend = AmendProposalTool(service, ProposalSource.MCP).run(
-        {"id": proposal["id"], "replace": [{"seq": 1, "fields": {"title": "Loft"}}]}
+        {"proposal_id": proposal["id"], "replace": [{"seq": 1, "fields": {"title": "Loft"}}]}
     )
     assert json.loads(amend.content).get("stored", True), amend.content
     operation = client.get(f"/api/proposals/{proposal['id']}").json()["operations"][0]

@@ -398,7 +398,7 @@ def test_rule_fixes_with_several_open_ask_which_one_they_join(world, client):
 def test_get_proposal_gives_an_agent_the_same_fixes(world, client):
     world.a_mapping()
     proposal = world.propose(OperationDraft(1, T.DELETE, K.CLASS, target_id=world.persona.id))
-    outcome = GetProposalTool(world.service, ProposalSource.MCP).run({"id": proposal.id})
+    outcome = GetProposalTool(world.service, ProposalSource.MCP).run({"proposal_id": proposal.id})
     operation = json.loads(outcome.content)["operations"][0]
     (use,) = operation["mapping_in_use"]["uses"]
     rest = _fixes(client, proposal.id)[0]
@@ -447,7 +447,7 @@ def test_a_merge_offers_each_candidate_with_its_effect_over_rest_and_mcp(world, 
     assert {m["title"] for m in merged["effect"]["sample"]} == {"Ana", "Bob"}
     assert fixes[-1]["kind"] == "delete_rule" and fixes[-1]["effect"] is None
 
-    outcome = GetProposalTool(world.service, ProposalSource.MCP).run({"id": proposal_id})
+    outcome = GetProposalTool(world.service, ProposalSource.MCP).run({"proposal_id": proposal_id})
     (use,) = json.loads(outcome.content)["operations"][0]["mapping_in_use"]["uses"]
     assert use["suggested_fixes"] == _without_empty(fixes)
 

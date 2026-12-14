@@ -131,7 +131,7 @@ class TestAmend:
         service = client.app.state.proposal_service
 
         outcome = AmendProposalTool(service, ProposalSource.MCP).run(
-            {"id": proposal["id"], "title": "Take two", "rationale": "Rebased"}
+            {"proposal_id": proposal["id"], "title": "Take two", "rationale": "Rebased"}
         )
 
         assert not outcome.is_error, outcome.content
@@ -210,7 +210,10 @@ class TestMcpTools:
         tool = AmendProposalTool(client.app.state.proposal_service, ProposalSource.MCP)
 
         outcome = tool.run(
-            {"id": proposal["id"], "replace": [{"seq": 1, "fields": {"description": "Damp"}}]}
+            {
+                "proposal_id": proposal["id"],
+                "replace": [{"seq": 1, "fields": {"description": "Damp"}}],
+            }
         )
 
         assert not outcome.is_error, outcome.content
@@ -223,7 +226,7 @@ class TestMcpTools:
         proposal = _propose(client, house, _describe(1, house["attic"], "Dusty"))
         tool = AmendProposalTool(client.app.state.proposal_service, ProposalSource.MCP)
 
-        outcome = tool.run({"id": proposal["id"], "remove": [5]})
+        outcome = tool.run({"proposal_id": proposal["id"], "remove": [5]})
 
         payload = json.loads(outcome.content)
         assert payload["amended"] is False
@@ -234,8 +237,8 @@ class TestMcpTools:
         new = _propose(client, house, _describe(1, house["attic"], "Damp"))
         tool = WithdrawProposalTool(client.app.state.proposal_service, ProposalSource.MCP)
 
-        outcome = tool.run({"id": old["id"], "superseded_by": new["id"]})
-        again = tool.run({"id": old["id"]})
+        outcome = tool.run({"proposal_id": old["id"], "superseded_by": new["id"]})
+        again = tool.run({"proposal_id": old["id"]})
 
         assert json.loads(outcome.content)["status"] == "withdrawn"
         assert again.is_error and "only an open" in again.content
@@ -296,8 +299,8 @@ class TestReviewOf1728:
         amend = AmendProposalTool(service, ProposalSource.MCP)
         withdraw = WithdrawProposalTool(service, ProposalSource.MCP)
 
-        amended = amend.run({"id": by_a_person["id"], "remove": [1]})
-        withdrawn = withdraw.run({"id": by_a_person["id"]})
+        amended = amend.run({"proposal_id": by_a_person["id"], "remove": [1]})
+        withdrawn = withdraw.run({"proposal_id": by_a_person["id"]})
 
         assert amended.is_error and "only proposals you made" in amended.content
         assert withdrawn.is_error and "only proposals you made" in withdrawn.content
@@ -328,7 +331,7 @@ class TestReviewOf1728:
         service = client.app.state.proposal_service
 
         outcome = AmendProposalTool(service, ProposalSource.MCP).run(
-            {"id": proposal["id"], "replace": [{"seq": 1, "description": "Damp"}]}
+            {"proposal_id": proposal["id"], "replace": [{"seq": 1, "description": "Damp"}]}
         )
 
         assert "['description']" in outcome.content
@@ -350,10 +353,15 @@ class TestReviewOf1728:
         service = client.app.state.proposal_service
 
         outcome = AmendProposalTool(service, ProposalSource.MCP).run(
-            {"id": proposal["id"], "replace": [{"seq": 1, "fields": {"title": "Wine cellar"}}]}
+            {
+                "proposal_id": proposal["id"],
+                "replace": [{"seq": 1, "fields": {"title": "Wine cellar"}}],
+            }
         )
         shown = json.loads(
-            GetProposalTool(service, ProposalSource.MCP).run({"id": proposal["id"]}).content
+            GetProposalTool(service, ProposalSource.MCP)
+            .run({"proposal_id": proposal["id"]})
+            .content
         )
 
         assert not outcome.is_error, outcome.content

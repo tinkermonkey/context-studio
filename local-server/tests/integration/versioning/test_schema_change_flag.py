@@ -208,7 +208,7 @@ class TestTool:
 
         outcome = tool._run_safely(
             {
-                "id": proposal.id,
+                "proposal_id": proposal.id,
                 "seq": 1,
                 "text": "Kits are equipment, not rooms",
                 "affected": ["Equipment"],
@@ -230,7 +230,12 @@ class TestTool:
         tool = FlagSchemaChangeTool(service, ProposalSource.MCP)
 
         outcome = tool._run_safely(
-            {"id": proposal.id, "seq": 1, "text": "Kits are equipment", "agent": "Claude Code"}
+            {
+                "proposal_id": proposal.id,
+                "seq": 1,
+                "text": "Kits are equipment",
+                "agent": "Claude Code",
+            }
         )
 
         assert not outcome.is_error, outcome.content
@@ -242,7 +247,7 @@ class TestTool:
         proposal = propose(parts[1], house)
         tool = FlagSchemaChangeTool(parts[1], ProposalSource.MCP)
 
-        outcome = tool._run_safely({"id": proposal.id, "seq": 1, "text": "x"})
+        outcome = tool._run_safely({"proposal_id": proposal.id, "seq": 1, "text": "x"})
 
         assert outcome.is_error and "not decided" in outcome.content
 
@@ -250,7 +255,7 @@ class TestTool:
         proposal = propose(parts[1], house)
         tool = FlagSchemaChangeTool(parts[1], ProposalSource.MCP)
 
-        outcome = tool._run_safely({"id": proposal.id, "seq": 9, "text": "x"})
+        outcome = tool._run_safely({"proposal_id": proposal.id, "seq": 9, "text": "x"})
 
         assert outcome.is_error and "Invalid arguments" in outcome.content
 

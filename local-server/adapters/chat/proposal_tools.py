@@ -738,7 +738,7 @@ class AmendProposalTool(_ProposalTool):
     input_schema = {
         "type": "object",
         "properties": {
-            "id": {"type": "string", "description": "The proposal's id"},
+            "proposal_id": {"type": "string", "description": "The proposal's id"},
             "title": {"type": "string", "description": "Its new title (left out: kept)"},
             "rationale": {
                 "type": "string",
@@ -775,11 +775,11 @@ class AmendProposalTool(_ProposalTool):
             },
             "dry_run": {"type": "boolean", "description": "Validate only (default false)"},
         },
-        "required": ["id"],
+        "required": ["proposal_id"],
     }
 
     def run(self, args: dict[str, Any]) -> ToolOutcome:
-        proposal_id = required_str(args, "id")
+        proposal_id = required_str(args, "proposal_id")
         dry_run = args.get("dry_run", False)
         if not isinstance(dry_run, bool):
             raise ToolArgumentError("'dry_run' must be true or false")
@@ -895,18 +895,18 @@ class WithdrawProposalTool(_ProposalTool):
     input_schema = {
         "type": "object",
         "properties": {
-            "id": {"type": "string", "description": "The proposal's id"},
+            "proposal_id": {"type": "string", "description": "The proposal's id"},
             "superseded_by": {
                 "type": "string",
                 "description": "The proposal that replaces it",
             },
             "note": {"type": "string", "description": "Why, kept on the link"},
         },
-        "required": ["id"],
+        "required": ["proposal_id"],
     }
 
     def run(self, args: dict[str, Any]) -> ToolOutcome:
-        proposal_id = required_str(args, "id")
+        proposal_id = required_str(args, "proposal_id")
         try:
             why = _foreign(self._service.get(proposal_id), self._source)
         except ChangeProposalNotFoundError as exc:
@@ -1254,7 +1254,7 @@ class GetProposalTool(_ProposalTool):
     input_schema = {
         "type": "object",
         "properties": {
-            "id": {
+            "proposal_id": {
                 "type": "string",
                 "description": "Proposal id, or its first 4 or more characters if they are unique",
             },
@@ -1264,7 +1264,7 @@ class GetProposalTool(_ProposalTool):
                 "description": "Operations to skip, for a proposal too large for one result",
             },
         },
-        "required": ["id"],
+        "required": ["proposal_id"],
     }
 
     def __init__(
@@ -1282,7 +1282,7 @@ class GetProposalTool(_ProposalTool):
         self._panel = panel
 
     def run(self, args: dict[str, Any]) -> ToolOutcome:
-        proposal = self._service.get(required_str(args, "id"))
+        proposal = self._service.get(required_str(args, "proposal_id"))
         offset = int_arg(args, "offset", 0, 0, len(proposal.operations))
         view = _view(self._service, proposal)
         if self._panel is not None:
@@ -1454,16 +1454,16 @@ class MarkProposalLandedTool(_ProposalTool):
     input_schema = {
         "type": "object",
         "properties": {
-            "id": {"type": "string", "description": "Proposal id"},
+            "proposal_id": {"type": "string", "description": "Proposal id"},
             "repo": {"type": "string", "description": "The source repository"},
             "commit": {"type": "string", "description": "The commit that holds the change"},
             "spec_version": {"type": "string", "description": "The source's version label"},
         },
-        "required": ["id", "commit"],
+        "required": ["proposal_id", "commit"],
     }
 
     def run(self, args: dict[str, Any]) -> ToolOutcome:
-        proposal_id = required_str(args, "id")
+        proposal_id = required_str(args, "proposal_id")
         revision = _revision(
             {k: args.get(k) for k in ("repo", "commit", "spec_version") if args.get(k) is not None},
             "the revision",
@@ -1500,7 +1500,7 @@ class FlagSchemaChangeTool(_ProposalTool):
     input_schema = {
         "type": "object",
         "properties": {
-            "id": {"type": "string", "description": "The proposal's id"},
+            "proposal_id": {"type": "string", "description": "The proposal's id"},
             "seq": {"type": "integer", "description": "The decided operation's seq"},
             "text": {"type": "string", "description": "What needs to change, and why"},
             "affected": {
@@ -1521,12 +1521,12 @@ class FlagSchemaChangeTool(_ProposalTool):
                 ),
             },
         },
-        "required": ["id", "seq", "text"],
+        "required": ["proposal_id", "seq", "text"],
         "additionalProperties": False,
     }
 
     def run(self, args: dict[str, Any]) -> ToolOutcome:
-        proposal_id = required_str(args, "id")
+        proposal_id = required_str(args, "proposal_id")
         seq = args.get("seq")
         if isinstance(seq, bool) or not isinstance(seq, int):
             raise ToolArgumentError("'seq' must be an integer: the decided operation's seq")
