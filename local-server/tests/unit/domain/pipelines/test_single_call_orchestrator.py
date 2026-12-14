@@ -480,6 +480,26 @@ class TestAttributeValues:
         assert "Attribute values could not be read" in " ".join(state.result["warnings"])
 
 
+class TestCarryingIndividuals:
+    async def test_later_chunks_relate_with_individuals_of_earlier_ones(self):
+        own = _FakeExtraction()
+        await _run(own, source_id="s")
+        carrying = _FakeExtraction()
+
+        # The fake checks every passage it is given against the chunk's text:
+        # a carried individual comes without its passage
+        state = await _run(carrying, config={"carry_individuals": 3}, source_id="s")
+
+        assert state.result["metadata"]["carry_individuals"] == 3
+        assert carrying.related[0] == own.related[0]
+        for index in (1, 2):
+            mine = own.related[index]
+            carried = carrying.related[index][len(mine) :]
+            assert carrying.related[index][: len(mine)] == mine
+            assert len(carried) == 3
+            assert set(carried) <= set(own.related[index - 1]) - set(mine)
+
+
 class TestPastedText:
     async def test_pasted_text_is_one_call_without_progress_or_sections(self):
         extraction = _FakeExtraction()

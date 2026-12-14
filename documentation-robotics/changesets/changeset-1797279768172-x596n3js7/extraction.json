@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797279768172-x596n3js7",
+  "changesetName": "carry-individuals-into-relate-as-built",
+  "gitHead": "74444811a950894b8fff1b795aedd496d14ff493",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-14T20:26:07.230Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.test-carrying-individuals-into-later-chunks",
+      "file": "local-server/tests/unit/domain/pipelines/test_find_then_type_orchestrator.py",
+      "symbol": "TestCarryingIndividualsIntoLaterChunks",
+      "name": "Test Carrying Individuals Into Later Chunks",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly::tests::application.applicationprocess.individual-extraction-pipeline",
+    "testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly::tests::application.applicationprocess.single-call-individual-extraction",
+    "testing.testcasesketch.test-carrying-individuals-into-later-chunks::tests::application.applicationprocess.individual-extraction-pipeline",
+    "testing.testcasesketch.test-carrying-individuals-into-later-chunks::tests::application.applicationservice.source-service"
+  ],
+  "suggestedDeletes": []
+}
