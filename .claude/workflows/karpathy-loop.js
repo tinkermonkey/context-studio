@@ -65,13 +65,13 @@ const GATE_MARGINS = {
   // next 0.01; coverageSlack stays 0.05, above the range of dev found F1.
   find_then_type: {
     configuration: 'extraction-find-then-type',
-    epsilon: 0.04,
+    epsilon: 0.03,
     holdoutSlack: 0.04,
     coverageSlack: 0.05,
     // The triple corpus has no recordings of this implementation.
     guardSlack: null,
     provisional: false,
-    basis: 'four recordings of the unchanged implementation on the ten documents (the committed take, recorded 2026-11-14 and 2026-12-05, and takes 2-4 of 2026-12-14, claude-haiku-5-5, every stage recorded again): dev typed F1 ranged over 0.022, dev found F1 over 0.031, holdout typed F1 over 0.040',
+    basis: 'four recordings of the unchanged implementation on the ten documents (the committed take, recorded 2026-11-14 and 2026-12-05, and takes 2-4 of 2026-12-14, claude-haiku-5-5, every stage recorded again; scored on the gold after #2155): dev typed F1 ranged over 0.021, dev found F1 over 0.029, holdout typed F1 over 0.040',
   },
 }
 // Every target that has committed benchmark recordings, as
