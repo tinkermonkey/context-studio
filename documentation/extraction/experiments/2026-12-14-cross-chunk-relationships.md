@@ -79,6 +79,7 @@ The other 11 have their gold evidence in a chunk that holds neither end, or only
 - One take for the ten documents. The two extra takes cover only three documents.
 - "Reachable" is an upper bound. It says that the relate call would see both ends and the passage, not that the model would state the relationship. More individuals in the prompt may also add wrong relationships.
 - Gold evidence marks one passage per relationship. A relationship stated in several places may be reachable from a chunk this count does not look at.
+- The count caps over found individuals, so an individual found twice under one name takes two places under the cap; the setting carries one per name. At a given cap the reach is slightly understated.
 - `microservices` and `software_design_pattern` say little: `single_call` found both ends of only 3 and 0 of their gold relationships.
 
 ## Verdict

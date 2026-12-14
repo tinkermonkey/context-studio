@@ -662,15 +662,16 @@ def _carried(
     individuals typed in a chunk before ``index`` and not in it, one per label
     (case aside), the nearest chunk's first and each chunk's in the order
     typed, at most ``limit``. Each is carried without its passage, which is
-    in another chunk's text.
+    in another chunk's text. A chunk with no individual of its own carries
+    none: every relationship it could state would have neither end in it.
     """
-    if limit < 1:
-        return []
 
     def label(triple: dict[str, Any]) -> str:
         return str(triple["subject"]["label"]).strip().lower()
 
     seen = {label(t) for t in chunk_triples[index] if is_typing_triple(t)}
+    if limit < 1 or not seen:
+        return []
     carried: list[dict[str, Any]] = []
     for earlier in reversed(chunk_triples[:index]):
         for triple in earlier:

@@ -605,6 +605,17 @@ class TestCarryingIndividualsIntoLaterChunks:
         assert len(gateway["passages"]) == 1
         assert gateway["passages"][0]["start"] < headings[0]["start"]
 
+    async def test_a_chunk_with_no_individual_of_its_own_carries_none(self):
+        # "Skipme" is found but not typed: the second chunk has no individual
+        text, headings = _two_sections("Gateway Acme", "Skipme")
+        extraction = _FakeExtraction()
+
+        await _orchestrator(extraction, config={"carry_individuals": 10}).execute(
+            _state(text=text, source_id="src-1", headings=headings)
+        )
+
+        assert extraction.related_with == [["Gateway", "Acme"]]
+
     @pytest.mark.parametrize("value", [0, -3, True, "5", 2.5, None])
     async def test_anything_but_a_positive_whole_number_is_off(self, value):
         own, _ = await self._related_with()
