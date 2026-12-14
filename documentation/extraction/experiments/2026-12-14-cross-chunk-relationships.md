@@ -5,7 +5,7 @@ implementations: [single_call]
 models: []
 takes: 1
 cost_usd: 0
-verdict: open
+verdict: inconclusive
 reproducible: yes
 ---
 
@@ -86,7 +86,7 @@ The other 11 have their gold evidence in a chunk that holds neither end, or only
 
 **Common** by the rule: 16.2% of gold relationships, on 7 documents. The cheapest option is built: the relate step that `single_call` and `find_then_type` share takes a `carry_individuals` setting (a whole number, off by default). With it set, each chunk's relate call also lists up to that many individuals typed in earlier chunks and not in this one, the nearest chunk's first. They are carried without their passages, and the merge joins a relationship to the individual wherever it was typed.
 
-It is off by default because it is unmeasured. Turning it on changes every relate prompt, so the recorded takes no longer answer and new paid recordings are needed. The next step is three takes of `single_call` with `carry_individuals: 50` on the ten documents, scored against takes on record. A rule to confirm on that experiment's page before it runs: turn it on if mean paired relationship recall rises by the noise threshold with precision no more than 0.05 lower, and keep it off otherwise. Until then the verdict is open.
+It is off by default because it is unmeasured. Turning it on changes every relate prompt, so the recorded takes no longer answer and new paid recordings are needed. The next step is three takes of `single_call` with `carry_individuals: 50` on the ten documents, scored against takes on record. A rule to confirm on that experiment's page before it runs: turn it on if mean paired relationship recall rises by the noise threshold with precision no more than 0.05 lower, and keep it off otherwise. Measured on 2026-12-14 in [Carrying individuals into the relate step](2026-12-14-carry-individuals.md): three paired takes raise dev relationship recall by 0.045 and holdout recall by 0.097, with precision a little higher, but the dev gain is under the noise threshold, so the setting stays off.
 
 ## Reproduce
 

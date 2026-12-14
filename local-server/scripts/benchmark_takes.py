@@ -34,7 +34,7 @@ import statistics
 import sys
 import time
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, Callable, cast
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -134,11 +134,17 @@ def record(implementation: str, take: int, documents: list[str], budget: float) 
         )
 
 
-async def replay_take(target: BenchmarkTarget, take: int) -> list[DocumentResult]:
-    """Replay and score one take of a target on every benchmark document."""
+async def replay_take(
+    target: BenchmarkTarget, take: int, where: Callable[[str], Path] | None = None
+) -> list[DocumentResult]:
+    """
+    Replay and score one take of a target on every benchmark document. `where`
+    gives a document's recording when it is not the target's take_path
+    (scripts/benchmark_carry.py keeps its takes apart).
+    """
     results = []
     for document_id in benchmark_documents():
-        path = take_path(target, document_id, take)
+        path = where(document_id) if where else take_path(target, document_id, take)
         if not path.exists():
             results.append(DocumentResult(document_id, "not_recorded"))
             continue
