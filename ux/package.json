@@ -52,7 +52,7 @@
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.60.0",
     "@tailwindcss/vite": "^4.1.4",
-    "@tanstack/router-cli": "1.166.43",
+    "@tanstack/router-cli": "1.168.2",
     "@tanstack/router-plugin": "^1.116.1",
     "@testing-library/dom": "^10.0.0",
     "@testing-library/jest-dom": "^6.8.0",
@@ -65,8 +65,8 @@
     "@typescript-eslint/eslint-plugin": "^8.56.1",
     "@typescript-eslint/parser": "^8.56.1",
     "@vitejs/plugin-react": "^4.3.4",
-    "@vitest/coverage-istanbul": "^4.1.7",
-    "@vitest/coverage-v8": "^4.1.7",
+    "@vitest/coverage-istanbul": "^4.1.12",
+    "@vitest/coverage-v8": "^4.1.12",
     "c8": "^8.0.0",
     "eslint": "^10.0.2",
     "eslint-plugin-react-hooks": "^7.1.0",
@@ -84,7 +84,7 @@
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
     "vite": "^6.2.6",
-    "vitest": "^4.1.7"
+    "vitest": "^4.1.12"
   },
   "vitest": {
     "environment": "jsdom",
