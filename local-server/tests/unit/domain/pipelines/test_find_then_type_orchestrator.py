@@ -112,6 +112,8 @@ class _FakeExtraction:
         self.found: list[str] = []
         self.typed: list[str] = []
         self.related: list[str] = []
+        # The labels each relate call was given, in the order given
+        self.related_with: list[list[str]] = []
         self.prompts_built = 0
         # The output-token limit each find, type and relate call was given
         self.limits: set = set()
@@ -196,10 +198,11 @@ class _FakeExtraction:
         self.related.append(text)
         self.limits.add(("relate", max_tokens))
         self.stage_prompts.append(stage_prompts)
+        names = list(dict.fromkeys(t["subject"]["label"] for t in typing_triples))
+        self.related_with.append(names)
         how = self._relate.get(len(self.related))
         if how:
             return _failed(how, 30)
-        names = list(dict.fromkeys(t["subject"]["label"] for t in typing_triples))
         triples = []
         if len(names) >= 2:
             triples.append(
@@ -535,6 +538,90 @@ class TestFindThenTypeFlow:
         # Typed where its passage was placed, else where it was first found
         assert candidates[0].typed_in[1].name == "Screw"
         assert candidates[1].typed_in == (0, found[0][1])
+
+
+def _two_sections(first: str, second: str) -> tuple[str, list[dict]]:
+    """A text of two chunks, one naming only ``first``, the other only ``second``."""
+    sentence = "{} " + "x" * 50 + "."
+    head = " ".join(sentence.format(first) for _ in range(100)) + "\n"
+    text = head + " ".join(sentence.format(second) for _ in range(100))
+    return text, [{"start": len(head), "title": "Second", "level": 1}]
+
+
+class TestCarryingIndividualsIntoLaterChunks:
+    """The carry_individuals setting (#1572)."""
+
+    async def _related_with(self, config=None, **input_data):
+        extraction = _FakeExtraction()
+        state = await _orchestrator(extraction, config=config).execute(
+            _state(text=SOURCE, source_id="src-1", **input_data)
+        )
+        return extraction, state
+
+    async def test_off_by_default_each_chunk_relates_only_its_own_individuals(self):
+        own, state = await self._related_with()
+        assert "carry_individuals" not in state.result["metadata"]
+        assert not set(own.related_with[1]) & (set(own.related_with[0]) - {"Gateway"})
+
+    async def test_later_chunks_list_individuals_of_the_nearest_earlier_chunk(self):
+        own, _ = await self._related_with()
+        carrying, state = await self._related_with(config={"carry_individuals": 5})
+
+        assert state.result["metadata"]["carry_individuals"] == 5
+        lists = carrying.related_with
+        assert lists[0] == own.related_with[0]  # nothing before the first chunk
+        for index in (1, 2):
+            mine = own.related_with[index]
+            assert lists[index][: len(mine)] == mine  # its own first, as before
+            carried = lists[index][len(mine) :]
+            assert len(carried) == 5
+            assert set(carried) <= set(own.related_with[index - 1])  # the nearest chunk's
+            assert not set(carried) & set(mine)  # never one it names itself
+            assert "Gateway" not in carried
+
+    async def test_a_relationship_with_a_carried_individual_is_merged_once(self):
+        text, headings = _two_sections("Gateway", "Acme")
+        extraction = _FakeExtraction()
+
+        alone = await _orchestrator(extraction).execute(
+            _state(text=text, source_id="src-1", headings=headings)
+        )
+        # One individual a chunk: nothing to relate
+        assert extraction.related_with == []
+        assert not [t for t in alone.result["triples"] if t["predicate"]["label"] == "uses"]
+
+        extraction = _FakeExtraction()
+        state = await _orchestrator(extraction, config={"carry_individuals": 10}).execute(
+            _state(text=text, source_id="src-1", headings=headings)
+        )
+
+        assert extraction.related_with == [["Acme", "Gateway"]]
+        uses = [t for t in state.result["triples"] if t["predicate"]["label"] == "uses"]
+        assert [(t["subject"]["label"], t["object"]["label"]) for t in uses] == [
+            ("Acme", "Gateway")
+        ]
+        # The carried individual is not placed in the chunk that carried it
+        gateway = _typing_triples(state.result["triples"])["Gateway"]
+        assert len(gateway["passages"]) == 1
+        assert gateway["passages"][0]["start"] < headings[0]["start"]
+
+    async def test_a_chunk_with_no_individual_of_its_own_carries_none(self):
+        # "Skipme" is found but not typed: the second chunk has no individual
+        text, headings = _two_sections("Gateway Acme", "Skipme")
+        extraction = _FakeExtraction()
+
+        await _orchestrator(extraction, config={"carry_individuals": 10}).execute(
+            _state(text=text, source_id="src-1", headings=headings)
+        )
+
+        assert extraction.related_with == [["Gateway", "Acme"]]
+
+    @pytest.mark.parametrize("value", [0, -3, True, "5", 2.5, None])
+    async def test_anything_but_a_positive_whole_number_is_off(self, value):
+        own, _ = await self._related_with()
+        extraction, state = await self._related_with(config={"carry_individuals": value})
+        assert extraction.related_with == own.related_with
+        assert "carry_individuals" not in state.result["metadata"]
 
 
 class TestTypingRunsSideBySide:

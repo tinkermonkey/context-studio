@@ -17014,6 +17014,18 @@
   layer: testing
   targetLayer: product
   category: structural
+- source: testing.testcasesketch.carried-individuals-reach-later-chunks-relate-calls
+  target: application.applicationprocess.find-then-type-individual-extraction
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.carried-individuals-reach-later-chunks-relate-calls
+  target: application.applicationprocess.single-call-individual-extraction
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.check-problems-carry-suggested-fixes
   target: application.applicationfunction.mapping-check
   predicate: tests
@@ -18242,6 +18254,11 @@
   predicate: covers
   layer: testing
   targetLayer: data-store
+  category: structural
+- source: testing.testcoveragetarget.extraction-pipeline
+  target: testing.testcasesketch.carried-individuals-reach-later-chunks-relate-calls
+  predicate: composes
+  layer: testing
   category: structural
 - source: testing.testcoveragetarget.extraction-pipeline
   target: testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly
