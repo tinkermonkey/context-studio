@@ -4593,6 +4593,8 @@ api.operation.flag-schema-change:
     operationId: flag_schema_change
     summary: Flag that the schema needs to change on a decided operation
     tags: proposals
+    http_method: POST
+    http_path: /api/proposals/{proposal_id}/operations/{operation_id}/schema-change
   source_reference:
     provenance: extracted
     locations:

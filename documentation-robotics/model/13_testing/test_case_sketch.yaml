@@ -1520,3 +1520,383 @@ testing.testcasesketch.dashboard-empty-state-offers-the-demo-datasets-for-users-
     created_at: 2026-12-13T19:32:49.225Z
     updated_at: 2026-12-13T19:32:49.225Z
     version: 1
+testing.testcasesketch.a-bulk-filter-expands-into-individual-operations:
+  id: 5586fe06-eff3-4f66-8b4c-0dc44d8089ca
+  path: testing.testcasesketch.a-bulk-filter-expands-into-individual-operations
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: A bulk filter expands into individual operations
+  description: A delete filter becomes one delete per direct individual of the class and a move swaps the class in each individual's class_ids (one already in the destination just leaves the class); the expanded operations are in title order, numbered after the explicit ones, stored with their filter and frozen when the proposal is written; a dataset narrows the filter, and several datasets need one named; a dry run stores nothing (#1468).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/versioning/test_proposal_bulk.py
+        symbol: TestExpansion
+  metadata:
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
+    version: 1
+testing.testcasesketch.a-bulk-filter-is-refused-when-it-matches-nothing-or-overlaps:
+  id: 37a44886-dab6-4db2-848c-a189b2f75b86
+  path: testing.testcasesketch.a-bulk-filter-is-refused-when-it-matches-nothing-or-overlaps
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: A bulk filter is refused when it matches nothing or overlaps
+  description: A filter that matches nothing, a malformed one, a class of another taxonomy or an unknown class is refused; an explicit operation on an individual a filter covers is a conflict, as are two filters matching the same individual; the limit counts what a filter expands into (#1468).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/versioning/test_proposal_bulk.py
+        symbol: TestOverlap
+  metadata:
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
+    version: 1
+testing.testcasesketch.an-amendment-adds-a-bulk-filter:
+  id: 35cb860f-0d46-4500-b44b-4b0a6711621e
+  path: testing.testcasesketch.an-amendment-adds-a-bulk-filter
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: An amendment adds a bulk filter
+  description: add_bulk numbers its operations after every seq the proposal has, an amendment may be nothing but a filter, a replaced operation leaves its group and a removed one stays in it withdrawn, and an added or kept operation on a covered individual is a conflict (#1468).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/versioning/test_proposal_bulk.py
+        symbol: TestAmend
+  metadata:
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
+    version: 1
+testing.testcasesketch.bulk-filters-through-the-proposal-api:
+  id: 16f0896d-05b8-401b-b1e0-b87bd8fb9621
+  path: testing.testcasesketch.bulk-filters-through-the-proposal-api
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Bulk filters through the proposal API
+  description: POST /api/proposals stores a delete or move filter and reads it back with its group and class titles, shares one proposal with explicit operations, answers 422 for an overlap, a filter that matches nothing or a request with neither, and a dry run stores nothing; applying the expanded operations deletes the individuals (#1468).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_proposal_bulk_routes.py
+        symbol: TestCreate
+  metadata:
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
+    version: 1
+testing.testcasesketch.propose-and-amend-tools-take-a-bulk-filter:
+  id: 04929452-f124-4cbd-81f5-ec585208a2be
+  path: testing.testcasesketch.propose-and-amend-tools-take-a-bulk-filter
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Propose and amend tools take a bulk filter
+  description: propose_changes takes a filter, and amend_proposal takes one and says why it is refused (#1468).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_proposal_bulk_routes.py
+        symbol: TestTools
+  metadata:
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
+    version: 1
+testing.testcasesketch.onnx-embeddings-match-sentence-transformers:
+  id: b41a3bef-e543-411c-93c7-578ba4fd5a30
+  path: testing.testcasesketch.onnx-embeddings-match-sentence-transformers
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ONNX embeddings match sentence-transformers
+  description: Batches and single texts embed to the reference vectors recorded from sentence-transformers (tests/fixtures/embedding/all_minilm_l12_v2_reference.json), including a text longer than the model's limit; vectors have 384 dimensions and unit length, keep their order and don't change with their batch-mates (#1880).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/adapters/test_onnx_embedding.py
+        symbol: TestMatchesSentenceTransformers
+  metadata:
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
+    version: 1
+testing.testcasesketch.onnx-embedding-refuses-a-model-it-does-not-pool:
+  id: f6aee3bd-ced8-4bcd-889e-4f68122657e4
+  path: testing.testcasesketch.onnx-embedding-refuses-a-model-it-does-not-pool
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ONNX embedding refuses a model it does not pool
+  description: read_model_settings accepts mean pooling then normalising and refuses a model that pools the CLS token or has no normalise step (#1880).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/adapters/test_onnx_embedding.py
+        symbol: TestModelSettings
+  metadata:
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
+    version: 1
+testing.testcasesketch.onnx-embedding-warms-up-once:
+  id: 5599beb4-a26d-4d8e-8e0b-adc8bf03015a
+  path: testing.testcasesketch.onnx-embedding-warms-up-once
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ONNX embedding warms up once
+  description: warm_up loads the model; while it is loading a request waits instead of loading again; a loaded model is not loaded again; a failed warm-up is not raised and the next use retries; the first encode runs before the model counts as loaded.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/adapters/test_onnx_embedding_warm_up.py
+        symbol: test_is_loading_while_warming_and_a_request_waits_instead_of_loading_again
+  metadata:
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
+    version: 1
+testing.testcasesketch.payload-bundles-the-files-the-embedding-adapter-loads:
+  id: 798ac1bb-77b6-4f8e-bbed-af2700faf548
+  path: testing.testcasesketch.payload-bundles-the-files-the-embedding-adapter-loads
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Payload bundles the files the embedding adapter loads
+  description: build_payload.sh downloads exactly MODEL_FILES, the files the ONNX embedding adapter reads (#1880).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/test_payload_model_files.py
+        symbol: test_build_payload_downloads_the_files_the_adapter_loads
+  metadata:
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
+    version: 1
+testing.testcasesketch.every-version-file-states-the-same-version:
+  id: 75214fc2-4fde-40c2-ae7c-658177c475b4
+  path: testing.testcasesketch.every-version-file-states-the-same-version
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Every version file states the same version
+  description: pyproject.toml, Cargo.toml, tauri.conf.json and both package.json files state one x.y.z version, and the API reports it (#2127).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/test_app_version.py
+        symbol: test_every_version_file_agrees_with_pyproject
+  metadata:
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
+    version: 1
+testing.testcasesketch.the-header-shows-the-package-version:
+  id: 7975b68a-3203-48fc-9b7c-1934712ceb6f
+  path: testing.testcasesketch.the-header-shows-the-package-version
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: The header shows the package version
+  description: APP_VERSION is ux/package.json's version and APP_VERSION_LABEL is the header's 'v<version> · LOCAL' (#2127).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/__tests__/appVersion.test.ts
+        symbol: app version
+  metadata:
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
+    version: 1
+testing.testcasesketch.schema-graph-opens-on-the-taxonomy-with-the-most-schemes:
+  id: 8a7d5f0b-97d2-4595-b281-e405e426abc5
+  path: testing.testcasesketch.schema-graph-opens-on-the-taxonomy-with-the-most-schemes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Schema graph opens on the taxonomy with the most schemes
+  description: schemaGraph lists a taxonomy's schemes in view order and only taxonomies with classes, opens on the one with the most schemes (preferring one with classes), and slices one taxonomy's nodes and the edges among them, narrowed to the chosen schemes (#1319).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/graph/__tests__/schemaGraph.test.ts
+        symbol: schemaGraph
+  metadata:
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
+    version: 1
+testing.testcasesketch.schema-graph-page:
+  id: 27b424a2-f963-4da2-9006-c587c25d5a9d
+  path: testing.testcasesketch.schema-graph-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Schema graph page
+  description: /app/graph/schema is titled and links to the data graph, opens on the largest taxonomy's classes in every scheme in the layered layout, switches taxonomy and narrows schemes (clearing the selection when it goes out of view), shows the selected class with its open properties, follows related classes across schemes and taxonomies from the inspector, and has loading, empty and error states (#1319).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/routes/app/graph/__tests__/schema.test.tsx
+        symbol: Schema graph page
+  metadata:
+    created_at: 2026-12-14T12:33:12.983Z
+    updated_at: 2026-12-14T12:33:12.983Z
+    version: 1
+testing.testcasesketch.schema-graph-toolbar-picks-a-taxonomy-and-its-schemes:
+  id: 7d845e97-6d94-44c5-bfdb-eede6087ff0e
+  path: testing.testcasesketch.schema-graph-toolbar-picks-a-taxonomy-and-its-schemes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Schema graph toolbar picks a taxonomy and its schemes
+  description: "A labelled toolbar with counts: one taxonomy at a time from a searchable radio list, only that taxonomy's schemes (unticking one chooses the rest, ticking the last unchosen one goes back to every scheme), and layouts too slow for the visible class count disabled (#1319)."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/graph/__tests__/SchemaGraphToolbar.test.tsx
+        symbol: SchemaGraphToolbar
+  metadata:
+    created_at: 2026-12-14T12:33:12.983Z
+    updated_at: 2026-12-14T12:33:12.983Z
+    version: 1
+testing.testcasesketch.class-open-properties-lists-properties-with-no-range-class:
+  id: fed99dae-1dd2-4f21-b248-becedb2e2a02
+  path: testing.testcasesketch.class-open-properties-lists-properties-with-no-range-class
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Class open properties lists properties with no range class
+  description: Asks for the class's properties by domain and lists only those with no range class, says so when every property is drawn as an edge, and reports a failed lookup as an alert (#1319).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/graph/__tests__/ClassOpenProperties.test.tsx
+        symbol: ClassOpenProperties
+  metadata:
+    created_at: 2026-12-14T12:33:12.983Z
+    updated_at: 2026-12-14T12:33:12.983Z
+    version: 1
+testing.testcasesketch.schema-graph-view-refetches-on-every-mount:
+  id: f28c7ce3-edec-4343-9d09-8852e90b7750
+  path: testing.testcasesketch.schema-graph-view-refetches-on-every-mount
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Schema graph view refetches on every mount
+  description: useSchemaGraphView refetches on every mount, past the app's default stale time, so the schema graph shows schema changes made elsewhere (#1319).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/graph/__tests__/useSchemaGraphView.test.tsx
+        symbol: useSchemaGraphView
+  metadata:
+    created_at: 2026-12-14T12:33:12.983Z
+    updated_at: 2026-12-14T12:33:12.983Z
+    version: 1
+testing.testcasesketch.schema-graph-view-end-to-end:
+  id: 48c84e81-41ee-4cf0-ac4d-c7acc54eb07b
+  path: testing.testcasesketch.schema-graph-view-end-to-end
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Schema graph view end to end
+  description: "Against the running stack: opens on the taxonomy with the most schemes in layered lanes with counts; switching taxonomy resets schemes and selection; narrowing schemes hides their classes and edges and inspector navigation restores them; a selected class shows its properties with no range class; header links and the sidebar move between the data and schema graphs (#1319)."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/e2e/tests/graph/schema-graph-view.spec.ts
+        symbol: Schema Graph View
+  metadata:
+    created_at: 2026-12-14T12:33:12.983Z
+    updated_at: 2026-12-14T12:33:12.983Z
+    version: 1
+testing.testcasesketch.entity-history-lists-changes-newest-first:
+  id: 8f9ee5ff-93b0-4056-a54c-b7f98de6bf37
+  path: testing.testcasesketch.entity-history-lists-changes-newest-first
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Entity history lists changes newest first
+  description: The entity's changes newest first with the latest as head and a status change shown as a transition; says when the list is only the latest of more, when nothing was recorded, and when it could not load, with a retry (#2153).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/entity/__tests__/EntityHistory.test.tsx
+        symbol: EntityHistory
+  metadata:
+    created_at: 2026-12-14T12:33:12.983Z
+    updated_at: 2026-12-14T12:33:12.983Z
+    version: 1
+testing.testcasesketch.proposal-lineage-steps-run-newest-first:
+  id: b0599eee-4f50-412a-965c-852c87974937
+  path: testing.testcasesketch.proposal-lineage-steps-run-newest-first
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Proposal lineage steps run newest first
+  description: lineageSteps is empty without a supersede or reversal link, runs newest first (what replaced it, this proposal, what it replaced), words a reversal by its state and counts what a landed one undid, and falls back to the short id with long titles cut (#2153).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/lineageModel.test.ts
+        symbol: lineageSteps
+  metadata:
+    created_at: 2026-12-14T12:33:12.983Z
+    updated_at: 2026-12-14T12:33:12.983Z
+    version: 1
