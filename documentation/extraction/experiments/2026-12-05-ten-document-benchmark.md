@@ -116,7 +116,8 @@ spends much of its length on compilers in general, fall in between. This is the 
 "typing says none too often" ([current state](../README.md#what-we-know)) at its strongest. The
 typing-catalog experiments found on three documents that rewording the rule recovers misses but
 mistypes many of them ([2026-11-14](2026-11-14-typing-catalog-experiments.md)). Changing the rule
-or the typing model needs new recordings, so it is not tried here. The find stage surfaces more of
+or the typing model needs new recordings; whether `find_then_type` is worth that is for #1969,
+which decides which implementations stay. The find stage surfaces more of
 this document's gold (0.70) than `single_call` matches (0.30), so the loss sits in one stage.
 These are one take of typing: re-typing with nothing changed flipped about one answer in six
 between a class and "none" on the first three documents, so the per-document shares above are
