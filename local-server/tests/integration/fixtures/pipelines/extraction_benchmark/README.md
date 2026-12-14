@@ -22,9 +22,9 @@ reach the review queue.
 
 | id | split | perspective | source | licence | individuals (core) | relationships |
 |---|---|---|---|---|---|---|
-| `gitlab_architecture` | dev | engineering | [GitLab architecture overview](https://docs.gitlab.com/development/architecture/) | CC BY-SA 4.0 | 151 (63) | 83 |
+| `gitlab_architecture` | dev | engineering | [GitLab architecture overview](https://docs.gitlab.com/development/architecture/) | CC BY-SA 4.0 | 147 (63) | 83 |
 | `edit_check` | dev | product | [Edit check](https://www.mediawiki.org/wiki/Edit_check), MediaWiki.org | CC BY-SA 4.0 | 73 (39) | 45 |
-| `wikimedia_enterprise` | dev | platform | [Wikimedia Enterprise](https://meta.wikimedia.org/wiki/Wikimedia_Enterprise), Meta-Wiki | CC BY-SA 4.0 | 124 (38) | 55 |
+| `wikimedia_enterprise` | dev | platform | [Wikimedia Enterprise](https://meta.wikimedia.org/wiki/Wikimedia_Enterprise), Meta-Wiki | CC BY-SA 4.0 | 115 (38) | 55 |
 | `software_design_pattern` | dev | patterns | [Software design pattern](https://en.wikipedia.org/wiki/Software_design_pattern), Wikipedia | CC BY-SA 4.0 | 20 (12) | 8 |
 | `software_architecture` | dev | patterns | [Software architecture](https://en.wikipedia.org/wiki/Software_architecture), Wikipedia | CC BY-SA 4.0 | 86 (40) | 43 |
 | `aosa_llvm` | dev | patterns applied | [LLVM](https://aosabook.org/en/v1/llvm.html), Chris Lattner, *The Architecture of Open Source Applications* | CC BY 3.0 | 89 (26) | 43 |
@@ -55,7 +55,7 @@ Wikipedia's *Architectural pattern* article, the one first picked, has been a re
 The documents cover four kinds of writing: patterns in the abstract (design patterns, software
 architecture), patterns applied to one project (LLVM), the merits of one pattern against another
 (microservices), and one system in detail as a related pair (Mastodon's documentation and the
-ActivityPub protocol it implements). Together they use 68 of DR's 193 classes (849 individuals, 376 of them core, and 395
+ActivityPub protocol it implements). Together they use 68 of DR's 193 classes (836 individuals, 376 of them core, and 395
 relationships), most in the
 motivation, application, technology and business layers, with smaller amounts of api, security,
 ux, apm, data-model, data-store and product. Navigation has no coverage and testing almost none;
@@ -179,8 +179,11 @@ gold element and became its aliases, 29 and 26 became new supporting individuals
 excluded. The new individuals are mostly the small things a careful first reading skips (log files,
 init scripts, Rake tasks, the policy lines of the Wikimedia page). A few of them read as near
 duplicates of each other (two requirements for S3-compatible object storage; three constraints
-that the business model must not conflict with Wikimedia's values). They were accepted as separate
-individuals, so a run that finds one of a pair is scored as missing the other.
+that the business model must not conflict with Wikimedia's values), or of a label gold excludes.
+On 2026-12-14 the person folded each such set into one individual, the other titles becoming its
+aliases (#2155; see "Folding near duplicates"): 5 of 6 sets in `gitlab_architecture` and all 11 in
+`wikimedia_enterprise`, which leaves 147 and 115 individuals. Six excluded labels became aliases.
+The two Rake tasks (`gitlab:check`, `gitlab:env:info`) stay separate from "Maintenance Rake tasks".
 
 They are a careful reading, not a ruling: where a run's "spurious" prediction turns out to be
 something the document does say, fix the gold file (and note it in the commit) rather than tune a
@@ -321,3 +324,33 @@ written back. On the Gold page the proposal is marked
 
 Accepted or rejected, a candidate is no longer spurious, so running `check --spurious` again
 after `write-gold` proposes only the ones still undecided.
+
+### Folding near duplicates
+
+Gold can hold two individuals that say nearly the same thing, or an individual and an excluded
+label that name the same thing. A run that finds one of them is then scored as missing the other
+(or as a distractor). Each such set is proposed with one individual to keep, and a person decides
+it in the app:
+
+```bash
+python scripts/extraction_benchmark.py check --document gitlab_architecture --duplicates sets.json
+# review the proposal it prints at /app/proposals/<id>
+python scripts/extraction_benchmark.py write-gold --document gitlab_architecture --proposal <id>
+```
+
+`sets.json` is `{"sets": [{"keep": key, "merge": [key, ...], "excluded": [label, ...], "why":
+text}]}`. `check --duplicates` puts each kept individual in the document's `gold-check-<document>`
+dataset (an applied proposal of its own that write-gold never reads), then proposes each
+individual to fold in as its gold element, and each excluded label as a candidate, with the kept
+individual as its one near match and the reason in its note. In review:
+
+- **Use existing** on an individual folds it into the kept one: its title and aliases become
+  aliases, and its relationships move. A class noted as also defensible joins the kept
+  individual's `acceptable_classes`.
+- **Use existing** on an excluded label makes it an alias of the kept individual, and the label
+  is no longer excluded. A label's " / " separates names, so each name in it is a candidate of
+  its own, and only the names folded in stop being excluded.
+- A tier noted on a name folded in is not written (the kept individual keeps its own); write-gold
+  says so in a note.
+- **Accept as new** keeps an individual apart (marked checked); **reject** excludes it, or
+  leaves an excluded label as it was.

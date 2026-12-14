@@ -66,7 +66,7 @@ import {
 import { LitmusAdvice, litmusSuggestion } from "./LitmusAdvice";
 import { LitmusChange } from "./LitmusChange";
 import type { ReviewSchema } from "./reviewSchema";
-import type { GoldDraft, SchemaChangeLink, Tier } from "./goldModel";
+import { goldNoteOf, type GoldDraft, type SchemaChangeLink, type Tier } from "./goldModel";
 import { SchemaChangeFlag } from "./SchemaChangeFlag";
 import {
   END_REJECTED_REASON,
@@ -1242,9 +1242,7 @@ export function ReviewInspector({
             Also called {gold.aliases.join(", ")}
           </span>
         )}
-        {/* Not in gold (a spurious candidate, extraction_benchmark.py check --spurious): its
-            note says how many recorded runs proposed it. */}
-        {gold && !gold.goldTier && operation.notes && (
+        {gold && goldNoteOf(gold.goldTier, operation.notes) && (
           <span className="review-block__subtitle" data-testid="review-gold-notes">
             {operation.notes}
           </span>

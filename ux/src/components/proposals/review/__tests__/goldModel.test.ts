@@ -13,6 +13,7 @@ import {
   classesByRef,
   goldCheckOf,
   goldElementOf,
+  goldNoteOf,
   goldRow,
   goldRows,
   goldTierOf,
@@ -225,5 +226,26 @@ describe("the Gold page's rows", () => {
     );
     expect(GOLD_COMMANDS.replay).toBe("python scripts/benchmark_replay.py --all");
     expect(GOLD_COMMANDS.replayExternal).toBe("python scripts/benchmark_external.py replay");
+  });
+});
+
+describe("goldNoteOf", () => {
+  it("leaves out a gold element's note that only gives its tier", () => {
+    expect(goldNoteOf("core", "benchmark tier: core")).toBeUndefined();
+    expect(goldNoteOf("supporting", "benchmark tier: supporting")).toBeUndefined();
+  });
+
+  it("keeps a gold element's note that says more (a near duplicate's reason)", () => {
+    expect(goldNoteOf("supporting", "Set 1, proposed: fold into 'X'.")).toBe(
+      "Set 1, proposed: fold into 'X'.",
+    );
+  });
+
+  it("keeps the note of an element not in gold, and has none without a note", () => {
+    expect(goldNoteOf(undefined, "spurious candidate: proposed by 2 of 9 recorded runs")).toBe(
+      "spurious candidate: proposed by 2 of 9 recorded runs",
+    );
+    expect(goldNoteOf("core", null)).toBeUndefined();
+    expect(goldNoteOf(undefined, "")).toBeUndefined();
   });
 });

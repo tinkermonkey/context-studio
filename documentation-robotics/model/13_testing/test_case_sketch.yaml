@@ -1077,14 +1077,14 @@ testing.testcasesketch.gold-notes-show-for-a-spurious-candidate:
   type: testcasesketch
   layer_id: testing
   name: Gold Notes Show for a Spurious Candidate
-  description: In gold mode the inspector shows an operation's note (its run count) for an element not in gold, a spurious candidate, and not for one in gold.
+  description: In gold mode the inspector shows an operation's note (its run count) for an element not in gold, a spurious candidate, and hides a gold element's note when it only gives its tier.
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
-        symbol: gold mode > shows the note of an element not in gold (a spurious candidate), not of one in gold
+        symbol: gold mode > shows the note of an element not in gold (a spurious candidate), not a gold element's tier note
   metadata:
     created_at: 2026-12-05T12:27:40.890Z
     updated_at: 2026-12-05T12:27:40.890Z
@@ -1899,6 +1899,63 @@ testing.testcasesketch.proposal-lineage-steps-run-newest-first:
   metadata:
     created_at: 2026-12-14T12:33:12.983Z
     updated_at: 2026-12-14T12:33:12.983Z
+    version: 1
+testing.testcasesketch.gold-notes-show-a-near-duplicates-reason:
+  id: 0511eff4-0843-4a23-ab20-d648555f7be6
+  path: testing.testcasesketch.gold-notes-show-a-near-duplicates-reason
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Gold Notes Show a Near Duplicate's Reason
+  description: In gold mode the inspector shows a gold element's note when it says more than its tier, as a near-duplicate set's reason does.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
+        symbol: gold mode > shows the note of a gold element that says more than its tier (a near duplicate)
+  metadata:
+    created_at: 2026-12-14T20:51:42.459Z
+    updated_at: 2026-12-14T20:51:42.459Z
+    version: 1
+testing.testcasesketch.write-gold-folds-a-near-duplicate-into-the-kept-individual:
+  id: f26993c9-2195-4c6f-9cfe-ae5c88181f78
+  path: testing.testcasesketch.write-gold-folds-a-near-duplicate-into-the-kept-individual
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Write-Gold Folds a Near Duplicate into the Kept Individual
+  description: Used as existing, a near duplicate's names become the kept individual's aliases and its relationships move; a class noted also defensible joins acceptable_classes; an excluded label (or one " / " name of it) folded in is no longer excluded; accepted as new it stays apart; undecided sets change nothing.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/scripts/test_extraction_benchmark_duplicates.py
+        symbol: TestWriteGoldDuplicates
+  metadata:
+    created_at: 2026-12-14T20:51:42.459Z
+    updated_at: 2026-12-14T20:51:42.459Z
+    version: 1
+testing.testcasesketch.check-duplicates-proposes-the-sets-with-the-kept-individual:
+  id: e6015791-cb39-43cf-b4a5-a663befccd5c
+  path: testing.testcasesketch.check-duplicates-proposes-the-sets-with-the-kept-individual
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Check Duplicates Proposes the Sets with the Kept Individual
+  description: check --duplicates refuses sets naming what gold lacks or a class the workspace lacks, makes the gold-check dataset when there is none, puts the kept individuals in first, offers each one to fold in the kept individual as its near match, and stops on an open gold check.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/scripts/test_extraction_benchmark_duplicates.py
+        symbol: TestCheckDuplicates
+  metadata:
+    created_at: 2026-12-14T20:51:42.459Z
+    updated_at: 2026-12-14T20:51:42.459Z
     version: 1
 testing.testcasesketch.carried-individuals-reach-later-chunks-relate-calls:
   id: 5f52f31f-d3de-4da6-b2d2-35f3226e51ef

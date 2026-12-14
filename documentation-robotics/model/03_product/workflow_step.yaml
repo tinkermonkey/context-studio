@@ -217,7 +217,7 @@ product.workflowstep.write-the-gold-back:
   type: workflowstep
   layer_id: product
   name: Write the Gold Back
-  description: "extraction_benchmark.py write-gold writes the checked proposal's decisions into the document's gold file. A create applied as an existing individual, whether an offered near match or one found since (#2135: landed earlier in the review, or made by another candidate, in any operation order), becomes an alias of that individual's gold key, never a new gold individual; a gold element applied as another gold individual merges into it (its names become aliases, its relationships move to it)."
+  description: 'extraction_benchmark.py write-gold writes the checked proposal''s decisions into the document''s gold file. A create applied as an existing individual, whether an offered near match or one found since (#2135: landed earlier in the review, or made by another candidate, in any operation order), becomes an alias of that individual''s gold key, never a new gold individual; a gold element applied as another gold individual merges into it (its names become aliases, its relationships move to it). #2155: classes noted also defensible on such a decision join the kept individual''s acceptable_classes, and a name that becomes an alias is no longer excluded (only that name of a " / " label); a tier noted on a folded name is not written but noted.'
   attributes:
     sequence: 3
     action: Export the gold and replay the benchmark
@@ -281,4 +281,25 @@ product.workflowstep.check-the-spurious-candidates:
   metadata:
     created_at: 2026-12-05T12:20:44.812Z
     updated_at: 2026-12-05T12:20:44.812Z
+    version: 1
+product.workflowstep.fold-the-near-duplicate-gold-individuals:
+  id: 2800aeb9-445b-476b-bb7f-4de4ff3259c2
+  path: product.workflowstep.fold-the-near-duplicate-gold-individuals
+  spec_node_id: product.workflowstep
+  type: workflowstep
+  layer_id: product
+  name: Fold the Near-Duplicate Gold Individuals
+  description: extraction_benchmark.py check --duplicates <sets.json> (#2155) puts each set's kept gold individual in the document's gold-check dataset, then proposes the others (and excluded labels, each " / " name on its own) with the kept individual as their one near match and the reason in the note; the reviewer uses existing to fold one in (its names become aliases, its relationships move), accepts it as new to keep it apart, or rejects it, and write-gold writes the verdicts back. It refuses while a gold check there is open or not written back.
+  attributes:
+    action: Propose near-duplicate gold sets in the gold check, judge them and write them back
+    outcome: Near duplicates fold into one gold individual, their other titles as aliases
+    sequence: 5
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/extraction_benchmark.py
+        symbol: check_duplicates
+  metadata:
+    created_at: 2026-12-14T20:51:42.459Z
+    updated_at: 2026-12-14T20:51:42.459Z
     version: 1

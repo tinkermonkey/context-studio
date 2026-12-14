@@ -175,11 +175,7 @@ class Schema:
             raise ApiError(f"The workspace has no taxonomy {identifier!r}")
         self.taxonomy_id: str = taxonomy["id"]
         self.spec_version = (taxonomy.get("source_revision") or {}).get("spec_version")
-        classes = [
-            c
-            for c in _items(api.get("/api/classes", taxonomy_id=self.taxonomy_id, limit=LIST_LIMIT))
-            if c["taxonomy_id"] == self.taxonomy_id
-        ]
+        classes = api.get(f"/api/taxonomies/{self.taxonomy_id}/classes")
         self.class_id = {self._ref(c): c["id"] for c in classes}
         self.class_ref = {c["id"]: self._ref(c) for c in classes}
         predicates = {
@@ -906,12 +902,23 @@ def rewrite_gold(
             key = merged[key]
         return key
 
-    def alias(operation: dict[str, Any], title: str, own: str | None, key: str) -> bool:
+    def alias(
+        operation: dict[str, Any],
+        decision: dict[str, Any],
+        title: str,
+        own: str | None,
+        key: str,
+    ) -> bool:
         """
         Write a create accepted as gold individual `key`, followed through the
         merges already written so the order of the operations doesn't matter:
         the candidate's title becomes its alias, or the element `own` merges
-        into it. False when `key` is the element itself (nothing to merge).
+        into it. Classes the decision notes as also defensible join the
+        individual's acceptable_classes, and a name that becomes an alias is no
+        longer excluded (it is that individual, #2155): an excluded label reads
+        " / " as several names, so only that part of it goes. A tier noted on
+        the decision is not written (the individual keeps its own) but said in
+        a note. False when `key` is the element itself (nothing to merge).
         """
         key = moved(key)
         if key == own:
@@ -932,6 +939,36 @@ def rewrite_gold(
         origins[key] = _origin(operation)
         known = {name_key(n) for n in (matched["title"], *matched.get("aliases", ()))}
         _extend(matched, "aliases", [n for n in names if name_key(n) not in known], set())
+        annotations = decision.get("annotations") or {}
+        defensible = [
+            class_ref[c] for c in annotations.get("also_defensible") or () if c in class_ref
+        ]
+        _extend(matched, "acceptable_classes", defensible, {matched["class"]})
+        named = {name_key(n) for n in names}
+        unexcluded: list[str] = []
+        still_excluded: list[dict[str, Any]] = []
+        for entry in result.get("excluded", ()):
+            parts = str(entry["label"]).split(" / ")
+            rest = [p for p in parts if name_key(p) not in named]
+            if len(rest) == len(parts):
+                still_excluded.append(entry)
+                continue
+            unexcluded += [p for p in parts if name_key(p) in named]
+            excluded_labels.discard(entry["label"])
+            if rest:
+                still_excluded.append({**entry, "label": " / ".join(rest)})
+                excluded_labels.add(" / ".join(rest))
+        if unexcluded:
+            result["excluded"] = still_excluded
+            notes.append(
+                f"{_origin(operation)}: {unexcluded} no longer excluded:"
+                f" now an alias of {matched['key']!r}"
+            )
+        if annotations.get("tier") and annotations["tier"] != matched["tier"]:
+            notes.append(
+                f"{_origin(operation)}: tier {annotations['tier']!r} noted on a name folded into "
+                f"{matched['key']!r} is not written; it stays {matched['tier']!r}"
+            )
         return True
 
     edited: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = []
@@ -1058,7 +1095,7 @@ def rewrite_gold(
                     if key is None:
                         waiting.append((operation, decision, candidate["title"], None))
                     else:
-                        alias(operation, candidate["title"], None, key)
+                        alias(operation, decision, candidate["title"], None, key)
                 elif status == "applied":
                     new_item = _added_individual(
                         operation, decision, class_ref, taken, proposal_id, notes
@@ -1081,7 +1118,7 @@ def rewrite_gold(
                 if key is None:
                     waiting.append((operation, decision, item["title"], item["key"]))
                     continue
-                if alias(operation, item["title"], item["key"], key):
+                if alias(operation, decision, item["title"], item["key"], key):
                     continue
             leaves = (
                 _split_leaves(operation, proposal["operations"], by_operation)
@@ -1125,7 +1162,7 @@ def rewrite_gold(
 
     for operation, decision, title, own in waiting:
         key = key_of.get(operation.get("result_entity_id") or "")
-        if key is not None and alias(operation, title, own, key):
+        if key is not None and alias(operation, decision, title, own, key):
             continue
         if own is not None:
             # A gold element accepted as an individual that is no other gold
@@ -1443,34 +1480,7 @@ def check_candidates(
             f"There is no dataset {identifier!r}: spurious candidates are checked against the "
             f"checked gold. Run check --document {document_id}, review it and write-gold first"
         )
-    digest = gold_digest(document_id)
-    for proposal in _items(
-        api.get(
-            "/api/proposals",
-            taxonomy_id=schema.taxonomy_id,
-            dataset_id=dataset["id"],
-            fields="summary",
-            limit=500,
-        )
-    ):
-        metadata = proposal.get("client_metadata") or {}
-        if GOLD_CHECK_KEY not in metadata:
-            continue
-        what = "spurious candidates" if metadata[GOLD_CHECK_KEY].get("candidates") else "gold"
-        if proposal.get("status") == "open":
-            raise SystemExit(
-                f"Proposal {proposal['id']} still holds {what} to review: finish it and "
-                f"write-gold it, or revert it, before proposing spurious candidates"
-            )
-        if (
-            proposal.get("status") == "done"
-            and (metadata.get("origin") or {}).get("digest") == digest
-        ):
-            raise SystemExit(
-                f"Proposal {proposal['id']} ({what}) is reviewed but not written back: "
-                f"{document_id}/gold.json is still the version it checked. Run write-gold --document "
-                f"{document_id} first"
-            )
+    _refuse_unwritten_checks(api, schema, document_id, dataset["id"], "spurious candidates")
     entity_of = _gold_entities(api, gold, dataset["id"])
     unmatched = len(gold.individuals) - len(entity_of)
     if unmatched:
@@ -1532,15 +1542,289 @@ def check_candidates(
     return proposal
 
 
+def _refuse_unwritten_checks(
+    api: Any, schema: Any, document_id: str, dataset_id: str, what_next: str
+) -> None:
+    """
+    Stop when the gold check dataset holds a check still open, or reviewed but
+    not written back (gold.json is still the version it checked).
+
+    Raises:
+        SystemExit: Naming the proposal and what to do with it
+    """
+    digest = gold_digest(document_id)
+    for proposal in _items(
+        api.get(
+            "/api/proposals",
+            taxonomy_id=schema.taxonomy_id,
+            dataset_id=dataset_id,
+            fields="summary",
+            limit=500,
+        )
+    ):
+        metadata = proposal.get("client_metadata") or {}
+        if GOLD_CHECK_KEY not in metadata:
+            continue
+        what = "spurious candidates" if metadata[GOLD_CHECK_KEY].get("candidates") else "gold"
+        if proposal.get("status") == "open":
+            raise SystemExit(
+                f"Proposal {proposal['id']} still holds {what} to review: finish it and "
+                f"write-gold it, or revert it, before proposing {what_next}"
+            )
+        if (
+            proposal.get("status") == "done"
+            and (metadata.get("origin") or {}).get("digest") == digest
+        ):
+            raise SystemExit(
+                f"Proposal {proposal['id']} ({what}) is reviewed but not written back: "
+                f"{document_id}/gold.json is still the version it checked. Run write-gold --document "
+                f"{document_id} first"
+            )
+
+
+def duplicate_sets(gold: dict[str, Any], path: Path) -> list[dict[str, Any]]:
+    """
+    The near-duplicate sets a file proposes for a gold file, checked against it.
+
+    The file is JSON: {"sets": [{"keep": key, "merge": [key, ...], "excluded":
+    [label, ...], "why": text}]}. Each set names the gold individual that
+    stays, the gold individuals proposed to fold into it and the excluded
+    labels proposed as its aliases (a whole label, or one of the names a
+    label's " / " separates); "merge" and "excluded" may be empty but not
+    both.
+
+    Raises:
+        SystemExit: Listing what the file names that the gold file lacks, or
+            names twice
+    """
+    sets = json.loads(path.read_text(encoding="utf-8"))["sets"]
+    keys = {item["key"] for item in gold["individuals"]}
+    labels = {entry["label"] for entry in gold.get("excluded", ())}
+    labels |= {part for label in labels for part in label.split(" / ")}
+    problems: list[str] = []
+    seen: set[str] = set()
+    for number, entry in enumerate(sets, 1):
+        named = [entry["keep"], *entry.get("merge", ())]
+        problems += [f"set {number}: no gold individual {k!r}" for k in named if k not in keys]
+        problems += [
+            f"set {number}: no excluded label {label!r}"
+            for label in entry.get("excluded", ())
+            if label not in labels
+        ]
+        problems += [f"set {number}: {k!r} is in another set" for k in named if k in seen]
+        seen.update(named)
+        if not entry.get("merge") and not entry.get("excluded"):
+            problems.append(f"set {number}: names nothing to fold into {entry['keep']!r}")
+    if problems:
+        raise SystemExit("\n".join(f"{path}: {p}" for p in problems))
+    return list(sets)
+
+
+def duplicate_operations(
+    gold: dict[str, Any],
+    sets: list[dict[str, Any]],
+    class_id: Mapping[str, str],
+    source_id: str,
+    entity_of: Mapping[str, str],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """
+    Near-duplicate sets as the creates of a gold check: each gold individual
+    proposed to fold in, as its gold element, and each excluded label proposed
+    as an alias, as a candidate (a label's " / " parts each a candidate of its
+    own, since an alias is one name); each offered the individual that stays
+    as its one near match.
+
+    Returns:
+        The operations, and the gold check mapping: {elements, relationships
+        (none), candidates}
+    """
+    items = {item["key"]: item for item in gold["individuals"]}
+    operations: list[dict[str, Any]] = []
+    elements: dict[str, Any] = {}
+    candidates: dict[str, Any] = {}
+    for number, entry in enumerate(sets, 1):
+        kept = items[entry["keep"]]
+        kept_id = entity_of[kept["key"]]
+        near = [{"kind": "existing", "entity_id": kept_id, "similarity": None}]
+        why = (
+            f"Set {number}, proposed: fold into {kept['title']!r} ({kept['class']}). {entry['why']}"
+        )
+        for key in entry.get("merge", ()):
+            item = items[key]
+            elements[key] = {
+                "key": key,
+                "tier": item["tier"],
+                "acceptable_classes": list(item.get("acceptable_classes", ())),
+                "aliases": list(item.get("aliases", ())),
+            }
+            operations.append(
+                {
+                    "seq": len(operations) + 1,
+                    "op": "create",
+                    "kind": "individual",
+                    "ref": key,
+                    "fields": {"title": item["title"], "class_ids": [class_id[item["class"]]]},
+                    "notes": (
+                        f"{why} Use existing folds it in: its names become aliases and its"
+                        " relationships move (note its class as also defensible to keep it"
+                        " acceptable). Accept as new keeps it a separate individual."
+                    ),
+                    "evidence": _evidence(item["evidence"], source_id),
+                    "alternatives": near,
+                }
+            )
+        parts = [p for label in entry.get("excluded", ()) for p in label.split(" / ")]
+        for label in parts:
+            ref = f"excluded-{len(operations) + 1}"
+            candidates[ref] = {"title": label, "runs": 0, "alternatives": {kept_id: kept["key"]}}
+            operations.append(
+                {
+                    "seq": len(operations) + 1,
+                    "op": "create",
+                    "kind": "individual",
+                    "ref": ref,
+                    "fields": {"title": label, "class_ids": [class_id[kept["class"]]]},
+                    "notes": (
+                        f"{why} Excluded in gold now. Use existing makes it an alias and drops"
+                        " the exclusion; reject leaves it excluded."
+                    ),
+                    "evidence": _evidence(kept["evidence"], source_id),
+                    "alternatives": near,
+                }
+            )
+    return operations, {"elements": elements, "relationships": {}, "candidates": candidates}
+
+
+def check_duplicates(api: Any, schema: Any, document_id: str, path: Path) -> dict[str, Any]:
+    """
+    Propose a document's near-duplicate gold individuals for a person to fold
+    together (#2155), in its gold check dataset: the individual each set keeps
+    is put in the dataset first (an applied proposal of its own, which is no
+    gold check), so the others can be accepted as it.
+
+        Raises:
+        SystemExit: If the sets name what gold lacks, the workspace schema
+            lacks a class they use, a gold check there is still open or not
+            written back, or the proposal came back with operations applied
+    """
+    gold = _gold_json(document_id)
+    sets = duplicate_sets(gold, path)
+    items = {item["key"]: item for item in gold["individuals"]}
+    classes = {items[k]["class"] for s in sets for k in (s["keep"], *s.get("merge", ()))}
+    unknown = sorted(classes - set(schema.class_id))
+    if unknown:
+        raise SystemExit(f"The workspace schema has no class {', '.join(unknown)}; import it first")
+    identifier = f"gold-check-{document_id}"
+    title = gold["document"]["title"]
+    dataset = _dataset(api, schema.taxonomy_id, identifier)
+    if dataset is None:
+        dataset = api.post(
+            "/api/datasets",
+            {
+                "taxonomy_id": schema.taxonomy_id,
+                "identifier": identifier,
+                "title": f"Gold check: {title}",
+            },
+        )
+        source = _add_source(api, schema, identifier, document_id, title)
+    else:
+        _refuse_unwritten_checks(api, schema, document_id, dataset["id"], "near duplicates")
+        source = _check_source(api, schema, identifier, document_id)
+    entity_of = _gold_entities(api, load_gold(document_id), dataset["id"])
+    missing = [items[s["keep"]] for s in sets if s["keep"] not in entity_of]
+    if missing:
+        body = {
+            "taxonomy_id": schema.taxonomy_id,
+            "title": f"Gold individuals that near duplicates fold into: {title}",
+            "rationale": (
+                "The gold individuals each near-duplicate set keeps, put in the gold check "
+                "dataset so the others can be accepted as them. Not a gold check: write-gold "
+                "never reads it."
+            ),
+            "source": "user",
+            "source_detail": f"extraction-benchmark:{document_id}:duplicates",
+            "dataset_id": dataset["id"],
+            "operations": [
+                {
+                    "seq": n,
+                    "op": "create",
+                    "kind": "individual",
+                    "ref": item["key"],
+                    "fields": {
+                        "title": item["title"],
+                        "class_ids": [schema.class_id[item["class"]]],
+                    },
+                    "evidence": _evidence(item["evidence"], source["id"]),
+                }
+                for n, item in enumerate(missing, 1)
+            ],
+        }
+        api.post("/api/proposals", body, dry_run="true")
+        kept = api.post("/api/proposals", body)
+        pending = [o["id"] for o in kept["operations"] if o["status"] == "pending"]
+        if pending:
+            kept = api.post(f"/api/proposals/{kept['id']}/apply", {"operation_ids": pending})
+        failed = [o for o in kept["operations"] if o["status"] not in ("applied", "auto_applied")]
+        if failed:
+            raise ApiError(
+                f"{len(failed)} of the kept individuals did not apply (proposal {kept['id']})"
+            )
+        entity_of = _gold_entities(api, load_gold(document_id), dataset["id"])
+    operations, mapping = duplicate_operations(gold, sets, schema.class_id, source["id"], entity_of)
+    body = {
+        "taxonomy_id": schema.taxonomy_id,
+        "title": f"Near duplicates: {title}",
+        "rationale": (
+            f"Gold individuals of {document_id} that say nearly the same as another, each set "
+            "with a proposed individual to keep (#2155). Use existing on one folds it into the "
+            "kept individual (its names become aliases; an excluded label stops being excluded); "
+            "accept as new keeps it apart; reject excludes it. "
+            "scripts/extraction_benchmark.py write-gold writes the verdicts back."
+        ),
+        "source": "pipeline",
+        "source_detail": f"extraction-benchmark:{document_id}:duplicates",
+        "dataset_id": dataset["id"],
+        # A person decides every set: no approval policy applies any of it (#1628)
+        "review_only": True,
+        "operations": operations,
+        "client_metadata": {
+            "source_id": source["id"],
+            "origin": {
+                "pipeline_type": "individual_extraction",
+                "implementation_id": GOLD_CHECK_IMPLEMENTATION,
+                "configuration_ref": "duplicates",
+                "configuration_version": 1,
+                "digest": gold_digest(document_id),
+            },
+            GOLD_CHECK_KEY: {
+                "document": document_id,
+                "split": split_of(document_id),
+                **mapping,
+            },
+        },
+    }
+    api.post("/api/proposals", body, dry_run="true")
+    proposal = api.post("/api/proposals", body)
+    problem = _created(proposal, {"dataset": identifier})
+    if problem is not None:
+        raise SystemExit(f"{document_id}: {problem}")
+    return proposal
+
+
 def cmd_check(args: argparse.Namespace) -> int:
     document_id = _documents([args.document])[0]
     if validate_gold(document_id):
         raise SystemExit(f"{document_id}: gold file has problems; run validate")
     api = Api(args.base_url)
     schema = Schema(api, args.taxonomy, args.reference_source)
+    if args.spurious and args.duplicates:
+        raise SystemExit("Pass --spurious or --duplicates, not both")
     if args.spurious:
         proposal = check_candidates(api, schema, document_id, args.min_runs)
         what = "spurious candidates proposal"
+    elif args.duplicates:
+        proposal = check_duplicates(api, schema, document_id, Path(args.duplicates))
+        what = "near duplicates proposal"
     else:
         proposal = check_document(api, schema, document_id)
         what = "gold check proposal"
@@ -1943,6 +2227,14 @@ def main() -> int:
         help=(
             "Instead, propose what the recorded runs extract that matches nothing in gold, in"
             " the document's gold check dataset (after its gold check is written back)"
+        ),
+    )
+    check.add_argument(
+        "--duplicates",
+        metavar="SETS_JSON",
+        help=(
+            "Instead, propose the near-duplicate sets this file names (see duplicate_sets) for a"
+            " person to fold together, in the document's gold check dataset"
         ),
     )
     check.add_argument(
