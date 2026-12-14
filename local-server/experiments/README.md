@@ -248,16 +248,15 @@ in the repository.
   Edit check document came out between 0.00 and 0.09. Since PR #1598 every `find_then_type` stage
   runs with its configuration's limit, 16,000; whether that is enough for the GitLab document has
   not been measured.
-- Not measured: how much a full re-recording (find, type and relate) moves the scores. The find
-  stage's noise is unknown.
+- Not measured then: how much a full re-recording (find, type and relate) moves the scores.
+  It was measured on the ten documents on 2026-12-14 (#2152, below).
 
 Loop C can refine this implementation (`args: {implementation: "find_then_type"}`, below), with
-gate margins that are **provisional**: epsilon 0.03 and holdout slack 0.06, set from the typing
-figures above, not from re-recordings. Before its verdicts on `find_then_type` can be trusted,
-three recordings of the unchanged implementation are needed (about $0.30 each), as were made for
-two-pass, to replace those margins with measured ones; and the relate stage has to stay within its
-output limit (16,000 now; the cuts were seen at 8,000), or recordings of the GitLab document will
-fail and their experiments end `unmeasured`. The triple-corpus guard does not apply to it: that corpus has no
+gate margins measured on the ten-document benchmark (#2152): epsilon 0.03 and holdout slack 0.04,
+the ranges of four recordings of the unchanged implementation (every stage recorded again) rounded
+up ([three takes](../../documentation/extraction/experiments/2026-12-14-three-takes.md)). The relate
+stage has to stay within its output limit (16,000 now; the cuts were seen at 8,000), or recordings
+of the GitLab document will fail and their experiments end `unmeasured`. The triple-corpus guard does not apply to it: that corpus has no
 recordings of this implementation.
 
 `tests/integration/pipelines/test_extraction_benchmark_replay.py` replays these cassettes and the
@@ -479,7 +478,7 @@ judged by the same figures as provisional ones, with no guard, and has its own h
 | implementation | measured with | epsilon | holdout slack | guard | from |
 |---|---|---|---|---|---|
 | `default` | `extraction-default` (provisional since #2037) | 0.02 | 0.04 | dev strict-F1, slack 0.02 | three recordings of the unchanged implementation with the removed `extraction-openrouter-default` (above); no recordings with `extraction-default` yet |
-| `find_then_type` | `extraction-find-then-type` | 0.03 (provisional) | 0.06 (provisional) | not applicable | typing noise only, two takes (scratch runs, not in the repository); full re-recording noise not measured |
+| `find_then_type` | `extraction-find-then-type` | 0.03 | 0.04 | not applicable | four recordings of the unchanged implementation on the ten documents, every stage recorded again (#2152): dev typed F1 ranged over 0.021, dev found F1 over 0.029, holdout typed F1 over 0.040 |
 
 To run one iteration against `find_then_type` (the registry's default, so `args: {iteration: 1}`
 does the same):
