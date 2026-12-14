@@ -17,6 +17,7 @@ Extraction you can trust on real documents: the default extraction implementatio
 - `find_then_type` has measured gate margins (ε 0.03, holdout slack 0.04, coverage slack 0.05). The two-pass `default` implementation's stay provisional, because measuring them needs paid recordings that were not approved (#2152)
 - Why `find_then_type` found nothing on `software_design_pattern`: its typing step answered `none` to all 138 typing prompts, reading an encyclopedia article's mentions as generic terms. The find step works (it surfaces 14 of the 20 gold individuals). Nothing was changed, since a different rule or model needs new paid recordings (#2151)
 - Relationships across chunks, measured: 64 of 395 gold relationships (16.2%) join two individuals that `single_call` found but placed in no common chunk, on 7 of the 10 documents. The relate step that `single_call` and `find_then_type` share takes a `carry_individuals` setting, which lists up to that many individuals from earlier chunks in each chunk's relate call. It is off by default (#1572)
+- `carry_individuals: 50` measured over three paired `single_call` takes: dev relationship recall rises by 0.045 on average (every take rises), relationship precision by 0.036, and typed F1 is unchanged, for about $0.04 more a document. The setting stays off by default, because the rule set before the run asked for a 0.08 recall gain (#2183)
 
 ### Desktop app
 
