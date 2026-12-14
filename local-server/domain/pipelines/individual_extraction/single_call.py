@@ -12,7 +12,8 @@ proposal), with its individuals found differently:
    across a part of the text left out of the chunks), one call each.
 2. **Relate**: pass 2, per chunk, between the individuals placed in it: the
    find-then-type relate step, unchanged (the predicates each subject class
-   allows; FindThenTypeOrchestrator._relate_and_merge).
+   allows; FindThenTypeOrchestrator._relate_and_merge), with its
+   ``carry_individuals`` setting (off by default).
 
 An individual is placed in the chunk its passage is in, and in every other
 chunk of its section that names it as written, so each chunk's relationships

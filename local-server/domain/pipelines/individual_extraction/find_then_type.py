@@ -14,7 +14,13 @@ result, same proposal), with pass 1 done differently:
    "Acme"): the merge makes them one individual when they get the same class.
    Typing calls run side by side; they share one system prompt, which a
    provider can cache.
-3. **Relate**: pass 2, per chunk, between the individuals typed in it.
+3. **Relate**: pass 2, per chunk, between the individuals typed in it. With
+   the configuration's ``carry_individuals`` setting (a whole number, off by
+   default), each chunk's relate call also lists up to that many individuals
+   typed in earlier chunks and not in this one, the nearest chunk's first, so
+   a relationship the chunk states with an individual named only in an
+   earlier chunk can be proposed (#1572). Unmeasured: see
+   documentation/extraction/experiments/2026-12-14-cross-chunk-relationships.md.
 
 The result is the triples the two-pass shape gives: a typing triple for each
 chunk an individual is mentioned in, and the relationship triples, recognized
@@ -82,6 +88,10 @@ _logger = logging.getLogger(__name__)
 
 # Typing calls in flight at once
 _TYPING_CONCURRENCY = 6
+
+# The configuration setting naming how many individuals of earlier chunks
+# each chunk's relate call also lists (#1572)
+CARRY_SETTING = "carry_individuals"
 
 # Metadata a run on a source has and a run on a pasted text does not
 _CHUNKED_ONLY = ("chunks", "source_id", "pages")
@@ -437,7 +447,8 @@ class FindThenTypeOrchestrator(IndividualExtractionOrchestrator):
         """
         Relate the typed individuals of each chunk in turn (the
         derive_relationships stage, with the predicates each subject class
-        allows), then recognize every triple's individuals and merge the
+        allows), with those of earlier chunks the ``carry_individuals``
+        setting carries (_carried), then recognize every triple's individuals and merge the
         triples over the text. ``counts`` goes into the run's metadata as
         the individuals' step gives it.
 
@@ -454,14 +465,16 @@ class FindThenTypeOrchestrator(IndividualExtractionOrchestrator):
         if report:
             self._report_progress(0, total, StageProgress(DERIVE_RELATIONSHIPS, 0, total))
         refusal: str | None = None
+        carry = self._carry_limit()
         for index, text in enumerate(texts):
             await asyncio.sleep(0)  # a cancelled run stops here
-            if not _has_relationships_to_read(chunk_triples[index]):
+            listed = chunk_triples[index] + _carried(chunk_triples, index, carry)
+            if not _has_relationships_to_read(listed):
                 pass
             elif refusal is None:
                 result = service.relate(
                     text=text,
-                    typing_triples=chunk_triples[index],
+                    typing_triples=listed,
                     ontology_id=state.ontology_id,
                     model=state.model,
                     temperature=state.temperature,
@@ -516,6 +529,7 @@ class FindThenTypeOrchestrator(IndividualExtractionOrchestrator):
             "source_id": state.input_data.get("source_id"),
             "pages": state.input_data.get("pages"),
             **counts,
+            **({CARRY_SETTING: carry} if carry else {}),
             "chunks": [
                 {
                     "index": chunk.index,
@@ -541,6 +555,17 @@ class FindThenTypeOrchestrator(IndividualExtractionOrchestrator):
     def _relate_max_tokens(self, state: IndividualExtractionState) -> int | None:
         """The most output tokens a relate call may produce: the run's limit."""
         return state.max_tokens
+
+    def _carry_limit(self) -> int:
+        """
+        The configuration's ``carry_individuals``: how many individuals typed
+        in earlier chunks each chunk's relate call also lists. 0 (off) unless
+        it is a positive whole number.
+        """
+        value = self._config.get(CARRY_SETTING)
+        if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+            return 0
+        return value
 
     async def _type(
         self,
@@ -627,6 +652,35 @@ def _candidates(found: list[list[Mention]]) -> list[_Candidate]:
             key = (keys.key(mention.name), has_corporate_suffix(mention.name))
             candidates.setdefault(key, _Candidate()).found.append((index, mention))
     return list(candidates.values())
+
+
+def _carried(
+    chunk_triples: list[list[dict[str, Any]]], index: int, limit: int
+) -> list[dict[str, Any]]:
+    """
+    The typing triples a chunk's relate call carries from earlier chunks: of
+    individuals typed in a chunk before ``index`` and not in it, one per label
+    (case aside), the nearest chunk's first and each chunk's in the order
+    typed, at most ``limit``. Each is carried without its passage, which is
+    in another chunk's text.
+    """
+    if limit < 1:
+        return []
+
+    def label(triple: dict[str, Any]) -> str:
+        return str(triple["subject"]["label"]).strip().lower()
+
+    seen = {label(t) for t in chunk_triples[index] if is_typing_triple(t)}
+    carried: list[dict[str, Any]] = []
+    for earlier in reversed(chunk_triples[:index]):
+        for triple in earlier:
+            if not is_typing_triple(triple) or label(triple) in seen:
+                continue
+            seen.add(label(triple))
+            carried.append({**triple, "provenance": {"quote": None, "start": None, "end": None}})
+            if len(carried) == limit:
+                return carried
+    return carried
 
 
 def _has_relationships_to_read(typing_triples: list[dict[str, Any]]) -> bool:

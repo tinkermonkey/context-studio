@@ -1,0 +1,15 @@
+id: changeset-1797279355895-kq8pq2n91
+name: carry-individuals-into-relate
+description: |-
+  Let the per-chunk relate step see individuals found in earlier chunks, so relationships between individuals that no chunk holds together can be proposed (#1572). On the benchmark's recorded single_call runs, 64 of 395 gold relationships join individuals that share no chunk.
+
+  **In scope:**
+  - `application.applicationprocess.find-then-type-individual-extraction`: its relate step (shared by `application.applicationprocess.single-call-individual-extraction`) takes an optional `carry_individuals` configuration setting: each chunk's relate call also lists up to that many individuals typed in earlier chunks and not in this one, nearest chunks first. Off by default (unmeasured; turning it on changes the relate prompts the benchmark recordings answer).
+
+  **Done when:** the setting works for both implementations, unit tests show what is carried and that nothing changes when it is off, and the benchmark replay still answers from its recordings.
+created: 2026-12-14T20:15:55.913Z
+status: staged
+baseSnapshot: v2:sha256:c7c0adc44ba3270e90a98eef143eed493786f469d633225d9f71535dc45182e6
+origin:
+  kind: plan
+purpose: plan
