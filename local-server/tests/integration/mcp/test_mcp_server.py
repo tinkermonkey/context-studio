@@ -640,14 +640,16 @@ async def test_get_and_list_proposals_through_mcp(dr_workspace, proposals):
         dr_workspace.ontology.update_class(OPERATION_ID, description="Changed meanwhile")
 
         got = await result_of(
-            client, "tools/call", call_params("get_proposal", {"id": proposal_id})
+            client, "tools/call", call_params("get_proposal", {"proposal_id": proposal_id})
         )
         listed = await result_of(
             client,
             "tools/call",
             call_params("list_proposals", {"taxonomy_id": TAXONOMY_ID, "status": "open"}),
         )
-        missing = await result_of(client, "tools/call", call_params("get_proposal", {"id": "x"}))
+        missing = await result_of(
+            client, "tools/call", call_params("get_proposal", {"proposal_id": "x"})
+        )
 
     detail, detail_links = tool_payload(got)
     assert detail["id"] == proposal_id
@@ -689,7 +691,7 @@ async def test_operation_notes_are_stored_and_returned_through_mcp(dr_workspace,
         proposed = await result_of(client, "tools/call", call_params("propose_changes", arguments))
         proposal_id = tool_payload(proposed)[0]["id"]
         got = await result_of(
-            client, "tools/call", call_params("get_proposal", {"id": proposal_id})
+            client, "tools/call", call_params("get_proposal", {"proposal_id": proposal_id})
         )
         refused = await result_of(
             client,
@@ -725,7 +727,7 @@ async def test_a_client_drafts_against_a_revision_and_marks_the_decided_proposal
         "source_revision": drafted,
     }
     landed = {
-        "id": None,
+        "proposal_id": None,
         "repo": "documentation_robotics",
         "commit": "ccc333",
         "spec_version": "0.10.1",
@@ -734,7 +736,7 @@ async def test_a_client_drafts_against_a_revision_and_marks_the_decided_proposal
         tools = await result_of(client, "tools/list")
         proposed = await result_of(client, "tools/call", call_params("propose_changes", arguments))
         proposal = tool_payload(proposed)[0]
-        landed["id"] = proposal["id"]
+        landed["proposal_id"] = proposal["id"]
         too_early = await result_of(
             client, "tools/call", call_params("mark_proposal_landed", landed)
         )

@@ -124,7 +124,7 @@ async def test_get_proposal_matches_rest(client, proposal_tools, proposals):
     proposals.service.apply(proposal_id, [update])
 
     rest = compact(client.get(f"/api/proposals/{proposal_id}").json())
-    tool = await call(proposal_tools, "get_proposal", id=proposal_id)
+    tool = await call(proposal_tools, "get_proposal", proposal_id=proposal_id)
 
     # Only a dry run says dry_run
     assert rest.pop("dry_run") is False and "dry_run" not in tool

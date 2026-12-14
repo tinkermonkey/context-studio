@@ -61,7 +61,7 @@ def test_an_agent_proposes_a_rule_change_a_person_applies_and_reverts_it(world, 
     assert payload["operations"][0]["scope"] == "breaking"
 
     shown = json.loads(
-        GetProposalTool(world.service, ProposalSource.MCP).run({"id": proposal_id}).content
+        GetProposalTool(world.service, ProposalSource.MCP).run({"proposal_id": proposal_id}).content
     )
     operation = shown["operations"][0]
     assert (operation["kind"], operation["fields"]) == ("mapping_rule", {"params": params})

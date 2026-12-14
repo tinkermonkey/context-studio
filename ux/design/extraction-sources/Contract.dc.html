@@ -83,7 +83,7 @@ class Component extends DCLogic {
           n: '3', title: 'Adjudicate',
           what: 'Each run ends in one proposal (source pipeline, scoped to the dataset). It goes through the same review queue and approval policy as every other proposal.',
           rest: 'GET /api/proposals/{id}\n  ops: create individual ($ref)\n       create relationship ($ref ends)\n  each with evidence[], probability,\n  alternatives[] for near matches\n\nPOST /api/proposals/{id}/apply\n  chosen_alternatives: {op: existing}',
-          mcp: 'get_proposal(id)\nlist_proposals(taxonomy_id,\n  status?, source?: "pipeline")',
+          mcp: 'get_proposal(proposal_id)\nlist_proposals(taxonomy_id,\n  status?, source?: "pipeline")',
           note: 'A near match is an alternative {kind: existing, entity_id, similarity}. Choosing it drops the create and repoints relationships that named it.'
         }
       ],

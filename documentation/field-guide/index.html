@@ -1117,7 +1117,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
 <span class="t">extract_source</span>(<span class="a">source_id</span>=…, <span class="a">pages</span>=<span class="s">"1-12"</span>,
                <span class="a">schema</span>=<span class="s">true</span>)               <span class="c"># one run each</span>
 <span class="t">get_run</span>(<span class="a">run_id</span>=…)                      <span class="c"># progress, proposal_id</span>
-<span class="t">get_proposal</span>(<span class="a">id</span>=…)                     <span class="c"># hand to a person</span></pre>
+<span class="t">get_proposal</span>(<span class="a">proposal_id</span>=…)                     <span class="c"># hand to a person</span></pre>
       </div>
     </div>
   </section>
@@ -1230,7 +1230,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
   <span class="a">pipeline</span>=<span class="s">"schema_node_definition_refinement"</span>,
   <span class="a">scope</span>={…})                           <span class="c"># background run</span>
 <span class="t">get_run</span>(<span class="a">run_id</span>=…)                      <span class="c"># status, progress</span>
-<span class="t">get_proposal</span>(<span class="a">id</span>=<span class="s">&lt;run.proposal_id&gt;</span>)
+<span class="t">get_proposal</span>(<span class="a">proposal_id</span>=<span class="s">&lt;run.proposal_id&gt;</span>)
 
 <span class="c"># individual_extraction is refused here:</span>
 <span class="c"># use extract_source on a source instead</span></pre>
@@ -1322,14 +1322,14 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
 <pre><span class="t">propose_changes</span>(…, <span class="a">dry_run</span>=<span class="s">true</span>)     <span class="c"># validate as a whole</span>
 <span class="t">propose_changes</span>(…)                     <span class="c"># returns proposal id + link</span>
 <span class="t">list_proposals</span>(<span class="a">status</span>=<span class="s">"open"</span>, <span class="a">source</span>=<span class="s">"mcp"</span>)
-<span class="t">get_proposal</span>(<span class="a">id</span>=…)                     <span class="c"># per-op status, stale flag</span>
-<span class="t">amend_proposal</span>(<span class="a">id</span>=…, <span class="a">replace</span>=[…])     <span class="c"># or withdraw_proposal</span>
+<span class="t">get_proposal</span>(<span class="a">proposal_id</span>=…)                     <span class="c"># per-op status, stale flag</span>
+<span class="t">amend_proposal</span>(<span class="a">proposal_id</span>=…, <span class="a">replace</span>=[…])     <span class="c"># or withdraw_proposal</span>
 <span class="t">ask_advocates</span>(<span class="a">proposal_id</span>=…)         <span class="c"># then get_opinions</span>
 
 <span class="c"># client round trip (DR)</span>
 <span class="t">submit_proposal_document</span>(<span class="a">document</span>=…)
 <span class="t">get_proposal_document</span>(<span class="a">proposal_id</span>=…)    <span class="c"># each operation with its decision</span>
-<span class="t">mark_proposal_landed</span>(<span class="a">id</span>=…, <span class="a">commit</span>=<span class="s">"a1b2c3d"</span>,
+<span class="t">mark_proposal_landed</span>(<span class="a">proposal_id</span>=…, <span class="a">commit</span>=<span class="s">"a1b2c3d"</span>,
                      <span class="a">repo</span>=…, <span class="a">spec_version</span>=…)</pre>
       </div>
     </div>
@@ -1651,7 +1651,7 @@ read <span class="s">contextstudio://taxonomies/house/vision</span>
   <span class="a">title</span>=<span class="s">"Add LaundryRoom"</span>, <span class="a">operations</span>=[…],
   <span class="a">rationale</span>=<span class="s">"Needed by the chores module"</span>)
 <span class="c"># → link to the proposal; a person decides</span>
-<span class="t">get_proposal</span>(<span class="a">id</span>=…)</pre>
+<span class="t">get_proposal</span>(<span class="a">proposal_id</span>=…)</pre>
       </div>
     </div>
   </section>

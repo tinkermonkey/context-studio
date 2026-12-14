@@ -405,7 +405,7 @@ async def test_get_proposal_gives_a_panel_line_per_operation(world):
     world.give(world.ontologist, "support", seq=1)
     world.give(world.architect, "oppose", seq=1)
     world.give(world.architect, "concern")
-    payload, _ = await call(world, "get_proposal", id=world.proposal.id)
+    payload, _ = await call(world, "get_proposal", proposal_id=world.proposal.id)
     by_seq = {o["seq"]: o for o in payload["operations"]}
     assert by_seq[1]["panel"] == "1 support, 1 oppose"
     assert "panel" not in by_seq[2]
@@ -413,7 +413,7 @@ async def test_get_proposal_gives_a_panel_line_per_operation(world):
 
 
 async def test_get_proposal_without_opinions_has_no_panel(world):
-    payload, _ = await call(world, "get_proposal", id=world.proposal.id)
+    payload, _ = await call(world, "get_proposal", proposal_id=world.proposal.id)
     assert "panel" not in payload
     assert all("panel" not in o for o in payload["operations"])
 
@@ -533,6 +533,6 @@ async def test_an_mcp_client_asks_the_advocates_and_reads_their_opinions(world):
         world.give(world.ontologist, "support", seq=1)
         world.give(world.architect, "concern", seq=1)
         opinions = await mcp_call(client, "get_opinions", proposal_id=world.proposal.id)
-        proposal = await mcp_call(client, "get_proposal", id=world.proposal.id)
+        proposal = await mcp_call(client, "get_proposal", proposal_id=world.proposal.id)
     assert opinions["total"] == 2
     assert proposal["operations"][0]["panel"] == "1 support, 1 concern"

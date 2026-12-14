@@ -242,12 +242,12 @@ class TestTools:
 
         refused = json.loads(
             AmendProposalTool(service, ProposalSource.MCP)
-            .run({"id": proposal["id"], "add_bulk": [_delete_places(house)]})
+            .run({"proposal_id": proposal["id"], "add_bulk": [_delete_places(house)]})
             .content
         )
         # Leave the Cellar to the filter: replace its update with the others'
         amended = AmendProposalTool(service, ProposalSource.MCP).run(
-            {"id": proposal["id"], "remove": [1], "add_bulk": [_delete_places(house)]}
+            {"proposal_id": proposal["id"], "remove": [1], "add_bulk": [_delete_places(house)]}
         )
 
         assert refused["amended"] is False

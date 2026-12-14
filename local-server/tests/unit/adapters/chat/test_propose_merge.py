@@ -124,7 +124,7 @@ async def test_a_merge_into_itself_is_refused_naming_the_seq(tools, fediverse):
 async def test_get_proposal_reads_a_merge_back(tools, fediverse):
     proposed = await propose(tools, fediverse, merge_operation(fediverse))
 
-    outcome = await tools["get_proposal"].execute({"id": proposed["id"]})
+    outcome = await tools["get_proposal"].execute({"proposal_id": proposed["id"]})
 
     [operation] = json.loads(outcome.content)["operations"]
     assert (operation["op"], operation["target_id"]) == ("merge", fediverse["survivor"])
@@ -134,13 +134,13 @@ async def test_get_proposal_resolves_the_start_of_an_id(tools, fediverse):
     """#2003: the 8-character short id the UI shows finds the proposal."""
     proposed = await propose(tools, fediverse, merge_operation(fediverse))
 
-    outcome = await tools["get_proposal"].execute({"id": proposed["id"][:8]})
+    outcome = await tools["get_proposal"].execute({"proposal_id": proposed["id"][:8]})
 
     assert json.loads(outcome.content)["id"] == proposed["id"]
 
 
 async def test_get_proposal_with_an_unknown_start_says_to_pass_the_full_id(tools):
-    outcome = await tools["get_proposal"].execute({"id": "ffffffff"})
+    outcome = await tools["get_proposal"].execute({"proposal_id": "ffffffff"})
 
     assert outcome.is_error is True
     assert "pass the full id" in outcome.content

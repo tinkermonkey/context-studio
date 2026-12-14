@@ -633,7 +633,7 @@ class TestExtractSource:
             assert done["proposal_id"]
 
             _, proposal, proposal_text = await call(
-                client, "get_proposal", {"id": done["proposal_id"]}
+                client, "get_proposal", {"proposal_id": done["proposal_id"]}
             )
             _, got, got_text = await call(client, "get_source", {"source_id": source["id"]})
             _, listed, _ = await call(
