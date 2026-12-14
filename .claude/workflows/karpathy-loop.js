@@ -1,7 +1,7 @@
 export const meta = {
   name: 'karpathy-loop',
   description: 'Run one Loop C iteration for individual-extraction refinement: evaluate one implementation (with one of its configurations) on the benchmark documents, select failure targets, fan out experimenter agents, verify, accept/reject, update the ledger.',
-  whenToUse: 'Invoke to run exactly ONE Karpathy-loop iteration (documentation/karpathy_loop_design.md §4.3) for one implementation of the local-server individual-extraction pipeline. What is refined is chosen like any run: `args.implementation` and `args.configuration`, each defaulting through the pipeline registry (the type\'s default implementation; the configuration its benchmark recordings were made with, else its default), so pass `{implementation: "find_then_type"}` to refine that one. An implementation needs a backlog and gate margins in this script (`BACKLOGS`, `GATE_MARGINS`): `default` and `find_then_type` have them, and both sets are provisional (see `GATE_MARGINS`); `default` has no benchmark recordings since #2037, so an iteration on it stops until they are made. The objective is the extraction benchmark (long documents scored on the individuals found, tests/integration/fixtures/pipelines/extraction_benchmark/); the short-passage triple corpus is a regression guard for an implementation it has recordings of (`default`) and not applicable to any other. Each call is one iteration; drive repeated iterations from outside this script (e.g. via /loop) and thread state across calls through `args`: {implementation, configuration, experimentPage, iteration, consecutiveNoAccept, hypothesisCount, integrationBranch, holdoutFloors, maxConsecutiveNoAccept, cumulativeCostUsd, totalBudgetUsd}. Read the returned `stop` field (and `status`) after every call: "stopped" means a floor/plateau/budget stop-check tripped and the outer loop should halt; "error" means the evaluation could not be trusted (stale or unrecorded cassettes) and a human must record them; "accepted" always comes with a `stop`, because the accepted change sits on the integration branch while the incumbent is measured on `main`: promote that branch to `main` (by PR) before the next call. Halt whenever `stop` is not null. Otherwise pass the returned `consecutiveNoAccept`, `cumulativeCostUsd`, `experimentPage` and incremented `iteration` into the next call’s args. Every iteration that decides anything commits its record on the integration branch: the ledger entries, the campaign\'s experiment page under documentation/extraction/experiments/ (created on the campaign\'s first iteration, named after its date; leave `experimentPage` out to start a campaign) and, on a merged accept, a lead line on the current-state page (a lead, one take: no number there moves); promoting that branch to `main` carries them. Do not invoke casually: one iteration runs the variant tournament plus several worktree-isolated coding agents, and every experiment that changes a prompt re-records cassettes with the live LLM.',
+  whenToUse: 'Invoke to run exactly ONE Karpathy-loop iteration (documentation/karpathy_loop_design.md §4.3) for one implementation of the local-server individual-extraction pipeline. What is refined is chosen like any run: `args.implementation` and `args.configuration`, each defaulting through the pipeline registry (the type\'s default implementation; the configuration its benchmark recordings were made with, else its default), so pass `{implementation: "find_then_type"}` to refine that one. An implementation needs a backlog and gate margins in this script (`BACKLOGS`, `GATE_MARGINS`): `default` and `find_then_type` have them, and those of `default` are provisional (see `GATE_MARGINS`); `default` has no benchmark recordings since #2037, so an iteration on it stops until they are made. The objective is the extraction benchmark (long documents scored on the individuals found, tests/integration/fixtures/pipelines/extraction_benchmark/); the short-passage triple corpus is a regression guard for an implementation it has recordings of (`default`) and not applicable to any other. Each call is one iteration; drive repeated iterations from outside this script (e.g. via /loop) and thread state across calls through `args`: {implementation, configuration, experimentPage, iteration, consecutiveNoAccept, hypothesisCount, integrationBranch, holdoutFloors, maxConsecutiveNoAccept, cumulativeCostUsd, totalBudgetUsd}. Read the returned `stop` field (and `status`) after every call: "stopped" means a floor/plateau/budget stop-check tripped and the outer loop should halt; "error" means the evaluation could not be trusted (stale or unrecorded cassettes) and a human must record them; "accepted" always comes with a `stop`, because the accepted change sits on the integration branch while the incumbent is measured on `main`: promote that branch to `main` (by PR) before the next call. Halt whenever `stop` is not null. Otherwise pass the returned `consecutiveNoAccept`, `cumulativeCostUsd`, `experimentPage` and incremented `iteration` into the next call’s args. Every iteration that decides anything commits its record on the integration branch: the ledger entries, the campaign\'s experiment page under documentation/extraction/experiments/ (created on the campaign\'s first iteration, named after its date; leave `experimentPage` out to start a campaign) and, on a merged accept, a lead line on the current-state page (a lead, one take: no number there moves); promoting that branch to `main` carries them. Do not invoke casually: one iteration runs the variant tournament plus several worktree-isolated coding agents, and every experiment that changes a prompt re-records cassettes with the live LLM.',
   phases: [
     { title: 'Evaluate', detail: 'Run Loop B (variant tournament + benchmark replay of the chosen implementation and configuration); read the incumbent scores and failure counts' },
     { title: 'Select', detail: 'Rank benchmark failure kinds by count; drop hypotheses the ledger already decided' },
@@ -56,27 +56,22 @@ const GATE_MARGINS = {
     basis: 'measured with the removed extraction-openrouter-default configuration: three recordings of the unchanged implementation (2026-11-12, google/gemini-3-flash-preview, temperature 0): dev found F1 ranged over 0.006, dev typed F1 over 0.009, the holdout document\'s typed F1 over 0.028',
     missing: 'benchmark recordings of default with extraction-default (claude-haiku-5-5), and its re-recording noise: three recordings of the unchanged implementation',
   },
-  // PROVISIONAL. Set from typing noise alone. The figures are from scratch
-  // runs made on 2026-11-14 by the session that asked for this change; they
-  // were reported to it, and no artefact of them is in the repository. The
-  // same 570 mentions were typed again with the unchanged prompt (find answers
-  // held fixed, one take). 16.5% of the answers changed; dev typed F1 came out
-  // 0.476 against the committed 0.465 (0.011 apart) and the holdout document's
-  // 0.442 against 0.481 (0.039 apart). The margins are those spreads scaled as
-  // `default`'s were (about 2.2x on dev, 1.4x on holdout) and rounded up,
-  // because two takes understate a range and the find and relate stages add
-  // noise that was not measured. Replace them, and set `provisional` to false,
-  // once the measurement named in `missing` has been made.
+  // MEASURED (#2152, 2026-12-14) on the ten-document benchmark: four
+  // recordings of the unchanged implementation with every stage recorded
+  // again (the committed take and takes 2-4, scripts/benchmark_takes.py;
+  // documentation/extraction/experiments/2026-12-14-three-takes.md). epsilon is
+  // the larger of the four-take ranges of dev typed F1 and dev found F1, and
+  // holdoutSlack the range of the holdout's typed F1, each rounded up to the
+  // next 0.01; coverageSlack stays 0.05, above the range of dev found F1.
   find_then_type: {
     configuration: 'extraction-find-then-type',
-    epsilon: 0.03,
-    holdoutSlack: 0.06,
+    epsilon: 0.04,
+    holdoutSlack: 0.04,
     coverageSlack: 0.05,
     // The triple corpus has no recordings of this implementation.
     guardSlack: null,
-    provisional: true,
-    basis: 'typing noise only (scratch runs of 2026-11-14, not in the repository; claude-haiku-5-5, find answers held fixed, two takes): dev typed F1 0.465 vs 0.476, the holdout document\'s typed F1 0.481 vs 0.442, 16.5% of typing answers changed',
-    missing: 'full re-recording noise: three recordings of the unchanged implementation, every stage (find, type, relate), as was done for `default`; the spread of dev found F1, dev typed F1 and holdout typed F1 over them',
+    provisional: false,
+    basis: 'four recordings of the unchanged implementation on the ten documents (the committed take, recorded 2026-11-14 and 2026-12-05, and takes 2-4 of 2026-12-14, claude-haiku-5-5, every stage recorded again): dev typed F1 ranged over 0.022, dev found F1 over 0.031, holdout typed F1 over 0.040',
   },
 }
 // Every target that has committed benchmark recordings, as

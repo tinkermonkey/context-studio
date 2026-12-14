@@ -1,0 +1,1171 @@
+{
+  "97e0aa77e80825bbf5e340432329c66b4093daf1e9855b7ca9f0b4c9c000708a": {
+    "content": "{\"mentions\": [\n{\"name\": \"Wikimedia Enterprise\", \"kind\": \"thing\", \"quote\": \"**Wikimedia Enterprise** is a service of the Wikimedia Foundation available via enterprise.wikimedia.com.\"},\n{\"name\": \"Wikimedia Foundation\", \"kind\": \"thing\", \"quote\": \"**Wikimedia Enterprise** is a service of the Wikimedia Foundation available via enterprise.wikimedia.com.\"},\n{\"name\": \"Wikimedia API team\", \"kind\": \"thing\", \"quote\": \"Emphasizing a self-funding set of specific use cases allows the Wikimedia API team to focus on volunteers, teams, and organizations\"},\n{\"name\": \"API Gateway initiative\", \"kind\": \"thing\", \"quote\": \"For more information on improvements to the existing Wikimedia APIs see the service page on the \\\"API Gateway\\\" initiative.\"},\n{\"name\": \"Movement Strategy recommendations\", \"kind\": \"thing\", \"quote\": \"In the Movement Strategy recommendations to *increase the sustainability of our movement* and *improve user experience* there are the recommendations\"},\n{\"name\": \"Wikimedia projects content\", \"kind\": \"thing\", \"quote\": \"Augmenting Wikimedia's many datasets to put structure behind our unstructured content will allow all our content reusers to meet their individual requirements\"},\n{\"name\": \"Production servers\", \"kind\": \"thing\", \"quote\": \"Reduce the need for high-intensity site-scraping by the highest-frequency and highest-volume reusers, which currently target our production servers.\"},\n{\"name\": \"High-volume commercial reusers\", \"kind\": \"thing\", \"quote\": \"The goal of the service is to build services for high-volume commercial reusers of Wikimedia content.\"},\n{\"name\": \"Community editing tools\", \"kind\": \"thing\", \"quote\": \"This includes the majority of community editing tools, which will be out of scope for this service.\"},\n{\"name\": \"Large-scale data services\", \"kind\": \"thing\", \"quote\": \"providing data services at a large scale, so that they are faster and more comprehensive, reliable, and secure.\"},\n{\"name\": \"Enterprise users of Wikimedia data\", \"kind\": \"thing\", \"quote\": \"a few massive companies use our projects' data.\"},\n{\"name\": \"Universities and researchers\", \"kind\": \"thing\", \"quote\": \"The benefits of such a service shouldn't just be for startups or alternatives to the internet giants, but also for universities and university researchers\"},\n{\"name\": \"Archives and archivists\", \"kind\": \"thing\", \"quote\": \"archives and archivists; along with the wider Wikimedia movement.\"},\n{\"name\": \"Best last revision\", \"kind\": \"thing\", \"quote\": \"**Quality**: a \u201cbest last revision\u201d\"},\n{\"name\": \"Regular current snapshots\", \"kind\": \"thing\", \"quote\": \"**Frequency**: Regular current snapshots of Wikimedia projects\"},\n{\"name\": \"Goal of Wikimedia Enterprise service\", \"kind\": \"statement\", \"quote\": \"The goal of the service is to build services for high-volume commercial reusers of Wikimedia content.\"},\n{\"name\": \"Improve reader experience beyond Wikimedia websites\", \"kind\": \"statement\", \"quote\": \"Wikimedia Enterprise aims to improve the user experience of Wikimedia's readers beyond our own websites\"},\n{\"name\": \"Increase reach and discoverability of content\", \"kind\": \"statement\", \"quote\": \"increase the reach and discoverability of the content\"},\n{\"name\": \"Improve attribution and verifiability awareness\", \"kind\": \"statement\", \"quote\": \"improve awareness and ease of attribution and verifiability by the organizations that reuse Wikimedia project data the most\"},\n{\"name\": \"High barrier to entry for Wikimedia data\", \"kind\": \"statement\", \"quote\": \"There is a very high barrier to entry for using Wikimedia data, outside of the common use cases of reading or editing.\"},\n{\"name\": \"Content hard for machines to understand\", \"kind\": \"statement\", \"quote\": \"This is because the content is hard for machines to segment and understand\"},\n{\"name\": \"Large companies should reinvest in communities\", \"kind\": \"statement\", \"quote\": \"There has long been a feeling among community members that these companies should do more to reinvest in the Wikimedia communities\"},\n{\"name\": \"Democratize data for under-resourced organizations\", \"kind\": \"statement\", \"quote\": \"there is a responsibility to democratize our data for organizations that do not possess the resources of these largest users\"},\n{\"name\": \"Level the playing field without reinforcing monopolies\", \"kind\": \"statement\", \"quote\": \"to ensure we are leveling the playing field and helping to foster a healthy internet without reinforcing monopolies.\"},\n{\"name\": \"Self-funding services\", \"kind\": \"statement\", \"quote\": \"through self-funding services.\"},\n{\"name\": \"Most financial benefit from heavy for-profit users\", \"kind\": \"statement\", \"quote\": \"Most financial benefit for Wikimedia would likely only come from a very small handful of heavy for-profit users\"},\n{\"name\": \"Reliable dependable infrastructure\", \"kind\": \"statement\", \"quote\": \"**Reliability**: Dependable, accessible infrastructure\"},\n{\"name\": \"Free machine-readable content for all\", \"kind\": \"statement\", \"quote\": \"Make more of our movement's content available in consistent machine-readable formats, freely available for all researchers and re-users.\"},\n{\"name\": \"Reduce high-intensity scraping\", \"kind\": \"statement\", \"quote\": \"Reduce the need for high-intensity site-scraping by the highest-frequency and highest-volume reusers\"},\n{\"name\": \"Consistent reinvestment by largest re-users\", \"kind\": \"statement\", \"quote\": \"Provide a clearer and more consistent way for the largest re-users to reinvest derived benefits back to the movement\"},\n{\"name\": \"Sustainable long-term approach with clearer relationship\", \"kind\": \"statement\", \"quote\": \"This led to the idea of developing a new approach that is more sustainable in the long term and provides a much clearer relationship between Wikimedia and enterprise users.\"},\n{\"name\": \"Focus on businesses reusing content at scale\", \"kind\": \"statement\", \"quote\": \"Wikimedia Enterprise's focus is on businesses that reuse our content, typically at a large scale\"},\n{\"name\": \"Wikimedia API suite more comprehensive and reliable\", \"kind\": \"statement\", \"quote\": \"Make the Wikimedia API suite more comprehensive, reliable, secure and fast, in partnership with large scale users.\"},\n{\"name\": \"Explore enterprise-level APIs for revenue\", \"kind\": \"statement\", \"quote\": \"Explore new opportunities for both revenue generation and free knowledge dissemination through partnerships and earned income\u2014for example...Building enterprise-level APIs\"}\n]}",
+    "tokens_in": 2350,
+    "tokens_out": 2552,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "48fbaf2b92a90b652c7f95a5a5936f86b48ef2bbdfd05f55024ad83ba580d94d": {
+    "content": "{\"mentions\": [\n{\"name\": \"Community service\", \"kind\": \"thing\", \"quote\": \"Contact the team if you would like to arrange a conversation about this service with your community\"},\n{\"name\": \"Past public meetings\", \"kind\": \"thing\", \"quote\": \"Past public meetings: March 2021 #1 & March 2021 #2, April 2021, June 2022, February 2023\"},\n{\"name\": \"EMWCon Spring 2021 conference\", \"kind\": \"thing\", \"quote\": \"at the **EMWCon Spring 2021** conference (video)\"},\n{\"name\": \"SWAN meetings\", \"kind\": \"thing\", \"quote\": \"March and July 2022 Strategic Wikimedia Affiliates Network **(SWAN) meetings**\"},\n{\"name\": \"Wikimedia Clinic\", \"kind\": \"thing\", \"quote\": \"the May 2021 **Wikimedia Clinic**\"},\n{\"name\": \"Wikimania\", \"kind\": \"thing\", \"quote\": \"at **Wikimania** in **2021** and **2023**\"},\n{\"name\": \"Community essay\", \"kind\": \"thing\", \"quote\": \"Following are the introduction paragraphs for a much more detailed **Community essay**.\"},\n{\"name\": \"Wikimedia projects\", \"kind\": \"thing\", \"quote\": \"Wikimedia projects are, have always been, and will always remain *libre*.\"},\n{\"name\": \"Wikimedia Foundation\", \"kind\": \"thing\", \"quote\": \"primary decision making for it will rest with the Wikimedia Foundation\"},\n{\"name\": \"Movement Strategy process\", \"kind\": \"thing\", \"quote\": \"the Movement Strategy process asked the Wikimedia Foundation to explore, among other things, \\\"enterprise-level APIs\"},\n{\"name\": \"Wikimedia Endowment\", \"kind\": \"thing\", \"quote\": \"or help grow the Wikimedia Endowment\"},\n{\"name\": \"Enterprise project team\", \"kind\": \"thing\", \"quote\": \"The Enterprise project team is developing a new resource aimed at for-profit content reusers\"},\n{\"name\": \"Enterprise API\", \"kind\": \"thing\", \"quote\": \"All Enterprise API revenue will unequivocally be used to support the Wikimedia mission\"},\n{\"name\": \"Wikimedia Enterprise APIs\", \"kind\": \"thing\", \"quote\": \"The *primary* use case of the suite of Enterprise APIs is paid access for large commercial organisations\"},\n{\"name\": \"Wikimedia API suite\", \"kind\": \"thing\", \"quote\": \"Make the Wikimedia API suite more comprehensive, reliable, secure, and fast\"},\n{\"name\": \"Wikimedia Cloud Services\", \"kind\": \"thing\", \"quote\": \"Using Wikimedia Cloud Services.\"},\n{\"name\": \"PAWS\", \"kind\": \"thing\", \"quote\": \"from within PAWS, Wikimedia Cloud VPS, or Toolforge\"},\n{\"name\": \"Wikimedia Cloud VPS\", \"kind\": \"thing\", \"quote\": \"from within PAWS, Wikimedia Cloud VPS, or Toolforge\"},\n{\"name\": \"Toolforge\", \"kind\": \"thing\", \"quote\": \"from within PAWS, Wikimedia Cloud VPS, or Toolforge\"},\n{\"name\": \"Free account\", \"kind\": \"thing\", \"quote\": \"Creating a free account on the official website and using the Enterprise API access for free accounts.\"},\n{\"name\": \"Paid account\", \"kind\": \"thing\", \"quote\": \"You get the same access as a paid account when making a call to any Enterprise API endpoint\"},\n{\"name\": \"Enterprise Pricing page\", \"kind\": \"thing\", \"quote\": \"Discover what free accounts have access to on the Enterprise Pricing page.\"},\n{\"name\": \"Structured Contents (beta) datasets\", \"kind\": \"thing\", \"quote\": \"Downloading Structured Contents (beta) datasets hosted on third-party platforms.\"},\n{\"name\": \"Enterprise API documentation\", \"kind\": \"thing\", \"quote\": \"make your calls to any endpoint described in the Enterprise API documentation\"},\n{\"name\": \"Service Level Agreements\", \"kind\": \"thing\", \"quote\": \"with associated Service Level Agreements and dedicated customer support\"},\n{\"name\": \"Wikimedia Foundation Board and staff\", \"kind\": \"thing\", \"quote\": \"a series of initial interviews with community members, Wikimedia Foundation Board and staff, researchers, and reusers\"},\n{\"name\": \"Phabricator\", \"kind\": \"thing\", \"quote\": \"with the broader technical communities via Phabricator\"},\n{\"name\": \"Meta\", \"kind\": \"thing\", \"quote\": \"feedback here on Meta as per our principles\"},\n{\"name\": \"FAQ\", \"kind\": \"thing\", \"quote\": \"See also the **FAQ** and **Principles**.\"},\n{\"name\": \"Principles\", \"kind\": \"thing\", \"quote\": \"See also the **FAQ** and **Principles**.\"},\n{\"name\": \"Libre and gratis access\", \"kind\": \"statement\", \"quote\": \"Wikimedia projects are, have always been, and will always remain *libre*. Equally, Wikimedia projects are, have always been, and will always remain *gratis*.\"},\n{\"name\": \"Anyone may use Wikimedia without restriction, including commercially\", \"kind\": \"statement\", \"quote\": \"The principles of free cultural works mean that anyone can use Wikimedia without restriction, including commercially.\"},\n{\"name\": \"Rejection of non-commercial licenses\", \"kind\": \"statement\", \"quote\": \"It is why we reject \u2018non-commercial\u2019 licenses, as they would limit the kinds of reuse possible.\"},\n{\"name\": \"Commercial reuse as means of distributing knowledge\", \"kind\": \"statement\", \"quote\": \"we consider commercial reuse an important means of distributing knowledge to audiences\"},\n{\"name\": \"Content available at no cost for reuse\", \"kind\": \"statement\", \"quote\": \"The full corpus of Wikimedia content always has been, and will continue to be, made available for reuse in various forms\"},\n{\"name\": \"No return benefit to movement from for-profit reuse\", \"kind\": \"statement\", \"quote\": \"Outside of voluntary corporate donations to the Wikimedia Foundation, the movement has never received benefits from any of this revenue through return investment.\"},\n{\"name\": \"Enterprise API revenue supports Wikimedia mission\", \"kind\": \"statement\", \"quote\": \"All Enterprise API revenue will unequivocally be used to support the Wikimedia mission\"},\n{\"name\": \"Enterprise use not mandatory for for-profit reuse\", \"kind\": \"statement\", \"quote\": \"Use of this offering will not be required for for-profit content reuse; companies can continue to use the current tools available at no cost.\"},\n{\"name\": \"Enterprise project is an early learning period\", \"kind\": \"statement\", \"quote\": \"The project is at a very early stage that should be considered a learning period.\"},\n{\"name\": \"Commitment to listening and integrating feedback\", \"kind\": \"statement\", \"quote\": \"The team is committed to listening, engaging, and where possible, integrating the feedback we get on our work.\"},\n{\"name\": \"Foundation primary decision making authority\", \"kind\": \"statement\", \"quote\": \"Given the nature of the service, primary decision making for it will rest with the Wikimedia Foundation.\"},\n{\"name\": \"Community input sought throughout service lifetime\", \"kind\": \"statement\", \"quote\": \"We are seeking community input, in particular from the technical community and those who have been involved in the strategy process, throughout the lifetime of the service.\"},\n{\"name\": \"Access for all principle\", \"kind\": \"statement\", \"quote\": \"in accordance with the project's principle of *access for all*, there are also various ways to access the Wikimedia Enterprise APIs for free.\"},\n{\"name\": \"Free access options sufficient for most use cases\", \"kind\": \"statement\", \"quote\": \"For the vast majority of use cases, these three options are more than sufficient.\"},\n{\"name\": \"Enterprise API for for-profit reusers with extra requirements\", \"kind\": \"statement\", \"quote\": \"who have product, service, and system requirements that go beyond what we freely provide\"},\n{\"name\": \"Free access to content is core to mission\", \"kind\": \"statement\", \"quote\": \"The ability to freely access the knowledge available across all Wikimedia projects has always been core to the mission of the Foundation and the movement.\"},\n{\"name\": \"Wikimedia Cloud access equals paid access without auth header\", \"kind\": \"statement\", \"quote\": \"From within those services, make your calls to any endpoint described in the Enterprise API documentation **without passing an authorization header**.\"}\n]}",
+    "tokens_in": 2661,
+    "tokens_out": 3215,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "be25341fe0bfb777374baabaac3e0214acede05c7616e4acaa15d8488f4e0f15": {
+    "content": "```json\n{\"mentions\": [\n{\"name\": \"Enterprise APIs\", \"kind\": \"thing\", \"quote\": \"you may request free **exceptional access** to the higher rate of the Enterprise APIs.\"},\n{\"name\": \"Exceptional access\", \"kind\": \"thing\", \"quote\": \"you may request free **exceptional access** to the higher rate of the Enterprise APIs.\"},\n{\"name\": \"Enterprise API account\", \"kind\": \"thing\", \"quote\": \"and *Enterprise* API account username.\"},\n{\"name\": \"Wikimedia Foundation\", \"kind\": \"thing\", \"quote\": \"Requests will be reviewed by *Wikimedia Foundation* staff in accordance with the following criteria\"},\n{\"name\": \"Wikimedia Deutschland\", \"kind\": \"thing\", \"quote\": \"the request will be reviewed in coordination with staff from *Wikimedia Deutschland*.\"},\n{\"name\": \"Wikidata\", \"kind\": \"thing\", \"quote\": \"If the request includes substantive access to *Wikidata* content\"},\n{\"name\": \"Exceptional access criteria\", \"kind\": \"thing\", \"quote\": \"**Exceptional access criteria** **1. Who** (individual or organisation) is requesting exceptional access?\"},\n{\"name\": \"Copyright licenses on Wikimedia content\", \"kind\": \"thing\", \"quote\": \"All users of Wikimedia Enterprise services must abide by the copyright licenses on Wikimedia content.\"},\n{\"name\": \"API Usage guidelines\", \"kind\": \"thing\", \"quote\": \"Please also note the API Usage guidelines (in particular regarding sub-licensing)\"},\n{\"name\": \"Terms of Use\", \"kind\": \"thing\", \"quote\": \"including the Terms of Use, the User-Agent Policy.\"},\n{\"name\": \"User-Agent Policy\", \"kind\": \"thing\", \"quote\": \"including the Terms of Use, the User-Agent Policy.\"},\n{\"name\": \"Public database dumps, APIs, and bots\", \"kind\": \"thing\", \"quote\": \"existing public services (e.g. public database dumps, APIs, or bots, etc.)\"},\n{\"name\": \"Movement Strategy Recommendations\", \"kind\": \"thing\", \"quote\": \"Is the intended use case aligned with any of the needs identified in the Movement Strategy Recommendations?\"},\n{\"name\": \"Wikimedia Enterprise operating principles\", \"kind\": \"thing\", \"quote\": \"In accordance with the Wikimedia Enterprise operating principles regarding non-exclusivity\"},\n{\"name\": \"Human Rights Policy\", \"kind\": \"thing\", \"quote\": \"in accordance with the Human Rights Policy and Commercial Sales and Contracts Policy.\"},\n{\"name\": \"Commercial Sales and Contracts Policy\", \"kind\": \"thing\", \"quote\": \"in accordance with the Human Rights Policy and Commercial Sales and Contracts Policy.\"},\n{\"name\": \"Talkpage\", \"kind\": \"thing\", \"quote\": \"please leave a message on the Talkpage or email\"},\n{\"name\": \"Wikimedia partnerships contact email\", \"kind\": \"thing\", \"quote\": \"If you would like to request this, please contact <techpartnershipswikimedia.org>\"},\n{\"name\": \"Snapshot API\", \"kind\": \"thing\", \"quote\": \"### Snapshot API For high-volume reusers that currently rely on the Wikimedia Dumps\"},\n{\"name\": \"On-demand API\", \"kind\": \"thing\", \"quote\": \"Retrieve single articles with the On-demand API\"},\n{\"name\": \"Realtime API\", \"kind\": \"thing\", \"quote\": \"Receive changes instantly with Realtime API streaming\"},\n{\"name\": \"Wikimedia Dumps\", \"kind\": \"thing\", \"quote\": \"rely on the Wikimedia Dumps to access our information\"},\n{\"name\": \"Data Dictionary\", \"kind\": \"thing\", \"quote\": \"All data fields and schema are explained in detail on the project's Data Dictionary website page.\"},\n{\"name\": \"MediaWiki.org documentation\", \"kind\": \"thing\", \"quote\": \"see the **regular technical updates on MediaWiki.org***\"},\n{\"name\": \"Service Level Agreement (SLA)\", \"kind\": \"thing\", \"quote\": \"Formal customer-service or Service Level Agreement (SLA) requirements\"},\n{\"name\": \"API response payload\", \"kind\": \"thing\", \"quote\": \"API responses payloads include article data such as summary, image, Wikidata QID, license, and metadata\"},\n{\"name\": \"Compressed database dump files\", \"kind\": \"thing\", \"quote\": \"Compressed dumps (in both wikitext and HTML) of supported text-based Wikimedia projects\"},\n{\"name\": \"Requests reviewed at WMF discretion\", \"kind\": \"statement\", \"quote\": \"and granted at the Wikimedia Foundation's discretion.\"},\n{\"name\": \"Free access for mission-aligned use cases exceeding free limits\", \"kind\": \"statement\", \"quote\": \"If you have a Wikimedia mission-aligned use case and your requirements exceed what is offered at no cost\"},\n{\"name\": \"Exceptional free access only after standard options exhausted\", \"kind\": \"statement\", \"quote\": \"Exceptional free access to a paid account can only be granted when all standard options are exhausted\"},\n{\"name\": \"Copyright licenses are inherent and cannot be waived\", \"kind\": \"statement\", \"quote\": \"They are inherent and cannot be waived.\"},\n{\"name\": \"Exceptional access is in-kind support\", \"kind\": \"statement\", \"quote\": \"Providing exceptional access is effectively a form of in-kind support.\"},\n{\"name\": \"Reciprocal in-kind contributions to the movement\", \"kind\": \"statement\", \"quote\": \"Contributions back to the Wikimedia movement ... could be understood as reciprocal in-kind contributions.\"},\n{\"name\": \"New features and datasets must be available to all\", \"kind\": \"statement\", \"quote\": \"any newly developed software feature or dataset must be made available to all.\"},\n{\"name\": \"Requests must show mission alignment\", \"kind\": \"statement\", \"quote\": \"Please explain how the intended use will help the Wikimedia movement reach at least one of these goals.\"},\n{\"name\": \"Special consideration for marginalized and underrepresented communities\", \"kind\": \"statement\", \"quote\": \"Special consideration would be given to organizations serving marginalized communities, underrepresented languages, or Wikimedia sister projects.\"},\n{\"name\": \"Use cases must not create closed knowledge silos\", \"kind\": \"statement\", \"quote\": \"The proposed use-case should not deliberately create or reinforce closed knowledge silos, proprietary forks of the content\"},\n{\"name\": \"Free paid-account access requires commitment to open knowledge\", \"kind\": \"statement\", \"quote\": \"the user should also be able to demonstrate a commitment to open knowledge, transparency, and/or public-benefit mission\"},\n{\"name\": \"Business model must not conflict with Wikimedia values\", \"kind\": \"statement\", \"quote\": \"The business-model should at the very least not be in conflict with Wikimedia's values\"},\n{\"name\": \"Human rights assessment for certain paid account users\", \"kind\": \"statement\", \"quote\": \"A human rights assessment is undertaken by the WMF for certain users of paid accounts for the Enterprise APIs\"},\n{\"name\": \"All APIs return the same structured format\", \"kind\": \"statement\", \"quote\": \"All of our APIs return the same structured JSON (or ND-JSON) response format making it easy to augment one API with another.\"},\n{\"name\": \"Snapshot update cadence by account type\", \"kind\": \"statement\", \"quote\": \"updated monthly on a free account and weekly or daily on a paid account\"},\n{\"name\": \"Near real-time ingestion without excessive API calls\", \"kind\": \"statement\", \"quote\": \"we have created a solution to ingest Wikimedia content in near real-time without excessive API calls\"},\n{\"name\": \"SLA and support for paid accounts\", \"kind\": \"statement\", \"quote\": \"SLA and Support for paid accounts\"},\n{\"name\": \"API products will grow and improve over time\", \"kind\": \"statement\", \"quote\": \"Over time, the \\\"API products\\\" offered will grow and improve.\"}\n]}\n```",
+    "tokens_in": 3106,
+    "tokens_out": 3167,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3d637d047fc77549a553629b6c5fd74d694c92b751b78f292e0ec40570f5a0e2": {
+    "content": "{\"mentions\": [\n{\"name\": \"On-demand API\", \"kind\": \"thing\", \"quote\": \"The Wikimedia Enterprise On-demand API allows users to retrieve single articles from any supported Wikimedia project at anytime.\"},\n{\"name\": \"Realtime API\", \"kind\": \"thing\", \"quote\": \"The Enterprise Realtime API allows users to stream updates in real-time from any supported Wikimedia project.\"},\n{\"name\": \"EventStream platform\", \"kind\": \"thing\", \"quote\": \"Reusers that use an infrastructure reliant on the EventStream platform depend on services like RESTBase\"},\n{\"name\": \"RESTBase\", \"kind\": \"thing\", \"quote\": \"depend on services like RESTBase to pull HTML from page titles and current revisions to update their products.\"},\n{\"name\": \"EventStream APIs\", \"kind\": \"thing\", \"quote\": \"using EventStream APIs to access such changes.\"},\n{\"name\": \"Batch downloads\", \"kind\": \"thing\", \"quote\": \"Batch: Download compressed files of all articles that were changed, generated hourly\"},\n{\"name\": \"Streaming firehose\", \"kind\": \"thing\", \"quote\": \"Streaming: Receive streaming (firehose) updates of every change as they occur in real-time\"},\n{\"name\": \"Commercial Partnerships division\", \"kind\": \"thing\", \"quote\": \"The Wikimedia Enterprise project is helmed by the **Commercial Partnerships** division\"},\n{\"name\": \"Advancement Department\", \"kind\": \"thing\", \"quote\": \"which sits under the Advancement Department in the Wikimedia Foundation.\"},\n{\"name\": \"Wikimedia Foundation\", \"kind\": \"thing\", \"quote\": \"which sits under the Advancement Department in the Wikimedia Foundation.\"},\n{\"name\": \"Technical Partnerships team\", \"kind\": \"thing\", \"quote\": \"to reflect the inclusion of the Technical Partnerships team.\"},\n{\"name\": \"WMF Legal, Engineering, Partnerships, Design, Communications teams\", \"kind\": \"thing\", \"quote\": \"including from the WMF Legal, Engineering, Partnerships, Design, Communications teams etc.\"},\n{\"name\": \"PartnerHero\", \"kind\": \"thing\", \"quote\": \"**PartnerHero** provide customer support services\"},\n{\"name\": \"Vuurr\", \"kind\": \"thing\", \"quote\": \"**Vuurr** are assisting our sales process\"},\n{\"name\": \"Super Natural Design\", \"kind\": \"thing\", \"quote\": \"**Super Natural Design** are the designers of the project website.\"},\n{\"name\": \"Perrine Winkler\", \"kind\": \"thing\", \"quote\": \"**Perrine Winkler** has been contracted to help with rebranding the team behind Enterprise\"},\n{\"name\": \"Speed & Function\", \"kind\": \"thing\", \"quote\": \"Engineering support was provided in the first years by **Speed & Function**.\"},\n{\"name\": \"LLC overseeing the project\", \"kind\": \"thing\", \"quote\": \"The board of the LLC overseeing the project are *Ex officio* from Wikimedia Foundation leadership\"},\n{\"name\": \"Board of the LLC\", \"kind\": \"thing\", \"quote\": \"The board of the LLC overseeing the project are *Ex officio* from Wikimedia Foundation leadership\"},\n{\"name\": \"Sheetal Puri\", \"kind\": \"thing\", \"quote\": \"This includes the Chief Advancement Officer Sheetal Puri\"},\n{\"name\": \"Stephen LaPorte\", \"kind\": \"thing\", \"quote\": \"General Counsel Stephen LaPorte\"},\n{\"name\": \"Selena Deckelman\", \"kind\": \"thing\", \"quote\": \"Chief Product and Technology Officer Selena Deckelman\"},\n{\"name\": \"Lane Becker\", \"kind\": \"thing\", \"quote\": \"Lane Becker who serves as the LLC's president.\"},\n{\"name\": \"Wikimedia Foundation Board of Trustees\", \"kind\": \"thing\", \"quote\": \"The LLC is subject to the governance of the Wikimedia Foundation Board of Trustees\"},\n{\"name\": \"Wikimedia Foundation Commercial Sales and Contracts Policy\", \"kind\": \"thing\", \"quote\": \"as described on the *Wikimedia Foundation Commercial Sales and Contracts Policy*.\"},\n{\"name\": \"Wikimedia Foundation Governance website\", \"kind\": \"thing\", \"quote\": \"published on a dedicated Wikimedia Enterprise page on the **Wikimedia Foundation Governance** website.\"},\n{\"name\": \"Wikimedia Enterprise project website\", \"kind\": \"thing\", \"quote\": \"the designers of the project website.\"},\n{\"name\": \"Help center and onboarding resources\", \"kind\": \"thing\", \"quote\": \"All accounts have access to our introductory onboarding resources and help center faqs.\"},\n{\"name\": \"Service-level agreements\", \"kind\": \"thing\", \"quote\": \"A wide range of commercial and consolidated schemas under SLAs\"},\n{\"name\": \"High-volume reusers need reliable data gathering\", \"kind\": \"statement\", \"quote\": \"High-volume reusers have requested a reliable means to gather this data\"},\n{\"name\": \"Filtering of changes to limit processing\", \"kind\": \"statement\", \"quote\": \"allow them to filter the changes they receive to limit their processing\"},\n{\"name\": \"Stable connections ensure no data loss\", \"kind\": \"statement\", \"quote\": \"guarantee stable HTTP connections to ensure no data loss\"},\n{\"name\": \"Schema reduces API calls per event\", \"kind\": \"statement\", \"quote\": \"supply a more useful schema to limit the number of API calls they need to make per event.\"},\n{\"name\": \"Contracted accounts receive 99% SLA\", \"kind\": \"statement\", \"quote\": \"Contracted accounts receive 99% SLA and support response-time guarantees.\"},\n{\"name\": \"Filtering events by project or namespace\", \"kind\": \"statement\", \"quote\": \"Filtering of events by Project or Revision Namespace\"},\n{\"name\": \"Division renamed to Commercial Partnerships in December 2025\", \"kind\": \"statement\", \"quote\": \"Since December 2025, the division working on the Wikimedia Enterprise Initiative changed its name from 'Wikimedia Enterprise' to 'Commercial Partnerships'\"},\n{\"name\": \"LLC reports published on Foundation governance site\", \"kind\": \"statement\", \"quote\": \"All reports and official documents of the LLC are published on a dedicated Wikimedia Enterprise page\"},\n{\"name\": \"LLC subject to Foundation Board governance\", \"kind\": \"statement\", \"quote\": \"The LLC is subject to the governance of the Wikimedia Foundation Board of Trustees\"},\n{\"name\": \"Board members ex officio from Foundation leadership\", \"kind\": \"statement\", \"quote\": \"The board of the LLC overseeing the project are *Ex officio* from Wikimedia Foundation leadership\"}\n]}",
+    "tokens_in": 2072,
+    "tokens_out": 2718,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5634adc492ea87d44804dadb25113091a8e85f73d9714ba71c65040166c99c92": {
+    "content": "{\"class\": \"business.businessservice\", \"confidence\": 0.6}",
+    "tokens_in": 20029,
+    "tokens_out": 171,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6d4130de15f6bf81cd6734d9d7c026f6fd3bd80bb66647af4a9a819c8550b326": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20133,
+    "tokens_out": 70,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "61d96b6ae8dc85b3315b0459668a98f5a06a83cd434fa66e3014d98aa819d0cb": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.8}",
+    "tokens_in": 20228,
+    "tokens_out": 127,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d757d368a04636d29b0093a5692d2580ca74a1f5da95145549f1cff48891d20a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20342,
+    "tokens_out": 121,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b3e8408624acbb3ed54826ffc721dd3b7a200e88d63eb28c1b81ec3e94eff602": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20028,
+    "tokens_out": 272,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "12a6c9b2d41276302b7831a29c0991a7255f093409ebb1be4997720fcc4125e0": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.8}",
+    "tokens_in": 20043,
+    "tokens_out": 105,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f5c319cc0cb21cc750e92276d3482f2d77bf77e26902dcfa8e1f55a7df17a623": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20036,
+    "tokens_out": 335,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "11182108868cfa7e8d4c04f58199e0d5426d36943462918c7368d585358f93ab": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20334,
+    "tokens_out": 282,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "92555a4fb5092005684d80b55cca633820dd0270b7cea246febdccf29b1fd184": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20149,
+    "tokens_out": 104,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2ef9897c3f78dce78cd6d2331cc65a392133b84fba06c24be5e41b4cd5643a4d": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.85}",
+    "tokens_in": 20314,
+    "tokens_out": 83,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "193c6d9a3f4b1e3860b86177ec41a025fe2c7aed13e072910451b3c8d3d70673": {
+    "content": "{\"class\": \"business.businessservice\", \"confidence\": 0.5}",
+    "tokens_in": 20163,
+    "tokens_out": 224,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5c4b5d7acf8d573a85a6938a0c7f954ef9344018b7c19a0fb0c0270de3b316ac": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.8}",
+    "tokens_in": 20271,
+    "tokens_out": 120,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3539a620591a6ada657e72b89a6a6b409625eebce8e8b94eda5142853ad9d69f": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.6}",
+    "tokens_in": 20251,
+    "tokens_out": 255,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2cd20cebee9c026344526eefa3a71a86b70eaa039031622b14ecd9b91c0d562a": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20202,
+    "tokens_out": 241,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3de507449fb6afbd7b76623383f97d787f1dd2b2f1070bf4891d731b27d7b0b1": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.55}",
+    "tokens_in": 20254,
+    "tokens_out": 210,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6e0d2160eeaef9d79a0df9b5ef38ecf44c9935d2bd46a6658381010115a839b3": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.85}",
+    "tokens_in": 20049,
+    "tokens_out": 92,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f71f057210bb176d414fe9e501d4e55a0ee90217fd2403dc93a5d4ba24ae1af5": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.8}",
+    "tokens_in": 20205,
+    "tokens_out": 125,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f5dca46a485ad293ba62f7b0cf6186e38b3a12331cb89e13b9f1117414623c8a": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.8}",
+    "tokens_in": 20193,
+    "tokens_out": 115,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3b3dd27a640a4ac4cfe8298af1665f21d907a71facd6f31cf3d86cd015e1279b": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.6}",
+    "tokens_in": 20248,
+    "tokens_out": 159,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b4a0012535490c8bc5954d06f9de85179ef3082a898f1221791f99287043212c": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20291,
+    "tokens_out": 215,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0115044a07b990903dad1002708afcaae92cf686a1f36b816f3f596db8903611": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.6}",
+    "tokens_in": 20312,
+    "tokens_out": 201,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6dcf08f1ce9e8b040d78676f985035fef3f61b59bd9f16b4592c2e667fb3400e": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20287,
+    "tokens_out": 220,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c18f719912b17c8da489d84a3f868dad44ff3ca827aac4115d4df8a123456f7a": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.6}",
+    "tokens_in": 20318,
+    "tokens_out": 133,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "71eddcc4ecab162d9180a1d90b50dead4b9773a346253dc9c6dfda7d6d306b00": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.55}",
+    "tokens_in": 20305,
+    "tokens_out": 248,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ffd8272e30cf6da8e7ae66eb6d5d0a2bf99c82f5ab2dd022d49dc8b5268145b2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20219,
+    "tokens_out": 138,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d917494b3006a79c6bec47ec3a4145437ac683aef50bd434a36deb949446a427": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.8}",
+    "tokens_in": 20087,
+    "tokens_out": 118,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0437df76a90038e22bc9059b98a98c379ed01f69ff67222efa4f8a89f81bb754": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.8}",
+    "tokens_in": 20035,
+    "tokens_out": 111,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9b642bdb285d6c4e25bd68c951461161b6494c80c566b59e7b0f9e24021477f1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20299,
+    "tokens_out": 196,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c8b65ee3bbe58f01b35168d50a29e3005aad7d811ba69a751d6823ad5980a035": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.6}",
+    "tokens_in": 19987,
+    "tokens_out": 124,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e20fe875ca49135194dd77c618bbf2fa77998537e5c9e71801a2c63c20736f2b": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20236,
+    "tokens_out": 363,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "908588dba62a10e6d220f811f853c59f8d1a1ff7de4b32fb20e922939914d65f": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.5}",
+    "tokens_in": 20328,
+    "tokens_out": 204,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "674ad415d85f4eb549caffde4fea70cf86d6cd4c4080fe4ddcf159d3fbdd66f5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20046,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3f334cf41a84317a2423687733d4af22648e91cfde8196d87a47351ddd65ae13": {
+    "content": "{\"class\": \"business.businessservice\", \"confidence\": 0.5}",
+    "tokens_in": 19985,
+    "tokens_out": 183,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1028270c65ab49a0ca5511364e329cb9c06951d9adaaaa8b9e018c1c27ab8c63": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.5}",
+    "tokens_in": 20301,
+    "tokens_out": 391,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5e083624a846889eb1621d05310bdf7d45485219e960d96109c321abe41426f2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20042,
+    "tokens_out": 173,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "342429b1f9020381c3a204ed6f8711f7b263c1be34f113a901e6200b53af735c": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.5}",
+    "tokens_in": 20309,
+    "tokens_out": 474,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9c9d26f82d5fe12307565eaf3c8334dffef4f188b6dc9199e09caa89d92e28dd": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.5}",
+    "tokens_in": 20340,
+    "tokens_out": 532,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ae52d69364209bdac27d775c743bd680e285d1be2d34a4b513a0399003052d6c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20074,
+    "tokens_out": 154,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b671c54b69942aa76e110e5d94645f08449712f58d471f6524185096d3b6a32f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20078,
+    "tokens_out": 190,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3d6988ee81f8317a4e765ddaf618977cb8c943add35de4ee7b3ea02c8bb90818": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20173,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e7caf8a22716afc287ee64972cb8d074fc0841f1a302420aea61263d97530d4f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20080,
+    "tokens_out": 81,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c51c96eb82505d0b55ac8cb39cf0eaba6c4ddf4bf229e284f4057a93bfc3e14e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20116,
+    "tokens_out": 101,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9d9d0fddc78172745d086d867bd4a5262090e384ee8736e0c02b9ddc39274a7d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20250,
+    "tokens_out": 155,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f0e93d6240ff257374acf2783743a7554ba28fddd3c51d72c879c18afe2f8ad8": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.6}",
+    "tokens_in": 20277,
+    "tokens_out": 171,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ec4a27f1657fd9486e72ea1c2b0d1c89c29aadd83555fdf8fbcf91eae4ce9c3e": {
+    "content": "{\"class\": \"business.product\", \"confidence\": 0.6}",
+    "tokens_in": 20281,
+    "tokens_out": 180,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2a352c28c9cd0059f22e36081bffa070d2b892a65b466e8e510416354c520200": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20268,
+    "tokens_out": 208,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "64fc7a507f4f7dcacf75d4a6537814e0dc95aefb5379ab8a30cdee26168bd49a": {
+    "content": "{\"class\": \"business.product\", \"confidence\": 0.45}",
+    "tokens_in": 20242,
+    "tokens_out": 242,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "87b64991ed3559f4eb86092aa8d6b3f2a769a3937f8b396cc796289eca05dc70": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 20301,
+    "tokens_out": 350,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "69e625b0184a6953674cbc6a6b9c73a828532a3cdd7701f57c4e433765632cc4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20054,
+    "tokens_out": 155,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d4c5e3f404aeb6abdec43d658616994b5293ad8213a7e2736e62ef59157a57cb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20046,
+    "tokens_out": 82,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9490c9108c233fbf005fd67eb8da73daa24355467eb5c84bbb672f0b0ecd9eba": {
+    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.5}",
+    "tokens_in": 20038,
+    "tokens_out": 329,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "869e2b8741bc67c1074751e7e6f35756538463f7c828cd5fd0fb715ab231154d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20029,
+    "tokens_out": 306,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e0ed2dd413b234cb0abfbdca812b16e5c01a06a9010f5887f5d7bbc3843fdc40": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20082,
+    "tokens_out": 169,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d904b2d733ed40de5ed813ea7b81262a50c1c646bbcc60c5b07437b4a7e7a25b": {
+    "content": "{\"class\": \"technology.node\", \"confidence\": 0.45}",
+    "tokens_in": 20030,
+    "tokens_out": 407,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "23abd063387bf16eaf9e0819b688391288469e9473963a9e62af9ffb2358a8a2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20004,
+    "tokens_out": 154,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9e8a0421738b68b9bc084c35dfb78c877284ba34fb15c7ee9298c188c3cdc55c": {
+    "content": "{\"class\": \"security.actor\", \"confidence\": 0.4}",
+    "tokens_in": 20114,
+    "tokens_out": 430,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ae4db73d7836c7c4ee968ddb01f79ecdb1ce10db7527644a1facf7052f2865c1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19978,
+    "tokens_out": 334,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "32ce2878c54db0490bc67b26ef50ebe6a963eeb47d641289e60d7631d7615bde": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20194,
+    "tokens_out": 213,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3ab6cda641f57fa0608c5a6beee3311f3556cc54150aee07f844826403dbfcb8": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.85}",
+    "tokens_in": 20298,
+    "tokens_out": 100,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3185302bfa022d9e2c31dba1894cc7e765ea761ae96ac2dd10cd4b4ce05e8ae1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20228,
+    "tokens_out": 122,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6e51f4d9c0f19fc0d6a6e19d0045d4419433b10495c65aaa1727419df91c90d4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20245,
+    "tokens_out": 53,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "736bb2036a618554f9b8dba2acf84c0df754fed267445a65f1ac4772e40cd255": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20267,
+    "tokens_out": 321,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b450ead0d0b3419521e76c7abbc7e5b3c67554f1132b1358c11e33ccd73b5cc7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20244,
+    "tokens_out": 72,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7ff67de640f546c0045bfb8b15c2ddfa3da29856d09bb5e3ee420f24fad6fcbb": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.6}",
+    "tokens_in": 20225,
+    "tokens_out": 224,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "12eebb4800a307a8575fa00fc08fd0d8bdd3d9c7e3ffe7bc85fb9fe4f72c2cc0": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.55}",
+    "tokens_in": 20261,
+    "tokens_out": 208,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b903fd912148475fd20f02a6295d24912b4acbba2a296226cba7175f426110c7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19940,
+    "tokens_out": 312,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f35ffd39e95c06797504e3087591e573a771e3b7bcbc536174bd111104373cdf": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.6}",
+    "tokens_in": 20341,
+    "tokens_out": 212,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b9f9646cd624b146e735eee0e9cc8ef93c17cba06ac0c64ed977d1e692f0ae7a": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20323,
+    "tokens_out": 216,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f530388e6d3440a24596ea1fa38338bf89744f4bc7dccf7091e378c504060164": {
+    "content": "{\"class\": \"motivation.value\", \"confidence\": 0.4}",
+    "tokens_in": 20289,
+    "tokens_out": 320,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "adc5c69857839344515ea41a8da3691f14105ca3cc9668083b92346b1d1ba49c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20256,
+    "tokens_out": 94,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "74f03cbd7e3a7335921671068f559bfe7a7f2a7641329373b39bfd78bdb16850": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20297,
+    "tokens_out": 136,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "804b0cf6c4bcd19d1b483c961fdab8d29bd1a5c7b7b550fb02116900104aecf4": {
+    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.45}",
+    "tokens_in": 20312,
+    "tokens_out": 275,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c2a96e9aba73db531da30e9e42c6bc6943956ee71306d1b092851a189c20e57b": {
+    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.5}",
+    "tokens_in": 20294,
+    "tokens_out": 387,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f44fa3422277c40503e2fd7348bcd3cb4b54fdd73cc4c8e620d0b426f00ee329": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20343,
+    "tokens_out": 159,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ed9eebfb494068b23675410ac1fb0404e0243bc6ddac023ad5c4d39c0c18869f": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.6}",
+    "tokens_in": 20282,
+    "tokens_out": 219,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ff2bcffa94a1eeedbad85da234b074c9cb1a0dcc6614517722e57e30d36bebe2": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.85}",
+    "tokens_in": 20191,
+    "tokens_out": 67,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fe6ea0100ca438024c06f244822f5f8be9d966b8966035d216607391a3b6a1da": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19949,
+    "tokens_out": 304,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5396d7f0f52a8345a8b8e08c591017a5bdc477ce2b5ad9a0031e1d6817fdc409": {
+    "content": "{\"class\": \"business.product\", \"confidence\": 0.55}",
+    "tokens_in": 20289,
+    "tokens_out": 314,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8edcc3b240bb518d14f2eaeb735da49029ca509891c4b31d2649352be6456578": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20002,
+    "tokens_out": 182,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "249cc124f74e06555f1fec4ce8eb30b93fc78651965039cf66755a56af0eac84": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.5}",
+    "tokens_in": 20370,
+    "tokens_out": 312,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d3a072df08356c60ae5349adf6ed7207c80fbed78bb1978903be78dc88449412": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 20038,
+    "tokens_out": 376,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c9846671b1d4755ea50a9be09537abc30f9dd915cb092b895f4a550d83452819": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20004,
+    "tokens_out": 301,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "25ab12edc718a0ba99d1ef6e88ceed30e98bc717125c8e44d1f05cf18ff5822b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20113,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9fa8ca3816e1ee42e98babfebd87199ed7cd2b777e77264aa71ab6661fe8878f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20324,
+    "tokens_out": 79,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b71466564e6ac82722d3ca30cbb53931cd89d875b746a90d04985f550ebae37d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20203,
+    "tokens_out": 259,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9e30fcccf6bac6a64ead62e6f530df8904df9800880fc405685ab563825872aa": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.75}",
+    "tokens_in": 20185,
+    "tokens_out": 137,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "113dbf88d257b58ddbe0d80ab4d4115c4ecc5b03fdaf134812ad5e1cf1cb950c": {
+    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.5}",
+    "tokens_in": 20331,
+    "tokens_out": 178,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "67a4d085ff217967e5639c5a0ff7ba24c5f5832269401730da397994bc2f6300": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.6}",
+    "tokens_in": 20151,
+    "tokens_out": 243,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "dfc7f522465826aaf9ebe9835f2f5462ea33c85597c11834c319001b1ae7c641": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20299,
+    "tokens_out": 63,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "dc6e96ca769b78f71314e6e7e7d96dd53d0660e71d50f58dae5f1b126e01ee4b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20301,
+    "tokens_out": 84,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c3bec3431c6e70ddd35ee4682c2b4b825b0bf1bd10e3f9267a52764fe99c1d82": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20321,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "509d8d393b1ef0357e9cb4c7ea1b0a65a0785c28b76781a063eac939d853e083": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20328,
+    "tokens_out": 70,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4d9046e865a95aa448af81a50952ca759eb3174ef9d4b277a32934812168802d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20319,
+    "tokens_out": 141,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "055bac5984b723adfa4389bbea4b907183932418ffd17d83b1997f72f3cd9331": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20287,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "005bc25a73f1a29d04fb0e3b1bf8660142aaa830141f9f34e2250fa5a4e35084": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20182,
+    "tokens_out": 83,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "dea37ae469d21b05f8244545c50b74c71387a4c471a4d65fe4f1372fc38d92a4": {
+    "content": "{\"class\": \"api.contact\", \"confidence\": 0.5}",
+    "tokens_in": 20042,
+    "tokens_out": 242,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fbeb7a47703005fe08cbd0e91a825004f94ecaf9720c32b29a60d71baf151e2f": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.55}",
+    "tokens_in": 20305,
+    "tokens_out": 446,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d1075fa17d6f9623366247f333557f45f4b1d4dbc5ad258dd167a13ba4916776": {
+    "content": "{\"class\": \"application.applicationservice\", \"confidence\": 0.5}",
+    "tokens_in": 20209,
+    "tokens_out": 297,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a2c352da8f11e39c11fc8801a2a77c69f0e6e68a15aab5d129a739ad5fb23abf": {
+    "content": "{\"class\": \"application.applicationservice\", \"confidence\": 0.5}",
+    "tokens_in": 20309,
+    "tokens_out": 357,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f89465008c84e84e03170c6e1614a16d7ec1121b3880a1ab911c63ae8bce51c3": {
+    "content": "{\"class\": \"application.applicationservice\", \"confidence\": 0.5}",
+    "tokens_in": 20295,
+    "tokens_out": 379,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "01c299d8fa74b4e5179a80f5e33e2fbe7bbf7e4b61f7a51487ad76dfbd328b55": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20316,
+    "tokens_out": 170,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3b0684b883fc9c4b73fa60a11777e2da25c6b99637e02f3a6c82878d6687edf7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20306,
+    "tokens_out": 135,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5177e1b2836d097ce10a66b971e764041cc94f4617cb04a21f05fcc242caa74a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20232,
+    "tokens_out": 181,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "47c4f0028f8c7a0dd36e31632ebf8f0bc6815ba7eebe2e7fda9a1ea9dd7a342f": {
+    "content": "{\"class\": \"api.response\", \"confidence\": 0.45}",
+    "tokens_in": 20291,
+    "tokens_out": 249,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c91780d9824aa419bd8dd77223d8dfbb9a162cd049ab71b43c8fab7c0ebfe10d": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.5}",
+    "tokens_in": 20032,
+    "tokens_out": 155,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f89857a1efee4880a59d167714f40051c3934430562ee76b5e12acd518f73f02": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20100,
+    "tokens_out": 132,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "65ff60e100bc3fabc4823f91d23a9b1742850f8d65c8839dc64e76b8712b96cf": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19916,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "94fcc0935c4bd4c60de00890213ae8410658364e42eada6b33819f1392726c5c": {
+    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.5}",
+    "tokens_in": 20331,
+    "tokens_out": 200,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "37fde7ecb8d73d1e6d4f05cd46656bb6a48b16abcb10ba6dabe01e199fa06baf": {
+    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.5}",
+    "tokens_in": 20312,
+    "tokens_out": 214,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "51a0e3046bf7321abae3976e96a4323e59f9c46dc9e47cb5d9a42d279d3f292e": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.8}",
+    "tokens_in": 20290,
+    "tokens_out": 118,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fac1a9f76ee7fb8ade8b2ebfe597cd4507ed2c5aab0dfb2663fda2839d5a3849": {
+    "content": "{\"class\": \"motivation.meaning\", \"confidence\": 0.6}",
+    "tokens_in": 20304,
+    "tokens_out": 218,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c9012026e25f5750f5f7500ab9515847cc4841ac04c3f92c50bb20d5d2c5bbb4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.4}",
+    "tokens_in": 19993,
+    "tokens_out": 334,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "988c9dbe1d2636e0b35c3205902b6bfedbbf866df7f758b757329f5baaeca0fe": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.5}",
+    "tokens_in": 20349,
+    "tokens_out": 206,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e025b75fe50d44668e246f9442baebaaf74ec93351889d2ffe0b0d55d313c033": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20304,
+    "tokens_out": 277,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "dcb6aef1e40ab739d9bf9b4ae5e97d213e21b79e6782ae2e4c06007c43c76ecd": {
+    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.5}",
+    "tokens_in": 20332,
+    "tokens_out": 307,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7c9753e467a09086c487520380fbf923ee673a96a584ca787aeb3c7df65bb35c": {
+    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.55}",
+    "tokens_in": 20354,
+    "tokens_out": 294,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1905430edf0d2645e1b20fdb9addfd7a849a084e948d3033fe1561a09248afcf": {
+    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.5}",
+    "tokens_in": 20315,
+    "tokens_out": 345,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "661fa69df4fa437cee4012938a68579301e2420dfffd9784cef2f9f27594337f": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
+    "tokens_in": 20340,
+    "tokens_out": 374,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c7a0545de4c20923b36036193ed083cf994c7d0a8af620656158e802108d7e67": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20358,
+    "tokens_out": 163,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0854e1b4bb890b1874a36a8e4136666cd21eaf4591d17d3458317941e6b70d24": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20309,
+    "tokens_out": 132,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c9835ad8260d80b23ffb3ab78829c609fdaa55ff54ac6dcc59207204726f478d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20184,
+    "tokens_out": 346,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "97a7f02db41660d21988c208f06878404f552659d9e6e028491d68f98a7b5ac0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 19949,
+    "tokens_out": 206,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "15c19034df12531873a77f005363ab429ac080be8792e08cadc7a802bfddc1ea": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.45}",
+    "tokens_in": 19995,
+    "tokens_out": 428,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a0a281c2e3b0e55f49b04e229255a64d980f0b7338bf8f0e62997d5377495fd3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 19969,
+    "tokens_out": 213,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1f704daeaad964f68e1108a8844d1d38a423cb6d08b2ac2ce18429eb8bf2670a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 19935,
+    "tokens_out": 510,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "daa003013f4dda285b4afa06903119090184bbd0ca66969dd071404680f0bc82": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.8}",
+    "tokens_in": 20354,
+    "tokens_out": 107,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c4e119b97511b200d34bced7e863720f3e2fdfa359600df7307e9a12785efc51": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.55}",
+    "tokens_in": 20315,
+    "tokens_out": 252,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "22e7e5e52d7d4b5b2e2e02b14e3c080d84dc2ddedbff787f3cc807baefbfc98b": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.8}",
+    "tokens_in": 20347,
+    "tokens_out": 137,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "acbdb95ad8a592c452934b495c79f6931c173f1af23c77ea4649cea16f30f98c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20205,
+    "tokens_out": 268,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7de283252fb48cdd3829a664558f7e6ca21cdaa9cdb22cddeaecf3654efe96a3": {
+    "content": "{\"class\": \"product.softwarecapability\", \"confidence\": 0.5}",
+    "tokens_in": 20318,
+    "tokens_out": 280,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1b8b7fa2f9e6b1fa32757ccf7e5bcc716d3ede3d017ae30b35e1b19a71d7f336": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.8}",
+    "tokens_in": 20356,
+    "tokens_out": 107,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0cafbdc5bf48f2514e632104a9692247ac46b70381784057cc48e9eb43b33d25": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.8}",
+    "tokens_in": 20359,
+    "tokens_out": 91,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "aa1c4165117cd6c16cbb15ecccbb9ea6a8e65f037dd2fbbec05c86528c4d0759": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.6}",
+    "tokens_in": 20406,
+    "tokens_out": 226,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1637990817ce795161bdf483e855389cdee65c479739a19deee44e9b6182709f": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.6}",
+    "tokens_in": 20211,
+    "tokens_out": 320,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7db20a5eb6797d249777c7987999ffac959f0b31767444381c915a986aa6cc91": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.6}",
+    "tokens_in": 20359,
+    "tokens_out": 210,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "93a84fdbc66514d39ecdd11df94cf69d43bd401422540f9f4f4fbc1d76cf57f5": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.6}",
+    "tokens_in": 20349,
+    "tokens_out": 210,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d475eb2b5d9f3e576aac8cdced2bc2377963522923431b4c7fa7df22e9123a17": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.85}",
+    "tokens_in": 20282,
+    "tokens_out": 106,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bfe90ff6eb889c3b89d3889d5fced302ddd5bfa416048e00418fc4bac0995f3c": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.6}",
+    "tokens_in": 20202,
+    "tokens_out": 158,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cb2cd92a250e0d554349cc89c1b32d1edbba6527a7cee40f2a8afc832a201688": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.8}",
+    "tokens_in": 20106,
+    "tokens_out": 121,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c2b09a252d3ed2261598ce4b3a175e46e33343717ad06046dcfa0cd2d4ab3cc4": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.8}",
+    "tokens_in": 20113,
+    "tokens_out": 143,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "312ad04a737fc49a06f40f68d611fcb4d92365169813bece8571c5202ad7fc4f": {
+    "content": "{\"class\": \"business.businesscollaboration\", \"confidence\": 0.5}",
+    "tokens_in": 20200,
+    "tokens_out": 350,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a414899ed44e4fa35e4854fe04628a8d10834c9e599b59a7b37415c85c01b45c": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.6}",
+    "tokens_in": 20137,
+    "tokens_out": 293,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c1b2b7ce6255d02b02c83e0700869e7606302eb23dc8084357f33721e9607282": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.8}",
+    "tokens_in": 20082,
+    "tokens_out": 158,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "88004269bbef3d50ebdbdf623160e1ceb1b2bbdf499bcca98db04188dc473595": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20082,
+    "tokens_out": 100,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ebee73105dc3fafc6d9d156a0101eedaddc5984ef218229520382c40f510b190": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20028,
+    "tokens_out": 118,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9e94c35ce46364684b339eed228ee92971479f26075ccbf0a0450fc787aed573": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.6}",
+    "tokens_in": 20090,
+    "tokens_out": 265,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c07008ad5ad5b120d9b100e07fc4372e94b7f24cc5440b3abab33b6933df0a1d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20349,
+    "tokens_out": 110,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1d6377427d486081502c16958b291b407eb80664eab312606886ae76096e168c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20148,
+    "tokens_out": 321,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a3aa96334e301b196ca3b0026db3d54030331613bf9927fc2274e23e57538d71": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20346,
+    "tokens_out": 166,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "018ee1886515d78f0d5ab8957cc0afcb3de2eb3678b5be18bcdc59070d873c9c": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 20278,
+    "tokens_out": 205,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "61f9775b494a017ee834ddce27a1da45517a70def6cb98bf89a10df8a076c483": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 19993,
+    "tokens_out": 252,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e4f576514f435cd2c863c321528dc4c7f7ed1e3a659f4ceb94cb3672df620948": {
+    "content": "{\"class\": \"product.softwarecapability\", \"confidence\": 0.5}",
+    "tokens_in": 20251,
+    "tokens_out": 394,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e5537cf99830e1c6fb887085800a3c6c95ce96a4e15b20e857ff397fd9e94a6b": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20309,
+    "tokens_out": 369,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b614264aae02f1287b345f60d0b276723a4ebe72a4f59607ab460997161f149c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20040,
+    "tokens_out": 107,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "daa2e444585a430bdd1bc3b6558830ab82654f3841a58f587d841924cfdc7341": {
+    "content": "{\"class\": \"business.businessevent\", \"confidence\": 0.5}",
+    "tokens_in": 20316,
+    "tokens_out": 198,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9d87d44debd70259724363a58a2b49b668441a574292a157c8b4e84cb04e4fcf": {
+    "content": "{\"class\": \"product.softwarecapability\", \"confidence\": 0.6}",
+    "tokens_in": 20308,
+    "tokens_out": 258,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bdc99885a17cc197948a8fe46e58cba28c972e9c84b2caf59f13e9f7d9111b37": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20087,
+    "tokens_out": 131,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "04bd7883ed677c4173b3af0a1793902f217f4b0517bb1a32cfbe9d9c873cd2f4": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20343,
+    "tokens_out": 417,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3c64d56ec1ba8cfa05e4ae0bf9ccab3daec24b2bdd54c44deead42c1989361f8": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.6}",
+    "tokens_in": 20208,
+    "tokens_out": 182,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "29791d7b86a02541fabf1cf00eab1fd60646c638fd169918202aa58a178af1cb": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"wikimedia-enterprise\", \"label\": \"Wikimedia Enterprise\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"goal-of-wikimedia-enterprise-service\", \"label\": \"Goal of Wikimedia Enterprise service\"},\n      \"confidence\": 0.9,\n      \"provenance\": {\"text_offset_start\": 254, \"text_offset_end\": 357, \"raw\": \"The goal of the service is to build services for high-volume commercial reusers of Wikimedia content.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"wikimedia-enterprise\", \"label\": \"Wikimedia Enterprise\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"improve-reader-experience-beyond-wikimedia-websites\", \"label\": \"Improve reader experience beyond Wikimedia websites\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\"text_offset_start\": 700, \"text_offset_end\": 790, \"raw\": \"Wikimedia Enterprise aims to improve the user experience of Wikimedia's readers beyond our own websites\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"wikimedia-enterprise\", \"label\": \"Wikimedia Enterprise\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"increase-reach-and-discoverability-of-content\", \"label\": \"Increase reach and discoverability of content\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\"text_offset_start\": 792, \"text_offset_end\": 845, \"raw\": \"increase the reach and discoverability of the content\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"wikimedia-enterprise\", \"label\": \"Wikimedia Enterprise\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"improve-attribution-and-verifiability-awareness\", \"label\": \"Improve attribution and verifiability awareness\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\"text_offset_start\": 850, \"text_offset_end\": 925, \"raw\": \"improve awareness and ease of attribution and verifiability by the organizations that reuse Wikimedia project data the most\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"wikimedia-enterprise\", \"label\": \"Wikimedia Enterprise\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"democratize-data-for-under-resourced-organizations\", \"label\": \"Democratize data for under-resourced organizations\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1560, \"text_offset_end\": 1690, \"raw\": \"there is a responsibility to democratize our data for organizations that do not possess the resources of these largest users\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"wikimedia-enterprise\", \"label\": \"Wikimedia Enterprise\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"free-machine-readable-content-for-all\", \"label\": \"Free machine-readable content for all\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 2600, \"text_offset_end\": 2735, \"raw\": \"Make more of our movement's content available in consistent machine-readable formats, freely available for all researchers and re-users.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"wikimedia-enterprise\", \"label\": \"Wikimedia Enterprise\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"reduce-high-intensity-scraping\", \"label\": \"Reduce high-intensity scraping\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 2740, \"text_offset_end\": 2850, \"raw\": \"Reduce the need for high-intensity site-scraping by the highest-frequency and highest-volume reusers\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"wikimedia-enterprise\", \"label\": \"Wikimedia Enterprise\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"consistent-reinvestment-by-largest-re-users\", \"label\": \"Consistent reinvestment by largest re-users\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 2860, \"text_offset_end\": 2975, \"raw\": \"Provide a clearer and more consistent way for the largest re-users to reinvest derived benefits back to the movement\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"large-scale-data-services\", \"label\": \"Large-scale data services\"},\n      \"predicate\": {\"property_definition_id\": \"satisfies\", \"label\": \"satisfies\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"reliable-dependable-infrastructure\", \"label\": \"Reliable dependable infrastructure\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1000, \"text_offset_end\": 1110, \"raw\": \"providing data services at a large scale, so that they are faster and more comprehensive, reliable, and secure\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"content-hard-for-machines-to-understand\", \"label\": \"Content hard for machines to understand\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"high-barrier-to-entry-for-wikimedia-data\", \"label\": \"High barrier to entry for Wikimedia data\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1230, \"text_offset_end\": 1345, \"raw\": \"This is because the content is hard for machines to segment and understand, which in turn affects how far Wikimedia project data reaches\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"democratize-data-for-under-resourced-organizations\", \"label\": \"Democratize data for under-resourced organizations\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"level-the-playing-field-without-reinforcing-monopolies\", \"label\": \"Level the playing field without reinforcing monopolies\"},\n      \"confidence\": 0.65,\n      \"provenance\": {\"text_offset_start\": 1560, \"text_offset_end\": 1740, \"raw\": \"democratize our data for organizations that do not possess the resources of these largest users, to ensure we are leveling the playing field\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"focus-on-businesses-reusing-content-at-scale\", \"label\": \"Focus on businesses reusing content at scale\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"regular-current-snapshots\", \"label\": \"Regular current snapshots\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 2080, \"text_offset_end\": 2200, \"raw\": \"Reusers of our content are looking for three critical components:\\n\\n- **Frequency**: Regular current snapshots of Wikimedia projects\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 3378,
+    "tokens_out": 6101,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fdac52a1fbcc8948fb57897c11967d9d44c0cec5a68957ffa467b3beae66c903": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"commercial-reuse-value\", \"label\": \"Commercial reuse as means of distributing knowledge\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"anyone-may-use-commercially\", \"label\": \"Anyone may use Wikimedia without restriction, including commercially\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1790, \"text_offset_end\": 1880, \"raw\": \"And it is why we consider commercial reuse an important means of distributing knowledge to audiences.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"anyone-may-use-commercially\", \"label\": \"Anyone may use Wikimedia without restriction, including commercially\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"rejection-of-non-commercial-licenses\", \"label\": \"Rejection of non-commercial licenses\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1620, \"text_offset_end\": 1790, \"raw\": \"The principles of free cultural works mean that anyone can use Wikimedia without restriction, including commercially. As a movement, we embrace this. It is why we reject \u2018non-commercial\u2019 licenses, as they would limit the kinds of reuse possible.\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 4065,
+    "tokens_out": 3724,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3b80c2aa9d26bbbda387b1910b708157a64dee010b8727b762ea46a3695e6fb5": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"exceptional-free-access-only-after-standard-options-exhausted\", \"label\": \"Exceptional free access only after standard options exhausted\"},\n      \"predicate\": {\"property_definition_id\": \"constrains\", \"label\": \"constrains\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"exceptional-free-access-to-paid-account\", \"label\": \"Exceptional free access to a paid account\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 2050, \"text_offset_end\": 2180, \"raw\": \"Exceptional free access to a paid account can only be granted when all standard options are exhausted\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"use-cases-must-not-create-closed-knowledge-silos\", \"label\": \"Use cases must not create closed knowledge silos\"},\n      \"predicate\": {\"property_definition_id\": \"constrains\", \"label\": \"constrains\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"proposed-use-case\", \"label\": \"proposed use-case\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 2890, \"text_offset_end\": 2990, \"raw\": \"The proposed use-case should not deliberately create or reinforce closed knowledge silos\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"business-model-must-not-conflict-with-values\", \"label\": \"Business model must not conflict with Wikimedia values\"},\n      \"predicate\": {\"property_definition_id\": \"constrains\", \"label\": \"constrains\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"requester-business-model\", \"label\": \"requester's business model\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 4100, \"text_offset_end\": 4200, \"raw\": \"The business-model should at the very least not be in conflict with Wikimedia\u2019s values\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"special-consideration-marginalized-communities\", \"label\": \"Special consideration for marginalized and underrepresented communities\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"requests-must-show-mission-alignment\", \"label\": \"Requests must show mission alignment\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 2820, \"text_offset_end\": 2930, \"raw\": \"Special consideration would be given to organizations serving marginalized communities, underrepresented languages, or Wikimedia sister projects.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"requests-must-show-mission-alignment\", \"label\": \"Requests must show mission alignment\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"movement-strategy-goals\", \"label\": \"Movement Strategy Recommendations goals\"},\n      \"confidence\": 0.45,\n      \"provenance\": {\"text_offset_start\": 2600, \"text_offset_end\": 2700, \"raw\": \"Please explain how the intended use will help the Wikimedia movement reach at least one of these goals.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"wikimedia-deutschland\", \"label\": \"Wikimedia Deutschland\"},\n      \"predicate\": {\"property_definition_id\": \"references\", \"label\": \"references\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"wikidata-substantive-access-review\", \"label\": \"Wikidata substantive access review coordination\"},\n      \"confidence\": 0.4,\n      \"provenance\": {\"text_offset_start\": 800, \"text_offset_end\": 930, \"raw\": \"the request will be reviewed in coordination with staff from *Wikimedia Deutschland*.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"snapshot-api\", \"label\": \"Snapshot API\"},\n      \"predicate\": {\"property_definition_id\": \"delivers\", \"label\": \"delivers\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"compressed-database-dump-files\", \"label\": \"Compressed database dump files\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 6300, \"text_offset_end\": 6400, \"raw\": \"The Enterprise Snapshot API allows users to retrieve entire Wikimedia projects as a database dump file.\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 4272,
+    "tokens_out": 4382,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "970a659835d0ccb6723e87b6ac1907ba27e150cc1952f819413d73b01791e9b6": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Realtime API\", \"label\": \"Realtime API\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Batch downloads\", \"label\": \"Batch downloads\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1000, \"text_offset_end\": 1080, \"raw\": \"Batch: Download compressed files of all articles that were changed, generated hourly\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Realtime API\", \"label\": \"Realtime API\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Streaming firehose\", \"label\": \"Streaming firehose\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 960, \"text_offset_end\": 1040, \"raw\": \"Streaming: Receive streaming (firehose) updates of every change as they occur in real-time\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Realtime API\", \"label\": \"Realtime API\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Filtering events by project or namespace\", \"label\": \"Filtering events by project or namespace\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1082, \"text_offset_end\": 1130, \"raw\": \"Filtering of events by Project or Revision Namespace\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Realtime API\", \"label\": \"Realtime API\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Filtering of changes to limit processing\", \"label\": \"Filtering of changes to limit processing\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 560, \"text_offset_end\": 640, \"raw\": \"allow them to filter the changes they receive to limit their processing\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Realtime API\", \"label\": \"Realtime API\"},\n      \"predicate\": {\"property_definition_id\": \"satisfies\", \"label\": \"satisfies\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Stable connections ensure no data loss\", \"label\": \"Stable connections ensure no data loss\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 645, \"text_offset_end\": 700, \"raw\": \"guarantee stable HTTP connections to ensure no data loss\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Realtime API\", \"label\": \"Realtime API\"},\n      \"predicate\": {\"property_definition_id\": \"satisfies\", \"label\": \"satisfies\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Schema reduces API calls per event\", \"label\": \"Schema reduces API calls per event\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 705, \"text_offset_end\": 800, \"raw\": \"supply a more useful schema to limit the number of API calls they need to make per event\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"On-demand API\", \"label\": \"On-demand API\"},\n      \"predicate\": {\"property_definition_id\": \"satisfies\", \"label\": \"satisfies\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"High-volume reusers need reliable data gathering\", \"label\": \"High-volume reusers need reliable data gathering\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 330, \"text_offset_end\": 410, \"raw\": \"High-volume reusers have requested a reliable means to gather this data\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 3368,
+    "tokens_out": 3456,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  }
+}

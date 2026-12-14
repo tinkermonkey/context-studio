@@ -1,0 +1,219 @@
+{
+  "9742daeaf4348be90918bca8829e6dde59dc74730d22b720b1ef20d1ec29a9e7": {
+    "content": "{\"mentions\": [\n{\"name\": \"Mastodon\", \"kind\": \"thing\", \"quote\": \"Mastodon is a Ruby on Rails application with a React.js front-end.\"},\n{\"name\": \"Ruby on Rails\", \"kind\": \"thing\", \"quote\": \"Mastodon is a Ruby on Rails application with a React.js front-end.\"},\n{\"name\": \"React.js\", \"kind\": \"thing\", \"quote\": \"Mastodon is a Ruby on Rails application with a React.js front-end.\"},\n{\"name\": \"MVC Architecture\", \"kind\": \"thing\", \"quote\": \"It follows standard practices of those frameworks (MVC Architecture, REST APIs, etc)\"},\n{\"name\": \"REST APIs\", \"kind\": \"thing\", \"quote\": \"It follows standard practices of those frameworks (MVC Architecture, REST APIs, etc)\"},\n{\"name\": \"Ruby\", \"kind\": \"thing\", \"quote\": \"You need Ruby, Node.js, PostgreSQL and Redis\"},\n{\"name\": \"Node.js\", \"kind\": \"thing\", \"quote\": \"You need Ruby, Node.js, PostgreSQL and Redis\"},\n{\"name\": \"PostgreSQL\", \"kind\": \"thing\", \"quote\": \"You need Ruby, Node.js, PostgreSQL and Redis\"},\n{\"name\": \"Redis\", \"kind\": \"thing\", \"quote\": \"You need Ruby, Node.js, PostgreSQL and Redis\"},\n{\"name\": \"Setting up a dev environment page\", \"kind\": \"thing\", \"quote\": \"See the Setting up a dev environment page for further instructions on how to configure your environment for development.\"},\n{\"name\": \"Environment\", \"kind\": \"thing\", \"quote\": \"An \u201cenvironment\u201d is a set of configuration values intended for a specific use case.\"},\n{\"name\": \"development environment\", \"kind\": \"thing\", \"quote\": \"`development` -- for changing and maintaining the application locally\"},\n{\"name\": \"test environment\", \"kind\": \"thing\", \"quote\": \"`test` -- for running the automated test suite\"},\n{\"name\": \"staging environment\", \"kind\": \"thing\", \"quote\": \"`staging` -- for previewing features to end-users\"},\n{\"name\": \"production environment\", \"kind\": \"thing\", \"quote\": \"`production` -- for real world deployment and usage\"},\n{\"name\": \"RAILS_ENV\", \"kind\": \"thing\", \"quote\": \"The default value of `RAILS_ENV` is `development`\"},\n{\"name\": \"env file\", \"kind\": \"thing\", \"quote\": \"you do not need an `.env` file unless you need to customize something\"},\n{\"name\": \"Vite\", \"kind\": \"thing\", \"quote\": \"Vite runs continuously and re-compiles JS and CSS assets when you change any of the front-end files\"},\n{\"name\": \"Admin account\", \"kind\": \"thing\", \"quote\": \"An admin account with the e-mail `admin@localhost:3000` and password `mastodonadmin` is created automatically during `db:seed`\"},\n{\"name\": \"db:seed\", \"kind\": \"thing\", \"quote\": \"is created automatically during `db:seed`\"},\n{\"name\": \"Top-level Docker configuration\", \"kind\": \"thing\", \"quote\": \"the top-level Docker configuration distributed with Mastodon is optimized for the production environment\"},\n{\"name\": \"Devcontainer Docker configuration\", \"kind\": \"thing\", \"quote\": \"The Docker configuration nested in `.devcontainer/` on the other hand, are meant specifically for development and not production use.\"},\n{\"name\": \"Installing dependencies locally is the best way\", \"kind\": \"statement\", \"quote\": \"The best way of working with Mastodon in a development environment is installing all the dependencies on your system.\"},\n{\"name\": \"Mastodon follows standard Rails and React practices\", \"kind\": \"statement\", \"quote\": \"It follows standard practices of those frameworks (MVC Architecture, REST APIs, etc)\"},\n{\"name\": \"Default configuration is correct for development\", \"kind\": \"statement\", \"quote\": \"all of Mastodon\u2019s configuration has correct defaults for the development environment\"},\n{\"name\": \"Ruby code reloads on change\", \"kind\": \"statement\", \"quote\": \"Ruby code reloads itself when you change it, which means you don\u2019t need to restart the Rails server process\"},\n{\"name\": \"Errors show stack traces in development\", \"kind\": \"statement\", \"quote\": \"All errors you encounter show stack traces in the browser, rather than being hidden behind a generic error page\"},\n{\"name\": \"Caching is disabled by default in development\", \"kind\": \"statement\", \"quote\": \"Caching is disabled by default\"},\n{\"name\": \"Top-level Docker configuration unsuitable for development\", \"kind\": \"statement\", \"quote\": \"is optimized for the production environment, and so is an extremely bad fit for development.\"}\n]}",
+    "tokens_in": 1552,
+    "tokens_out": 1790,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "095d915f01c332936a361becae249ca553edeeb32011cfe64319837f7d28b214": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
+    "tokens_in": 19942,
+    "tokens_out": 272,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fc87075f6ee4a59e3489321134fd6135c2938d7d303ce78bfe0e536b91dd7fcb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19974,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ca6030281237a6fda5c764cb399dd27f7c2315df1f441cb3e00ee965202b7604": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19972,
+    "tokens_out": 59,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ece3d0bbfe46718caffc46969b97d22240a280be7adb3da6e97a64f8c8ce4f8d": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.85}",
+    "tokens_in": 20029,
+    "tokens_out": 79,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3add5270c6d0214907f81431a8bd00d77b7637d58dd56aa821b4f6648d778487": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.8}",
+    "tokens_in": 20029,
+    "tokens_out": 125,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "37be10a3b858c40a13f4d344b519409c29d93612ac3e7dcc67432b89cec0459a": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.85}",
+    "tokens_in": 20028,
+    "tokens_out": 87,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5d3a567218e07e4bf9c93b138d9c1cd034e92aa33b1851dff39698f12f46ac9b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20099,
+    "tokens_out": 92,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "14b3a40c7cd1a861202fb3a5e713dd37fdc714f0caaea5e5749a353567e0fb73": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.7}",
+    "tokens_in": 20032,
+    "tokens_out": 203,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9423c7aea2d693cde1ea911f6c4cdaf44d85e094a4df9746f969d6901a27729f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20120,
+    "tokens_out": 149,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f7f96a7898ea96282ac694687d6c4968494a1b927853021338b08925b9375c73": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 19945,
+    "tokens_out": 453,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6064d26d93e6784c74516abac81fc833d944f2e1f9cee403d394128f58125b89": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 19940,
+    "tokens_out": 484,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "312fd086c71de1d528be17d5e293e0dfde3f89b869d3646ff609d5a551ddf639": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20177,
+    "tokens_out": 190,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e78de172ef0234693459fd96bbdb64ce5c5a9a91b62b8ca06a940d2b7252777e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20150,
+    "tokens_out": 195,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a66bac35eb8de2613538a74c6d57a94edde45eeb31a9850e984e4638f0360907": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20237,
+    "tokens_out": 174,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "31f2e35e183dbbda489bde593d3cd152d135c385bc8cecb9ff2ce53f43dad52f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20160,
+    "tokens_out": 244,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b81b25eef6987a56bb623ad593862401276fe95e90fefc129a7719089d9203d9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20191,
+    "tokens_out": 224,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "99bdcac434e69a388bfa06c23ba6021cbb0ef4ad4d4f2f6e4c527ee6f61ace80": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20195,
+    "tokens_out": 235,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7b2a2d1626d19c5edec73ced930dc352be4e9c6a5bb0e902c843d1e9a821cebf": {
+    "content": "{\"class\": \"security.actor\", \"confidence\": 0.6}",
+    "tokens_in": 20044,
+    "tokens_out": 132,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "dd6e22628b7540b027a912ae8431aa7bd560170c601dcf148e8b3020d3c72e29": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19990,
+    "tokens_out": 131,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "66a455fa1f7ac42fa04f272a1edc2ee65159166019f5315d26173b72d1eeaeed": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.5}",
+    "tokens_in": 19992,
+    "tokens_out": 137,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e2d712321690b53bbffc9a9854fae79d92c9950f18f7dacb23b299b240339240": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
+    "tokens_in": 19954,
+    "tokens_out": 185,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "63f35a92f6115cc6d554d8473ab6d87b4353749ac834a833f6d8e1ad1b9e9aab": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19983,
+    "tokens_out": 112,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "36fef271166cc1598e106db6f496c3ce033bed67210c43574b85af358e794e1b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20074,
+    "tokens_out": 397,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0e20cbe21a4be97360e0e78317c06b5266feb6307df7fcc71839b69cc164fde1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20029,
+    "tokens_out": 288,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3d606dcfb15a7c0e3748890ce4b8d1d7d9036c65ddbbce009165163643ac0c5b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20156,
+    "tokens_out": 129,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "08336b7552a938777165065717d3855e54a9c082bacf7f07fe7a97b28238aecf": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20240,
+    "tokens_out": 176,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e87834db19d145f9820b32207ce830fe381d48a9af7cbd8527e778b5e4ab05ca": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20123,
+    "tokens_out": 176,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0f9c6bfadbc160eb9195d213e649560c14a213e37e104726da0cecad5fa0cdc5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20024,
+    "tokens_out": 136,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8d61b3eda7a212559e82c4683a5c5bd80c7d6cb5a8d9264b668fe555cc3ceaf5": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
+    "tokens_in": 19974,
+    "tokens_out": 240,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cccdca1063c014b761cc969250f8c94d7f88810b2bdfe1a9e8e173abf9ec09e9": {
+    "content": "```json\n{\"triples\": []}\n```\n\nI found no relationships that fit both the text and the allowed predicates for each subject's class:\n\n- **Mastodon \u2192 Ruby, Node.js, PostgreSQL, Redis:** The text says Mastodon is a Ruby on Rails application and that \"You need Ruby, Node.js, PostgreSQL and Redis.\" A dependency is implied, but the only ApplicationComponent predicates that could fit (e.g., `uses`) target ApplicationComponents, not SystemSoftware.\n- **Top-level Docker configuration \u2192 Mastodon:** The text says it is \"distributed with Mastodon,\" but no allowed Artifact predicate (`aggregates`, `composes`, `depends-on`, `realizes`) matches that link to an ApplicationComponent.\n- **Devcontainer Docker configuration:** It is described as meant for development, but no listed individual is the target of that statement.\n- **Admin account:** The text describes the account's creation, not any role assignment.",
+    "tokens_in": 2180,
+    "tokens_out": 1188,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  }
+}

@@ -4,8 +4,8 @@ kind: experiment
 implementations: [single_call, find_then_type]
 models: [claude-opus-5-5, claude-haiku-5-5]
 takes: 3
-cost_usd: null
-verdict: running
+cost_usd: 23.10
+verdict: adopted
 reproducible: yes
 ---
 
@@ -62,19 +62,127 @@ Written on 2026-12-14, before the first paid take.
   holdout `microservices`, `activitypub`.
 - Takes per arm: three new (2-4), and the committed take 1.
 - Budget: approved by the owner on 2026-12-14 (three takes of each implementation on the ten
-  documents); the script's cap is $150. Actual cost: to come.
+  documents); the script's cap is $150. Actual cost **$23.10** by the ledger of every paid call:
+  6,596 calls, 6.42M input tokens, 0.17M written to the prompt cache, 121.7M read from it, and
+  3.04M output tokens. `single_call` $20.23 (about $6.70 a take of ten documents, $0.67 a
+  document), `find_then_type` $2.87 (about $0.96 a take, $0.10 a document). $1.61 of it is calls
+  lost when the Anthropic workspace's usage limit stopped the first run partway through
+  `edit_check` (a take that fails saves nothing, so that document was recorded again once the
+  limit was raised).
 
 ## Results
 
-To come.
+Scored on the gold as committed on 2026-12-14. Take 1 is the committed recording; takes 2-4 are
+new.
+
+### Split means by take
+
+| implementation | take | dev typed F1 | dev found F1 | dev relationship recall | holdout typed F1 | holdout found F1 | holdout relationship recall |
+|---|---|---|---|---|---|---|---|
+| `single_call` | 1 (committed) | 0.574 | 0.603 | 0.286 | 0.581 | 0.652 | 0.107 |
+| `single_call` | 2 | 0.606 | 0.635 | 0.288 | 0.599 | 0.669 | 0.096 |
+| `single_call` | 3 | 0.585 | 0.640 | 0.306 | 0.634 | 0.690 | 0.057 |
+| `single_call` | 4 | 0.594 | 0.623 | 0.292 | 0.592 | 0.662 | 0.085 |
+| `single_call` | **mean, takes 2-4** | **0.595** | 0.633 | 0.295 | **0.608** | 0.674 | 0.079 |
+| `find_then_type` | 1 (committed) | 0.367 | 0.418 | 0.064 | 0.219 | 0.243 | 0.000 |
+| `find_then_type` | 2 | 0.346 | 0.387 | 0.048 | 0.252 | 0.283 | 0.000 |
+| `find_then_type` | 3 | 0.344 | 0.396 | 0.059 | 0.259 | 0.267 | 0.015 |
+| `find_then_type` | 4 | 0.346 | 0.402 | 0.110 | 0.234 | 0.265 | 0.015 |
+| `find_then_type` | **mean, takes 2-4** | **0.346** | 0.395 | 0.072 | **0.248** | 0.272 | 0.010 |
+
+### Spread: range (largest minus smallest) and standard deviation
+
+| implementation | measure | range, takes 2-4 | range, takes 1-4 | sd, takes 1-4 |
+|---|---|---|---|---|
+| `single_call` | dev typed F1 | 0.021 | 0.032 | 0.014 |
+| `single_call` | dev found F1 | 0.017 | 0.037 | 0.016 |
+| `single_call` | holdout typed F1 | 0.042 | 0.053 | 0.023 |
+| `single_call` | dev relationship recall | 0.018 | 0.021 | 0.009 |
+| `single_call` | holdout relationship recall | 0.040 | 0.051 | 0.022 |
+| `find_then_type` | dev typed F1 | 0.002 | 0.022 | 0.011 |
+| `find_then_type` | dev found F1 | 0.015 | 0.031 | 0.013 |
+| `find_then_type` | holdout typed F1 | 0.025 | 0.040 | 0.018 |
+| `find_then_type` | dev relationship recall | 0.061 | 0.061 | 0.027 |
+| `find_then_type` | holdout relationship recall | 0.015 | 0.015 | 0.009 |
+
+### Paired differences, `single_call` minus `find_then_type`
+
+| take | dev typed F1 | dev found F1 | holdout typed F1 |
+|---|---|---|---|
+| 1 | +0.207 | +0.185 | +0.362 |
+| 2 | +0.260 | +0.248 | +0.347 |
+| 3 | +0.240 | +0.244 | +0.376 |
+| 4 | +0.248 | +0.221 | +0.358 |
+| **mean, takes 2-4** | **+0.249** | +0.238 | **+0.360** |
+
+### Dev typed F1 per document: mean of takes 1-4 (range)
+
+| document | `single_call` | `find_then_type` |
+|---|---|---|
+| `aosa_llvm` | 0.597 (0.124) | 0.224 (0.089) |
+| `edit_check` | 0.392 (0.046) | 0.347 (0.032) |
+| `gitlab_architecture` | 0.726 (0.027) | 0.530 (0.088) |
+| `mastodon_overview` | 0.806 (0.133) | 0.618 (0.115) |
+| `mastodon_scaling` | 0.746 (0.086) | 0.460 (0.073) |
+| `software_architecture` | 0.595 (0.036) | 0.157 (0.132) |
+| `software_design_pattern` | 0.212 (0.125) | 0.000 (0.000) |
+| `wikimedia_enterprise` | 0.643 (0.038) | 0.472 (0.066) |
+
+- **`single_call` stays well ahead.** Over takes 2-4 it leads `find_then_type` by 0.249 typed F1 on
+  dev and 0.360 on the holdout, every take by at least 0.240 and 0.347: three to four times the
+  noise threshold.
+- **A whole take of `single_call` moves its split means little.** Dev typed F1 ranges over 0.032
+  across the four takes and the holdout's over 0.053; dev relationship recall over 0.021. Its new
+  takes score a little above the committed one (dev 0.595 against 0.574), within that range.
+- **One document moves much more than a split mean.** A single document's typed F1 ranges up to
+  0.13 across takes (`mastodon_overview`, `software_design_pattern`, `aosa_llvm` for `single_call`;
+  `software_architecture` and `mastodon_overview` for `find_then_type`). A per-document difference
+  from one take says little.
+- **`find_then_type` proposes nothing on `software_design_pattern` in every take**, as
+  [#2151 found](2026-12-05-ten-document-benchmark.md#why-find_then_type-proposes-nothing-on-software_design_pattern)
+  for the committed one: its typing answers "none" to every mention. Its holdout relationship
+  recall is 0.000 to 0.015.
 
 ## Limits
 
-To come.
+- Four takes is a small sample of what a take can do: the ranges above are a floor on the spread,
+  not its bound. The margins below are set at the range rounded up, not scaled up as the two-pass
+  margins were.
+- The gold was drafted by models and checked by a person; a few accepted spurious items are near
+  duplicates of each other (#2155), which lowers recall a little for every take.
+- The holdout is two documents, so its mean moves with either one; its range is the widest.
+- Only the recorded configurations were measured. Another model or another configuration of either
+  implementation has its own spread.
+- The takes were recorded at the same time from one machine; nothing here measures drift of the
+  models over weeks.
 
 ## Verdict
 
-To come.
+By the rule set in advance:
+
+- **`single_call` is confirmed** as the default: it leads by 0.249 (dev) and 0.360 (holdout) typed
+  F1, at least 0.08 on both, and every take is ahead on both.
+- **The noise threshold of 0.08 holds on ten documents.** The largest move of a split mean between
+  any two takes of either implementation is 0.053 (`single_call`'s holdout typed F1); on dev it is
+  0.032. The threshold stays as stated on [the current state](../README.md#how-quality-is-measured).
+- **Gardening.** `open_v1` was already deleted (#2038). The other two implementations lose by far
+  more than the threshold and stay on stated grounds, so three remain selectable:
+  - `find_then_type` stays selectable: it costs about a seventh of `single_call` a document, the
+    refinement loop has a backlog for it, and its margins are now measured. It is far behind on
+    documents about a general subject rather than one system.
+  - The two-pass `default` stays, by the owner's decision of 2026-12-14: the refinement loop's
+    triple-corpus guard and its variant tournament (Loops A and B) run on it, and it has no
+    benchmark recordings, so it cannot be scored here. #2182 removes it together with Loops A and
+    B.
+- **Gate margins (#2152).** `find_then_type`: ε 0.04, holdout slack 0.04, coverage slack 0.05
+  (dev found F1 ranged over 0.031), no longer provisional. `single_call` would get ε 0.04 and
+  holdout slack 0.06, recorded in [the loop's design](../../karpathy_loop_design.md#6-accept-gate-and-guardrails)
+  but not in the workflow, which has no backlog for it. The two-pass `default` keeps its
+  provisional margins: measuring them needs paid two-pass recordings, which were not approved.
+
+Changed: `GATE_MARGINS` in `.claude/workflows/karpathy-loop.js` and §6 of
+`documentation/karpathy_loop_design.md`; [the current state](../README.md) (its numbers now come
+from these three takes); `local-server/scripts/benchmark_takes.py` and its recordings.
 
 ## Reproduce
 
@@ -92,5 +200,5 @@ single_call --take 2 --spend`.
 
 ## Links
 
-- Issues: #1969, #2152
+- Issues: #1969, #2152, #2182 (removing the two-pass path), #2151, #2155
 - Pull requests: this page's

@@ -230,7 +230,7 @@ test("every set of margins says what it was measured from; a provisional one nam
     if (margins.provisional) assert.ok(margins.missing, `${name} margins are provisional but name no missing measurement`);
   }
 });
-test("the default margins are provisional and name what is missing; find_then_type's are provisional and no narrower", () => {
+test("the default margins are provisional and name what is missing; find_then_type's are measured and no narrower", () => {
   // Measured with the removed Gemini configuration: the figures stand, but no
   // recordings of the two-pass implementation's own configuration back them.
   assert.equal(DEFAULT_MARGINS.provisional, true);
@@ -239,13 +239,13 @@ test("the default margins are provisional and name what is missing; find_then_ty
   assert.ok(DEFAULT_MARGINS.missing.includes("extraction-default"));
   assert.ok(DEFAULT_MARGINS.missing.includes("recordings"));
   assert.deepEqual([EPSILON, HOLDOUT_SLACK, COVERAGE_SLACK, GUARD_SLACK], [0.02, 0.04, 0.05, 0.02]);
-  const provisional = GATE_MARGINS.find_then_type;
-  assert.equal(provisional.provisional, true);
-  assert.ok(provisional.missing.includes("re-recording"));
-  // Above the typing-only spreads they were set from (0.011 on dev, 0.039 on holdout).
-  assert.ok(provisional.epsilon > 0.011 && provisional.epsilon >= EPSILON);
-  assert.ok(provisional.holdoutSlack > 0.039 && provisional.holdoutSlack >= HOLDOUT_SLACK);
-  assert.equal(provisional.guardSlack, null);
+  const measured = GATE_MARGINS.find_then_type;
+  assert.equal(measured.provisional, false);
+  assert.ok(measured.basis.includes("four recordings"));
+  // Above the four-take spreads they were set from (#2152): dev found F1 0.031, holdout typed F1 0.040.
+  assert.ok(measured.epsilon > 0.031 && measured.epsilon >= EPSILON);
+  assert.ok(measured.holdoutSlack >= 0.04 && measured.holdoutSlack >= HOLDOUT_SLACK);
+  assert.equal(measured.guardSlack, null);
 });
 test("acceptGate reads no guard number when the guard does not apply to the implementation", () => {
   const margins = GATE_MARGINS.find_then_type;
@@ -298,16 +298,17 @@ test("acceptGate decides whether the guard applies from the margins, not from ei
   assert.ok(measured.reasons[0].includes("not measured the same way"));
 });
 test("acceptGate compares in whole ten-thousandths: a gain of exactly epsilon is never an improvement", () => {
-  // In floating point 0.4948 - 0.4648 > 0.03 and 0.495 - 0.465 is not.
+  // In floating point a difference of two scores is rarely exactly epsilon (0.04 here).
   const margins = GATE_MARGINS.find_then_type;
-  for (const [from, to] of [[0.4648, 0.4948], [0.465, 0.495], [0.1138, 0.1438], [0.3, 0.33]]) {
+  assert.equal(margins.epsilon, 0.04);
+  for (const [from, to] of [[0.4648, 0.5048], [0.465, 0.505], [0.1138, 0.1538], [0.3, 0.34]]) {
     const incumbent = { ...incumbentAt({ f1: 0.5, typed_f1: from }), guard: NOT_APPLICABLE };
     const exact = { ...candidateAt({ f1: 0.5, typed_f1: to }), guard: NOT_APPLICABLE };
     assert.equal(gate(exact, incumbent, margins).passes, false, `${from} to ${to} is exactly epsilon`);
     const over = { ...candidateAt({ f1: 0.5, typed_f1: to + 0.0001 }), guard: NOT_APPLICABLE };
     assert.equal(gate(over, incumbent, margins).passes, true, `${from} to ${to + 0.0001} is more than epsilon`);
   }
-  assert.equal(tt(0.4948) - tt(0.4648), tt(0.03));
+  assert.equal(tt(0.5048) - tt(0.4648), tt(0.04));
 });
 
 // -- margins and history belong to an implementation AND a configuration ----
@@ -728,7 +729,7 @@ test("a ledger entry records what was refined, the margins it was judged by, a g
   assert.equal(entry.variant, "find_then_type+type_from_all_occurrences");
   assert.equal(entry.guard.applies, false);
   assert.ok(entry.guard.reason);
-  assert.equal(entry.margins.provisional, true);
+  assert.equal(entry.margins.provisional, false);
   assert.equal(entry.margins.epsilon, GATE_MARGINS.find_then_type.epsilon);
   assert.equal(entry.margins.guard_slack, null);
   assert.equal(entry.other_targets[0].implementation, "single_call");
@@ -804,8 +805,8 @@ test("the record step appends the ledger and writes the page in one commit on th
   const request = recordRequest({ target: FTT_TARGET, margins: GATE_MARGINS.find_then_type, iteration: 2, entries: [entry], acceptedHypothesis: null, experimentPage: null, budgetUsd: 20, stop: null });
   assert.equal(request.page, null, "a campaign's first page is named by the record step, after today's date");
   assert.equal(request.page_suffix, "loop-find_then_type");
-  assert.equal(request.margins.provisional, true);
-  assert.ok(request.margins.basis && request.margins.missing);
+  assert.equal(request.margins.provisional, false);
+  assert.ok(request.margins.basis);
   const prompt = recordPrompt(request, "experiment/x", [{ candidate: FTT_CANDIDATE, decision: "rejected", reason: "no gain" }]);
   // Cross-realm objects never share a prototype: compare their JSON.
   assert.equal(JSON.stringify(recordRequestOf(prompt)), JSON.stringify(request));
@@ -973,15 +974,15 @@ test("a frozen path in the candidate's own changed files is a rejection, whateve
   assert.equal(frozenPathsIn(undefined).length, 0);
 });
 test("a change that damages another recorded target is rejected, by that target's own margin", () => {
-  // Refining two-pass: find_then_type's epsilon is 0.03, a drop of exactly that is tolerated, more is not.
+  // Refining two-pass: find_then_type's epsilon is 0.04, a drop of exactly that is tolerated, more is not.
   assert.equal(twoPassStanding().status, "verified");
-  const within = twoPassStanding({ otherTargets: [{ ...FTT_OTHER, devTypedF1: 0.4348 }, { ...SINGLE_CALL_OTHER }] });
+  const within = twoPassStanding({ otherTargets: [{ ...FTT_OTHER, devTypedF1: 0.4248 }, { ...SINGLE_CALL_OTHER }] });
   assert.equal(within.status, "verified");
-  const beyond = twoPassStanding({ otherTargets: [{ ...FTT_OTHER, devTypedF1: 0.4347 }, { ...SINGLE_CALL_OTHER }] });
+  const beyond = twoPassStanding({ otherTargets: [{ ...FTT_OTHER, devTypedF1: 0.4247 }, { ...SINGLE_CALL_OTHER }] });
   assert.equal(beyond.status, "rejected");
   assert.ok(beyond.reason.includes("damages another recorded target"));
   assert.ok(beyond.reason.includes("find_then_type with extraction-find-then-type"));
-  assert.equal(beyond.others.targets[0].dev_typed_f1.after, 0.4347);
+  assert.equal(beyond.others.targets[0].dev_typed_f1.after, 0.4247);
   // single_call has no margins of its own: refining find_then_type, any drop of it is damage.
   const singleCall = standing({}, { otherTargets: [{ ...SINGLE_CALL_OTHER, devTypedF1: 0.5761 }] });
   assert.equal(singleCall.status, "rejected");
@@ -1175,7 +1176,7 @@ await asyncTest("run: an iteration on find_then_type accepts a verified gain and
   assert.equal(result.status, "accepted");
   assert.equal(result.implementation, "find_then_type");
   assert.equal(result.configuration, "extraction-find-then-type");
-  assert.equal(result.provisionalMargins, true);
+  assert.equal(result.provisionalMargins, false);
   assert.equal(result.iteration, 4);
   assert.ok(result.stop.reason.includes("promote"));
   const select = calls.find((c) => c.step === "select");
@@ -1307,7 +1308,7 @@ await asyncTest("run: every path returns the target, so a driver threading args 
   const resolved = await runWorkflow({}, { experiment: () => null });
   assert.equal(resolved.result.implementation, "find_then_type");
   assert.equal(resolved.result.configuration, "extraction-find-then-type");
-  assert.equal(resolved.result.provisionalMargins, true);
+  assert.equal(resolved.result.provisionalMargins, false);
 });
 await asyncTest("run: the advice for an unmeasured find_then_type incumbent does not offer the triple-corpus recorder", async () => {
   const { result } = await runWorkflow(ASKED, { evaluate: { ...FTT_INCUMBENT, measurementStatus: "stale", dev: undefined } });
@@ -1435,7 +1436,7 @@ test("a campaign's page is created once, its table regenerated, its index row ke
   const template = fs.readFileSync(path.join(DOCS, "experiments", "_template.md"), "utf8");
   const headings = (text) => text.split("\n").filter((l) => l.startsWith("## "));
   assert.deepEqual(headings(page), headings(template), "the page has the template's sections");
-  assert.ok(page.includes("**provisional**"), "the decision rule says the margins are provisional");
+  assert.ok(page.includes("These margins are measured"), "the decision rule says the margins are measured");
   assert.ok(page.includes(`ε = ${margins.epsilon}`));
   assert.equal(indexRows().length, 1);
   assert.equal(fs.readFileSync(path.join(docsRoot, "README.md"), "utf8"), currentStateBefore);
