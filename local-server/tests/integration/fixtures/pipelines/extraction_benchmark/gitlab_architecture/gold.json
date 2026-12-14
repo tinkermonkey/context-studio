@@ -3176,7 +3176,10 @@
     "by": "user",
     "at": "2026-12-13T16:17:28.470003Z",
     "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
-   }
+   },
+   "aliases": [
+    "Git HTTP/SSH Requests interface"
+   ]
   },
   {
    "key": "gitlab-log-directory",
@@ -3195,7 +3198,10 @@
     "by": "user",
     "at": "2026-12-13T16:18:08.325965Z",
     "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
-   }
+   },
+   "aliases": [
+    "/home/git/gitlab/log/"
+   ]
   },
   {
    "key": "add-gitlab-yml-settings-to-omnibus-charts-and-gdk",
@@ -3214,7 +3220,10 @@
     "by": "user",
     "at": "2026-12-13T16:18:23.688396Z",
     "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
-   }
+   },
+   "aliases": [
+    "Propagate gitlab.yml settings to all deployment methods"
+   ]
   },
   {
    "key": "faster-request-response-cycle",
@@ -3232,25 +3241,6 @@
    "checked": {
     "by": "user",
     "at": "2026-12-13T16:26:52.544865Z",
-    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
-   }
-  },
-  {
-   "key": "git-http-ssh-requests-interface",
-   "title": "Git HTTP/SSH Requests interface",
-   "class": "application.applicationinterface",
-   "tier": "supporting",
-   "description": "",
-   "evidence": [
-    {
-     "quote": "Git HTTP/SSH Requests (Pushing/Pulling Git Data)",
-     "start": 34320,
-     "end": 34368
-    }
-   ],
-   "checked": {
-    "by": "user",
-    "at": "2026-12-13T16:27:44.234102Z",
     "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
    }
   },
@@ -3312,7 +3302,10 @@
     "by": "user",
     "at": "2026-12-13T16:31:15.252552Z",
     "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
-   }
+   },
+   "aliases": [
+    "secure auth log"
+   ]
   },
   {
    "key": "bare-repositories-directory",
@@ -3445,7 +3438,10 @@
     "by": "user",
     "at": "2026-12-13T16:19:53.268608Z",
     "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
-   }
+   },
+   "aliases": [
+    "Require S3-compatible object storage"
+   ]
   },
   {
    "key": "gitlab-check-rake-task",
@@ -3462,8 +3458,8 @@
    ],
    "checked": {
     "by": "user",
-    "at": "2026-12-13T16:34:07.715391Z",
-    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+    "at": "2026-12-14T20:39:31.093712Z",
+    "proposal": "8426513c-2122-47ec-a7d0-acba28cb6279"
    }
   },
   {
@@ -3481,8 +3477,8 @@
    ],
    "checked": {
     "by": "user",
-    "at": "2026-12-13T16:34:19.161124Z",
-    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
+    "at": "2026-12-14T20:38:54.586777Z",
+    "proposal": "8426513c-2122-47ec-a7d0-acba28cb6279"
    }
   },
   {
@@ -3501,25 +3497,6 @@
    "checked": {
     "by": "user",
     "at": "2026-12-13T16:36:28.205547Z",
-    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
-   }
-  },
-  {
-   "key": "propagate-gitlab-yml-settings-to-all-deployment-methods",
-   "title": "Propagate gitlab.yml settings to all deployment methods",
-   "class": "motivation.principle",
-   "tier": "supporting",
-   "description": "",
-   "evidence": [
-    {
-     "quote": "When adding a setting to `gitlab.yml`:",
-     "start": 44753,
-     "end": 44791
-    }
-   ],
-   "checked": {
-    "by": "user",
-    "at": "2026-12-13T16:29:56.566779Z",
     "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
    }
   },
@@ -3558,44 +3535,6 @@
    "checked": {
     "by": "user",
     "at": "2026-12-13T16:35:58.028189Z",
-    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
-   }
-  },
-  {
-   "key": "require-s3-compatible-object-storage",
-   "title": "Require S3-compatible object storage",
-   "class": "motivation.requirement",
-   "tier": "supporting",
-   "description": "",
-   "evidence": [
-    {
-     "quote": "GitLab requires an S3-compatible object storage for storing data such as CI artifacts, LFS objects, uploads, and container registry images.",
-     "start": 28579,
-     "end": 28718
-    }
-   ],
-   "checked": {
-    "by": "user",
-    "at": "2026-12-13T16:30:07.211904Z",
-    "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
-   }
-  },
-  {
-   "key": "secure-auth-log",
-   "title": "secure auth log",
-   "class": "technology.artifact",
-   "tier": "supporting",
-   "description": "",
-   "evidence": [
-    {
-     "quote": "`/var/log/secure` auth log (on RHEL).",
-     "start": 43115,
-     "end": 43152
-    }
-   ],
-   "checked": {
-    "by": "user",
-    "at": "2026-12-13T16:35:55.583779Z",
     "proposal": "b6bde154-567f-42e5-960c-4a2469e04f16"
    }
   },
@@ -5248,10 +5187,6 @@
   {
    "label": "application.log / production.log / sidekiq.log / gitlab-shell.log",
    "reason": "Log files: operational output, below the level a maintainer names as architecture."
-  },
-  {
-   "label": "/home/git/gitlab/log/",
-   "reason": "A directory path, not an element."
   },
   {
    "label": "/users/sign_in",
