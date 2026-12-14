@@ -89,9 +89,9 @@ declined them all, the 14 that name a gold individual among them: "Patterns spee
 documentation format" (`motivation.assessment`), "Software design pattern" (`motivation.meaning`).
 The typing rule asks for "none" when a mention is "a passing example, a generic term, or a repeat
 of a heading", and in an encyclopedia article about a kind of software practice, rather than about
-one system, the model reads nearly every mention as a generic term. Most of the mentions are in
-fact the pattern names the gold excludes as a schema gap (84 of the 136), but the model declined
-the rest too.
+one system, the model reads nearly every mention as a generic term. Most of the mentions are items
+the gold excludes (84 of the 136: the catalogued pattern names, a schema gap, and the people, books
+and conferences of its history), but the model declined the rest too.
 
 The same reading costs `find_then_type` most of its recall on the other general documents. Gold
 individuals the find stage surfaced (scored with every mention typed as one class, relationships
@@ -118,6 +118,9 @@ typing-catalog experiments found on three documents that rewording the rule reco
 mistypes many of them ([2026-11-14](2026-11-14-typing-catalog-experiments.md)). Changing the rule
 or the typing model needs new recordings, so it is not tried here. The find stage surfaces more of
 this document's gold (0.70) than `single_call` matches (0.30), so the loss sits in one stage.
+These are one take of typing: re-typing with nothing changed flipped about one answer in six
+between a class and "none" on the first three documents, so the per-document shares above are
+rough, though 138 declines out of 138 is unlikely to be noise.
 
 ## Limits
 
