@@ -66,7 +66,7 @@ The DMGs were made from each .app with `hdiutil` at `zlib-level=9`, the format a
 | First launch, no data folder: window shows the UI | 5.0 s | 10 s ([#1721](https://github.com/tinkermonkey/context-studio/issues/1721)) |
 | Warm launches | 3.6 s and 4.2 s | 10 s |
 
-The start-up times are `ui-loaded` in `startup-timings.log`. The output is `src-tauri/target/release/bundle/macos/Context Studio.app` and `.../dmg/Context Studio_0.1.0_aarch64.dmg`.
+The start-up times are `ui-loaded` in `startup-timings.log`. The output is `src-tauri/target/release/bundle/macos/Context Studio.app` and `.../dmg/Context Studio_0.2.0_aarch64.dmg`.
 
 A Developer ID later means setting `APPLE_SIGNING_IDENTITY` (and the notarization variables) and signing the payload with that identity in the script's signing step; nothing else changes.
 
@@ -75,7 +75,7 @@ The release profile builds the proc-macro libraries without `strip` (`Cargo.toml
 ## Run it from the checkout
 
 ```bash
-./dev.sh --setup               # once: the venv for local-server/
+# once: the venv for local-server/ (the README's "Install and start"; from a worktree: ./dev.sh --worktree --setup)
 (cd ux && npm ci && npm run build)   # the UI the server serves
 cd app && npm ci               # the Tauri CLI
 cd src-tauri && cargo run      # or: npm run tauri dev

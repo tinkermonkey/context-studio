@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { RotateCw, Network } from "lucide-react";
 import { useBuildGraph, useGraphView } from "@/api/hooks/graph";
 import { GraphCanvasComponent } from "@/components/graph/GraphCanvas";
@@ -186,6 +186,9 @@ export function GraphPage({ initialFocusId, initialLayerIds, datasetId }: GraphP
         subtitle={COPY.PAGE_DESCRIPTION}
         actions={
           <>
+            <Link to="/app/graph/schema" className="btn btn--ghost" data-testid="graph-schema-link">
+              {COPY.SCHEMA_GRAPH_LINK}
+            </Link>
             <DatasetSelect data-testid="graph-dataset-select" />
             <Button
               variant="secondary"

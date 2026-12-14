@@ -7,13 +7,14 @@ import {
 import { Resource } from "@opentelemetry/resources";
 import { SemanticResourceAttributes } from "@opentelemetry/semantic-conventions";
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
+import { APP_VERSION } from "@/appVersion";
 
 let tracerProvider: BasicTracerProvider | null = null;
 
 function createResource(): Resource {
   return new Resource({
     [SemanticResourceAttributes.SERVICE_NAME]: "context-studio-frontend",
-    [SemanticResourceAttributes.SERVICE_VERSION]: import.meta.env.VITE_APP_VERSION || "0.0.0",
+    [SemanticResourceAttributes.SERVICE_VERSION]: APP_VERSION,
     [SemanticResourceAttributes.DEPLOYMENT_ENVIRONMENT]:
       import.meta.env.VITE_DEPLOYMENT_ENV || "development",
   });

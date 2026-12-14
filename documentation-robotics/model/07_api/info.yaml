@@ -8,7 +8,7 @@ api.info.context-studio-api:
   description: OpenAPI Info object for the Context Studio local-server REST API — knowledge graph management, RAG pipeline, and system administration endpoints
   attributes:
     title: Context Studio API
-    version: 0.1.0
+    version: 0.2.0
     description: Local-first knowledge graph API for RAG and ontology management
   source_reference:
     provenance: extracted

@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Chip, Panel, StatGrid, StatTile, FormCallout } from "@tinkermonkey/heimdall-ui";
 import { useMapping, useMappingCheck, useMappingRulesAtRisk } from "@/api/hooks/mappings";
 import { EntityLink } from "@/components/entity/EntityLink";
+import { EntityHistory } from "@/components/entity/EntityHistory";
 import { EntityNavigator } from "@/components/entity/EntityNavigator";
 import {
   EntityBody,
@@ -263,6 +264,7 @@ export function MappingPage({ id, highlight }: { id: string; highlight?: string 
             onPropose={setDraft}
           />
         )}
+        <EntityHistory entityId={mapping.id} />
         <ProposeMappingChangeDrawer
           mapping={mapping}
           draft={draft}

@@ -33,6 +33,11 @@ class GraphService extends BaseService {
     );
   }
 
+  /** The schema alone (classes, schema and subclass-of edges): no dataset applies. */
+  async getSchemaView(): Promise<GraphViewResponse> {
+    return this.get<GraphViewResponse>("/api/graph/schema-view");
+  }
+
   async getMetrics(algorithm?: string, datasetId?: string): Promise<GraphMetricsResponse> {
     const params = { ...(algorithm ? { algorithm } : {}), ...datasetParams(datasetId) };
     return this.get<GraphMetricsResponse>(

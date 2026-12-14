@@ -93,9 +93,11 @@ describe("app navigation — pipelines", () => {
     expect(getActiveItemId("/app/pipelines/review")).not.toBe("pipelines-review");
   });
 
-  it("labels the graph view breadcrumb", () => {
-    expect(getActiveItemId("/app/graph")).toBe("graph");
-    expect(getBreadcrumbLabels("/app/graph")).toEqual(["Graph view"]);
+  it("labels the data and schema graph breadcrumbs", () => {
+    expect(getActiveItemId("/app/graph")).toBe("graph-data");
+    expect(getActiveItemId("/app/graph/schema")).toBe("graph-schema");
+    expect(getBreadcrumbLabels("/app/graph")).toEqual(["Graph", "Data graph"]);
+    expect(getBreadcrumbLabels("/app/graph/schema")).toEqual(["Graph", "Schema graph"]);
   });
 
   it("decodes encoded type segments and tolerates malformed ones", () => {

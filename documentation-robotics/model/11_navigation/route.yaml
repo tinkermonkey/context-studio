@@ -733,3 +733,22 @@ navigation.route.review-value-route:
     created_at: 2026-12-04T21:40:57.736Z
     updated_at: 2026-12-04T21:40:57.736Z
     version: 1
+navigation.route.schema-graph-route:
+  id: a1018fdd-e9ad-4e97-8e9e-4da5cdd5aa6a
+  path: navigation.route.schema-graph-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Schema Graph Route
+  attributes:
+    type: public
+    title: /app/graph/schema
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/graph/schema.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-12-13T19:17:35.802Z
+    updated_at: 2026-12-13T19:17:35.802Z
+    version: 1

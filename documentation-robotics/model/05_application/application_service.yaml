@@ -24,7 +24,7 @@ application.applicationservice.graph-analysis-service:
   type: applicationservice
   layer_id: application
   name: Graph Analysis Service
-  description: Read-only domain service for knowledge graph analytics — builds in-memory NetworkX and RDFLib graphs with lazy stale-flag invalidation; supports shortest path, centrality, community detection, subgraph extraction, and SPARQL queries
+  description: "Read-only domain service for knowledge graph analytics — builds in-memory NetworkX and RDFLib graphs with lazy stale-flag invalidation; supports shortest and all paths, centrality, communities, SPARQL, and the labelled graph views for visualization: the data graph (get_graph_view) and the schema alone (get_schema_view)."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -640,7 +640,7 @@ application.applicationservice.demo-dataset-loader:
   type: applicationservice
   layer_id: application
   name: DemoDatasetLoader
-  description: "Hexagonal port: discovers and loads pre-curated demo datasets."
+  description: "Hexagonal port: discovers and loads pre-curated demo datasets. A dataset's descriptor carries its audience (users or developers)."
   attributes:
     serviceType: synchronous
   source_reference:

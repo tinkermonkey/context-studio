@@ -95,12 +95,15 @@ export const QUERY_KEYS = {
   graph: ["graph"] as const,
   graphMetrics: (datasetId?: string) => ["graph", "metrics", datasetId ?? null] as const,
   graphView: (datasetId?: string) => ["graph", "view", datasetId ?? null] as const,
+  graphSchemaView: ["graph", "schema-view"] as const,
   graphPath: (sourceId: string, targetId: string, datasetId?: string) =>
     ["graph", "path", sourceId, targetId, datasetId ?? null] as const,
   // Extraction
   extraction: ["extraction"] as const,
   // Versioning
   changes: (params?: object) => ["changes", params] as const,
+  /** One entity's recorded changes; under changesRoot, so any change to it refreshes the history. */
+  entityChanges: (entityId: string) => ["changes", "entity", entityId] as const,
   syncStatus: ["sync-status"] as const,
   // Change proposals (/api/proposals)
   changesRoot: ["changes"] as const,

@@ -341,6 +341,11 @@ select.input {
 .drawer--context-studio .drawer__body {
   padding: 0;
 }
+/* The wrapper (components/ui/Drawer.tsx) draws its own head and close button;
+   Heimdall's header would be a second close button. */
+.drawer--context-studio > .drawer__header {
+  display: none;
+}
 .drawer-head {
   padding: 14px 16px;
   border-bottom: 1px solid rgb(var(--canvas-border));
@@ -599,6 +604,66 @@ select.input {
 }
 .empty-state-action {
   margin-top: var(--space-2);
+}
+.empty-state-actions {
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ------------ Demo datasets (picker drawer, dashboard first-run offer) ------------ */
+.demo-dataset-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.demo-dataset-offer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 720px;
+}
+.demo-dataset-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid rgb(var(--canvas-border));
+  border-radius: var(--radius-md, 6px);
+  background: rgb(var(--canvas-bg));
+  text-align: left;
+}
+.demo-dataset-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.demo-dataset-card-title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: rgb(var(--canvas-fg-1));
+}
+.demo-dataset-card-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgb(var(--canvas-fg-3));
+}
+.demo-dataset-card-description {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: rgb(var(--canvas-fg-2));
+}
+.demo-dataset-card-error {
+  font-size: var(--text-xs);
+  color: rgb(var(--status-rose));
+}
+.demo-dataset-card-actions {
+  display: flex;
+  justify-content: flex-end;
 }
 
 /* ------------ Filter bar ------------ */

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   Button,
@@ -21,6 +21,7 @@ import type { MappingSummary } from "@/api/services/mappings";
 import { EntityNavigator } from "@/components/entity/EntityNavigator";
 import { EntityLink } from "@/components/entity/EntityLink";
 import { IntentPanel } from "@/components/entity/IntentPanel";
+import { EntityHistory } from "@/components/entity/EntityHistory";
 import { PendingProposalOperations } from "@/components/entity/PendingProposalOperations";
 import {
   EntityActions,
@@ -316,6 +317,7 @@ export function TaxonomyPage({ id }: { id: string }) {
         </Panel>
         <MappingsPanel taxonomyId={id} />
         <TaxonomyPanelEditor taxonomyId={id} />
+        <EntityHistory entityId={id} />
       </EntityBody>
     </EntityPageLayout>
   );

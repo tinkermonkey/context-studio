@@ -10,6 +10,7 @@ import { usePropertiesByIds } from "@/api/hooks/ontology/useProperties";
 import { SMALL_SET_LIMIT } from "@/api/config";
 import { EntityNavigator } from "@/components/entity/EntityNavigator";
 import { EntityLink } from "@/components/entity/EntityLink";
+import { EntityHistory } from "@/components/entity/EntityHistory";
 import { EntitySources } from "@/components/entity/EntitySources";
 import { LitmusTests } from "@/components/litmus/LitmusTests";
 import { RelationshipAttributes } from "@/components/ontology/RelationshipAttributes";
@@ -368,6 +369,7 @@ export function IndividualPage({ id }: { id: string }) {
             Last modified {formatDate(individual.last_modified)}.
           </p>
         </Panel>
+        <EntityHistory entityId={id} />
       </EntityBody>
     </EntityPageLayout>
   );

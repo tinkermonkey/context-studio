@@ -525,7 +525,7 @@ testing.testcoveragetarget.revert-and-reversal-ui:
   type: testcoveragetarget
   layer_id: testing
   name: Revert and Reversal UI
-  description: The Revert control by landing state, the in-place revert dialog listing overwritten edits, the propose-reversal dialog, and the reversal links and chips (reversal open, reversed, N of M changes reversed).
+  description: The Revert control by landing state, the in-place revert dialog listing overwritten edits, the propose-reversal dialog, and the lineage rail's reversal nodes (reversal open, reversed by with N of M changes reversed).
   attributes:
     targetType: ui-component
     priority: high

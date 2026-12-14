@@ -1,0 +1,18 @@
+id: changeset-1797189437934-roodlyaqt
+name: 1319-schema-graph-view
+description: |-
+  #1319: the graph page says it is the **data graph**, and a new **schema graph** shows the ontology itself: each taxonomy's classes in one lane per concept scheme (Heimdall `layer-lanes`, the data graph's canvas), with property definitions as domain→range edges and subclass-of edges. Owner, 2026-12-13: classes in scheme lanes; opens on the whole taxonomy with the most schemes; the data graph keeps its All / Classes / Individuals switch.
+
+  **In scope:**
+  - `api.operation.get-schema-graph-view`: `GET /api/graph/schema-view`, a `GraphViewResponse` with classes only (no individuals or relationships), served by `application.applicationservice.graph-analysis-service`
+  - `navigation.route.schema-graph-route` (`/app/graph/schema`) → `ux.view.schema-graph-view`, with `ux.subview.schema-graph-toolbar` (searchable taxonomy and scheme selectors) and `ux.subview.class-open-properties` (a class's properties with no range class), reusing `ux.subview.graph-canvas` and `ux.subview.graph-node-inspector`
+  - `ux.view.graph-view` and `product.feature.graph-view` relabelled as the data graph; `product.feature.schema-graph-view` added
+
+  **Done when:** `/app/graph/schema` draws the largest taxonomy's classes in scheme lanes with property and subclass edges, the sidebar's Graph group has Data graph and Schema graph, and the data graph's title says "Data graph".
+created: 2026-12-13T19:17:17.950Z
+modified: 2026-12-13T19:51:40.602Z
+status: committed
+baseSnapshot: v2:sha256:6a21afb21947f9ca11ccbe0bd0948037576d275fe24a8fefb70fcc6efc88a2a8
+origin:
+  kind: plan
+purpose: plan

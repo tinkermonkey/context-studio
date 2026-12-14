@@ -1,7 +1,9 @@
 import path from "path";
 import { defineConfig } from "vitest/config";
+import { appVersionDefine } from "./appVersion.define";
 
 export default defineConfig({
+  define: appVersionDefine,
   test: {
     environment: "jsdom",
     setupFiles: "./vitest.msw.setup.ts",

@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797190198846-45y9w8c9m",
+  "changesetName": "1939-first-run-offers-demo-datasets-as-built",
+  "gitHead": "a825ccc20ff6a76a4366847c4c1e4ac0b856d45b",
+  "since": "main",
+  "layers": null,
+  "writtenAt": "2026-12-13T19:32:18.698Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.test-dr-spec-dataset-is-listed-with-its-bundles",
+      "file": "local-server/tests/integration/admin/test_demo_dataset_advocates.py",
+      "symbol": "test_dr_spec_dataset_is_listed_with_its_bundles",
+      "name": "test_dr_spec_dataset_is_listed_with_its_bundles",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-list-demo-datasets-test-each-dataset-says-who-it-is-for",
+      "file": "local-server/tests/integration/admin/test_demo_dataset_load.py",
+      "symbol": "TestListDemoDatasets.test_each_dataset_says_who_it_is_for",
+      "name": "TestListDemoDatasets.test_each_dataset_says_who_it_is_for",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.demo-dataset-picker-lists-every-demo-dataset-and-marks-the-ones-for-developers-1939",
+      "file": "ux/src/components/demo/__tests__/DemoDatasetPicker.test.tsx",
+      "symbol": "DemoDatasetPicker > lists every demo dataset and marks the ones for developers (#1939)",
+      "name": "DemoDatasetPicker > lists every demo dataset and marks the ones for developers (#1939)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dashboard-empty-state-keeps-the-welcome-without-an-offer-when-no-dataset-is-for-users",
+      "file": "ux/src/routes/app/__tests__/dashboard.test.tsx",
+      "symbol": "Dashboard > empty state > keeps the welcome without an offer when no dataset is for users",
+      "name": "Dashboard > empty state > keeps the welcome without an offer when no dataset is for users",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dashboard-empty-state-loads-the-offered-dataset-from-the-empty-state",
+      "file": "ux/src/routes/app/__tests__/dashboard.test.tsx",
+      "symbol": "Dashboard > empty state > loads the offered dataset from the empty state",
+      "name": "Dashboard > empty state > loads the offered dataset from the empty state",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.dashboard-empty-state-offers-the-demo-datasets-for-users-not-the-developer-ones-1939",
+      "file": "ux/src/routes/app/__tests__/dashboard.test.tsx",
+      "symbol": "Dashboard > empty state > offers the demo datasets for users, not the developer ones (#1939)",
+      "name": "Dashboard > empty state > offers the demo datasets for users, not the developer ones (#1939)",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.librarycomponent.demo-dataset-list",
+      "file": "ux/src/components/demo/DemoDatasetList.tsx",
+      "symbol": "DemoDatasetList",
+      "name": "DemoDatasetList",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.view.demo-dataset-picker",
+      "file": "ux/src/components/demo/DemoDatasetPicker.tsx",
+      "symbol": "DemoDatasetPicker",
+      "name": "DemoDatasetPicker",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.subview.empty-state",
+      "file": "ux/src/routes/app/index.tsx",
+      "symbol": "EmptyState",
+      "name": "EmptyState",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

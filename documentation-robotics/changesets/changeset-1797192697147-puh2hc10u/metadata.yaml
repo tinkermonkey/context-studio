@@ -1,0 +1,22 @@
+id: changeset-1797192697147-puh2hc10u
+name: 2153-lineage-rail-and-entity-history
+description: |-
+  Move the proposal lineage and change history onto Heimdall's LineageRail and VersionTimeline where they fit (#2153).
+
+  **Decisions**
+  - Proposal page: the supersede and reversal chips become one `LineageRail` (newer → older, this proposal in the chain, each other node a link to its proposal). The chips' state words (reversal open, reversed by, N of M changes reversed) move into the node labels. One step each way: the server gives a proposal only its own links.
+  - Entity pages (class, taxonomy, scheme, individual, mapping): one new History section, a `VersionTimeline` fed by the existing `GET /api/v1/versioning/changes/{entity_id}` through a new `useEntityChanges` hook. No back-end change. It says when it shows only the latest 100 of more.
+  - The workspace-wide `ChangeHistoryList` on the Versioning page stays custom: it mixes entities and has an entity column, which `VersionTimeline` (one entity's versions) doesn't model.
+
+  **In scope:** `ux.componentinstance.proposal-lineage-rail`, `ux.subview.entity-history`, `ux.dataconfig.use-entity-changes`.
+
+  **Plan review (no reviewer was available):** changeset_brief and changeset_impact run on the plan. Impact reaches the six detail views, `use-changes` and the Versioning feature pages, all UX-only. The brief's three peer-pattern gaps are soft: Heimdall components are not modelled as `ux.librarycomponent` anywhere in the model, and the rail binds to no data of its own (the proposal page already does). Kept as planned.
+
+  **Built:** verified against the as-built record `extract-7903505..2c9cd41`. The as-built names the rail `ux.componentinstance.proposal-lineage` (its extraction rule's name); the plan's id `proposal-lineage-rail` is kept and its source reference set by hand from `ProposalLineage.tsx`.
+created: 2026-12-13T20:11:37.158Z
+modified: 2026-12-13T20:24:18.259Z
+status: committed
+baseSnapshot: v2:sha256:339caa3f9471f8e9a6b08015764bc973374350a597cb718756505384b14d47fa
+origin:
+  kind: plan
+purpose: plan

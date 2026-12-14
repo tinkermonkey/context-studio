@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Context Studio",
-    "version": "1.0.0"
+    "version": "0.2.0"
   },
   "paths": {
     "/api/taxonomies": {
@@ -3213,6 +3213,28 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/graph/schema-view": {
+      "get": {
+        "tags": [
+          "graph"
+        ],
+        "summary": "Get Schema Graph View",
+        "description": "Get the graph view of the schema alone, for the schema graph.\n\nReturns every taxonomy, every concept scheme (rendered as a layer), every class with\nits layer, and the schema (property definition domain -> range) and subclass_of edges.\nNo individuals or asserted relationships.\n\nArgs:\n    service: GraphAnalysisService from dependency injection\n\nReturns:\n    GraphViewResponse with taxonomies, layers, class nodes and schema edges\n\nRaises:\n    HTTPException: 422 if a graph error occurs, 500 on unexpected errors",
+        "operationId": "get_schema_graph_view_api_graph_schema_view_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphViewResponse"
                 }
               }
             }
@@ -16519,6 +16541,15 @@
             "type": "integer",
             "title": "Class Count",
             "description": "Number of classes the dataset will materialize"
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "users",
+              "developers"
+            ],
+            "title": "Audience",
+            "description": "Who the dataset is for: the app's first run offers the datasets for 'users'; 'developers' datasets are listed in the picker only"
           }
         },
         "type": "object",
@@ -16528,7 +16559,8 @@
           "description",
           "paper_count",
           "taxonomy_count",
-          "class_count"
+          "class_count",
+          "audience"
         ],
         "title": "DemoDatasetDescriptorResponse",
         "description": "Metadata describing a demo dataset users can load into a fresh workspace."

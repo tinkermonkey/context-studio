@@ -1323,6 +1323,39 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/graph/schema-view": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Schema Graph View
+     * @description Get the graph view of the schema alone, for the schema graph.
+     *
+     *     Returns every taxonomy, every concept scheme (rendered as a layer), every class with
+     *     its layer, and the schema (property definition domain -> range) and subclass_of edges.
+     *     No individuals or asserted relationships.
+     *
+     *     Args:
+     *         service: GraphAnalysisService from dependency injection
+     *
+     *     Returns:
+     *         GraphViewResponse with taxonomies, layers, class nodes and schema edges
+     *
+     *     Raises:
+     *         HTTPException: 422 if a graph error occurs, 500 on unexpected errors
+     */
+    get: operations["get_schema_graph_view_api_graph_schema_view_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/graph/metrics": {
     parameters: {
       query?: never;
@@ -7811,6 +7844,12 @@ export interface components {
        * @description Number of classes the dataset will materialize
        */
       class_count: number;
+      /**
+       * Audience
+       * @description Who the dataset is for: the app's first run offers the datasets for 'users'; 'developers' datasets are listed in the picker only
+       * @enum {string}
+       */
+      audience: "users" | "developers";
     };
     /**
      * DemoDatasetLoadResponse
@@ -16447,6 +16486,26 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_schema_graph_view_api_graph_schema_view_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["GraphViewResponse"];
         };
       };
     };

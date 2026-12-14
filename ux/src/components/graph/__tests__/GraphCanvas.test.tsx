@@ -262,6 +262,68 @@ describe("GraphCanvasComponent", () => {
   });
 });
 
+describe("GraphCanvasComponent in the schema graph", () => {
+  const view = createGraphView();
+  const classes = view.nodes.filter((n) => n.node_type === "class" && n.taxonomy_id === "tax-dr");
+  const subclass = {
+    id: "outcome:subclass_of:goal",
+    source: "outcome",
+    target: "goal",
+    edge_type: "subclass_of" as const,
+    predicate_id: null,
+    predicate: "subclass of",
+  };
+  const edges = [...view.edges.filter((e) => e.edge_type === "schema"), subclass];
+
+  beforeEach(() => {
+    captured.props = null;
+  });
+
+  const renderSchema = (layout: "layered" | "organic" = "layered") =>
+    render(
+      <GraphCanvasComponent
+        graphKind="schema"
+        nodes={classes}
+        edges={edges}
+        layers={view.layers}
+        layout={layout}
+        onNodeSelect={vi.fn()}
+      />,
+    );
+
+  it("sets links apart by edge type, not layer: subclass-of dashed, none hot", () => {
+    renderSchema("organic");
+    const byId = new Map(lastProps().edges.map((e) => [e.id, e]));
+    // A cross-layer property is not hot: amber is kept for the selection's reach.
+    expect(byId.get("e-svc-op")?.variant).toBe("default");
+    expect(byId.get("e-goal-outcome")?.variant).toBe("default");
+    expect(byId.get(subclass.id)?.variant).toBe("default");
+    expect(byId.get(subclass.id)?.strokeDash).toEqual([4, 3]);
+    expect(byId.get("e-svc-op")?.strokeDash).toBeUndefined();
+  });
+
+  it("categorizes lane links as property or subclass, in that order", () => {
+    renderSchema();
+    const props = lastProps() as CapturedProps & {
+      layering?: { categoryOrder?: string[] };
+      layeredGraphOptions?: { linkStyles?: Record<string, { dash: string }> };
+    };
+    const byId = new Map(props.edges.map((e) => [e.id, e]));
+    expect(byId.get("e-svc-op")?.attributes?.category).toBe("property");
+    expect(byId.get(subclass.id)?.attributes?.category).toBe("subclass");
+    expect(props.layering?.categoryOrder).toEqual(["property", "subclass"]);
+    expect(props.layeredGraphOptions?.linkStyles?.subclass.dash).toBe("4 3");
+  });
+
+  it("shows property and subclass counts in the legend, not the data graph's link and kind keys", () => {
+    renderSchema();
+    expect(screen.getByTestId("graph-legend-property-count")).toHaveTextContent("2");
+    expect(screen.getByTestId("graph-legend-subclass-count")).toHaveTextContent("1");
+    expect(screen.queryByTestId("graph-legend-cross-layer-count")).not.toBeInTheDocument();
+    expect(screen.getByTestId("graph-layer-legend")).not.toHaveTextContent("Individual");
+  });
+});
+
 describe("truncateLabel", () => {
   it("keeps short labels and drops empty ones", () => {
     expect(truncateLabel("causes")).toBe("causes");

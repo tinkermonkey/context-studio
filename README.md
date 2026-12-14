@@ -27,7 +27,7 @@ cd ..
 ./dev.sh --migrate
 ```
 
-The UI runs at http://localhost:3100 and the API on port 8000. Add your key under **Configuration** in the app, or as `llm.anthropic_api_key` in `local-server/config.json` (git ignores the file). On the empty Dashboard, choose **Load Demo Dataset › Software Architecture** to have something to look at, or **Create taxonomy** to start your own. `./dev.sh --help` lists its other modes, such as a QA instance from a git worktree.
+The UI runs at http://localhost:3100 and the API on port 8000. Add your key under **Configuration** in the app, or as `llm.anthropic_api_key` in `local-server/config.json` (git ignores the file). The empty Dashboard offers the Software Architecture demo dataset: choose **Load** to have something to look at, **All demo datasets** for the ones meant for developers, or **Create taxonomy** to start your own. `./dev.sh --help` lists its other modes, such as a QA instance from a git worktree (`./dev.sh --worktree --setup` gives the worktree its own venv and `node_modules`; the venv needs [uv](https://docs.astral.sh/uv/)).
 
 A macOS desktop build packages the server and the UI as one app; [app/README.md](app/README.md) covers it.
 

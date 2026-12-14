@@ -161,19 +161,28 @@ describe("the revert control", () => {
     expect(await screen.findByTestId("toast-error")).toHaveTextContent(
       "Couldn't propose the reversal | Change proposal proposal-2 already has an open reversal",
     );
-    const strip = await screen.findByTestId("proposal-reversal-reversed_by");
-    expect(within(strip).getByText("reversal open")).toBeInTheDocument();
+    const rail = await screen.findByTestId("proposal-lineage");
+    expect(within(rail).getByText(/^reversal open/)).toBeInTheDocument();
     expect(screen.queryByTestId("proposal-revert")).not.toBeInTheDocument();
     expect(navigate).not.toHaveBeenCalled();
   });
 
-  it("is hidden while a reversal is open, and the strip links to it", async () => {
+  it("is hidden while a reversal is open, and the lineage links to it", async () => {
     serve(proposalWith({ landed: LANDED, links: [reversedBy("open")] }));
+    const user = userEvent.setup();
     renderPage();
 
-    const strip = await screen.findByTestId("proposal-reversal-reversed_by");
-    expect(within(strip).getByText("reversal open")).toHaveClass("chip--amber");
-    expect(within(strip).getByRole("link")).toHaveAttribute("href", "/app/proposals/reversal-1");
+    const rail = await screen.findByTestId("proposal-lineage");
+    // Newest first: the reversal, then this proposal.
+    expect(rail).toHaveAttribute(
+      "aria-label",
+      "Lineage: reversal open · Reversal of: Sharpen a definition → This proposal",
+    );
+    await user.click(within(rail).getByText(/^reversal open/));
+    expect(navigate).toHaveBeenCalledWith({
+      to: "/app/proposals/$proposalId",
+      params: { proposalId: "reversal-1" },
+    });
     expect(screen.queryByTestId("proposal-revert")).not.toBeInTheDocument();
   });
 
@@ -181,13 +190,11 @@ describe("the revert control", () => {
     serve(proposalWith({ status: "reversed", landed: LANDED, links: [reversedBy("done", 1, 2)] }));
     renderPage();
 
-    const strip = await screen.findByTestId("proposal-reversal-reversed_by");
+    const rail = await screen.findByTestId("proposal-lineage");
     expect(screen.getByTestId("proposal-status")).toHaveTextContent("reversed");
-    expect(within(strip).getByText("reversed by")).toBeInTheDocument();
-    expect(within(strip).getByRole("link")).toHaveTextContent("Reversal of: Sharpen a definition");
-    expect(screen.getByTestId("proposal-reversal-count")).toHaveTextContent(
-      "1 of 2 changes reversed",
-    );
+    expect(
+      within(rail).getByText(/^reversed by · Reversal of: Sharpen a definition/),
+    ).toHaveTextContent("1 of 2 changes reversed");
     expect(screen.queryByTestId("proposal-revert")).not.toBeInTheDocument();
   });
 
@@ -195,7 +202,10 @@ describe("the revert control", () => {
     serve(proposalWith({ id: "reversal-1", title: "Reversal", landed: null, links: [reverses] }));
     renderPage("reversal-1");
 
-    expect(await screen.findByTestId("proposal-reversal-reverses")).toBeInTheDocument();
+    expect(await screen.findByTestId("proposal-lineage")).toHaveAttribute(
+      "aria-label",
+      "Lineage: This proposal → reverses · Sharpen a definition",
+    );
     expect(screen.queryByTestId("proposal-revert")).not.toBeInTheDocument();
   });
 
@@ -203,9 +213,13 @@ describe("the revert control", () => {
     serve(proposalWith({ id: "reversal-1", title: "Reversal", landed: LANDED, links: [reverses] }));
     renderPage("reversal-1");
 
-    const strip = await screen.findByTestId("proposal-reversal-reverses");
-    expect(within(strip).getByText("reverses")).toHaveClass("chip--cyan");
-    expect(within(strip).getByRole("link")).toHaveAttribute("href", "/app/proposals/proposal-2");
+    const user = userEvent.setup();
+    const rail = await screen.findByTestId("proposal-lineage");
+    await user.click(within(rail).getByText(/^reverses · Sharpen a definition/));
+    expect(navigate).toHaveBeenCalledWith({
+      to: "/app/proposals/$proposalId",
+      params: { proposalId: "proposal-2" },
+    });
     expect(screen.queryByTestId("proposal-revert")).not.toBeInTheDocument();
   });
 });

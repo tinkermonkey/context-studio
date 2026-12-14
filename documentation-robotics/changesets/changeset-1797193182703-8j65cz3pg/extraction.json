@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797193182703-8j65cz3pg",
+  "changesetName": "extract-7903505..2c9cd41",
+  "gitHead": "2c9cd414a40fa9b0fe21bb04b10d6dee1bf31f9f",
+  "since": "7903505a7a794d3b22a2409978fb0a5301b3f9e2",
+  "layers": [
+    "ux"
+  ],
+  "writtenAt": "2026-12-13T20:20:11.696Z",
+  "staged": [
+    {
+      "id": "ux.dataconfig.use-entity-changes",
+      "file": "ux/src/api/hooks/versioning/index.ts",
+      "symbol": "useEntityChanges",
+      "name": "useEntityChanges",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.subview.entity-history",
+      "file": "ux/src/components/entity/EntityHistory.tsx",
+      "symbol": "EntityHistory",
+      "name": "Entity History",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "ux.componentinstance.proposal-lineage",
+      "file": "ux/src/components/proposals/ProposalLineage.tsx",
+      "symbol": "ProposalLineage",
+      "name": "ProposalLineage",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "testing.testcasesketch.bulk-is-hidden-on-gold-checks::tests::ux.actioncomponent.review-focus-toggle",
+    "testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet::tests::ux.actioncomponent.review-focus-toggle",
+    "ux.actioncomponent.review-focus-toggle::composes::ux.actioncomponent.bulk-select",
+    "ux.actioncomponent.review-focus-toggle::composes::ux.actioncomponent.gold-mark-correct",
+    "ux.actioncomponent.review-focus-toggle::composes::ux.actioncomponent.proposal-short-id",
+    "ux.actioncomponent.review-focus-toggle::composes::ux.actioncomponent.reject-reason-picker",
+    "ux.actioncomponent.review-focus-toggle::composes::ux.actioncomponent.revert-control"
+  ],
+  "suggestedDeletes": []
+}

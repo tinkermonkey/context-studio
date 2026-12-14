@@ -107,7 +107,8 @@ describe("Graph Page", () => {
     mockView({ data: createGraphView() });
     renderPage();
     expect(screen.getByTestId("graph-page")).toHaveClass("graph-page");
-    expect(screen.getByText("Graph Visualization")).toBeInTheDocument();
+    expect(screen.getByTestId("page-header-title")).toHaveTextContent("Data graph");
+    expect(screen.getByTestId("graph-schema-link")).toHaveAttribute("href", "/app/graph/schema");
   });
 
   it("renders the skeleton shell while loading", () => {
