@@ -35,7 +35,7 @@ The macOS desktop app is ready to hand to someone else, short of Apple notarizat
 
 ### UI fixes
 
-- The UX is on Heimdall 0.24.0 (#2126)
+- The UX is on Heimdall 0.24.1 (#2126)
 - Drawer field labels are readable on the light canvas (#1545)
 - Text inputs, search fields and checkboxes read correctly on both the light and dark canvases (#1321)
 - Drawers show one close button instead of two, and have an accessible name (#2156)
