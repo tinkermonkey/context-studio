@@ -41,7 +41,7 @@ Known before the takes run: the most the setting can add is bounded by reach. Wi
 - Implementation, configuration, model: `single_call` with `extraction-single-call` (Claude Opus 5.5), and `carry_individuals: 50` set on the configuration for this arm only.
 - Documents: dev `aosa_llvm`, `edit_check`, `gitlab_architecture`, `mastodon_overview`, `mastodon_scaling`, `software_architecture`, `software_design_pattern`, `wikimedia_enterprise`; holdout `microservices`, `activitypub`.
 - Takes: three, each paired with one of the default's takes 2-4. Take *n* replays the default take *n*'s recorded answer wherever the prompt is unchanged (the find-individuals call, and the relate call of a chunk with nothing to carry) and calls the model only for relate prompts the setting changes. Both arms of a pair therefore share their individuals, and the difference is the relate step's alone.
-- Budget: about $25, approved by the owner on 2026-12-14; the script's cap is $25. Actual cost **$10.05** by the ledger of every paid call: 117 calls (39 a take), 581,872 input tokens, 1,938 written to the prompt cache, 73,644 read from it, and 384,678 output tokens. Every other call of a take, 26 to 27 of them, was answered from the default's recording at no cost.
+- Budget: about $25, approved by the owner on 2026-12-14; the script's cap is $25. Actual cost **$10.05** by the ledger of every paid call: 117 calls (39 a take), 581,872 input tokens, 1,938 written to the prompt cache, 73,644 read from it, and 384,678 output tokens. The other 25 calls of each take were answered from the default's recording at no cost.
 - Scored on the gold as committed on 2026-12-14, after the near-duplicate aliases (#2155) and the three takes (#1969) merged.
 
 ## Results

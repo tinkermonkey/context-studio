@@ -55,11 +55,8 @@ from scripts.benchmark_takes import take_path as default_takes_path  # noqa: E40
 from tests.integration.pipelines._harness.benchmark import (  # noqa: E402
     BENCHMARK_DIR,
     benchmark_documents,
-    load_gold,
-    score,
 )
 from tests.integration.pipelines._harness.cassettes import (  # noqa: E402
-    CassetteLLMProvider,
     RecordingLLMProvider,
     _compute_prompt_hash,
 )
@@ -207,36 +204,6 @@ def record(take: int, documents: list[str], budget: float, base: Path | None) ->
         )
 
 
-async def replay_carry_take(take: int) -> list[DocumentResult]:
-    """Replay and score one take of the setting on every benchmark document."""
-    target = carry_target()
-    results = []
-    for document_id in benchmark_documents():
-        path = take_path(document_id, take)
-        if not path.exists():
-            results.append(DocumentResult(document_id, "not_recorded"))
-            continue
-        provider = CassetteLLMProvider(path)
-        try:
-            individuals, relationships = await extract_document(
-                benchmark_ontology(), cast(LLMProvider, provider), document_id, target
-            )
-        except PipelineExecutionError as exc:
-            status = "stale" if provider.misses else "failed"
-            results.append(
-                DocumentResult(document_id, status, calls=provider.calls, detail=str(exc))
-            )
-            continue
-        if provider.misses:
-            results.append(
-                DocumentResult(document_id, "stale", calls=provider.calls, misses=provider.misses)
-            )
-            continue
-        result = score(load_gold(document_id), individuals, relationships)
-        results.append(DocumentResult(document_id, "scored", result, calls=provider.calls))
-    return results
-
-
 def _arm(results: list[DocumentResult], target: BenchmarkTarget) -> dict[str, Any]:
     summary = summarize(results, target)
     return {
@@ -260,7 +227,10 @@ def score_takes() -> dict[str, Any]:
         if not (CARRY_DIR / f"take{take}").is_dir():
             continue
         pairs[take] = {
-            "carry": _arm(asyncio.run(replay_carry_take(take)), carry_target()),
+            "carry": _arm(
+                asyncio.run(replay_take(carry_target(), take, lambda d: take_path(d, take))),
+                carry_target(),
+            ),
             "default": _arm(asyncio.run(replay_take(default, take)), default),
         }
     deltas: dict[int, dict[str, float]] = {}
