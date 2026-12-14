@@ -15,6 +15,7 @@ import pytest
 
 from scripts.extraction_benchmark import (
     GOLD_CHECK_IMPLEMENTATION,
+    ApiError,
     GOLD_CHECK_KEY,
     check_duplicates,
     duplicate_operations,
@@ -102,6 +103,10 @@ class TestDuplicateSets:
     def test_reads_the_sets_a_file_names(self, tmp_path):
         assert duplicate_sets(gold_file(), sets_file(tmp_path, SETS)) == SETS
 
+    def test_a_name_inside_a_slash_label_can_be_named(self, tmp_path):
+        sets = [{"keep": KEPT, "excluded": ["RHEL"], "why": "."}]
+        assert duplicate_sets(gold_file(), sets_file(tmp_path, sets)) == sets
+
     @pytest.mark.parametrize(
         "sets, problem",
         [
@@ -186,6 +191,51 @@ class TestWriteGoldDuplicates:
         assert [e["label"] for e in result.gold["excluded"]] == ["Ubuntu / RHEL"]
         assert any("no longer excluded" in note for note in result.notes)
 
+    def test_each_name_of_a_slash_label_is_its_own_candidate_and_only_it_is_unexcluded(self):
+        gold = gold_file()
+        sets = [{"keep": KEPT, "excluded": ["Ubuntu / RHEL"], "why": "Platforms."}]
+        class_id = {i["class"]: f"id:{i['class']}" for i in gold["individuals"]}
+        operations, mapping = duplicate_operations(
+            gold, sets, class_id, "src-1", {KEPT: "ent-kept"}
+        )
+        assert [o["fields"]["title"] for o in operations] == ["Ubuntu", "RHEL"]
+        proposal = {
+            "id": "proposal-3",
+            "taxonomy_id": "tax-1",
+            "client_metadata": {GOLD_CHECK_KEY: {"document": "doc", **mapping}},
+            "operations": [
+                {**o, "id": f"op-{o['seq']}", "status": "pending", "added_by_reviewer": False}
+                for o in operations
+            ],
+        }
+        decision = decide(proposal, 1, "applied", result_entity_id="ent-kept")
+
+        result = rewrite(proposal, [decision])
+
+        assert individual(result.gold, KEPT)["aliases"] == ["Ubuntu"]
+        assert [e["label"] for e in result.gold["excluded"]] == ["S3 requirement", "RHEL"]
+
+    def test_a_folded_name_that_is_part_of_a_slash_label_takes_only_that_part(self):
+        gold = gold_file()
+        gold["excluded"].append({"label": "Require S3 / S3 bucket", "reason": "Duplicate"})
+        proposal = duplicates_proposal()
+        decision = decide(proposal, 1, "applied", result_entity_id="ent-kept", matched=True)
+
+        result = rewrite(proposal, [decision], gold)
+
+        labels = [e["label"] for e in result.gold["excluded"]]
+        assert labels == ["S3 requirement", "Ubuntu / RHEL", "S3 bucket"]
+
+    def test_a_tier_noted_on_a_folded_name_is_said_not_written(self):
+        proposal = duplicates_proposal()
+        decision = decide(proposal, 1, "applied", result_entity_id="ent-kept", matched=True)
+        decision["annotations"] = {"tier": "core"}
+
+        result = rewrite(proposal, [decision])
+
+        assert individual(result.gold, KEPT)["tier"] == "supporting"
+        assert any("tier 'core'" in note for note in result.notes)
+
     def test_an_excluded_label_rejected_stays_excluded_as_it_was(self):
         proposal = duplicates_proposal()
         decision = decide(proposal, 3, "rejected", reason="Not the same.")
@@ -227,8 +277,15 @@ class _FakeApi:
             return {"text": (BENCHMARK_DIR / "edit_check" / "source.md").read_text("utf-8")}
         raise AssertionError(path)
 
+    def upload(self, path, body, filename, data):
+        self.bodies.append((path, {}, body))
+        return {"id": "source-1", "status": "ready"}
+
     def post(self, path, body, **query):
         self.bodies.append((path, query, body))
+        if path == "/api/datasets":
+            self.dataset = True
+            return {"id": "ds-1", "identifier": body["identifier"]}
         if path.endswith("/apply"):
             # The kept individuals land in the dataset
             self.individuals = [{"id": "ent-kept", "title": "Edit check"}]
@@ -280,6 +337,34 @@ class TestCheckDuplicates:
         check_duplicates(api, _FakeSchema(), "edit_check", edit_check_sets(tmp_path))
 
         assert [path for path, _, _ in api.bodies] == ["/api/proposals", "/api/proposals"]
+
+    def test_with_no_dataset_yet_it_makes_one_and_reads_the_source_in(self, tmp_path):
+        api = _FakeApi(dataset=False)
+
+        proposal = check_duplicates(api, _FakeSchema(), "edit_check", edit_check_sets(tmp_path))
+
+        paths = [path for path, _, _ in api.bodies]
+        assert paths[:2] == ["/api/datasets", "/api/sources"]
+        assert api.bodies[0][2]["identifier"] == "gold-check-edit_check"
+        assert proposal["operations"][0]["alternatives"][0]["entity_id"] == "ent-kept"
+
+    def test_a_class_the_workspace_lacks_stops_it_before_anything_is_made(self, tmp_path):
+        api = _FakeApi(dataset=False)
+        schema = _FakeSchema()
+        schema.class_id = {}
+
+        with pytest.raises(SystemExit, match="has no class"):
+            check_duplicates(api, schema, "edit_check", edit_check_sets(tmp_path))
+        assert api.bodies == []
+
+    def test_kept_individuals_that_do_not_apply_stop_it(self, tmp_path):
+        api = _FakeApi()
+        api.post = lambda path, body, **query: (  # type: ignore[method-assign]
+            {"id": "kept", "operations": [{"id": "op-1", "status": "failed"}]}
+        )
+
+        with pytest.raises(ApiError, match="did not apply"):
+            check_duplicates(api, _FakeSchema(), "edit_check", edit_check_sets(tmp_path))
 
     def test_an_open_gold_check_stops_it(self, tmp_path):
         open_check = {"id": "proposal-0", "status": "open", "client_metadata": {GOLD_CHECK_KEY: {}}}

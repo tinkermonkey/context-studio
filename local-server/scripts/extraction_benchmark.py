@@ -914,9 +914,11 @@ def rewrite_gold(
         merges already written so the order of the operations doesn't matter:
         the candidate's title becomes its alias, or the element `own` merges
         into it. Classes the decision notes as also defensible join the
-        individual's acceptable_classes, and an excluded entry labelled with a
-        name that becomes an alias is dropped (it is that individual, #2155).
-        False when `key` is the element itself (nothing to merge).
+        individual's acceptable_classes, and a name that becomes an alias is no
+        longer excluded (it is that individual, #2155): an excluded label reads
+        " / " as several names, so only that part of it goes. A tier noted on
+        the decision is not written (the individual keeps its own) but said in
+        a note. False when `key` is the element itself (nothing to merge).
         """
         key = moved(key)
         if key == own:
@@ -943,13 +945,29 @@ def rewrite_gold(
         ]
         _extend(matched, "acceptable_classes", defensible, {matched["class"]})
         named = {name_key(n) for n in names}
-        unexcluded = [e for e in result.get("excluded", ()) if name_key(e["label"]) in named]
+        unexcluded: list[str] = []
+        still_excluded: list[dict[str, Any]] = []
+        for entry in result.get("excluded", ()):
+            parts = str(entry["label"]).split(" / ")
+            rest = [p for p in parts if name_key(p) not in named]
+            if len(rest) == len(parts):
+                still_excluded.append(entry)
+                continue
+            unexcluded += [p for p in parts if name_key(p) in named]
+            excluded_labels.discard(entry["label"])
+            if rest:
+                still_excluded.append({**entry, "label": " / ".join(rest)})
+                excluded_labels.add(" / ".join(rest))
         if unexcluded:
-            result["excluded"] = [e for e in result["excluded"] if e not in unexcluded]
-            excluded_labels.difference_update(e["label"] for e in unexcluded)
+            result["excluded"] = still_excluded
             notes.append(
-                f"{_origin(operation)}: {[e['label'] for e in unexcluded]} no longer excluded:"
+                f"{_origin(operation)}: {unexcluded} no longer excluded:"
                 f" now an alias of {matched['key']!r}"
+            )
+        if annotations.get("tier") and annotations["tier"] != matched["tier"]:
+            notes.append(
+                f"{_origin(operation)}: tier {annotations['tier']!r} noted on a name folded into "
+                f"{matched['key']!r} is not written; it stays {matched['tier']!r}"
             )
         return True
 
@@ -1571,8 +1589,9 @@ def duplicate_sets(gold: dict[str, Any], path: Path) -> list[dict[str, Any]]:
     The file is JSON: {"sets": [{"keep": key, "merge": [key, ...], "excluded":
     [label, ...], "why": text}]}. Each set names the gold individual that
     stays, the gold individuals proposed to fold into it and the excluded
-    labels proposed as its aliases; "merge" and "excluded" may be empty but
-    not both.
+    labels proposed as its aliases (a whole label, or one of the names a
+    label's " / " separates); "merge" and "excluded" may be empty but not
+    both.
 
     Raises:
         SystemExit: Listing what the file names that the gold file lacks, or
@@ -1581,6 +1600,7 @@ def duplicate_sets(gold: dict[str, Any], path: Path) -> list[dict[str, Any]]:
     sets = json.loads(path.read_text(encoding="utf-8"))["sets"]
     keys = {item["key"] for item in gold["individuals"]}
     labels = {entry["label"] for entry in gold.get("excluded", ())}
+    labels |= {part for label in labels for part in label.split(" / ")}
     problems: list[str] = []
     seen: set[str] = set()
     for number, entry in enumerate(sets, 1):
@@ -1610,8 +1630,9 @@ def duplicate_operations(
     """
     Near-duplicate sets as the creates of a gold check: each gold individual
     proposed to fold in, as its gold element, and each excluded label proposed
-    as an alias, as a candidate; each offered the individual that stays as its
-    one near match.
+    as an alias, as a candidate (a label's " / " parts each a candidate of its
+    own, since an alias is one name); each offered the individual that stays
+    as its one near match.
 
     Returns:
         The operations, and the gold check mapping: {elements, relationships
@@ -1652,7 +1673,8 @@ def duplicate_operations(
                     "alternatives": near,
                 }
             )
-        for label in entry.get("excluded", ()):
+        parts = [p for label in entry.get("excluded", ()) for p in label.split(" / ")]
+        for label in parts:
             ref = f"excluded-{len(operations) + 1}"
             candidates[ref] = {"title": label, "runs": 0, "alternatives": {kept_id: kept["key"]}}
             operations.append(
@@ -1680,13 +1702,18 @@ def check_duplicates(api: Any, schema: Any, document_id: str, path: Path) -> dic
     is put in the dataset first (an applied proposal of its own, which is no
     gold check), so the others can be accepted as it.
 
-    Raises:
-        SystemExit: If the sets name what gold lacks, a gold check there is
-            still open or not written back, or the proposal came back with
-            operations applied
+        Raises:
+        SystemExit: If the sets name what gold lacks, the workspace schema
+            lacks a class they use, a gold check there is still open or not
+            written back, or the proposal came back with operations applied
     """
     gold = _gold_json(document_id)
     sets = duplicate_sets(gold, path)
+    items = {item["key"]: item for item in gold["individuals"]}
+    classes = {items[k]["class"] for s in sets for k in (s["keep"], *s.get("merge", ()))}
+    unknown = sorted(classes - set(schema.class_id))
+    if unknown:
+        raise SystemExit(f"The workspace schema has no class {', '.join(unknown)}; import it first")
     identifier = f"gold-check-{document_id}"
     title = gold["document"]["title"]
     dataset = _dataset(api, schema.taxonomy_id, identifier)
@@ -1704,7 +1731,6 @@ def check_duplicates(api: Any, schema: Any, document_id: str, path: Path) -> dic
         _refuse_unwritten_checks(api, schema, document_id, dataset["id"], "near duplicates")
         source = _check_source(api, schema, identifier, document_id)
     entity_of = _gold_entities(api, load_gold(document_id), dataset["id"])
-    items = {item["key"]: item for item in gold["individuals"]}
     missing = [items[s["keep"]] for s in sets if s["keep"] not in entity_of]
     if missing:
         body = {

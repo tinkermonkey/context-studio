@@ -348,6 +348,9 @@ individual as its one near match and the reason in its note. In review:
   aliases, and its relationships move. A class noted as also defensible joins the kept
   individual's `acceptable_classes`.
 - **Use existing** on an excluded label makes it an alias of the kept individual, and the label
-  is no longer excluded.
+  is no longer excluded. A label's " / " separates names, so each name in it is a candidate of
+  its own, and only the names folded in stop being excluded.
+- A tier noted on a name folded in is not written (the kept individual keeps its own); write-gold
+  says so in a note.
 - **Accept as new** keeps an individual apart (marked checked); **reject** excludes it, or
   leaves an excluded label as it was.
