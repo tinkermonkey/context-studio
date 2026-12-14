@@ -1,0 +1,10 @@
+id: changeset-1797285803069-w6l9uft89
+name: 2177-model-states-version-0-3-0
+description: The API info and the SPA element state version 0.3.0, as every version file does (#2177). The milestone element stays as it is until the owner marks 0.3.0 reached.
+created: 2026-12-14T22:03:23.082Z
+modified: 2026-12-14T22:04:46.645Z
+status: committed
+baseSnapshot: v2:sha256:b7933d0aa2ce15a631a7d2843fadcb84b66c044b8103677e77b27b86a3322c91
+origin:
+  kind: plan
+purpose: plan

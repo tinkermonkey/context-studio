@@ -32,15 +32,15 @@ This directory contains comprehensive technical documentation for Context Studio
 
 ## Feature Inventory Summary
 
-**Version:** 0.1.0-beta
-**Last Updated:** 2025-09-15
-**Status:** Beta (Backend), Alpha (Frontend), Not Started (Desktop App)
+**Version:** 0.3.0
+**Last Updated:** 2026-12-14
+**Status:** Beta (Backend), Alpha (Frontend), macOS desktop app (not yet notarized)
 
 **Note:** This documentation reflects the current implementation status. Features marked as "planned" or "in development" are not yet available in the codebase.
 
 ### Executive Summary
 
-Context Studio is a local-first application for creating and curating knowledge graphs, designed for RAG (Retrieval-Augmented Generation) and communication for both humans and agents. The platform features a Python-based backend with SQLite database, a React-based frontend, and planned Tauri desktop app packaging for cross-platform deployment.
+Context Studio is a local-first application for creating and curating knowledge graphs, designed for RAG (Retrieval-Augmented Generation) and communication for both humans and agents. The platform features a Python-based backend with SQLite database, a React-based frontend, and a Tauri desktop app for macOS (not yet notarized).
 
 ### Architecture Overview
 

@@ -2,6 +2,49 @@
 
 What changed in each version of Context Studio, for the person using the app or building it. Each line ends with its GitHub issue.
 
+## 0.3.0 — 2026-12-14
+
+Extraction you can trust on real documents: a ten-document benchmark with person-checked gold, the default extraction implementation confirmed on it, and review that can split an element, flag a schema change and offer one way to merge a duplicate. No DMG is attached to this version.
+
+The review and benchmark-tooling lines (#2131, #2135, #2137, #2139, #2145, #1968, #1982, #2141) were merged on 2026-12-13, before the `v0.2.0` tag was cut; the 0.2.0 entry above did not list them.
+
+### Review
+
+- A review can conclude that the schema needs to change. The flag is recorded as a claim on the taxonomy, linked from the decision and kept with the extracted data, and the element is still decided under today's schema. Flag it from the review inspector, with `schema_change` on apply or reject, with `POST /api/proposals/{proposal_id}/operations/{operation_id}/schema-change`, or with the `flag_schema_change` MCP tool (#2131)
+- Review has one duplicate workflow: the separate "Possible duplicate" alert is gone, and individuals that landed since a create was proposed join that create's near-match choice, each with how it matched and where it landed from. Hovering or focusing a candidate shows a card with its classes, other names and relationships (#2135)
+- An extracted individual can be split after it has been accepted or rejected. The split replaces the decision (undone and kept in the history), and the parts take the classes it was accepted with (#2137)
+- Undoing a split takes in only the relationships its own split carried, not those carried by the split of the element's other end (#2145)
+
+### MCP tools
+
+- `mark_proposal_landed`, `amend_proposal`, `withdraw_proposal`, `get_proposal` and `flag_schema_change` take `proposal_id`, as the other proposal tools already did. `id` is no longer accepted: a call that sends it is refused with "'proposal_id' must be a non-empty string" (#2161)
+
+### Extraction quality
+
+- The extraction benchmark grows from three documents to ten, each gold file checked by a person: 849 individuals, 395 relationships and 68 of DR's 193 classes covered at the time (#1968)
+- The spurious items that recorded runs proposed for `gitlab_architecture` and `wikimedia_enterprise` were checked: 29 aliases, 55 new supporting individuals and 7 exclusions (#1982)
+- Near-duplicate gold items are folded into aliases of one individual, in 17 sets (6 in `gitlab_architecture`, 11 in `wikimedia_enterprise`), so a run that finds one wording is no longer scored as missing the others. The ten documents go from 849 to 836 individuals (#2155)
+- `write-gold` keeps a gold individual as the split part that keeps its title, instead of excluding the element and losing that part (#2139)
+- `single_call` is confirmed as the default over three takes on the ten documents: typed F1 (mean of three takes) is 0.598 on dev and 0.608 on the holdout, against 0.347 and 0.248 for `find_then_type`, and it leads in every take. The 0.08 noise threshold holds: a split's mean moved by at most 0.033 (dev) and 0.053 (holdout) across four takes (#1969)
+- `find_then_type` has measured gate margins (ε 0.03, holdout slack 0.04, coverage slack 0.05). The two-pass `default` implementation's stay provisional, because measuring them needs paid recordings that were not approved (#2152)
+- Why `find_then_type` found nothing on `software_design_pattern`: its typing step answered `none` to all 138 typing prompts, reading an encyclopedia article's mentions as generic terms. The find step works (it surfaces 14 of the 20 gold individuals). Nothing was changed, since a different rule or model needs new paid recordings (#2151)
+- Relationships across chunks, measured: 64 of 395 gold relationships (16.2%) join two individuals that `single_call` found but placed in no common chunk, on 7 of the 10 documents. The relate step that `single_call` and `find_then_type` share takes a `carry_individuals` setting, which lists up to that many individuals from earlier chunks in each chunk's relate call. It is off by default (#1572)
+
+### Desktop app
+
+- The version number is now 0.3.0 in the desktop shell, the back end, the UX header and the API's OpenAPI document (#2177)
+- `local-server/config.example.json` ships with telemetry export off and the localhost collector endpoints, instead of a private collector address; the README says how to turn export on (#2171)
+
+### Dependencies
+
+- Reference API Buddy moves from 0.5.3 to 0.6.0 in `requirements.txt`, `requirements-runtime.txt` and `constraints.txt`. It forwards `PATCH` and fixes the bodies of write-method requests (#2177)
+- `npm audit` in `ux/` reports no critical or high findings: 47 findings (2 critical, 15 high) become 14 (13 moderate, 1 low). The rest have no fix inside the allowed versions or sit in a dev tool (#2176)
+- The UX stays on Heimdall 0.24.1, the latest release (#2177)
+
+### Developer setup
+
+- The `dev.sh --setup` tests build their scratch checkout with a `constraints.txt`, which `dev.sh` has installed with since #2129; they failed without one (#2141)
+
 ## 0.2.0 — 2026-12-13
 
 The macOS desktop app is ready to hand to someone else, short of Apple notarization (a later milestone). No DMG is attached to this version.
