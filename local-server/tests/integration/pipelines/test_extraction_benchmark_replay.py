@@ -527,18 +527,20 @@ def test_a_summary_says_what_was_run():
 
 # Split means of the committed recordings that the accept gate reads (dev
 # typed F1 and found F1, holdout typed F1): what experiments/README.md and the
-# ledger's latest baseline_reset entry (2026-12-13) state.
+# ledger's latest baseline_reset entry (2026-12-14) state.
 # Since 2026-12-13 they are over the ten documents of #1968, every gold file
 # checked by a person: dev is eight documents, holdout microservices and
-# activitypub. Before, over edit_check, gitlab_architecture (dev) and
+# activitypub. Re-scored 2026-12-14 when the near duplicates in
+# gitlab_architecture and wikimedia_enterprise were folded into aliases (#2155):
+# dev was 0.3669 / 0.4184 (find_then_type), 0.5739 / 0.6033 (single_call). Before, over edit_check, gitlab_architecture (dev) and
 # wikimedia_enterprise (holdout): find_then_type 0.4456 / 0.5267 dev typed /
 # found F1 and 0.4839 holdout typed F1; single_call 0.535 / 0.598 and 0.6178.
 COMMITTED_SCORES = {
-    FIND_THEN_TYPE: {"dev": {"typed_f1": 0.3669, "f1": 0.4184}, "holdout": {"typed_f1": 0.219}},
+    FIND_THEN_TYPE: {"dev": {"typed_f1": 0.3677, "f1": 0.4186}, "holdout": {"typed_f1": 0.219}},
     # One take per document (2026-11-17 for the first three, the rest for
     # #1968), stated on its experiment page; the loop has no backlog for it,
     # so no ledger baseline
-    SINGLE_CALL: {"dev": {"typed_f1": 0.5739, "f1": 0.6033}, "holdout": {"typed_f1": 0.5814}},
+    SINGLE_CALL: {"dev": {"typed_f1": 0.5764, "f1": 0.6086}, "holdout": {"typed_f1": 0.5814}},
 }
 # The documents the per-document typed F1 floors below were set on. The seven
 # #1968 added only have to replay: their scores are what they are.

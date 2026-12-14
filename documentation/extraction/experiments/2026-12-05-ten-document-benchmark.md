@@ -31,7 +31,7 @@ the seven new documents; the three earlier documents keep their committed record
   `mastodon_scaling`, `software_architecture`, `software_design_pattern`, `wikimedia_enterprise`;
   holdout `microservices`, `activitypub`. Gold as committed on 2026-12-13: every file checked by a
   person, and the spurious items of `gitlab_architecture` and `wikimedia_enterprise` checked too
-  (849 individuals, 376 core, 395 relationships). See the
+  (836 individuals since the near duplicates were folded on 2026-12-14, 376 core, 395 relationships). See the
   [benchmark README](../../../local-server/tests/integration/fixtures/pipelines/extraction_benchmark/README.md).
 - Takes: one per document (2026-12-05; `single_call` on `activitypub` recorded again on
   2026-12-07). The three earlier documents replay the recordings already committed (2026-11-14 and
@@ -42,12 +42,16 @@ the seven new documents; the three earlier documents keep their committed record
 
 ## Results
 
-One take each. Split means over all ten documents, replayed from the recordings:
+One take each. Split means over all ten documents, replayed from the recordings. Re-scored on
+2026-12-14, after the near duplicates in the `gitlab_architecture` and `wikimedia_enterprise` gold
+were folded into aliases (#2155; 849 individuals became 836): dev typed F1 moved from 0.574 to
+0.576 (`single_call`) and 0.367 to 0.368 (`find_then_type`), found F1 from 0.603 to 0.609 and
+0.418 to 0.419; the holdout did not change.
 
 | implementation | dev typed F1 | dev found F1 | dev precision / recall | dev relationship recall | holdout typed F1 | holdout found F1 | holdout relationship recall |
 |---|---|---|---|---|---|---|---|
-| `single_call` | 0.574 | 0.603 | 0.667 / 0.593 | 0.286 | 0.581 | 0.652 | 0.107 |
-| `find_then_type` | 0.367 | 0.418 | 0.553 / 0.372 | 0.064 | 0.219 | 0.243 | 0.000 |
+| `single_call` | 0.576 | 0.609 | 0.667 / 0.602 | 0.288 | 0.581 | 0.652 | 0.107 |
+| `find_then_type` | 0.368 | 0.419 | 0.549 / 0.374 | 0.064 | 0.219 | 0.243 | 0.000 |
 
 Dev typed F1 per document:
 
@@ -55,12 +59,12 @@ Dev typed F1 per document:
 |---|---|---|
 | `aosa_llvm` | 0.587 | 0.161 |
 | `edit_check` | 0.384 | 0.350 |
-| `gitlab_architecture` | 0.711 | 0.592 |
+| `gitlab_architecture` | 0.721 | 0.596 |
 | `mastodon_overview` | 0.810 | 0.667 |
 | `mastodon_scaling` | 0.695 | 0.484 |
 | `software_architecture` | 0.600 | 0.162 |
 | `software_design_pattern` | 0.138 | 0.000 |
-| `wikimedia_enterprise` | 0.667 | 0.519 |
+| `wikimedia_enterprise` | 0.676 | 0.522 |
 
 The holdout is reported only as its means.
 

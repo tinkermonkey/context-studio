@@ -305,6 +305,8 @@ Tried in those scratch runs and not in the backlog: whole class definitions in t
 
 **Re-scored 2026-12-13 on the ten-document benchmark (#1968),** every gold file checked by a person, eight documents dev and `microservices` and `activitypub` holdout; also a ledger baseline reset ([the ten-document benchmark](extraction/experiments/2026-12-05-ten-document-benchmark.md), one take per new document): `find_then_type` dev found F1 0.418, typed F1 0.367, holdout typed F1 0.219. `default` has no recordings since #2037.
 
+**Re-scored 2026-12-14, after the near duplicates in the `gitlab_architecture` and `wikimedia_enterprise` gold were folded into aliases (#2155),** also a ledger baseline reset: `find_then_type` dev found F1 0.419, typed F1 0.368; the holdout is unchanged.
+
 Accept gates compare against the latest of these.
 
 Found while building the benchmark, not loop hypotheses: a response the provider errors on part-way (OpenRouter `finish_reason: "error"`) or cuts at the output-token limit (then a fixed 8,000; since PR #1598 the configuration's) fails to parse and is treated as a chunk with no individuals, with only a warning (it happened on the first recording: a chunk that yields about 30 individuals came back empty); the merge key drops corporate suffixes, so "Wikimedia Enterprise" (the product) and "Wikimedia Enterprise LLC" (the legal entity) would merge into one individual; and applying a proposal re-reads all its operations for each one applied, so a 2,000-operation proposal (a schema bundle) takes minutes.
