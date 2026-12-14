@@ -75,7 +75,7 @@ application.applicationprocess.find-then-type-individual-extraction:
   type: applicationprocess
   layer_id: application
   name: Find-Then-Type Individual Extraction
-  description: Individual extraction that finds mentions first, then types them against the full cached class catalog.
+  description: "Individual extraction that finds mentions first, then types them against the full cached class catalog, then relates the individuals of each chunk (the relate step single_call shares). An optional carry_individuals setting (off by default, #1572) also lists up to that many individuals typed in earlier chunks in each chunk's relate call, nearest first, so a relationship between individuals no chunk holds together can be proposed."
   source_reference:
     provenance: extracted
     locations:

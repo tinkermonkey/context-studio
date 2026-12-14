@@ -8,7 +8,8 @@ description: |-
 
   **Done when:** the setting works for both implementations, unit tests show what is carried and that nothing changes when it is off, and the benchmark replay still answers from its recordings.
 created: 2026-12-14T20:15:55.913Z
-status: staged
+modified: 2026-12-14T20:27:45.646Z
+status: committed
 baseSnapshot: v2:sha256:c7c0adc44ba3270e90a98eef143eed493786f469d633225d9f71535dc45182e6
 origin:
   kind: plan
