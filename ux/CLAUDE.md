@@ -116,7 +116,7 @@ The skill files are copied from the installed package (`ux/node_modules/@tinkerm
 ## UI Architecture
 
 1. **React**: All UX must be React components
-2. **Flowbite React**: Use Flowbite React components for interface elements where possible
+2. **Heimdall**: Use Heimdall (`@tinkermonkey/heimdall-ui`) components for interface elements where possible
 3. **Promote User Focus**: UX should be clean and focused without extraneous elements and decoration
 4. **Error Handling**: Implement error catching within user workflows utilizing tools like useButterToast to communicate errors
 5. **Asynchronous**: Where possible, user interactions should be asynchronous to maintain performance and statelessness
