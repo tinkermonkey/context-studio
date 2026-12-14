@@ -1,0 +1,1633 @@
+{
+  "a5bd344ca0ad4be73c895481e07eaf9d06dbc08972989e12cf025629ccfa587e": {
+    "content": "```json\n{\"mentions\": [\n{\"name\": \"Edit Check\", \"kind\": \"thing\", \"quote\": \"# Edit check\\n\\nOffer people actionable feedback about Wikipedia policies while they are editing.\"},\n{\"name\": \"Editing Team\", \"kind\": \"thing\", \"quote\": \"The Editing Team is working on a set of improvements for the visual editor to help new volunteers understand\"},\n{\"name\": \"Wikipedia\", \"kind\": \"thing\", \"quote\": \"help new volunteers understand and follow some of the policies and guidelines necessary to make constructive changes to Wikipedia projects.\"},\n{\"name\": \"Visual editor\", \"kind\": \"thing\", \"quote\": \"the visual editor (desktop and mobile) that will check the changes people are attempting to make\"},\n{\"name\": \"Wikimedia Foundation Product Department\", \"kind\": \"thing\", \"quote\": \"why the Wikimedia Foundation's Product Department is prioritizing this work.\"},\n{\"name\": \"Reference check\", \"kind\": \"thing\", \"quote\": \"- **Reference check**\"},\n{\"name\": \"Link check and Reference reliability\", \"kind\": \"thing\", \"quote\": \"- **Link check and Reference reliability**\"},\n{\"name\": \"Paste Check\", \"kind\": \"thing\", \"quote\": \"- **Paste Check**\"},\n{\"name\": \"Tone check\", \"kind\": \"thing\", \"quote\": \"The Editing team works on new Checks:\\n\\n- **Tone check**\"},\n{\"name\": \"Suggestion Mode\", \"kind\": \"thing\", \"quote\": \"The Editing team works on the related features:\\n\\n- **Suggestion Mode**\"},\n{\"name\": \"TextMatch\", \"kind\": \"thing\", \"quote\": \"- **TextMatch**\"},\n{\"name\": \"Glossary of the terms\", \"kind\": \"thing\", \"quote\": \"- Glossary of the terms we use\"},\n{\"name\": \"Checks' configuration\", \"kind\": \"thing\", \"quote\": \"- Checks' configuration\"},\n{\"name\": \"Newcomers and Junior Contributors from Sub-Saharan Africa\", \"kind\": \"thing\", \"quote\": \"Newcomers and Junior Contributors from Sub-Saharan Africa will feel safe and confident enough while editing\"},\n{\"name\": \"Moderators at English and French Wikipedias\", \"kind\": \"thing\", \"quote\": \"Moderators at the English and French Wikipedias will notice improvements in the quality of edits newcomers are making\"},\n{\"name\": \"Editing team Community Conversations\", \"kind\": \"thing\", \"quote\": \"Watch Editing team/Community Conversations for scheduled meetings about this project.\"},\n{\"name\": \"A/B experiment\", \"kind\": \"thing\", \"quote\": \"The A/B experiment was launched on 15 wikis and is collecting data.\"},\n{\"name\": \"Help:Suggestion mode page\", \"kind\": \"thing\", \"quote\": \"There are some inspiring examples of how communities are currently using it listed in the Help:Suggestion mode page.\"},\n{\"name\": \"Add an image suggestion type\", \"kind\": \"thing\", \"quote\": \"A new experimental suggestion type, \\\"Add an image\\\", has been created using the same functionality as the Growth team's version.\"},\n{\"name\": \"Add a link suggestion type\", \"kind\": \"thing\", \"quote\": \"Work is also ongoing on improving the functionality of the \\\"Add a link\\\" suggestion type\"},\n{\"name\": \"LLM trained on Manual of Style\", \"kind\": \"thing\", \"quote\": \"There is ongoing investigation into whether an LLM trained on English Wikipedia's Manual of Style can generate reliable types of suggestions.\"},\n{\"name\": \"Growth team\", \"kind\": \"thing\", \"quote\": \"using the same functionality as the Growth team's version.\"},\n{\"name\": \"Beta Feature for Suggestion Mode\", \"kind\": \"thing\", \"quote\": \"The feature has been available as a Beta Feature globally since early March and at English Wikipedia since early February.\"},\n{\"name\": \"Special:EditChecks\", \"kind\": \"thing\", \"quote\": \"Clearer and more accurate details in `Special:EditChecks` which shows the local configuration\"},\n{\"name\": \"ignoreQuotedContent setting\", \"kind\": \"thing\", \"quote\": \"Better detection of quotations for the `ignoreQuotedContent` setting\"},\n{\"name\": \"addReference suggestions\", \"kind\": \"thing\", \"quote\": \"Better detection of existing references for the `addReference` suggestions\"},\n{\"name\": \"Hide suggestions toggle-button\", \"kind\": \"thing\", \"quote\": \"Addition of a toggle-button to hide suggestions temporarily\"},\n{\"name\": \"Edit-tags on published edits\", \"kind\": \"thing\", \"quote\": \"Two new edit-tags added to published edits\"},\n{\"name\": \"Help:Suggestion mode for administrators\", \"kind\": \"thing\", \"quote\": \"(see Help:Suggestion mode#For administrators)\"},\n{\"name\": \"Edit Check backlog\", \"kind\": \"thing\", \"quote\": \"| Backlog: | #EditCheck |\"},\n{\"name\": \"Community suggestion types via TextMatch\", \"kind\": \"thing\", \"quote\": \"Some communities have started to use the textMatch feature to create custom local types of Suggestion.\"},\n{\"name\": \"Missing-reference check\", \"kind\": \"thing\", \"quote\": \"The first \\\"check\\\" the Editing Team will be introducing is one that will detect when people are attempting to add *new* content to an existing article *without* a corresponding reference\"},\n{\"name\": \"Suggestion storage\", \"kind\": \"thing\", \"quote\": \"The team is building a way for Suggestions to be stored more efficiently\"},\n{\"name\": \"Edit Check objectives\", \"kind\": \"statement\", \"quote\": \"Newcomers and Junior Contributors from Sub-Saharan Africa will feel safe and confident enough while editing to publish changes they are proud of\"},\n{\"name\": \"Moderators configure newcomer experience\", \"kind\": \"statement\", \"quote\": \"Moderators at the English and French Wikipedias will notice improvements in the quality of edits newcomers are making and be motivated to configure how Edit Check presents policies to them.\"},\n{\"name\": \"A/B experiment measures constructive edits and retention\", \"kind\": \"statement\", \"quote\": \"to measure what kind of impact the tool has on the percentage of constructive (un-reverted) edits by newcomers, as well as editor-retention\"},\n{\"name\": \"LLMs effective at checking web sources in English\", \"kind\": \"statement\", \"quote\": \"This research confirmed that in English LLMs are effective at evaluating whether web-based sources corroborate claims on Wikipedia.\"},\n{\"name\": \"Next investigation in other languages\", \"kind\": \"statement\", \"quote\": \"Next, the team will investigate how effective this method is in other languages.\"},\n{\"name\": \"Suggestions reusable by other features\", \"kind\": \"statement\", \"quote\": \"so that in the future the suggestions can be used by, or shown within, other software features\"},\n{\"name\": \"Add link to become global default\", \"kind\": \"statement\", \"quote\": \"so that it can become a default global suggestion type in the future.\"},\n{\"name\": \"Administrators configure local headings and documentation links\", \"kind\": \"statement\", \"quote\": \"Administrators at all Wikipedias can help to configure this tool so that it can recognize local standard heading-names\"},\n{\"name\": \"Checks align with policies and conventions\", \"kind\": \"statement\", \"quote\": \"present them with actions they can take to improve these changes in ways that will align with established Wikipedia policies and guidelines.\"},\n{\"name\": \"Moderators configure newcomer user experience\", \"kind\": \"statement\", \"quote\": \"The functionality will be accompanied by a complimentary set of features that will enable moderators to configure the user experience newcomers and Junior Contributors will see\"}\n]}\n```",
+    "tokens_in": 2805,
+    "tokens_out": 2959,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e1e81719c991ac7e0a6eb8690e67fda3fb55f37876db6b37a19fe6907ccc6f2d": {
+    "content": "{\"mentions\": [\n{\"name\": \"Visual editor\", \"kind\": \"thing\", \"quote\": \"The visual editor's growing popularity among people who are new to editing Wikipedia\"},\n{\"name\": \"Wikipedia\", \"kind\": \"thing\", \"quote\": \"publish changes to Wikipedia\"},\n{\"name\": \"Wikipedia policies and guidelines\", \"kind\": \"thing\", \"quote\": \"do not make people aware of the Wikipedia policies and guidelines they are expected to follow\"},\n{\"name\": \"Inexperienced volunteers\", \"kind\": \"thing\", \"quote\": \"**Inexperienced volunteers** \u2013 become disappointed and frustrated\"},\n{\"name\": \"Experienced volunteers/moderators\", \"kind\": \"thing\", \"quote\": \"**Experienced volunteers/moderators** \u2013 need to do more work reverting low-quality edits\"},\n{\"name\": \"Wikipedia projects\", \"kind\": \"thing\", \"quote\": \"**Wikipedia projects** \u2013 struggle to grow and diversify their volunteer populations\"},\n{\"name\": \"Wikimedia wikis\", \"kind\": \"thing\", \"quote\": \"shrink the knowledge gaps present within Wikimedia wikis\"},\n{\"name\": \"Edit Check\", \"kind\": \"thing\", \"quote\": \"the Editing Team is pursuing an approach with Edit Check that minimizes the likelihood of false positives\"},\n{\"name\": \"Editing Team\", \"kind\": \"thing\", \"quote\": \"The Editing Team thinks it is crucial that moderators be empowered to configure\"},\n{\"name\": \"Moderators\", \"kind\": \"thing\", \"quote\": \"Equipping moderators with a new ability to specify the feedback inexperienced volunteers are presented with\"},\n{\"name\": \"Newcomers\", \"kind\": \"thing\", \"quote\": \"Newcomers are two times more likely to live in Africa or Asia.\"},\n{\"name\": \"Junior Contributors\", \"kind\": \"thing\", \"quote\": \"newcomers and Junior Contributors find the guidance Edit Check is presenting them with\"},\n{\"name\": \"Sub-Saharan Africa\", \"kind\": \"thing\", \"quote\": \"**Living in Sub-Saharan Africa**\"},\n{\"name\": \"English and French Wikipedias\", \"kind\": \"thing\", \"quote\": \"**Contributing to the English and French Wikipedias**\"},\n{\"name\": \"Reference detection heuristic\", \"kind\": \"thing\", \"quote\": \"the initial reference Edit Check becoming activated if/when all of the following conditions are met\"},\n{\"name\": \"Main namespace (NS:0)\", \"kind\": \"thing\", \"quote\": \"The changes described in \\\"1.\\\" and \\\"2.\\\" are happening on a page within the main namespace (NS:0)\"},\n{\"name\": \"editcheck/init.js\", \"kind\": \"thing\", \"quote\": \"The conditions above are implemented and maintained in code here: editcheck/init.js\"},\n{\"name\": \"phab:T329988\", \"kind\": \"thing\", \"quote\": \"*You can learn more about the assumptions that informed the thinking above in phab:T329988#8654867.*\"},\n{\"name\": \"phab:T327959\", \"kind\": \"thing\", \"quote\": \"Work to implement the above is ongoing in phab:T327959.\"},\n{\"name\": \"Edit filter\", \"kind\": \"thing\", \"quote\": \"drawing inspiration from how the Edit filter and Growth Team Community configuration systems\"},\n{\"name\": \"Growth Team Community configuration system\", \"kind\": \"thing\", \"quote\": \"Growth Team Community configuration systems afford volunteers the ability to audit and configure\"},\n{\"name\": \"Mobile visual editor\", \"kind\": \"thing\", \"quote\": \"The first version of Edit Check will introduce a new step within the *mobile* visual editor's publishing workflow\"},\n{\"name\": \"Desktop Edit Check display\", \"kind\": \"thing\", \"quote\": \"Edit checks are shown at the side on Desktop.\"},\n{\"name\": \"Multi-Check\", \"kind\": \"thing\", \"quote\": \"To learn whether the Multi-Check was effective at causing, newcomers to publish new content edits\"},\n{\"name\": \"Reference Check\", \"kind\": \"thing\", \"quote\": \"deployed to all wikis where Reference Check is currently available on June 25, 2025.\"},\n{\"name\": \"Multi-Check A/B test\", \"kind\": \"thing\", \"quote\": \"we ran an A/B test with 12 Wikipedias.\"},\n{\"name\": \"Talk pages\", \"kind\": \"thing\", \"quote\": \"posting messages on inexperienced volunteers' talk pages to make them aware of the policies\"},\n{\"name\": \"Edit reversion\", \"kind\": \"thing\", \"quote\": \"the good-faith change(s) they arrived to the wiki seeking to make are undone (read: reverted), deleted\"},\n{\"name\": \"Challenge: inexperienced volunteers' changes break best practices\", \"kind\": \"statement\", \"quote\": \"the changes inexperienced volunteers publish often break established best practices and lead to undesirable outcomes\"},\n{\"name\": \"Project aim: relevant feedback during editing\", \"kind\": \"statement\", \"quote\": \"Offering inexperienced volunteers relevant and actionable feedback about Wikipedia policies in the precious moments\"},\n{\"name\": \"Theory of change: guidance enables proud, valued changes\", \"kind\": \"statement\", \"quote\": \"they will make changes they are proud of and that experienced volunteers value.\"},\n{\"name\": \"Newcomers feel safe when predicting alignment with norms\", \"kind\": \"statement\", \"quote\": \"will feel safe and motivated making changes to Wikipedia if they can accurately predict whether the changes\"},\n{\"name\": \"Norms must be legible and actionable while editing\", \"kind\": \"statement\", \"quote\": \"we first need to make the norms and standards that are currently in place legible and actionable to people while they are editing\"},\n{\"name\": \"Underrepresentation of Sub-Saharan Africa\", \"kind\": \"statement\", \"quote\": \"people from Sub-Saharan Africa represent only 1% of active unique editors\"},\n{\"name\": \"Editors in Sub-Saharan Africa contribute to English or French Wikipedia\", \"kind\": \"statement\", \"quote\": \"80% of registered editors in Sub-Saharan Africa contribute to English or French Wikipedia.\"},\n{\"name\": \"Movement struggles to retain non-Western editors\", \"kind\": \"statement\", \"quote\": \"The movement struggles to retain editors who live outside Europe and North America.\"},\n{\"name\": \"Limited initial rule set for reference detection\", \"kind\": \"statement\", \"quote\": \"The Editing Team arrived at the decision to *start* with a relatively limited and straightforward set of rules\"},\n{\"name\": \"Per-project configurability of Edit Check\", \"kind\": \"statement\", \"quote\": \"Edit Check will enable volunteers, on a per project basis to: Audit and edit the logic\"},\n{\"name\": \"Multi-Check increased edits with references not reverted\", \"kind\": \"statement\", \"quote\": \"Multi-Check caused statistically significant increases in the proportion of edits that include a reference and are not reverted within 48 hours\"},\n{\"name\": \"Multi-Check did not cause undesirable disruption\", \"kind\": \"statement\", \"quote\": \"without causing undesirable changes in edit completion or other forms of disruption (e.g. blocks).\"},\n{\"name\": \"Reduce unneeded source prompts for experienced volunteers\", \"kind\": \"statement\", \"quote\": \"Decrease the likelihood that Edit Check is creating more work for experienced volunteers by prompting newcomers\"}\n]}",
+    "tokens_in": 3301,
+    "tokens_out": 2859,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8110457cda269a6a1c82687ba9ba15a0cb75e4a832129059d8df4d9542cb3887": {
+    "content": "```json\n{\"mentions\": [\n{\"name\": \"Multi-check (references) feature\", \"kind\": \"thing\", \"quote\": \"Users are more likely to include at least one reference with their new content edits when multi-check (references) is available.\"},\n{\"name\": \"Reference Check\", \"kind\": \"thing\", \"quote\": \"To learn whether the Reference Edit Check is effective at causing **newcomers to make edits they intended and experienced volunteers value**, we conducted an A/B test with 15 Wikipedias.\"},\n{\"name\": \"Reference Check A/B test\", \"kind\": \"thing\", \"quote\": \"### Reference Check A/B Test\"},\n{\"name\": \"Multi-Check Phase 1 Impact Analysis\", \"kind\": \"thing\", \"quote\": \"### Multi-Check Phase 1 Impact Analysis\"},\n{\"name\": \"Leading Indicators (T388731)\", \"kind\": \"thing\", \"quote\": \"#### Leading Indicators (T388731)\"},\n{\"name\": \"Edit Check desktop experience redesign\", \"kind\": \"thing\", \"quote\": \"In December 2024, we released a new design for the Edit Check desktop experience.\"},\n{\"name\": \"Siderail\", \"kind\": \"thing\", \"quote\": \"This change shifted Edit Checks from appearing *within* articles to appearing *alongside* them, in a new \\\"siderail.\\\"\"},\n{\"name\": \"Test group\", \"kind\": \"thing\", \"quote\": \"Users in the `test` group were shown the Reference Check notice prompting them to decide whether the new content they were adding need a reference\"},\n{\"name\": \"Control group\", \"kind\": \"thing\", \"quote\": \"User in the `control` group were shown the default editing experience, even if they did not accompany the new content they were adding with a reference.\"},\n{\"name\": \"Revert rate metric\", \"kind\": \"thing\", \"quote\": \"New content edit revert rate **decreased by 8.6%** if Reference Check was available.\"},\n{\"name\": \"Edit completion rate metric\", \"kind\": \"thing\", \"quote\": \"The edit completion rate for sessions that were shown multiple checks within a session was **76.1% compared to 75%** for sessions shown only one check\"},\n{\"name\": \"Block rate metric\", \"kind\": \"thing\", \"quote\": \"There were **decreases or no changes** in the rate of users blocked after after being shown Reference Check and publishing an edit compared to users in the control group.\"},\n{\"name\": \"False negative rate metric\", \"kind\": \"thing\", \"quote\": \"There was a low false negative rate. Only **1.8%** of all published new content edits in the test group did not include a new reference and were not shown Reference Check.\"},\n{\"name\": \"False positive rate metric\", \"kind\": \"thing\", \"quote\": \"**6.6%** of contributors dismissed adding a citation because they indicated the new content being added does not need a reference.\"},\n{\"name\": \"Constructive retention rate metric\", \"kind\": \"thing\", \"quote\": \"Contributors that are shown Reference Check and successfully save a non-reverted edit are **16 percent more likely** to return to make a non-reverted edit in their second month\"},\n{\"name\": \"Proportion of new content edits with a reference metric\", \"kind\": \"thing\", \"quote\": \"*Proportion of new content edits with a reference*\"},\n{\"name\": \"Proportion of users publishing a new content edit with a reference metric\", \"kind\": \"thing\", \"quote\": \"*Proportion of users that publish at least one new content edit with a reference*\"},\n{\"name\": \"Guardrails\", \"kind\": \"thing\", \"quote\": \"#### Guardrails\"},\n{\"name\": \"Desktop platform\", \"kind\": \"thing\", \"quote\": \"There was a higher observed decrease in edit completion rate on mobile compared to desktop. On mobile, edit completion rate decreased by -24.3% while on desktop it decreased by -3.1%.\"},\n{\"name\": \"Mobile platform\", \"kind\": \"thing\", \"quote\": \"The highest observed increase was on mobile where contributors are **4.2 times more likely** to publish a constructive new content edit with a reference\"},\n{\"name\": \"Contributors from Sub-Saharan Africa\", \"kind\": \"thing\", \"quote\": \"New content edits by contributors from Sub-Saharan Africa are **53% less likely** to be reverted when Reference Check is shown to eligible edits.\"},\n{\"name\": \"Wikipedias in A/B test\", \"kind\": \"thing\", \"quote\": \"11 Wikipedias participated in the test. At each wiki, 50% of users were randomly assigned to a `test` group and 50% were assigned to a `control` group.\"},\n{\"name\": \"Reference Check is a net positive design change\", \"kind\": \"statement\", \"quote\": \"The findings above suggest this design change has been net positive.\"},\n{\"name\": \"Reference Check improves edit quality without disruption\", \"kind\": \"statement\", \"quote\": \"Reference Check caused an **increase in the quality of edits** newcomers publish and **did not cause any significant disruption**.\"},\n{\"name\": \"Default-on Reference Check expected to be net positive\", \"kind\": \"statement\", \"quote\": \"This combination is leading the Editing team to be confident that offering Reference Check as a default-on feature would have a net positive impact on all wikis\"},\n{\"name\": \"Multiple checks increase likelihood of including a reference\", \"kind\": \"statement\", \"quote\": \"Sessions shown multiple checks are **more likely to include at least one new reference** in the final published edit compared to sessions shown just a single check.\"},\n{\"name\": \"Multiple checks do not cause significant disruption\", \"kind\": \"statement\", \"quote\": \"indicating that multiple checks are not causing significant disruption or confusion to the editors.\"},\n{\"name\": \"No drastic decreases in edit completion from Reference Check\", \"kind\": \"statement\", \"quote\": \"We observed **no drastic decreases** in edit completion rate from intent to save (where Reference Check is shown) to save success overall or by wiki.\"},\n{\"name\": \"No decreases in edit completion for up to 5 checks\", \"kind\": \"statement\", \"quote\": \"There were **no decreases** in edit completion rate for up to 5 reference checks being presented in a single session\"},\n{\"name\": \"Revert rate decreased with multiple checks\", \"kind\": \"statement\", \"quote\": \"there was a **-34.7% decrease** in revert rate when directly comparing edits presented multiple checks compared to edits presented a single reference check\"},\n{\"name\": \"Design change decreased revert rate\", \"kind\": \"statement\", \"quote\": \"The revert rate of new content edits where Reference Check was activated decreased by **15.7%**.\"},\n{\"name\": \"Design change increased reference inclusion\", \"kind\": \"statement\", \"quote\": \"The proportion of new content edits that included a reference following the change increased **8%**.\"},\n{\"name\": \"Reference Check increased constructive edits with reference\", \"kind\": \"statement\", \"quote\": \"People shown the Reference Check are **2.2 times more likely** to publish a new content edit that includes a reference and is constructive (not reverted within 48 hours).\"},\n{\"name\": \"Reference Check increased constructive retention\", \"kind\": \"statement\", \"quote\": \"This increase was primarily observed for desktop edits. There was a non-statistically significant difference observed on mobile.\"},\n{\"name\": \"No significant change in revert rate for multi-check\", \"kind\": \"statement\", \"quote\": \"Overall, we did not identify any significant changes in new content edit revert rate between the control and test group.\"},\n{\"name\": \"Most multi-check edits shown 2 to 5 checks\", \"kind\": \"statement\", \"quote\": \"For edits shown multiple checks, the majority of edits (73%) were shown between **2 to 5 Reference Checks**.\"},\n{\"name\": \"Declined reference prompts decreased after design change\", \"kind\": \"statement\", \"quote\": \"The rate at which people *declined* to add a reference when Edit Check prompted them decreased **4.7%.**\"},\n{\"name\": \"No significant block rate change with multi-check\", \"kind\": \"statement\", \"quote\": \"**No significant changes** in the proportion of users blocked after being shown multiple Reference Checks compared to a single Reference Check.\"}\n]}\n```",
+    "tokens_in": 3340,
+    "tokens_out": 3080,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0299fa9ee36f8222508c61d011311a7a7ba7121b9d621e010b67591f91eaf245": {
+    "content": "{\"mentions\": [\n{\"name\": \"Edit Check project\", \"kind\": \"thing\", \"quote\": \"The viability of the features introduced as part of the Edit Check project depends on the impacts it causes and averts.\"},\n{\"name\": \"Participating wikis\", \"kind\": \"thing\", \"quote\": \"analyzed engagement data at the 11 participating wikis from 18 February 2024 through 4 April 2024\"},\n{\"name\": \"Analysis timing\", \"kind\": \"thing\", \"quote\": \"This analysis was completed on 16 April 2024\"},\n{\"name\": \"Engagement data\", \"kind\": \"thing\", \"quote\": \"analyzed engagement data at the 11 participating wikis\"},\n{\"name\": \"Newcomers\", \"kind\": \"thing\", \"quote\": \"Increase the quality of edits newcomers and Junior Contributors editing from within Sub-Saharan Africa publish in the main namespace\"},\n{\"name\": \"Junior Contributors\", \"kind\": \"thing\", \"quote\": \"newcomers and Junior Contributors editing from within Sub-Saharan Africa\"},\n{\"name\": \"Sub-Saharan Africa contributors\", \"kind\": \"thing\", \"quote\": \"newcomers or Junior Contributors from SSA that publish at least one new content edit that includes a reference\"},\n{\"name\": \"Experienced volunteers\", \"kind\": \"thing\", \"quote\": \"Comments/reports from experienced volunteers about the quality of edits\"},\n{\"name\": \"New and developing volunteers\", \"kind\": \"thing\", \"quote\": \"the percentage of new content edits new and developing volunteers make that include a reference\"},\n{\"name\": \"Visual editor\", \"kind\": \"thing\", \"quote\": \"the visual editor will prompt them to do so in cases where they have not done so themselves\"},\n{\"name\": \"Main namespace\", \"kind\": \"thing\", \"quote\": \"publish in the main namespace\"},\n{\"name\": \"Revision risk score\", \"kind\": \"thing\", \"quote\": \"have a *high* revision risk score\"},\n{\"name\": \"Edit Check default configurations\", \"kind\": \"thing\", \"quote\": \"audit and iterate upon Edit Check's default configurations\"},\n{\"name\": \"Edit Check feedback and calls to action\", \"kind\": \"thing\", \"quote\": \"the feedback and calls to action Edit Check presents them with\"},\n{\"name\": \"A/B test\", \"kind\": \"thing\", \"quote\": \"A/B test, qualitative feedback (e.g. talk page discussions, false positive reporting)\"},\n{\"name\": \"Qualitative feedback\", \"kind\": \"thing\", \"quote\": \"Qualitative feedback via channels like:Community Calls, talk pages, event organizers, etc.\"},\n{\"name\": \"Talk page discussions\", \"kind\": \"thing\", \"quote\": \"qualitative feedback (e.g. talk page discussions, false positive reporting)\"},\n{\"name\": \"Community Calls\", \"kind\": \"thing\", \"quote\": \"Qualitative feedback via channels like:Community Calls, talk pages, event organizers, etc.\"},\n{\"name\": \"Edit event actions (init, saveSuccess, abort)\", \"kind\": \"thing\", \"quote\": \"Proportion of edits that are started (`event.action` = `init`) that are successfully published (`event.action` = `saveSuccess`).\"},\n{\"name\": \"Abandon abort type\", \"kind\": \"thing\", \"quote\": \"indicated by `event.action` = `abort` and `event.abort_type` = `abandon`\"},\n{\"name\": \"Reverted edits\", \"kind\": \"thing\", \"quote\": \"add new content and are reverted within 48 hours\"},\n{\"name\": \"Citation reference\", \"kind\": \"thing\", \"quote\": \"Increase in the likelihood that someone includes a reference the next time they contribute new content.\"},\n{\"name\": \"Editing team qualitative assessment\", \"kind\": \"thing\", \"quote\": \"Qualitative assessment by the Edting team\"},\n{\"name\": \"Impact evaluation section\", \"kind\": \"thing\", \"quote\": \"This section describes the: 1. **Impacts** the features introduced as part of the Edit Check are intended to cause and avert\"},\n{\"name\": \"Evaluation outcome table\", \"kind\": \"thing\", \"quote\": \"| ID | Outcome | Data | Evaluation Method(s) |\"},\n{\"name\": \"Viability depends on impacts\", \"kind\": \"statement\", \"quote\": \"The viability of the features introduced as part of the Edit Check project depends on the impacts it causes and averts.\"},\n{\"name\": \"Increase quality of newcomer edits\", \"kind\": \"statement\", \"quote\": \"Increase the quality of edits newcomers and Junior Contributors editing from within Sub-Saharan Africa publish in the main namespace\"},\n{\"name\": \"Decrease in reverted or high-risk edits\", \"kind\": \"statement\", \"quote\": \"*Decrease* in the proportion of published edits that add new content and are reverted within 48 hours or have a *high* revision risk score\"},\n{\"name\": \"Increase likelihood of including references\", \"kind\": \"statement\", \"quote\": \"Increase the likelihood that newcomers and Junior Contributors editing from within Sub-Saharan Africa will accompany the new content they are adding with a reference\"},\n{\"name\": \"Newcomers feel safe and confident\", \"kind\": \"statement\", \"quote\": \"Newcomers and Junior Contributors will report feeling safe and confident making changes to Wikipedia\"},\n{\"name\": \"Experienced volunteers audit defaults\", \"kind\": \"statement\", \"quote\": \"Experienced volunteers will independently audit and iterate upon Edit Check's default configurations to ensure Edit Check is causing newcomers and Junior Contributors to make productive edits.\"},\n{\"name\": \"Increased awareness of referencing need\", \"kind\": \"statement\", \"quote\": \"Newcomers and Junior Contributors will be more aware of the need to add a reference when contributing new content\"},\n{\"name\": \"Edit quality decreases\", \"kind\": \"statement\", \"quote\": \"Edit quality decreases\"},\n{\"name\": \"Edits harder to patrol\", \"kind\": \"statement\", \"quote\": \"Edits become more difficult to patrol because unreliable citations are difficult to detect\"},\n{\"name\": \"Edit completion rate drops\", \"kind\": \"statement\", \"quote\": \"Edit completion rate drastically decreases\"},\n{\"name\": \"Edit abandonment rate rises\", \"kind\": \"statement\", \"quote\": \"Edit abandonment rate drastically increases\"},\n{\"name\": \"Blocks increase\", \"kind\": \"statement\", \"quote\": \"Blocks increase\"},\n{\"name\": \"High false positive or negative rates\", \"kind\": \"statement\", \"quote\": \"High false positive or false negative rates\"},\n{\"name\": \"Edit Check too resource intensive\", \"kind\": \"statement\", \"quote\": \"Edit Check is too resource intensive to scale\"},\n{\"name\": \"No efficiencies emerge over time\", \"kind\": \"statement\", \"quote\": \"Efficiencies do *not* emerge over time making each new Edit Check as \\\"expensive\\\" to implement as the first one\"}\n]}",
+    "tokens_in": 2439,
+    "tokens_out": 3057,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "25d95df42e8a998d081798edf078db6134995a4c0caf5bee86969e1c41f2d149": {
+    "content": "{\"mentions\": [\n{\"name\": \"WikiNPOV Drift Detector\", \"kind\": \"thing\", \"quote\": \"WikiNPOV Drift Detector: ML tool for detecting neutrality drift in Wikipedia articles over time\"},\n{\"name\": \"Wikipedia:WikiProject_AI_Tools\", \"kind\": \"thing\", \"quote\": \"Wikipedia:WikiProject_AI_Tools | Constructive uses of LLMs and AI to support editors.\"},\n{\"name\": \"Wikidata:ProVe\", \"kind\": \"thing\", \"quote\": \"A tool that provides information about the quality of the references of Wikidata items\"},\n{\"name\": \"copying-check.js\", \"kind\": \"thing\", \"quote\": \"User:SodiumJS/copying-check.js | Client-side copying detector\"},\n{\"name\": \"AI article improvement suggestions wish\", \"kind\": \"thing\", \"quote\": \"Wish: Apply AI to article improvement suggestions on the homepage\"},\n{\"name\": \"Mopping with the tap open discussion\", \"kind\": \"thing\", \"quote\": \"Wikimedia-l: Mopping with the tap open | A discussion wherein Romaine describes a pattern of people who are new adding information to Wikipedia without citing source(s).\"},\n{\"name\": \"Eno-Prompt\", \"kind\": \"thing\", \"quote\": \"Model: meta:Eno-Prompt | A project to train a fine-tuned open-source LLM (large language model) that will detect disinformation based on linguistic analysis.\"},\n{\"name\": \"Counter-Misinformation Dynamics paper\", \"kind\": \"thing\", \"quote\": \"Paper: Counter-Misinformation Dynamics: The Case of Wikipedia Editing Communities during the 2024 US Presidential Elections\"},\n{\"name\": \"Editnotices pop-ups wish\", \"kind\": \"thing\", \"quote\": \"Wish: Make editnotices display as pop-ups\"},\n{\"name\": \"Spelling checker scripts\", \"kind\": \"thing\", \"quote\": \"A tool that checks pages loaded in the browser against a list of common spelling errors.\"},\n{\"name\": \"Error Finder\", \"kind\": \"thing\", \"quote\": \"Error Finder | A tool to find common errors in Persian texts\"},\n{\"name\": \"Copy-paste warning wish\", \"kind\": \"thing\", \"quote\": \"Wish: Warn when large amount of content has been copy-pasted\"},\n{\"name\": \"Articles sans sources WikiProject\", \"kind\": \"thing\", \"quote\": \"A WikiProject intended to add sources to articles that need them\"},\n{\"name\": \"CopyPatrol\", \"kind\": \"thing\", \"quote\": \"CopyPatrol | Tool that allows you to see recent Wikipedia edits that are flagged as possible copyright violations\"},\n{\"name\": \"Automatically Neutralizing Subjective Bias paper\", \"kind\": \"thing\", \"quote\": \"Method for automatically bringing inappropriately subjective text into a neutral point of view\"},\n{\"name\": \"Citation watchlist\", \"kind\": \"thing\", \"quote\": \"Wikipedia:Citation watchlist | User script that adds visual indicators to watchlist and recent changes entries when unreliable sources are added to articles.\"},\n{\"name\": \"Internet Archive Reference Explorer\", \"kind\": \"thing\", \"quote\": \"Internet Archive Reference Explorer | Explore references included in Wikipedia articles via a range of criteria\"},\n{\"name\": \"WikiScore\", \"kind\": \"thing\", \"quote\": \"WikiScore | A tool created to validate edits and count scores of participants in wikicontests.\"},\n{\"name\": \"Earwig's Copyvio Detector\", \"kind\": \"thing\", \"quote\": \"Earwig's **Copyvio Detector** | This tool attempts to detect copyright violations in articles.\"},\n{\"name\": \"CiteUnseen\", \"kind\": \"thing\", \"quote\": \"CiteUnseen | A user script that adds categorical icons to Wikipedia citations\"},\n{\"name\": \"Credibility bot\", \"kind\": \"thing\", \"quote\": \"Credibility bot | Monitors and collects data on source usage within Wikipedia articles\"},\n{\"name\": \"Salebot\", \"kind\": \"thing\", \"quote\": \"Salebot ( French Wikipedia) | A counter-vandalism bot that uses regex to identify issues.\"},\n{\"name\": \"Edit intros\", \"kind\": \"thing\", \"quote\": \"Edit intros ( English Wikipedia) | A message is shown automatically when editing a page categorized as either Category:Living people or Category:Possibly living people.\"},\n{\"name\": \"Edit notices more visible in Visual Editor\", \"kind\": \"thing\", \"quote\": \"Make edit notices more visible in Visual Editor\"},\n{\"name\": \"Reference requirement for new article creation wish\", \"kind\": \"thing\", \"quote\": \"Wish: Reference requirement for new article creation | Require new article to include references\"},\n{\"name\": \"Edit Notices\", \"kind\": \"thing\", \"quote\": \"Edit Notices | Enables individual volunteers and projects to display a custom notice above the edit form\"},\n{\"name\": \"Page notices\", \"kind\": \"thing\", \"quote\": \"Page notices\"},\n{\"name\": \"Maintenance templates\", \"kind\": \"thing\", \"quote\": \"Maintenance templates\"},\n{\"name\": \"Extension:AbuseFilter\", \"kind\": \"thing\", \"quote\": \"Extension:AbuseFilter | Enables privileged users to set specific actions to be taken when actions by users, such as edits, match certain criteria.\"},\n{\"name\": \"Extension:Disambiguator\", \"kind\": \"thing\", \"quote\": \"Extension:Disambiguator | Displays a notification in the 2006/2010 *wikitext* editor whenever one adds a link to a disambiguation page.\"},\n{\"name\": \"ORES\", \"kind\": \"thing\", \"quote\": \"ORES |  | Halfak (WMF)\"},\n{\"name\": \"Suggested Edits\", \"kind\": \"thing\", \"quote\": \"Suggested Edits\"},\n{\"name\": \"CiteHighlighter\", \"kind\": \"thing\", \"quote\": \"CiteHighlighter | Highlights 1800 sources green, yellow, or red depending on their reliability.\"},\n{\"name\": \"Checkwiki\", \"kind\": \"thing\", \"quote\": \"Checkwiki | Helps clean up syntax and other errors in the source code of Wikipedia\"},\n{\"name\": \"Edit Diff Tagging\", \"kind\": \"thing\", \"quote\": \"Edit Diff Tagging | Showcases all the different tags that can be automatically determined\"},\n{\"name\": \"CivilityCheck\", \"kind\": \"thing\", \"quote\": \"CivilityCheck | A project to evaluate the civility in the comments of Wikipedia discussions\"},\n{\"name\": \"BOTutor\", \"kind\": \"thing\", \"quote\": \"BOTutor | A bot that sends a message to people who attempt to publish an edit that triggers an existing set of rules\"},\n{\"name\": \"Gadget-autocomplete.js\", \"kind\": \"thing\", \"quote\": \"Gadget-autocomplete.js\"},\n{\"name\": \"Text reactions\", \"kind\": \"thing\", \"quote\": \"Text reactions | A *proposal* that would make it possible for the editing interface to *react* to what the people enter in the editing area\"},\n{\"name\": \"Editwizard\", \"kind\": \"thing\", \"quote\": \"Editwizard | A step-by-step process for guiding newcomers to source the content they are attempting to add to Wikipedia articles\"},\n{\"name\": \"Headbomb/unreliable\", \"kind\": \"thing\", \"quote\": \"Headbomb/unreliable | \\\" The script breaks down links to various sources in different 'severities' of unreliability.\"},\n{\"name\": \"The Wikipedia Adventure\", \"kind\": \"thing\", \"quote\": \"The Wikipedia Adventure | Game based on the tech of Extension:GuidedTour that teaches basic wikitext markup\"},\n{\"name\": \"w:Help:Introduction\", \"kind\": \"thing\", \"quote\": \"w:Help:Introduction | The primary tutorial for new editors at English Wikipedia\"},\n{\"name\": \"HighlightUnreferencedPassages\", \"kind\": \"thing\", \"quote\": \"User:Phlsph7/ HighlightUnreferencedPassages | A user script to highlight passages that lack references with a red background.\"},\n{\"name\": \"Volunteers aim to educate newcomers\", \"kind\": \"statement\", \"quote\": \"Proactively** educate and guide newcomers to make changes they feel proud of and changes that improve Wikipedia\"},\n{\"name\": \"Volunteers aim to prevent destructive changes\", \"kind\": \"statement\", \"quote\": \"**Prevent** people from publishing destructive changes, *and*\"},\n{\"name\": \"Volunteers aim to react to and moderate changes\", \"kind\": \"statement\", \"quote\": \"**React** to and moderate changes to Wikipedia articles.\"},\n{\"name\": \"Editing Team inspired by volunteer efforts\", \"kind\": \"statement\", \"quote\": \"The Editing Team and this project have been inspired by these efforts, some of which are listed below.\"}\n]}",
+    "tokens_in": 3743,
+    "tokens_out": 4108,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a654abe7509f5b4a716b07cf7a6ee311c1922e36c7bfb9a6d60809737657d041": {
+    "content": "{\"mentions\": [\n{\"name\": \"Unreferenced passage identification tool\", \"kind\": \"thing\", \"quote\": \"Its main purpose is to help users quickly identify unreferenced passages, paragraphs, and sections in mainspace articles and drafts\"},\n{\"name\": \"Visual editor\", \"kind\": \"thing\", \"quote\": \"Wish: Add notice to the visual editor that unsourced edits may be reverted\"},\n{\"name\": \"Publish changes dialogue\", \"kind\": \"thing\", \"quote\": \"A notice in the \\\"Publish changes\\\" dialogue of the visual editor that states that unsourced edits will be reverted\"},\n{\"name\": \"SpamBlacklist\", \"kind\": \"thing\", \"quote\": \"Warn when the url added as reference is registered in the SpamBlacklist, and thus prevent the warning from appearing when saving the page.\"},\n{\"name\": \"Edit Filter #686\", \"kind\": \"thing\", \"quote\": \"Edit FIler #686 | Edit Filter that is triggered when a new user possibly adding unreferenced material to BLP\"},\n{\"name\": \"WikiLearn\", \"kind\": \"thing\", \"quote\": \"WikiLearn | Platform for training\"},\n{\"name\": \"DannyS712/copyvio-check.js\", \"kind\": \"thing\", \"quote\": \"Automatically checks the copyvio percentage of new pages in the background and displays this info with a link to the report\"},\n{\"name\": \"Page curation toolbar\", \"kind\": \"thing\", \"quote\": \"displays this info with a link to the report in the 'info' panel of the Page curation toolbar\"},\n{\"name\": \"XLinkBot\", \"kind\": \"thing\", \"quote\": \"A bot that warns people who have added an external link that is inappropriate in some way.\"},\n{\"name\": \"Phlsph7\", \"kind\": \"thing\", \"quote\": \"Its main purpose is to help users quickly identify unreferenced passages, paragraphs, and sections in mainspace articles and drafts | Phlsph7 |\"},\n{\"name\": \"User:Lectrician1\", \"kind\": \"thing\", \"quote\": \"A notice in the \\\"Publish changes\\\" dialogue of the visual editor that states that unsourced edits will be reverted | User:Lectrician1 |\"},\n{\"name\": \"User:DSan\", \"kind\": \"thing\", \"quote\": \"Warn when the url added as reference is registered in the SpamBlacklist, and thus prevent the warning from appearing when saving the page. | User:DSan |\"},\n{\"name\": \"User:Rich Farmbrough\", \"kind\": \"thing\", \"quote\": \"Edit Filter that is triggered when a new user possibly adding unreferenced material to BLP | User:Rich Farmbrough |\"},\n{\"name\": \"DannyS712\", \"kind\": \"thing\", \"quote\": \"Automatically checks the copyvio percentage of new pages in the background | DannyS712 |\"},\n{\"name\": \"Versageek\", \"kind\": \"thing\", \"quote\": \"A bot that warns people who have added an external link that is inappropriate in some way. | Versageek, Beetstra |\"},\n{\"name\": \"Beetstra\", \"kind\": \"thing\", \"quote\": \"A bot that warns people who have added an external link that is inappropriate in some way. | Versageek, Beetstra |\"},\n{\"name\": \"Wish to notify that unsourced edits may be reverted\", \"kind\": \"statement\", \"quote\": \"Wish: Add notice to the visual editor that unsourced edits may be reverted\"},\n{\"name\": \"Wish to warn on SpamBlacklisted reference URLs\", \"kind\": \"statement\", \"quote\": \"Wish: Warn when adding a url reference that matches the SpamBlacklist\"},\n{\"name\": \"Edit filter targets new users adding unreferenced BLP material\", \"kind\": \"statement\", \"quote\": \"Edit Filter that is triggered when a new user possibly adding unreferenced material to BLP\"},\n{\"name\": \"Copyvio check runs in background on new pages\", \"kind\": \"statement\", \"quote\": \"Automatically checks the copyvio percentage of new pages in the background\"},\n{\"name\": \"XLinkBot warns about inappropriate external links\", \"kind\": \"statement\", \"quote\": \"A bot that warns people who have added an external link that is inappropriate in some way.\"}\n]}",
+    "tokens_in": 1256,
+    "tokens_out": 2310,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d27f232b325353c874beebdd84ee7c36ee3161b4c3719116a07200ac712b1357": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.6}",
+    "tokens_in": 19988,
+    "tokens_out": 196,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "77f2dd1122298550df271b086b53379c53d46113dbe1e7c1b1abecc6784fb040": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.8}",
+    "tokens_in": 20191,
+    "tokens_out": 155,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fa34e9bcc9a97b8b08e6a4a82b29d91ff4201a9cae198892e9cdd567368c81de": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.6}",
+    "tokens_in": 20149,
+    "tokens_out": 181,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "94c04cfc1baa0ec605ac826b20db567aac6f2394d0683bca09d313d28cdd0fc3": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.6}",
+    "tokens_in": 20050,
+    "tokens_out": 208,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c5d42b2beeadb477fdff5b82a1e34c49613e81a6e8d583e659fb84a2566758e3": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.72}",
+    "tokens_in": 20167,
+    "tokens_out": 177,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2f644b8fa2cbd3d60c8de21c00fd15c7380c3fa90b10deed86d3c608c16cba90": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20101,
+    "tokens_out": 153,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "18acbff82f99ecb7c948c5c87b89ebd000f89e1b2d776191e459e3ccd9ed6d04": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.8}",
+    "tokens_in": 20190,
+    "tokens_out": 147,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e4dea5236b826219054f97aea065afa2d6b0b7fb4763751577fa9b7b59c29719": {
+    "content": "{\"class\": \"ux.uxapplication\", \"confidence\": 0.4}",
+    "tokens_in": 20122,
+    "tokens_out": 408,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cac4ba1883071368ef77f4d84ebf34b83cd9850e45acbb860222437136709c08": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
+    "tokens_in": 20249,
+    "tokens_out": 58,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3f294bea054ea008c5a9686f4d4bb41b7156acb6e86ba9a35242063adc391349": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.7}",
+    "tokens_in": 20220,
+    "tokens_out": 235,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8a04b87c243584db1e3b9e7bc8a419be430429f6ad038a7454f5707f7c0c5859": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.72}",
+    "tokens_in": 20244,
+    "tokens_out": 150,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ef32f5679d358a09a6bf938ff634009847d67384c4c96e73a8cc86a406405c12": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.7}",
+    "tokens_in": 20230,
+    "tokens_out": 157,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0b660c506f30326f4cd13e663476742cde28aefac3732902bbf1705265285415": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20254,
+    "tokens_out": 57,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1164a483f2bbede8cd76c4b1f2888fc7c592e778046dbcf7ac6104ed1c9f327b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20169,
+    "tokens_out": 70,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "82c936c06dd98f6db8019736404a23ef9d51fb9b66da9a2ddf1aeda618ba1d91": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.8}",
+    "tokens_in": 20374,
+    "tokens_out": 153,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f0f1e935ed7d07a4de622c34ff91e7d78a9ccf41327ad07b0ba2a7d6524d6df8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20356,
+    "tokens_out": 93,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9785a192e746e2793a2ffc1818badd6a2060f3839d73917d236ef89bcdb7ea53": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.8}",
+    "tokens_in": 20336,
+    "tokens_out": 157,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e7267628197081cc4ac7cc4b3effc0fefe32f106fbeddf7a8b9f430de4177b4d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20320,
+    "tokens_out": 145,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f7ee95dac64db10e7b416e302dadd108d15a859c0a0193831d8e40b8e562a651": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.55}",
+    "tokens_in": 20356,
+    "tokens_out": 157,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4a96e3813a4addfdafa7510aea10aa660be06853d06b0179e6dab605393913e8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20350,
+    "tokens_out": 167,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e0321456a1e3a3745ac51baa3f7251a1128ec12d616981d768958951af890b93": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20306,
+    "tokens_out": 140,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cc0097226a0974bfb0c059acb7a76a9c53f736e2df95f24b27bb40b9e06ec93d": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.5}",
+    "tokens_in": 20341,
+    "tokens_out": 214,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f945bcc46be03e1b781ebe34f46f59b5651169406e9462cab85205db823b1dd0": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.5}",
+    "tokens_in": 20327,
+    "tokens_out": 229,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e267cd71cb072a90d0010749c280069d3b70996bee7c5e966098535849b6cfca": {
+    "content": "{\"class\": \"ux.actioncomponent\", \"confidence\": 0.7}",
+    "tokens_in": 20323,
+    "tokens_out": 162,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "df1e744e35fe8802b56b246efdb931a15f7998346ef10b37aaedf61e72137dcd": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20320,
+    "tokens_out": 169,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b9f6d6a1a9e12a9d86fb93381fe9349b441363942832aa50738cb45acaf59763": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20314,
+    "tokens_out": 140,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "410b94e4f2f3708d47bc7b5cb95dfb1d1fd24a8dd52a4a4a76b12898e93a4756": {
+    "content": "{\"class\": \"ux.view\", \"confidence\": 0.4}",
+    "tokens_in": 20344,
+    "tokens_out": 351,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "24b1682fe3be130012cc67938e36df9f97c2afd90aba31a80899e1f1d9592c75": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20317,
+    "tokens_out": 252,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c583dcce280768bfb9ca8c62fb4a279568302370c47cb3c79505464cde4952e1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20309,
+    "tokens_out": 198,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "223091f62b658ba2a9c40d5b0846dc11e4223c01f8d82be890abebf3d7322c91": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19998,
+    "tokens_out": 124,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b69ffc55c05b911e91b7cafef4abaa5f5cbcd377dbda7e15e6db68f9cb4e21fa": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20306,
+    "tokens_out": 159,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e7b001b85b353beb83b40e3f8e62f72cb512293a0dfbc5625e1f16bca7d64755": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.6}",
+    "tokens_in": 20064,
+    "tokens_out": 204,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0980ca8d6c8a0113ff056fbefe44499fe265904a381ceb95eae93f3e250cdc89": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20343,
+    "tokens_out": 187,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "733a67460517db6cea6650266c38c7666b077694446e1b4f8490a725a627bf77": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.6}",
+    "tokens_in": 20344,
+    "tokens_out": 259,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6f035178394a3b712c1d85d8c09e86ee7c7bc6358b4ff3c86d234a2dd70906f6": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.6}",
+    "tokens_in": 20413,
+    "tokens_out": 303,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "44a52119cb29e05edc9c7a09c0673f819d2c46f962f6151e5f09cafaec4879ae": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.7}",
+    "tokens_in": 20348,
+    "tokens_out": 110,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "09ee3c4aecea23e435553185189140f59b8ead3c82e2e974708d54ceb0fac80e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20371,
+    "tokens_out": 176,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "89ca5f787b87fb6f882bf340d1ee1bed913243222e56f35e5a064579f05d3fa9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20310,
+    "tokens_out": 175,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6290700520a228d17111ce296334087fd651a25d42cc3f88bba108f3a9c02d2b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20367,
+    "tokens_out": 116,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3ac90ff326dd41822df5c31a00caa7841cefbefdb7679638ffb69d2ef39352cd": {
+    "content": "{\"class\": \"product.softwarecapability\", \"confidence\": 0.5}",
+    "tokens_in": 20316,
+    "tokens_out": 332,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5ae4f3ec4e8e2bd10a0c3bcd40dce26daea463a09f98ab61ce63fcc953556975": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20299,
+    "tokens_out": 210,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a4d80e6b52904d31afb216cfaf7973e8e2bc628938c28536e5fefc65e42b8946": {
+    "content": "{\"class\": \"product.softwarecapability\", \"confidence\": 0.55}",
+    "tokens_in": 19993,
+    "tokens_out": 241,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0be62c0bd151be7f4fcb9c736c5d5bd22a922580c6062113daf7b359ec776685": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.5}",
+    "tokens_in": 20103,
+    "tokens_out": 224,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ee8becaf8de8a8e8de2062b66747083c58826e69acddf6e2ed0a47569550d0f6": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.85}",
+    "tokens_in": 20169,
+    "tokens_out": 119,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "34a149a367447998077570c4451f88d88a095d70cd5f9c0342da1708540b3fea": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.9}",
+    "tokens_in": 20294,
+    "tokens_out": 114,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c65415b12ffaf0ef0eff58fe9341e9a70a37d7d7e50706668ff8037c3c4fde2d": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.8}",
+    "tokens_in": 20325,
+    "tokens_out": 154,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "acfaad288aaf2f16a5bc21e351c46aaf875db9bcc3d4c132eb58c917ea2bbbef": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20318,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5d78cc112f0df92b4036b688964447ab4c25fd696690d7a48a0c3b0d603b4113": {
+    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.4}",
+    "tokens_in": 20089,
+    "tokens_out": 275,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "60cadb8daabe9d7c949c227f704522d52416aef675f7b276fc12f336b4f64f99": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.85}",
+    "tokens_in": 20319,
+    "tokens_out": 114,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fde701488cc790753e8c27d66df1a9f5eac0d6fcf554bc278ec6ee1739ae4617": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.8}",
+    "tokens_in": 20327,
+    "tokens_out": 89,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9c6470c386ffeb169fe8cb3720d3a36f678fa00a20da92777259260a68151f34": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20309,
+    "tokens_out": 240,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "530ed3222c927e737a92a7217f05ddf738eeb29305ee8d47124e8d5baf78cfc1": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.5}",
+    "tokens_in": 20315,
+    "tokens_out": 314,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9041d20c128d6a0706f7cd327222ee540bbc40933ed941b2454c3d71fed76c43": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20347,
+    "tokens_out": 159,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "07fc4e0f76f542d7e89abe4ffe0b65304ab7cd0f1721b386ab5f37b458cf96d5": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.7}",
+    "tokens_in": 20326,
+    "tokens_out": 125,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3aeac11369f8ba6b5c81c76cbe2cc67636b01021881b4a378951edaf5ef4ff97": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20340,
+    "tokens_out": 77,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "57d37dc36e6c41ef0f872ab14a42fdd85772461f4feb797aea9d198f1c22c6ea": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20316,
+    "tokens_out": 396,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "faaea114e9c3e4d15ce0949bae4d6685e495b027cb59df1058b3e33b236bfc62": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20325,
+    "tokens_out": 91,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "32ecc42364374447e87e41383dda596ae4138a79dbc8c12bc91a7407c4953c64": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20329,
+    "tokens_out": 58,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e8d4e7baaeb0df7ef8d092e8d3996cdcc8462b4110f380eac6120185ab25b0c3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20276,
+    "tokens_out": 105,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0665ab4db2b34cd3286a68310aece1eebce668464eeacca824a0c4d4bf1b6f1d": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.4}",
+    "tokens_in": 20364,
+    "tokens_out": 577,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e4b1699d44f1e0324c42dbc3cdbf431336794c70f8bb442ba1d59601afabaa99": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20316,
+    "tokens_out": 94,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "82a70d9c10f3de54e661ecd374aaea31e33ad3d0290c75429e6fc5be6da7c6f2": {
+    "content": "{\"class\": \"ux.layoutconfig\", \"confidence\": 0.4}",
+    "tokens_in": 20185,
+    "tokens_out": 314,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "15aa1311a8da1a0aa357dc9c7382d1b5a28fc96058f3d609534ae66e57ed091f": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.5}",
+    "tokens_in": 20166,
+    "tokens_out": 214,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0478ea7dd4a07c10bf0f0cb21b5b4d0dc0e0007572167b2f7625d376f0e624c9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20100,
+    "tokens_out": 248,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a48a120db774996ff32a4e5bdfce0e2142720b44b2065f905ccf277d9e39acb1": {
+    "content": "{\"class\": \"ux.view\", \"confidence\": 0.45}",
+    "tokens_in": 20265,
+    "tokens_out": 357,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f0cc54fd3f59def75bd3d7d495dc1b171f820f618c9e61dde309054ac54bb801": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20210,
+    "tokens_out": 161,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5a4af194dcbd7aa27b42f1c5cfe1f205e7d526a86a3fd2a45a2e2d91b4c2710f": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.6}",
+    "tokens_in": 20350,
+    "tokens_out": 155,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "adede90e61da208f55d11ee55c9f478b45b3bc386921ed6d4995c74ecf598d68": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20145,
+    "tokens_out": 254,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2c127bc566eb2cde1fa43ca2822fc26f4f389b665056df308b09584c71a7af7e": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20345,
+    "tokens_out": 198,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "da0821a0d6006ddead888f525daa27139442e8bc17958b08e64e8a1149321d56": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.5}",
+    "tokens_in": 20326,
+    "tokens_out": 352,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "de0a1820ee8ae4e19f7b09f38201c75a47f35920850f39d324b4c4a1107f9fcb": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.5}",
+    "tokens_in": 20331,
+    "tokens_out": 285,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c2da98cbc4d2e0863523d7511084c976564c9d137a756ce31ee66258374bef27": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.4}",
+    "tokens_in": 20295,
+    "tokens_out": 434,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "afee8428afd202dc5fb6645961dcb06df50b0362150d1ecfc10885751e3911e2": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20330,
+    "tokens_out": 197,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2b51475e5fb295238e921d5f4fe8121d25cfcff9a78a321d40c62550af72daa0": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.4}",
+    "tokens_in": 20375,
+    "tokens_out": 343,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "057d44b6777c704e0f0282f7e043e0cf985a833d2ec386d8e4c3ecc84c65b149": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 19917,
+    "tokens_out": 253,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "390d189f0d851146859cac954ccc49784541836bfb1fe485266f955d57c59fb4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20349,
+    "tokens_out": 364,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "96414340a05a53279d17743cf63943cd75851b776e8a12dc3d56b8a2f3a73da4": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.6}",
+    "tokens_in": 20356,
+    "tokens_out": 194,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b1a808642c82d6afeb5cc0fba0e5f776e2d94a27321d5e24d29828dbb6ae2877": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.55}",
+    "tokens_in": 20014,
+    "tokens_out": 237,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "db90c5c16d4ce8cf20ed337ceaa3100a182a245a25acde76b33a1a29566fe890": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.5}",
+    "tokens_in": 20062,
+    "tokens_out": 426,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e7083ea04a2ef763115b7d27a9b1d486f5b108bbca4de6e9c4608219557b6398": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.8}",
+    "tokens_in": 19977,
+    "tokens_out": 158,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c70927a81594f5ce9967b2b6b0ea7ab139e1940eabb0bcac7f0d873f1198e973": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20289,
+    "tokens_out": 71,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "67f26be0bb1b2a4cfff0eb545b05087c1865f2b493916e3674309ad5763e8721": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20308,
+    "tokens_out": 132,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "aa6530b60050755998d5d62106c80b022a9edaa022ce0589824f5ee3ef7ddc3e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20353,
+    "tokens_out": 210,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "faced231dec244bc89ea85cebf77f2575429cee0a1302607695065da983a10f6": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.4}",
+    "tokens_in": 20358,
+    "tokens_out": 225,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a72a9490e5c4f3608f368711c5c1980f6fc48cd465821fadd2dd6b8ee3eb6174": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 19960,
+    "tokens_out": 177,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "aa2e7e1b689ae35c95e99a89654941973e0f9d8cad607f35a3c2ba574285acd1": {
+    "content": "{\"class\": \"ux.subview\", \"confidence\": 0.55}",
+    "tokens_in": 20371,
+    "tokens_out": 300,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8d455343ab8f7406e8f183f8757d83502200b999430c15a16eb0022679bb1a4e": {
+    "content": "{\"class\": \"testing.contextvariation\", \"confidence\": 0.45}",
+    "tokens_in": 20027,
+    "tokens_out": 340,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0dba17d72d895459006231a46f3d6fe827da1e03c68154068871f4dda487205f": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.35}",
+    "tokens_in": 20321,
+    "tokens_out": 302,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "44224a063e8339366757dd24a397b72a43211f87573e5220d23ca0cdf2c384d9": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.35}",
+    "tokens_in": 20379,
+    "tokens_out": 441,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "48b2b1294dd358e6b5677290f5cd135822b69b17ede29f933107fff96ab96397": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.35}",
+    "tokens_in": 20264,
+    "tokens_out": 308,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "aa51c59129e91145d4865bf54dddc8df5350132cee2d07e2028c200c5d88a0b6": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.4}",
+    "tokens_in": 20215,
+    "tokens_out": 354,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a3a0feb2793883e04ed1e2c9d6ab5cba8dee174e9c8c70906ba31c62a1b01e33": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.45}",
+    "tokens_in": 20141,
+    "tokens_out": 316,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0253f439cb731e8fb087f9a5357e31405c03cad1955411ab038b24020d13a78f": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.4}",
+    "tokens_in": 19917,
+    "tokens_out": 291,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8b32d7170f1ced9fa27468ed587195720441eb13cbb4a213a857444016362ef9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20288,
+    "tokens_out": 97,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f7dd0d3f527ba051bbaee7261efbcf5e961b04f0cac5c9d4dd24a9c77a275505": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20353,
+    "tokens_out": 68,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5463c793814efc704b66fece5a6242fdeff0b9230c9950d75bb6e41d95e5f33f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20385,
+    "tokens_out": 511,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bd7e66b0002de5d18cb70617fc49da97bfe9c83a5f6a1ccd6fbbbca77d690091": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20176,
+    "tokens_out": 321,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "298517f8c8fff7878851073b3464fd9dc3b07a977e94f93761d4f8da8d9f13ce": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20333,
+    "tokens_out": 183,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8b554316e85e62ff6123f58a246ddca2465eea517e21316a68c57876ccc3817b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20101,
+    "tokens_out": 258,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b86a7bb36f48eb6c7a6566f44a125efef4593039ce98899fdfcc8092d4ed0f9c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20356,
+    "tokens_out": 311,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e3f9b26ecbf6b7cdfaa9f04e8bab1866085efae098a2327023e7e1fa434405fb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20376,
+    "tokens_out": 359,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "129b234c7761c62d66b9dd5d018d7efb2220af2367709f55a7cd34146d109216": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20376,
+    "tokens_out": 255,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "41a181067999b4f93d94bf503df90226675f468ef25efd5015298fafb73939ff": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
+    "tokens_in": 20380,
+    "tokens_out": 251,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4e87d6d19c4e82453684427e302918bddec8837252e2297702b936b0f7cd64a7": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20349,
+    "tokens_out": 223,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4653ff50beb8e78fcd6061ecaa58241b84762a8171054eb9756690fc94974424": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20372,
+    "tokens_out": 175,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "48a481dce710704158a1657aaffa24e7f0d2c0264b381ef935191e4b444a541f": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20274,
+    "tokens_out": 177,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8e952973ff6e7352c38be64b4fb7d247a7f6df4e96014703290ff0f4e2fecb61": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20393,
+    "tokens_out": 271,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ea53cf35f98da488c86dc36c272fa06ba738e23dc0f9df749a372bab58cd31bb": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20172,
+    "tokens_out": 209,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "68fe2cb966cc693b3a6df5397297466d37b16b4e9512b9716c04b271616c6b17": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.55}",
+    "tokens_in": 20369,
+    "tokens_out": 250,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "71bbc79bf58775e6cad3738e1aa165f5cd91a8d0a68db6c32e2da6cc99acecd6": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20102,
+    "tokens_out": 200,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d66a64d0894f90ce78ff6fdf291ba66031be3551de8ec7d357776ac0c42f421a": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.5}",
+    "tokens_in": 20360,
+    "tokens_out": 225,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "22f9f77e5b7851ee3154c2f75a5fbf195f7e9bf1339ca286f2e56796aa0b20c4": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
+    "tokens_in": 20355,
+    "tokens_out": 258,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "42e17a58aaa14de7360e14a65d8dfccfcb9fe250ae284abfa8b69fa81af11078": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
+    "tokens_in": 20370,
+    "tokens_out": 346,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6b61aaa2dc397dd441927f1f43ecc596ebf407e9b84ec6ae3911f46adf9f11da": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
+    "tokens_in": 20367,
+    "tokens_out": 188,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3d020a2d73548bf919dd1a70850c360f1f7817f4fac49b1a56d4188c7d02b4ae": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20401,
+    "tokens_out": 172,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bbd0b93a900cbb92467e122e7cd9f4df21b00cf6be673a8b9059c623f43fa2a5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20014,
+    "tokens_out": 164,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "87161a47ffa7f3f1edb52a66f50d9539e3f6be9c1d75469db3015bb578c49bfa": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20373,
+    "tokens_out": 196,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fe5ff2172474925042fe77d7d07b5fe7b4eb2ce59a49b934843c20b48c282d2f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19964,
+    "tokens_out": 120,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2b761f3fdd9fbc1fe30af826ed8c9a48f6aa02fb7abbca09f3f066dee1e7c3e7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19986,
+    "tokens_out": 119,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c2d58a05d90767743be50e4a4193bbd8187f2a37ab4da47452394f7d3d0d5b03": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.4}",
+    "tokens_in": 20049,
+    "tokens_out": 332,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d8b25c878d5df8e545a66eeeb155f1f6909aac695c5c7e84b55b7256e825f1a4": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.7}",
+    "tokens_in": 20396,
+    "tokens_out": 139,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7bc06f2bc026c479c969e1de0a4e7f18f2c548ea13ed7c2d4f8634f249dece2c": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.8}",
+    "tokens_in": 20295,
+    "tokens_out": 149,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "af5093517e94bd6bdb2e248be5ee36d8c5c4fbeb38d730baa039d0392980c0be": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20205,
+    "tokens_out": 180,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "065e56381836bb162aae304c685ae53efdc084caef4dfe659acb018331bc94f8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20257,
+    "tokens_out": 109,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "473965853a0fecaba45b6bb5075d68311cc110660ec7524fc21fd7cb86999070": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.5}",
+    "tokens_in": 20357,
+    "tokens_out": 320,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b66b6264d3515d92f3fb21a2027e05d2a39f7cbff2b4c22f9ae42087825e193b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20335,
+    "tokens_out": 220,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1d41f6688ae13995a95f7bdc6e5adda11d60b92e3441f351c74b0d2273ebc501": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20344,
+    "tokens_out": 217,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a64c780f0896962497b6fd56ba8412b8f4b58ece8d8b823ae0b24da9c25a9e8a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20342,
+    "tokens_out": 108,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "32174e39009847a8f5c44d70149e80748742fcfd148201386a68d584f4b694a6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20354,
+    "tokens_out": 98,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "850d4b73f86bdc320905ec7a846e3b46220f98e950d12d9369319fcbd704af7a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20357,
+    "tokens_out": 165,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "137f4703be947e5dc32959c27836b9b953ee0efb980d5fe7c936d8f46e88d1c1": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.4}",
+    "tokens_in": 20353,
+    "tokens_out": 362,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0d8e89740d4a2d8e470cd27ef0aadbb2e7d86ea21984727d4a3640b117fbbc20": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20291,
+    "tokens_out": 160,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "00339fbfabb8c447b9cc6dc8b69e2a693df723612ef31f8f495a63892a70d92f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20377,
+    "tokens_out": 133,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b936878163e041cd8f580e435179552b66136692a0648341cdac1c9bc6bc541c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20401,
+    "tokens_out": 265,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fa9223614667e6119e013ee889285452381d3aea97d71befaa318e2b0b1b21fe": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20249,
+    "tokens_out": 204,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "12b78d3110fefc57eccb4c4216701b76860e35b1099a073e811e465ee2a5e5b3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20094,
+    "tokens_out": 210,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "78d9324869d39c51255aabc9646bf58f0e404c7daad58150c309c1261346c461": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19975,
+    "tokens_out": 331,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "831b54c3187d0a7f92ada0c566cb2ade791c0812399d66316d1d5c4417402191": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20172,
+    "tokens_out": 100,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9298b4b5fa0c54d4b87120190513a961c7ecd96a924ff39473e0e56c2c5ac6bf": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.8}",
+    "tokens_in": 20248,
+    "tokens_out": 155,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "afad8071417f8b7f1df1c8b4d3160d1b8fdaece05f05ec47b4675658056640e2": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.8}",
+    "tokens_in": 20415,
+    "tokens_out": 169,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9c804578bb2dc230dae0c3c69f13b8bfe5331f876617634a81525bb8c372b55f": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.35}",
+    "tokens_in": 20052,
+    "tokens_out": 347,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "679eea770e7c566fd3aa7dc696dd4c70a3034302efe2031e92df3dafaff275c7": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.5}",
+    "tokens_in": 20297,
+    "tokens_out": 223,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "16cd87848bfb662b2ee46ee2f91467a72522230fd9079c122e9dafae5ef6d3e3": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.5}",
+    "tokens_in": 19937,
+    "tokens_out": 333,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1ff0c2899bfb53185d83a2b0b902cc7bdef610ee713cf2dd97d5336120c604b3": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.6}",
+    "tokens_in": 20421,
+    "tokens_out": 310,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "64696c1251b2fcd41b77f36260905c6b39296d37dad0e3c7b33f04c08f6f9352": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.6}",
+    "tokens_in": 20335,
+    "tokens_out": 237,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "80c0bc1542c01a291b8d8b426d2894ad8390e62cfdd05215435fee5cc933b54f": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.5}",
+    "tokens_in": 20374,
+    "tokens_out": 279,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "338f85afc209e139431b697d4e5ce4f56dd05e3a5d659adce55149176321c189": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.7}",
+    "tokens_in": 20333,
+    "tokens_out": 212,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ae7337cb1bc53d740ef4b01ff7a3dd1b51a46da03235a678771a2d0c15d7f220": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.5}",
+    "tokens_in": 20366,
+    "tokens_out": 257,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "20e01adf883583bee1147e6ed50265782c321010df160afd9670558c95917abc": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.85}",
+    "tokens_in": 20322,
+    "tokens_out": 118,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "84faaee6fe5fd5f6343fabd293a01b4c5452e320ed26a8a887f36d2ec84aa630": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20032,
+    "tokens_out": 185,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bc878504ec4e15315d0b642e088c7c2997af14512c2326b3846a2101d4110b20": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.5}",
+    "tokens_in": 20241,
+    "tokens_out": 277,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d920c51eaae3bfb207c062b7be2112909e2ab528e397bde312e479ce4b78408d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20222,
+    "tokens_out": 190,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fdb9787bd099b9dc14776d7da5c2718196435beea36d00dbce5a8c1bd087f795": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
+    "tokens_in": 20173,
+    "tokens_out": 232,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b765744dda5ee55462b3e7134c0700d1a45fda742f094506040a4a4fcb7d3075": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.4}",
+    "tokens_in": 20035,
+    "tokens_out": 350,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6b1ea815c3ffdba8ee09c4b939a4f2db260824dea88b6b6f56f1046e953b9d6b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20336,
+    "tokens_out": 155,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e5a0e106c5107a1cfcc0b2c12d16ae96d13efc1c6c37e52fc9368e2cb7159064": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20361,
+    "tokens_out": 162,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a695ebe7612f54c8c8a229e56babd3e752d83babaa96d196ab2a587be845f444": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20535,
+    "tokens_out": 126,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1856ae3226613782d2e297ef747dfe88b609c640b3e7118e119f42afbcb7c1c5": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 20451,
+    "tokens_out": 170,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3a20a019c29b89c277e2273311e051cac60334de032071501057a89d4898308e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20436,
+    "tokens_out": 356,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9ccffefce764e3b9ff773f6470bcc23eadbdde948387708ee145470f34558c59": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20524,
+    "tokens_out": 235,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "df63bff6ed842e96c0056c4af5074b5655a5a2088dd3a5d9e9f94f7352ff4cdc": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20543,
+    "tokens_out": 294,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "579e3e4493ce8780b8c9017857d263d2254782bf41fa1df996b4f2ccbba842c3": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.4}",
+    "tokens_in": 20450,
+    "tokens_out": 419,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "76057db30453c014ef6f88748d3ba3c9e7d383d86d55040c3033ab25e3437ee6": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.45}",
+    "tokens_in": 20497,
+    "tokens_out": 429,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "92e0e3529f975c5f552aa21e38c0bdfaad17ef006ce279d4f8680341c53c0ad2": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 20494,
+    "tokens_out": 234,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3daf342ebfe17382be6a7b357088f6f6369880e6db296751f4f3eb6bbae2178f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20509,
+    "tokens_out": 155,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "19b3d9a3b32607b1ae00dee4d1626b9ef25a2771e56a45ae13e1d35e398a1221": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20475,
+    "tokens_out": 385,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4457334c1e9cbbc719f6cc5fee52d18e4895aefe57bf90820ca16c53bf0e68cc": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20480,
+    "tokens_out": 291,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "26142989c1e270fe82f29e475cb93ce31816555022bb1fa61ac6b1f17a101150": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20532,
+    "tokens_out": 290,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5863e6961270afd6f2e47aa6a6996d29dfdd3d186c9500f77de260c98b1251f5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20535,
+    "tokens_out": 186,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d7a468cb2e68a4e0012e6d4c19b094c7730d42628818e2265ccb8df765c22b40": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20478,
+    "tokens_out": 335,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4d1d5ce90bf225793b6ed809cb16c5388887e4f1dd04b779ab6e33d6024ef062": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.45}",
+    "tokens_in": 20440,
+    "tokens_out": 195,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b135ec906faf269d8a0214d4f3e7f0d5f0f1f650750a8080f1efc349e162a2c1": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.35}",
+    "tokens_in": 20454,
+    "tokens_out": 300,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "61787ad3205fc3f70019530f82bba603df62aa27f6d0a30f2f6f7364e1ef3865": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.35}",
+    "tokens_in": 20437,
+    "tokens_out": 250,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bd791a0f47595061ae8c9689081601f0fef378aff12505cc755775ae5e3c5c4d": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.4}",
+    "tokens_in": 20438,
+    "tokens_out": 406,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d35cad6a57ab71c6e88883015e1185782cf6f94f0a0104b1f831ac923b988fd3": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.4}",
+    "tokens_in": 20452,
+    "tokens_out": 386,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cd271d1890c098416be1f317c500920c9c542099891f5f3f504554eb8b2b08af": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20447,
+    "tokens_out": 233,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cd44ac58f959d92a38edfc12fe0ace2b6281e13eea57cf83d1c26401e3c72d00": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20511,
+    "tokens_out": 357,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b6bf02081a2f976418986c81a5cc2ac47a8ad8ae7e9180d83dc823b881da09ed": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.4}",
+    "tokens_in": 20453,
+    "tokens_out": 424,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "36698ac18d6469024cd29da352befd9b807afca4d1d801bd05a391a94f2a076c": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.5}",
+    "tokens_in": 20466,
+    "tokens_out": 244,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "38bce6e2970b7556b251325ff3cfa91a92301036b4d7e19507b4a8296bb80c9c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20402,
+    "tokens_out": 239,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d84ffe6ca339a470df17b39897e83242cc0f331bb094a8a5ff2e3b2e418b4366": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20421,
+    "tokens_out": 212,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bfcb17b6fcf106ba058689ecaaddf3cc5ffe3239af71ff54d2d55d4d3a0e5a65": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
+    "tokens_in": 20501,
+    "tokens_out": 241,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "022ed051b79ea1f5589ce5071a3deff1737ba58bc50aa3d5c40eaa13e42bbb51": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20421,
+    "tokens_out": 260,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2c519eb40b762f50a8a47de3261a6d7c2322ac0ee98278c77397cd0092fc5ebe": {
+    "content": "{\"class\": \"security.policyrule\", \"confidence\": 0.4}",
+    "tokens_in": 20496,
+    "tokens_out": 397,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "089b3ca590cf5b48fd14f3f9809f3e3ed5f853d85da34c4b402a5917ee2e1999": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.35}",
+    "tokens_in": 20466,
+    "tokens_out": 330,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a4caac5a2001f71c380945045ad8b2429d04cf354369acd34b48494ec2f060ed": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.35}",
+    "tokens_in": 20420,
+    "tokens_out": 424,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "007f0047105da59a090920c681d7a64f87f816d9e94c4c215e74284216907ac6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20472,
+    "tokens_out": 302,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "91c9328c1690218af32c429c9b3448395d14661c000e76b1b69362e29b67b7d3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20500,
+    "tokens_out": 119,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7ee0abc690efecddec7c83592bcd629cf9e98549beceac556fe9c0c04b2ff05e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20491,
+    "tokens_out": 234,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "afe0806855620e45126a82117fa4f0e756bb62ddd613f807f0bfca33cc3062cb": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.5}",
+    "tokens_in": 20469,
+    "tokens_out": 151,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c8ac8771e4bf365cb165906fe6a83c29bf7ef6ad64ec1c8bfba5d3570908d854": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20519,
+    "tokens_out": 325,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c33b1433cec4f90bda7707e22123a7ea49882f3e92fdbc7f3a2a2c0661b9d649": {
+    "content": "{\"class\": \"product.softwarecapability\", \"confidence\": 0.4}",
+    "tokens_in": 20535,
+    "tokens_out": 291,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2eb9d2e5d64ff1279f5fa20a3396123ab362c911fce343e340da19ebb15c57e2": {
+    "content": "{\"class\": \"product.userworkflow\", \"confidence\": 0.5}",
+    "tokens_in": 20495,
+    "tokens_out": 328,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ff3b8bab3bdd857d1ceb5c962bd66cb9096cfb278adc5963886038a0351e9fb8": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.4}",
+    "tokens_in": 20416,
+    "tokens_out": 306,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8266d3886a261abfbce7f56d948770633e280a85799b85d94255f2faf3c7a459": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20287,
+    "tokens_out": 368,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5c64839a56a80feb0d8aff1412feae15637a96f0213e1e1feb1546f0f75fe7b9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20163,
+    "tokens_out": 362,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c90463bd0f7c7dd15542486bc3676f94616edc08f4b32eee82c0eb64d384edac": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.55}",
+    "tokens_in": 20061,
+    "tokens_out": 180,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6c5d7d029fc36cc3ac5b1c282ad3323948fa6f87fe31bf886c2655190f78aaca": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20061,
+    "tokens_out": 228,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5ce3c644aac0d8f3f541b3e0d86aa242b528c95a9d424e1ba59c8ab5292fdcf7": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.5}",
+    "tokens_in": 20061,
+    "tokens_out": 231,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d0d6280ce172677980b53360fb7796b3d88d2a0b43ff02340b505d388150fcc8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20125,
+    "tokens_out": 141,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e2700536bfb93fe303ce77fcc67933248afc050cb7d4f39bbf849a4c0feb5384": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20071,
+    "tokens_out": 249,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a2d428946edbd2bb1cc2a03c709532340b74d71c85269e44333579bdae998cc2": {
+    "content": "{\"class\": \"ux.view\", \"confidence\": 0.5}",
+    "tokens_in": 19961,
+    "tokens_out": 226,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c9099d5aafddd39c3683bed8d07abf5314a3c6158c38d6e6471aeaba87abc5b7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19966,
+    "tokens_out": 224,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5d578af20c18d5592b0e9905466f83c2884d25a7cdb2390c8662f6dcf832e854": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 19971,
+    "tokens_out": 312,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "870e10202f316439ef3f9a667b67c55b018686481cdf4e6316b2445ba8d7b73e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 19952,
+    "tokens_out": 227,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d482b162d31a9a4866fa70efffdaaff688df9707c3bf1d56a4326bee4ae233b6": {
+    "content": "{\"class\": \"security.policyrule\", \"confidence\": 0.45}",
+    "tokens_in": 19964,
+    "tokens_out": 402,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "94b90a3e691599d0d7174afae31cc45d5c7700a8f24892f4aa245d638643b68d": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.5}",
+    "tokens_in": 19962,
+    "tokens_out": 313,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4d2474b74dbb3a13ee91b4f602410ae73e933ef4919fb4629ac5b626c7ffee5f": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.35}",
+    "tokens_in": 19934,
+    "tokens_out": 424,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7d0c39d0134380025b13ea09f8d2910674f0859887d7319e764b661bc9ad4a7a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19974,
+    "tokens_out": 221,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f53883975283028fd435fc9d63bc555b72acd6e2e9fad00679fb216452aae227": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
+    "tokens_in": 19945,
+    "tokens_out": 286,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7451078f6cd20a0694bc7cece06717d49a90df407841357d1f173f6875bca050": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.6}",
+    "tokens_in": 19971,
+    "tokens_out": 245,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e1258dfd230177a340554d567527cac1eb0b2549747ed4c99379133724d7ed60": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.35}",
+    "tokens_in": 19971,
+    "tokens_out": 262,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bc19f8a927c20a023eb90d98a4a75ba8d0792a0df38c66075e92e671211bf9de": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 19956,
+    "tokens_out": 246,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b7ac4477dccebd8c166107ec66690d5c3b7df23516d3a5dad76e54d0e025a924": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.5}",
+    "tokens_in": 19970,
+    "tokens_out": 366,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4913cda03ccfc0e0f8d1e928eb35cafcf29b3968004ee5fc82da7f05d91f5bbd": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 19924,
+    "tokens_out": 273,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "479036308c63a1e471bd12c8a16b86b1e2717b07a6114aa545d7bd7924e63677": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.4}",
+    "tokens_in": 19957,
+    "tokens_out": 303,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bebddea3abadc14c8ebff06e8716308ef3852a495ccc6a44f50daf5a74f793cd": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 19960,
+    "tokens_out": 182,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b142e498ca284e5348434c5afcf104d3d5e9ff88d77ef37c5631a9a4eee709a7": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 19963,
+    "tokens_out": 246,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "01aa6777138e9c0f111086cf2b6e505e069453ab0d0ff67ba2c129f703198163": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.35}",
+    "tokens_in": 19955,
+    "tokens_out": 371,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "69ca366e60143924445f3bbf492b2fb68603c3f64a53ad81a28e29afc7f79af6": {
+    "content": "{\"class\": \"security.policyrule\", \"confidence\": 0.4}",
+    "tokens_in": 19966,
+    "tokens_out": 526,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c8b5320251d877bc24a974d1b1e7263e30783e64fbd1636ce1a8a3f714320286": {
+    "content": "{\"class\": \"application.applicationfunction\", \"confidence\": 0.4}",
+    "tokens_in": 19951,
+    "tokens_out": 497,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "85cd900ae02238d1c249246bbd6ffd077c9dc548b222036b632f176e78899648": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Moderators configure newcomer user experience\", \"label\": \"Moderators configure newcomer user experience\"},\n      \"predicate\": {\"property_definition_id\": \"supports\", \"label\": \"supports\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Moderators configure newcomer experience\", \"label\": \"Moderators configure newcomer experience\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1480, \"text_offset_end\": 1600, \"raw\": \"a complimentary set of features that will enable moderators to configure the user experience newcomers and Junior Contributors will see\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Moderators at English and French Wikipedias\", \"label\": \"Moderators at English and French Wikipedias\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Moderators configure newcomer experience\", \"label\": \"Moderators configure newcomer experience\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 560, \"text_offset_end\": 630, \"raw\": \"be motivated to configure how Edit Check presents policies to them\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Newcomers and Junior Contributors from Sub-Saharan Africa\", \"label\": \"Newcomers and Junior Contributors from Sub-Saharan Africa\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Edit Check objectives\", \"label\": \"Edit Check objectives\"},\n      \"confidence\": 0.4,\n      \"provenance\": {\"text_offset_start\": 470, \"text_offset_end\": 570, \"raw\": \"Newcomers and Junior Contributors from Sub-Saharan Africa will feel safe and confident enough while editing\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Suggestion Mode\", \"label\": \"Suggestion Mode\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"TextMatch\", \"label\": \"TextMatch\"},\n      \"confidence\": 0.4,\n      \"provenance\": {\"text_offset_start\": 1990, \"text_offset_end\": 2100, \"raw\": \"Some communities have started to use the textMatch feature to create custom local types of Suggestion.\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 4073,
+    "tokens_out": 4948,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "21dfbc1c5aa31cc3975fe406fc90c8a4077eefbcec440861b35579fd91536de8": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"edit-check\", \"label\": \"Edit Check\"},\n      \"predicate\": {\"property_definition_id\": \"satisfies\", \"label\": \"satisfies\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"reference-detection-heuristic\", \"label\": \"Reference detection heuristic\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1980, \"text_offset_end\": 2080, \"raw\": \"the initial reference Edit Check becoming activated if/when all of the following conditions are met\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"reference-detection-heuristic\", \"label\": \"Reference detection heuristic\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"reduce-unneeded-source-prompts\", \"label\": \"Reduce unneeded source prompts for experienced volunteers\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 2590, \"text_offset_end\": 2740, \"raw\": \"Decrease the likelihood that Edit Check is creating more work for experienced volunteers by prompting newcomers and Junior Contributors to add sources when they are not needed\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"mobile-visual-editor\", \"label\": \"Mobile visual editor\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"edit-check\", \"label\": \"Edit Check\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 2880, \"text_offset_end\": 2990, \"raw\": \"The first version of Edit Check will introduce a new step within the *mobile* visual editor's publishing workflow\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"challenge-changes-break-practices\", \"label\": \"Challenge: inexperienced volunteers' changes break best practices\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"project-aim\", \"label\": \"Project aim: relevant feedback during editing\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1010, \"text_offset_end\": 1090, \"raw\": \"This project seeks to address the challenges above by:\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"norms-legible-actionable\", \"label\": \"Norms must be legible and actionable while editing\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"theory-of-change\", \"label\": \"Theory of change: guidance enables proud, valued changes\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 2230, \"text_offset_end\": 2350, \"raw\": \"we first need to make the norms and standards that are currently in place legible and actionable to people while they are editing\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"wikipedia-policies-guidelines\", \"label\": \"Wikipedia policies and guidelines\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"challenge-changes-break-practices\", \"label\": \"Challenge: inexperienced volunteers' changes break best practices\"},\n      \"confidence\": 0.45,\n      \"provenance\": {\"text_offset_start\": 330, \"text_offset_end\": 470, \"raw\": \"the visual editor and other editing interfaces do not make people aware of the Wikipedia policies and guidelines they are expected to follow.\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 4807,
+    "tokens_out": 5071,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8c576e36e2e01cb55cc980b31370b5f7e8c5671439bfd19b7b05476eb8057ef4": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"multi-check-references-feature\", \"label\": \"Multi-check (references) feature\"},\n      \"predicate\": {\"property_definition_id\": \"delivers\", \"label\": \"delivers\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"reference-inclusion-in-new-content-edits\", \"label\": \"reference inclusion in new content edits\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 120, \"text_offset_end\": 251, \"raw\": \"Users are more likely to include at least one reference with their new content edits when multi-check (references) is available.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"reference-check\", \"label\": \"Reference Check\"},\n      \"predicate\": {\"property_definition_id\": \"delivers\", \"label\": \"delivers\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"increase-in-quality-of-edits\", \"label\": \"increase in the quality of edits\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 2380, \"text_offset_end\": 2440, \"raw\": \"Reference Check caused an **increase in the quality of edits**\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"reference-check\", \"label\": \"Reference Check\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"newcomers\", \"label\": \"newcomers\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1040, \"text_offset_end\": 1140, \"raw\": \"effective at causing **newcomers to make edits they intended and experienced volunteers value**\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"siderail\", \"label\": \"Siderail\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"edit-checks-alongside-articles\", \"label\": \"Edit Checks appearing alongside articles\"},\n      \"confidence\": 0.65,\n      \"provenance\": {\"text_offset_start\": 620, \"text_offset_end\": 690, \"raw\": \"appearing *alongside* them, in a new \\\"siderail.\\\"\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"test-group\", \"label\": \"Test group\"},\n      \"predicate\": {\"property_definition_id\": \"references\", \"label\": \"references\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"wikipedias-in-test\", \"label\": \"11 Wikipedias\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 2960, \"text_offset_end\": 2998, \"raw\": \"11 Wikipedias participated in the test.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"test-group\", \"label\": \"Test group\"},\n      \"predicate\": {\"property_definition_id\": \"references\", \"label\": \"references\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"reference-check-notice\", \"label\": \"Reference Check notice\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 3050, \"text_offset_end\": 3115, \"raw\": \"Users in the `test` group were shown the Reference Check notice\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"design-change-decreased-revert-rate\", \"label\": \"Design change decreased revert rate\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"revert-rate-metric\", \"label\": \"Revert rate metric\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1580, \"text_offset_end\": 1650, \"raw\": \"The revert rate of new content edits where Reference Check was activated decreased by **15.7%**.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"revert-rate-decreased-with-multiple-checks\", \"label\": \"Revert rate decreased with multiple checks\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"revert-rate-metric\", \"label\": \"Revert rate metric\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 470, \"text_offset_end\": 600, \"raw\": \"there was a **-34.7% decrease** in revert rate when directly comparing edits presented multiple checks compared to edits presented a single reference check\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"multiple-checks-increase-reference-likelihood\", \"label\": \"Multiple checks increase likelihood of including a reference\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"proportion-new-content-edits-with-reference-metric\", \"label\": \"Proportion of new content edits with a reference metric\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 120, \"text_offset_end\": 251, \"raw\": \"Users are more likely to include at least one reference with their new content edits when multi-check (references) is available.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"no-significant-block-rate-change-multi-check\", \"label\": \"No significant block rate change with multi-check\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"block-rate-metric\", \"label\": \"Block rate metric\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 1900, \"text_offset_end\": 1990, \"raw\": \"**No significant changes** in the proportion of users blocked after being shown multiple Reference Checks compared to a single Reference Check.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"no-drastic-decreases-edit-completion\", \"label\": \"No drastic decreases in edit completion from Reference Check\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"edit-completion-rate-metric\", \"label\": \"Edit completion rate metric\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 3700, \"text_offset_end\": 3790, \"raw\": \"We observed **no drastic decreases** in edit completion rate from intent to save\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"no-decreases-completion-up-to-5-checks\", \"label\": \"No decreases in edit completion for up to 5 checks\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"edit-completion-rate-metric\", \"label\": \"Edit completion rate metric\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 400, \"text_offset_end\": 490, \"raw\": \"There were **no decreases** in edit completion rate for up to 5 reference checks being presented in a single session\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 4224,
+    "tokens_out": 4795,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "da7f91fdc10ca9de2b7192333e684d7d6a88bc663dfde5d98e27332818b772c8": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Increase quality of newcomer edits\", \"label\": \"Increase quality of newcomer edits\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Newcomers\", \"label\": \"Newcomers\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 620, \"text_offset_end\": 752, \"raw\": \"Increase the quality of edits newcomers and Junior Contributors editing from within Sub-Saharan Africa publish in the main namespace\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Increase quality of newcomer edits\", \"label\": \"Increase quality of newcomer edits\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Junior Contributors\", \"label\": \"Junior Contributors\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 620, \"text_offset_end\": 752, \"raw\": \"Increase the quality of edits newcomers and Junior Contributors editing from within Sub-Saharan Africa publish in the main namespace\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Increase quality of newcomer edits\", \"label\": \"Increase quality of newcomer edits\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Sub-Saharan Africa contributors\", \"label\": \"Sub-Saharan Africa contributors\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 620, \"text_offset_end\": 752, \"raw\": \"Increase the quality of edits newcomers and Junior Contributors editing from within Sub-Saharan Africa publish in the main namespace\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Increase likelihood of including references\", \"label\": \"Increase likelihood of including references\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Newcomers\", \"label\": \"Newcomers\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 760, \"text_offset_end\": 900, \"raw\": \"Increase the likelihood that newcomers and Junior Contributors editing from within Sub-Saharan Africa will accompany the new content they are adding with a reference\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Increase likelihood of including references\", \"label\": \"Increase likelihood of including references\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Junior Contributors\", \"label\": \"Junior Contributors\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 760, \"text_offset_end\": 900, \"raw\": \"Increase the likelihood that newcomers and Junior Contributors editing from within Sub-Saharan Africa will accompany the new content they are adding with a reference\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Increased awareness of referencing need\", \"label\": \"Increased awareness of referencing need\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Newcomers\", \"label\": \"Newcomers\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 2010, \"text_offset_end\": 2180, \"raw\": \"Newcomers and Junior Contributors will be more aware of the need to add a reference when contributing new content\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Experienced volunteers\", \"label\": \"Experienced volunteers\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Experienced volunteers audit defaults\", \"label\": \"Experienced volunteers audit defaults\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1500, \"text_offset_end\": 1610, \"raw\": \"Experienced volunteers will independently audit and iterate upon Edit Check's default configurations\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 3262,
+    "tokens_out": 3718,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ee2ad557d6a99e83a51bc23d6062badbf5152921d45d61315d411ec39a87cb71": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"extension_abusefilter\", \"label\": \"Extension:AbuseFilter\"},\n      \"predicate\": {\"property_definition_id\": \"triggers\", \"label\": \"triggers\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"specific_actions_on_matching_edits\", \"label\": \"specific actions taken when edits match criteria\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 3450, \"text_offset_end\": 3570, \"raw\": \"Enables privileged users to set specific actions to be taken when actions by users, such as edits, match certain criteria.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"extension_abusefilter\", \"label\": \"Extension:AbuseFilter\"},\n      \"predicate\": {\"property_definition_id\": \"uses_condition\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"certain_criteria\", \"label\": \"certain criteria\"},\n      \"confidence\": 0.65,\n      \"provenance\": {\"text_offset_start\": 3450, \"text_offset_end\": 3570, \"raw\": \"match certain criteria.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"editwizard\", \"label\": \"Editwizard\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"newcomers\", \"label\": \"newcomers\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 3900, \"text_offset_end\": 4020, \"raw\": \"Editwizard | A step-by-step process for guiding newcomers to source the content they are attempting to add to Wikipedia articles\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"editwizard\", \"label\": \"Editwizard\"},\n      \"predicate\": {\"property_definition_id\": \"composes\", \"label\": \"composes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"step_by_step_process\", \"label\": \"step-by-step process\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 3900, \"text_offset_end\": 3960, \"raw\": \"Editwizard | A step-by-step process\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"credibility_bot\", \"label\": \"Credibility bot\"},\n      \"predicate\": {\"property_definition_id\": \"accesses_dataobject\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"source_usage_data\", \"label\": \"source usage data\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 5200, \"text_offset_end\": 5290, \"raw\": \"Credibility bot | Monitors and collects data on source usage within Wikipedia articles\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 4912,
+    "tokens_out": 2661,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bb90222fbc16810261bd6494ffae652020d4f279fe3af87f307c58cb71be4c8f": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"User:Lectrician1\", \"label\": \"User:Lectrician1\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Wish to notify that unsourced edits may be reverted\", \"label\": \"Wish to notify that unsourced edits may be reverted\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 190, \"text_offset_end\": 336, \"raw\": \"A notice in the \\\"Publish changes\\\" dialogue of the visual editor that states that unsourced edits will be reverted | User:Lectrician1\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Publish changes dialogue\", \"label\": \"Publish changes dialogue\"},\n      \"predicate\": {\"property_definition_id\": \"satisfies\", \"label\": \"satisfies\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Wish to notify that unsourced edits may be reverted\", \"label\": \"Wish to notify that unsourced edits may be reverted\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 190, \"text_offset_end\": 292, \"raw\": \"A notice in the \\\"Publish changes\\\" dialogue of the visual editor that states that unsourced edits will be reverted\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"User:DSan\", \"label\": \"User:DSan\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Wish to warn on SpamBlacklisted reference URLs\", \"label\": \"Wish to warn on SpamBlacklisted reference URLs\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 340, \"text_offset_end\": 500, \"raw\": \"Warn when the url added as reference is registered in the SpamBlacklist, and thus prevent the warning from appearing when saving the page. | User:DSan\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 2565,
+    "tokens_out": 2616,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  }
+}

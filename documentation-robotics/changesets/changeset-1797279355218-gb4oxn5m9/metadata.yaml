@@ -1,0 +1,19 @@
+id: changeset-1797279355218-gb4oxn5m9
+name: 1969-three-takes
+description: |-
+  Measure `single_call` and `find_then_type` over three new paid takes on the ten-document benchmark (#1969), re-check them by the 0.08 typed-F1 noise threshold, garden the implementations that lose, and set the refinement loop's gate margins from the same takes (#2152).
+
+  **In scope:**
+  - `product.softwarecapability.extraction-benchmarking`: benchmark takes (record numbered takes of an implementation, meter their cost, score the spread across takes): `local-server/scripts/benchmark_takes.py`, cassettes under `extraction_benchmark_takes/`
+  - `motivation.assessment.benchmark-gold-is-thin-and-mostly-model-made`: the noise threshold on ten documents
+  - the registered implementations of individual extraction (`application.applicationprocess.single-call-individual-extraction` and its siblings): which stay selectable
+  - the milestone "Extraction you can trust on real documents": its criterion "single_call confirmed on human-checked gold, with its noise measured over three takes"
+
+  **Done when:** the experiment page and the current state carry the three-take numbers, the loop's `GATE_MARGINS` are measured, and the model says which implementations remain.
+created: 2026-12-14T20:15:55.235Z
+modified: 2026-12-14T21:41:13.834Z
+status: committed
+baseSnapshot: v2:sha256:c7c0adc44ba3270e90a98eef143eed493786f469d633225d9f71535dc45182e6
+origin:
+  kind: plan
+purpose: plan

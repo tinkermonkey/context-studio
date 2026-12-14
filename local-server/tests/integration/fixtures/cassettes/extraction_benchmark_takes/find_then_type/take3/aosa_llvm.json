@@ -1,0 +1,1717 @@
+{
+  "f92868ef76b7306c8c7743c64cb05246ab73c8624008300c8c2937a9a7643902": {
+    "content": "{\"mentions\": [\n{\"name\": \"LLVM\", \"kind\": \"thing\", \"quote\": \"LLVM, an umbrella project that hosts and develops a set of close-knit low-level toolchain components\"},\n{\"name\": \"Clang compiler\", \"kind\": \"thing\", \"quote\": \"the Clang compiler, a C/C++/Objective-C compiler which provides a number of benefits over the GCC compiler\"},\n{\"name\": \"Toolchain components (assemblers, compilers, debuggers)\", \"kind\": \"thing\", \"quote\": \"a set of close-knit low-level toolchain components (e.g., assemblers, compilers, debuggers, etc.)\"},\n{\"name\": \"OpenCL GPU programming language and runtime\", \"kind\": \"thing\", \"quote\": \"perhaps the best known of which is the OpenCL GPU programming language and runtime\"},\n{\"name\": \"Apple's OpenGL runtime specialization engine\", \"kind\": \"thing\", \"quote\": \"such as the runtime specialization engine in Apple's OpenGL stack\"},\n{\"name\": \"Adobe After Effects image processing library\", \"kind\": \"thing\", \"quote\": \"the image processing library in Adobe's After Effects product\"},\n{\"name\": \"Three-phase compiler design\", \"kind\": \"thing\", \"quote\": \"the three phase design whose major components are the front end, the optimizer and the back end\"},\n{\"name\": \"Front end\", \"kind\": \"thing\", \"quote\": \"The front end parses source code, checking it for errors, and builds a language-specific Abstract Syntax Tree (AST)\"},\n{\"name\": \"Optimizer\", \"kind\": \"thing\", \"quote\": \"The optimizer is responsible for doing a broad variety of transformations to try to improve the code's running time\"},\n{\"name\": \"Back end (code generator)\", \"kind\": \"thing\", \"quote\": \"The back end (also known as the code generator) then maps the code onto the target instruction set.\"},\n{\"name\": \"Abstract Syntax Tree (AST)\", \"kind\": \"thing\", \"quote\": \"builds a language-specific Abstract Syntax Tree (AST) to represent the input code\"},\n{\"name\": \"Java Virtual Machine (JVM)\", \"kind\": \"thing\", \"quote\": \"The Java Virtual Machine (JVM) is also an implementation of this model, which uses Java bytecode as the interface between the front end and optimizer.\"},\n{\"name\": \"Java bytecode\", \"kind\": \"thing\", \"quote\": \"which uses Java bytecode as the interface between the front end and optimizer\"},\n{\"name\": \"Common code representation\", \"kind\": \"thing\", \"quote\": \"If the compiler uses a common code representation in its optimizer, then a front end can be written for any language that can compile to it\"},\n{\"name\": \"Instruction selection, register allocation, instruction scheduling\", \"kind\": \"thing\", \"quote\": \"Common parts of a compiler back end include instruction selection, register allocation, and instruction scheduling.\"},\n{\"name\": \"Reusable libraries with well-defined interfaces\", \"kind\": \"thing\", \"quote\": \"LLVM was designed as a set of reusable libraries with well-defined interfaces\"},\n{\"name\": \"LLVM as common infrastructure for language implementation\", \"kind\": \"thing\", \"quote\": \"LLVM is now used as a common infrastructure to implement a broad variety of statically and runtime compiled languages\"},\n{\"name\": \"LLVM is designed as reusable libraries\", \"kind\": \"statement\", \"quote\": \"From its beginning in December 2000, LLVM was designed as a set of reusable libraries with well-defined interfaces.\"},\n{\"name\": \"Internal architecture distinguishes LLVM\", \"kind\": \"statement\", \"quote\": \"the main thing that sets LLVM apart from other compilers is its internal architecture\"},\n{\"name\": \"LLVM name is now just a brand\", \"kind\": \"statement\", \"quote\": \"The name \\\"LLVM\\\" was once an acronym, but is now just a brand for the umbrella project.\"},\n{\"name\": \"Retargetability via three-phase design\", \"kind\": \"statement\", \"quote\": \"The most important win of this classical design comes when a compiler decides to support multiple source languages or target architectures.\"},\n{\"name\": \"Avoids N*M compilers\", \"kind\": \"statement\", \"quote\": \"so supporting `N` targets and `M` source languages would need N\\\\*M compilers.\"},\n{\"name\": \"Broader community from multiple languages and targets\", \"kind\": \"statement\", \"quote\": \"the compiler serves a broader set of programmers than it would if it only supported one source language and one target.\"},\n{\"name\": \"Separating front end and optimizer eases contribution\", \"kind\": \"statement\", \"quote\": \"Separating these makes it easier for a \\\"front-end person\\\" to enhance and maintain their part of the compiler.\"},\n{\"name\": \"Back end must generate good code\", \"kind\": \"statement\", \"quote\": \"it is responsible for generating *good* code that takes advantage of unusual features of the supported architecture\"},\n{\"name\": \"Compatibility with existing Unix tools\", \"kind\": \"statement\", \"quote\": \"which are designed to be compatible with existing tools typically used on Unix systems\"},\n{\"name\": \"Monolithic design of earlier language implementations\", \"kind\": \"statement\", \"quote\": \"open source programming language implementations were designed as special-purpose tools which usually had monolithic executables\"},\n{\"name\": \"LLVM substantially altered the compiler landscape\", \"kind\": \"statement\", \"quote\": \"Over the last ten years, LLVM has substantially altered this landscape.\"},\n{\"name\": \"LLVM replaced special purpose compilers\", \"kind\": \"statement\", \"quote\": \"It has also replaced a broad variety of special purpose compilers\"},\n{\"name\": \"Separation of concerns eases front-end contributions\", \"kind\": \"statement\", \"quote\": \"A final major win of the three-phase design is that the skills required to implement a front end are different than those required for the optimizer and back end.\"}\n]}",
+    "tokens_in": 2670,
+    "tokens_out": 2354,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "52759022b08060ac6323d36d6e623de59c291cc85c557f9e003d6b945a84d31b": {
+    "content": "```json\n{\"mentions\": [\n{\"name\": \"three-phase compiler design\", \"kind\": \"thing\", \"quote\": \"While the benefits of a three-phase design are compelling and well-documented in compiler textbooks\"},\n{\"name\": \"Perl implementation\", \"kind\": \"thing\", \"quote\": \"the implementations of Perl, Python, Ruby and Java share no code\"},\n{\"name\": \"Python implementation\", \"kind\": \"thing\", \"quote\": \"the implementations of Perl, Python, Ruby and Java share no code\"},\n{\"name\": \"Ruby implementation\", \"kind\": \"thing\", \"quote\": \"the implementations of Perl, Python, Ruby and Java share no code\"},\n{\"name\": \"Java implementation\", \"kind\": \"thing\", \"quote\": \"the implementations of Perl, Python, Ruby and Java share no code\"},\n{\"name\": \"Glasgow Haskell Compiler (GHC)\", \"kind\": \"thing\", \"quote\": \"projects like the Glasgow Haskell Compiler (GHC) and FreeBASIC are retargetable to multiple different CPUs\"},\n{\"name\": \"FreeBASIC\", \"kind\": \"thing\", \"quote\": \"projects like the Glasgow Haskell Compiler (GHC) and FreeBASIC are retargetable to multiple different CPUs\"},\n{\"name\": \"special purpose compiler technology\", \"kind\": \"thing\", \"quote\": \"a broad variety of special purpose compiler technology deployed to implement JIT compilers for image processing, regular expressions, graphics card drivers\"},\n{\"name\": \"Java and .NET virtual machines\", \"kind\": \"thing\", \"quote\": \"the first of which are the Java and .NET virtual machines. These systems provide a JIT compiler, runtime support, and a very well defined bytecode format\"},\n{\"name\": \"LLJVM project\", \"kind\": \"thing\", \"quote\": \"such as C (e.g., with the LLJVM project)\"},\n{\"name\": \"C compilers reuse approach\", \"kind\": \"thing\", \"quote\": \"translate the input source to C code (or some other language) and send it through existing C compilers\"},\n{\"name\": \"GCC\", \"kind\": \"thing\", \"quote\": \"A final successful implementation of this model is GCC. GCC supports many front ends and back ends\"},\n{\"name\": \"GIMPLE Tuples\", \"kind\": \"thing\", \"quote\": \"it has a new representation for the optimizer (known as \\\"GIMPLE Tuples\\\")\"},\n{\"name\": \"GCC Fortran and Ada front ends\", \"kind\": \"thing\", \"quote\": \"Also, its Fortran and Ada front ends use a clean AST.\"},\n{\"name\": \"GCC C++ front end\", \"kind\": \"thing\", \"quote\": \"People who have wanted to use GCC's C++ front end for documentation generation, code indexing, refactoring, and static analysis tools\"},\n{\"name\": \"LLVM\", \"kind\": \"thing\", \"quote\": \"let's dive into LLVM: The most important aspect of its design is the LLVM Intermediate Representation (IR)\"},\n{\"name\": \"LLVM IR\", \"kind\": \"thing\", \"quote\": \"The most important aspect of its design is the LLVM Intermediate Representation (IR), which is the form it uses to represent code in the compiler.\"},\n{\"name\": \"add1 example function\", \"kind\": \"thing\", \"quote\": \"define i32 @add1(i32 %a, i32 %b) {\"},\n{\"name\": \"add2 example function\", \"kind\": \"thing\", \"quote\": \"define i32 @add2(i32 %a, i32 %b) {\"},\n{\"name\": \"textual .ll format\", \"kind\": \"thing\", \"quote\": \"here is a simple example of a `.ll` file\"},\n{\"name\": \"in-memory LLVM IR data structure\", \"kind\": \"thing\", \"quote\": \"an in-memory data structure inspected and modified by optimizations themselves\"},\n{\"name\": \"LLVM bitcode (.bc) format\", \"kind\": \"thing\", \"quote\": \"an efficient and dense on-disk binary \\\"bitcode\\\" format\"},\n{\"name\": \"llvm-as\", \"kind\": \"thing\", \"quote\": \"`llvm-as` assembles the textual `.ll` file into a `.bc` file\"},\n{\"name\": \"llvm-dis\", \"kind\": \"thing\", \"quote\": \"`llvm-dis` turns a `.bc` file into a `.ll` file.\"},\n{\"name\": \"C source add1/add2 example\", \"kind\": \"thing\", \"quote\": \"This LLVM IR corresponds to this C code, which provides two different ways to add integers\"},\n{\"name\": \"Java and .NET VMs force JIT, GC and object model\", \"kind\": \"statement\", \"quote\": \"they both effectively force JIT compilation, garbage collection, and the use of a very particular object model\"},\n{\"name\": \"VM design yields poor performance for non-matching languages\", \"kind\": \"statement\", \"quote\": \"This leads to suboptimal performance when compiling languages that don't match this model closely, such as C\"},\n{\"name\": \"C translation prevents efficient exception handling\", \"kind\": \"statement\", \"quote\": \"doing this prevents efficient implementation of exception handling, provides a poor debugging experience, slows down compilation\"},\n{\"name\": \"C translation problematic for guaranteed tail calls\", \"kind\": \"statement\", \"quote\": \"can be problematic for languages that require guaranteed tail calls (or other features not supported by C)\"},\n{\"name\": \"GCC is monolithic and cannot be embedded or reused\", \"kind\": \"statement\", \"quote\": \"it is not realistically possible to embed GCC into other applications, to use GCC as a runtime/JIT compiler, or extract and reuse pieces of GCC\"},\n{\"name\": \"reasons GCC pieces cannot be reused as libraries\", \"kind\": \"statement\", \"quote\": \"There are multiple reasons why pieces of GCC cannot be reused as libraries, including rampant use of global variables, weakly enforced invariants\"},\n{\"name\": \"GCC suffers from layering problems and leaky abstractions\", \"kind\": \"statement\", \"quote\": \"GCC suffers from layering problems and leaky abstractions: the back end walks front-end ASTs to generate debug info\"},\n{\"name\": \"LLVM IR designed for mid-level analyses and transformations\", \"kind\": \"statement\", \"quote\": \"LLVM IR is designed to host mid-level analyses and transformations that you find in the optimizer section of a compiler.\"},\n{\"name\": \"LLVM IR defined as first class language with semantics\", \"kind\": \"statement\", \"quote\": \"it is itself defined as a first class language with well-defined semantics\"},\n{\"name\": \"LLVM IR is strongly typed\", \"kind\": \"statement\", \"quote\": \"Unlike most RISC instruction sets, LLVM is strongly typed with a simple type system\"},\n{\"name\": \"LLVM IR uses infinite set of temporaries\", \"kind\": \"statement\", \"quote\": \"it uses an infinite set of temporaries named with a % character.\"},\n{\"name\": \"LLVM IR has three isomorphic forms\", \"kind\": \"statement\", \"quote\": \"LLVM IR is actually defined in three isomorphic forms: the textual format above, an in-memory data structure\"},\n{\"name\": \"optimizer not constrained by source language or target\", \"kind\": \"statement\", \"quote\": \"the optimizer isn't constrained by either a specific source language or a specific target machine\"},\n{\"name\": \"IR must be easy for front end and expressive for optimization\", \"kind\": \"statement\", \"quote\": \"it has to be designed to be easy for a front end to generate and be expressive enough to allow important optimizations to be performed for real targets.\"}\n]}\n```",
+    "tokens_in": 3317,
+    "tokens_out": 2977,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e031294fc7017393a7db02ac409e26637f167d4a056f30b58ba871196806b41b": {
+    "content": "{\"mentions\": [\n{\"name\": \"LLVM IR\", \"kind\": \"thing\", \"quote\": \"In particular, LLVM IR is both well specified and the *only* interface to the optimizer.\"},\n{\"name\": \"LLVM\", \"kind\": \"thing\", \"quote\": \"LLVM is implemented in C++, which isn't well known for its pattern matching capabilities\"},\n{\"name\": \"SimplifySubInst function\", \"kind\": \"thing\", \"quote\": \"These particular transformations are in the `SimplifySubInst` function and look like this:\"},\n{\"name\": \"SimplifyInstruction function\", \"kind\": \"thing\", \"quote\": \"The caller of this function (`SimplifyInstruction`) is a dispatcher that does a switch on the instruction opcode\"},\n{\"name\": \"match function\", \"kind\": \"thing\", \"quote\": \"The `match` function and the `m_` functions allow us to perform declarative pattern matching operations on LLVM IR code.\"},\n{\"name\": \"m_Specific predicate\", \"kind\": \"thing\", \"quote\": \"For example, the `m_Specific` predicate only matches if the left hand side of the multiplication is the same as Op1.\"},\n{\"name\": \"m_Zero\", \"kind\": \"thing\", \"quote\": \"if (match(Op1, m_Zero()))\"},\n{\"name\": \"m_Mul\", \"kind\": \"thing\", \"quote\": \"if (match(Op0, m_Mul(m_Specific(Op1), m_ConstantInt<2>())))\"},\n{\"name\": \"m_ConstantInt\", \"kind\": \"thing\", \"quote\": \"if (match(Op0, m_Mul(m_Specific(Op1), m_ConstantInt<2>())))\"},\n{\"name\": \"Constant::getNullValue\", \"kind\": \"thing\", \"quote\": \"return Constant::getNullValue(Op0->getType());\"},\n{\"name\": \"replaceAllUsesWith method\", \"kind\": \"thing\", \"quote\": \"it uses the `replaceAllUsesWith` method to update anything in the code using the simplifiable operation\"},\n{\"name\": \"BasicBlock iterator loop driver\", \"kind\": \"thing\", \"quote\": \"for (BasicBlock::iterator I = BB->begin(), E = BB->end(); I != E; ++I)\"},\n{\"name\": \"Objective Caml\", \"kind\": \"thing\", \"quote\": \"compared to functional languages like Objective Caml\"},\n{\"name\": \"GCC compiler\", \"kind\": \"thing\", \"quote\": \"Even the widely successful and relatively well-architected GCC compiler does not have this property\"},\n{\"name\": \"GIMPLE\", \"kind\": \"thing\", \"quote\": \"its GIMPLE mid-level representation is not a self-contained representation.\"},\n{\"name\": \"GCC tree data structures\", \"kind\": \"thing\", \"quote\": \"front-end authors need to know and produce GCC's tree data structures as well as GIMPLE\"},\n{\"name\": \"RTL back end\", \"kind\": \"thing\", \"quote\": \"they also need to know bits and pieces of how the RTL back end works as well.\"},\n{\"name\": \"DWARF debug information\", \"kind\": \"thing\", \"quote\": \"when the GCC code generator goes to emit DWARF debug information, it reaches back and walks the source level \\\"tree\\\" form.\"},\n{\"name\": \"Unix pipes\", \"kind\": \"thing\", \"quote\": \"then uses Unix pipes to send it through the optimizer sequence and code generator of your choice.\"},\n{\"name\": \"Abstract syntax tree (AST)\", \"kind\": \"thing\", \"quote\": \"usually, but not always, by building an AST and then converting the AST to LLVM IR\"},\n{\"name\": \"Three-phase design (LLVM implementation)\", \"kind\": \"thing\", \"quote\": \"LLVM's Implementation of the Three-Phase Design\"},\n{\"name\": \"Figure 11.3\", \"kind\": \"thing\", \"quote\": \"Figure 11.3: LLVM's Implementation of the Three-Phase Design\"},\n{\"name\": \"Three-part optimization structure\", \"kind\": \"statement\", \"quote\": \"most optimizations follow a simple three-part structure\"},\n{\"name\": \"Peephole instruction simplification interface\", \"kind\": \"statement\", \"quote\": \"LLVM provides an instruction simplification interface that is used as utilities by various other higher level transformations.\"},\n{\"name\": \"Arithmetic identities are not valid for IEEE floating point\", \"kind\": \"statement\", \"quote\": \"importantly, these identities don't necessarily hold for IEEE floating point!\"},\n{\"name\": \"Front end needs only LLVM IR knowledge\", \"kind\": \"statement\", \"quote\": \"all you need to know to write a front end for LLVM is what LLVM IR is, how it works, and the invariants it expects.\"},\n{\"name\": \"LLVM IR has first-class textual form\", \"kind\": \"statement\", \"quote\": \"Since LLVM IR has a first-class textual form, it is both possible and reasonable to build a front end that outputs LLVM IR as text\"},\n{\"name\": \"GIMPLE is not self-contained\", \"kind\": \"statement\", \"quote\": \"its GIMPLE mid-level representation is not a self-contained representation.\"},\n{\"name\": \"GCC lacks a dump of full code representation\", \"kind\": \"statement\", \"quote\": \"GCC doesn't have a way to dump out \\\"everything representing my code\\\"\"},\n{\"name\": \"GCC experimentation is hard, few front ends\", \"kind\": \"statement\", \"quote\": \"The result is that it is relatively hard to experiment with GCC, and therefore it has relatively few front ends.\"},\n{\"name\": \"LLVM IR self-contained property enables success\", \"kind\": \"statement\", \"quote\": \"one of the major reasons for its success in a broad range of different applications.\"}\n]}",
+    "tokens_in": 2752,
+    "tokens_out": 2256,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bd90294d1899605d719486d9b0551de814434309efcf515bf9cad17b19b8ce33": {
+    "content": "```json\n{\"mentions\": [\n{\"name\": \"LLVM\", \"kind\": \"thing\", \"quote\": \"LLVM is an infrastructure, a collection of useful compiler technology that can be brought to bear on specific problems\"},\n{\"name\": \"LLVM IR\", \"kind\": \"thing\", \"quote\": \"After the design of LLVM IR, the next most important aspect of LLVM is that it is designed as a set of libraries\"},\n{\"name\": \"GCC\", \"kind\": \"thing\", \"quote\": \"rather than as a monolithic command line compiler like GCC or an opaque virtual machine like the JVM or .NET virtual machines\"},\n{\"name\": \"JVM\", \"kind\": \"thing\", \"quote\": \"an opaque virtual machine like the JVM or .NET virtual machines\"},\n{\"name\": \".NET virtual machine\", \"kind\": \"thing\", \"quote\": \"an opaque virtual machine like the JVM or .NET virtual machines\"},\n{\"name\": \"LLVM optimizer\", \"kind\": \"thing\", \"quote\": \"it reads LLVM IR in, chews on it a bit, then emits LLVM IR which hopefully will execute faster\"},\n{\"name\": \"Clang compiler\", \"kind\": \"thing\", \"quote\": \"for example at -O0 (no optimization) the Clang compiler runs no passes, at -O3 it runs a series of 67 passes in its optimizer\"},\n{\"name\": \"Inliner pass\", \"kind\": \"thing\", \"quote\": \"Common examples of passes are the inliner (which substitutes the body of a function into call sites)\"},\n{\"name\": \"Expression reassociation pass\", \"kind\": \"thing\", \"quote\": \"Common examples of passes are the inliner (which substitutes the body of a function into call sites), expression reassociation, loop invariant code motion\"},\n{\"name\": \"Loop invariant code motion pass\", \"kind\": \"thing\", \"quote\": \"Common examples of passes are the inliner (which substitutes the body of a function into call sites), expression reassociation, loop invariant code motion\"},\n{\"name\": \"Pass class\", \"kind\": \"thing\", \"quote\": \"Each LLVM pass is written as a C++ class that derives (indirectly) from the `Pass` class.\"},\n{\"name\": \"FunctionPass\", \"kind\": \"thing\", \"quote\": \"class Hello : public FunctionPass {\"},\n{\"name\": \"Hello pass\", \"kind\": \"thing\", \"quote\": \"Here is a slightly simplified example of a pass to make things concrete.\"},\n{\"name\": \"createHelloPass function\", \"kind\": \"thing\", \"quote\": \"FunctionPass *createHelloPass() { return new Hello(); }\"},\n{\"name\": \".cpp source file\", \"kind\": \"thing\", \"quote\": \"Most passes are written in a single `.cpp` file, and their subclass of the `Pass` class is defined in an anonymous namespace\"},\n{\"name\": \".o object file\", \"kind\": \"thing\", \"quote\": \"These passes are compiled into one or more `.o` files, which are then built into a series of archive libraries (`.a` files on Unix systems).\"},\n{\"name\": \".a archive library\", \"kind\": \"thing\", \"quote\": \"which are then built into a series of archive libraries (`.a` files on Unix systems)\"},\n{\"name\": \"PassManager\", \"kind\": \"thing\", \"quote\": \"When given a series of passes to run, the LLVM PassManager uses the explicit dependency information to satisfy these dependencies\"},\n{\"name\": \"JIT compiler for image processing language\", \"kind\": \"thing\", \"quote\": \"perhaps a JIT compiler for an image processing language\"},\n{\"name\": \"Image processing language\", \"kind\": \"thing\", \"quote\": \"perhaps the image processing language is highly sensitive to compile-time latency\"},\n{\"name\": \"XYZ image processing system\", \"kind\": \"thing\", \"quote\": \"Figure 11.4 shows a simple example for our hypothetical XYZ image processing system\"},\n{\"name\": \"PassA\", \"kind\": \"thing\", \"quote\": \"since there is a reference to PassA and PassB, they will get linked in\"},\n{\"name\": \"PassB\", \"kind\": \"thing\", \"quote\": \"since there is a reference to PassA and PassB, they will get linked in. Since PassB uses PassD to do some analysis\"},\n{\"name\": \"PassC\", \"kind\": \"thing\", \"quote\": \"However, since PassC (and dozens of other optimizations) aren't used, its code isn't linked into the image processing application.\"},\n{\"name\": \"PassD\", \"kind\": \"thing\", \"quote\": \"Since PassB uses PassD to do some analysis, PassD gets linked in.\"},\n{\"name\": \"Alias analysis and memory optimization\", \"kind\": \"thing\", \"quote\": \"If there are few pointers, alias analysis and memory optimization aren't worth bothering about.\"},\n{\"name\": \"LLVM code generator\", \"kind\": \"thing\", \"quote\": \"The LLVM code generator is responsible for transforming LLVM IR into target specific machine code.\"},\n{\"name\": \"Instruction selection pass\", \"kind\": \"thing\", \"quote\": \"splits the code generation problem into individual passes\u2014instruction selection, register allocation, scheduling, code layout optimization, and assembly emission\"},\n{\"name\": \"Register allocation pass\", \"kind\": \"thing\", \"quote\": \"splits the code generation problem into individual passes\u2014instruction selection, register allocation, scheduling, code layout optimization, and assembly emission\"},\n{\"name\": \"Scheduling pass\", \"kind\": \"thing\", \"quote\": \"splits the code generation problem into individual passes\u2014instruction selection, register allocation, scheduling, code layout optimization, and assembly emission\"},\n{\"name\": \"Code layout optimization pass\", \"kind\": \"thing\", \"quote\": \"splits the code generation problem into individual passes\u2014instruction selection, register allocation, scheduling, code layout optimization, and assembly emission\"},\n{\"name\": \"Assembly emission pass\", \"kind\": \"thing\", \"quote\": \"splits the code generation problem into individual passes\u2014instruction selection, register allocation, scheduling, code layout optimization, and assembly emission\"},\n{\"name\": \"x86 back end\", \"kind\": \"thing\", \"quote\": \"For example, the x86 back end uses a register-pressure-reducing scheduler since it has very few registers\"},\n{\"name\": \"PowerPC back end\", \"kind\": \"thing\", \"quote\": \"but the PowerPC back end uses a latency optimizing scheduler since it has many of them\"},\n{\"name\": \"ARM back end\", \"kind\": \"thing\", \"quote\": \"and the ARM back end uses a custom pass to place constant pool islands inside functions where needed\"},\n{\"name\": \"x87 floating point stack custom pass\", \"kind\": \"thing\", \"quote\": \"The x86 back end uses a custom pass to handle the x87 floating point stack\"},\n{\"name\": \"Constant pool islands custom pass\", \"kind\": \"thing\", \"quote\": \"the ARM back end uses a custom pass to place constant pool islands inside functions where needed\"},\n{\"name\": \"Register-pressure-reducing scheduler\", \"kind\": \"thing\", \"quote\": \"the x86 back end uses a register-pressure-reducing scheduler since it has very few registers\"},\n{\"name\": \"Latency optimizing scheduler\", \"kind\": \"thing\", \"quote\": \"the PowerPC back end uses a latency optimizing scheduler since it has many of them\"},\n{\"name\": \"-O0 and -O3 optimization levels\", \"kind\": \"thing\", \"quote\": \"Depending on the optimization level, different passes are run: for example at -O0 (no optimization)\"},\n{\"name\": \"LLVM is a set of libraries\", \"kind\": \"statement\", \"quote\": \"it is designed as a set of libraries, rather than as a monolithic command line compiler\"},\n{\"name\": \"Optimizer is a pipeline of passes\", \"kind\": \"statement\", \"quote\": \"the optimizer is organized as a pipeline of distinct optimization passes each of which is run on the input\"},\n{\"name\": \"Passes are loosely coupled\", \"kind\": \"statement\", \"quote\": \"the passes are as loosely coupled as possible: they are expected to stand on their own\"},\n{\"name\": \"Passes declare explicit dependencies\", \"kind\": \"statement\", \"quote\": \"or explicitly declare their dependencies among other passes if they depend on some other analysis to do their job\"},\n{\"name\": \"Only used passes are linked\", \"kind\": \"statement\", \"quote\": \"only the optimization passes *that are actually used* are linked into the end application, not the entire LLVM optimizer\"},\n{\"name\": \"Library design lets clients pick passes\", \"kind\": \"statement\", \"quote\": \"allows our implementer to pick and choose both the order in which passes execute, and which ones make sense for the image processing domain\"},\n{\"name\": \"LLVM does not solve all optimization problems\", \"kind\": \"statement\", \"quote\": \"However, despite our best efforts, LLVM doesn't magically solve all optimization problems!\"},\n{\"name\": \"Libraries do not solve problems by themselves\", \"kind\": \"statement\", \"quote\": \"the LLVM libraries have many capabilities, but they don't actually *do* anything by themselves\"},\n{\"name\": \"Library design avoids burdening simple clients\", \"kind\": \"statement\", \"quote\": \"without punishing clients of the libraries that just want to do simple things\"},\n{\"name\": \"Code generator splits problem into passes\", \"kind\": \"statement\", \"quote\": \"LLVM's code generator splits the code generation problem into individual passes\"},\n{\"name\": \"Target authors can override default passes\", \"kind\": \"statement\", \"quote\": \"The target author is then given the opportunity to choose among the default passes, override the defaults and implement completely custom target-specific passes as required.\"},\n{\"name\": \"Shared algorithms across targets\", \"kind\": \"statement\", \"quote\": \"the algorithms used should be shared wherever possible\"},\n{\"name\": \"Flexibility lets authors avoid writing full code generator\", \"kind\": \"statement\", \"quote\": \"This flexibility allows target authors to produce great code without having to write an entire code generator from scratch for their target.\"}\n]}\n```",
+    "tokens_in": 3235,
+    "tokens_out": 3793,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4eb8f4cf3edf8e1c87fd1e6c47822f1e2e0f4a5ac1dbd078d40cddf7c03e57d1": {
+    "content": "{\"mentions\": [\n{\"name\": \"LLVM\", \"kind\": \"thing\", \"quote\": \"LLVM's solution to this is for each target to provide a target description in a declarative domain-specific language\"},\n{\"name\": \"Target description (.td) files\", \"kind\": \"thing\", \"quote\": \"a declarative domain-specific language (a set of `.td` files) processed by the tblgen tool\"},\n{\"name\": \"tblgen tool\", \"kind\": \"thing\", \"quote\": \"processed by the tblgen tool\"},\n{\"name\": \"x86 target\", \"kind\": \"thing\", \"quote\": \"The (simplified) build process for the x86 target is shown in Figure 11.5.\"},\n{\"name\": \"Figure 11.5: Simplified x86 Target Definition\", \"kind\": \"thing\", \"quote\": \"Figure 11.5: Simplified x86 Target Definition\"},\n{\"name\": \"GR32 register class\", \"kind\": \"thing\", \"quote\": \"def GR32 : RegisterClass<[i32], 32,\"},\n{\"name\": \"NOT32r instruction\", \"kind\": \"thing\", \"quote\": \"def NOT32r : I<0xF7, MRM2r,\"},\n{\"name\": \"I tblgen class\", \"kind\": \"thing\", \"quote\": \"(it uses the `I` tblgen class)\"},\n{\"name\": \"X86FloatingPoint.cpp\", \"kind\": \"thing\", \"quote\": \"like `X86FloatingPoint.cpp`, which handles the x87 floating point stack\"},\n{\"name\": \"Register allocator\", \"kind\": \"thing\", \"quote\": \"a shared register allocator needs to know the register file of each target\"},\n{\"name\": \"Instruction selection\", \"kind\": \"thing\", \"quote\": \"This one definition is enough for instruction selection to form this instruction by pattern matching\"},\n{\"name\": \"Assembler and disassembler\", \"kind\": \"thing\", \"quote\": \"generating a stand-alone x86 assembler (which is a drop-in replacement for the \\\"gas\\\" GNU assembler) and disassemblers\"},\n{\"name\": \"GNU gas assembler\", \"kind\": \"thing\", \"quote\": \"a drop-in replacement for the \\\"gas\\\" GNU assembler\"},\n{\"name\": \"JIT\", \"kind\": \"thing\", \"quote\": \"handle encoding the instruction for the JIT\"},\n{\"name\": \"LLVM IR\", \"kind\": \"thing\", \"quote\": \"LLVM IR can be efficiently (de)serialized to/from a binary format known as LLVM bitcode\"},\n{\"name\": \"LLVM bitcode\", \"kind\": \"thing\", \"quote\": \"a binary format known as LLVM bitcode\"},\n{\"name\": \"Link-Time Optimization (LTO)\", \"kind\": \"thing\", \"quote\": \"Link-Time Optimization (LTO) addresses the problem where the compiler traditionally only sees one translation unit\"},\n{\"name\": \"Install-time optimization\", \"kind\": \"thing\", \"quote\": \"Install-time optimization is the idea of delaying code generation even later than link time\"},\n{\"name\": \"Clang\", \"kind\": \"thing\", \"quote\": \"LLVM compilers like Clang support this with the `-flto` or `-O4` command line option\"},\n{\"name\": \"-flto / -O4 option\", \"kind\": \"thing\", \"quote\": \"support this with the `-flto` or `-O4` command line option\"},\n{\"name\": \"GCC, Open64, Intel compiler\", \"kind\": \"thing\", \"quote\": \"most of them (e.g., GCC, Open64, the Intel compiler, etc.) do so by having an expensive and slow serialization process\"},\n{\"name\": \"Figure 11.6: Link-Time Optimization\", \"kind\": \"thing\", \"quote\": \"Figure 11.6: Link-Time Optimization\"},\n{\"name\": \"Figure 11.7: Install-Time Optimization\", \"kind\": \"thing\", \"quote\": \"Figure 11.7: Install-Time Optimization\"},\n{\"name\": \"Mix and match target design\", \"kind\": \"statement\", \"quote\": \"The \\\"mix and match\\\" approach allows target authors to choose what makes sense for their architecture and permits a large amount of code reuse\"},\n{\"name\": \"Shared components reason about target properties generically\", \"kind\": \"statement\", \"quote\": \"each shared component needs to be able to reason about target specific properties in a generic way\"},\n{\"name\": \"Single source of truth for multiple outputs\", \"kind\": \"statement\", \"quote\": \"having multiple pieces of information generated from the same \\\"truth\\\" is good for other reasons\"},\n{\"name\": \"Assembler and disassembler consistency\", \"kind\": \"statement\", \"quote\": \"This approach makes it almost infeasible for the assembler and disassembler to disagree with each other\"},\n{\"name\": \"Target description testability\", \"kind\": \"statement\", \"quote\": \"It also makes the target description easily testable: instruction encodings can be unit tested\"},\n{\"name\": \"C++ code still required for target support\", \"kind\": \"statement\", \"quote\": \"we require target authors to write some C++ code for various support routines\"},\n{\"name\": \"Expanding .td expressiveness\", \"kind\": \"statement\", \"quote\": \"we continue to increase the expressiveness of the `.td` files to handle this\"},\n{\"name\": \"Register class constraints on operands\", \"kind\": \"statement\", \"quote\": \"the constraints that exist between instructions and their register operands\"},\n{\"name\": \"Tied input/output register constraint\", \"kind\": \"statement\", \"quote\": \"The \\\"let\\\" constraint on the first line tells the register allocator that the input and output register must be allocated to the same physical register.\"},\n{\"name\": \"Modularity lets clients decide policies\", \"kind\": \"statement\", \"quote\": \"LLVM provides functionality, but lets the client decide most of the *policies* on how to use it.\"},\n{\"name\": \"Lossless IR serialization enables delayed compilation\", \"kind\": \"statement\", \"quote\": \"Since LLVM IR is self-contained, and serialization is a lossless process, we can do part of compilation, save our progress to disk\"},\n{\"name\": \"LTO enables cross-file optimization\", \"kind\": \"statement\", \"quote\": \"and therefore cannot do optimizations (like inlining) across file boundaries\"},\n{\"name\": \"LTO works across source languages\", \"kind\": \"statement\", \"quote\": \"works across different source languages (unlike many other compilers) because the IR is truly source language neutral\"},\n{\"name\": \"Install-time optimization targets specific hardware\", \"kind\": \"statement\", \"quote\": \"you can pick the best answers for the specific hardware an application ends up running on\"}\n]}",
+    "tokens_in": 3192,
+    "tokens_out": 2594,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "abc8291d9ded72aef25e84476f5a0bfb87416df85488cd269cb334284e0d2997": {
+    "content": "{\"mentions\": [\n{\"name\": \"LLVM test suite\", \"kind\": \"thing\", \"quote\": \"By using the textual form of LLVM IR with the modular optimizer, the LLVM test suite has highly focused regression tests\"},\n{\"name\": \"GCC test suite\", \"kind\": \"thing\", \"quote\": \"This is the approach used by the GCC test suite, for example.\"},\n{\"name\": \"Test harness\", \"kind\": \"thing\", \"quote\": \"have a test harness that verifies that the compiler doesn't crash\"},\n{\"name\": \"Regression test\", \"kind\": \"thing\", \"quote\": \"a regression test should be added to make sure it doesn't happen again\"},\n{\"name\": \"Textual LLVM IR\", \"kind\": \"thing\", \"quote\": \"By using the textual form of LLVM IR with the modular optimizer\"},\n{\"name\": \"Constant propagation test case\", \"kind\": \"thing\", \"quote\": \"Here is a simple test case that checks to see that the constant propagation pass is working with add instructions\"},\n{\"name\": \"opt tool\", \"kind\": \"thing\", \"quote\": \"The `opt` program is a simple wrapper around the LLVM pass manager\"},\n{\"name\": \"FileCheck tool\", \"kind\": \"thing\", \"quote\": \"The `FileCheck` tool verifies that its standard input matches a series of `CHECK` directives.\"},\n{\"name\": \"RUN line\", \"kind\": \"thing\", \"quote\": \"The `RUN` line specifies the command to execute\"},\n{\"name\": \"CHECK directives\", \"kind\": \"thing\", \"quote\": \"verifies that its standard input matches a series of `CHECK` directives\"},\n{\"name\": \"LLVM pass manager\", \"kind\": \"thing\", \"quote\": \"The `opt` program is a simple wrapper around the LLVM pass manager, which links in all the standard passes\"},\n{\"name\": \"constprop pass\", \"kind\": \"thing\", \"quote\": \"this simple test is verifying that the `constprop` pass is folding the `add` of 4 and 5 into 9\"},\n{\"name\": \"BugPoint tool\", \"kind\": \"thing\", \"quote\": \"The LLVM BugPoint tool uses the IR serialization and modular design of LLVM to automate this process.\"},\n{\"name\": \"Delta command line tool\", \"kind\": \"thing\", \"quote\": \"unlike the standard \\\"delta\\\" command line tool.\"},\n{\"name\": \"Delta debugging technique\", \"kind\": \"thing\", \"quote\": \"It finds this by using techniques similar to \\\"delta debugging\\\" to reduce the input and the optimizer pass list.\"},\n{\"name\": \"LLVM IR input files (.ll and .bc)\", \"kind\": \"thing\", \"quote\": \"given an input `.ll` or `.bc` file along with a list of optimization passes that causes an optimizer crash\"},\n{\"name\": \"JIT debugging feature\", \"kind\": \"thing\", \"quote\": \"accreting new features (such as JIT debugging) without a consistent design or owner.\"},\n{\"name\": \"Miscompilation test input\", \"kind\": \"thing\", \"quote\": \"you can specify the input, code generator information, the command line to pass to the executable, and a reference output.\"},\n{\"name\": \"Compiler optimizer passes\", \"kind\": \"thing\", \"quote\": \"the compiler consists of many different subsystems and even many different passes in the optimizer\"},\n{\"name\": \"Testing is critical\", \"kind\": \"statement\", \"quote\": \"Compilers are very complicated, and quality is important, therefore testing is critical.\"},\n{\"name\": \"Regression test after crash fix\", \"kind\": \"statement\", \"quote\": \"after fixing a bug that caused a crash in an optimizer, a regression test should be added to make sure it doesn't happen again\"},\n{\"name\": \"File-based tests are fragile\", \"kind\": \"statement\", \"quote\": \"a test case can easily fail to test what it is supposed to be testing.\"},\n{\"name\": \"Pass-focused tests from text IR\", \"kind\": \"statement\", \"quote\": \"can load LLVM IR from disk, run it through exactly one optimization pass, and verify the expected behavior\"},\n{\"name\": \"Front ends fold constants early\", \"kind\": \"statement\", \"quote\": \"front ends often do constant folding as they parse, so it is very difficult and fragile to write code that makes its way downstream\"},\n{\"name\": \"Minimize test case to smallest reproducer\", \"kind\": \"statement\", \"quote\": \"it is best to minimize it to the smallest example that reproduces the problem, and also narrow it down to the part of LLVM where the problem happens\"},\n{\"name\": \"Manual test reduction is tedious\", \"kind\": \"statement\", \"quote\": \"the process is tedious, manual, and particularly painful for cases where the compiler generates incorrect code but does not crash.\"},\n{\"name\": \"BugPoint avoids invalid IR\", \"kind\": \"statement\", \"quote\": \"Because it knows the structure of LLVM IR, BugPoint does not waste time generating invalid IR to input to the optimizer\"},\n{\"name\": \"BugPoint identifies faulty component\", \"kind\": \"statement\", \"quote\": \"BugPoint will first determine if the problem is due to an optimizer or a code generator\"},\n{\"name\": \"BugPoint saved countless hours\", \"kind\": \"statement\", \"quote\": \"BugPoint is a very simple tool and has saved countless hours of test case reduction throughout the life of LLVM.\"},\n{\"name\": \"No comparable open source compiler tool\", \"kind\": \"statement\", \"quote\": \"No other open source compiler has a similarly powerful tool, because it relies on a well-defined intermediate representation.\"},\n{\"name\": \"BugPoint needs rewrite\", \"kind\": \"statement\", \"quote\": \"BugPoint isn't perfect, and would benefit from a rewrite.\"},\n{\"name\": \"BugPoint lacks consistent design\", \"kind\": \"statement\", \"quote\": \"It has grown over time, accreting new features (such as JIT debugging) without a consistent design or owner.\"},\n{\"name\": \"BugPoint improved only for tricky bugs\", \"kind\": \"statement\", \"quote\": \"is typically only improved when someone has a really tricky bug to track down that the existing tool doesn't handle well.\"}\n]}",
+    "tokens_in": 2419,
+    "tokens_out": 2357,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "eb7061442aea5d8928fc1963f1af200be9c6cf69bd8d00a9c5a24a6608381961": {
+    "content": "{\"mentions\": [\n{\"name\": \"LLVM\", \"kind\": \"thing\", \"quote\": \"LLVM's modularity wasn't originally designed to directly achieve any of the goals described here.\"},\n{\"name\": \"modular pass pipeline\", \"kind\": \"thing\", \"quote\": \"The modular pass pipeline, for example, exists to make it easier to isolate passes so that they can be discarded after being replaced by better implementations.\"},\n{\"name\": \"LLVM IR\", \"kind\": \"thing\", \"quote\": \"Invasive changes to LLVM IR itself, for example, require updating all of the optimization passes and cause substantial churn to the C++ APIs.\"},\n{\"name\": \"optimization passes\", \"kind\": \"thing\", \"quote\": \"Invasive changes to LLVM IR itself, for example, require updating all of the optimization passes and cause substantial churn to the C++ APIs.\"},\n{\"name\": \"C++ APIs\", \"kind\": \"thing\", \"quote\": \"cause substantial churn to the C++ APIs.\"},\n{\"name\": \"C wrappers\", \"kind\": \"thing\", \"quote\": \"we provide C wrappers for many popular APIs (which are intended to be extremely stable)\"},\n{\"name\": \".ll and .bc files\", \"kind\": \"thing\", \"quote\": \"new versions of LLVM aim to continue reading old `.ll` and `.bc` files.\"},\n{\"name\": \"code generator\", \"kind\": \"thing\", \"quote\": \"the code generator is still too monolithic: it isn't currently possible to subset LLVM based on features.\"},\n{\"name\": \"JIT\", \"kind\": \"thing\", \"quote\": \"if you'd like to use the JIT, but have no need for inline assembly, exception handling, or debug information generation\"},\n{\"name\": \"optimizer\", \"kind\": \"thing\", \"quote\": \"We are also continuously improving the quality of code generated by the optimizer and code generator\"},\n{\"name\": \"LLDB debugger\", \"kind\": \"thing\", \"quote\": \"The new LLDB debugger is a great example of this\"},\n{\"name\": \"Clang C/C++/Objective-C parsers\", \"kind\": \"thing\", \"quote\": \"it uses the C/C++/Objective-C parsers from Clang to parse expressions\"},\n{\"name\": \"LLVM disassemblers\", \"kind\": \"thing\", \"quote\": \"uses the LLVM disassemblers\"},\n{\"name\": \"LLVM targets\", \"kind\": \"thing\", \"quote\": \"uses LLVM targets to handle calling conventions among other things.\"},\n{\"name\": \"calling conventions\", \"kind\": \"thing\", \"quote\": \"uses LLVM targets to handle calling conventions among other things.\"},\n{\"name\": \"LLVM modularity is a self-defense mechanism\", \"kind\": \"statement\", \"quote\": \"It was a self-defense mechanism: it was obvious that we wouldn't get everything right on the first try.\"},\n{\"name\": \"Willingness to change APIs without backward compatibility\", \"kind\": \"statement\", \"quote\": \"our willingness to reconsider previous decisions and make widespread changes to APIs without worrying about backwards compatibility.\"},\n{\"name\": \"Invasive changes are the right thing for progress\", \"kind\": \"statement\", \"quote\": \"though it causes pain for clients, it is the right thing to do to maintain rapid forward progress.\"},\n{\"name\": \"Goal to make LLVM more modular and easier to subset\", \"kind\": \"statement\", \"quote\": \"we would like to continue making LLVM more modular and easier to subset.\"},\n{\"name\": \"Code generator should be buildable without unneeded features\", \"kind\": \"statement\", \"quote\": \"it should be possible to build the code generator without linking in support for these features.\"},\n{\"name\": \"Risk of LLVM becoming calcified as it ages\", \"kind\": \"statement\", \"quote\": \"the ever-present risk that LLVM will become less nimble and more calcified as it ages.\"},\n{\"name\": \"Reuse of existing code lets debugger developers focus on logic\", \"kind\": \"statement\", \"quote\": \"Being able to reuse this existing code allows people developing debuggers to focus on writing the debugger logic\"},\n{\"name\": \"Goal is to keep getting better over time\", \"kind\": \"statement\", \"quote\": \"the goal isn't to be perfect, it is to keep getting better over time.\"}\n]}",
+    "tokens_in": 1774,
+    "tokens_out": 1735,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c4e34d1ea54e898b7c1e4ba7d1d13dbd883b4f6d754b000ab6d147504e0bbc26": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.35}",
+    "tokens_in": 19988,
+    "tokens_out": 297,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "95f331f69fb6365d842f9420f15d020ccc0c43cd1c4515bce6784851dacef212": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20309,
+    "tokens_out": 102,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "11dc0b28017d72b7adc14dc405663dc17f7d2206dd7bfc7a8443c67c220029fc": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20295,
+    "tokens_out": 155,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a7af7f9811cd03d1ac607a2acc41f7d37b18f9c52558652544cb440d2e12c6df": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20324,
+    "tokens_out": 116,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4eda32e2390bf8b0e7abffa76d37e4bf00bc31745d43a1c8b73f71a25abe01d3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20314,
+    "tokens_out": 231,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5197bebb39b4facef9206f6f8cc4b86a1ed9b9ad40d6e410c4a188cd7e43f501": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20131,
+    "tokens_out": 280,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2a22f67c6e6444074904eaf1807d504cdaf02e4e3c870009b4c9a204cf6c1a61": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
+    "tokens_in": 20025,
+    "tokens_out": 376,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7db253f3fd0c5775fd3ca25972a6a500737336e2758722940b64abc719435407": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20327,
+    "tokens_out": 156,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "244a8389e3bcf10d6c83bec79e511006310ca073a9144ddd89ac15ba5b654be1": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
+    "tokens_in": 20306,
+    "tokens_out": 244,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8d109192de2201557ff2490ff7399acc923598561993ff3c73b2461dfc087800": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.45}",
+    "tokens_in": 20285,
+    "tokens_out": 304,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f6076382b80e933e9d03f9ad130358d2c5fec735ae9a1b20ea6674fa7bee1a98": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20312,
+    "tokens_out": 381,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "66866be8e0ee55c02df56020d05d7ba98b511cfde60c42b053f328065cde6b2b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20302,
+    "tokens_out": 87,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5739189ff568968d78fe725f8a96d43d369214e6af709a20d28a01c193e93317": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20276,
+    "tokens_out": 273,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "59dc7146378dec96b4c687f01ef7bd43615c98b735342fabe00563e288005e2a": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
+    "tokens_in": 20302,
+    "tokens_out": 275,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5de84d0fc568177b036732173c2e644be1b97f05a36bbb4004449015fea12a3c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20251,
+    "tokens_out": 294,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "52d0b718632914394fb600c6169ef8b1516cb8d7f5dc65d33084a282f010d7a4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20052,
+    "tokens_out": 92,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f0237c6ce53996817ce07b1ea1f18c2daa17bcb8b5fd20707cf9882a1900e15f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20343,
+    "tokens_out": 262,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7e78d1bae5e05b494423de9b02077ff95014ec9aab4116a61e3ae1b97cf1c114": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20200,
+    "tokens_out": 304,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "00a54f8d1dfaf245d393cccaf3c81d15ae0f8d9631a5eac27a7e789542f27f2e": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.45}",
+    "tokens_in": 20191,
+    "tokens_out": 516,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "da6f9d647e13f1ce266aed7e147e84618d96226b1509fc5f92b5610c2edfa9fa": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20151,
+    "tokens_out": 295,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8add9179cc700aafe34f1cc66e78c14a35f42dcd2b50a8f0a085083774873581": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20280,
+    "tokens_out": 316,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3715a893b98de8611e6c7ae8d06a9fcb3637ba030b649940cd42cd039bdab587": {
+    "content": "{\"class\": \"motivation.value\", \"confidence\": 0.4}",
+    "tokens_in": 20251,
+    "tokens_out": 269,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "78c58d756662333c5b318abef83357fb14302eac109045f9727b8cc54bec4c1b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20231,
+    "tokens_out": 332,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c6397eff05bae887a5e08d3a2827f3874ea5f19dfac8a323ade5e03680ed41c7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20248,
+    "tokens_out": 167,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "edf038fbaa6f4e469aa659787246d67d2d340c0e655801557a27cdd3afabdc22": {
+    "content": "{\"class\": \"motivation.value\", \"confidence\": 0.5}",
+    "tokens_in": 19974,
+    "tokens_out": 298,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7947e9df2ebb538d3b3d26f7760362078992599867ec09800fe2b16012206925": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20297,
+    "tokens_out": 306,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0e87de8df51a2323b4e8cb656ba73be17a8440a88a92a8a5d549d87973c0707f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20318,
+    "tokens_out": 127,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "05038201e4a70a4d3c9d81b5c907af7a26537b7c5a30d69ddd259219822916a4": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.45}",
+    "tokens_in": 20022,
+    "tokens_out": 283,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c332c576c4555c1bb524de94b6abb8b4bc6a4cfc507a69a9e57045c24066981a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20305,
+    "tokens_out": 88,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d7e7d73bd2663848e2d092a95f7805e8e8e279a161cf8843cae9dae432735002": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20004,
+    "tokens_out": 78,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a120c399bf7190f4fb04617da5861c0c857e0532b7cba250c9b055f6acba6e5e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20003,
+    "tokens_out": 119,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "84c8b7ee61051836d55afa3bd52c074edaaf252a07992b1bc01a33144499a303": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20005,
+    "tokens_out": 101,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1989c8669bd51789e7b830a8c83c1bd3c77371936516d6060ad5a1a5cd5e97b5": {
+    "content": "{\"class\": \"motivation.value\", \"confidence\": 0.5}",
+    "tokens_in": 20029,
+    "tokens_out": 304,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8bbd0f9beeba95e5fb0de4af3313a5add9e7c8b58de568e02992e5bc24500841": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20003,
+    "tokens_out": 204,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "90c64cf50c04121bcc455a16cdb28a617a540745d372291361c6b2f48a4cd3f8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20072,
+    "tokens_out": 187,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0e66d0cf9d73e1d5538de1b7698cfe10bb0c763ad5d5a58d2c48168a615907ca": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20134,
+    "tokens_out": 55,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f1dcace846efedb6096c60fcb07633f0df6301a9f529b9b6155ac0ebf72b6b8e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20061,
+    "tokens_out": 166,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8027a3085936fe3c7c184b9c22fff95db24e1205ca0933a197866620f59fa389": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.7}",
+    "tokens_in": 20216,
+    "tokens_out": 169,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a13fbb8e566c0a197c3e19b7f1a043426fc8c617ababf3709eb3e9518d4e4087": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20260,
+    "tokens_out": 85,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a404aaacb02b31e026dbd8a32a63da900881da1c28416aa49dbbfc0f3f8ba784": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20269,
+    "tokens_out": 196,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7a85b72f6ee39ed98e7a6119c045858b69f7daa9033c07f92b85bed3639b31ea": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20284,
+    "tokens_out": 188,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b527386be6f7bc432263df0a372059f1de0cf4c48cfbaac16ee3583ed36d72eb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20289,
+    "tokens_out": 342,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3ef400b6959292e861486bbc5450c23556f80f8fed56da18c8565e24169d698d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20333,
+    "tokens_out": 256,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a04cc25c61f2fe9f1a480b0e6049c912b16bc470d5ad870398e0d6fc1c21e304": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20290,
+    "tokens_out": 375,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d8058952899858b7d9f80ad474a0cd554be483ab2673735081e7b2417baa1024": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20459,
+    "tokens_out": 114,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1e192baca5ea2362dbb53abce699396868764b143d75a31d2382a87f9b440d84": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20506,
+    "tokens_out": 204,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "87edc99d14b4b49bc0ae463ae5d020bc79ed77dc46ebff608d3e131d260a6d6b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20463,
+    "tokens_out": 121,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "92864431c7c92409b55f39e50ad1cc4ec729fd7819b572d7e0791cde943565a6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20492,
+    "tokens_out": 55,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0853fe3ea3585bf83a3368f66c77ad3494286a8d7769122e08d0cdfcbfe192fc": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20447,
+    "tokens_out": 202,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ac95e737f288b28d2d3b32d00fe22137c6d61729491cc3c5ff9c0353210d1e2c": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
+    "tokens_in": 20094,
+    "tokens_out": 240,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f5a10317eefba4a49fcac2fc0c4530dcbca7c6d4bcf45f241f6540d0ce8c1643": {
+    "content": "{\"class\": \"application.dataobject\", \"confidence\": 0.5}",
+    "tokens_in": 20223,
+    "tokens_out": 209,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6756436567f034453428a025b62e3eb03fb59d7f41004556565f21874150806c": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
+    "tokens_in": 20121,
+    "tokens_out": 288,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e305636923958cb3d1bbffaa042cc1b6a87558d84fafbe73dfc7c409fc1f6439": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20183,
+    "tokens_out": 359,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4113ad4ee80b9fdd4a0cc9976d8410ad2599afa0a7e131ef22824bd3336586ac": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20301,
+    "tokens_out": 96,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "713e1f07dc2ae9e002989440b26fa78d301ab78e1ce6ad1d38a23fcaf5edbe71": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20310,
+    "tokens_out": 107,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0415f41af2e0d91372e332e77974109279d1605bb99e0eaca9142d7a10b2d9bd": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20299,
+    "tokens_out": 229,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d4e19e9a4b0e3ef998d84bc42d3c5eaca19652910678b8b19ea3a773c9a091e6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20351,
+    "tokens_out": 88,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "18a27159d69fa242b61209122d96b3b38913b2e05229289423231b8da138ec47": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20301,
+    "tokens_out": 404,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9e9a12bc029ba060c67a016c108e02dda8b4d373bef355f000e25a6895c4d5ae": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.7}",
+    "tokens_in": 20414,
+    "tokens_out": 158,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b5250666a54a8e7db4dcda66445777318933dd942de82f458bc04dae998bfc94": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20516,
+    "tokens_out": 113,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7e844a8b99d44abadd62f048a0735b87e9c4a89b42629cd92cf58e3b38b56911": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20358,
+    "tokens_out": 293,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fb2becbfcb27b2240cd20433293b616e14c481134085d6002704f7e0b8f2071c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20508,
+    "tokens_out": 220,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d06283499c5a2bc546a6089223e58e0e863c440079ca11759fa2944ed60050a8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20462,
+    "tokens_out": 243,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6c32eb8d269104238125336ffa5123d13cc4d0307dfee84e78f8f13cd6084d2e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20295,
+    "tokens_out": 130,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "286b2a1620e5997f7a5f97757935258b28b580e4a4c87573e7e82dfa8b43ea83": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20042,
+    "tokens_out": 100,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "12aac3119dd194b0156070318ce0ea30eaa94960d2f29d2c4cc44e006aa179a5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20275,
+    "tokens_out": 221,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "424b2072ecc844f49ef1c450365ecc7eb53496d6fa3f6bc24488d478fbfa44da": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.55}",
+    "tokens_in": 20000,
+    "tokens_out": 282,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1b4f7e2006f614727f95684bf3c1e3b573775e686dc5c10c121ddb8d572f5154": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20436,
+    "tokens_out": 245,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9d67a4fb0fb8d14e1bc4f636daed3039d52bf19b1a5d8c6b7337db6b23f8c684": {
+    "content": "{\"class\": \"application.applicationfunction\", \"confidence\": 0.5}",
+    "tokens_in": 20438,
+    "tokens_out": 268,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7fcecb3016c63b7e7542115bdf48e3e9a4d4eac89f602ec8c88981ab37f4dd19": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20474,
+    "tokens_out": 125,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2f3ed9bbb5d23a5e56696f54096c2b57b1fd0455868845e98db43538d823d36d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20435,
+    "tokens_out": 130,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f766507577adb98aad3fa8e3002688cb10b7b27f97db6c08424f2e8775c56577": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20512,
+    "tokens_out": 373,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "91e2718da03576cccea060cd425a957ae20d58f189673e2e5545287a72aed241": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20481,
+    "tokens_out": 96,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "534e7134699ed8d13af0e125480bd8d46f6232db75fa615e65df0d34947ed8bb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20478,
+    "tokens_out": 88,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1cf21b9f09adab6449fc71aff1a16d41256a7fd2a64ebb3401660903a87de504": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20389,
+    "tokens_out": 188,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c6a64cde3c6f026f3bd4496f690eae7db73756de80ff07dcef5557174dcd8caf": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20447,
+    "tokens_out": 184,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6a894155a84ff25e91437d70e8173c06051a016a0cf5f5b06ced1a1a4d74568c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20254,
+    "tokens_out": 54,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8c7493d452e56395a8b1e9c27ee7aabc494acf5486603157899e065b8f7edf29": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20408,
+    "tokens_out": 228,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "95a946803ff4bb6779ea5551539aeb1d38f1936f0c7b01220c23f58d4bc43c11": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.95}",
+    "tokens_in": 20484,
+    "tokens_out": 59,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "62b3e7fb017a63b619b1a7fdf3b4d54babc76a54fb436d52d7e3140d98f20daa": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20027,
+    "tokens_out": 86,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e1abca96a2c99604ada40ed2f30fb0294190cb9ac4784e841980e1778d2eefb0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20218,
+    "tokens_out": 212,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e99d118ff8b0ea4687288e5556b4d7783489dc4f4550d6d378178496495d23af": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20334,
+    "tokens_out": 147,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "12e9a62e214624009c66781d0075cf9e8caa99485b0cdf48744ba245ee0e5e88": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20359,
+    "tokens_out": 112,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5bd84cde9a96f8d2bc6f165abb360e198881e3368746c31d5cebab4897ecc834": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20208,
+    "tokens_out": 196,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8023ffcbf65a479a8ea8b176964f250b19ab1a2a84559df8ca6540b83c88c645": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20082,
+    "tokens_out": 416,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e6b68eacce316943c813178f59fb569581bc6ed25dd271489c711421bd6cca3b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20360,
+    "tokens_out": 142,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "932729f94f4ef5d9990405d0bd9dc8223baae44cf1a9b2948a34c91f2883628d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20181,
+    "tokens_out": 142,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "984dd055fe7bf35309f9651db60b6b005a6c098d141e0dc3491fcb7065392120": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20512,
+    "tokens_out": 145,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d2b3eec6277570b1c4edbba7a13b4b5cf82ce1d5a4c920143c65c8b1c492d05c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20369,
+    "tokens_out": 170,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ef22143b0d37b6a248d67c4a376ae9d5e8510c78e04c1d34e25475c72a833171": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20372,
+    "tokens_out": 131,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ecb50cd2bba1b84cb10216e4248f7f2f25f2fd1a46ff013cbd52a573df86db9f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20224,
+    "tokens_out": 150,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2f1ed81a28cfba2ffd5738311c352b86efcd4eaba33200e67158e35b8f122f83": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20412,
+    "tokens_out": 374,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8f5aaaa48d4cc91bd2a535cf561b1ebecfacaaceb8fba038bc3c9dd0bceaed27": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20037,
+    "tokens_out": 84,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1e978e56272ee44ea925f2f4c65b4a891cece55fc710233306efbbdc2c6eb1a7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
+    "tokens_in": 20042,
+    "tokens_out": 61,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "03257a9eea4c5e8a92838dde45b22235a9f652b7ff9c0dad42cc4ba39168b0f4": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
+    "tokens_in": 19954,
+    "tokens_out": 246,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e00d01385457a840eb566268ec69633f94fb10c3ee22a0c062e8ec42e1343847": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.45}",
+    "tokens_in": 20005,
+    "tokens_out": 429,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2a6c1f0755bae1a23e55903a30f0b4135ca60790897ac0118272e4b770651158": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
+    "tokens_in": 20280,
+    "tokens_out": 358,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "856f407e5f705892f73ffd34128f5d6ce1bec3f52b05244fe88708e81297e496": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.55}",
+    "tokens_in": 20194,
+    "tokens_out": 355,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6c58e5443fa5ac44be99906afae38690c8d0db53d7b111edf23407dba9421d16": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20324,
+    "tokens_out": 182,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0f9c537681fe41c47e15274d834a842d87e1eac90cbe693c819a2250d6c425c6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20326,
+    "tokens_out": 145,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "976aa55f898ac39ed5f7c429c03c41484c52144245ed58f687dccd084b201b1b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20366,
+    "tokens_out": 201,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e60181c5657e60219f71bc37cad6f707b1703f6a9fa3502787052c391b492633": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20340,
+    "tokens_out": 142,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4a3491ca33f068640f4c77e4a475148bd072d8dca9759da881a2251d266f1b3e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20328,
+    "tokens_out": 153,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1ec14594437da56e38d15963d80993cbd53edf708dcbd3ef58b530bb173cd15b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20292,
+    "tokens_out": 537,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "13b473b399f08dd10220275f0ddcd437069420a667a29ff784291d6d3faeeef2": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
+    "tokens_in": 20369,
+    "tokens_out": 122,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c64c80c853bf4803d16b81cd4f280719bdedb9db1c2c3391631de5e45b31a727": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20385,
+    "tokens_out": 293,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1d8b594d78f1bab34633cf5b04e0808270c426bd1d0f812a60640bbd5197bf1a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20325,
+    "tokens_out": 250,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "eaa6593921cb0ad558894ce46d5186c045da75dcadf5f842a2789282b2116a2f": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.8}",
+    "tokens_in": 20333,
+    "tokens_out": 116,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a738aaa05534ce2e7d7efcc4b42a426bec56b65afdec97bb0e23eb621f662f71": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20309,
+    "tokens_out": 73,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c44a4521ea3bb9537e28ae758012fe129fe915a550077ee300ce1b3a8a3500be": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
+    "tokens_in": 20334,
+    "tokens_out": 319,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b7ba17447eb1cbf860a89d9e322a3ca59cf499786a125ae4f7fdc39392b784b0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20314,
+    "tokens_out": 239,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "81c07a68e38ebd68dfe532e37a0b8f54f991d7d1c053e71bcb1dba8055a6beeb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20294,
+    "tokens_out": 236,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c228ac407b89a45adefc85396f89958e01852115aeb80e1d61a53405b0dbccd6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20310,
+    "tokens_out": 116,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "31bede8bec300b2d538e673b97d5a1dcaa6ed71ac17bd563eac75006b28a7fd4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20324,
+    "tokens_out": 363,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a66f0fbfc944eaebad5c5d61346b84d55acdcff396f81118591a48159215500c": {
+    "content": "{\"class\": \"application.applicationcollaboration\", \"confidence\": 0.4}",
+    "tokens_in": 20297,
+    "tokens_out": 450,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "12c1ea8e1dd0a26480f26b47de40d1162f5bc16d373655dd369cc9b942a6e04c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20327,
+    "tokens_out": 341,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "201c3cada54476f9f37e26134c697ae356d33ed8379e8c23a7c4b451d0639b27": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20293,
+    "tokens_out": 223,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bfaa7a8e878cf5d0210913e145432467f3f060b04face2fceee87d0a9fae8616": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.6}",
+    "tokens_in": 20281,
+    "tokens_out": 297,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "80657590eb80c8ec2a03da30f1e508cc6770bbab48b1d797fb6907bf01eb98b5": {
+    "content": "{\"class\": \"application.applicationfunction\", \"confidence\": 0.5}",
+    "tokens_in": 20173,
+    "tokens_out": 291,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "375fa635512c812b79ad5ad8b3b00aca8fa2f3afab71bfc1be24be4c4b5d2491": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20174,
+    "tokens_out": 320,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5020dff42e3f968ad5d2b85377c56f5000c253c4bd769d4687b529f7a5e08789": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20174,
+    "tokens_out": 220,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "44b422a91b50d9f33f59c426afe7f403e938ddbac467d116c85194b38f1a5374": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20173,
+    "tokens_out": 396,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "705cd6d75154955e00b619973ca22f0982e97026e66ee3b453b51bf45aeeaaf6": {
+    "content": "{\"class\": \"application.applicationfunction\", \"confidence\": 0.45}",
+    "tokens_in": 20175,
+    "tokens_out": 370,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "83346589de526941052c7f0782cea35fef4eca576ddf2c789d77eeb4f80a3560": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20038,
+    "tokens_out": 181,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0ee8c543daacece932deebfa9268661a1c7baf9550b0f0237fa0320004e8289e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20001,
+    "tokens_out": 155,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9b5e8a7a274046502463f9658c1d48a5b1b85d72d3f4df7f5ee28694617fcebb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19941,
+    "tokens_out": 141,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "205959552c1f4dcca78e43b5b67463bdc75826f01c62863bb813e58b704f32f1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20002,
+    "tokens_out": 136,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2084e8f79dd073dec6c2437138057497e6075255d092fd37e236c5ccff9f4be0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20043,
+    "tokens_out": 145,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "442389595609ff34d826c62a6a0466ff9f80f3e17a62372608061b79a8d1aaad": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20349,
+    "tokens_out": 166,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "eba4b72910ee4db310f2443c50a5ef8805d822acdaae22ac7e010d4bd112bd4e": {
+    "content": "{\"class\": \"application.applicationfunction\", \"confidence\": 0.5}",
+    "tokens_in": 19966,
+    "tokens_out": 496,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fbc5b7a0141e60df8da41a9457b1217634c4c257e8be6639ca731f93f8c85ab7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19946,
+    "tokens_out": 413,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9ff3d37fb34b91d35478efc919e2d9e786cfd5e4361fd3ff9bf8d09cf83b71f7": {
+    "content": "{\"class\": \"application.applicationprocess\", \"confidence\": 0.5}",
+    "tokens_in": 20258,
+    "tokens_out": 285,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d7da7b35df19e4aa641f5678b66b2c1c1be7c83b874fecd824aad8839fb36e5a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20021,
+    "tokens_out": 376,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "877a21883eccfe3f77e455aae0177ca7d1512e13210a0ce23326d0bb1ba72bb1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20340,
+    "tokens_out": 226,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6154d426c6e692a2829f6190d1ba0902b7b4f477e18ca948ccf84b8de354ede5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20319,
+    "tokens_out": 131,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3852958c592433e189dc89e0dfe6534cf9b7637eab67301574239bbf6936febb": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.4}",
+    "tokens_in": 20330,
+    "tokens_out": 383,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "caa09e50b8490baa3a022c23386472bb12c975659ab3c5a4dfda7b70ad70424a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20308,
+    "tokens_out": 118,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "18a6033d2bfc2cbf1690a1486bebaf64d5c52eb98c700f101763b535b10d7fca": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20164,
+    "tokens_out": 172,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1afe4b67196a3c87eb10766d8df324985b2bf4b3103f7070390f8916e9f64790": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.62}",
+    "tokens_in": 20292,
+    "tokens_out": 266,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3229b59ae3ddc1d3a18a3309bc825a37a169581353a037e996cf2f57f4e74c14": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 20321,
+    "tokens_out": 432,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b3aa5baab1925cd2581aa04a3dfa03e0ba7e5183b902ed15b0a944f73fb9462a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20100,
+    "tokens_out": 103,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "dd7cba4118a951e1db8f0d67256e3cd8bdda45b6f3e31bd9046a2f625a69d41f": {
+    "content": "{\"class\": \"motivation.value\", \"confidence\": 0.4}",
+    "tokens_in": 20308,
+    "tokens_out": 310,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ade2f9f780644d5e30659a2395a287e8e93c552d885fb8ca7d471c3f31fde2f7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20181,
+    "tokens_out": 307,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f3ddde8c09ff9623a8b2a4a28dd9bf0a21ac8619323e5b2219c72e04d3d04813": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20216,
+    "tokens_out": 115,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "61532f49bfa6eca268ec87fedc07b1d118bd18c5ebc65a9648e81a728118c4c4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20245,
+    "tokens_out": 51,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "92cb5736a35926b32d74fefe62d3a2414ce314efd807f6e7456690649e2e19b2": {
+    "content": "{\"class\": \"motivation.value\", \"confidence\": 0.45}",
+    "tokens_in": 19930,
+    "tokens_out": 217,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b835dbe85341eeb0693a658acd870b101321a90158ccdd02485f179be2f23d25": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.5}",
+    "tokens_in": 20191,
+    "tokens_out": 206,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3d4d8ec9841936193a4d0314cc6234ffa20eff8e373e064f7fc969525e9dad51": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.45}",
+    "tokens_in": 20169,
+    "tokens_out": 331,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9795cdfe67c37afbbc432122493e7e9b2cde7c82d73bf7c956bba2bac2135e7c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20363,
+    "tokens_out": 112,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0c5879f8f2145cb334f4b10abfe7ca55113b52e26d6529e5d2aa881c5e731ed2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20069,
+    "tokens_out": 81,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "56d45fcd7ced0a434f2a52b0c2e0284f78ab4460bda9d55d6d22dad8bca7fbb0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20303,
+    "tokens_out": 113,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2a52000bf0e8ed275255c0b0dc662e83440f0cdfc1e7d612f805881816c142b4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20352,
+    "tokens_out": 276,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f88989963266b2daa299861bd01edc738c3d55b1a8c24bc7687d31443707d26d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20374,
+    "tokens_out": 325,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8df53cdc7e536c9ef8d7d3c4b07e4d8ba6996a16c484aa3a60bff23b81067144": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20316,
+    "tokens_out": 81,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3ce3404f77efc14a4a327917c6ba67d20b43defb688df25e17000063b51a61af": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20306,
+    "tokens_out": 151,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "783eea2400d0891ceba973c99ec453770ea6339baa4d3b4b6ad709e5816ac961": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20243,
+    "tokens_out": 133,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fc37cc9dfd5382216f8d7a03391ba87a27289c7653fd2e780f97da60b36adb32": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
+    "tokens_in": 20258,
+    "tokens_out": 97,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bbec6e7c4c86558626c2687696124378379609daea77b96aa420bd81740f0172": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20370,
+    "tokens_out": 93,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f82e1a65ad43b9ff9e68e52b2d9f36b48baffd2fc4198af6fb32eb6442bdc3e6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20124,
+    "tokens_out": 103,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6cbf5f9ecfc2de222b1711aa0075e34c1cbe7cc67ef942ad5f8a13b9d7de6604": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20247,
+    "tokens_out": 101,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "583d92b91c62be19218a194e1e7fdfe4f68f462286a70656d2180d3868d7267b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20324,
+    "tokens_out": 130,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2d2adc909ee6c60526746c219f98931cecccd7bc0003ea66c6e15351d1d5d6c9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20304,
+    "tokens_out": 282,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "877f8d97d7ad6223c3a61bfdb11a0bf478fcee3a3a3d487aaa545f50221fab3a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20336,
+    "tokens_out": 254,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3a6ad54e5062543c236559636f1de3399221a1ed0913ecec1fa8d27763317f5b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19929,
+    "tokens_out": 136,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "86aa068d4d0601d11d9cba84abc1d675cd5412cd9b5d35aa710200ce2c12f1d0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20318,
+    "tokens_out": 123,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0347901d76bd38fe570e692a6398f2de502c20a572c943c0ddb65b6e28870e3f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20285,
+    "tokens_out": 79,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "51c91234c63cdb90395a45a08e4322140f11405d17eead6b23eecece19ce0ee2": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.5}",
+    "tokens_in": 20278,
+    "tokens_out": 208,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6bf3dae8685d2fc7e2e9de7ae56a54ee92602b29cdc77436c208feacf29b3dc9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20286,
+    "tokens_out": 54,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "dee5c275def8471cf0f07f1c3874da74a4b557a4ede5b2a66c9744da42fafb7a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20290,
+    "tokens_out": 154,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "16cf05e2b31c934dee1ba7c026dd52e19e1aa328f1d8679de4c052e2a92036ea": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20309,
+    "tokens_out": 63,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7544e8fffc28662fbe20cdfe16269febd335ef97ff2558144834ca649ebdf4e5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20057,
+    "tokens_out": 403,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b974b115e718ae70d1334260aed4aff3f9157fc845655d280b1b2c73c5450237": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20025,
+    "tokens_out": 377,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8a48ad9fa0249eadb5c3ed65546a0508e94f3277b9b5ae34e8c8f59354c99f96": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20097,
+    "tokens_out": 150,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "26f93be99aeb690efad9d95b6ab172118f946c3da2d8457e74c9e9a8a915f29c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20357,
+    "tokens_out": 169,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f737b9f4b94798a176bb761cf08f02032a8eb2c2d9fe7f381baf42d9e48dd438": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20371,
+    "tokens_out": 102,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a62fb98c60090b311cfbf3e10eaa7a7fe71b3d752dc0ecc3195ecda582dc9389": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20343,
+    "tokens_out": 125,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d6831a9f66ecae9b14bf76b06481f64b949916eff0b4e0cec61fe7f543bd6716": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20170,
+    "tokens_out": 90,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "12be81f2432cea0ade4f81f0e24e6d68fb799f2bd79fd4701bac51a2dfb89026": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20331,
+    "tokens_out": 281,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "11b4c8856ab9064684a4bbd21149eb76c484d94d777039548948bc993abb4eec": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19958,
+    "tokens_out": 182,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cfa74081bd528abf99e53b3f50a3853036716ed5dd9f283b11c95d0b21090e2a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20103,
+    "tokens_out": 69,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4a0a26e682458f91f1280785db649b2befb3cddb94f1b7fe5848596db071650b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20081,
+    "tokens_out": 179,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7be29bbc135304e7928c23123856013063156b209224cd15f7e131be6a36c60a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20287,
+    "tokens_out": 271,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "221b96cda8ebc3ba01644b063413fc52fe94124828da4eec4871a487bdad4fe8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 19992,
+    "tokens_out": 254,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "01abea7d07747cafd2ca64dee530328dfe0c8c787ac6678d499acd894caad095": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.4}",
+    "tokens_in": 20255,
+    "tokens_out": 200,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "29d439e4c09d5decc0779002ae348aaa4ab327647906b9e8da5b86d191de81dd": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20337,
+    "tokens_out": 351,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "78499090b3ef0c64a25ec19e4c79c4f55686304e21052ae110fea591245c9ba2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20314,
+    "tokens_out": 123,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "69f9c9f94e00c59a130392d9ba7d54ed334dbc5e91dd081029f3d3cef46e23f8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20356,
+    "tokens_out": 121,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2a3a447f5fb1c335ae6c708683ef2bd9225d329f094d0feebc0dfe8fa4888e3a": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.4}",
+    "tokens_in": 20329,
+    "tokens_out": 447,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2e8b5dabc6e363da55d5b8e06458b0795029a2e2ec1ccd067d4a6b816a10da49": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20336,
+    "tokens_out": 157,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "96425c0617bc655e1fa59ad067a328bb7a360c656ebfa9a6d0e7be23dc826932": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20351,
+    "tokens_out": 304,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "be30813bc75026ced470b1a699c08237aac36a4e5e4d619794ac748e4b96e3dd": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
+    "tokens_in": 20261,
+    "tokens_out": 47,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "851ca76bacd360cb65e2366bd96f0e712a24ac97609477f6e79d42d13e4ae805": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20363,
+    "tokens_out": 229,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "19f6c5f21637be146bd1c64209b8d090c96d3115bdb5e60b3231e2d1508aebb9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20323,
+    "tokens_out": 86,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a04ef173018f33a0a1b07f5d1db78c73426f3d1337e9822126b2ee142b11d9b3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20243,
+    "tokens_out": 100,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f8732e4b36f62a8810237af5ec70697259090eb02035a30133e9c1be7dc2c1c6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19932,
+    "tokens_out": 122,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "81705fcc564d968891cbd7d6aad04ebb8ea3d28e24b61f98eeda24b76df23644": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.4}",
+    "tokens_in": 20316,
+    "tokens_out": 366,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cf1cfcc7dd32795b1b8d17f1c6f0d91e94811c6e420622a1f61170c237ad6eeb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20151,
+    "tokens_out": 97,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ed40dcc7ebda28587aa8ff154e3fd21a17cd3e3fef793dba8824a696db843092": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19943,
+    "tokens_out": 53,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cb67f6b831e43c4e2a26f2bb9b45c74f91e74643a571c630c1894c50e9822265": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20323,
+    "tokens_out": 331,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "62ac88464ccd83aecf878483cb2b05a9988b7a4f382c55f85fc3b9a546fbfb1a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20381,
+    "tokens_out": 56,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0dcd5356f101532db41834b372a4e51383ac44c24637c2e895397acc5227fc88": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20017,
+    "tokens_out": 217,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "19dceedfbf23140bd5db6f40137f71007b612db780d06c7f60d2c1c0b0c359e1": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
+    "tokens_in": 20235,
+    "tokens_out": 214,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4d5b104e833ad427f7a5cecbc2e91fb077a795819dfbb7fd6f24516ac7b28b8f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20353,
+    "tokens_out": 161,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "df3d907a5d8c51288352876755d7e6dec4778d6a3538e796d52aef2045d3970a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20318,
+    "tokens_out": 224,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "946041218f663e59db462da66e0f5d628bcc9ad07406d4b7d44df9d1857292d9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20338,
+    "tokens_out": 127,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e3524ae59aba6c5a73680f71a07932d5efa1d759246c47c6bfd187cc09721c78": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.62}",
+    "tokens_in": 20330,
+    "tokens_out": 326,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0ec4ee5a1a5130ce355ddb22474b9260200e104f258043d41a0dd1ade0d38605": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20059,
+    "tokens_out": 61,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c08701a6a081a3b0b3f9d476357053591517abc405c2b7c32585bde92bc4c907": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20209,
+    "tokens_out": 364,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "18d980150975de0e48f334b7d1d5e63c2b7bf8f8d72869231ba14f293066f9ba": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19994,
+    "tokens_out": 82,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "df29c9c189a3f222953785c3a829ad5431cde3b51538d7c17a3663188ab06d4f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20096,
+    "tokens_out": 388,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "461af17f042c8483c88e8c4b579001251ca0c9953320ae282ebaed743e203123": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
+    "tokens_in": 19951,
+    "tokens_out": 254,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cca476b7c780c1c8fbcaf51e422302b2c3b4c9e069e897eeeb769d17de521789": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20007,
+    "tokens_out": 420,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cb62d37b862c0a8a6cfb9aa3213a24647cb64da84d04134740561bb56b6a323a": {
+    "content": "{\"class\": \"application.applicationprocess\", \"confidence\": 0.5}",
+    "tokens_in": 20053,
+    "tokens_out": 308,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b3d10c492fc8452b3d716ead6907deb8caed8355918e8e371086cfd99f272937": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20122,
+    "tokens_out": 116,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "47cd50bca382d703cbc275989e4a986a1e5c184e0b233818b4c53e62fcd2951c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20152,
+    "tokens_out": 181,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b45c8527d14e87c9db09f5b6bed9523dbc649455e5d220c01b64c30fd5026d19": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20265,
+    "tokens_out": 323,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f5c89f1e32a60fb08f79952af5a53084022cd6363cefef173569e1aa37343b77": {
+    "content": "{\"class\": \"application.applicationinterface\", \"confidence\": 0.5}",
+    "tokens_in": 20235,
+    "tokens_out": 327,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d9dbfc0b0e756f2d6b92cef43205a4c8456067b5bb29c3b971f8514d90ceed92": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.4}",
+    "tokens_in": 20288,
+    "tokens_out": 326,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "80081bdbc3a75563e9a23926d4224c03692976c8a9c60a832fcb660811b37df1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20172,
+    "tokens_out": 220,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d656fd0d9f793d99328662f42cd35609970f92061480d0c1132785a2efe9ffb2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20108,
+    "tokens_out": 257,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "32f71c859596327bc27faba68f6dbda7fd53e051a4b1e31bc23db0c475fdb3cb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20100,
+    "tokens_out": 52,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a750ec00c52527601192eb312dd5243f6184985c6b2f17cf9bfa75ee6a4d0102": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20164,
+    "tokens_out": 364,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d1425c96fe6c4bde573de1659aa541a00c7f7328218a5e83408406601361377c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20101,
+    "tokens_out": 181,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d1df125b1262fb79412ad0aabfbe53e5b25e1c7fe52daac3e172718a0c16ce6b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20109,
+    "tokens_out": 208,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "31d5451dc029a316cf84d437783ab8779092a0d80051c57dabe1a6e5d0e80e92": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.85}",
+    "tokens_in": 20288,
+    "tokens_out": 119,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b29294eb54dfc86ea61f8042492e7e3f23a1cb6fbb50e2a0cfddc70bab967482": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.6}",
+    "tokens_in": 20182,
+    "tokens_out": 191,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2610f45c6d66e92beb4d04c55dbbf05fc94b9aff22f0495e518c48526a665c0b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20012,
+    "tokens_out": 314,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9b0b94b3855520fd06aee8287af468033d5b068f9f5c000166f57d38a7d1f38c": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.55}",
+    "tokens_in": 20287,
+    "tokens_out": 302,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5c11098a254bb7ab0d0ec113de2e9e367f150335f290a23f4f9ea2002591a165": {
+    "content": "{\"class\": \"motivation.value\", \"confidence\": 0.8}",
+    "tokens_in": 20104,
+    "tokens_out": 126,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c5af98aa3e3f42353f5e0cc11f3d076c26b66055d111c76715a3c744ca80be3e": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.55}",
+    "tokens_in": 20019,
+    "tokens_out": 225,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a5e00b2a0105f2797dcfd353ea225b50cafbe999cac219464118c752dfc1b316": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.8}",
+    "tokens_in": 19940,
+    "tokens_out": 121,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a854a23a5e631843eb79187b1c3df8ccb72c995089dc6a162753b985dd8b36a2": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"LLVM\", \"label\": \"LLVM\"},\n      \"predicate\": {\"property_definition_id\": \"satisfies\", \"label\": \"satisfies\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Reusable libraries with well-defined interfaces\", \"label\": \"Reusable libraries with well-defined interfaces\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\n        \"text_offset_start\": 855,\n        \"text_offset_end\": 968,\n        \"raw\": \"From its beginning in December 2000, LLVM was designed as a set of reusable libraries with well-defined interfaces.\"\n      }\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Java Virtual Machine (JVM)\", \"label\": \"Java Virtual Machine (JVM)\"},\n      \"predicate\": {\"property_definition_id\": \"provides\", \"label\": \"provides\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Java bytecode interface\", \"label\": \"Java bytecode as the interface between the front end and optimizer\"},\n      \"confidence\": 0.4,\n      \"provenance\": {\n        \"text_offset_start\": 3950,\n        \"text_offset_end\": 4100,\n        \"raw\": \"The Java Virtual Machine (JVM) is also an implementation of this model, which uses Java bytecode as the interface between the front end and optimizer.\"\n      }\n    }\n  ]\n}\n```",
+    "tokens_in": 3485,
+    "tokens_out": 2168,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "32f6a6d2a87fe4c8c9a028c2ae897993bf75544a87097acb5d8647e511fcf71f": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Java and .NET virtual machines\", \"label\": \"Java and .NET virtual machines\"},\n      \"predicate\": {\"property_definition_id\": \"provides\", \"label\": \"provides\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"well-defined bytecode format\", \"label\": \"well-defined bytecode format\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 560, \"text_offset_end\": 662, \"raw\": \"These systems provide a JIT compiler, runtime support, and a very well defined bytecode format.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"llvm-as\", \"label\": \"llvm-as\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"textual .ll file\", \"label\": \"textual .ll file\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 9420, \"text_offset_end\": 9540, \"raw\": \"`llvm-as` assembles the textual `.ll` file into a `.bc` file containing the bitcode goop\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"llvm-dis\", \"label\": \"llvm-dis\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"on-disk .bc bitcode file\", \"label\": \"on-disk .bc bitcode file\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 9545, \"text_offset_end\": 9600, \"raw\": \"`llvm-dis` turns a `.bc` file into a `.ll` file.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"in-memory LLVM IR data structure\", \"label\": \"in-memory LLVM IR data structure\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"LLVM IR\", \"label\": \"LLVM IR\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 9150, \"text_offset_end\": 9290, \"raw\": \"LLVM IR is actually defined in three isomorphic forms: the textual format above, an in-memory data structure inspected and modified by optimizations themselves\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 3800,
+    "tokens_out": 2032,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3b58ea86fec85b72ae9f4b10eca14fdd1e58b7b439ef7e96eda6af1d8054b40d": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"LLVM\", \"label\": \"LLVM\"},\n      \"predicate\": {\"property_definition_id\": \"provides\", \"label\": \"provides\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"instruction-simplification-interface\", \"label\": \"instruction simplification interface\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\"text_offset_start\": 520, \"text_offset_end\": 633, \"raw\": \"LLVM provides an instruction simplification interface that is used as utilities by various other higher level transformations\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"SimplifyInstruction function\", \"label\": \"SimplifyInstruction function\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"per-opcode-helper-functions\", \"label\": \"per-opcode helper functions\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 2700, \"text_offset_end\": 2855, \"raw\": \"The caller of this function (`SimplifyInstruction`) is a dispatcher that does a switch on the instruction opcode, dispatching to the per-opcode helper functions.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"LLVM IR self-contained property enables success\", \"label\": \"LLVM IR self-contained property enables success\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"LLVM success in broad range of applications\", \"label\": \"success in a broad range of different applications\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 3410, \"text_offset_end\": 3500, \"raw\": \"one of the major reasons for its success in a broad range of different applications\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GCC lacks a dump of full code representation\", \"label\": \"GCC lacks a dump of full code representation\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GCC experimentation is hard, few front ends\", \"label\": \"GCC experimentation is hard, few front ends\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 4540, \"text_offset_end\": 4835, \"raw\": \"GCC doesn't have a way to dump out \\\"everything representing my code\\\", or a way to read and write GIMPLE (and the related data structures that form the representation of the code) in text form. The result is that it is relatively hard to experiment with GCC, and therefore it has relatively few front ends.\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 3257,
+    "tokens_out": 2534,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f0b2b7c6e33580f31c0adf29203dbd3f999a3c96ef6a0fc6c34002c97fe22b1a": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"a-archive-library\", \"label\": \".a archive library\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"o-object-file\", \"label\": \".o object file\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1180, \"text_offset_end\": 1330, \"raw\": \"These passes are compiled into one or more `.o` files, which are then built into a series of archive libraries (`.a` files on Unix systems).\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"a-archive-library\", \"label\": \".a archive library\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"llvm-optimizer\", \"label\": \"LLVM optimizer\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 2470, \"text_offset_end\": 2540, \"raw\": \"since the optimizers live in `.a` archive libraries\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"xyz-system\", \"label\": \"XYZ image processing system\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"llvm-optimizer\", \"label\": \"LLVM optimizer\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 2530, \"text_offset_end\": 2660, \"raw\": \"only the optimization passes *that are actually used* are linked into the end application, not the entire LLVM optimizer\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"llvm-codegen\", \"label\": \"LLVM code generator\"},\n      \"predicate\": {\"property_definition_id\": \"assigned-to\", \"label\": \"assigned-to\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"regalloc-pass\", \"label\": \"Register allocation pass\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 3700, \"text_offset_end\": 3850, \"raw\": \"LLVM's code generator splits the code generation problem into individual passes\u2014instruction selection, register allocation, scheduling, code layout optimization, and assembly emission\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"llvm-codegen\", \"label\": \"LLVM code generator\"},\n      \"predicate\": {\"property_definition_id\": \"assigned-to\", \"label\": \"assigned-to\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"codelayout-pass\", \"label\": \"Code layout optimization pass\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 3700, \"text_offset_end\": 3850, \"raw\": \"LLVM's code generator splits the code generation problem into individual passes\u2014instruction selection, register allocation, scheduling, code layout optimization, and assembly emission\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"library-design-value\", \"label\": \"Library design avoids burdening simple clients\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"passes-loosely-coupled\", \"label\": \"Passes are loosely coupled\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 2000, \"text_offset_end\": 2130, \"raw\": \"These libraries provide all sorts of analysis and transformation capabilities, and the passes are as loosely coupled as possible\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 4504,
+    "tokens_out": 4611,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fbf4d03948caf9a5a3c81cfe006b07e1d8eb3e573b6009af81dc9b8a4da90bae": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"tblgen tool\", \"label\": \"tblgen tool\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Target description (.td) files\", \"label\": \"Target description (.td) files\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 230, \"text_offset_end\": 318, \"raw\": \"a set of `.td` files) processed by the tblgen tool\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Target description (.td) files\", \"label\": \"Target description (.td) files\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"LLVM\", \"label\": \"LLVM\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 120, \"text_offset_end\": 262, \"raw\": \"LLVM's solution to this is for each target to provide a target description in a declarative domain-specific language (a set of `.td` files)\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"tblgen tool\", \"label\": \"tblgen tool\"},\n      \"predicate\": {\"property_definition_id\": \"satisfies\", \"label\": \"satisfies\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Single source of truth for multiple outputs\", \"label\": \"Single source of truth for multiple outputs\"},\n      \"confidence\": 0.45,\n      \"provenance\": {\"text_offset_start\": 5210, \"text_offset_end\": 5300, \"raw\": \"the common LLVM code can do a lot with information derived from it (by the `tblgen` tool)\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 3524,
+    "tokens_out": 1741,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ef8573fb657075e9e8dbdd7af55eaa3cd942e005d1bf2c15c60cf6e6c273421e": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"opt tool\", \"label\": \"opt tool\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"LLVM pass manager\", \"label\": \"LLVM pass manager\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1560, \"text_offset_end\": 1625, \"raw\": \"The `opt` program is a simple wrapper around the LLVM pass manager\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"BugPoint tool\", \"label\": \"BugPoint tool\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Textual LLVM IR\", \"label\": \"Textual LLVM IR\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 3700, \"text_offset_end\": 3820, \"raw\": \"given an input `.ll` or `.bc` file along with a list of optimization passes that causes an optimizer crash, BugPoint reduces the input\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 3022,
+    "tokens_out": 2232,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6a76007cf71bd9f86f19df0aa0d0e3b3d456b59fe3c305c74b47a480e245dec3": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Invasive changes are the right thing for progress\", \"label\": \"Invasive changes are the right thing for progress\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Goal is to keep getting better over time\", \"label\": \"Goal is to keep getting better over time\"},\n      \"confidence\": 0.45,\n      \"provenance\": {\"text_offset_start\": 1030, \"text_offset_end\": 1155, \"raw\": \"it is the right thing to do to maintain rapid forward progress\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Code generator should be buildable without unneeded features\", \"label\": \"Code generator should be buildable without unneeded features\"},\n      \"predicate\": {\"property_definition_id\": \"specializes\", \"label\": \"specializes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Goal to make LLVM more modular and easier to subset\", \"label\": \"Goal to make LLVM more modular and easier to subset\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 1560, \"text_offset_end\": 1670, \"raw\": \"it should be possible to build the code generator without linking in support for these features\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 2835,
+    "tokens_out": 2078,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  }
+}

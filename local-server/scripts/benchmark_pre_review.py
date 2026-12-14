@@ -512,7 +512,7 @@ def arm_cassette(arm: str, document_id: str, take: int) -> Path:
     return PHASE2_CASSETTES / arm / f"take{take}" / f"{document_id}.json"
 
 
-def _metered_router(ledger: Any, where: dict[str, Any], phase: int) -> Any:
+def metered_router(ledger: Any, where: dict[str, Any], phase: int) -> Any:
     """The Anthropic router with every call, streamed or not, metered on the ledger."""
     from adapters.llm.anthropic_provider import AnthropicProvider
     from adapters.llm.provider_router import LLMProviderRouter
@@ -604,7 +604,7 @@ def record_benchmark(arm: str) -> None:
 
     ledger = Ledger(RESULTS / "ledger.jsonl", BUDGET_USD)
     where: dict[str, Any] = {"phase": 2, "arm": arm}
-    router = _metered_router(ledger, where, 2)
+    router = metered_router(ledger, where, 2)
     target = _ArmTarget(base_target(), REVIEW_SETTINGS.get(arm))
     for take in TAKES:
         for document_id in DOCUMENTS:
