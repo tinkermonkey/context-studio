@@ -123,20 +123,20 @@ product.milestone.extraction-you-can-trust-on-real-documents:
   name: Extraction you can trust on real documents
   description: Extraction runs on real sources from the UI and over MCP into named datasets, its pipeline is finished, and how well it extracts and how much review saves are measured on human-checked gold.
   attributes:
-    status: active
+    status: completed
     documentation: |-
-      Extraction runs on real sources from the UI and over MCP into named datasets, its pipeline is finished, and how well it extracts and how much review saves are measured on human-checked gold. GitHub milestone 12.
+      Extraction runs on real sources from the UI and over MCP into named datasets, its pipeline is finished, and how well it extracts and how much review saves are measured on human-checked gold. GitHub milestone 12, closed. Reached 2026-12-14 and released as v0.3.0 (https://github.com/tinkermonkey/context-studio/releases/tag/v0.3.0, no DMG).
 
       - [x] Extraction runs on files, uploads and web pages from the UI, into a proposal with provenance (#1450)
       - [x] Extraction and round-trip tools work over MCP (#1451)
       - [x] Named datasets share one schema (#1452)
-      - [ ] Litmus tests and examples on schema and data are answered by a decision model (#1333)
+      - [x] Litmus tests and examples on schema and data are answered by a decision model (#1333)
       - [x] edit_check gold checked by a person
-      - [ ] gitlab_architecture gold checked
-      - [ ] The holdout gold and the spurious items checked
-      - [ ] Ten or more documents with human-confirmed gold and a real holdout
-      - [ ] single_call confirmed on human-checked gold, with its noise measured over three takes
-      - [ ] Review value per pipeline and version, with a from-scratch baseline (#1616)
+      - [x] gitlab_architecture gold checked
+      - [x] The holdout gold and the spurious items checked
+      - [x] Ten or more documents with human-confirmed gold and a real holdout
+      - [x] single_call confirmed on human-checked gold, with its noise measured over three takes
+      - [x] Review value per pipeline and version, with a from-scratch baseline (#1616)
   metadata:
     created_at: 2026-12-03T13:36:26.154Z
     updated_at: 2026-12-03T13:36:26.154Z
@@ -812,4 +812,24 @@ product.milestone.n-0-2-0-desktop-app-ready-to-distribute:
   metadata:
     created_at: 2026-12-13T14:16:30.745Z
     updated_at: 2026-12-13T14:16:30.745Z
+    version: 1
+product.milestone.extractions-attribute-fill-measured:
+  id: 0a8e7772-521b-4c91-b679-6f7a4853b8d7
+  path: product.milestone.extractions-attribute-fill-measured
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: Extraction's attribute fill measured
+  description: The benchmark gold records the attribute values each source states, so extraction's attribute precision and recall are scored, not assumed.
+  attributes:
+    status: active
+    documentation: |-
+      The benchmark gold records the attribute values each source states, so extraction's attribute precision and recall are scored, not assumed. Follows 0.3.0. GitHub milestone 31.
+
+      - [ ] The benchmark gold records attribute values for every document, checked by a person
+      - [ ] extraction_benchmark.py scores attribute precision and recall, pinned in COMMITTED_SCORES (#2084)
+      - [x] carry_individuals is measured on three takes and its default chosen (#2183)
+  metadata:
+    created_at: 2026-12-14T23:14:53.613Z
+    updated_at: 2026-12-14T23:14:53.613Z
     version: 1
