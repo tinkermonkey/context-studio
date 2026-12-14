@@ -33,10 +33,10 @@
     "allow_private_urls": false
   },
   "telemetry": {
-    "enabled": true,
+    "enabled": false,
     "service_name": "context-studio-backend",
-    "otlp_endpoint_grpc": "http://100.104.222.123:4317",
-    "otlp_endpoint_http": "http://100.104.222.123:4318",
+    "otlp_endpoint_grpc": "http://localhost:4317",
+    "otlp_endpoint_http": "http://localhost:4318",
     "protocol": "grpc",
     "export_logs": true,
     "export_traces": true,
