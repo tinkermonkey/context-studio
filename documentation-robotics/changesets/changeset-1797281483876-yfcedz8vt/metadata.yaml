@@ -1,0 +1,22 @@
+id: changeset-1797281483876-yfcedz8vt
+name: fold-near-duplicate-gold-2155
+description: |-
+  Gold individuals in the extraction benchmark that say nearly the same thing are folded into one, with the other titles as its aliases (#2155, PR #2186). `extraction_benchmark.py check --duplicates` proposes each set in the gold check with the kept individual as the near match, and write-gold folds the decisions in.
+
+  **In scope:**
+  - A new step, `product.workflowstep.fold-the-near-duplicate-gold-individuals` (sourced to `check_duplicates`), in `product.userworkflow.check-benchmark-gold-workflow`.
+  - Updated descriptions:
+    - `product.workflowstep.write-the-gold-back` and `application.applicationprocess.benchmark-gold-write-back`: when a name folds in, a class noted also defensible joins the kept individual's acceptable classes, and the name is no longer excluded (only that part of a " / " label).
+  - The renamed gold-notes test sketch, re-pointed at its new test name.
+  - New test sketches for:
+    - a near duplicate's note in gold mode;
+    - folding a near duplicate in write-gold.
+
+  **Done when:** `codebase_verify` shows no testing drift from this PR's files, and the model describes the new step.
+created: 2026-12-14T20:51:23.894Z
+modified: 2026-12-14T20:51:56.541Z
+status: committed
+baseSnapshot: v2:sha256:c7c0adc44ba3270e90a98eef143eed493786f469d633225d9f71535dc45182e6
+origin:
+  kind: plan
+purpose: plan
