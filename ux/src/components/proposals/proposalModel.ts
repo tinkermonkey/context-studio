@@ -540,10 +540,13 @@ export function namedEntityIds(
     // A delete's base is the whole entity, name included: only a target whose
     // base lacks what names it is looked up (an attribute also needs its class).
     const base = operation.base ?? {};
+    // An individual update's target is always looked up: its classes give its
+    // values their attributes (#2193), and its base holds only what it changes.
     const unnamed =
       (!text(base.title) && !text(base.identifier)) ||
       (operation.kind === "attribute" && !text(base.class_id)) ||
-      (operation.kind === "relationship" && !text(base.source_id));
+      (operation.kind === "relationship" && !text(base.source_id)) ||
+      (operation.kind === "individual" && operation.op === "update");
     const target = operation.op !== "create" && unnamed ? operation.target_id : undefined;
     if (target && operation.kind === "attribute") ids.attributes.push(target);
     if (target && operation.kind === "individual") ids.individuals.push(target);
@@ -673,10 +676,15 @@ const FIELD_LABELS: Record<string, string> = {
   standard_reference: "standard reference",
 };
 
+/** The attribute identifier of an attribute value's row field, else undefined. */
+export function attributeIdentifierOf(field: string): string | undefined {
+  return field.startsWith(DATA_FIELD_PREFIX) ? field.slice(DATA_FIELD_PREFIX.length) : undefined;
+}
+
 /** A row's field as shown: an attribute value's row by its attribute identifier. */
 export function fieldLabel(field: string): string {
   if (field in FIELD_LABELS) return FIELD_LABELS[field];
-  return field.startsWith(DATA_FIELD_PREFIX) ? field.slice(DATA_FIELD_PREFIX.length) : field;
+  return attributeIdentifierOf(field) ?? field;
 }
 
 /** One entry of a class's distinguish_from: use the other class when … */

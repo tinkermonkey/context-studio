@@ -3334,7 +3334,10 @@ selectors:
     description: 'An element''s title (h2, 20px), or a relationship''s title as a sentence (h2.review-head__sentence: source, predicate pill review-title-predicate, target; aria-label "source predicate target")'
   - selector: review-inspector-class
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: 'The element''s class under its title: the large class tag (.review-pill--class.review-pill--lg, a button, aria-label "Class <label>") whose hover explains it. On an individual update, the class pills of the classes it sets, else its target individual''s (#2193)'
+    description: 'The element''s class under its title: the large class tag (.review-pill--class.review-pill--lg, a button, aria-label "Class <label>") whose hover explains it; elements only'
+  - selector: review-inspector-value-classes
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: "An individual update's classes under its title (#2193): the class pills of the classes it sets, else its target individual's"
   - selector: review-inspector-status
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "Verdict chip: awaiting (amber), correct (emerald), class changed (violet), not an element (rose), added (cyan)"
@@ -4964,8 +4967,6 @@ selectors:
   - selector: "proposal-lineage"
     component: "src/components/proposals/ProposalLineage.tsx"
     description: "The proposal's lineage rail (Heimdall LineageRail, #2153), under the status strip: what replaced or undid it, this proposal, what it replaced or undid; every other node links to its proposal. Absent without a supersede or reversal link"
-
-  # ── Auto-added by `validate-selectors --write` — review the TODO descriptions ──
   - selector: "review-values"
     component: "src/components/proposals/review/ReviewInspector.tsx"
     description: "ITS VALUES · n: an individual create's attribute values, a review-diff-row-data_properties.{identifier} each with its review-attribute-{identifier} (#2193)"

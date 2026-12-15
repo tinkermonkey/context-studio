@@ -3,6 +3,7 @@ import { createProposedOperation } from "@/api/services/__tests__/fixtures/propo
 import { statusAttribute } from "@/test/entityPageHandlers";
 import {
   attributesByIdentifier,
+  chosenOptions,
   individualClassIds,
   isIndividualValues,
 } from "../individualAttributes";
@@ -70,5 +71,15 @@ describe("attributesByIdentifier", () => {
       attribute("a2", "child", "status"),
     ]);
     expect(byId.get("status")?.id).toBe("a2");
+  });
+});
+
+describe("chosenOptions", () => {
+  it("matches a value as the server does: list items, numbers and booleans by their text", () => {
+    expect([...chosenOptions("grpc")]).toEqual(["grpc"]);
+    expect([...chosenOptions(2)]).toEqual(["2"]);
+    expect([...chosenOptions(true)]).toEqual(["true"]);
+    expect([...chosenOptions(["a", 3])]).toEqual(["a", "3"]);
+    expect(chosenOptions(null).size).toBe(0);
   });
 });

@@ -3,7 +3,6 @@ import { Button, Chip, FormCallout, Panel, TextArea } from "@tinkermonkey/heimda
 import type { ProposedOperation, RejectionReason } from "@/api/services/proposals";
 import type { components } from "@/api/types";
 import type { Opinion } from "@/api/services/advocates";
-import { useAttributeDefinitionsOfClasses } from "@/api/hooks/ontology/useClasses";
 import { OpinionList } from "./AdvocateOpinions";
 import { latestPerAdvocate } from "./opinionModel";
 import {
@@ -47,12 +46,7 @@ import {
   type NearMatchChoice as Choice,
 } from "../sourceModel";
 import { ReviewClassPicker } from "./ReviewClassPicker";
-import {
-  attributesByIdentifier,
-  individualClassIds,
-  isIndividualValues,
-  type AttributeLookup,
-} from "./individualAttributes";
+import { isIndividualValues, type IndividualAttributes } from "./individualAttributes";
 import { SplitElement } from "./SplitElement";
 import { CaptureWhy } from "./CaptureWhy";
 import { TierControl } from "./TierControl";
@@ -158,6 +152,8 @@ export interface ReviewInspectorProps {
   operations: ProposedOperation[];
   names: ReviewNames;
   schema: ReviewSchema;
+  /** An individual operation's classes and its values' attributes (#2193). */
+  individual: IndividualAttributes;
   /** An end of a relationship (a "$ref" or an individual's id), as the inspector shows it. */
   endOf: (value: unknown) => EndInfo;
   /** The individuals a relationship's ends can be changed to. */
@@ -543,6 +539,7 @@ export function ReviewInspector({
   operations,
   names,
   schema,
+  individual,
   endOf,
   endCandidates,
   taxonomyId,
@@ -626,21 +623,7 @@ export function ReviewInspector({
   // class is the one it sets, else its target's; a class new in this proposal has none yet.
   const individualValues = isIndividualValues(operation);
   const individualUpdate = individualValues && operation.op === "update";
-  const valueClassIds = individualValues
-    ? individualClassIds(operation, context.classIdsOf(operation.target_id))
-    : [];
-  const savedClassIds = valueClassIds.filter((id) => !id.startsWith("$"));
-  const { attributes, loading: attributesLoading } = useAttributeDefinitionsOfClasses(
-    savedClassIds.flatMap(schema.lineage),
-  );
-  const attributeByIdentifier = attributesByIdentifier(savedClassIds, schema.lineage, attributes);
-  const attributesKnown =
-    savedClassIds.length > 0 &&
-    savedClassIds.length === valueClassIds.length &&
-    !attributesLoading &&
-    !schema.loading;
-  const attributeOf = (identifier: string): AttributeLookup =>
-    attributeByIdentifier.get(identifier) ?? (attributesKnown ? "missing" : undefined);
+  const { classIds: valueClassIds, attributeOf } = individual;
   // The class whose meaning shows: an element's shown class, an update's first.
   const meaningClassId = individualUpdate ? valueClassIds[0] : classId;
   const meaningClass = individualUpdate ? names.classOf(meaningClassId) : cls;
@@ -1230,7 +1213,7 @@ export function ReviewInspector({
               )}
             </h2>
             {individualUpdate && valueClassIds.length > 0 && (
-              <span data-testid="review-inspector-class">
+              <span data-testid="review-inspector-value-classes">
                 <ClassRefs
                   ids={valueClassIds}
                   operation={operation}

@@ -1,10 +1,16 @@
 /**
  * What an individual operation's attribute values are judged against (#2193):
- * the individual's classes and the attributes those classes give it.
+ * the individual's classes and the attributes those classes give it. The rules
+ * follow the server's (`attributes_of_classes` and `attribute_value_problem` in
+ * local-server/domain/ontology/attribute_values.py), so the inspector reads a
+ * value as the server will check it.
  */
+import { useAttributeDefinitionsOfClasses } from "@/api/hooks/ontology/useClasses";
 import type { ProposedOperation } from "@/api/services/proposals";
 import type { components } from "@/api/types";
+import type { OperationContext } from "../useOperationContext";
 import { shownFields } from "./reviewModel";
+import type { ReviewSchema } from "./reviewSchema";
 
 export type AttributeDefinition = components["schemas"]["AttributeDefinitionResponse"];
 
@@ -56,4 +62,57 @@ export function attributesByIdentifier(
     }
   }
   return byIdentifier;
+}
+
+/**
+ * The allowed values a value picks, as the server matches them: each item of a
+ * list, and a number or boolean by its JSON text ("3", "true").
+ */
+export function chosenOptions(value: unknown): Set<string> {
+  const items = Array.isArray(value) ? value : [value];
+  return new Set(
+    items
+      .filter((item) => item !== null && item !== undefined)
+      .map((item) => (typeof item === "string" ? item : JSON.stringify(item))),
+  );
+}
+
+export interface IndividualAttributes {
+  /** The classes an individual operation's values are judged against; none for any other operation. */
+  classIds: string[];
+  /** An attribute value's definition, by the attribute's identifier. */
+  attributeOf: (identifier: string) => AttributeLookup;
+}
+
+/**
+ * An individual operation's classes and the attributes they give it. An
+ * attribute is "missing" only when every class is saved and known to the
+ * schema and every class's attributes loaded: a class new in this proposal,
+ * a request that failed or anything still loading leaves it unknown.
+ */
+export function useIndividualAttributes(
+  operation: ProposedOperation | undefined,
+  context: OperationContext,
+  schema: ReviewSchema,
+): IndividualAttributes {
+  const classIds =
+    operation && isIndividualValues(operation)
+      ? individualClassIds(operation, context.classIdsOf(operation.target_id))
+      : [];
+  const savedClassIds = classIds.filter((id) => !id.startsWith("$"));
+  const { attributes, loading, failed } = useAttributeDefinitionsOfClasses(
+    savedClassIds.flatMap(schema.lineage),
+  );
+  const byIdentifier = attributesByIdentifier(savedClassIds, schema.lineage, attributes);
+  const known =
+    savedClassIds.length > 0 &&
+    savedClassIds.length === classIds.length &&
+    !loading &&
+    !failed &&
+    !schema.loading &&
+    savedClassIds.every((id) => schema.classOf(id) !== undefined);
+  return {
+    classIds,
+    attributeOf: (identifier) => byIdentifier.get(identifier) ?? (known ? "missing" : undefined),
+  };
 }

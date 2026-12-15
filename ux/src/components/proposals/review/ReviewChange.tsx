@@ -2,8 +2,8 @@ import { Fragment, type ReactNode } from "react";
 import { Chip } from "@tinkermonkey/heimdall-ui";
 import type { ProposedOperation } from "@/api/services/proposals";
 import {
-  DATA_FIELD_PREFIX,
   SCOPE_VARIANT,
+  attributeIdentifierOf,
   changeRows,
   fieldLabel,
   fieldLines,
@@ -18,7 +18,7 @@ import { matchedAlternative, plainEvidenceOf } from "../sourceModel";
 import { showsAsTextDiff, wordDiff, type WordSegment } from "../textDiff";
 import type { OperationContext } from "../useOperationContext";
 import { ClassPill } from "./ReviewPills";
-import type { AttributeLookup } from "./individualAttributes";
+import { chosenOptions, type AttributeLookup } from "./individualAttributes";
 import { longChangeFields } from "./wideDiff";
 import type { ReviewSchema } from "./reviewSchema";
 
@@ -254,6 +254,7 @@ function AttributeMeaning({
     );
   }
   const allowed = attribute.allowed_values ?? [];
+  const chosen = chosenOptions(value);
   return (
     <div className="review-attribute" data-testid={testId}>
       <p className="review-attribute__definition">
@@ -266,17 +267,17 @@ function AttributeMeaning({
           data-testid={`${testId}-allowed`}
         >
           {allowed.map((option) => {
-            const chosen = option === value;
+            const isChosen = chosen.has(option);
             return (
               <li
                 key={option}
                 className={[
                   "review-attribute__option",
-                  chosen && "review-attribute__option--chosen",
+                  isChosen && "review-attribute__option--chosen",
                 ]
                   .filter(Boolean)
                   .join(" ")}
-                aria-current={chosen ? "true" : undefined}
+                aria-current={isChosen ? "true" : undefined}
               >
                 {option}
               </li>
@@ -309,9 +310,7 @@ function ChangeRowView({
   attributeOf?: (identifier: string) => AttributeLookup;
 }) {
   const label = labelOf(operation, row.field);
-  const identifier = row.field.startsWith(DATA_FIELD_PREFIX)
-    ? row.field.slice(DATA_FIELD_PREFIX.length)
-    : undefined;
+  const identifier = attributeIdentifierOf(row.field);
   const attribute = identifier !== undefined ? attributeOf?.(identifier) : undefined;
   const value = (v: unknown) => (
     <Value

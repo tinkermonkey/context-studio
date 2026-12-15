@@ -108,7 +108,7 @@ describe("an individual update's values in the review inspector", () => {
     renderPage("op-values");
     await screen.findByTestId("review-inspector", {}, { timeout: 10000 });
     await waitFor(() =>
-      expect(screen.getByTestId("review-inspector-class")).toHaveTextContent(
+      expect(screen.getByTestId("review-inspector-value-classes")).toHaveTextContent(
         /application\.service|ApplicationService/,
       ),
     );
@@ -140,6 +140,39 @@ describe("an individual update's values in the review inspector", () => {
     const missing = await screen.findByTestId("review-attribute-colour", {}, { timeout: 10000 });
     expect(missing).toHaveClass("review-attribute--missing");
     expect(missing).toHaveTextContent("Its class has no attribute colour.");
+  });
+
+  it("reads the values of an update that also renames the individual", async () => {
+    // Its base names the individual, so only the values' attributes need the target.
+    proposal.operations[0] = {
+      ...proposal.operations[0],
+      base: { title: "Pipeline API", data_properties: { protocol: null } },
+      fields: { title: "Pipeline Service", data_properties: { protocol: "grpc" } },
+    };
+    renderPage("op-values");
+    const own = await screen.findByTestId("review-attribute-protocol", {}, { timeout: 10000 });
+    expect(own).toHaveTextContent("How clients call it.");
+    expect(screen.getByTestId("review-inspector-value-classes")).toBeInTheDocument();
+  });
+
+  it("claims no attribute is missing when a class's attributes failed to load", async () => {
+    let failed = 0;
+    server.use(
+      http.get("*/api/classes/:id/attribute-definitions", ({ params }) => {
+        if (params.id !== component.id) {
+          return HttpResponse.json({ items: [protocolAttribute], total: 1, limit: 500, offset: 0 });
+        }
+        failed += 1;
+        return HttpResponse.json({ detail: "boom" }, { status: 500 });
+      }),
+    );
+    renderPage("op-values");
+    await screen.findByTestId("review-attribute-protocol", {}, { timeout: 10000 });
+    await waitFor(() => expect(failed).toBeGreaterThan(0));
+    // Let the failed query settle before reading what it left.
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(screen.queryByText(/Its class has no attribute/)).not.toBeInTheDocument();
+    expect(screen.queryByTestId("review-attribute-component_status")).not.toBeInTheDocument();
   });
 });
 
