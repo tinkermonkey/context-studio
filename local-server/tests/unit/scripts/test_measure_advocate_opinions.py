@@ -1,6 +1,8 @@
 """
 Unit tests (#1785): a reviewed proposal's verdicts are read as labels, the
 sample keeps every changed operation, and opinions are scored against them.
+#2197: an items file's known-good and known-bad changes are proposed in a
+seeded order, labelled, and recall is split by fault.
 """
 
 import os
@@ -15,8 +17,13 @@ from scripts.measure_advocate_opinions import (
     RETYPED,
     _pending_copy,
     cost_usd,
+    item_labels,
+    item_operation,
     label_operations,
+    order_items,
     pick_sample,
+    recall_by_fault,
+    resolve_classes,
     run_costs,
     score,
 )
@@ -147,3 +154,62 @@ def test_run_costs_price_every_input_token_uncached():
     )
     assert costs["tool_calls"] == 5
     assert costs["cost_usd"] == cost_usd("claude-sonnet-5-5", 1_000_000, 100_000) == 3.0
+
+
+def _item(key, label, fault=None):
+    return {"key": key, "label": label, "fault": fault}
+
+
+def test_items_are_asked_in_a_seeded_order_that_mixes_good_and_bad():
+    items = [_item(f"g{i}", "good") for i in range(6)] + [
+        _item(f"b{i}", "bad", "visible") for i in range(6)
+    ]
+    ordered = order_items(items, seed=2026)
+    assert ordered == order_items(items, seed=2026)
+    assert sorted(i["key"] for i in ordered) == sorted(i["key"] for i in items)
+    assert [i["label"] for i in ordered] != [i["label"] for i in items]
+
+
+def test_an_item_reads_as_kept_or_rejected_with_its_fault():
+    labels, faults = item_labels([_item("g1", "good"), _item("b1", "bad", "lookup")])
+    assert labels == {1: KEPT, 2: REJECTED}
+    assert faults == {1: "none", 2: "lookup"}
+
+
+def test_an_item_operation_names_its_classes_by_id_and_keeps_other_text():
+    spec = {
+        "op": "create",
+        "kind": "property",
+        "ref": "a_serves_b",
+        "fields": {
+            "identifier": "a_serves_b",
+            "description": "class:a is how the text happens to start",
+            "domain_class_id": "class:a",
+            "range_class_id": "class:b",
+        },
+    }
+    operation = item_operation(spec, 3, None, {"a": "id-a", "b": "id-b"})
+    assert operation["seq"] == 3 and operation["ref"] == "a_serves_b"
+    assert "target_id" not in operation
+    assert operation["fields"]["domain_class_id"] == "id-a"
+    assert operation["fields"]["range_class_id"] == "id-b"
+    assert operation["fields"]["description"] == "class:a is how the text happens to start"
+    update = item_operation({"op": "update", "kind": "class", "fields": {}}, 1, "id-a", {})
+    assert update["target_id"] == "id-a" and "ref" not in update
+    assert resolve_classes({"class_id": "class:a"}, {"a": "id-a"}) == {"class_id": "id-a"}
+
+
+def test_recall_by_fault_counts_the_bad_operations_flagged_in_each_group():
+    faults = {1: "none", 2: "inverse", 3: "inverse", 4: "lookup"}
+    opinions = [
+        {"seq": 1, "stance": "oppose"},
+        {"seq": 2, "stance": "concern"},
+        {"seq": 4, "stance": "oppose"},
+        {"seq": None, "stance": "oppose"},
+    ]
+    opposed = recall_by_fault(faults, opinions, ("oppose",))
+    assert opposed == {
+        "inverse": {"hits": 0, "of": 2, "rate": 0.0},
+        "lookup": {"hits": 1, "of": 1, "rate": 1.0},
+    }
+    assert recall_by_fault(faults, opinions, ("oppose", "concern"))["inverse"]["hits"] == 1

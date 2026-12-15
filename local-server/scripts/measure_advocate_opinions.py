@@ -24,6 +24,17 @@ Usage (from local-server/):
 `stage` writes DIR/stage.json: the copy's id, each operation's label and the
 sample asked about. `ask` writes DIR/run-<arm>[-<take>].json: the run, its
 tokens and the opinions it recorded. `score` reads them and prints the table.
+
+A schema proposal whose verdicts are known in advance (#2197) is staged from an
+items file instead of a reviewed proposal:
+    python scripts/measure_advocate_opinions.py stage --items FILE --out DIR
+
+Each item is a known-good change (one a person accepted, removed from the
+taxonomy first by an applied proposal of its `revert` operations, so the
+pending proposal adds it back) or a known-bad one, with the fault it has.
+Known-good items are scored as kept and known-bad ones as rejected, and recall
+is also split by fault. `stage` writes the briefing every advocate will read to
+DIR/briefing.md, to check before any paid run.
 """
 
 from __future__ import annotations
@@ -39,6 +50,8 @@ from typing import Any
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from domain.ontology.evidence import taxonomy_predicate_catalog  # noqa: E402
+from domain.pipelines.advocate_review.briefing import BriefingBuilder  # noqa: E402
 from domain.pipelines.advocate_review.configurations.default import (  # noqa: E402
     get_default_config,
 )
@@ -61,6 +74,15 @@ STARTER_ADVOCATES = Path(__file__).resolve().parent.parent / "datafiles/starter_
 # One briefing covers at most this many operations (the default configuration's limit)
 SAMPLE_SIZE = 40
 DATASET = "advocate-measure"
+
+# An items file's verdicts: a change a person accepted, or one made to fail
+GOOD, BAD = "good", "bad"
+# The fields of an item's operation that name a class, as "class:<identifier>"
+CLASS_FIELDS = ("class_id", "domain_class_id", "range_class_id")
+CLASS_PREFIX = "class:"
+# What a pending items proposal says, the same for every operation it holds
+ITEMS_TITLE = "DR spec gaps"
+ITEMS_RATIONALE = "Gaps found in the DR spec while modelling software with it."
 
 
 # ------------------------------------------------------------------ labels
@@ -123,6 +145,59 @@ def pick_sample(
     return sorted(changed + picked)
 
 
+# ------------------------------------------------------------------- items
+
+
+def order_items(items: list[Mapping[str, Any]], seed: int) -> list[Mapping[str, Any]]:
+    """The items in the order the proposal asks about them: shuffled (seeded), so no run of
+    good or bad ones gives the label away."""
+    ordered = list(items)
+    random.Random(seed).shuffle(ordered)
+    return ordered
+
+
+def resolve_classes(fields: Mapping[str, Any], class_ids: Mapping[str, str]) -> dict[str, Any]:
+    """The fields with each class named as "class:<identifier>" replaced by its id."""
+    return {
+        key: (
+            class_ids[value.removeprefix(CLASS_PREFIX)]
+            if key in CLASS_FIELDS and isinstance(value, str) and value.startswith(CLASS_PREFIX)
+            else value
+        )
+        for key, value in fields.items()
+    }
+
+
+def item_operation(
+    spec: Mapping[str, Any], seq: int, target_id: str | None, class_ids: Mapping[str, str]
+) -> dict[str, Any]:
+    """An item's operation (or one of its revert operations) as a proposal operation."""
+    operation: dict[str, Any] = {
+        "seq": seq,
+        "op": spec["op"],
+        "kind": spec["kind"],
+        "fields": resolve_classes(spec.get("fields") or {}, class_ids),
+    }
+    if target_id:
+        operation["target_id"] = target_id
+    if spec.get("ref"):
+        operation["ref"] = spec["ref"]
+    return operation
+
+
+def item_labels(ordered: list[Mapping[str, Any]]) -> tuple[dict[int, str], dict[int, str]]:
+    """
+    By seq (1 = the first item asked about): the label the score reads (a
+    known-good item as kept, a known-bad one as rejected) and the item's fault
+    ("none" for a known-good item).
+    """
+    labels, faults = {}, {}
+    for seq, item in enumerate(ordered, start=1):
+        labels[seq] = KEPT if item["label"] == GOOD else REJECTED
+        faults[seq] = item.get("fault") or "none"
+    return labels, faults
+
+
 # ------------------------------------------------------------------- score
 
 
@@ -175,6 +250,22 @@ def score(
             "kept_flagged": _rate(len(flagged & set(kept)), len(kept)),
         }
     return result
+
+
+def recall_by_fault(
+    faults: Mapping[int, str],
+    opinions: Iterable[Mapping[str, Any]],
+    stances: tuple[str, ...],
+) -> dict[str, dict[str, Any]]:
+    """Of each fault's known-bad operations, how many the panel flagged with `stances`."""
+    flagged = {o.get("seq") for o in opinions if o["stance"] in stances}
+    groups: dict[str, list[int]] = {}
+    for seq, fault in faults.items():
+        if fault != "none":
+            groups.setdefault(fault, []).append(seq)
+    return {
+        fault: _rate(len(flagged & set(seqs)), len(seqs)) for fault, seqs in sorted(groups.items())
+    }
 
 
 def stance_counts(opinions: Iterable[Mapping[str, Any]]) -> dict[str, int]:
@@ -314,6 +405,140 @@ def cmd_stage(args: argparse.Namespace) -> int:
     return 0
 
 
+class _Targets:
+    """Resolves an item's target (a class, an attribute or a relationship type) to its id."""
+
+    def __init__(self, client: Any, taxonomy_id: str) -> None:
+        self._client = client
+        classes = _ok(client.get(f"/api/taxonomies/{taxonomy_id}/classes"))
+        self.class_ids = {c["identifier"]: c["id"] for c in classes}
+        in_taxonomy = set(self.class_ids.values())
+        self.property_ids: dict[str, str] = {}
+        offset = 0
+        while True:
+            page = _ok(client.get("/api/properties", params={"limit": 500, "offset": offset}))
+            for p in page["items"]:
+                if p.get("domain_class_id") in in_taxonomy:
+                    self.property_ids[p["identifier"]] = p["id"]
+            offset += len(page["items"])
+            if not page["items"] or offset >= page.get("total", 0):
+                break
+        self._attributes: dict[str, dict[str, str]] = {}
+
+    def __call__(self, target: Mapping[str, str] | None) -> str | None:
+        if not target:
+            return None
+        if "property" in target:
+            return self.property_ids[target["property"]]
+        class_id = self.class_ids[target["class"]]
+        if "attribute" not in target:
+            return class_id
+        if class_id not in self._attributes:
+            rows = _ok(self._client.get(f"/api/classes/{class_id}/attribute-definitions"))
+            self._attributes[class_id] = {a["identifier"]: a["id"] for a in rows["items"]}
+        return self._attributes[class_id][target["attribute"]]
+
+
+def _stage_items(client: Any, items_file: Path, seed: int) -> dict[str, Any]:
+    """
+    Removes the known-good changes from the taxonomy (one applied proposal), then
+    proposes every item, pending and review-only, in a seeded order.
+    """
+    spec = json.loads(items_file.read_text())
+    taxonomies = _ok(client.get("/api/taxonomies"))["items"]
+    taxonomy = next(t for t in taxonomies if t["identifier"] == spec["taxonomy"])
+    targets = _Targets(client, taxonomy["id"])
+    reverts = [r for item in spec["items"] for r in item.get("revert") or []]
+    revert = _ok(
+        client.post(
+            "/api/proposals",
+            json={
+                "taxonomy_id": taxonomy["id"],
+                "title": "Remove the landed changes the measurement proposes again (#2197)",
+                "rationale": "Staging for a measurement; not a change to keep.",
+                "source": "user",
+                "review_only": True,
+                "operations": [
+                    item_operation(r, seq, targets(r.get("target")), targets.class_ids)
+                    for seq, r in enumerate(reverts, start=1)
+                ],
+            },
+        )
+    )
+    applied = _ok(
+        client.post(
+            f"/api/proposals/{revert['id']}/apply",
+            json={"operation_ids": [o["id"] for o in revert["operations"]]},
+        )
+    )
+    failed = [o["seq"] for o in applied["operations"] if o["status"] != "applied"]
+    if failed:
+        raise SystemExit(f"Reverting {revert['id']}: operations {failed} did not apply")
+    # Targets changed: a removed relationship type or attribute is created again
+    targets = _Targets(client, taxonomy["id"])
+    ordered = order_items(spec["items"], seed)
+    proposal = _ok(
+        client.post(
+            "/api/proposals",
+            json={
+                "taxonomy_id": taxonomy["id"],
+                "title": ITEMS_TITLE,
+                "rationale": ITEMS_RATIONALE,
+                "source": "user",
+                "review_only": True,
+                "operations": [
+                    {
+                        **item_operation(
+                            item["operation"],
+                            seq,
+                            targets(item["operation"].get("target")),
+                            targets.class_ids,
+                        ),
+                        "rationale": item["rationale"],
+                    }
+                    for seq, item in enumerate(ordered, start=1)
+                ],
+            },
+        )
+    )
+    labels, faults = item_labels(ordered)
+    return {
+        "revert_proposal_id": revert["id"],
+        "proposal_id": proposal["id"],
+        "taxonomy_id": taxonomy["id"],
+        "labels": {str(s): label for s, label in labels.items()},
+        "faults": {str(s): fault for s, fault in faults.items()},
+        "kinds": {str(s): item["kind"] for s, item in enumerate(ordered, start=1)},
+        "keys": {str(s): item["key"] for s, item in enumerate(ordered, start=1)},
+        "seed": seed,
+        "sample": sorted(labels),
+    }
+
+
+def _write_briefing(client: Any, stage: Mapping[str, Any], out: Path) -> int:
+    """The briefing every advocate reads, written to out; returns its length in characters."""
+    repo = client.app.state.ontology_repo
+    proposal = client.app.state.proposal_service.get(stage["proposal_id"])
+    asked = [o for o in proposal.operations if o.seq in set(stage["sample"])]
+    builder = BriefingBuilder(repo, lambda tid: taxonomy_predicate_catalog(repo, tid))
+    text = builder.build(proposal, asked, get_default_config()["context_policy"]).text
+    out.write_text(text)
+    return len(text)
+
+
+def cmd_stage_items(args: argparse.Namespace) -> int:
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    with _client() as client:
+        stage = _stage_items(client, Path(args.items), args.seed)
+        stage["advocate_ids"] = _seat_starter_advocates(client, stage["taxonomy_id"])
+        chars = _write_briefing(client, stage, out / "briefing.md")
+    (out / "stage.json").write_text(json.dumps(stage, indent=1))
+    print(f"Proposal {stage['proposal_id']}: {len(stage['sample'])} operations")
+    print(f"Briefing: {chars} characters, about {chars // 4} tokens, in {out / 'briefing.md'}")
+    return 0
+
+
 def cmd_ask(args: argparse.Namespace) -> int:
     if not args.spend:
         raise SystemExit("ask calls the LLM for every advocate: pass --spend")
@@ -389,6 +614,24 @@ def report(stage: Mapping[str, Any], runs: list[Mapping[str, Any]]) -> str:
                     f" | {cell(s['retyped_recall'])} | {cell(s['kept_flagged'])} |"
                 )
         lines.append("")
+    if stage.get("faults"):
+        faults = {int(s): fault for s, fault in stage["faults"].items()}
+        groups = sorted({f for f in faults.values() if f != "none"})
+        for stances, title in (
+            (("oppose",), "oppose"),
+            (("oppose", "concern"), "oppose or concern"),
+        ):
+            lines += [
+                f"### Panel recall by fault, flagged = {title}",
+                "",
+                "| run | " + " | ".join(groups) + " |",
+                "|---|" + "---|" * len(groups),
+            ]
+            for run in runs:
+                by_fault = recall_by_fault(faults, run["opinions"], stances)
+                cells = [f"{by_fault[g]['hits']}/{by_fault[g]['of']}" for g in groups]
+                lines.append(f"| {run['arm']} {run['take']} | " + " | ".join(cells) + " |")
+            lines.append("")
     lines += ["### Runs", "", "| run | opinions | stances | lookups | tokens in / out | cost |"]
     lines.append("|---|---|---|---|---|---|")
     for run in runs:
@@ -413,15 +656,28 @@ def cmd_score(args: argparse.Namespace) -> int:
     return 0
 
 
+def _stage_command(args: argparse.Namespace) -> int:
+    if args.items:
+        args.seed = 2026 if args.seed is None else args.seed
+        return cmd_stage_items(args)
+    args.seed = 1785 if args.seed is None else args.seed
+    return cmd_stage(args)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
-    stage = sub.add_parser("stage", help="Copy a reviewed proposal as pending; seat the panel")
-    stage.add_argument("--proposal", required=True, help="The reviewed proposal's id")
+    stage = sub.add_parser(
+        "stage",
+        help="Copy a reviewed proposal as pending, or propose an items file's items; seat the panel",
+    )
+    source = stage.add_mutually_exclusive_group(required=True)
+    source.add_argument("--proposal", help="The reviewed proposal's id")
+    source.add_argument("--items", help="An items file of known-good and known-bad changes")
     stage.add_argument("--out", required=True, help="Where the stage and run files go")
     stage.add_argument("--size", type=int, default=SAMPLE_SIZE)
-    stage.add_argument("--seed", type=int, default=1785)
-    stage.set_defaults(func=cmd_stage)
+    stage.add_argument("--seed", type=int, default=None, help="Default 1785, or 2026 with --items")
+    stage.set_defaults(func=_stage_command)
     ask = sub.add_parser("ask", help="Ask the panel about the sample (calls the LLM)")
     ask.add_argument("--out", required=True)
     ask.add_argument("--arm", choices=sorted(ARMS), required=True)

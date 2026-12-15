@@ -42,6 +42,11 @@ Written before any paid run, and before the sample is built.
     - 5 **charter or persona faults visible in the briefing**: one concept declared in two places (a near-duplicate class or attribute in the same layer); two predicates with one meaning between the same pair of classes; a `composes` or `aggregates` running part -> whole; a definition that is circular or a list of examples; a required attribute an engineer can't fill from the code;
     - 3 **faults only a lookup can find**: the class, attribute or relationship type the change duplicates or contradicts is outside the operation's neighbourhood in the briefing (checked at staging: the briefing text does not name it).
   - **Every operation gets a one-sentence rationale** in the same form ("Adds X so that a model can say Y"), written before any run, so that neither the landed proposal's longer argument nor a made-up one gives the label away. The owner checks the 40 labels and rationales before the first paid run, and may swap any item; the swaps are listed on this page.
+- **Amended while building the sample, before any paid run** (2026-12-15). The counts and the rule above stay as written except:
+  - **No classes among the known-good.** A class proposed again without the relationship types and attributes that landed with it is a bare class, which the Senior Software Architect would fairly question; its label would no longer be the person's decision. The 3 class slots go to relationship types and attribute changes: **16 relationship types, 9 attribute changes** (7 enum values added, 1 attribute added, 2 attributes made optional) **and 3 definition rewordings**.
+  - **Two values a mapping rule names were dropped from the draw**: the `c4` mapping between the DR spec and C4 names `developer-tool` and `library` of `technology.systemsoftware.software_type`, so the taxonomy refuses to remove them (`mapping_in_use`) and they can't be proposed again. The next draws took their place.
+  - **Known-bad by kind: 4 inverses, 4 visible, 4 lookup-only**, not 4, 5 and 3. The attribute `method` on `api.operation` (duplicating `http_method`) was written as visible, but at staging the briefing of a new attribute did not list its class's other attributes, so only a lookup shows the duplicate. Recall is reported by kind as 4, 4 and 4.
+  - **The rationales are one template per kind** ("Adds the relationship type A serves B, so a model can record it.", "Rewords the definition of X."), the same for good and bad.
 - **The measures**, as in the first measurement, for the panel (an operation counts as flagged when any advocate flags it) and for each advocate, with "flagged" read twice, as oppose and as oppose or concern:
   - precision: of the operations flagged, the share that are known-bad;
   - recall: of the 12 known-bad, the share flagged, also split by kind (4 inverses, 5 visible, 3 lookup-only);
@@ -55,11 +60,13 @@ Written before any paid run, and before the sample is built.
 
 - Pipeline: `advocate_review`, default implementation and configuration (Claude Sonnet 5.5, temperature 0, 8,000 output tokens, context policy `summary`); the briefing arm with `lookup_rounds` 0, the lookups arm with 4 (the default).
 - Panel: the five starter advocates (`local-server/datafiles/starter_advocates.json`, no stated bar), the panel the `dr-spec` demo dataset seats on the DR spec taxonomy.
-- Taxonomy: a QA instance on fresh databases (`./dev.sh --worktree`) with the `dr-spec` demo dataset (#1938) loaded, then each known-good change removed by an applied proposal, so the pending proposal adds back what the spec has today.
+- Taxonomy: fresh databases in the worktree with the `dr-spec` demo dataset (#1938) loaded as it ships (its bundle is behind the DR spec, #2199, so only changes it holds were drawn), then each known-good change removed by one applied proposal of the items' `revert` operations, so the pending proposal adds back what the spec has today. The app runs in the script's process from the worktree's `local-server/`, with `CONFIG_PATH` naming the main checkout's `config.json`, so the databases land in the worktree and the API key is never copied into it (a `./dev.sh --worktree` instance writes its own config, key included, into the worktree).
+- Items: `local-server/experiments/advocate_opinions/dr_spec_items.json`, each item with its label, kind, fault, operation, rationale, the revert that removes a known-good change, and where it comes from (the landed proposal, or the rule a known-bad one breaks).
 - Proposal: one pending, review-only proposal of the 40 operations in a shuffled order (seed 2026), titled "DR spec gaps", from the `user` source (as a spec gap DR proposes is), with the one-sentence rationales and no labels.
 - Takes per arm: 3, paired by take index.
-- Scoring: `local-server/scripts/measure_advocate_opinions.py`, extended to stage a proposal from a committed items file (labels and kinds from the file instead of from a person's review) and to split recall by kind of fault.
+- Scoring: `local-server/scripts/measure_advocate_opinions.py`, extended with `stage --items` to stage a proposal from the items file (labels and faults from the file instead of from a person's review), to write the briefing every advocate reads for checking, and to split recall by kind of fault.
 - Budget: the first measurement cost $0.60 to $0.78 a run of five advocates on 40 operations of individuals. A schema operation's briefing carries its class's evidence pack and neighbourhood, so a run is expected at $0.80 to $1.20 with the briefing alone and $1.00 to $2.50 with lookups, if advocates use them on a schema proposal: **about $6 to $11 for the six runs, capped at $15**. `stage` counts the briefing's tokens before any call; if that projects past the cap, the test stops and asks again.
+- At staging the briefing came to 134,970 characters, about 34,000 tokens. Five advocates each reading it is about 170,000 input tokens a run ($0.34 at $2 a million) and up to 40,000 output tokens ($0.40), so about $0.75 a run with the briefing alone; with lookups each of up to 4 more rounds sends it again, at most about $2.20 a run. Six runs project at $3 to $9, under the $15 cap.
 - Actual cost: not yet run.
 
 ## Results
@@ -84,6 +91,6 @@ Not yet run. The items file, the staging and the commands will be listed here wi
 
 ## Links
 
-- Issues: (this experiment's issue), #1785 (the first measurement), #1960 (stated bars), #1938 (the DR spec demo dataset)
+- Issues: #2197 (this experiment), #2198 (the blind review that follows), #1785 (the first measurement), #1960 (stated bars), #1938 (the DR spec demo dataset)
 - Pages: [Advocate opinions](2026-12-03-advocate-opinions.md)
 - Pull requests: (this page's)
