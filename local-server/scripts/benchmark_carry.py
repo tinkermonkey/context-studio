@@ -1,9 +1,11 @@
 """
-`single_call` with `carry_individuals` on, against the default, take by take
+`single_call` with `carry_individuals` on, against the setting off, take by take
 (documentation/extraction/experiments/2026-12-14-carry-individuals.md, #2183).
+The setting is on by default since #2192; the "default" arm is the default's
+configuration with it off, as it was recorded.
 
-Take n of the setting is paired with the default's take n (takes 2-4,
-scripts/benchmark_takes.py). It replays that take's recorded answer for every
+Take n of the setting is paired with the default's take n (take 1, the
+committed recording, and takes 2-4, scripts/benchmark_takes.py). It replays that take's recorded answer for every
 prompt the setting leaves unchanged (the find-individuals call, and the relate
 call of a chunk with nothing to carry) and calls the model only for the relate
 prompts it changes. The two arms of a pair share their individuals, so their
@@ -62,7 +64,9 @@ from tests.integration.pipelines._harness.cassettes import (  # noqa: E402
 )
 
 CARRY = 50
-TAKES = (2, 3, 4)
+# Take 1 pairs with the committed recording: recorded on 2026-12-15 (#2192),
+# when the setting became the default, so the default's recording replays.
+TAKES = (1, 2, 3, 4)
 CARRY_DIR = CASSETTE_DIR.with_name("extraction_benchmark_carry")
 LEDGER = BENCHMARK_DIR.with_name("extraction_benchmark_carry") / "ledger.jsonl"
 # The owner's approval (2026-12-14): about $25 for three takes on the ten documents
@@ -88,9 +92,15 @@ class CarryTarget(BenchmarkTarget):
         return {**super().config, CARRY_SETTING: self.carry}
 
 
-def carry_target() -> CarryTarget:
+def carry_target(carry: int = CARRY) -> CarryTarget:
+    """The default's target with `carry_individuals` at `carry` (0: off)."""
     default = resolve_target("single_call")
-    return CarryTarget(default.implementation, default.configuration, default.selection)
+    return CarryTarget(default.implementation, default.configuration, default.selection, carry)
+
+
+def off_target() -> CarryTarget:
+    """The default's target with the setting off: the other arm of each pair."""
+    return carry_target(0)
 
 
 def take_path(document_id: str, take: int) -> Path:
@@ -221,7 +231,7 @@ def _arm(results: list[DocumentResult], target: BenchmarkTarget) -> dict[str, An
 
 def score_takes() -> dict[str, Any]:
     """Both arms of every pair, scored, with the paired differences and their means."""
-    default = resolve_target("single_call")
+    default = off_target()
     pairs: dict[int, Any] = {}
     for take in TAKES:
         if not (CARRY_DIR / f"take{take}").is_dir():

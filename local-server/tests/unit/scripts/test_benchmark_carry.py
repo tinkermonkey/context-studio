@@ -1,7 +1,7 @@
 """
 Unit tests (#2183): the carry_individuals takes answer an unchanged prompt from
-the default's recording and call the model only for a changed one, and run the
-default's configuration with the setting on.
+the default's recording and call the model only for a changed one; the default's
+configuration carries 50 (#2192) and the other arm turns it off.
 """
 
 import json
@@ -13,7 +13,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(
 
 from domain.pipelines.individual_extraction.find_then_type import CARRY_SETTING
 from domain.pipelines.ports import LLMResponse
-from scripts.benchmark_carry import CARRY, ReuseThenCall, carry_target
+from scripts.benchmark_carry import CARRY, ReuseThenCall, carry_target, off_target
 from scripts.benchmark_replay import resolve_target
 from tests.integration.pipelines._harness.cassettes import _compute_prompt_hash
 
@@ -62,12 +62,14 @@ def test_a_recorded_prompt_is_reused_and_a_changed_one_is_called(tmp_path):
     assert (provider.reused, provider.called) == (1, 1)
 
 
-def test_the_carry_target_is_the_default_with_the_setting_on():
+def test_the_default_carries_and_the_off_arm_turns_it_off():
+    """#2192: the default's configuration carries CARRY; the pairs' other arm sets 0."""
     default = resolve_target("single_call")
     target = carry_target()
 
-    assert target.config == {**default.config, CARRY_SETTING: CARRY}
-    assert CARRY_SETTING not in default.config
+    assert default.config[CARRY_SETTING] == CARRY
+    assert target.config == default.config
+    assert off_target().config == {**default.config, CARRY_SETTING: 0}
     assert (target.implementation, target.configuration, target.model) == (
         default.implementation,
         default.configuration,

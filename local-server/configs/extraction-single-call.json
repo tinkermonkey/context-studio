@@ -5,5 +5,6 @@
   "max_tokens": 64000,
   "effort": "high",
   "seed": null,
-  "recognition_model": "claude-haiku-5-5"
+  "recognition_model": "claude-haiku-5-5",
+  "carry_individuals": 50
 }
