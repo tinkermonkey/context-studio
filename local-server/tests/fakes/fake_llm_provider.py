@@ -14,6 +14,7 @@ class FakeLLMProvider:
         tokens_in: int = 10,
         tokens_out: int = 20,
         should_fail: bool = False,
+        finish_reason: str = "stop",
     ) -> None:
         """
         Initialize the fake LLM provider.
@@ -23,11 +24,13 @@ class FakeLLMProvider:
             tokens_in: Number of input tokens to report
             tokens_out: Number of output tokens to report
             should_fail: If True, raise RuntimeError on complete() calls
+            finish_reason: Why the response stopped ('max_tokens' for one cut off)
         """
 
         self.response_content = response_content
         self.tokens_in = tokens_in
         self.tokens_out = tokens_out
+        self.finish_reason = finish_reason
         self.call_count = 0
         self.last_call_args: dict[str, Any] | None = None
         self.should_raise_error = should_fail
@@ -83,7 +86,7 @@ class FakeLLMProvider:
             tokens_in=self.tokens_in,
             tokens_out=self.tokens_out,
             duration_ms=0.0,
-            finish_reason="stop",
+            finish_reason=self.finish_reason,
             model=model,
         )
 

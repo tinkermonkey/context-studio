@@ -43,11 +43,12 @@ REPLY = {
 }
 
 
-def make(reply, **kwargs):
+def make(reply, finish_reason="stop", **kwargs):
     llm = FakeLLMProvider(
         response_content=reply if isinstance(reply, str) else json.dumps(reply),
         tokens_in=1000,
         tokens_out=200,
+        finish_reason=finish_reason,
     )
     return llm, LLMDecisionModel("llm-instance", llm=llm, model="test-model", **kwargs)
 
@@ -114,6 +115,25 @@ def test_replies_without_any_usable_answer_raise(reply):
     _llm, model = make(reply)
     with pytest.raises(DecisionModelError):
         model.decide("x", QUESTIONS)
+
+
+def test_a_reply_cut_off_with_no_usable_answer_says_so():
+    _llm, model = make('{"kind": {"probabilities": {"activ', finish_reason="max_tokens")
+    with pytest.raises(DecisionModelError, match="cut off at max_tokens \\(200 of 2000"):
+        model.decide("x", QUESTIONS)
+
+
+def test_an_unusable_reply_names_its_stop_reason():
+    _llm, model = make("not json")
+    with pytest.raises(DecisionModelError, match="stop reason stop, 200 output tokens"):
+        model.decide("x", QUESTIONS)
+
+
+def test_a_reply_cut_off_after_some_answers_keeps_them_and_warns(caplog):
+    _llm, model = make({"kind": REPLY["kind"]}, finish_reason="max_tokens")
+    answers = model.decide("x", QUESTIONS)
+    assert answers["kind"].choice == "activity"
+    assert "cut off at max_tokens" in caplog.text
 
 
 @pytest.mark.parametrize(

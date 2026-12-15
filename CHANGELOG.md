@@ -17,6 +17,8 @@ What changed in each version of Context Studio, for the person using the app or 
 ### Advocates
 
 - Advocate opinions measured on schema changes to the DR spec: 40 operations, 28 changes a person accepted and 12 made to fail, three takes with lookups and three without. With lookups (the default) the panel's oppose-or-concern opinions are right 66% of the time and catch every bad change; its opposes alone are right 97% of the time. Without lookups precision is 0.57, inconclusive by the rule set before the run. Lookups make no difference by that rule. Nothing changes in the app ($7.71) (#2197)
+- A decision model reply cut off at its output limit says so: the error names the stop reason and the output tokens used, and a reply cut off after some answers keeps them with a warning. Before, it failed with "no usable answer in the response" and nothing recorded why (#2217)
+- `scripts/reflect_dr_spec.py` runs relationship reflection on the `dr-spec` demo taxonomy one scheme at a time, from fresh databases in a folder of their own: `estimate` counts every prompt and projects the cost with no model call, `run --spend` proposes the change plan with Claude Sonnet 5.5 when no default decision model is configured, and `refine --spend` runs definition refinement on a scheme instead. The blind review of its proposal, and the advocates' scores against it, are pre-registered on the experiment page (#2213)
 - At the default 8,000 output tokens, four of the five starter advocates are cut off on a 40-operation schema proposal and record no opinions; the run's output names them. The default is unchanged pending a decision (#2205)
 
 ### Review
