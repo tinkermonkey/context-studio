@@ -1,0 +1,20 @@
+id: changeset-1797337943272-uiilmo66t
+name: 2084-attribute-gold
+description: |-
+  The benchmark gold records the attribute values each document states, checked by a person, and the benchmark scores extraction's attribute fill (#2084, milestone "Extraction's attribute fill measured").
+
+  **In scope:**
+  - Gold `data` values for the ten documents (193 on nine; `software_design_pattern` has none), each with its passage in `data_evidence`, checked in the app's attribute check (`check --attributes`; write-gold marks `data_evidence.<attr>.checked`)
+  - Scoring: attribute precision, recall and F1 over the gold individuals a run found (missing values count against recall; prose, object and list attributes not scored), recall over every gold value reported, pooled over a split's documents; `COMMITTED_SCORES` pins them for `single_call` and `find_then_type`
+  - Replay with the `fill_attributes` stage on, its calls recorded for the committed recordings and the #1969 takes 2-4 (`application.applicationfunction.attribute-value-filling`)
+  - The review page's source pane highlights an individual update's passages, so the check can show each value's passage
+  - `product.softwarecapability.extraction-benchmarking`, `business.businessprocess.check-benchmark-gold`, `application.applicationprocess.benchmark-gold-write-back`, `motivation.assessment.benchmark-gold-is-thin-and-mostly-model-made`, scheduled for `product.milestone.extractions-attribute-fill-measured`
+
+  **Done when:** the gold carries checked attribute values for all ten documents, the replay test pins attribute precision and recall, and an experiment page records the result.
+created: 2026-12-15T12:32:23.283Z
+modified: 2026-12-15T15:27:07.516Z
+status: committed
+baseSnapshot: v2:sha256:827b4e0755286c42cb7adaefa81c7de92d2553c0e96705a613c64a1747a3793e
+origin:
+  kind: plan
+purpose: plan

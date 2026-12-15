@@ -2008,3 +2008,41 @@ testing.testcasesketch.review-inspector-shows-an-individuals-class-and-attribute
     created_at: 2026-12-15T13:05:51.628Z
     updated_at: 2026-12-15T13:05:51.628Z
     version: 1
+testing.testcasesketch.attribute-values-are-scored-on-found-individuals:
+  id: d9b528a7-33d6-48ba-a3e2-8b69d77cedbf
+  path: testing.testcasesketch.attribute-values-are-scored-on-found-individuals
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Attribute values are scored on found individuals
+  description: "tests/unit/test_harness_benchmark.py TestAttributeScoring: values compare on found individuals with a missing one against recall, recall_all is over every gold value, a value gold lacks is wrong, values on spurious predictions are only counted, objects, lists and prose are not scored, a split pools the value counts so a document with none adds no zero, and a boolean never equals a number. TestGoldFiles checks data_evidence quotes sit at their offsets."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/test_harness_benchmark.py
+        symbol: TestAttributeScoring
+  metadata:
+    created_at: 2026-12-15T12:51:10.534Z
+    updated_at: 2026-12-15T12:51:10.534Z
+    version: 1
+testing.testcasesketch.the-attribute-check-proposes-values-and-writes-the-verdicts-back:
+  id: 69c5ff9e-bcca-430d-a6e3-8496bcc4b85d
+  path: testing.testcasesketch.the-attribute-check-proposes-values-and-writes-the-verdicts-back
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: The attribute check proposes values and writes the verdicts back
+  description: "tests/unit/scripts/test_extraction_benchmark_attributes.py: one update per individual with its unchecked values and their passages, an individual missing from the dataset is named, accepted values are marked checked, an edited value replaces the value, a rejected update's values go with its note reported, and a policy decision changes nothing."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/scripts/test_extraction_benchmark_attributes.py
+        symbol: TestRewriteAttributes
+  metadata:
+    created_at: 2026-12-15T12:51:10.534Z
+    updated_at: 2026-12-15T12:51:10.534Z
+    version: 1
