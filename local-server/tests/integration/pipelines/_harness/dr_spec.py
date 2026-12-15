@@ -1,7 +1,7 @@
 """
 Pinned DR spec snapshots for tests.
 
-The DR ontology tests (and the recognition cassette recorder) build against a
+The DR ontology tests build against a
 fixed `documentation_robotics/spec` version committed under
 `tests/integration/fixtures/dr_spec/`, so their expected row counts and
 prompt-hashed cassettes never drift with the live sibling checkout, and they

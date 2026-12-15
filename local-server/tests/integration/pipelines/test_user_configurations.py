@@ -22,6 +22,7 @@ from sqlalchemy.orm import sessionmaker
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
+from adapters.factories.orchestrator_factory import build_run_specific_data
 from adapters.persistence.sqlite.batch_repo import BatchRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.operations.models import OperationsBase
@@ -434,6 +435,58 @@ class TestAcrossAnEditAndARestart:
         assert (
             registry.get_version(EXTRACTION, "single_call", configuration["config_ref"], 1) is None
         )
+
+
+class TestTheRemovedTwoPassImplementation:
+    """
+    The two-pass implementation (id "default") was removed (#2182). What a
+    database kept of it from before stays there and does not stop the server.
+    """
+
+    def test_a_run_queued_with_it_fails_saying_so(self, server, extraction):
+        client = server()
+        # Queued before the upgrade, so the run API never refused it
+        batch = client.app.state.batch_repo.create()
+        queued = client.app.state.pipeline_run_repo.create(
+            batch_run_id=batch.id,
+            pipeline_type=EXTRACTION,
+            implementation_id="default",
+            configuration_ref="extraction-default:1",
+            configuration_slug="extraction-default",
+            configuration_version=1,
+            specific_data=build_run_specific_data(
+                EXTRACTION, {"text": BODY["text"], "ontology_id": BODY["ontology_id"]}
+            ),
+            input_data={"ontology_id": BODY["ontology_id"], "model": "old-model"},
+        )
+        client.app.state.run_executor.start()
+
+        run = finished(client, queued.id)
+        assert run.status == PipelineRunStatus.FAILED
+        assert run.failure_reason == (
+            "The implementation individual_extraction:default is no longer registered, so this"
+            " run cannot execute. Submit it again with an implementation that is."
+        )
+        assert extraction.calls == []
+
+    def test_a_stored_configuration_of_it_loads_and_cannot_run(self, server, databases):
+        stored = PipelineConfigurationRepository(databases.operations).create(
+            pipeline_type=EXTRACTION.value,
+            implementation_id="default",
+            name="Old two-pass",
+            provider="anthropic",
+            model="old-model",
+        )
+
+        client = server()  # the start-up loads the row without error
+
+        response = client.post(
+            RUN,
+            json={**BODY, "implementation_id": "default", "configuration_ref": stored.config_ref},
+        )
+        assert response.status_code == status.HTTP_404_NOT_FOUND
+        listed = client.get(CONFIGURATIONS).json()
+        assert stored.config_ref not in {c["config_ref"] for c in listed}
 
 
 class TestDeletedConfiguration:

@@ -19,9 +19,6 @@ from adapters.events.change_recorder import ChangeEventRecorder
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
 from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
-from adapters.persistence.sqlite.extraction_run_repo import (
-    SQLiteExtractionRunRepository,
-)
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from domain.interchange.services import set_batch_run_context
@@ -31,13 +28,7 @@ from domain.pipelines.entities import IndividualExtractionRun, PipelineRunStatus
 from domain.pipelines.individual_extraction.apply_service import (
     IndividualExtractionApplyService,
 )
-from domain.pipelines.individual_extraction.orchestrator import (
-    IndividualExtractionOrchestrator,
-)
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
-from tests.fakes.fake_llm_provider import FakeLLMProvider
-from tests.fakes.fake_nlp_processor import FakeNLPProcessor
-from tests.fakes.fake_reference_source import FakeReferenceSource
 from tests.integration.fixtures.pipelines.harness import run_pipeline_against_fixture
 
 
@@ -98,58 +89,9 @@ def extraction_repo(session_factory):
 
 
 @pytest.fixture
-def extraction_run_repo(session_factory):
-    """Create an extraction run repository instance."""
-    return SQLiteExtractionRunRepository(session_factory)
-
-
-@pytest.fixture
 def ontology_service(change_recorder, ontology_repo, embedding_service, event_publisher):
     """Create the ontology service with all dependencies."""
     return OntologyService(ontology_repo, embedding_service, event_publisher)
-
-
-@pytest.fixture
-def llm_provider():
-    """Create a fake LLM provider with extraction response."""
-    llm_response = """{
-        "triples": [
-            {
-                "subject": {"kind": "individual", "id": "john_doe", "label": "John Doe"},
-                "predicate": {"kind": "property", "id": "works_for", "label": "works_for"},
-                "object": {"kind": "individual", "id": "acme_corp", "label": "ACME Corp"},
-                "confidence": 0.95,
-                "provenance": [0, 50]
-            }
-        ]
-    }"""
-    return FakeLLMProvider(
-        response_content=llm_response,
-        tokens_in=10,
-        tokens_out=20,
-    )
-
-
-@pytest.fixture
-def extraction_orchestrator(llm_provider, ontology_service):
-    """Create an individual extraction orchestrator with fake LLM."""
-    from adapters.events.in_process import InProcessEventPublisher
-    from domain.extraction.services import ExtractionService
-
-    extraction_service = ExtractionService(
-        ontology_repo=None,  # Not used in orchestrator
-        embedding_service=FakeEmbeddingService(),
-        llm=llm_provider,
-        nlp=FakeNLPProcessor(),
-        reference_sources=[FakeReferenceSource()],
-        event_publisher=InProcessEventPublisher(),
-        extraction_repo=None,  # Not used in orchestrator
-        extraction_run_repo=None,  # Not used in orchestrator
-    )
-    return IndividualExtractionOrchestrator(
-        llm_provider=llm_provider,
-        extraction_service=extraction_service,
-    )
 
 
 class TestIndividualExtractionStructural:
@@ -237,8 +179,8 @@ class TestIndividualExtractionViaHarness:
             run = IndividualExtractionRun(
                 id=run_id,
                 batch_run_id=run_id,
-                implementation_id="default",
-                configuration_slug="extraction-default",
+                implementation_id="single_call",
+                configuration_slug="extraction-single-call",
                 configuration_version=1,
                 status=PipelineRunStatus.COMPLETED,
                 output_summary={"triples": []},
@@ -281,8 +223,8 @@ class TestIndividualExtractionViaHarness:
             run = IndividualExtractionRun(
                 id=run_id,
                 batch_run_id=run_id,
-                implementation_id="default",
-                configuration_slug="extraction-default",
+                implementation_id="single_call",
+                configuration_slug="extraction-single-call",
                 configuration_version=1,
                 status=PipelineRunStatus.COMPLETED,
                 output_summary={"triples": []},
