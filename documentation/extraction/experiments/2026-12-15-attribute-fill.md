@@ -29,8 +29,9 @@ A measurement, not a comparison: nothing is adopted or rejected on it. What was 
 - **What is scored:** values with one answer: an allowed value, a boolean, a number, a date, a short string.
   Objects, lists and prose attributes (`documentation`, `description`, `summary`, `examples`, `example`) are
   not scored.
-- **Matching:** allowed values, booleans, numbers and dates exactly; strings ignoring case and runs of
-  whitespace.
+- **Matching:** booleans and numbers exactly; text, enums and dates included, ignoring case and runs of
+  whitespace. For an enum that is the same as exact, since both gold's value and the fill stage's must be
+  one of the allowed values.
 - **Over found individuals only,** so a missed individual counts once, in found F1, not again here:
   - attribute precision = correct values ÷ values the run set on found individuals (a value for an
     attribute gold has no value for counts as wrong);

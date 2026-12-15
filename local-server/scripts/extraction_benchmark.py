@@ -1908,6 +1908,11 @@ def _attribute_dataset(api: Any, schema: Any, document_id: str) -> tuple[dict[st
     identifier = f"gold-attributes-{document_id}"
     dataset = _dataset(api, schema.taxonomy_id, identifier)
     if dataset is not None:
+        if not _items(api.get("/api/individuals", dataset_id=dataset["id"], limit=1)):
+            raise SystemExit(
+                f"{identifier} has no individuals: an earlier check stopped while loading them. "
+                "Delete the dataset in the app and run the check again"
+            )
         return dataset, _check_source(api, schema, identifier, document_id)["id"]
     title = gold["document"]["title"]
     dataset = api.post(
@@ -2024,8 +2029,9 @@ def rewrite_attributes(
     A gold file with an attribute check's review written back (#2084); the
     input is left as it is. A value accepted as proposed is marked checked in
     its data_evidence; accepted with an edited value, it takes that value,
-    checked; a rejected one leaves `data` with its passage, and the note on
-    the rejection is printed, to write a corrected value by hand.
+    checked; a rejected update's values leave `data` and `data_evidence`, every
+    one of them (a value to keep is written back by hand), and the note on the
+    rejection is printed, to write a corrected value by hand.
     Only a person's standing decision is a verdict.
     """
     result = copy.deepcopy(gold)

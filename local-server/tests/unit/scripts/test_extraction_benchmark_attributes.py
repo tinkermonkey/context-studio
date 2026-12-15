@@ -10,8 +10,11 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(
 
 import copy
 
+import pytest
+
 from scripts.extraction_benchmark import (
     GOLD_CHECK_KEY,
+    _attribute_dataset,
     attribute_operations,
     describe_values,
     rewrite_attributes,
@@ -186,3 +189,21 @@ class TestRewriteAttributes:
         decision = {**decide(proposal, 1, "applied"), "decided_by": "policy"}
 
         assert rewrite_attributes(gold, proposal, [decision]).gold == gold
+
+
+class EmptyDatasetApi:
+    """An API whose attribute check dataset exists but holds no individuals."""
+
+    def get(self, path: str, **params):
+        if path == "/api/datasets":
+            return [{"id": "ds-1", "identifier": "gold-attributes-software_design_pattern"}]
+        if path == "/api/individuals":
+            return {"items": []}
+        raise AssertionError(f"unexpected GET {path}")
+
+
+class TestAttributeDataset:
+    def test_a_dataset_left_without_individuals_is_refused_with_what_to_do(self):
+        schema = type("Schema", (), {"taxonomy_id": "tax-1"})()
+        with pytest.raises(SystemExit, match="has no individuals.*Delete the dataset"):
+            _attribute_dataset(EmptyDatasetApi(), schema, "software_design_pattern")

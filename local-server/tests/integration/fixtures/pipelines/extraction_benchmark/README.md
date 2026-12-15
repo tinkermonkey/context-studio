@@ -242,9 +242,11 @@ behind them (missed, mistyped, spurious, duplicates, known distractors). The rul
   relationship stated under an alias counts. A title the run gave to two found statements names
   neither.
 - Attribute values (#2084) are compared on found individuals only, using the prediction that
-  found each one. A string matches ignoring case and runs of whitespace; an enum, boolean, number
-  or date matches exactly (a boolean is never a number). Object, list and prose attributes are not
-  scored. `attribute_precision` is the correct values over the values the run set on found
+  found each one; of several predictions that name one individual, only that one's values are
+  read. Any text value, an enum or date included, matches ignoring case and runs of whitespace;
+  a boolean or number matches exactly (a boolean is never a number). For an enum that is the same
+  as exact: gold's value must be one of the allowed values (`validate`), and the fill stage leaves
+  out any value that is not one. Object, list and prose attributes are not scored. `attribute_precision` is the correct values over the values the run set on found
   individuals, so a value gold lacks counts against it; `attribute_recall` is the correct values
   over gold's values on found individuals, so a value left unset counts against it;
   `attribute_recall_all` is over every gold value, found or not. Values on spurious predictions
