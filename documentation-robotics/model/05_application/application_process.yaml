@@ -58,7 +58,7 @@ application.applicationprocess.individual-extraction-pipeline:
   type: applicationprocess
   layer_id: application
   name: Individual Extraction Pipeline
-  description: "Default individual-extraction orchestration: mentions, typing against the taxonomy, recognition, proposal."
+  description: "The shared base of the individual-extraction implementations (single_call, the default, and find_then_type), not registered itself: it validates a run's input, chunks a source (skipping boilerplate sections), reports progress per chunk, merges the chunks' triples, proposes them as one change proposal and reports failed chunks. Each implementation supplies how a text or chunk is extracted."
   source_reference:
     provenance: extracted
     locations:

@@ -8734,12 +8734,6 @@
   targetLayer: data-model
   category: structural
 - source: application.applicationservice.extraction-service
-  target: data-model.objectschema.extraction-run
-  predicate: accesses
-  layer: application
-  targetLayer: data-model
-  category: structural
-- source: application.applicationservice.extraction-service
   target: data-model.objectschema.triple-extraction-result
   predicate: accesses
   layer: application
@@ -8752,11 +8746,6 @@
   category: structural
 - source: application.applicationservice.extraction-service
   target: application.applicationservice.extraction-repository
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationservice.extraction-service
-  target: application.applicationservice.extraction-run-repository
   predicate: depends-on
   layer: application
   category: structural
@@ -8801,11 +8790,6 @@
   category: structural
 - source: application.applicationservice.extraction-service
   target: application.applicationservice.reference-source
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationservice.extraction-service
-  target: application.applicationservice.schema-vector-index
   predicate: depends-on
   layer: application
   category: structural
@@ -13863,6 +13847,16 @@
 - source: product.feature.extraction-pre-review
   target: product.persona.ontology-curator
   predicate: serves
+  layer: product
+  category: structural
+- source: product.feature.extraction-refinement-loop
+  target: product.softwarecapability.extraction-benchmarking
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.extraction-refinement-loop
+  target: product.milestone.extractions-attribute-fill-measured
+  predicate: scheduled-for
   layer: product
   category: structural
 - source: product.feature.fix-blocked-rules-from-review
