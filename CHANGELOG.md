@@ -17,6 +17,10 @@ What changed in each version of Context Studio, for the person using the app or 
 
 - Selecting an individual operation on the Review page shows the individual's class and its definition, and each attribute value it sets with that attribute's definition and allowed values, the chosen value marked (#2193)
 
+### Advocates
+
+- `advocate_review` gives each advocate 16,000 output tokens by default (was 8,000). On a 40-operation schema proposal, four of the five starter advocates ran out at 8,000 and recorded no opinions; at 16,000 they used 4,400 to 12,200. Only the tokens used are paid for (#2205)
+
 ## 0.3.0 — 2026-12-14
 
 Extraction you can trust on real documents: the default extraction implementation confirmed on the ten-document benchmark, its gate margins measured, and the proposal tools consistent. No DMG is attached to this version.
