@@ -9,48 +9,48 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WelcomeRouteImport } from './routes/welcome'
-import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as AppIndexRouteImport } from './routes/app/index'
-import { Route as AppVersioningRouteImport } from './routes/app/versioning'
-import { Route as AppSettingsRouteImport } from './routes/app/settings'
-import { Route as AppProposalsRouteImport } from './routes/app/proposals'
-import { Route as AppContactSheetRouteImport } from './routes/app/contact-sheet'
-import { Route as AppClaimsRouteImport } from './routes/app/claims'
 import { Route as AppAdvocatesRouteImport } from './routes/app/advocates'
-import { Route as AppPipelinesIndexRouteImport } from './routes/app/pipelines/index'
-import { Route as AppGraphIndexRouteImport } from './routes/app/graph/index'
-import { Route as AppSchemaTaxonomiesRouteImport } from './routes/app/schema/taxonomies'
-import { Route as AppSchemaSchemesRouteImport } from './routes/app/schema/schemes'
-import { Route as AppSchemaRelationshipsRouteImport } from './routes/app/schema/relationships'
-import { Route as AppSchemaPropertiesRouteImport } from './routes/app/schema/properties'
-import { Route as AppSchemaClassesRouteImport } from './routes/app/schema/classes'
-import { Route as AppReferenceWorkflowsRouteImport } from './routes/app/reference/workflows'
-import { Route as AppReferenceSourcesRouteImport } from './routes/app/reference/sources'
-import { Route as AppProposalsProposalIdRouteImport } from './routes/app/proposals_.$proposalId'
-import { Route as AppPipelinesRunsRouteImport } from './routes/app/pipelines/runs'
-import { Route as AppPipelinesReviewValueRouteImport } from './routes/app/pipelines/review-value'
-import { Route as AppPipelinesGoldRouteImport } from './routes/app/pipelines/gold'
-import { Route as AppGraphSchemaRouteImport } from './routes/app/graph/schema'
-import { Route as AppDataSourcesRouteImport } from './routes/app/data/sources'
-import { Route as AppDataIndividualsRouteImport } from './routes/app/data/individuals'
+import { Route as AppClaimsRouteImport } from './routes/app/claims'
+import { Route as AppContactSheetRouteImport } from './routes/app/contact-sheet'
+import { Route as AppProposalsRouteImport } from './routes/app/proposals'
+import { Route as AppSettingsRouteImport } from './routes/app/settings'
+import { Route as AppVersioningRouteImport } from './routes/app/versioning'
 import { Route as AppDataDatasetsRouteImport } from './routes/app/data/datasets'
-import { Route as AppSchemaSchemesIndexRouteImport } from './routes/app/schema/schemes.index'
-import { Route as AppSchemaTaxonomiesIdRouteImport } from './routes/app/schema/taxonomies_.$id'
-import { Route as AppSchemaSchemesIdRouteImport } from './routes/app/schema/schemes_.$id'
-import { Route as AppSchemaMappingsIdRouteImport } from './routes/app/schema/mappings_.$id'
-import { Route as AppSchemaClassesIdRouteImport } from './routes/app/schema/classes_.$id'
-import { Route as AppProposalsProposalIdReviewRouteImport } from './routes/app/proposals_.$proposalId_.review'
-import { Route as AppPipelinesBatchesBatchIdRouteImport } from './routes/app/pipelines/batches/$batchId'
+import { Route as AppDataIndividualsRouteImport } from './routes/app/data/individuals'
+import { Route as AppDataSourcesRouteImport } from './routes/app/data/sources'
+import { Route as AppGraphIndexRouteImport } from './routes/app/graph/index'
+import { Route as AppGraphSchemaRouteImport } from './routes/app/graph/schema'
+import { Route as AppPipelinesIndexRouteImport } from './routes/app/pipelines/index'
+import { Route as AppPipelinesGoldRouteImport } from './routes/app/pipelines/gold'
+import { Route as AppPipelinesReviewValueRouteImport } from './routes/app/pipelines/review-value'
+import { Route as AppPipelinesRunsRouteImport } from './routes/app/pipelines/runs'
+import { Route as AppProposalsProposalIdRouteImport } from './routes/app/proposals_.$proposalId'
+import { Route as AppReferenceSourcesRouteImport } from './routes/app/reference/sources'
+import { Route as AppReferenceWorkflowsRouteImport } from './routes/app/reference/workflows'
+import { Route as AppSchemaClassesRouteImport } from './routes/app/schema/classes'
+import { Route as AppSchemaPropertiesRouteImport } from './routes/app/schema/properties'
+import { Route as AppSchemaRelationshipsRouteImport } from './routes/app/schema/relationships'
+import { Route as AppSchemaSchemesRouteImport } from './routes/app/schema/schemes'
+import { Route as AppSchemaTaxonomiesRouteImport } from './routes/app/schema/taxonomies'
 import { Route as AppDataIndividualsIdRouteImport } from './routes/app/data/individuals_.$id'
-import { Route as AppProposalsProposalIdCompareOtherIdRouteImport } from './routes/app/proposals_.$proposalId_.compare.$otherId'
-import { Route as AppPipelinesTypesTypeRunRouteImport } from './routes/app/pipelines/types/$type/run'
+import { Route as AppPipelinesBatchesBatchIdRouteImport } from './routes/app/pipelines/batches/$batchId'
+import { Route as AppProposalsProposalIdReviewRouteImport } from './routes/app/proposals_.$proposalId_.review'
+import { Route as AppSchemaClassesIdRouteImport } from './routes/app/schema/classes_.$id'
+import { Route as AppSchemaMappingsIdRouteImport } from './routes/app/schema/mappings_.$id'
+import { Route as AppSchemaSchemesIndexRouteImport } from './routes/app/schema/schemes.index'
+import { Route as AppSchemaSchemesIdRouteImport } from './routes/app/schema/schemes_.$id'
+import { Route as AppSchemaTaxonomiesIdRouteImport } from './routes/app/schema/taxonomies_.$id'
 import { Route as AppDataSourcesSourceIdExtractRouteImport } from './routes/app/data/sources_.$sourceId.extract'
+import { Route as AppPipelinesTypesTypeRunRouteImport } from './routes/app/pipelines/types/$type/run'
+import { Route as AppProposalsProposalIdCompareOtherIdRouteImport } from './routes/app/proposals_.$proposalId_.compare.$otherId'
 
-const WelcomeRoute = WelcomeRouteImport.update({
-  id: '/welcome',
-  path: '/welcome',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppRoute = AppRouteImport.update({
@@ -58,9 +58,9 @@ const AppRoute = AppRouteImport.update({
   path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
@@ -68,24 +68,9 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
-const AppVersioningRoute = AppVersioningRouteImport.update({
-  id: '/versioning',
-  path: '/versioning',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSettingsRoute = AppSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppProposalsRoute = AppProposalsRouteImport.update({
-  id: '/proposals',
-  path: '/proposals',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppContactSheetRoute = AppContactSheetRouteImport.update({
-  id: '/contact-sheet',
-  path: '/contact-sheet',
+const AppAdvocatesRoute = AppAdvocatesRouteImport.update({
+  id: '/advocates',
+  path: '/advocates',
   getParentRoute: () => AppRoute,
 } as any)
 const AppClaimsRoute = AppClaimsRouteImport.update({
@@ -93,89 +78,24 @@ const AppClaimsRoute = AppClaimsRouteImport.update({
   path: '/claims',
   getParentRoute: () => AppRoute,
 } as any)
-const AppAdvocatesRoute = AppAdvocatesRouteImport.update({
-  id: '/advocates',
-  path: '/advocates',
+const AppContactSheetRoute = AppContactSheetRouteImport.update({
+  id: '/contact-sheet',
+  path: '/contact-sheet',
   getParentRoute: () => AppRoute,
 } as any)
-const AppPipelinesIndexRoute = AppPipelinesIndexRouteImport.update({
-  id: '/pipelines/',
-  path: '/pipelines/',
+const AppProposalsRoute = AppProposalsRouteImport.update({
+  id: '/proposals',
+  path: '/proposals',
   getParentRoute: () => AppRoute,
 } as any)
-const AppGraphIndexRoute = AppGraphIndexRouteImport.update({
-  id: '/graph/',
-  path: '/graph/',
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => AppRoute,
 } as any)
-const AppSchemaTaxonomiesRoute = AppSchemaTaxonomiesRouteImport.update({
-  id: '/schema/taxonomies',
-  path: '/schema/taxonomies',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSchemaSchemesRoute = AppSchemaSchemesRouteImport.update({
-  id: '/schema/schemes',
-  path: '/schema/schemes',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSchemaRelationshipsRoute = AppSchemaRelationshipsRouteImport.update({
-  id: '/schema/relationships',
-  path: '/schema/relationships',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSchemaPropertiesRoute = AppSchemaPropertiesRouteImport.update({
-  id: '/schema/properties',
-  path: '/schema/properties',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSchemaClassesRoute = AppSchemaClassesRouteImport.update({
-  id: '/schema/classes',
-  path: '/schema/classes',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppReferenceWorkflowsRoute = AppReferenceWorkflowsRouteImport.update({
-  id: '/reference/workflows',
-  path: '/reference/workflows',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppReferenceSourcesRoute = AppReferenceSourcesRouteImport.update({
-  id: '/reference/sources',
-  path: '/reference/sources',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppProposalsProposalIdRoute = AppProposalsProposalIdRouteImport.update({
-  id: '/proposals_/$proposalId',
-  path: '/proposals/$proposalId',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppPipelinesRunsRoute = AppPipelinesRunsRouteImport.update({
-  id: '/pipelines/runs',
-  path: '/pipelines/runs',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppPipelinesReviewValueRoute = AppPipelinesReviewValueRouteImport.update({
-  id: '/pipelines/review-value',
-  path: '/pipelines/review-value',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppPipelinesGoldRoute = AppPipelinesGoldRouteImport.update({
-  id: '/pipelines/gold',
-  path: '/pipelines/gold',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppGraphSchemaRoute = AppGraphSchemaRouteImport.update({
-  id: '/graph/schema',
-  path: '/graph/schema',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppDataSourcesRoute = AppDataSourcesRouteImport.update({
-  id: '/data/sources',
-  path: '/data/sources',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppDataIndividualsRoute = AppDataIndividualsRouteImport.update({
-  id: '/data/individuals',
-  path: '/data/individuals',
+const AppVersioningRoute = AppVersioningRouteImport.update({
+  id: '/versioning',
+  path: '/versioning',
   getParentRoute: () => AppRoute,
 } as any)
 const AppDataDatasetsRoute = AppDataDatasetsRouteImport.update({
@@ -183,19 +103,106 @@ const AppDataDatasetsRoute = AppDataDatasetsRouteImport.update({
   path: '/data/datasets',
   getParentRoute: () => AppRoute,
 } as any)
-const AppSchemaSchemesIndexRoute = AppSchemaSchemesIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AppSchemaSchemesRoute,
-} as any)
-const AppSchemaTaxonomiesIdRoute = AppSchemaTaxonomiesIdRouteImport.update({
-  id: '/schema/taxonomies_/$id',
-  path: '/schema/taxonomies/$id',
+const AppDataIndividualsRoute = AppDataIndividualsRouteImport.update({
+  id: '/data/individuals',
+  path: '/data/individuals',
   getParentRoute: () => AppRoute,
 } as any)
-const AppSchemaSchemesIdRoute = AppSchemaSchemesIdRouteImport.update({
-  id: '/schema/schemes_/$id',
-  path: '/schema/schemes/$id',
+const AppDataSourcesRoute = AppDataSourcesRouteImport.update({
+  id: '/data/sources',
+  path: '/data/sources',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGraphIndexRoute = AppGraphIndexRouteImport.update({
+  id: '/graph/',
+  path: '/graph/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGraphSchemaRoute = AppGraphSchemaRouteImport.update({
+  id: '/graph/schema',
+  path: '/graph/schema',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPipelinesIndexRoute = AppPipelinesIndexRouteImport.update({
+  id: '/pipelines/',
+  path: '/pipelines/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPipelinesGoldRoute = AppPipelinesGoldRouteImport.update({
+  id: '/pipelines/gold',
+  path: '/pipelines/gold',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPipelinesReviewValueRoute = AppPipelinesReviewValueRouteImport.update({
+  id: '/pipelines/review-value',
+  path: '/pipelines/review-value',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPipelinesRunsRoute = AppPipelinesRunsRouteImport.update({
+  id: '/pipelines/runs',
+  path: '/pipelines/runs',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProposalsProposalIdRoute = AppProposalsProposalIdRouteImport.update({
+  id: '/proposals_/$proposalId',
+  path: '/proposals/$proposalId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppReferenceSourcesRoute = AppReferenceSourcesRouteImport.update({
+  id: '/reference/sources',
+  path: '/reference/sources',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppReferenceWorkflowsRoute = AppReferenceWorkflowsRouteImport.update({
+  id: '/reference/workflows',
+  path: '/reference/workflows',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchemaClassesRoute = AppSchemaClassesRouteImport.update({
+  id: '/schema/classes',
+  path: '/schema/classes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchemaPropertiesRoute = AppSchemaPropertiesRouteImport.update({
+  id: '/schema/properties',
+  path: '/schema/properties',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchemaRelationshipsRoute = AppSchemaRelationshipsRouteImport.update({
+  id: '/schema/relationships',
+  path: '/schema/relationships',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchemaSchemesRoute = AppSchemaSchemesRouteImport.update({
+  id: '/schema/schemes',
+  path: '/schema/schemes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchemaTaxonomiesRoute = AppSchemaTaxonomiesRouteImport.update({
+  id: '/schema/taxonomies',
+  path: '/schema/taxonomies',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDataIndividualsIdRoute = AppDataIndividualsIdRouteImport.update({
+  id: '/data/individuals_/$id',
+  path: '/data/individuals/$id',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPipelinesBatchesBatchIdRoute =
+  AppPipelinesBatchesBatchIdRouteImport.update({
+    id: '/pipelines/batches/$batchId',
+    path: '/pipelines/batches/$batchId',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppProposalsProposalIdReviewRoute =
+  AppProposalsProposalIdReviewRouteImport.update({
+    id: '/proposals_/$proposalId_/review',
+    path: '/proposals/$proposalId/review',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchemaClassesIdRoute = AppSchemaClassesIdRouteImport.update({
+  id: '/schema/classes_/$id',
+  path: '/schema/classes/$id',
   getParentRoute: () => AppRoute,
 } as any)
 const AppSchemaMappingsIdRoute = AppSchemaMappingsIdRouteImport.update({
@@ -203,32 +210,25 @@ const AppSchemaMappingsIdRoute = AppSchemaMappingsIdRouteImport.update({
   path: '/schema/mappings/$id',
   getParentRoute: () => AppRoute,
 } as any)
-const AppSchemaClassesIdRoute = AppSchemaClassesIdRouteImport.update({
-  id: '/schema/classes_/$id',
-  path: '/schema/classes/$id',
+const AppSchemaSchemesIndexRoute = AppSchemaSchemesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppSchemaSchemesRoute,
+} as any)
+const AppSchemaSchemesIdRoute = AppSchemaSchemesIdRouteImport.update({
+  id: '/schema/schemes_/$id',
+  path: '/schema/schemes/$id',
   getParentRoute: () => AppRoute,
 } as any)
-const AppProposalsProposalIdReviewRoute =
-  AppProposalsProposalIdReviewRouteImport.update({
-    id: '/proposals_/$proposalId_/review',
-    path: '/proposals/$proposalId/review',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppPipelinesBatchesBatchIdRoute =
-  AppPipelinesBatchesBatchIdRouteImport.update({
-    id: '/pipelines/batches/$batchId',
-    path: '/pipelines/batches/$batchId',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppDataIndividualsIdRoute = AppDataIndividualsIdRouteImport.update({
-  id: '/data/individuals_/$id',
-  path: '/data/individuals/$id',
+const AppSchemaTaxonomiesIdRoute = AppSchemaTaxonomiesIdRouteImport.update({
+  id: '/schema/taxonomies_/$id',
+  path: '/schema/taxonomies/$id',
   getParentRoute: () => AppRoute,
 } as any)
-const AppProposalsProposalIdCompareOtherIdRoute =
-  AppProposalsProposalIdCompareOtherIdRouteImport.update({
-    id: '/proposals_/$proposalId_/compare/$otherId',
-    path: '/proposals/$proposalId/compare/$otherId',
+const AppDataSourcesSourceIdExtractRoute =
+  AppDataSourcesSourceIdExtractRouteImport.update({
+    id: '/data/sources_/$sourceId/extract',
+    path: '/data/sources/$sourceId/extract',
     getParentRoute: () => AppRoute,
   } as any)
 const AppPipelinesTypesTypeRunRoute =
@@ -237,10 +237,10 @@ const AppPipelinesTypesTypeRunRoute =
     path: '/pipelines/types/$type/run',
     getParentRoute: () => AppRoute,
   } as any)
-const AppDataSourcesSourceIdExtractRoute =
-  AppDataSourcesSourceIdExtractRouteImport.update({
-    id: '/data/sources_/$sourceId/extract',
-    path: '/data/sources/$sourceId/extract',
+const AppProposalsProposalIdCompareOtherIdRoute =
+  AppProposalsProposalIdCompareOtherIdRouteImport.update({
+    id: '/proposals_/$proposalId_/compare/$otherId',
+    path: '/proposals/$proposalId/compare/$otherId',
     getParentRoute: () => AppRoute,
   } as any)
 
@@ -492,11 +492,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/welcome': {
-      id: '/welcome'
-      path: '/welcome'
-      fullPath: '/welcome'
-      preLoaderRoute: typeof WelcomeRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app': {
@@ -506,11 +506,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app/': {
@@ -520,32 +520,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/versioning': {
-      id: '/app/versioning'
-      path: '/versioning'
-      fullPath: '/app/versioning'
-      preLoaderRoute: typeof AppVersioningRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/settings': {
-      id: '/app/settings'
-      path: '/settings'
-      fullPath: '/app/settings'
-      preLoaderRoute: typeof AppSettingsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/proposals': {
-      id: '/app/proposals'
-      path: '/proposals'
-      fullPath: '/app/proposals'
-      preLoaderRoute: typeof AppProposalsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/contact-sheet': {
-      id: '/app/contact-sheet'
-      path: '/contact-sheet'
-      fullPath: '/app/contact-sheet'
-      preLoaderRoute: typeof AppContactSheetRouteImport
+    '/app/advocates': {
+      id: '/app/advocates'
+      path: '/advocates'
+      fullPath: '/app/advocates'
+      preLoaderRoute: typeof AppAdvocatesRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/claims': {
@@ -555,123 +534,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppClaimsRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/advocates': {
-      id: '/app/advocates'
-      path: '/advocates'
-      fullPath: '/app/advocates'
-      preLoaderRoute: typeof AppAdvocatesRouteImport
+    '/app/contact-sheet': {
+      id: '/app/contact-sheet'
+      path: '/contact-sheet'
+      fullPath: '/app/contact-sheet'
+      preLoaderRoute: typeof AppContactSheetRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/pipelines/': {
-      id: '/app/pipelines/'
-      path: '/pipelines'
-      fullPath: '/app/pipelines/'
-      preLoaderRoute: typeof AppPipelinesIndexRouteImport
+    '/app/proposals': {
+      id: '/app/proposals'
+      path: '/proposals'
+      fullPath: '/app/proposals'
+      preLoaderRoute: typeof AppProposalsRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/graph/': {
-      id: '/app/graph/'
-      path: '/graph'
-      fullPath: '/app/graph/'
-      preLoaderRoute: typeof AppGraphIndexRouteImport
+    '/app/settings': {
+      id: '/app/settings'
+      path: '/settings'
+      fullPath: '/app/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/schema/taxonomies': {
-      id: '/app/schema/taxonomies'
-      path: '/schema/taxonomies'
-      fullPath: '/app/schema/taxonomies'
-      preLoaderRoute: typeof AppSchemaTaxonomiesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/schema/schemes': {
-      id: '/app/schema/schemes'
-      path: '/schema/schemes'
-      fullPath: '/app/schema/schemes'
-      preLoaderRoute: typeof AppSchemaSchemesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/schema/relationships': {
-      id: '/app/schema/relationships'
-      path: '/schema/relationships'
-      fullPath: '/app/schema/relationships'
-      preLoaderRoute: typeof AppSchemaRelationshipsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/schema/properties': {
-      id: '/app/schema/properties'
-      path: '/schema/properties'
-      fullPath: '/app/schema/properties'
-      preLoaderRoute: typeof AppSchemaPropertiesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/schema/classes': {
-      id: '/app/schema/classes'
-      path: '/schema/classes'
-      fullPath: '/app/schema/classes'
-      preLoaderRoute: typeof AppSchemaClassesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/reference/workflows': {
-      id: '/app/reference/workflows'
-      path: '/reference/workflows'
-      fullPath: '/app/reference/workflows'
-      preLoaderRoute: typeof AppReferenceWorkflowsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/reference/sources': {
-      id: '/app/reference/sources'
-      path: '/reference/sources'
-      fullPath: '/app/reference/sources'
-      preLoaderRoute: typeof AppReferenceSourcesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/proposals_/$proposalId': {
-      id: '/app/proposals_/$proposalId'
-      path: '/proposals/$proposalId'
-      fullPath: '/app/proposals/$proposalId'
-      preLoaderRoute: typeof AppProposalsProposalIdRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/pipelines/runs': {
-      id: '/app/pipelines/runs'
-      path: '/pipelines/runs'
-      fullPath: '/app/pipelines/runs'
-      preLoaderRoute: typeof AppPipelinesRunsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/pipelines/review-value': {
-      id: '/app/pipelines/review-value'
-      path: '/pipelines/review-value'
-      fullPath: '/app/pipelines/review-value'
-      preLoaderRoute: typeof AppPipelinesReviewValueRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/pipelines/gold': {
-      id: '/app/pipelines/gold'
-      path: '/pipelines/gold'
-      fullPath: '/app/pipelines/gold'
-      preLoaderRoute: typeof AppPipelinesGoldRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/graph/schema': {
-      id: '/app/graph/schema'
-      path: '/graph/schema'
-      fullPath: '/app/graph/schema'
-      preLoaderRoute: typeof AppGraphSchemaRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/data/sources': {
-      id: '/app/data/sources'
-      path: '/data/sources'
-      fullPath: '/app/data/sources'
-      preLoaderRoute: typeof AppDataSourcesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/data/individuals': {
-      id: '/app/data/individuals'
-      path: '/data/individuals'
-      fullPath: '/app/data/individuals'
-      preLoaderRoute: typeof AppDataIndividualsRouteImport
+    '/app/versioning': {
+      id: '/app/versioning'
+      path: '/versioning'
+      fullPath: '/app/versioning'
+      preLoaderRoute: typeof AppVersioningRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/data/datasets': {
@@ -681,53 +569,116 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDataDatasetsRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/schema/schemes/': {
-      id: '/app/schema/schemes/'
-      path: '/'
-      fullPath: '/app/schema/schemes/'
-      preLoaderRoute: typeof AppSchemaSchemesIndexRouteImport
-      parentRoute: typeof AppSchemaSchemesRoute
-    }
-    '/app/schema/taxonomies_/$id': {
-      id: '/app/schema/taxonomies_/$id'
-      path: '/schema/taxonomies/$id'
-      fullPath: '/app/schema/taxonomies/$id'
-      preLoaderRoute: typeof AppSchemaTaxonomiesIdRouteImport
+    '/app/data/individuals': {
+      id: '/app/data/individuals'
+      path: '/data/individuals'
+      fullPath: '/app/data/individuals'
+      preLoaderRoute: typeof AppDataIndividualsRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/schema/schemes_/$id': {
-      id: '/app/schema/schemes_/$id'
-      path: '/schema/schemes/$id'
-      fullPath: '/app/schema/schemes/$id'
-      preLoaderRoute: typeof AppSchemaSchemesIdRouteImport
+    '/app/data/sources': {
+      id: '/app/data/sources'
+      path: '/data/sources'
+      fullPath: '/app/data/sources'
+      preLoaderRoute: typeof AppDataSourcesRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/schema/mappings_/$id': {
-      id: '/app/schema/mappings_/$id'
-      path: '/schema/mappings/$id'
-      fullPath: '/app/schema/mappings/$id'
-      preLoaderRoute: typeof AppSchemaMappingsIdRouteImport
+    '/app/graph/': {
+      id: '/app/graph/'
+      path: '/graph'
+      fullPath: '/app/graph/'
+      preLoaderRoute: typeof AppGraphIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/schema/classes_/$id': {
-      id: '/app/schema/classes_/$id'
-      path: '/schema/classes/$id'
-      fullPath: '/app/schema/classes/$id'
-      preLoaderRoute: typeof AppSchemaClassesIdRouteImport
+    '/app/graph/schema': {
+      id: '/app/graph/schema'
+      path: '/graph/schema'
+      fullPath: '/app/graph/schema'
+      preLoaderRoute: typeof AppGraphSchemaRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/proposals_/$proposalId_/review': {
-      id: '/app/proposals_/$proposalId_/review'
-      path: '/proposals/$proposalId/review'
-      fullPath: '/app/proposals/$proposalId/review'
-      preLoaderRoute: typeof AppProposalsProposalIdReviewRouteImport
+    '/app/pipelines/': {
+      id: '/app/pipelines/'
+      path: '/pipelines'
+      fullPath: '/app/pipelines/'
+      preLoaderRoute: typeof AppPipelinesIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/pipelines/batches/$batchId': {
-      id: '/app/pipelines/batches/$batchId'
-      path: '/pipelines/batches/$batchId'
-      fullPath: '/app/pipelines/batches/$batchId'
-      preLoaderRoute: typeof AppPipelinesBatchesBatchIdRouteImport
+    '/app/pipelines/gold': {
+      id: '/app/pipelines/gold'
+      path: '/pipelines/gold'
+      fullPath: '/app/pipelines/gold'
+      preLoaderRoute: typeof AppPipelinesGoldRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/pipelines/review-value': {
+      id: '/app/pipelines/review-value'
+      path: '/pipelines/review-value'
+      fullPath: '/app/pipelines/review-value'
+      preLoaderRoute: typeof AppPipelinesReviewValueRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/pipelines/runs': {
+      id: '/app/pipelines/runs'
+      path: '/pipelines/runs'
+      fullPath: '/app/pipelines/runs'
+      preLoaderRoute: typeof AppPipelinesRunsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/proposals_/$proposalId': {
+      id: '/app/proposals_/$proposalId'
+      path: '/proposals/$proposalId'
+      fullPath: '/app/proposals/$proposalId'
+      preLoaderRoute: typeof AppProposalsProposalIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/reference/sources': {
+      id: '/app/reference/sources'
+      path: '/reference/sources'
+      fullPath: '/app/reference/sources'
+      preLoaderRoute: typeof AppReferenceSourcesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/reference/workflows': {
+      id: '/app/reference/workflows'
+      path: '/reference/workflows'
+      fullPath: '/app/reference/workflows'
+      preLoaderRoute: typeof AppReferenceWorkflowsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/schema/classes': {
+      id: '/app/schema/classes'
+      path: '/schema/classes'
+      fullPath: '/app/schema/classes'
+      preLoaderRoute: typeof AppSchemaClassesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/schema/properties': {
+      id: '/app/schema/properties'
+      path: '/schema/properties'
+      fullPath: '/app/schema/properties'
+      preLoaderRoute: typeof AppSchemaPropertiesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/schema/relationships': {
+      id: '/app/schema/relationships'
+      path: '/schema/relationships'
+      fullPath: '/app/schema/relationships'
+      preLoaderRoute: typeof AppSchemaRelationshipsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/schema/schemes': {
+      id: '/app/schema/schemes'
+      path: '/schema/schemes'
+      fullPath: '/app/schema/schemes'
+      preLoaderRoute: typeof AppSchemaSchemesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/schema/taxonomies': {
+      id: '/app/schema/taxonomies'
+      path: '/schema/taxonomies'
+      fullPath: '/app/schema/taxonomies'
+      preLoaderRoute: typeof AppSchemaTaxonomiesRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/data/individuals_/$id': {
@@ -737,11 +688,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDataIndividualsIdRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/proposals_/$proposalId_/compare/$otherId': {
-      id: '/app/proposals_/$proposalId_/compare/$otherId'
-      path: '/proposals/$proposalId/compare/$otherId'
-      fullPath: '/app/proposals/$proposalId/compare/$otherId'
-      preLoaderRoute: typeof AppProposalsProposalIdCompareOtherIdRouteImport
+    '/app/pipelines/batches/$batchId': {
+      id: '/app/pipelines/batches/$batchId'
+      path: '/pipelines/batches/$batchId'
+      fullPath: '/app/pipelines/batches/$batchId'
+      preLoaderRoute: typeof AppPipelinesBatchesBatchIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/proposals_/$proposalId_/review': {
+      id: '/app/proposals_/$proposalId_/review'
+      path: '/proposals/$proposalId/review'
+      fullPath: '/app/proposals/$proposalId/review'
+      preLoaderRoute: typeof AppProposalsProposalIdReviewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/schema/classes_/$id': {
+      id: '/app/schema/classes_/$id'
+      path: '/schema/classes/$id'
+      fullPath: '/app/schema/classes/$id'
+      preLoaderRoute: typeof AppSchemaClassesIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/schema/mappings_/$id': {
+      id: '/app/schema/mappings_/$id'
+      path: '/schema/mappings/$id'
+      fullPath: '/app/schema/mappings/$id'
+      preLoaderRoute: typeof AppSchemaMappingsIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/schema/schemes/': {
+      id: '/app/schema/schemes/'
+      path: '/'
+      fullPath: '/app/schema/schemes/'
+      preLoaderRoute: typeof AppSchemaSchemesIndexRouteImport
+      parentRoute: typeof AppSchemaSchemesRoute
+    }
+    '/app/schema/schemes_/$id': {
+      id: '/app/schema/schemes_/$id'
+      path: '/schema/schemes/$id'
+      fullPath: '/app/schema/schemes/$id'
+      preLoaderRoute: typeof AppSchemaSchemesIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/schema/taxonomies_/$id': {
+      id: '/app/schema/taxonomies_/$id'
+      path: '/schema/taxonomies/$id'
+      fullPath: '/app/schema/taxonomies/$id'
+      preLoaderRoute: typeof AppSchemaTaxonomiesIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/data/sources_/$sourceId/extract': {
+      id: '/app/data/sources_/$sourceId/extract'
+      path: '/data/sources/$sourceId/extract'
+      fullPath: '/app/data/sources/$sourceId/extract'
+      preLoaderRoute: typeof AppDataSourcesSourceIdExtractRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/pipelines/types/$type/run': {
@@ -751,11 +751,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPipelinesTypesTypeRunRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/data/sources_/$sourceId/extract': {
-      id: '/app/data/sources_/$sourceId/extract'
-      path: '/data/sources/$sourceId/extract'
-      fullPath: '/app/data/sources/$sourceId/extract'
-      preLoaderRoute: typeof AppDataSourcesSourceIdExtractRouteImport
+    '/app/proposals_/$proposalId_/compare/$otherId': {
+      id: '/app/proposals_/$proposalId_/compare/$otherId'
+      path: '/proposals/$proposalId/compare/$otherId'
+      fullPath: '/app/proposals/$proposalId/compare/$otherId'
+      preLoaderRoute: typeof AppProposalsProposalIdCompareOtherIdRouteImport
       parentRoute: typeof AppRoute
     }
   }

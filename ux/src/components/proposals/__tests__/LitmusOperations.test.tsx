@@ -256,6 +256,7 @@ describe("litmus model", () => {
     nameOf: () => undefined,
     predicateOf: () => undefined,
     classDefinition: () => undefined,
+    classIdsOf: () => undefined,
   };
 
   it("a $ref test reads by its question; existing tests and attached entities are looked up", () => {
