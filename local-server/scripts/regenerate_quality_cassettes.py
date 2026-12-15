@@ -23,9 +23,6 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
-from adapters.persistence.sqlite.extraction_run_repo import (
-    SQLiteExtractionRunRepository,
-)
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from domain.ontology.entities import ConceptScheme, Taxonomy
@@ -102,7 +99,6 @@ async def regenerate_schema_extraction_cassettes():
             session_factory, db_url = create_test_database()
             ontology_repo = SQLiteOntologyRepository(session_factory)
             SQLiteExtractionRepository(session_factory)
-            SQLiteExtractionRunRepository(session_factory)
 
             # Create ontology with test data
             tax = Taxonomy(

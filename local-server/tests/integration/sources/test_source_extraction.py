@@ -954,7 +954,6 @@ def _extraction_service(parts, llm):
         reference_sources=[],
         event_publisher=InProcessEventPublisher(),
         extraction_repo=Mock(),
-        extraction_run_repo=Mock(),
         sleep=lambda seconds: None,
     )
 

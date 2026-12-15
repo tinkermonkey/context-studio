@@ -56,7 +56,6 @@ from .llm_calls import TokenTally as _TokenTally
 from .llm_calls import complete_parsed, failure_fields
 from .ports import (
     ExtractionRepository,
-    ExtractionRunRepository,
     NLPProcessor,
     ReferenceSource,
 )
@@ -172,7 +171,6 @@ class ExtractionService:
         reference_sources: list[ReferenceSource],
         event_publisher: EventPublisher,
         extraction_repo: ExtractionRepository,
-        extraction_run_repo: ExtractionRunRepository,
         similarity_threshold: float = 0.85,
         individual_index: IndividualVectorIndex | None = None,
         individual_recognizer: "IndividualRecognizer | None" = None,
@@ -193,7 +191,6 @@ class ExtractionService:
             reference_sources: List of reference source ports
             event_publisher: Port for publishing domain events
             extraction_repo: Port for persisting extraction results
-            extraction_run_repo: Port for persisting extraction runs
             similarity_threshold: Threshold for entity label similarity matching (0.0–1.0).
                 Defaults to 0.85. Entities with normalized label similarity >= this value
                 are considered duplicates.
@@ -214,7 +211,6 @@ class ExtractionService:
         self._reference_sources = reference_sources
         self._event_publisher = event_publisher
         self._extraction_repo = extraction_repo
-        self._extraction_run_repo = extraction_run_repo
         self._similarity_threshold = similarity_threshold
         # Recognition (issue #1142). When individual_index is None, recognition is
         # a no-op and behavior is unchanged. The thresholds are precision-first —
@@ -459,8 +455,8 @@ class ExtractionService:
         )
 
     # Individual extraction (domain/extraction/find_then_type.py and
-    # single_call.py): the calls the orchestrators make. None of them keeps an
-    # ExtractionRun: the pipeline run carries what the calls cost.
+    # single_call.py): the calls the orchestrators make. The pipeline run
+    # carries what the calls cost.
 
     def find_mentions(
         self,
@@ -754,10 +750,9 @@ class ExtractionService:
         State the relationships a text asserts between typed individuals (the
         relate stage): one LLM call, none with fewer than two individuals.
 
-        Only relationships between two of the given individuals are kept. The
-        relate stage may name a new concept as a relationship's object and type it by the
-        relationship's range; here the type stage is the one way an individual
-        gets its class, so such a relationship is left out.
+        Only relationships between two of the given individuals are kept: the
+        type stage is the one way an individual gets its class, so a relationship
+        whose ends are not both typed individuals is left out.
 
         Args:
             text: The text the individuals were found in
@@ -790,7 +785,7 @@ class ExtractionService:
                 prompts,
                 max_tokens or _MAX_OUTPUT_TOKENS,
             )
-            stamped, stamp_warnings = self._type_concept_objects(
+            stamped, stamp_warnings = self._stamp_property_definitions(
                 relationships, typing_triples, ontology
             )
             known = {label.lower() for label, _ in individuals}
@@ -947,38 +942,32 @@ class ExtractionService:
             spent,
         )
 
-    def _type_concept_objects(
+    def _stamp_property_definitions(
         self,
         relationship_triples: list[dict],
-        individual_triples: list[dict],
+        typing_triples: list[dict],
         ontology,
     ) -> tuple[list[dict], list[str]]:
         """
-        Type the relate stage's concept-objects via PropertyDefinition range inference.
+        Stamp property_definition_id on the relate stage's relationship triples.
 
-        The relate stage may emit concept-objects: relationship triple objects
-        with kind=="individual", no id, and labels not seen among the typed
-        individuals (e.g., "readability", "loose coupling"). These are
-        untyped and invisible to recognition.
-
-        This step emits synthetic is_a triples that ground each concept-object
-        in the ontology via the relationship's PropertyDefinition.range_class_id,
-        making them visible to downstream recognition and materialization.
-
-        Additionally, this step stamps property_definition_id on all relationship
-        triples (not just those introducing concept-objects) by resolving their
-        predicates to PropertyDefinition entities. This is a prerequisite for
-        the apply service guard in IndividualExtractionApplyService.apply()
-        (which requires property_definition_id to be truthy for relationship creation).
+        Each triple's predicate is resolved to one of the taxonomy's relationship
+        types (PropertyDefinition), chosen among those sharing the predicate by
+        the classes the typing triples gave its subject and object. The apply
+        service requires property_definition_id to be truthy to create a
+        relationship (IndividualExtractionApplyService.apply()); a predicate
+        that resolves to no type is logged and left unstamped.
 
         Args:
-            relationship_triples: Pass-2 output (relationship triples only)
-            individual_triples: Pass-1 output (typing triples)
+            relationship_triples: The relate stage's output (relationship triples only)
+            typing_triples: The individuals' typing triples
             ontology: Target ontology
 
         Returns:
-            Tuple of (synthetic is_a triples for concept-objects +
-            relationship_triples with property_definition_id stamped, warnings list)
+            Tuple of (the relationship triples, stamped, warnings list)
+
+        Raises:
+            ExtractionError: If the taxonomy's relationship types could not be read
         """
         warnings: list[str] = []
 
@@ -988,7 +977,7 @@ class ExtractionService:
         taxonomy_id = getattr(ontology, "id", None)
         if not taxonomy_id:
             warning_msg = (
-                "Cannot type concept-objects or stamp property_definition_id: "
+                "Cannot stamp property_definition_id: "
                 "ontology.id is falsy (None or empty). "
                 "Relationship triples will be returned without property_definition_id "
                 "and will be silently dropped during apply (apply service requires "
@@ -998,16 +987,14 @@ class ExtractionService:
             warnings.append(warning_msg)
             return relationship_triples, warnings
 
-        pass_1_individual_labels = self._pass_1_individual_labels(individual_triples)
-
         try:
             by_alias, by_id = self._class_index(ontology)
             prop_index = self._property_definition_index(str(taxonomy_id), by_id)
         except Exception as exc:
             error_type = type(exc).__name__
             error_msg = (
-                f"Concept-object typing step failed ({error_type}): {exc}. "
-                f"Cannot type concept-objects or stamp property_definition_id. "
+                f"Property-definition stamping failed ({error_type}): {exc}. "
+                f"Cannot stamp property_definition_id. "
                 f"This is a critical error — relationship triples require property_definition_id "
                 f"to be applied. Data will be lost if extraction continues. "
                 f"Verify database connectivity, schema integrity, and repository state."
@@ -1015,9 +1002,7 @@ class ExtractionService:
             _logger.error(error_msg, exc_info=True)
             raise ExtractionError(error_msg) from exc
 
-        synthetic_triples: list[dict] = []
-        concept_object_labels_typed: set[str] = set()
-        classes_of = self._typed_class_ids(individual_triples, by_alias)
+        classes_of = self._typed_class_ids(typing_triples, by_alias)
 
         for triple in relationship_triples:
             predicate_label = str(triple.get("predicate", {}).get("label", "")).strip()
@@ -1040,56 +1025,7 @@ class ExtractionService:
                     f"relationship will be dropped during apply"
                 )
 
-            obj = triple.get("object", {})
-            obj_kind = obj.get("kind", "")
-            obj_label = str(obj.get("label", "")).strip()
-            obj_id = obj.get("id")
-
-            if self._is_concept_object(obj_kind, obj_id, obj_label, pass_1_individual_labels):
-                if prop_def and prop_def.range_class_id:
-                    range_class = by_id.get(str(prop_def.range_class_id))
-                    # A derived range class is computed by its client: never type to it.
-                    if range_class and not range_class.derived:
-                        obj_label_lower = obj_label.lower()
-                        if obj_label_lower not in concept_object_labels_typed:
-                            concept_object_labels_typed.add(obj_label_lower)
-                            synthetic_triple = self._make_concept_object_typing_triple(
-                                obj_label, range_class, triple
-                            )
-                            synthetic_triples.append(synthetic_triple)
-                        obj["class_ids"] = [str(prop_def.range_class_id)]
-                    else:
-                        _logger.info(
-                            f"Concept-object '{obj_label}': PropertyDefinition "
-                            f"'{predicate_label}' has range_class_id="
-                            f"{prop_def.range_class_id}, but class not found in ontology"
-                        )
-                elif prop_def:
-                    _logger.info(
-                        f"Concept-object '{obj_label}': PropertyDefinition "
-                        f"'{predicate_label}' declares no range_class_id"
-                    )
-                else:
-                    _logger.info(
-                        f"Concept-object '{obj_label}': PropertyDefinition not found "
-                        f"for predicate '{predicate_label}'"
-                    )
-
-        return synthetic_triples + relationship_triples, warnings
-
-    def _pass_1_individual_labels(self, individual_triples: list[dict]) -> set[str]:
-        """
-        Extract the typed individuals' labels (lowercased) from typing triples.
-
-        Reads individual labels from the subjects of is_a typing triples.
-        """
-        labels: set[str] = set()
-        for triple in individual_triples:
-            if self._is_typing_triple(triple):
-                label = str(triple.get("subject", {}).get("label", "")).strip()
-                if label:
-                    labels.add(label.lower())
-        return labels
+        return relationship_triples, warnings
 
     def _typed_class_ids(
         self, individual_triples: list[dict], by_alias: dict
@@ -1210,61 +1146,6 @@ class ExtractionService:
             parent = getattr(by_id.get(current), "parent_class_id", None)
             current, distance = (str(parent) if parent else ""), distance + 1
         return None
-
-    def _is_concept_object(
-        self,
-        obj_kind: str,
-        obj_id: Any,
-        obj_label: str,
-        pass_1_individual_labels: set[str],
-    ) -> bool:
-        """
-        Check if an object is a concept-object the relate stage named.
-
-        A concept-object has:
-        - kind == "individual"
-        - no id
-        - non-empty label (lowercased) not among the typed individuals' labels
-        """
-        obj_label_stripped = str(obj_label).strip()
-        return (
-            obj_kind == "individual"
-            and not obj_id
-            and bool(obj_label_stripped)
-            and obj_label_stripped.lower() not in pass_1_individual_labels
-        )
-
-    def _make_concept_object_typing_triple(
-        self, obj_label: str, range_class, originating_triple: dict
-    ) -> dict:
-        """
-        Create a synthetic is_a triple for a concept-object.
-
-        The subject is the concept-object itself, the object is the range class,
-        and the confidence/provenance are inherited from the originating
-        relationship triple.
-        """
-        range_class_id = str(range_class.id)
-        range_class_ref = _canonical_class_ref(range_class)
-        if not range_class_ref:
-            fallback_title = getattr(range_class, "title", None)
-            range_class_ref = fallback_title or range_class_id
-        return {
-            "subject": {
-                "kind": "individual",
-                "id": None,
-                "label": obj_label,
-                "class_ids": [range_class_id],
-            },
-            "predicate": {"property_definition_id": None, "label": "is_a"},
-            "object": {
-                "kind": "class",
-                "id": range_class_id,
-                "label": range_class_ref,
-            },
-            "confidence": originating_triple.get("confidence"),
-            "provenance": originating_triple.get("provenance"),
-        }
 
     def _recognize_individuals(
         self, triples: list[dict], ontology, dataset_id: str | None = None

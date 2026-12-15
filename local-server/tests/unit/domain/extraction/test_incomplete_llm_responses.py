@@ -122,7 +122,6 @@ def _relate(llm, ontology_id="tax-1", **parameters):
         reference_sources=[],
         event_publisher=None,
         extraction_repo=None,
-        extraction_run_repo=None,
     )
     return service.relate(TEXT, TYPED, ontology_id, "model-1", 0.0, **parameters)
 

@@ -25,9 +25,6 @@ from sqlalchemy.orm import sessionmaker
 
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
-from adapters.persistence.sqlite.extraction_run_repo import (
-    SQLiteExtractionRunRepository,
-)
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.pipeline_run_repo import PipelineRepository
@@ -146,7 +143,6 @@ def extraction_service(ontology_repo, session_factory):
     embedding_service = FakeEmbeddingService()
     event_publisher = InProcessEventPublisher()
     extraction_repo = SQLiteExtractionRepository(session_factory)
-    extraction_run_repo = SQLiteExtractionRunRepository(session_factory)
 
     # Use a fake LLM provider with structured response
     llm_response = """{
@@ -169,7 +165,6 @@ def extraction_service(ontology_repo, session_factory):
         reference_sources=[FakeReferenceSource()],
         event_publisher=event_publisher,
         extraction_repo=extraction_repo,
-        extraction_run_repo=extraction_run_repo,
     )
     return service
 
@@ -304,9 +299,9 @@ class TestIndividualExtractionRunPersistence:
         run = pipeline_run_repo.create(
             batch_run_id=create_batch_row(pipeline_run_repo._session_factory, batch_run_id),
             pipeline_type=PipelineType.INDIVIDUAL_EXTRACTION,
-            implementation_id="default",
-            configuration_ref="extraction-default:1",
-            configuration_slug="extraction-default",
+            implementation_id="single_call",
+            configuration_ref="extraction-single-call:1",
+            configuration_slug="extraction-single-call",
             configuration_version=1,
             specific_data={
                 "source_text_hash": source_text_hash,
@@ -333,9 +328,9 @@ class TestIndividualExtractionRunPersistence:
         run = pipeline_run_repo.create(
             batch_run_id=create_batch_row(pipeline_run_repo._session_factory, batch_run_id),
             pipeline_type=PipelineType.INDIVIDUAL_EXTRACTION,
-            implementation_id="default",
-            configuration_ref="extraction-default:1",
-            configuration_slug="extraction-default",
+            implementation_id="single_call",
+            configuration_ref="extraction-single-call:1",
+            configuration_slug="extraction-single-call",
             configuration_version=1,
             specific_data={
                 "source_text_hash": source_text_hash,
@@ -371,9 +366,9 @@ class TestIndividualExtractionRunPersistence:
             run = pipeline_run_repo.create(
                 batch_run_id=create_batch_row(pipeline_run_repo._session_factory, batch_run_id),
                 pipeline_type=PipelineType.INDIVIDUAL_EXTRACTION,
-                implementation_id="default",
-                configuration_ref="extraction-default:1",
-                configuration_slug="extraction-default",
+                implementation_id="single_call",
+                configuration_ref="extraction-single-call:1",
+                configuration_slug="extraction-single-call",
                 configuration_version=1,
                 specific_data={
                     "source_text_hash": text_hash,

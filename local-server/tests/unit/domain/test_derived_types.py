@@ -102,7 +102,6 @@ def test_extraction_never_offers_derived_types(service, house):
         reference_sources=[],
         event_publisher=FakeEventPublisher(),
         extraction_repo=Mock(),
-        extraction_run_repo=Mock(),
     )
     taxonomy = house["taxonomy"]
 

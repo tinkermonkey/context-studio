@@ -497,7 +497,6 @@ class TestForget:
             reference_sources=[],
             event_publisher=Mock(),
             extraction_repo=None,
-            extraction_run_repo=Mock(),
         )
 
         typed = [

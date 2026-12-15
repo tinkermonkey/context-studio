@@ -59,7 +59,6 @@ from adapters.embedding.onnx_embedding import OnnxEmbedding
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.connection import create_local_db_engine, create_session_factory
 from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
-from adapters.persistence.sqlite.extraction_run_repo import SQLiteExtractionRunRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.sources.readers import MarkdownReader
@@ -392,7 +391,6 @@ async def plan_document(
         reference_sources=[FakeReferenceSource()],
         event_publisher=InProcessEventPublisher(),
         extraction_repo=SQLiteExtractionRepository(ontology.session_factory),
-        extraction_run_repo=SQLiteExtractionRunRepository(ontology.session_factory),
     )
     orchestrator = target.orchestrator(
         llm_provider=provider,

@@ -128,34 +128,6 @@ class FakeExtractionRepository:
         return self.saved_results[offset : offset + limit]
 
 
-class FakeExtractionRunRepository:
-    """Fake extraction run repository for testing."""
-
-    def __init__(self):
-        self.saved_runs = []
-
-    def save_extraction_run(self, run):
-        self.saved_runs.append(run)
-        return run
-
-    def get_extraction_run(self, run_id):
-        for run in self.saved_runs:
-            if run.id == run_id:
-                return run
-        return None
-
-    def list_extraction_runs(self, limit=100, offset=0):
-        return self.saved_runs[offset : offset + limit]
-
-    def update_extraction_run(self, run):
-        # Find and update the run
-        for i, existing_run in enumerate(self.saved_runs):
-            if existing_run.id == run.id:
-                self.saved_runs[i] = run
-                return run
-        raise ValueError(f"ExtractionRun with id {run.id} not found")
-
-
 class FakeEventPublisher:
     """Fake event publisher for testing."""
 
@@ -177,7 +149,6 @@ def service_with_fakes():
     reference_sources = [FakeReferenceSource()]
     event_publisher = FakeEventPublisher()
     extraction_repo = FakeExtractionRepository()
-    extraction_run_repo = FakeExtractionRunRepository()
 
     service = ExtractionService(
         ontology_repo=ontology_repo,
@@ -187,7 +158,6 @@ def service_with_fakes():
         reference_sources=reference_sources,
         event_publisher=event_publisher,
         extraction_repo=extraction_repo,
-        extraction_run_repo=extraction_run_repo,
         similarity_threshold=0.85,
     )
 
@@ -200,7 +170,6 @@ def service_with_fakes():
         "reference_sources": reference_sources,
         "event_publisher": event_publisher,
         "extraction_repo": extraction_repo,
-        "extraction_run_repo": extraction_run_repo,
     }
 
 
@@ -221,7 +190,6 @@ class TestExtractionServiceConfiguration:
         reference_sources = []
         event_publisher = FakeEventPublisher()
         extraction_repo = FakeExtractionRepository()
-        extraction_run_repo = FakeExtractionRunRepository()
 
         with pytest.raises(ValueError):
             ExtractionService(
@@ -232,7 +200,6 @@ class TestExtractionServiceConfiguration:
                 reference_sources=reference_sources,
                 event_publisher=event_publisher,
                 extraction_repo=extraction_repo,
-                extraction_run_repo=extraction_run_repo,
                 similarity_threshold=1.5,  # Invalid: > 1.0
             )
 
@@ -525,7 +492,6 @@ class TestExtractionServicePersistence:
         nlp = fakes["nlp"]
         reference_sources = fakes["reference_sources"]
         extraction_repo = fakes["extraction_repo"]
-        extraction_run_repo = fakes["extraction_run_repo"]
 
         class FailingEventPublisher:
             """Event publisher that simulates a handler failure."""
@@ -541,7 +507,6 @@ class TestExtractionServicePersistence:
             reference_sources=reference_sources,
             event_publisher=FailingEventPublisher(),
             extraction_repo=extraction_repo,
-            extraction_run_repo=extraction_run_repo,
             similarity_threshold=0.85,
         )
 
@@ -629,7 +594,6 @@ class TestRecognition:
             reference_sources=[],
             event_publisher=Mock(),
             extraction_repo=Mock(),
-            extraction_run_repo=Mock(),
             individual_index=index,
         )
 
@@ -854,8 +818,8 @@ class _RecogRepo:
         ]
 
 
-class TestTypeConceptObjects:
-    """Test the _type_concept_objects method for pass-2 concept-object typing."""
+class TestStampPropertyDefinitions:
+    """Test the _stamp_property_definitions method of the relate stage."""
 
     QUALITY_CLASS_ID = "quality-class-id"
     PROPERTY_DEF_ID = "prop-def-id"
@@ -938,14 +902,13 @@ class TestTypeConceptObjects:
 
     @pytest.fixture
     def extraction_service_for_typing(self, ontology_with_classes_and_properties):
-        """Create an ExtractionService configured for concept-object typing tests."""
+        """Create an ExtractionService configured for property-definition stamping tests."""
         ontology_repo = Mock()
         embedding_service = Mock()
         llm = Mock()
         nlp = Mock()
         event_publisher = Mock()
         extraction_repo = Mock()
-        extraction_run_repo = Mock()
 
         ontology_data = ontology_with_classes_and_properties
 
@@ -982,7 +945,6 @@ class TestTypeConceptObjects:
             reference_sources=[],
             event_publisher=event_publisher,
             extraction_repo=extraction_repo,
-            extraction_run_repo=extraction_run_repo,
             similarity_threshold=0.85,
         )
 
@@ -994,58 +956,12 @@ class TestTypeConceptObjects:
             "outcome_class": ontology_data["outcome_class"],
         }
 
-    def test_concept_object_with_resolvable_range(self, extraction_service_for_typing):
-        """Test that a concept-object with a resolvable range emits a synthetic is_a triple."""
-        service = extraction_service_for_typing["service"]
-        ontology = extraction_service_for_typing["ontology"]
-        extraction_service_for_typing["quality_class"]
-
-        individual_triples = [
-            {
-                "subject": {"kind": "individual", "label": "Caching"},
-                "predicate": {"property_definition_id": None, "label": "is_a"},
-                "object": {"kind": "class", "id": "cache-class-id", "label": "Pattern"},
-                "confidence": 0.9,
-                "provenance": "test",
-            }
-        ]
-
-        relationship_triples = [
-            {
-                "subject": {"kind": "individual", "label": "Caching"},
-                "predicate": {"property_definition_id": None, "label": "improves"},
-                "object": {"kind": "individual", "label": "readability"},
-                "confidence": 0.85,
-                "provenance": "test",
-            }
-        ]
-
-        result_triples, warnings = service._type_concept_objects(
-            relationship_triples, individual_triples, ontology
-        )
-
-        assert len(result_triples) == 2
-        assert warnings == []
-        typing_triple = result_triples[0]
-
-        assert typing_triple["subject"]["kind"] == "individual"
-        assert typing_triple["subject"]["label"] == "readability"
-        assert typing_triple["subject"]["class_ids"] == [self.QUALITY_CLASS_ID]
-        assert typing_triple["predicate"]["label"] == "is_a"
-        assert typing_triple["object"]["kind"] == "class"
-        assert typing_triple["object"]["id"] == self.QUALITY_CLASS_ID
-        assert typing_triple["confidence"] == 0.85
-        assert typing_triple["provenance"] == "test"
-
-        prop_def_id = relationship_triples[0]["predicate"]["property_definition_id"]
-        assert prop_def_id == self.PROPERTY_DEF_ID
-
-    def test_concept_object_property_definition_id_stamped(self, extraction_service_for_typing):
+    def test_property_definition_id_stamped(self, extraction_service_for_typing):
         """Test that property_definition_id is stamped on all relationship triples."""
         service = extraction_service_for_typing["service"]
         ontology = extraction_service_for_typing["ontology"]
 
-        individual_triples = []
+        typing_triples = []
         relationship_triples = [
             {
                 "subject": {"kind": "individual", "label": "System"},
@@ -1063,50 +979,24 @@ class TestTypeConceptObjects:
             },
         ]
 
-        result_triples, warnings = service._type_concept_objects(
-            relationship_triples, individual_triples, ontology
+        result_triples, warnings = service._stamp_property_definitions(
+            relationship_triples, typing_triples, ontology
         )
 
-        # With new triple ordering: synthetic is_a triples come first (2),
-        # then relationship triples (2). Find the relationship triples with
-        # property_definition_id stamped
+        assert warnings == []
+        assert len(result_triples) == 2
         improves_triple = next(t for t in result_triples if t["predicate"]["label"] == "improves")
         produces_triple = next(t for t in result_triples if t["predicate"]["label"] == "produces")
 
         assert improves_triple["predicate"]["property_definition_id"] == self.PROPERTY_DEF_ID
         assert produces_triple["predicate"]["property_definition_id"] == "prop-produces-id"
 
-    def test_concept_object_predicate_no_range(self, extraction_service_for_typing, caplog):
-        """Test that a concept-object with a predicate having no range logs INFO and skips."""
+    def test_predicate_not_found(self, extraction_service_for_typing, caplog):
+        """Test that a predicate that doesn't resolve is logged at INFO and left unstamped."""
         service = extraction_service_for_typing["service"]
         ontology = extraction_service_for_typing["ontology"]
 
-        individual_triples = []
-        relationship_triples = [
-            {
-                "subject": {"kind": "individual", "label": "Item"},
-                "predicate": {"property_definition_id": None, "label": "relates"},
-                "object": {"kind": "individual", "label": "something"},
-                "confidence": 0.9,
-                "provenance": "test",
-            }
-        ]
-
-        with caplog.at_level("INFO"):
-            result_triples, warnings = service._type_concept_objects(
-                relationship_triples, individual_triples, ontology
-            )
-
-        assert len(result_triples) == 1
-        assert not any(t.get("predicate", {}).get("label") == "is_a" for t in result_triples)
-        assert "no range_class_id" in caplog.text or "relates" in caplog.text
-
-    def test_concept_object_predicate_not_found(self, extraction_service_for_typing, caplog):
-        """Test that a concept-object whose predicate doesn't resolve logs INFO and skips."""
-        service = extraction_service_for_typing["service"]
-        ontology = extraction_service_for_typing["ontology"]
-
-        individual_triples = []
+        typing_triples = []
         relationship_triples = [
             {
                 "subject": {"kind": "individual", "label": "Item"},
@@ -1118,126 +1008,21 @@ class TestTypeConceptObjects:
         ]
 
         with caplog.at_level("INFO"):
-            result_triples, warnings = service._type_concept_objects(
-                relationship_triples, individual_triples, ontology
+            result_triples, warnings = service._stamp_property_definitions(
+                relationship_triples, typing_triples, ontology
             )
 
         assert len(result_triples) == 1
-        assert "PropertyDefinition not found" in caplog.text or "unknown_verb" in caplog.text
-
-    def test_pass_1_individual_not_treated_as_concept_object(self, extraction_service_for_typing):
-        """Test that pass-1 individuals are not treated as concept-objects."""
-        service = extraction_service_for_typing["service"]
-        ontology = extraction_service_for_typing["ontology"]
-
-        individual_triples = [
-            {
-                "subject": {"kind": "individual", "label": "Caching"},
-                "predicate": {"property_definition_id": None, "label": "is_a"},
-                "object": {"kind": "class", "id": "cache-class-id", "label": "Pattern"},
-                "confidence": 0.9,
-                "provenance": "test",
-            }
-        ]
-
-        relationship_triples = [
-            {
-                "subject": {"kind": "individual", "label": "Caching"},
-                "predicate": {"property_definition_id": None, "label": "improves"},
-                "object": {"kind": "individual", "label": "Caching"},
-                "confidence": 0.85,
-                "provenance": "test",
-            }
-        ]
-
-        result_triples, warnings = service._type_concept_objects(
-            relationship_triples, individual_triples, ontology
-        )
-
-        assert len(result_triples) == 1
-        assert result_triples[0]["predicate"]["label"] != "is_a"
-
-    def test_class_object_not_treated_as_concept_object(self, extraction_service_for_typing):
-        """Test that objects with kind='class' are not treated as concept-objects."""
-        service = extraction_service_for_typing["service"]
-        ontology = extraction_service_for_typing["ontology"]
-
-        individual_triples = []
-        relationship_triples = [
-            {
-                "subject": {"kind": "individual", "label": "Caching"},
-                "predicate": {"property_definition_id": None, "label": "improves"},
-                "object": {
-                    "kind": "class",
-                    "id": "quality-class-id",
-                    "label": "Quality Attribute",
-                },
-                "confidence": 0.85,
-                "provenance": "test",
-            }
-        ]
-
-        result_triples, warnings = service._type_concept_objects(
-            relationship_triples, individual_triples, ontology
-        )
-
-        assert len(result_triples) == 1
-        assert result_triples[0] == relationship_triples[0]
-
-    def test_multiple_concept_objects_same_label_deduplicated(self, extraction_service_for_typing):
-        """Test that multiple concept-object references produce only one is_a triple."""
-        service = extraction_service_for_typing["service"]
-        ontology = extraction_service_for_typing["ontology"]
-
-        individual_triples = [
-            {
-                "subject": {"kind": "individual", "label": "CacheLayer"},
-                "predicate": {"property_definition_id": None, "label": "is_a"},
-                "object": {
-                    "kind": "class",
-                    "id": "pattern-class-id",
-                    "label": "Pattern",
-                },
-                "confidence": 0.9,
-                "provenance": "test",
-            }
-        ]
-
-        relationship_triples = [
-            {
-                "subject": {"kind": "individual", "label": "CacheLayer"},
-                "predicate": {"property_definition_id": None, "label": "improves"},
-                "object": {"kind": "individual", "label": "readability"},
-                "confidence": 0.85,
-                "provenance": "test",
-            },
-            {
-                "subject": {"kind": "individual", "label": "OptimizedCode"},
-                "predicate": {"property_definition_id": None, "label": "improves"},
-                "object": {"kind": "individual", "label": "readability"},
-                "confidence": 0.9,
-                "provenance": "test",
-            },
-        ]
-
-        result_triples, warnings = service._type_concept_objects(
-            relationship_triples, individual_triples, ontology
-        )
-
-        typing_triples = [
-            t
-            for t in result_triples
-            if t.get("predicate", {}).get("label") == "is_a"
-            and t.get("subject", {}).get("label") == "readability"
-        ]
-        assert len(typing_triples) == 1
+        assert not result_triples[0]["predicate"].get("property_definition_id")
+        assert "PropertyDefinition not found" in caplog.text
+        assert "unknown_verb" in caplog.text
 
     def test_empty_relationship_triples_returns_empty(self, extraction_service_for_typing):
         """Test that empty relationship triples returns empty."""
         service = extraction_service_for_typing["service"]
         ontology = extraction_service_for_typing["ontology"]
 
-        result_triples, warnings = service._type_concept_objects([], [], ontology)
+        result_triples, warnings = service._stamp_property_definitions([], [], ontology)
         assert result_triples == []
         assert warnings == []
 
@@ -1257,77 +1042,12 @@ class TestTypeConceptObjects:
             }
         ]
 
-        result_triples, warnings = service._type_concept_objects(relationship_triples, [], ontology)
+        result_triples, warnings = service._stamp_property_definitions(
+            relationship_triples, [], ontology
+        )
         assert result_triples == relationship_triples
         assert len(warnings) == 1
         assert "ontology.id is falsy" in warnings[0]
-
-    def test_range_class_id_present_but_class_not_in_ontology(
-        self, extraction_service_for_typing, caplog
-    ):
-        """Test that a concept-object with non-existent range_class_id skips."""
-        from domain.ontology.entities import PropertyDefinition
-
-        service = extraction_service_for_typing["service"]
-        ontology = extraction_service_for_typing["ontology"]
-        ontology_repo = extraction_service_for_typing["ontology_repo"]
-
-        # Create a property with range_class_id pointing to non-existent class
-        bad_range_property = PropertyDefinition(
-            id="prop-bad-range-id",
-            identifier="references",
-            title="references",
-            canonical_predicate="references",
-            ontology_mapping=None,
-            domain_class_id=None,
-            range_class_id="non-existent-class-id",
-            external_references=[],
-        )
-
-        # Get the original properties
-        original_props = [
-            extraction_service_for_typing["ontology_repo"].list_property_definitions(limit=None)[0],
-            extraction_service_for_typing["ontology_repo"].list_property_definitions(limit=None)[1],
-            extraction_service_for_typing["ontology_repo"].list_property_definitions(limit=None)[2],
-        ]
-
-        # Modify the mock to include the bad range property, a type of the
-        # taxonomy by its predicate (its range class is in none)
-        def mock_list_property_definitions(limit=None, taxonomy_id=None):
-            if taxonomy_id is not None:
-                return [bad_range_property]
-            return original_props + [bad_range_property]
-
-        ontology_repo.list_property_definitions = mock_list_property_definitions
-
-        individual_triples = []
-        relationship_triples = [
-            {
-                "subject": {"kind": "individual", "label": "SomePattern"},
-                "predicate": {"property_definition_id": None, "label": "references"},
-                "object": {"kind": "individual", "label": "concept_object"},
-                "confidence": 0.9,
-                "provenance": "test",
-            }
-        ]
-
-        with caplog.at_level("INFO"):
-            result_triples, warnings = service._type_concept_objects(
-                relationship_triples, individual_triples, ontology
-            )
-
-        # Verify only original triple is returned (no synthetic triple)
-        assert len(result_triples) == 1
-        assert result_triples[0] == relationship_triples[0]
-        # Verify property_definition_id was stamped
-        assert result_triples[0]["predicate"]["property_definition_id"] == "prop-bad-range-id"
-        # Verify the specific log message appears
-        expected_msg = "has range_class_id=non-existent-class-id, but class not found in ontology"
-        assert expected_msg in caplog.text
-
-    def _is_typing_triple(self, triple):
-        """Helper to identify typing triples."""
-        return triple.get("object", {}).get("kind") == "class"
 
     def test_database_access_failure_raises_extraction_error(
         self, extraction_service_for_typing, caplog
@@ -1348,7 +1068,7 @@ class TestTypeConceptObjects:
             side_effect=RuntimeError("transient SQLite error")
         )
 
-        individual_triples = []
+        typing_triples = []
         relationship_triples = [
             {
                 "subject": {"kind": "individual", "label": "System"},
@@ -1367,17 +1087,17 @@ class TestTypeConceptObjects:
         ]
 
         # Expect ExtractionError to be raised with underlying RuntimeError chained
-        with pytest.raises(ExtractionError, match="Concept-object typing step failed"):
+        with pytest.raises(ExtractionError, match="Property-definition stamping failed"):
             with caplog.at_level(logging.ERROR):
-                service._type_concept_objects(relationship_triples, individual_triples, ontology)
+                service._stamp_property_definitions(relationship_triples, typing_triples, ontology)
 
         # Assert error is logged with context
         assert any(
-            "Concept-object typing step failed" in record.message
+            "Property-definition stamping failed" in record.message
             for record in caplog.records
             if record.levelname == "ERROR"
         )
-        assert "Concept-object typing step failed" in caplog.text
+        assert "Property-definition stamping failed" in caplog.text
         assert "transient SQLite error" in caplog.text
 
     def test_programming_error_wrapped_in_extraction_error(self, extraction_service_for_typing):
@@ -1396,7 +1116,7 @@ class TestTypeConceptObjects:
             side_effect=TypeError("unexpected type error")
         )
 
-        individual_triples = []
+        typing_triples = []
         relationship_triples = [
             {
                 "subject": {"kind": "individual", "label": "System"},
@@ -1408,8 +1128,8 @@ class TestTypeConceptObjects:
         ]
 
         # All errors, including programming errors, are wrapped in ExtractionError
-        with pytest.raises(ExtractionError, match="Concept-object typing step failed"):
-            service._type_concept_objects(relationship_triples, individual_triples, ontology)
+        with pytest.raises(ExtractionError, match="Property-definition stamping failed"):
+            service._stamp_property_definitions(relationship_triples, typing_triples, ontology)
 
 
 class TestBuildTripleFromLLMOutput:
@@ -1434,7 +1154,6 @@ class TestBuildTripleFromLLMOutput:
             reference_sources=[FakeReferenceSource()],
             event_publisher=FakeEventPublisher(),
             extraction_repo=FakeExtractionRepository(),
-            extraction_run_repo=FakeExtractionRunRepository(),
         )
 
     def test_build_triple_fully_resolved_span(self, service):
@@ -1792,7 +1511,6 @@ class TestPreviewRecognition:
         reference_sources = []
         event_publisher = FakeEventPublisher()
         extraction_repo = Mock()
-        extraction_run_repo = Mock()
         recognizer = FakeIndividualRecognizer()
 
         service = ExtractionService(
@@ -1803,7 +1521,6 @@ class TestPreviewRecognition:
             reference_sources=reference_sources,
             event_publisher=event_publisher,
             extraction_repo=extraction_repo,
-            extraction_run_repo=extraction_run_repo,
             individual_recognizer=recognizer,
         )
 
@@ -1842,7 +1559,6 @@ class TestPreviewRecognition:
         reference_sources = []
         event_publisher = FakeEventPublisher()
         extraction_repo = Mock()
-        extraction_run_repo = Mock()
 
         service = ExtractionService(
             ontology_repo=ontology_repo,
@@ -1852,7 +1568,6 @@ class TestPreviewRecognition:
             reference_sources=reference_sources,
             event_publisher=event_publisher,
             extraction_repo=extraction_repo,
-            extraction_run_repo=extraction_run_repo,
             individual_recognizer=None,
         )
 
