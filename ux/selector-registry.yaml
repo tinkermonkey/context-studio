@@ -3335,6 +3335,9 @@ selectors:
   - selector: review-inspector-class
     component: src/components/proposals/review/ReviewInspector.tsx
     description: 'The element''s class under its title: the large class tag (.review-pill--class.review-pill--lg, a button, aria-label "Class <label>") whose hover explains it; elements only'
+  - selector: review-inspector-value-classes
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: "An individual update's classes under its title (#2193): the class pills of the classes it sets, else its target individual's"
   - selector: review-inspector-status
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "Verdict chip: awaiting (amber), correct (emerald), class changed (violet), not an element (rose), added (cyan)"
@@ -3370,7 +3373,7 @@ selectors:
     description: 'One row of a litmus change: question (the test''s question, or its test''s), identifier, state, direction ("toward Risk" / "away from Assessment" and the entity kind), snippet (a blockquote), expected (.review-litmus-change__answer with data-answer yes / no), reason, origin'
   - selector: review-definition
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: '"WHAT <class> MEANS" with the class description'
+    description: '"WHAT <class> MEANS" with the class description: an element''s shown class, or an individual update''s first class (#2193)'
   - selector: review-definition-toggle
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "Show more / Show less (aria-expanded) for a class definition longer than 240 characters, clamped to 4 lines"
@@ -4964,3 +4967,9 @@ selectors:
   - selector: "proposal-lineage"
     component: "src/components/proposals/ProposalLineage.tsx"
     description: "The proposal's lineage rail (Heimdall LineageRail, #2153), under the status strip: what replaced or undid it, this proposal, what it replaced or undid; every other node links to its proposal. Absent without a supersede or reversal link"
+  - selector: "review-values"
+    component: "src/components/proposals/review/ReviewInspector.tsx"
+    description: "ITS VALUES · n: an individual create's attribute values, a review-diff-row-data_properties.{identifier} each with its review-attribute-{identifier} (#2193)"
+  - selector: review-attribute-*
+    component: src/components/proposals/review/ReviewChange.tsx
+    description: 'Under an individual''s attribute value row (#2193): the attribute''s definition (.review-attribute__definition) and the values it allows (review-attribute-{identifier}-allowed, a list labelled "Values <title> allows", the value set marked aria-current); .review-attribute--missing when the individual''s classes have no such attribute'

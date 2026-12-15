@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797340521973-jlum0s3be",
+  "changesetName": "extract-2193-as-built",
+  "gitHead": "a57d99fc2aea29766d6bb83c6fe106c5a6ae79e3",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-15T13:31:21.188Z",
+  "staged": [
+    {
+      "id": "ux.dataconfig.use-attribute-definitions-of-classes",
+      "file": "ux/src/api/hooks/ontology/useClasses.ts",
+      "symbol": "useAttributeDefinitionsOfClasses",
+      "name": "useAttributeDefinitionsOfClasses",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.an-individual-updates-values-in-the-review-inspector-reads-each-value-with-its-attributes-0dd9e3c9",
+      "file": "ux/src/components/proposals/__tests__/ProposalReviewIndividualAttributes.test.tsx",
+      "symbol": "an individual update's values in the review inspector > reads each value with its attribute's definition and allowed values, inherited ones too",
+      "name": "an individual update's values in the review inspector > reads each value with its attribute's definition and allowed values, inherited ones too",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet::tests::ux.subview.mapping-rule-editor"
+  ],
+  "suggestedDeletes": []
+}

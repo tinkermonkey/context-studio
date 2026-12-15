@@ -44,6 +44,8 @@ export const QUERY_KEYS = {
   classesRoot: ["classes"] as const,
   classes: (params?: object) => ["classes", params] as const,
   class: (id: string) => ["classes", id] as const,
+  // Under the class key, so class mutations refresh it.
+  classAttributeDefinitions: (id: string) => ["classes", id, "attribute-definitions"] as const,
   // Every class of one taxonomy, under the classes root so class mutations refresh it.
   taxonomyClasses: (taxonomyId: string) => ["classes", "by-taxonomy", taxonomyId] as const,
   // Under the classes root, so class and proposal mutations refresh it.

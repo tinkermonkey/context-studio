@@ -3421,3 +3421,23 @@ ux.dataconfig.use-entity-changes:
     created_at: 2026-12-13T20:11:42.410Z
     updated_at: 2026-12-13T20:11:42.410Z
     version: 1
+ux.dataconfig.use-attribute-definitions-of-classes:
+  id: fe5a2f72-1687-4fd5-8639-35eae2bfdc35
+  path: ux.dataconfig.use-attribute-definitions-of-classes
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useAttributeDefinitionsOfClasses
+  description: "GET /api/classes/{class_id}/attribute-definitions for several classes, one request each, under each class's key (so class mutations refresh it): the Review inspector reads an individual's class and its ancestors' attributes with it."
+  attributes:
+    source: api
+    target: api.operation.list-class-attribute-definitions
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/ontology/useClasses.ts
+        symbol: useAttributeDefinitionsOfClasses
+  metadata:
+    created_at: 2026-12-15T13:05:59.266Z
+    updated_at: 2026-12-15T13:05:59.266Z
+    version: 1

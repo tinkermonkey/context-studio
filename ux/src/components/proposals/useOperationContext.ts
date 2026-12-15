@@ -53,6 +53,8 @@ export interface OperationContext {
   predicateOf: (id: string | null | undefined) => string | undefined;
   /** A class's definition (its description), once loaded. */
   classDefinition: (classId: string) => string | undefined;
+  /** An individual's classes, once loaded (an individual update's target). */
+  classIdsOf: (individualId: string | null | undefined) => string[] | undefined;
 }
 
 type PropertyList = ReturnType<typeof usePropertiesByIds>;
@@ -117,6 +119,7 @@ export function useOperationContext(
     const attributeById = new Map(attributes.map((a) => [a.id, a]));
     const relationshipById = new Map(relationships.map((r) => [r.id, r]));
     const predicateById = new Map((predicates?.items ?? []).map((p) => [p.id, p]));
+    const individualById = new Map((individuals?.items ?? []).map((i) => [i.id, i]));
     const titles = new Map<string, string>([
       ...(individuals?.items ?? []).map((i) => [i.id, i.title] as const),
       ...taxonomies.map((t) => [t.id, t.title] as const),
@@ -177,6 +180,7 @@ export function useOperationContext(
         return property ? property.canonical_predicate || property.identifier : undefined;
       },
       classDefinition: (classId) => classById.get(classId)?.description || undefined,
+      classIdsOf: (id) => (id ? individualById.get(id)?.class_ids : undefined),
     };
   }, [
     classes,

@@ -1794,6 +1794,47 @@
     padding-left: 16px;
   }
 
+  /* An attribute value's meaning under its row (#2193): its definition, then the values it allows. */
+  .review-attribute {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    font-size: 12px;
+    color: rgb(var(--canvas-fg-3));
+  }
+
+  .review-attribute__definition {
+    margin: 0;
+  }
+
+  .review-attribute--missing {
+    color: rgb(var(--status-amber));
+  }
+
+  .review-attribute__allowed {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .review-attribute__option {
+    padding: 0 6px;
+    border: 1px solid rgb(var(--canvas-border));
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  .review-attribute__option--chosen {
+    border-color: rgb(var(--status-emerald));
+    background: rgb(var(--status-emerald) / 0.1);
+    color: rgb(var(--canvas-fg-1));
+  }
+
   /* Long text: one inline word diff that wraps to the inspector's width. */
   .review-word-diff {
     margin: 0;

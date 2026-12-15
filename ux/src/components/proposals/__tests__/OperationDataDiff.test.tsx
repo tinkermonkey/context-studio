@@ -19,6 +19,7 @@ const context: OperationContext = {
   nameOf: () => undefined,
   predicateOf: () => undefined,
   classDefinition: () => undefined,
+  classIdsOf: () => undefined,
 };
 
 const created = createProposedOperation({
