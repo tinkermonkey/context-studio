@@ -8,6 +8,11 @@ What changed in each version of Context Studio, for the person using the app or 
 
 - `single_call` now lists up to 50 individuals from earlier chunks in each chunk's relate call (`carry_individuals: 50` in `extraction-single-call`), so it can propose relationships between individuals in different chunks. Over four paired takes on the benchmark it adds 0.048 dev and 0.072 holdout relationship recall on average (precision up too, typed F1 unchanged), for about $0.04 a document. The committed recording gained the new relate answers ($3.51), so the benchmark replays the new default. Relationship comparisons have their own noise thresholds, measured from four takes: recall 0.02 dev and 0.06 holdout, precision 0.10 and 0.12 (#2192)
 
+### Advocates
+
+- Advocate opinions measured on schema changes to the DR spec: 40 operations, 28 changes a person accepted and 12 made to fail, three takes with lookups and three without. With lookups (the default) the panel's oppose-or-concern opinions are right 66% of the time and catch every bad change; its opposes alone are right 97% of the time. Without lookups precision is 0.57, inconclusive by the rule set before the run. Lookups make no difference by that rule. Nothing changes in the app ($7.71) (#2197)
+- At the default 8,000 output tokens, four of the five starter advocates are cut off on a 40-operation schema proposal and record no opinions; the run's output names them. The default is unchanged pending a decision (#2205)
+
 ### Review
 
 - Selecting an individual operation on the Review page shows the individual's class and its definition, and each attribute value it sets with that attribute's definition and allowed values, the chosen value marked (#2193)
