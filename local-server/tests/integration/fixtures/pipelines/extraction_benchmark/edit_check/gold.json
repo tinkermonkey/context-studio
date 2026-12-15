@@ -39,6 +39,13 @@
    "data": {
     "status": "delivered"
    },
+   "data_evidence": {
+    "status": {
+     "quote": "Several features are available within Edit Check:",
+     "start": 679,
+     "end": 728
+    }
+   },
    "evidence": [
     {
      "quote": "Offer people actionable feedback about Wikipedia policies while they are editing.",
@@ -71,6 +78,13 @@
    "data": {
     "status": "delivered"
    },
+   "data_evidence": {
+    "status": {
+     "quote": "Multi-Check was deployed to all wikis where Reference Check is currently available on June 25, 2025.",
+     "start": 14004,
+     "end": 14104
+    }
+   },
    "evidence": [
     {
      "quote": "The first \"check\" the Editing Team will be introducing is one that will detect when people are attempting to add *new* content to an existing article *without* a corresponding reference and prompt them to do so.",
@@ -102,6 +116,13 @@
    "data": {
     "status": "delivered"
    },
+   "data_evidence": {
+    "status": {
+     "quote": "Several features are available within Edit Check:",
+     "start": 679,
+     "end": 728
+    }
+   },
    "evidence": [
     {
      "quote": "- **Link check and Reference reliability**",
@@ -123,6 +144,13 @@
    "description": "A check on pasted content; listed among the available features.",
    "data": {
     "status": "delivered"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "Several features are available within Edit Check:",
+     "start": 679,
+     "end": 728
+    }
    },
    "evidence": [
     {
@@ -149,6 +177,13 @@
    "data": {
     "status": "developing"
    },
+   "data_evidence": {
+    "status": {
+     "quote": "The Editing team works on new Checks:",
+     "start": 814,
+     "end": 851
+    }
+   },
    "evidence": [
     {
      "quote": "- **Tone check**",
@@ -174,6 +209,13 @@
    ],
    "data": {
     "status": "delivered"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "Multi-Check was deployed to all wikis where Reference Check is currently available on June 25, 2025.",
+     "start": 14004,
+     "end": 14104
+    }
    },
    "evidence": [
     {
@@ -204,6 +246,13 @@
    ],
    "data": {
     "status": "developing"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "The team is continuing to work on Suggestion Mode.",
+     "start": 3052,
+     "end": 3102
+    }
    },
    "evidence": [
     {
@@ -236,6 +285,13 @@
    "data": {
     "status": "developing"
    },
+   "data_evidence": {
+    "status": {
+     "quote": "The Editing team works on the related features:",
+     "start": 871,
+     "end": 918
+    }
+   },
    "evidence": [
     {
      "quote": "Some communities have started to use the textMatch feature to create custom local types of Suggestion.",
@@ -263,9 +319,6 @@
    "aliases": [
     "Add an image"
    ],
-   "data": {
-    "status": "developing"
-   },
    "evidence": [
     {
      "quote": "A new experimental suggestion type, \"Add an image\", has been created using the same functionality as the Growth team's version.",
@@ -290,6 +343,13 @@
    ],
    "data": {
     "status": "developing"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "Work is also ongoing on improving the functionality of the \"Add a link\" suggestion type",
+     "start": 2145,
+     "end": 2232
+    }
    },
    "evidence": [
     {
@@ -320,6 +380,13 @@
    "data": {
     "status": "developing"
    },
+   "data_evidence": {
+    "status": {
+     "quote": "Work to implement the above is ongoing in phab:T327959.",
+     "start": 12942,
+     "end": 12997
+    }
+   },
    "evidence": [
     {
      "quote": "Edit Check will enable volunteers, on a per project basis to:",
@@ -349,6 +416,13 @@
    ],
    "data": {
     "status": "developing"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "The team is building a way for Suggestions to be stored more efficiently",
+     "start": 2762,
+     "end": 2834
+    }
    },
    "evidence": [
     {
@@ -386,6 +460,18 @@
    "data": {
     "category": "primary",
     "proficiency": "novice"
+   },
+   "data_evidence": {
+    "category": {
+     "quote": "## Primary audiences",
+     "start": 9627,
+     "end": 9647
+    },
+    "proficiency": {
+     "quote": "This includes people who are editing Wikipedia for the first time.",
+     "start": 9981,
+     "end": 10047
+    }
    },
    "evidence": [
     {
@@ -431,9 +517,6 @@
     "business.businessrole",
     "security.role"
    ],
-   "data": {
-    "category": "secondary"
-   },
    "evidence": [
     {
      "quote": "**Experienced volunteers/moderators** – need to do more work reverting low-quality edits",
@@ -516,6 +599,22 @@
     "ux.view",
     "navigation.flowstep"
    ],
+   "data": {
+    "action": "Is prompted to add a reference to new content added without one",
+    "optional": true
+   },
+   "data_evidence": {
+    "action": {
+     "quote": "detect when people are attempting to add *new* content to an existing article *without* a corresponding reference and prompt them to do so",
+     "start": 5847,
+     "end": 5985
+    },
+    "optional": {
+     "quote": "a new step within the *mobile* visual editor's publishing workflow that people will see if/when they add new content *without* a reference",
+     "start": 13080,
+     "end": 13218
+    }
+   },
    "evidence": [
     {
      "quote": "will introduce a new step within the *mobile* visual editor's publishing workflow that people will see if/when they add new content *without* a reference",
@@ -537,6 +636,13 @@
    "description": "Multi-Check was deployed to every wiki where Reference Check was available.",
    "data": {
     "status": "completed"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "Multi-Check was deployed to all wikis where Reference Check is currently available on June 25, 2025.",
+     "start": 14004,
+     "end": 14104
+    }
    },
    "evidence": [
     {
@@ -560,6 +666,13 @@
    "data": {
     "status": "completed"
    },
+   "data_evidence": {
+    "status": {
+     "quote": "In December 2024, we released a new design for the Edit Check desktop experience.",
+     "start": 16947,
+     "end": 17028
+    }
+   },
    "evidence": [
     {
      "quote": "In December 2024, we released a new design for the Edit Check desktop experience.",
@@ -581,6 +694,13 @@
    "description": "Suggestion Mode became available as a Beta Feature, first at English Wikipedia and then globally.",
    "data": {
     "status": "completed"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "The feature has been available as a Beta Feature globally since early March and at English Wikipedia since early February.",
+     "start": 3103,
+     "end": 3225
+    }
    },
    "evidence": [
     {
@@ -652,6 +772,16 @@
    "class": "ux.actioncomponent",
    "tier": "supporting",
    "description": "A toggle button that temporarily hides suggestions.",
+   "data": {
+    "type": "button"
+   },
+   "data_evidence": {
+    "type": {
+     "quote": "Addition of a toggle-button to hide suggestions temporarily",
+     "start": 3417,
+     "end": 3476
+    }
+   },
    "evidence": [
     {
      "quote": "Addition of a toggle-button to hide suggestions temporarily",
@@ -1094,6 +1224,13 @@
    "data": {
     "status": "achieved"
    },
+   "data_evidence": {
+    "status": {
+     "quote": "Reference Check caused an **increase in the quality of edits** newcomers publish",
+     "start": 18615,
+     "end": 18695
+    }
+   },
    "evidence": [
     {
      "quote": "Increase the quality of edits newcomers and Junior Contributors editing from within Sub-Saharan Africa publish in the main namespace",
@@ -1118,6 +1255,13 @@
    ],
    "data": {
     "status": "achieved"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "People shown the Reference Check are **2.2 times more likely** to publish a new content edit that includes a reference",
+     "start": 19052,
+     "end": 19170
+    }
    },
    "evidence": [
     {
@@ -1207,9 +1351,6 @@
    "acceptable_classes": [
     "motivation.driver"
    ],
-   "data": {
-    "assessment_type": "gap"
-   },
    "evidence": [
     {
      "quote": "The trouble is that the visual editor and other editing interfaces do not make people aware of the Wikipedia policies and guidelines they are expected to follow.",
@@ -1232,9 +1373,6 @@
    "acceptable_classes": [
     "motivation.assessment"
    ],
-   "data": {
-    "category": "operational"
-   },
    "evidence": [
     {
      "quote": "become disappointed and frustrated when the good-faith change(s) they arrived to the wiki seeking to make are undone (read: reverted), deleted, and/or scrutinized in inequitable ways",
@@ -1257,9 +1395,6 @@
    "acceptable_classes": [
     "motivation.assessment"
    ],
-   "data": {
-    "category": "operational"
-   },
    "evidence": [
     {
      "quote": "Continually needing to educate inexperienced volunteers and undo their changes can lead to experienced volunteers becoming skeptical of inexperienced volunteers and impatient with them.",
@@ -1282,9 +1417,6 @@
    "acceptable_classes": [
     "motivation.assessment"
    ],
-   "data": {
-    "category": "strategic"
-   },
    "evidence": [
     {
      "quote": "struggle to grow and diversify their volunteer populations and shrink the knowledge gaps present within Wikimedia wikis",
@@ -1307,9 +1439,6 @@
    "acceptable_classes": [
     "motivation.assessment"
    ],
-   "data": {
-    "category": "strategic"
-   },
    "evidence": [
     {
      "quote": "The movement struggles to retain editors who live outside Europe and North America.",
@@ -1334,6 +1463,13 @@
    ],
    "data": {
     "assessment_type": "gap"
+   },
+   "data_evidence": {
+    "assessment_type": {
+     "quote": "People from Sub-Saharan Africa are underrepresented within the movement",
+     "start": 10442,
+     "end": 10513
+    }
    },
    "evidence": [
     {
@@ -1363,6 +1499,13 @@
    "data": {
     "assessment_type": "impact"
    },
+   "data_evidence": {
+    "assessment_type": {
+     "quote": "Multi-Check Phase 1 Impact Analysis",
+     "start": 16910,
+     "end": 16945
+    }
+   },
    "evidence": [
     {
      "quote": "The findings above suggest this design change has been net positive.",
@@ -1389,6 +1532,13 @@
    "description": "Research confirmed that, in English, LLMs are effective at evaluating whether web-based sources corroborate claims on Wikipedia.",
    "data": {
     "assessment_type": "feasibility"
+   },
+   "data_evidence": {
+    "assessment_type": {
+     "quote": "Some research was completed to learn if LLMs could be helpful in detecting hallucinated references.",
+     "start": 2448,
+     "end": 2547
+    }
    },
    "evidence": [
     {
@@ -1435,9 +1585,6 @@
     "motivation.outcome",
     "motivation.driver"
    ],
-   "data": {
-    "assessment_type": "risk"
-   },
    "evidence": [
     {
      "quote": "Edits become more difficult to patrol because unreliable citations are difficult to detect",
@@ -1616,7 +1763,20 @@
     "motivation.principle"
    ],
    "data": {
+    "priority": "critical",
     "requirement_type": "functional"
+   },
+   "data_evidence": {
+    "priority": {
+     "quote": "The Editing Team thinks it is crucial that moderators be empowered to configure when, and for whom, Edit Check becomes activated.",
+     "start": 12243,
+     "end": 12372
+    },
+    "requirement_type": {
+     "quote": "The Editing Team thinks it is crucial that moderators be empowered to configure when, and for whom, Edit Check becomes activated.",
+     "start": 12243,
+     "end": 12372
+    }
    },
    "evidence": [
     {
@@ -1841,9 +2001,6 @@
    "acceptable_classes": [
     "motivation.driver"
    ],
-   "data": {
-    "assessment_type": "gap"
-   },
    "evidence": [
     {
      "quote": "Newcomers are two times more likely to live in Africa or Asia.",

@@ -485,6 +485,13 @@
    "data": {
     "type": "end-user"
    },
+   "data_evidence": {
+    "type": {
+     "quote": "software systems have to cater to a variety of stakeholders such as business managers, owners, users, and operators",
+     "start": 6893,
+     "end": 7008
+    }
+   },
    "evidence": [
     {
      "quote": "a variety of stakeholders such as business managers, owners, users, and operators",
@@ -577,6 +584,13 @@
    "data": {
     "category": "architecture"
    },
+   "data_evidence": {
+    "category": {
+     "quote": "There are two fundamental laws in software architecture:",
+     "start": 819,
+     "end": 875
+    }
+   },
    "evidence": [
     {
      "quote": "1. Everything is a trade-off",
@@ -602,6 +616,13 @@
    "data": {
     "category": "architecture"
    },
+   "data_evidence": {
+    "category": {
+     "quote": "There are two fundamental laws in software architecture:",
+     "start": 819,
+     "end": 875
+    }
+   },
    "evidence": [
     {
      "quote": "2. \"Why is more important than how\"",
@@ -621,6 +642,16 @@
    "class": "motivation.principle",
    "tier": "core",
    "description": "Reduce complexity by separating the concerns that drive the design, describing the architecture from separate points of view.",
+   "data": {
+    "category": "architecture"
+   },
+   "data_evidence": {
+    "category": {
+     "quote": "the established way for architects to reduce complexity is to separate the concerns that drive the design",
+     "start": 7349,
+     "end": 7454
+    }
+   },
    "evidence": [
     {
      "quote": "**Separation of concerns:** the established way for architects to reduce complexity is to separate the concerns that drive the design.",
@@ -643,6 +674,16 @@
    "acceptable_classes": [
     "motivation.meaning"
    ],
+   "data": {
+    "category": "architecture"
+   },
+   "data_evidence": {
+    "category": {
+     "quote": "the idea that the architecture of a software system represents an overall vision of what it should do and how it should do it",
+     "start": 8908,
+     "end": 9033
+    }
+   },
    "evidence": [
     {
      "quote": "to denote the idea that the architecture of a software system represents an overall vision of what it should do and how it should do it. This vision should be separated from its implementation.",
@@ -687,6 +728,16 @@
    "aliases": [
     "Fitness functions"
    ],
+   "data": {
+    "category": "architecture"
+   },
+   "data_evidence": {
+    "category": {
+     "quote": "Software architects should use \"fitness functions\" to continuously keep the architecture in check.",
+     "start": 2304,
+     "end": 2402
+    }
+   },
    "evidence": [
     {
      "quote": "Software architects should use \"fitness functions\" to continuously keep the architecture in check.",
@@ -728,6 +779,16 @@
    "aliases": [
     "Single source of truth"
    ],
+   "data": {
+    "category": "architecture"
+   },
+   "data_evidence": {
+    "category": {
+     "quote": "in a single record of the architectural decision (usually an Architecture Decision Record)",
+     "start": 6224,
+     "end": 6314
+    }
+   },
    "evidence": [
     {
      "quote": "architects typically provide both technical and business justifications (often related to cost, user satisfaction, and time to market) in a single record of the architectural decision",
@@ -752,6 +813,16 @@
    "class": "motivation.principle",
    "tier": "supporting",
    "description": "An architectural decision with no tangible business value, or value misaligned with business stakeholders, may need to be reconsidered.",
+   "data": {
+    "category": "architecture"
+   },
+   "data_evidence": {
+    "category": {
+     "quote": "if an architectural decision does not offer tangible business value",
+     "start": 6626,
+     "end": 6693
+    }
+   },
    "evidence": [
     {
      "quote": "if an architectural decision does not offer tangible business value, or if the business value is misaligned with business stakeholders, it may need to be reconsidered",
@@ -825,6 +896,16 @@
     "motivation.assessment",
     "motivation.driver"
    ],
+   "data": {
+    "category": "architecture"
+   },
+   "data_evidence": {
+    "category": {
+     "quote": "This implies that architecture involves dealing with a broad variety of concerns and stakeholders",
+     "start": 7185,
+     "end": 7282
+    }
+   },
    "evidence": [
     {
      "quote": "**Multitude of stakeholders:** software systems have to cater to a variety of stakeholders",
@@ -845,9 +926,6 @@
    "aliases": [
     "Balance the concerns of a multitude of stakeholders"
    ],
-   "data": {
-    "category": "architecture"
-   },
    "checked": {
     "by": "user",
     "at": "2026-12-13T16:56:52.477155Z",
@@ -864,6 +942,16 @@
     "motivation.assessment",
     "motivation.meaning"
    ],
+   "data": {
+    "category": "architecture"
+   },
+   "data_evidence": {
+    "category": {
+     "quote": "the architecture of a software system is more closely related to its quality attributes",
+     "start": 7972,
+     "end": 8059
+    }
+   },
    "evidence": [
     {
      "quote": "the current insight is that the architecture of a software system is more closely related to its quality attributes",
@@ -875,9 +963,6 @@
     "Quality-driven architecture",
     "Quality-driven"
    ],
-   "data": {
-    "category": "architecture"
-   },
    "checked": {
     "by": "user",
     "at": "2026-12-13T16:57:41.132219Z",
@@ -1247,6 +1332,13 @@
    "data": {
     "value_type": "financial"
    },
+   "data_evidence": {
+    "value_type": {
+     "quote": "Software architecture is a means to manage risk and costs in complex IT projects.",
+     "start": 11356,
+     "end": 11437
+    }
+   },
    "evidence": [
     {
      "quote": "*It enables cost reduction.*",
@@ -1548,6 +1640,13 @@
    "data": {
     "requirement_type": "non-functional"
    },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
+     "start": 14629,
+     "end": 14770
+    }
+   },
    "evidence": [
     {
      "quote": "requires availability, fault tolerance, security",
@@ -1573,6 +1672,13 @@
    "data": {
     "requirement_type": "non-functional"
    },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
+     "start": 14629,
+     "end": 14770
+    }
+   },
    "evidence": [
     {
      "quote": "requires availability, fault tolerance, security",
@@ -1594,6 +1700,13 @@
    "description": "Security, named as an architectural characteristic (quality attribute) a system may be required to have.",
    "data": {
     "requirement_type": "non-functional"
+   },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "how well the system will perform runtime non-functional requirements such as reliability, operability, performance efficiency, security, compatibility",
+     "start": 15801,
+     "end": 15951
+    }
    },
    "evidence": [
     {
@@ -1617,6 +1730,13 @@
    "data": {
     "requirement_type": "non-functional"
    },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
+     "start": 14629,
+     "end": 14770
+    }
+   },
    "evidence": [
     {
      "quote": "security, testability, recoverability, agility and performance in the system",
@@ -1638,6 +1758,13 @@
    "description": "Recoverability, named as an architectural characteristic (quality attribute) a system may be required to have.",
    "data": {
     "requirement_type": "non-functional"
+   },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
+     "start": 14629,
+     "end": 14770
+    }
    },
    "evidence": [
     {
@@ -1661,6 +1788,13 @@
    "data": {
     "requirement_type": "non-functional"
    },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
+     "start": 14629,
+     "end": 14770
+    }
+   },
    "evidence": [
     {
      "quote": "security, testability, recoverability, agility and performance in the system",
@@ -1682,6 +1816,13 @@
    "description": "Performance, named as an architectural characteristic (quality attribute) a system may be required to have.",
    "data": {
     "requirement_type": "non-functional"
+   },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "how well the system will perform runtime non-functional requirements such as reliability, operability, performance efficiency, security, compatibility",
+     "start": 15801,
+     "end": 15951
+    }
    },
    "evidence": [
     {
@@ -1713,6 +1854,13 @@
    "data": {
     "requirement_type": "non-functional"
    },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
+     "start": 14629,
+     "end": 14770
+    }
+   },
    "evidence": [
     {
      "quote": "requires extensibility, scalability, adaptability, and interoperability",
@@ -1734,6 +1882,13 @@
    "description": "Scalability, named as an architectural characteristic (quality attribute) a system may be required to have.",
    "data": {
     "requirement_type": "non-functional"
+   },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
+     "start": 14629,
+     "end": 14770
+    }
    },
    "evidence": [
     {
@@ -1757,6 +1912,13 @@
    "data": {
     "requirement_type": "non-functional"
    },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
+     "start": 14629,
+     "end": 14770
+    }
+   },
    "evidence": [
     {
      "quote": "requires extensibility, scalability, adaptability, and interoperability",
@@ -1778,6 +1940,13 @@
    "description": "Interoperability, named as an architectural characteristic (quality attribute) a system may be required to have.",
    "data": {
     "requirement_type": "non-functional"
+   },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
+     "start": 14629,
+     "end": 14770
+    }
    },
    "evidence": [
     {
@@ -1801,6 +1970,13 @@
    "data": {
     "requirement_type": "non-functional"
    },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
+     "start": 14629,
+     "end": 14770
+    }
+   },
    "evidence": [
     {
      "quote": "requires feasibility and simplicity",
@@ -1822,6 +1998,13 @@
    "description": "Simplicity, named as an architectural characteristic (quality attribute) a system may be required to have.",
    "data": {
     "requirement_type": "non-functional"
+   },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
+     "start": 14629,
+     "end": 14770
+    }
    },
    "evidence": [
     {
@@ -1845,6 +2028,13 @@
    "data": {
     "requirement_type": "non-functional"
    },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "development-time of non-functional requirements such as maintainability and transferability",
+     "start": 15993,
+     "end": 16084
+    }
+   },
    "evidence": [
     {
      "quote": "requires maintainability, testability and deployability",
@@ -1866,6 +2056,13 @@
    "description": "Deployability, named as an architectural characteristic (quality attribute) a system may be required to have.",
    "data": {
     "requirement_type": "non-functional"
+   },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
+     "start": 14629,
+     "end": 14770
+    }
    },
    "evidence": [
     {
@@ -1889,6 +2086,13 @@
    "data": {
     "requirement_type": "non-functional"
    },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "how well the system will perform runtime non-functional requirements such as reliability, operability, performance efficiency, security, compatibility",
+     "start": 15801,
+     "end": 15951
+    }
+   },
    "evidence": [
     {
      "quote": "runtime non-functional requirements such as reliability, operability, performance efficiency, security, compatibility",
@@ -1910,6 +2114,13 @@
    "description": "Operability, named as an architectural characteristic (quality attribute) a system may be required to have.",
    "data": {
     "requirement_type": "non-functional"
+   },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "how well the system will perform runtime non-functional requirements such as reliability, operability, performance efficiency, security, compatibility",
+     "start": 15801,
+     "end": 15951
+    }
    },
    "evidence": [
     {
@@ -1933,6 +2144,13 @@
    "data": {
     "requirement_type": "non-functional"
    },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "how well the system will perform runtime non-functional requirements such as reliability, operability, performance efficiency, security, compatibility",
+     "start": 15801,
+     "end": 15951
+    }
+   },
    "evidence": [
     {
      "quote": "runtime non-functional requirements such as reliability, operability, performance efficiency, security, compatibility",
@@ -1955,6 +2173,13 @@
    "data": {
     "requirement_type": "non-functional"
    },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "development-time of non-functional requirements such as maintainability and transferability",
+     "start": 15993,
+     "end": 16084
+    }
+   },
    "evidence": [
     {
      "quote": "development-time of non-functional requirements such as maintainability and transferability",
@@ -1974,9 +2199,6 @@
    "class": "motivation.requirement",
    "tier": "supporting",
    "description": "Backward compatibility, named as an architectural characteristic (quality attribute) a system may be required to have.",
-   "data": {
-    "requirement_type": "non-functional"
-   },
    "evidence": [
     {
      "quote": "quality attributes such as fault-tolerance, backward compatibility, extensibility, reliability, maintainability, availability, security, usability",
@@ -1996,9 +2218,6 @@
    "class": "motivation.requirement",
    "tier": "supporting",
    "description": "Usability, named as an architectural characteristic (quality attribute) a system may be required to have.",
-   "data": {
-    "requirement_type": "non-functional"
-   },
    "evidence": [
     {
      "quote": "quality attributes such as fault-tolerance, backward compatibility, extensibility, reliability, maintainability, availability, security, usability",
@@ -2051,6 +2270,16 @@
     "motivation.goal",
     "motivation.requirement"
    ],
+   "data": {
+    "category": "business"
+   },
+   "data_evidence": {
+    "category": {
+     "quote": "match architectural characteristics (aka non-functional requirements) with business requirements. For example:",
+     "start": 14673,
+     "end": 14783
+    }
+   },
    "evidence": [
     {
      "quote": "Doing mergers and acquisitions (M&A) requires extensibility",

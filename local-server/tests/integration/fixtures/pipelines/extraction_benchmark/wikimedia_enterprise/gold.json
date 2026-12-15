@@ -651,9 +651,6 @@
     "the movement",
     "Wikimedia"
    ],
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "would feed back into the Wikimedia movement",
@@ -737,6 +734,16 @@
    "acceptable_classes": [
     "product.persona"
    ],
+   "data": {
+    "type": "end-user"
+   },
+   "data_evidence": {
+    "type": {
+     "quote": "improve the user experience of Wikimedia's readers beyond our own websites",
+     "start": 784,
+     "end": 858
+    }
+   },
    "evidence": [
     {
      "quote": "improve the user experience of Wikimedia's readers beyond our own websites",
@@ -911,6 +918,13 @@
    "data": {
     "service_type": "batch"
    },
+   "data_evidence": {
+    "service_type": {
+     "quote": "Retrieve bulk data with the Snapshot API",
+     "start": 16820,
+     "end": 16860
+    }
+   },
    "evidence": [
     {
      "quote": "The Enterprise Snapshot API allows users to retrieve entire Wikimedia projects as a database dump file.",
@@ -939,9 +953,6 @@
     "product.feature",
     "product.softwarecapability"
    ],
-   "data": {
-    "service_type": "synchronous"
-   },
    "evidence": [
     {
      "quote": "The Wikimedia Enterprise On-demand API allows users to retrieve single articles from any supported Wikimedia project at anytime.",
@@ -971,9 +982,6 @@
     "product.feature",
     "product.softwarecapability"
    ],
-   "data": {
-    "service_type": "event-driven"
-   },
    "evidence": [
     {
      "quote": "The Enterprise Realtime API allows users to stream updates in real-time from any supported Wikimedia project.",
@@ -1035,6 +1043,16 @@
    "acceptable_classes": [
     "product.softwarecapability"
    ],
+   "data": {
+    "status": "delivered"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "Streaming: Receive streaming (firehose) updates of every change as they occur in real-time",
+     "start": 19498,
+     "end": 19588
+    }
+   },
    "evidence": [
     {
      "quote": "Streaming: Receive streaming (firehose) updates of every change as they occur in real-time",
@@ -1061,6 +1079,16 @@
    "acceptable_classes": [
     "product.softwarecapability"
    ],
+   "data": {
+    "status": "delivered"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "Batch: Download compressed files of all articles that were changed, generated hourly",
+     "start": 19591,
+     "end": 19675
+    }
+   },
    "evidence": [
     {
      "quote": "Batch: Download compressed files of all articles that were changed, generated hourly",
@@ -1083,6 +1111,16 @@
    "acceptable_classes": [
     "product.softwarecapability"
    ],
+   "data": {
+    "status": "delivered"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "Filtering of events by Project or Revision Namespace",
+     "start": 19807,
+     "end": 19859
+    }
+   },
    "evidence": [
     {
      "quote": "Filtering of events by Project or Revision Namespace",
@@ -1145,6 +1183,16 @@
     "application.dataobject",
     "data-model.jsonschema"
    ],
+   "data": {
+    "type": "object"
+   },
+   "data_evidence": {
+    "type": {
+     "quote": "API responses payloads include article data such as summary, image, Wikidata QID, license, and metadata specific to the last revision",
+     "start": 16968,
+     "end": 17101
+    }
+   },
    "evidence": [
     {
      "quote": "All of our APIs return the same structured JSON (or ND-JSON) response format making it easy to augment one API with another.",
@@ -1177,9 +1225,6 @@
    "acceptable_classes": [
     "business.businessobject"
    ],
-   "data": {
-    "artifact_type": "archive"
-   },
    "evidence": [
     {
      "quote": "Download a compressed file containing everything in any supported project, in any language",
@@ -1255,6 +1300,16 @@
     "application.applicationcomponent",
     "application.applicationinterface"
    ],
+   "data": {
+    "service_type": "event-driven"
+   },
+   "data_evidence": {
+    "service_type": {
+     "quote": "rely heavily on the changes that are pushed from our community to update their products in real-time, using EventStream APIs to access such changes",
+     "start": 18952,
+     "end": 19099
+    }
+   },
    "evidence": [
     {
      "quote": "using EventStream APIs to access such changes",
@@ -1358,9 +1413,6 @@
    "acceptable_classes": [
     "technology.node"
    ],
-   "data": {
-    "service_type": "compute"
-   },
    "evidence": [
     {
      "quote": "Using Wikimedia Cloud Services. You get the same access as a paid account when making a call to any Enterprise API endpoint",
@@ -1383,9 +1435,6 @@
    "acceptable_classes": [
     "technology.node"
    ],
-   "data": {
-    "service_type": "compute"
-   },
    "evidence": [
     {
      "quote": "from within PAWS, Wikimedia Cloud VPS, or Toolforge",
@@ -1408,9 +1457,6 @@
    "acceptable_classes": [
     "technology.node"
    ],
-   "data": {
-    "service_type": "compute"
-   },
    "evidence": [
     {
      "quote": "from within PAWS, Wikimedia Cloud VPS, or Toolforge",
@@ -1433,9 +1479,6 @@
    "acceptable_classes": [
     "technology.node"
    ],
-   "data": {
-    "service_type": "compute"
-   },
    "evidence": [
     {
      "quote": "from within PAWS, Wikimedia Cloud VPS, or Toolforge",
@@ -1632,6 +1675,13 @@
    "data": {
     "category": "strategic"
    },
+   "data_evidence": {
+    "category": {
+     "quote": "In the Movement Strategy recommendations to *increase the sustainability of our movement* and *improve user experience*",
+     "start": 1395,
+     "end": 1514
+    }
+   },
    "evidence": [
     {
      "quote": "In the Movement Strategy recommendations to *increase the sustainability of our movement* and *improve user experience*",
@@ -1659,9 +1709,6 @@
    "acceptable_classes": [
     "motivation.assessment"
    ],
-   "data": {
-    "category": "business"
-   },
    "evidence": [
     {
      "quote": "It is well known that a few massive companies use our projects' data.",
@@ -1689,9 +1736,6 @@
    "acceptable_classes": [
     "motivation.driver"
    ],
-   "data": {
-    "assessment_type": "gap"
-   },
    "evidence": [
     {
      "quote": "There is a very high barrier to entry for using Wikimedia data, outside of the common use cases of reading or editing.",
@@ -1714,9 +1758,6 @@
    "acceptable_classes": [
     "motivation.assessment"
    ],
-   "data": {
-    "category": "operational"
-   },
    "evidence": [
     {
      "quote": "high-intensity site-scraping by the highest-frequency and highest-volume reusers, which currently target our production servers",
@@ -1826,6 +1867,13 @@
    "data": {
     "category": "financial"
    },
+   "data_evidence": {
+    "category": {
+     "quote": "All Enterprise API revenue will unequivocally be used to support the Wikimedia mission—for example, to fund Wikimedia programs",
+     "start": 8190,
+     "end": 8316
+    }
+   },
    "evidence": [
     {
      "quote": "All Enterprise API revenue will unequivocally be used to support the Wikimedia mission",
@@ -1871,6 +1919,16 @@
     "motivation.goal",
     "motivation.constraint"
    ],
+   "data": {
+    "category": "financial"
+   },
+   "data_evidence": {
+    "category": {
+     "quote": "Emphasizing a self-funding set of specific use cases",
+     "start": 3970,
+     "end": 4022
+    }
+   },
    "evidence": [
     {
      "quote": "through self-funding services",
@@ -1901,6 +1959,13 @@
    "data": {
     "constraint_type": "regulatory"
    },
+   "data_evidence": {
+    "constraint_type": {
+     "quote": "All users of Wikimedia Enterprise services must abide by the copyright licenses on Wikimedia content. They are inherent and cannot be waived.",
+     "start": 12014,
+     "end": 12155
+    }
+   },
    "evidence": [
     {
      "quote": "All users of Wikimedia Enterprise services must abide by the copyright licenses on Wikimedia content. They are inherent and cannot be waived.",
@@ -1927,6 +1992,13 @@
    "data": {
     "constraint_type": "organizational"
    },
+   "data_evidence": {
+    "constraint_type": {
+     "quote": "The LLC is subject to the governance of the Wikimedia Foundation Board of Trustees as described on the *Wikimedia Foundation Commercial Sales and Contracts Policy*.",
+     "start": 21556,
+     "end": 21720
+    }
+   },
    "evidence": [
     {
      "quote": "as described on the *Wikimedia Foundation Commercial Sales and Contracts Policy*",
@@ -1952,6 +2024,13 @@
    ],
    "data": {
     "constraint_type": "organizational"
+   },
+   "data_evidence": {
+    "constraint_type": {
+     "quote": "A human rights assessment is undertaken by the WMF for certain users of paid accounts for the Enterprise APIs",
+     "start": 15244,
+     "end": 15353
+    }
    },
    "evidence": [
     {
@@ -2001,6 +2080,13 @@
    "data": {
     "constraint_type": "organizational"
    },
+   "data_evidence": {
+    "constraint_type": {
+     "quote": "Given the nature of the service, primary decision making for it will rest with the Wikimedia Foundation.",
+     "start": 9107,
+     "end": 9211
+    }
+   },
    "evidence": [
     {
      "quote": "Given the nature of the service, primary decision making for it will rest with the Wikimedia Foundation.",
@@ -2024,9 +2110,6 @@
     "motivation.principle",
     "motivation.requirement"
    ],
-   "data": {
-    "constraint_type": "organizational"
-   },
    "evidence": [
     {
      "quote": "This includes the majority of community editing tools, which will be out of scope for this service.",
@@ -2053,6 +2136,13 @@
    "data": {
     "value_type": "operational"
    },
+   "data_evidence": {
+    "value_type": {
+     "quote": "providing data services at a large scale, so that they are faster and more comprehensive, reliable, and secure",
+     "start": 643,
+     "end": 753
+    }
+   },
    "evidence": [
     {
      "quote": "providing data services at a large scale, so that they are faster and more comprehensive, reliable, and secure",
@@ -2078,6 +2168,16 @@
    "acceptable_classes": [
     "motivation.goal"
    ],
+   "data": {
+    "priority": "critical"
+   },
+   "data_evidence": {
+    "priority": {
+     "quote": "Reusers of our content are looking for three critical components",
+     "start": 3742,
+     "end": 3806
+    }
+   },
    "evidence": [
     {
      "quote": "**Frequency**: Regular current snapshots of Wikimedia projects",
@@ -2103,6 +2203,16 @@
    "acceptable_classes": [
     "motivation.goal"
    ],
+   "data": {
+    "priority": "critical"
+   },
+   "data_evidence": {
+    "priority": {
+     "quote": "Reusers of our content are looking for three critical components",
+     "start": 3742,
+     "end": 3806
+    }
+   },
    "evidence": [
     {
      "quote": "**Reliability**: Dependable, accessible infrastructure",
@@ -2128,6 +2238,16 @@
    "acceptable_classes": [
     "motivation.goal"
    ],
+   "data": {
+    "priority": "critical"
+   },
+   "data_evidence": {
+    "priority": {
+     "quote": "Reusers of our content are looking for three critical components",
+     "start": 3742,
+     "end": 3806
+    }
+   },
    "evidence": [
     {
      "quote": "**Quality**: a “best last revision”",
@@ -2147,6 +2267,16 @@
    "class": "motivation.requirement",
    "tier": "supporting",
    "description": "High-volume reusers want to filter changes to limit their processing.",
+   "data": {
+    "requirement_type": "functional"
+   },
+   "data_evidence": {
+    "requirement_type": {
+     "quote": "a service that will allow them to filter the changes they receive to limit their processing",
+     "start": 19139,
+     "end": 19230
+    }
+   },
    "evidence": [
     {
      "quote": "a service that will allow them to filter the changes they receive to limit their processing",
@@ -2552,6 +2682,16 @@
    "class": "product.milestone",
    "tier": "supporting",
    "description": "",
+   "data": {
+    "status": "completed"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "launched in October 2021 (Press release, OpenFutures article)",
+     "start": 431,
+     "end": 492
+    }
+   },
    "evidence": [
     {
      "quote": "launched in October 2021 (Press release, OpenFutures article)",
@@ -2673,6 +2813,16 @@
    "class": "product.softwarecapability",
    "tier": "supporting",
    "description": "",
+   "data": {
+    "status": "delivered"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "we have created a solution to ingest Wikimedia content in near real-time without excessive API calls",
+     "start": 17392,
+     "end": 17492
+    }
+   },
    "evidence": [
     {
      "quote": "we have created a solution to ingest Wikimedia content in near real-time without excessive API calls (On-demand API) or maintaining hooks into our infrastructure (Realtime).",
@@ -2715,6 +2865,16 @@
    "class": "product.feature",
    "tier": "supporting",
    "description": "",
+   "data": {
+    "status": "delivered"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "Make standard HTTP requests to retrieve documents by name from all supported projects and languages with filters available to limit response",
+     "start": 18612,
+     "end": 18752
+    }
+   },
    "evidence": [
     {
      "quote": "Make standard HTTP requests to retrieve documents by name from all supported projects and languages with filters available to limit response",

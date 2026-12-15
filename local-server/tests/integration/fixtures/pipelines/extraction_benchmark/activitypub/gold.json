@@ -136,6 +136,16 @@
    "acceptable_classes": [
     "technology.artifact"
    ],
+   "data": {
+    "id": "https://www.w3.org/ns/activitystreams"
+   },
+   "data_evidence": {
+    "id": {
+     "quote": "These terms are provided in the ActivityPub JSON-LD context at `https://www.w3.org/ns/activitystreams`.",
+     "start": 12572,
+     "end": 12675
+    }
+   },
    "evidence": [
     {
      "quote": "These terms are provided in the ActivityPub JSON-LD context at `https://www.w3.org/ns/activitystreams`.",
@@ -578,6 +588,22 @@
     "object ID",
     "Object Identifiers"
    ],
+   "data": {
+    "format": "uri",
+    "read_only": true
+   },
+   "data_evidence": {
+    "format": {
+     "quote": "Like other ActivityStreams objects, actors have an `id`, which is a URI.",
+     "start": 19388,
+     "end": 19460
+    },
+    "read_only": {
+     "quote": "If an Activity is submitted with a value in the `id` property, servers *MUST* ignore this and generate a new `id` for the Activity.",
+     "start": 33793,
+     "end": 33924
+    }
+   },
    "evidence": [
     {
      "quote": "The object's unique global identifier (unless the object is transient, in which case the `id` *MAY* be omitted).",
@@ -619,6 +645,16 @@
    "aliases": [
     "source property"
    ],
+   "data": {
+    "type": "object"
+   },
+   "data_evidence": {
+    "type": {
+     "quote": "The value of `source` is itself an object which uses its own `content` and `mediaType` fields to supply source information.",
+     "start": 17213,
+     "end": 17336
+    }
+   },
    "evidence": [
     {
      "quote": "ActivityPub extends the `Object` by supplying the `source` property.",
@@ -843,6 +879,13 @@
    "data": {
     "protocol": "HTTP"
    },
+   "data_evidence": {
+    "protocol": {
+     "quote": "The inboxes of actors on federated servers accepts HTTP POST requests, with behaviour described in Delivery.",
+     "start": 27944,
+     "end": 28052
+    }
+   },
    "evidence": [
     {
      "quote": "**An `inbox`:** How they get messages from the world",
@@ -885,6 +928,13 @@
    "data": {
     "protocol": "HTTP"
    },
+   "data_evidence": {
+    "protocol": {
+     "quote": "The outbox accepts HTTP POST requests, with behaviour described in Client to Server Interactions.",
+     "start": 26900,
+     "end": 26997
+    }
+   },
    "evidence": [
     {
      "quote": "**An `outbox`:** How they send messages to others",
@@ -923,9 +973,6 @@
     "data-store.collection",
     "data-model.schemaproperty"
    ],
-   "data": {
-    "protocol": "HTTP"
-   },
    "evidence": [
     {
      "quote": "An optional endpoint used for wide delivery of publicly addressed activities and activities sent to followers.",
@@ -954,6 +1001,16 @@
     "api.pathitem",
     "api.operation"
    ],
+   "data": {
+    "format": "uri"
+   },
+   "data_evidence": {
+    "format": {
+     "quote": "Endpoint URI so this actor's clients may access remote ActivityStreams objects which require authentication to access.",
+     "start": 22796,
+     "end": 22914
+    }
+   },
    "evidence": [
     {
      "quote": "Endpoint URI so this actor's clients may access remote ActivityStreams objects which require authentication to access.",
@@ -977,6 +1034,16 @@
     "api.pathitem",
     "api.oauthflow"
    ],
+   "data": {
+    "format": "uri"
+   },
+   "data_evidence": {
+    "format": {
+     "quote": "this endpoint specifies a URI at which a browser-authenticated user may obtain a new authorization grant",
+     "start": 23205,
+     "end": 23309
+    }
+   },
    "evidence": [
     {
      "quote": "this endpoint specifies a URI at which a browser-authenticated user may obtain a new authorization grant",
@@ -1000,6 +1067,16 @@
     "api.pathitem",
     "api.oauthflow"
    ],
+   "data": {
+    "format": "uri"
+   },
+   "data_evidence": {
+    "format": {
+     "quote": "this endpoint specifies a URI at which a client may acquire an access token",
+     "start": 23441,
+     "end": 23516
+    }
+   },
    "evidence": [
     {
      "quote": "this endpoint specifies a URI at which a client may acquire an access token",
@@ -1022,6 +1099,16 @@
    "acceptable_classes": [
     "api.pathitem"
    ],
+   "data": {
+    "format": "uri"
+   },
+   "data_evidence": {
+    "format": {
+     "quote": "this endpoint specifies a URI at which browser-authenticated users may authorize a client's public key for client to server interactions",
+     "start": 23637,
+     "end": 23773
+    }
+   },
    "evidence": [
     {
      "quote": "this endpoint specifies a URI at which browser-authenticated users may authorize a client's public key for client to server interactions",
@@ -1044,6 +1131,16 @@
    "acceptable_classes": [
     "api.pathitem"
    ],
+   "data": {
+    "format": "uri"
+   },
+   "data_evidence": {
+    "format": {
+     "quote": "this endpoint specifies a URI at which a client key may be signed by the actor's key for a time window",
+     "start": 23891,
+     "end": 23993
+    }
+   },
    "evidence": [
     {
      "quote": "this endpoint specifies a URI at which a client key may be signed by the actor's key for a time window to act on behalf of the actor in interacting with foreign servers",
@@ -1263,6 +1360,13 @@
    "data": {
     "http_method": "POST"
    },
+   "data_evidence": {
+    "http_method": {
+     "quote": "then *MUST* make an HTTP `POST` request to this URL",
+     "start": 32477,
+     "end": 32528
+    }
+   },
    "evidence": [
     {
      "quote": "You can POST to your outbox to send messages to the world (client-to-server)",
@@ -1290,6 +1394,13 @@
    "data": {
     "http_method": "GET"
    },
+   "data_evidence": {
+    "http_method": {
+     "quote": "You can GET from your inbox to read your latest messages",
+     "start": 4959,
+     "end": 5015
+    }
+   },
    "evidence": [
     {
      "quote": "You can GET from your inbox to read your latest messages (client-to-server; this is like reading your social network stream)",
@@ -1311,6 +1422,13 @@
    "description": "A federated server delivers an activity to an actor on another server.",
    "data": {
     "http_method": "POST"
+   },
+   "data_evidence": {
+    "http_method": {
+     "quote": "An HTTP POST request (with authorization of the submitting user) is then made to the inbox",
+     "start": 49296,
+     "end": 49386
+    }
    },
    "evidence": [
     {
@@ -1339,6 +1457,13 @@
    "data": {
     "http_method": "GET"
    },
+   "data_evidence": {
+    "http_method": {
+     "quote": "You can GET from someone's outbox to see what messages they've posted",
+     "start": 5165,
+     "end": 5234
+    }
+   },
    "evidence": [
     {
      "quote": "You can GET from someone's outbox to see what messages they've posted (or at least the ones you're authorized to see). (client-to-server and/or server-to-server)",
@@ -1365,6 +1490,13 @@
    "data": {
     "http_method": "GET"
    },
+   "data_evidence": {
+    "http_method": {
+     "quote": "The HTTP GET method may be dereferenced against an object's `id` property to retrieve the activity.",
+     "start": 15362,
+     "end": 15461
+    }
+   },
    "evidence": [
     {
      "quote": "The HTTP GET method may be dereferenced against an object's `id` property to retrieve the activity.",
@@ -1390,6 +1522,13 @@
    "data": {
     "content_type": "application/ld+json; profile=\"https://www.w3.org/ns/activitystreams\""
    },
+   "data_evidence": {
+    "content_type": {
+     "quote": "*MUST* present the ActivityStreams object representation in response to `application/ld+json; profile=\"https://www.w3.org/ns/activitystreams\"`",
+     "start": 15594,
+     "end": 15736
+    }
+   },
    "evidence": [
     {
      "quote": "*MUST* present the ActivityStreams object representation in response to `application/ld+json; profile=\"https://www.w3.org/ns/activitystreams\"`",
@@ -1411,6 +1550,13 @@
    "description": "The media type servers should, or may, treat as equivalent to the ld+json one.",
    "data": {
     "content_type": "application/activity+json"
+   },
+   "data_evidence": {
+    "content_type": {
+     "quote": "*SHOULD* also present the ActivityStreams representation in response to `application/activity+json` as well",
+     "start": 15742,
+     "end": 15849
+    }
    },
    "evidence": [
     {
@@ -1571,6 +1717,13 @@
    ],
    "data": {
     "type": "oauth2"
+   },
+   "data_evidence": {
+    "type": {
+     "quote": "If OAuth 2.0 bearer tokens RFC6749 RFC6750 are being used for authenticating client to server interactions",
+     "start": 23097,
+     "end": 23203
+    }
    },
    "evidence": [
     {
@@ -2193,9 +2346,6 @@
    "acceptable_classes": [
     "product.feature"
    ],
-   "data": {
-    "status": "proposed"
-   },
    "evidence": [
     {
      "quote": "Servers *MAY* support uploading document types to be referenced in activites, such as images, video or other binary data, but the precise mechanism is out of scope for this version of ActivityPub.",
@@ -2893,9 +3043,6 @@
     "motivation.driver",
     "motivation.constraint"
    ],
-   "data": {
-    "assessment_type": "gap"
-   },
    "evidence": [
     {
      "quote": "Unfortunately at the time of standardization, there are no strongly agreed upon mechanisms for authentication.",
@@ -2961,6 +3108,16 @@
    "class": "security.threat",
    "tier": "core",
    "description": "Requests to localhost URIs from a production client or server may reach resources assumed to be protected.",
+   "data": {
+    "threatens": "localhost-only resources"
+   },
+   "data_evidence": {
+    "threatens": {
+     "quote": "may unintentionally access or modify resources assumed to be protected to be usable by localhost-only",
+     "start": 61981,
+     "end": 62082
+    }
+   },
    "evidence": [
     {
      "quote": "Making requests to URIs on localhost which do not require authorization may unintentionally access or modify resources assumed to be protected to be usable by localhost-only.",
@@ -3043,6 +3200,16 @@
    "class": "security.threat",
    "tier": "core",
    "description": "Denial-of-service attacks from other federated servers.",
+   "data": {
+    "threatens": "server"
+   },
+   "data_evidence": {
+    "threatens": {
+     "quote": "Servers should implement protections against denial-of-service attacks from other, federated servers.",
+     "start": 63284,
+     "end": 63385
+    }
+   },
    "evidence": [
     {
      "quote": "Servers should implement protections against denial-of-service attacks from other, federated servers.",
@@ -3062,6 +3229,16 @@
    "class": "security.threat",
    "tier": "supporting",
    "description": "Clients flooding a server with submissions.",
+   "data": {
+    "threatens": "Server"
+   },
+   "data_evidence": {
+    "threatens": {
+     "quote": "It prevents malicious clients from conducting denial-of-service attacks on the server.",
+     "start": 63818,
+     "end": 63904
+    }
+   },
    "evidence": [
     {
      "quote": "It prevents malicious clients from conducting denial-of-service attacks on the server.",
@@ -3081,6 +3258,16 @@
    "class": "security.threat",
    "tier": "core",
    "description": "A client overloaded by oversized collections returned by a server, including a malicious or compromised one.",
+   "data": {
+    "threatens": "Client"
+   },
+   "data_evidence": {
+    "threatens": {
+     "quote": "In order to prevent a client from being overloaded by oversized Collections",
+     "start": 64093,
+     "end": 64168
+    }
+   },
    "evidence": [
     {
      "quote": "In order to prevent a client from being overloaded by oversized Collections",
@@ -3133,9 +3320,6 @@
    "acceptable_classes": [
     "motivation.requirement"
    ],
-   "data": {
-    "type": "technical"
-   },
    "evidence": [
     {
      "quote": "Servers should not trust client submitted content, and federated servers also should not trust content received from a server other than the content's origin without some form of verification.",
@@ -3163,9 +3347,6 @@
    "acceptable_classes": [
     "motivation.requirement"
    ],
-   "data": {
-    "type": "technical"
-   },
    "evidence": [
     {
      "quote": "consider making it a configuration option which defaults to off",
@@ -3188,9 +3369,6 @@
    "acceptable_classes": [
     "motivation.requirement"
    ],
-   "data": {
-    "type": "technical"
-   },
    "evidence": [
     {
      "quote": "potentially whitelist only certain safe URI types, such as `http` and `https`",
@@ -3213,9 +3391,6 @@
    "acceptable_classes": [
     "motivation.requirement"
    ],
-   "data": {
-    "type": "technical"
-   },
    "evidence": [
     {
      "quote": "Servers should set a limit on how deep to recurse while resolving objects, or otherwise specially handle ActivityStreams objects with recursive references.",
@@ -3241,9 +3416,6 @@
    "acceptable_classes": [
     "motivation.requirement"
    ],
-   "data": {
-    "type": "technical"
-   },
    "evidence": [
     {
      "quote": "it is recommended that servers filter incoming content both by local untrusted users and any remote users through some sort of spam filter",
@@ -3267,9 +3439,6 @@
     "motivation.requirement",
     "api.ratelimit"
    ],
-   "data": {
-    "type": "technical"
-   },
    "evidence": [
     {
      "quote": "This can be done using, for example, some kind of ratelimiting mechanism.",
@@ -3295,9 +3464,6 @@
    "acceptable_classes": [
     "motivation.requirement"
    ],
-   "data": {
-    "type": "technical"
-   },
    "evidence": [
     {
      "quote": "Servers *SHOULD* also take care not to overload servers with submissions, for example by using an exponential backoff strategy.",
@@ -3321,9 +3487,6 @@
     "api.ratelimit",
     "motivation.requirement"
    ],
-   "data": {
-    "type": "technical"
-   },
    "evidence": [
     {
      "quote": "Servers should ratelimit API client submissions.",
@@ -3346,9 +3509,6 @@
    "acceptable_classes": [
     "motivation.requirement"
    ],
-   "data": {
-    "type": "technical"
-   },
    "evidence": [
     {
      "quote": "servers should take care to limit the size of Collection pages they return to clients",
@@ -3371,9 +3531,6 @@
    "acceptable_classes": [
     "motivation.requirement"
    ],
-   "data": {
-    "type": "technical"
-   },
    "evidence": [
     {
      "quote": "Clients should still be prepared to limit the size of responses they are willing to handle",
@@ -3399,9 +3556,6 @@
    "acceptable_classes": [
     "motivation.requirement"
    ],
-   "data": {
-    "type": "technical"
-   },
    "evidence": [
     {
      "quote": "Any activity field being rendered for browsers (or other rich text enabled applications) should take care to sanitize fields containing markup to prevent cross site scripting attacks.",
@@ -3425,9 +3579,6 @@
     "motivation.requirement",
     "security.fieldaccesscontrol"
    ],
-   "data": {
-    "type": "technical"
-   },
    "evidence": [
     {
      "quote": "servers should omit these properties during display as well",

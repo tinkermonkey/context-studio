@@ -33,7 +33,6 @@
     "microservices-based architecture",
     "microservice-based architecture"
    ],
-   "data": {},
    "evidence": [
     {
      "quote": "a **microservice** architecture is an architectural pattern that organizes an application into a collection of loosely coupled, fine-grained services that communicate through lightweight protocols",
@@ -69,6 +68,13 @@
    ],
    "data": {
     "type": "service-component"
+   },
+   "data_evidence": {
+    "type": {
+     "quote": "Software components are Micro-Web-Services",
+     "start": 4153,
+     "end": 4195
+    }
    },
    "evidence": [
     {
@@ -155,6 +161,16 @@
    "acceptable_classes": [
     "motivation.requirement"
    ],
+   "data": {
+    "category": "architecture"
+   },
+   "data_evidence": {
+    "category": {
+     "quote": "a **microservice** architecture is an architectural pattern that organizes an application into a collection of loosely coupled, fine-grained services",
+     "start": 42,
+     "end": 191
+    }
+   },
    "evidence": [
     {
      "quote": "These services are loosely coupled, independently deployable, and often developed and scaled separately",
@@ -290,6 +306,13 @@
    "data": {
     "category": "architecture"
    },
+   "data_evidence": {
+    "category": {
+     "quote": "Ideally, microservices follow a \"share-nothing\" architecture.",
+     "start": 15063,
+     "end": 15124
+    }
+   },
    "evidence": [
     {
      "quote": "Ideally, microservices follow a \"share-nothing\" architecture.",
@@ -331,6 +354,16 @@
    "class": "motivation.principle",
    "tier": "core",
    "description": "Architectural characteristics are set for each microservice, not uniformly for the whole distributed system.",
+   "data": {
+    "category": "architecture"
+   },
+   "data_evidence": {
+    "category": {
+     "quote": "each microservice should have its own architectural characteristics (a.k.a. non functional requirements)",
+     "start": 15751,
+     "end": 15855
+    }
+   },
    "evidence": [
     {
      "quote": "each microservice should have its own architectural characteristics (a.k.a. non functional requirements), and architects should not define uniform characteristics for the entire distributed system",
@@ -372,7 +405,6 @@
    "acceptable_classes": [
     "motivation.requirement"
    ],
-   "data": {},
    "evidence": [
     {
      "quote": "proposes consumer-driven contract testing as a better alternative to traditional end-to-end testing in the context of microservices",
@@ -415,7 +447,6 @@
    "tier": "supporting",
    "description": "Documenting interfaces and data models (captured via Swagger), one of the organizing principles applied to reduce the added complexity.",
    "aliases": [],
-   "data": {},
    "evidence": [
     {
      "quote": "interface and data model documentation captured via Swagger",
@@ -681,9 +712,6 @@
     "motivation.goal",
     "motivation.outcome"
    ],
-   "data": {
-    "value_type": "financial"
-   },
    "evidence": [
     {
      "quote": "thus providing resource and cost optimization benefits",
@@ -1205,7 +1233,16 @@
    "tier": "core",
    "description": "The right granularity follows from the business drivers, to which architectural characteristics are then aligned.",
    "aliases": [],
-   "data": {},
+   "data": {
+    "category": "architecture"
+   },
+   "data_evidence": {
+    "category": {
+     "quote": "Architectural decisions commonly begin with identifying these drivers and then aligning architectural characteristics",
+     "start": 6825,
+     "end": 6942
+    }
+   },
    "evidence": [
     {
      "quote": "The appropriate level of service granularity is determined by business drivers.",
@@ -1285,7 +1322,6 @@
    "tier": "supporting",
    "description": "The iterative collaboration between architects and developers that evaluates requirements, responsibilities and architectural characteristics to settle service granularity.",
    "aliases": [],
-   "data": {},
    "evidence": [
     {
      "quote": "Determining the appropriate level of (micro)service granularity in a microservices architecture often requires iterative collaboration between architects and developers.",
@@ -1331,7 +1367,6 @@
    "class": "motivation.meaning",
    "tier": "core",
    "description": "A distributed computing design in which computational resources are organized into self-contained units called cells.",
-   "data": {},
    "evidence": [
     {
      "quote": "Cell-based architecture is a distributed computing design in which computational resources are organized into self-contained units called cells.",
@@ -1416,6 +1451,16 @@
    "class": "application.applicationcomponent",
    "tier": "supporting",
    "description": "A service that reports on data held by the microservices.",
+   "data": {
+    "type": "service-component"
+   },
+   "data_evidence": {
+    "type": {
+     "quote": "requires a separate contract between microservices and the reporting service",
+     "start": 14644,
+     "end": 14720
+    }
+   },
    "evidence": [
     {
      "quote": "retrieving data for a reporting service",
@@ -1439,6 +1484,16 @@
     "technology.technologyfunction",
     "motivation.principle"
    ],
+   "data": {
+    "service_type": "monitoring"
+   },
+   "data_evidence": {
+    "service_type": {
+     "quote": "the use of log aggregation and metrics aggregation as well as distributed tracing tools to ensure the observability of systems composed of microservices",
+     "start": 16370,
+     "end": 16522
+    }
+   },
    "evidence": [
     {
      "quote": "the use of log aggregation and metrics aggregation as well as distributed tracing tools",
@@ -1462,6 +1517,16 @@
     "technology.technologyfunction",
     "motivation.principle"
    ],
+   "data": {
+    "service_type": "monitoring"
+   },
+   "data_evidence": {
+    "service_type": {
+     "quote": "the use of log aggregation and metrics aggregation as well as distributed tracing tools to ensure the observability of systems composed of microservices",
+     "start": 16370,
+     "end": 16522
+    }
+   },
    "evidence": [
     {
      "quote": "metrics aggregation",
@@ -1489,6 +1554,16 @@
     "technology.systemsoftware",
     "motivation.principle"
    ],
+   "data": {
+    "service_type": "monitoring"
+   },
+   "data_evidence": {
+    "service_type": {
+     "quote": "the use of log aggregation and metrics aggregation as well as distributed tracing tools to ensure the observability of systems composed of microservices",
+     "start": 16370,
+     "end": 16522
+    }
+   },
    "evidence": [
     {
      "quote": "distributed tracing tools",
@@ -1581,6 +1656,13 @@
    ],
    "data": {
     "node_type": "container"
+   },
+   "data_evidence": {
+    "node_type": {
+     "quote": "The service instance and sidecar proxy share a container",
+     "start": 17337,
+     "end": 17393
+    }
    },
    "evidence": [
     {

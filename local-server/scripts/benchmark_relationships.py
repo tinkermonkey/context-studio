@@ -471,6 +471,7 @@ def record_r0(take: int, documents: list[str], gold: bool, cassettes: Path, ledg
                 document_id,
                 target,
                 functools.partial(GivenIndividualsService, placement=placement),
+                attribute_fill=False,  # recorded before #2084: no fill_attributes call
             )
         )
         latency = time.perf_counter() - began
