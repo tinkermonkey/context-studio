@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797347437782-de4dthokx",
+  "changesetName": "asbuilt-2084-attribute-gold",
+  "gitHead": "6de30cfd1c7262b8edb8a850c21300f502b4196e",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-15T15:11:12.066Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.the-attribute-check-proposes-values-and-writes-the-verdicts-back",
+      "file": "local-server/tests/unit/scripts/test_extraction_benchmark_attributes.py",
+      "symbol": "TestRewriteAttributes",
+      "name": "The attribute check proposes values and writes the verdicts back",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.attribute-values-are-scored-on-found-individuals",
+      "file": "local-server/tests/unit/test_harness_benchmark.py",
+      "symbol": "TestAttributeScoring",
+      "name": "Attribute values are scored on found individuals",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "testing.testcasesketch.attribute-values-are-scored-on-found-individuals::tests::data-model.objectschema.benchmark-gold-schema-change",
+    "testing.testcasesketch.seeded-errors-are-built-and-scored-offline::tests::data-model.objectschema.benchmark-gold-schema-change"
+  ],
+  "suggestedDeletes": []
+}

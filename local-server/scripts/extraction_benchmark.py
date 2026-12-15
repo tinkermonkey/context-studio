@@ -68,6 +68,7 @@ from tests.integration.pipelines._harness.benchmark import (
     SchemaSnapshot,
     benchmark_documents,
     load_gold,
+    load_schema_bundle,
     name_key,
     score,
     validate_gold,
@@ -1565,7 +1566,11 @@ def _refuse_unwritten_checks(
         metadata = proposal.get("client_metadata") or {}
         if GOLD_CHECK_KEY not in metadata:
             continue
-        what = "spurious candidates" if metadata[GOLD_CHECK_KEY].get("candidates") else "gold"
+        what = (
+            "spurious candidates"
+            if metadata[GOLD_CHECK_KEY].get("candidates")
+            else ("attribute values" if metadata[GOLD_CHECK_KEY].get("attributes") else "gold")
+        )
         if proposal.get("status") == "open":
             raise SystemExit(
                 f"Proposal {proposal['id']} still holds {what} to review: finish it and "
@@ -1811,15 +1816,283 @@ def check_duplicates(api: Any, schema: Any, document_id: str, path: Path) -> dic
     return proposal
 
 
+def describe_values(reference: str, cls: Mapping[str, Any] | None, names: Collection[str]) -> str:
+    """
+    What a reviewer needs to judge an individual's values: its class (title,
+    reference, definition) and each attribute's definition and allowed values.
+    """
+    if cls is None:
+        return f"Class {reference}"
+    lines = [
+        f"Class: {cls.get('title') or reference} ({reference}). {cls.get('description') or ''}"
+    ]
+    attributes = {a["identifier"]: a for a in cls.get("attributes", ())}
+    for name in names:
+        attribute = attributes.get(name, {})
+        line = f"{name}: {(attribute.get('description') or 'no definition').rstrip('.')}."
+        if attribute.get("allowed_values"):
+            line += f" Allowed: {', '.join(map(str, attribute['allowed_values']))}."
+        lines.append(line)
+    return "\n\n".join(lines)
+
+
+def attribute_operations(
+    gold: dict[str, Any],
+    entity_of: Mapping[str, str],
+    source_id: str,
+    classes: Mapping[str, Mapping[str, Any]] | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any], list[str]]:
+    """
+    A gold file's attribute values no person has checked yet, as the
+    operations of a proposal to review (#2084): one update per individual of
+    the attribute check dataset, setting its unchecked values, with the
+    passage that states each (a proposal changes an entity's data_properties
+    once).
+
+    Args:
+        entity_of: Gold key -> the dataset's individual under one of its gold names
+        classes: Class reference -> the schema bundle's class (title,
+            description, attributes): each operation's rationale describes
+            the class and the attributes it sets (describe_values)
+
+    Returns:
+        The operations, {seq: {key, attributes}} for write-gold, and the gold
+        keys left out for want of an individual in the dataset
+    """
+    operations: list[dict[str, Any]] = []
+    mapping: dict[str, Any] = {}
+    missing: list[str] = []
+    for item in gold["individuals"]:
+        evidence = item.get("data_evidence") or {}
+        values = {
+            name: value
+            for name, value in (item.get("data") or {}).items()
+            if name in evidence and not evidence[name].get("checked")
+        }
+        if not values:
+            continue
+        if item["key"] not in entity_of:
+            missing.append(item["key"])
+            continue
+        seq = len(operations) + 1
+        mapping[str(seq)] = {"key": item["key"], "attributes": list(values)}
+        operations.append(
+            {
+                "seq": seq,
+                "op": "update",
+                "kind": "individual",
+                "target_id": entity_of[item["key"]],
+                "fields": {"data_properties": values},
+                "rationale": describe_values(
+                    item["class"], (classes or {}).get(item["class"]), list(values)
+                ),
+                "notes": (
+                    "; ".join(f"{name} = {json.dumps(value)}" for name, value in values.items())
+                    + ". Accept if the passages state them; else reject, noting the right"
+                    " value of any that is wrong and any to keep"
+                ),
+                "evidence": _evidence([evidence[name] for name in values], source_id),
+            }
+        )
+    return operations, mapping, missing
+
+
+def _attribute_dataset(api: Any, schema: Any, document_id: str) -> tuple[dict[str, Any], str]:
+    """
+    The dataset an attribute check updates, `gold-attributes-<document>`,
+    and its copy of source.md: made on first use with the gold individuals
+    (title and class, no values, no relationships), applied as load does, so
+    there is an individual for each value to set.
+    """
+    gold = _gold_json(document_id)
+    identifier = f"gold-attributes-{document_id}"
+    dataset = _dataset(api, schema.taxonomy_id, identifier)
+    if dataset is not None:
+        if not _items(api.get("/api/individuals", dataset_id=dataset["id"], limit=1)):
+            raise SystemExit(
+                f"{identifier} has no individuals: an earlier check stopped while loading them. "
+                "Delete the dataset in the app and run the check again"
+            )
+        return dataset, _check_source(api, schema, identifier, document_id)["id"]
+    title = gold["document"]["title"]
+    dataset = api.post(
+        "/api/datasets",
+        {
+            "taxonomy_id": schema.taxonomy_id,
+            "identifier": identifier,
+            "title": f"Attribute check: {title}",
+        },
+    )
+    source = _add_source(api, schema, identifier, document_id, title)
+    body = {
+        "taxonomy_id": schema.taxonomy_id,
+        "title": f"Gold individuals: {title}",
+        "rationale": (
+            f"The individuals of {document_id}'s gold file without their attribute values, "
+            "for an attribute check to set them. Loaded by scripts/extraction_benchmark.py."
+        ),
+        "source": "user",
+        "source_detail": f"extraction-benchmark:{document_id}:attributes",
+        "dataset_id": dataset["id"],
+        "operations": [
+            {
+                **operation,
+                "fields": {k: v for k, v in operation["fields"].items() if k != "data_properties"},
+            }
+            for operation in _operations({**gold, "relationships": []}, schema, source["id"])
+        ],
+    }
+    proposal = api.post("/api/proposals", body)
+    pending = [o["id"] for o in proposal["operations"] if o["status"] == "pending"]
+    if pending:
+        proposal = api.post(f"/api/proposals/{proposal['id']}/apply", {"operation_ids": pending})
+    failed = [o for o in proposal["operations"] if o["status"] not in ("applied", "auto_applied")]
+    if failed:
+        raise ApiError(f"{len(failed)} of the gold individuals did not apply in {identifier!r}")
+    return dataset, source["id"]
+
+
+def check_attributes(api: Any, schema: Any, document_id: str) -> dict[str, Any]:
+    """
+    Propose a document's unchecked attribute values for a person to check,
+    in its attribute check dataset (_attribute_dataset, attribute_operations).
+
+    Raises:
+        SystemExit: If an attribute check there is still open or not written
+            back, there is no unchecked value, or the proposal came back with
+            operations applied
+    """
+    gold = _gold_json(document_id)
+    missing_classes = sorted({i["class"] for i in gold["individuals"]} - set(schema.class_id))
+    if missing_classes:
+        raise ApiError(f"The workspace schema lacks classes gold uses: {missing_classes}")
+    dataset, source_id = _attribute_dataset(api, schema, document_id)
+    identifier = dataset["identifier"]
+    _refuse_unwritten_checks(api, schema, document_id, dataset["id"], "attribute values")
+    entity_of = _gold_entities(api, load_gold(document_id), dataset["id"])
+    bundle = load_schema_bundle(BENCHMARK_DIR)
+    classes = {class_reference(c, None): c for c in bundle["classes"]}
+    operations, mapping, missing = attribute_operations(gold, entity_of, source_id, classes)
+    if missing:
+        print(
+            f"  note: left out the values of {missing}: dataset {identifier!r} has no "
+            "individual under their gold names"
+        )
+    if not operations:
+        raise SystemExit(f"{document_id}: every attribute value in gold is checked")
+    title = gold["document"]["title"]
+    body = {
+        "taxonomy_id": schema.taxonomy_id,
+        "title": f"Attribute values: {title}",
+        "rationale": (
+            f"The attribute values gold records for {document_id}'s individuals, an update per "
+            "individual with the passage that states each value. Accept one whose passages "
+            "state its values; reject one that has a wrong value, noting the right value and "
+            "any to keep. scripts/extraction_benchmark.py write-gold writes the verdicts back."
+        ),
+        "source": "pipeline",
+        "source_detail": f"extraction-benchmark:{document_id}:attributes",
+        "dataset_id": dataset["id"],
+        # A person decides every value: no approval policy applies any of it (#1628)
+        "review_only": True,
+        "operations": operations,
+        "client_metadata": {
+            "source_id": source_id,
+            "origin": {
+                "pipeline_type": "individual_extraction",
+                "implementation_id": GOLD_CHECK_IMPLEMENTATION,
+                "configuration_ref": "attributes",
+                "configuration_version": 1,
+                "digest": gold_digest(document_id),
+            },
+            GOLD_CHECK_KEY: {
+                "document": document_id,
+                "split": split_of(document_id),
+                "elements": {},
+                "relationships": {},
+                "attributes": mapping,
+            },
+        },
+    }
+    api.post("/api/proposals", body, dry_run="true")
+    proposal = api.post("/api/proposals", body)
+    problem = _created(proposal, {"dataset": identifier})
+    if problem is not None:
+        raise SystemExit(f"{document_id}: {problem}")
+    return proposal
+
+
+def rewrite_attributes(
+    gold: dict[str, Any], proposal: dict[str, Any], decisions: list[dict[str, Any]]
+) -> GoldRewrite:
+    """
+    A gold file with an attribute check's review written back (#2084); the
+    input is left as it is. A value accepted as proposed is marked checked in
+    its data_evidence; accepted with an edited value, it takes that value,
+    checked; a rejected update's values leave `data` and `data_evidence`, every
+    one of them (a value to keep is written back by hand), and the note on the
+    rejection is printed, to write a corrected value by hand.
+    Only a person's standing decision is a verdict.
+    """
+    result = copy.deepcopy(gold)
+    rewrite = GoldRewrite(result)
+    mapping = ((proposal.get("client_metadata") or {}).get(GOLD_CHECK_KEY) or {}).get(
+        "attributes", {}
+    )
+    by_operation = {d["operation_id"]: d for d in decisions if not d.get("superseded_at")}
+    items = {item["key"]: item for item in result["individuals"]}
+    for operation in proposal["operations"]:
+        target = mapping.get(str(operation["seq"]))
+        decision = by_operation.get(operation["id"])
+        if target is None or not _by_reviewer(decision):
+            continue
+        item = items.get(target["key"])
+        passages = (item or {}).get("data_evidence") or {}
+        names = [n for n in target["attributes"] if n in passages]
+        gone = [n for n in target["attributes"] if n not in passages]
+        if gone:
+            rewrite.notes.append(
+                f"{_origin(operation)}: {target['key']} {gone} no longer in the file; not written"
+            )
+        if item is None or not names:
+            continue
+        rewrite.origins[target["key"]] = _origin(operation)
+        if decision["decision"] in ("applied", "applied_with_edits"):
+            edited = (decision.get("applied_fields") or {}).get("data_properties") or {}
+            for name in names:
+                passages[name]["checked"] = _checked(decision, proposal["id"])
+                if name in edited and edited[name] != item["data"][name]:
+                    rewrite.notes.append(
+                        f"{_origin(operation)}: {name} {item['data'][name]!r} -> {edited[name]!r}"
+                    )
+                    item["data"][name] = edited[name]
+        elif decision["decision"] == "rejected":
+            for name in names:
+                del item["data"][name]
+                del passages[name]
+            for field_name in ("data", "data_evidence"):
+                if not item[field_name]:
+                    del item[field_name]
+            note = decision.get("reason") or operation.get("reason") or ""
+            rewrite.notes.append(
+                f"{_origin(operation)}: {target['key']} {names} removed"
+                + (f"; the note says: {note}" if note else "")
+            )
+    return rewrite
+
+
 def cmd_check(args: argparse.Namespace) -> int:
     document_id = _documents([args.document])[0]
     if validate_gold(document_id):
         raise SystemExit(f"{document_id}: gold file has problems; run validate")
     api = Api(args.base_url)
     schema = Schema(api, args.taxonomy, args.reference_source)
-    if args.spurious and args.duplicates:
-        raise SystemExit("Pass --spurious or --duplicates, not both")
-    if args.spurious:
+    if sum(bool(flag) for flag in (args.spurious, args.duplicates, args.attributes)) > 1:
+        raise SystemExit("Pass one of --spurious, --duplicates and --attributes")
+    if args.attributes:
+        proposal = check_attributes(api, schema, document_id)
+        what = "attribute values proposal"
+    elif args.spurious:
         proposal = check_candidates(api, schema, document_id, args.min_runs)
         what = "spurious candidates proposal"
     elif args.duplicates:
@@ -1830,7 +2103,8 @@ def cmd_check(args: argparse.Namespace) -> int:
         what = "gold check proposal"
     print(
         f"{document_id}: {what} {proposal['id']} with "
-        f"{len(proposal['operations'])} operations in dataset 'gold-check-{document_id}'"
+        f"{len(proposal['operations'])} operations in dataset "
+        f"'gold-{'attributes' if args.attributes else 'check'}-{document_id}'"
     )
     print(f"Review it at /app/proposals/{proposal['id']}")
     return 0
@@ -1874,7 +2148,11 @@ def gold_check_problem(proposal: dict[str, Any], document_id: str, taxonomy_id: 
 
 def written_by(gold: dict[str, Any], proposal_id: str) -> bool:
     """Whether a previous write-gold of this proposal wrote this gold file."""
-    entries = [*gold["individuals"], *gold["relationships"]]
+    entries = [
+        *gold["individuals"],
+        *gold["relationships"],
+        *(p for i in gold["individuals"] for p in (i.get("data_evidence") or {}).values()),
+    ]
     return any((e.get("checked") or {}).get("proposal") == proposal_id for e in entries)
 
 
@@ -1923,24 +2201,31 @@ def cmd_write_gold(args: argparse.Namespace) -> int:
             f"{gold_digest(document_id)}, not {digest}); its decisions are written onto the "
             "file as it is now"
         )
-    rewrite = rewrite_gold(
-        gold,
-        proposal,
-        decisions,
-        schema.class_ref,
-        SchemaSnapshot.load().attributes,
-        {property_id: triple[1] for property_id, triple in schema.property_triple.items()},
-        # A create accepted as any gold individual of the dataset finds its key (#2135)
-        (
-            {
-                entity_id: key
-                for key, entity_id in _gold_entities(
-                    api, load_gold(document_id), proposal["dataset_id"]
-                ).items()
-            }
-            if proposal.get("dataset_id")
-            else None
-        ),
+    attribute_check = bool(
+        ((proposal.get("client_metadata") or {}).get(GOLD_CHECK_KEY) or {}).get("attributes")
+    )
+    rewrite = (
+        rewrite_attributes(gold, proposal, decisions)
+        if attribute_check
+        else rewrite_gold(
+            gold,
+            proposal,
+            decisions,
+            schema.class_ref,
+            SchemaSnapshot.load().attributes,
+            {property_id: triple[1] for property_id, triple in schema.property_triple.items()},
+            # A create accepted as any gold individual of the dataset finds its key (#2135)
+            (
+                {
+                    entity_id: key
+                    for key, entity_id in _gold_entities(
+                        api, load_gold(document_id), proposal["dataset_id"]
+                    ).items()
+                }
+                if proposal.get("dataset_id")
+                else None
+            ),
+        )
     )
     for note in rewrite.notes:
         print(f"  note: {note}")
@@ -2000,6 +2285,7 @@ def predictions_from_proposal(
                     for e in operation.get("evidence", ())
                     if isinstance(e.get("start"), int) and isinstance(e.get("end"), int)
                 ),
+                data=dict(fields.get("data_properties") or {}),
             )
         )
     for operation in operations:
@@ -2235,6 +2521,14 @@ def main() -> int:
         help=(
             "Instead, propose the near-duplicate sets this file names (see duplicate_sets) for a"
             " person to fold together, in the document's gold check dataset"
+        ),
+    )
+    check.add_argument(
+        "--attributes",
+        action="store_true",
+        help=(
+            "Instead, propose gold's unchecked attribute values, one per operation with the"
+            " passage that states it, in the document's gold check dataset"
         ),
     )
     check.add_argument(

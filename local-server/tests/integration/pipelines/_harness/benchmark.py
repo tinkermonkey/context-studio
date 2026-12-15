@@ -18,6 +18,8 @@ Scoring answers four questions about a run:
 - Did it state the relationships? (recall over the gold relationships, and
   over those whose two ends it found; precision is a lower bound, because gold
   relationships are the plainly stated ones, not all the correct ones)
+- Did it set the attribute values the text states? (precision and recall of
+  the values on the gold individuals it found, #2084)
 
 A predicted individual matches a gold individual by name (title or alias,
 ignoring case, markdown and a plural ending; deliberately not the pipeline's
@@ -71,6 +73,10 @@ MIN_PASSAGE_OVERLAP = 0.5
 # Share of a predicted title's words that must come from a gold passage, and the fewest words.
 MIN_TITLE_COVERAGE = 0.7
 MIN_TITLE_WORDS = 3
+
+# Attributes whose values are prose (a description in other words), never
+# scored; object- and array-valued attributes are not scored either (#2084).
+UNSCORED_ATTRIBUTES = frozenset({"documentation", "description", "summary", "examples", "example"})
 
 _PUNCTUATION = re.compile(r"[`*_\"“”()\[\]{}<>]")
 _APOSTROPHES = re.compile(r"['‘’ʼ´]")
@@ -143,6 +149,8 @@ class GoldIndividual:
     # A review found the schema needs to change for it (#2131): it is typed by
     # today's schema, which may not fit it
     schema_dependent: bool = False
+    # The attribute values the text states (gold.json `data`), #2084
+    data: Mapping[str, Any] = field(default_factory=dict)
 
     @property
     def layer(self) -> str:
@@ -190,6 +198,8 @@ class Predicted:
     title: str
     class_refs: tuple[str, ...]
     evidence: tuple[Passage, ...] = ()
+    # The attribute values the run set (its create's data_properties)
+    data: Mapping[str, Any] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -224,6 +234,7 @@ def load_gold(document_id: str, directory: Path = BENCHMARK_DIR) -> Gold:
                 aliases=tuple(item.get("aliases", ())),
                 evidence=tuple(_passage(e) for e in item.get("evidence", ())),
                 schema_dependent=SCHEMA_CHANGE_KEY in item,
+                data=item.get("data") or {},
             )
             for item in data["individuals"]
         ),
@@ -356,6 +367,13 @@ def validate_gold(document_id: str, directory: Path = BENCHMARK_DIR) -> list[str
                 problems.append(f"{key}: {item['class']} has no attribute {name}")
             elif allowed and value not in allowed:
                 problems.append(f"{key}: {name}={value!r} is not one of {allowed}")
+        # The passage that states each value, and a person's check of it (#2084)
+        data_evidence = item.get("data_evidence") or {}
+        for name in sorted(set(data_evidence) - set(item.get("data") or {})):
+            problems.append(f"{key}: data_evidence for {name}, which has no value")
+        for name, passage in data_evidence.items():
+            check_evidence(f"{key} {name}", [passage])
+            check_checked(f"{key} {name}", passage)
         check_evidence(key, item.get("evidence", ()))
         check_checked(key, item)
         check_schema_change(key, item)
@@ -486,6 +504,10 @@ class BenchmarkScore:
     duplicates: list[str]
     excluded_hits: list[str]
     missed_relationships: list[str]
+    # Attribute values on found individuals that differ from gold: a value gold
+    # has that the run did not set (or set otherwise), or one the run set that
+    # gold lacks
+    attribute_errors: list[dict[str, Any]] = field(default_factory=list)
 
     def to_json(self) -> dict[str, Any]:
         return {
@@ -499,6 +521,7 @@ class BenchmarkScore:
             "duplicates": self.duplicates,
             "excluded_hits": self.excluded_hits,
             "missed_relationships": self.missed_relationships,
+            "attribute_errors": self.attribute_errors,
         }
 
 
@@ -736,6 +759,9 @@ def score(
     metrics["relationship_precision"] = _ratio(correct, distinct)
     metrics["relationship_precision_resolved"] = _ratio(correct, len(resolved))
 
+    attributes = score_attributes(gold, predicted, matches)
+    metrics.update(attributes.metrics)
+
     by_layer: dict[str, dict[str, float]] = {}
     for layer in sorted({g.layer for g in gold.individuals}):
         members = [g for g in gold.individuals if g.layer == layer]
@@ -770,6 +796,7 @@ def score(
             "schema_dependent_relationships": sum(
                 1 for r in gold.relationships if r.schema_dependent
             ),
+            **attributes.counts,
         },
         by_layer=by_layer,
         missed=[
@@ -804,15 +831,121 @@ def score(
             f"{gold_by_key[s].title} {p} {gold_by_key[o].title}"
             for s, p, o in sorted(gold_triples - stated)
         ],
+        attribute_errors=attributes.errors,
     )
 
 
+@dataclass
+class AttributeScore:
+    """How a run's attribute values compare with gold's, on one document."""
+
+    metrics: dict[str, float]
+    counts: dict[str, int]
+    errors: list[dict[str, Any]]
+
+
+def scored_values(data: Mapping[str, Any]) -> dict[str, Any]:
+    """The values of `data` that are scored: not prose, not objects or arrays."""
+    return {
+        name: value
+        for name, value in data.items()
+        if name not in UNSCORED_ATTRIBUTES
+        and value is not None
+        and not isinstance(value, (dict, list, tuple))
+    }
+
+
+def value_key(value: Any) -> tuple[str, Any]:
+    """
+    A value as it is compared: a string ignoring case and runs of whitespace,
+    anything else as it is, with its kind, so true never equals 1.
+    """
+    if isinstance(value, str):
+        return ("text", " ".join(value.split()).casefold())
+    if isinstance(value, bool):
+        return ("boolean", value)
+    if isinstance(value, (int, float)):
+        return ("number", float(value))
+    return ("other", repr(value))
+
+
+# The counts the attribute measures come from (score_attributes)
+ATTRIBUTE_COUNTS = ("gold_values", "gold_values_found", "predicted_values", "correct_values")
+
+
+def score_attributes(
+    gold: Gold, predicted: Sequence[Predicted], matches: Mapping[int, GoldIndividual]
+) -> AttributeScore:
+    """
+    Score the attribute values a run set on the gold individuals it found,
+    against the values gold records (#2084). Each found individual is read from
+    the prediction that found it. A value is correct when gold has the same
+    value for the attribute. Precision is over the values the run set on found
+    individuals (one for an attribute gold has no value for is wrong); recall
+    is over gold's values on found individuals, so a value left unset counts
+    against it, and `attribute_recall_all` is over every gold value. Values on
+    predictions that found nothing are counted, not scored.
+    """
+    gold_found = predicted_found = correct = 0
+    errors: list[dict[str, Any]] = []
+    for index, individual in sorted(matches.items(), key=lambda m: m[1].key):
+        expected = scored_values(individual.data)
+        given = scored_values(predicted[index].data)
+        gold_found += len(expected)
+        predicted_found += len(given)
+        for name in sorted(set(expected) | set(given)):
+            if name in expected and name in given:
+                if value_key(expected[name]) == value_key(given[name]):
+                    correct += 1
+                    continue
+            errors.append(
+                {
+                    "key": individual.key,
+                    "attribute": name,
+                    "gold": expected.get(name),
+                    "predicted": given.get(name),
+                }
+            )
+    gold_values = sum(len(scored_values(g.data)) for g in gold.individuals)
+    elsewhere = sum(len(scored_values(p.data)) for i, p in enumerate(predicted) if i not in matches)
+    counts = {
+        "gold_values": gold_values,
+        "gold_values_found": gold_found,
+        "predicted_values": predicted_found,
+        "correct_values": correct,
+        "predicted_values_unmatched": elsewhere,
+    }
+    return AttributeScore(metrics=attribute_metrics(counts), counts=counts, errors=errors)
+
+
+def attribute_metrics(counts: Mapping[str, int]) -> dict[str, float]:
+    """Attribute precision, recall, F1 and recall over every gold value, from their counts."""
+    correct = counts["correct_values"]
+    precision = _ratio(correct, counts["predicted_values"])
+    recall = _ratio(correct, counts["gold_values_found"])
+    return {
+        "attribute_precision": precision,
+        "attribute_recall": recall,
+        "attribute_f1": _f1(precision, recall),
+        "attribute_recall_all": _ratio(correct, counts["gold_values"]),
+    }
+
+
 def mean_metrics(scores: Sequence[BenchmarkScore]) -> dict[str, float]:
-    """The mean of each metric over several documents' scores ({} for none)."""
+    """
+    The mean of each metric over several documents' scores ({} for none). The
+    attribute measures are pooled instead: their counts are summed over the
+    documents, so a document with no values to score (none in gold, or none
+    set) adds nothing rather than a zero.
+    """
     if not scores:
         return {}
     names = scores[0].metrics.keys()
-    return {name: round(sum(s.metrics[name] for s in scores) / len(scores), 4) for name in names}
+    means = {name: sum(s.metrics[name] for s in scores) / len(scores) for name in names}
+    if "correct_values" in scores[0].counts:
+        pooled = {name: sum(s.counts[name] for s in scores) for name in ATTRIBUTE_COUNTS}
+        means.update(attribute_metrics(pooled))
+    return {name: round(value, 4) for name, value in means.items()}
 
 
 def failure_counts(scores: Sequence[BenchmarkScore]) -> dict[str, int]:

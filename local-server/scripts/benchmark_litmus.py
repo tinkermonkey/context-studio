@@ -297,6 +297,7 @@ async def plan_take(
         document_id,
         cast(BenchmarkTarget, base_target()),
         orchestrator_services={"litmus_advisor": advisor},
+        attribute_fill=False,  # recorded before #2084: no fill_attributes call
     )
     if chain.misses:
         raise RuntimeError(f"{document_id} take {take}: its cassette no longer answers")

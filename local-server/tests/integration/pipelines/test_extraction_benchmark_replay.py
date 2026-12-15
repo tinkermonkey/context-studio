@@ -474,11 +474,34 @@ def test_a_summary_says_what_was_run():
 # wikimedia_enterprise (holdout): find_then_type 0.4456 / 0.5267 dev typed /
 # found F1 and 0.4839 holdout typed F1; single_call 0.535 / 0.598 and 0.6178.
 COMMITTED_SCORES = {
-    FIND_THEN_TYPE: {"dev": {"typed_f1": 0.3677, "f1": 0.4186}, "holdout": {"typed_f1": 0.219}},
+    # Attribute precision and recall (#2084) are over found individuals, against
+    # the owner-checked values, pooled over a split's documents; the holdout's rest on
+    # a few values, so a take moves them by tenths (the attribute-fill experiment page)
+    FIND_THEN_TYPE: {
+        "dev": {
+            "typed_f1": 0.3677,
+            "f1": 0.4186,
+            "attribute_precision": 0.5,
+            "attribute_recall": 0.1324,
+        },
+        "holdout": {"typed_f1": 0.219, "attribute_precision": 1.0, "attribute_recall": 0.125},
+    },
     # One take per document (2026-11-17 for the first three, the rest for
     # #1968), stated on its experiment page; the loop has no backlog for it,
     # so no ledger baseline
-    SINGLE_CALL: {"dev": {"typed_f1": 0.5764, "f1": 0.6086}, "holdout": {"typed_f1": 0.5814}},
+    SINGLE_CALL: {
+        "dev": {
+            "typed_f1": 0.5764,
+            "f1": 0.6086,
+            "attribute_precision": 0.6667,
+            "attribute_recall": 0.4124,
+        },
+        "holdout": {
+            "typed_f1": 0.5814,
+            "attribute_precision": 0.5263,
+            "attribute_recall": 0.4762,
+        },
+    },
 }
 # The documents the per-document typed F1 floors below were set on. The seven
 # #1968 added only have to replay: their scores are what they are.

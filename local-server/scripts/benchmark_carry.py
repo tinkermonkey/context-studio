@@ -40,13 +40,13 @@ import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Literal, cast
+from typing import Any, cast
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from domain.pipelines.exceptions import PipelineExecutionError  # noqa: E402
 from domain.pipelines.individual_extraction.find_then_type import CARRY_SETTING  # noqa: E402
-from domain.pipelines.ports import LLMProvider, LLMResponse  # noqa: E402
+from domain.pipelines.ports import LLMProvider  # noqa: E402
 from scripts.benchmark_external import Ledger  # noqa: E402
 from scripts.benchmark_pre_review import metered_router  # noqa: E402
 from scripts.benchmark_replay import (  # noqa: E402
@@ -58,16 +58,13 @@ from scripts.benchmark_replay import (  # noqa: E402
     resolve_target,
     summarize,
 )
-from scripts.benchmark_takes import replay_take  # noqa: E402
+from scripts.benchmark_takes import ReuseThenCall, replay_take  # noqa: E402
 from scripts.benchmark_takes import take_path as default_takes_path  # noqa: E402
 from tests.integration.pipelines._harness.benchmark import (  # noqa: E402
     BENCHMARK_DIR,
     benchmark_documents,
 )
-from tests.integration.pipelines._harness.cassettes import (  # noqa: E402
-    RecordingLLMProvider,
-    _compute_prompt_hash,
-)
+from tests.integration.pipelines._harness.cassettes import RecordingLLMProvider  # noqa: E402
 
 CARRY = 50
 # Take 1 pairs with the committed recording: recorded on 2026-12-15 (#2192),
@@ -113,71 +110,6 @@ def take_path(document_id: str, take: int) -> Path:
     return CARRY_DIR / f"take{take}" / f"{document_id}.json"
 
 
-class ReuseThenCall:
-    """
-    Answers a prompt from a recorded take when it holds it, else calls the
-    model. `reused` and `called` count the two.
-    """
-
-    def __init__(self, recorded: Path, live: Any) -> None:
-        self._recorded: dict[str, dict[str, Any]] = json.loads(recorded.read_text())
-        self._live = live
-        self.reused = 0
-        self.called = 0
-
-    def complete(
-        self,
-        system_prompt: str,
-        user_prompt: str,
-        model: str,
-        temperature: float = 0.0,
-        max_tokens: int = 2000,
-        response_format: Literal["json", "text"] | None = None,
-        timeout: float | None = None,
-        seed: int | None = None,
-        effort: str | None = None,
-    ) -> LLMResponse:
-        key = _compute_prompt_hash(system_prompt, user_prompt, model, temperature, seed)
-        entry = self._recorded.get(key)
-        if entry is not None:
-            self.reused += 1
-            return LLMResponse(
-                content=entry["content"],
-                tokens_in=entry["tokens_in"],
-                tokens_out=entry["tokens_out"],
-                duration_ms=0.0,
-                finish_reason=entry["finish_reason"],
-                model=entry["model"],
-            )
-        self.called += 1
-        return cast(
-            LLMResponse,
-            self._live.complete(
-                system_prompt=system_prompt,
-                user_prompt=user_prompt,
-                model=model,
-                temperature=temperature,
-                max_tokens=max_tokens,
-                response_format=response_format,
-                timeout=timeout,
-                seed=seed,
-                **({"effort": effort} if effort is not None else {}),
-            ),
-        )
-
-    async def complete_async(self, **kwargs: Any) -> LLMResponse:
-        return await asyncio.to_thread(lambda: self.complete(**kwargs))
-
-    def forget(self, **kwargs: Any) -> None:
-        self._live.forget(**kwargs)
-
-    def is_model_available(self, model: str) -> bool:
-        return bool(self._live.is_model_available(model))
-
-    def list_available_models(self) -> list[str]:
-        return cast(list[str], self._live.list_available_models())
-
-
 def default_take_path(document_id: str, take: int) -> Path:
     """The default's take `take` of a document (scripts/benchmark_takes.py)."""
     return default_takes_path(resolve_target("single_call"), document_id, take)
@@ -200,8 +132,13 @@ def record(take: int, documents: list[str], budget: float, base: Path | None) ->
         began = time.perf_counter()
         try:
             asyncio.run(
+                # Recorded before #2084: no fill_attributes call
                 extract_document(
-                    benchmark_ontology(), cast(LLMProvider, recorder), document_id, target
+                    benchmark_ontology(),
+                    cast(LLMProvider, recorder),
+                    document_id,
+                    target,
+                    attribute_fill=False,
                 )
             )
         except PipelineExecutionError as exc:
@@ -244,10 +181,14 @@ def score_takes() -> dict[str, Any]:
             continue
         pairs[take] = {
             "carry": _arm(
-                asyncio.run(replay_take(carry_target(), take, lambda d: take_path(d, take))),
+                asyncio.run(
+                    replay_take(
+                        carry_target(), take, lambda d: take_path(d, take), attribute_fill=False
+                    )
+                ),
                 carry_target(),
             ),
-            "default": _arm(asyncio.run(replay_take(default, take)), default),
+            "default": _arm(asyncio.run(replay_take(default, take, attribute_fill=False)), default),
         }
     deltas: dict[int, dict[str, float]] = {}
     for take, pair in pairs.items():

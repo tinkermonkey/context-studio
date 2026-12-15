@@ -12,7 +12,15 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(
 
 from scripts import benchmark_takes
 from scripts.benchmark_replay import cassette_path, resolve_target
-from scripts.benchmark_takes import ledger_cost, recorded_takes, score_takes, spread, take_path
+from scripts.benchmark_takes import (
+    fill,
+    ledger_cost,
+    recorded_takes,
+    score_takes,
+    spread,
+    take_path,
+)
+from tests.integration.pipelines._harness.cassettes import _compute_prompt_hash
 
 
 def test_take_one_is_the_committed_recording_and_later_takes_have_folders_of_their_own():
@@ -69,7 +77,13 @@ def test_only_takes_scored_whole_count_toward_the_spread_and_the_paired_deltas(m
     # take 2 of find_then_type was not recorded: it must not move either implementation's
     # spread, nor appear among the paired deltas; take 3 is scored for both.
     typed = {("single_call", 2): 0.6, ("single_call", 3): 0.5, ("find_then_type", 3): 0.3}
-    measures = {"typed_f1": 0.0, "f1": 0.0, "relationship_recall": 0.0}
+    measures = {
+        "typed_f1": 0.0,
+        "f1": 0.0,
+        "relationship_recall": 0.0,
+        "attribute_precision": 0.0,
+        "attribute_recall": 0.0,
+    }
 
     async def replay(target, take):
         value = typed.get((target.implementation, take))
@@ -100,3 +114,65 @@ def test_only_takes_scored_whole_count_toward_the_spread_and_the_paired_deltas(m
     assert find["document_spread"] == {"a": {"mean": 0.3, "range": 0.0, "sd": 0.0}}
     assert list(report["paired_deltas"]["by_take"]) == [3]
     assert report["paired_deltas"]["by_take"][3]["dev_typed_f1"] == 0.2
+
+
+def test_fill_adds_the_new_answers_to_the_take_and_keeps_the_recorded_ones(tmp_path, monkeypatch):
+    # The take answers the find prompt; the fill prompt is new and goes to the model
+    model = "claude-test"
+    found = _compute_prompt_hash("find", "doc", model, 0.0, None)
+    unused = "an answer no prompt of this run asks for"
+    path = tmp_path / "edit_check.json"
+    recorded = {
+        found: {
+            "content": "{}",
+            "tokens_in": 1,
+            "tokens_out": 1,
+            "model": model,
+            "finish_reason": "stop",
+        },
+        unused: {
+            "content": "{}",
+            "tokens_in": 1,
+            "tokens_out": 1,
+            "model": model,
+            "finish_reason": "stop",
+        },
+    }
+    path.write_text(json.dumps(recorded))
+    live_calls = []
+
+    class Live:
+        def complete(self, **kwargs):
+            live_calls.append(kwargs["system_prompt"])
+            return SimpleNamespace(
+                content='{"individuals": []}',
+                tokens_in=5,
+                tokens_out=3,
+                duration_ms=1.0,
+                finish_reason="stop",
+                model=model,
+            )
+
+    async def extract(ontology, provider, document_id, target, **kwargs):
+        provider.complete(system_prompt="find", user_prompt="doc", model=model)
+        provider.complete(system_prompt="fill", user_prompt="doc", model=model)
+        return [], []
+
+    monkeypatch.setattr(benchmark_takes, "take_path", lambda target, document, take: path)
+    monkeypatch.setattr(benchmark_takes, "metered_router", lambda ledger, where, phase: Live())
+    monkeypatch.setattr(benchmark_takes, "extract_document", extract)
+    monkeypatch.setattr(benchmark_takes, "benchmark_ontology", lambda: None)
+    monkeypatch.setattr(benchmark_takes, "FILL_LEDGER", tmp_path / "fill_ledger.jsonl")
+
+    fill("single_call", 1, ["edit_check"], 1.0)
+
+    assert live_calls == ["fill"]
+    saved = json.loads(path.read_text())
+    assert set(saved) == {found, unused, _compute_prompt_hash("fill", "doc", model, 0.0, None)}
+    assert saved[found] == recorded[found]
+    assert not (tmp_path / "edit_check.fill.json").exists()
+
+    # Run again, every prompt is answered: nothing is called and the file stays as it is
+    fill("single_call", 1, ["edit_check"], 1.0)
+    assert live_calls == ["fill"]
+    assert json.loads(path.read_text()) == saved

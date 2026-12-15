@@ -236,5 +236,12 @@
     "tokens_out": 2953,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
+  },
+  "4bd3361d588ca61ad43a0b6a3240c38867a902dfc84e217af9644a95043ef575": {
+    "content": "```json\n{\"individuals\": [\n{\"item\": 1, \"attributes\": {\"documentation\": \"Ruby on Rails application with a React.js front-end.\"}},\n{\"item\": 2, \"attributes\": {\"documentation\": \"React.js front-end of the Mastodon application.\"}},\n{\"item\": 3, \"attributes\": {\"documentation\": \"Ruby runtime, a prerequisite needed to run Mastodon.\"}},\n{\"item\": 4, \"attributes\": {\"documentation\": \"Node.js runtime, a prerequisite needed to run Mastodon.\"}},\n{\"item\": 5, \"attributes\": {\"documentation\": \"PostgreSQL, a prerequisite needed to run Mastodon.\"}},\n{\"item\": 6, \"attributes\": {\"documentation\": \"Redis, a prerequisite needed to run Mastodon.\"}},\n{\"item\": 7, \"attributes\": {\"documentation\": \"Optional environment file, not needed unless the installation must be customized.\"}},\n{\"item\": 8, \"attributes\": {\"description\": \"Admin account created automatically during db:seed, with the e-mail admin@localhost:3000.\"}},\n{\"item\": 9, \"attributes\": {\"artifact_type\": \"configuration\", \"documentation\": \"Top-level Docker configuration distributed with Mastodon, optimized for the production environment.\"}},\n{\"item\": 10, \"attributes\": {\"artifact_type\": \"configuration\", \"documentation\": \"Docker configuration nested in .devcontainer/, meant specifically for development and not production use.\"}},\n{\"item\": 11, \"attributes\": {\"documentation\": \"Finding that all of Mastodon's configuration has correct defaults for the development environment.\"}},\n{\"item\": 12, \"attributes\": {\"documentation\": \"Finding that the top-level Docker configuration, optimized for production, is an extremely bad fit for development.\"}},\n{\"item\": 13, \"attributes\": {\"artifact_type\": \"configuration\", \"documentation\": \"Docker configuration in .devcontainer/, meant specifically for development only and not for production use.\"}}\n]}\n```",
+    "tokens_in": 1885,
+    "tokens_out": 1735,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
   }
 }

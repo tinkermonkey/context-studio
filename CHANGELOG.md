@@ -8,6 +8,21 @@ What changed in each version of Context Studio, for the person using the app or 
 
 - The two-pass individual extraction implementation (id `default`, configuration `extraction-default`) is removed, with the Loop A and Loop B (variant tournament) scripts and its recordings. It scored about 0.10 typed F1 and had no benchmark recordings. `single_call` stays the default and `find_then_type` stays selectable. A run that names `default` is refused as an unknown implementation, and a configuration saved on it no longer runs. The triple corpus and the recognition episodes are kept as data. The Karpathy loop's Evaluate replays the benchmark through `benchmark_replay.py` directly (#2182)
 - `single_call` now lists up to 50 individuals from earlier chunks in each chunk's relate call (`carry_individuals: 50` in `extraction-single-call`), so it can propose relationships between individuals in different chunks. Over four paired takes on the benchmark it adds 0.048 dev and 0.072 holdout relationship recall on average (precision up too, typed F1 unchanged), for about $0.04 a document. The committed recording gained the new relate answers ($3.51), so the benchmark replays the new default. Relationship comparisons have their own noise thresholds, measured from four takes: recall 0.02 dev and 0.06 holdout, precision 0.10 and 0.12 (#2192)
+- The benchmark scores the attribute values extraction sets. The gold records 193 values on nine of the ten documents, each with the passage that states it, all checked by a person in the app's attribute check (`extraction_benchmark.py check --attributes`, then `write-gold`). Attribute precision and recall are scored over the gold individuals a run found and pooled over a split's documents, and pinned for `single_call` and `find_then_type`. Over four takes `single_call` sets a right value 70% of the time on dev and 63% on the holdout, and sets about 46% of the values a source states: most of the loss is values left unset, not wrong ones ($7.84) (#2084)
+
+### Advocates
+
+- Advocate opinions measured on schema changes to the DR spec: 40 operations, 28 changes a person accepted and 12 made to fail, three takes with lookups and three without. With lookups (the default) the panel's oppose-or-concern opinions are right 66% of the time and catch every bad change; its opposes alone are right 97% of the time. Without lookups precision is 0.57, inconclusive by the rule set before the run. Lookups make no difference by that rule. Nothing changes in the app ($7.71) (#2197)
+- At the default 8,000 output tokens, four of the five starter advocates are cut off on a 40-operation schema proposal and record no opinions; the run's output names them. The default is unchanged pending a decision (#2205)
+
+### Review
+
+- Selecting an individual operation on the Review page shows the individual's class and its definition, and each attribute value it sets with that attribute's definition and allowed values, the chosen value marked (#2193)
+- On an update operation, the source pane highlights the passages it cites, and "Show in source" and clicking a quote scroll to them. Before, they did nothing on updates (#2084)
+
+### Advocates
+
+- `advocate_review` gives each advocate 16,000 output tokens by default (was 8,000). On a 40-operation schema proposal, four of the five starter advocates ran out at 8,000 and recorded no opinions; at 16,000 they used 4,400 to 12,200. Only the tokens used are paid for (#2205)
 
 ## 0.3.0 — 2026-12-14
 

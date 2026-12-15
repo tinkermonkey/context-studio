@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797347336852-iktimerjg",
+  "changesetName": "reconcile-after-0.3.0",
+  "gitHead": "2287f83386522cfc16f91ae41499f295450c7d7c",
+  "since": "03c5463f6aa545b088f6971b0bb64b9b12489161",
+  "layers": null,
+  "writtenAt": "2026-12-15T15:13:51.283Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

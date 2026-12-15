@@ -373,6 +373,18 @@
    "data": {
     "software_type": "dbms"
    },
+   "data_evidence": {
+    "software_type": {
+     "quote": "unlike the loss of the PostgreSQL database - never lose that!",
+     "start": 13937,
+     "end": 13998,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:03.769392Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "If you start running out of available PostgreSQL connections (the default is 100) then you may find PgBouncer to be a good solution.",
@@ -409,6 +421,18 @@
    ],
    "data": {
     "engine": "PostgreSQL"
+   },
+   "data_evidence": {
+    "engine": {
+     "quote": "to connect to the underlying PostgreSQL database",
+     "start": 10677,
+     "end": 10725,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:03.924816Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
    },
    "evidence": [
     {
@@ -452,8 +476,30 @@
     "technology.systemsoftware"
    ],
    "data": {
-    "engine": "PostgreSQL",
-    "deployment_model": "REPLICATED"
+    "deployment_model": "REPLICATED",
+    "engine": "PostgreSQL"
+   },
+   "data_evidence": {
+    "deployment_model": {
+     "quote": "you may wish to set up hot streaming replication (read replica)",
+     "start": 17929,
+     "end": 17992,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:04.070502Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    },
+    "engine": {
+     "quote": "To reduce the load on your PostgreSQL server, you may wish to set up hot streaming replication (read replica).",
+     "start": 17883,
+     "end": 17993,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:04.070502Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
    },
    "evidence": [
     {
@@ -479,9 +525,6 @@
    "class": "technology.systemsoftware",
    "tier": "core",
    "description": "A third-party connection pooler placed between Mastodon and PostgreSQL, run in transaction pooling mode, for when PostgreSQL connections run out.",
-   "data": {
-    "software_type": "middleware"
-   },
    "evidence": [
     {
      "quote": "If you start running out of available PostgreSQL connections (the default is 100) then you may find PgBouncer to be a good solution.",
@@ -512,6 +555,18 @@
    "data": {
     "artifact_type": "configuration"
    },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "#### Configuring pgbouncer.ini",
+     "start": 10442,
+     "end": 10472,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:04.212663Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Edit `/etc/pgbouncer/pgbouncer.ini`",
@@ -541,6 +596,18 @@
    ],
    "data": {
     "artifact_type": "configuration"
+   },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "Configuring userlist.txt",
+     "start": 9337,
+     "end": 9361,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:04.363796Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
    },
    "evidence": [
     {
@@ -598,9 +665,6 @@
     "mastodon user",
     "`mastodon` user"
    ],
-   "data": {
-    "type": "service"
-   },
    "evidence": [
     {
      "quote": "if your `mastodon` user in PostgreSQL is set up without a password, you will need to set a password",
@@ -823,6 +887,18 @@
    "data": {
     "engine": "Redis"
    },
+   "data_evidence": {
+    "engine": {
+     "quote": "you can allocate a separate Redis database specifically for caching",
+     "start": 14130,
+     "end": 14197,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:04.531054Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "you can allocate a separate Redis database specifically for caching",
@@ -858,6 +934,18 @@
    ],
    "data": {
     "engine": "Redis"
+   },
+   "data_evidence": {
+    "engine": {
+     "quote": "some instances may benefit from having a separate Redis instance for Sidekiq",
+     "start": 14948,
+     "end": 15024,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:04.665577Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
    },
    "evidence": [
     {
@@ -982,9 +1070,6 @@
     "mastodon-streaming@.service",
     "mastodon-web.service"
    ],
-   "data": {
-    "artifact_type": "configuration"
-   },
    "evidence": [
     {
      "quote": "If you're using the distributed systemd files, then you can start up multiple streaming servers",
@@ -1063,6 +1148,21 @@
     "product.feature",
     "application.applicationfunction"
    ],
+   "data": {
+    "status": "delivered"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "Mastodon has built-in replica support starting with version 4.2.",
+     "start": 18047,
+     "end": 18111,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:04.807593Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Mastodon has built-in replica support starting with version 4.2.",
@@ -1091,6 +1191,21 @@
     "version 4.2",
     "Mastodon >= 4.2"
    ],
+   "data": {
+    "status": "completed"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "Mastodon has built-in replica support starting with version 4.2.",
+     "start": 18047,
+     "end": 18111,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:04.952244Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Mastodon has built-in replica support starting with version 4.2.",
@@ -1121,8 +1236,30 @@
     "technology.technologyinterface"
    ],
    "data": {
-    "type": "prometheus",
-    "endpoint": "/metrics"
+    "endpoint": "/metrics",
+    "type": "prometheus"
+   },
+   "data_evidence": {
+    "endpoint": {
+     "quote": "The streaming server also exposes a Prometheus endpoint on `/metrics`",
+     "start": 2181,
+     "end": 2250,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:05.109440Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    },
+    "type": {
+     "quote": "The streaming server also exposes a Prometheus endpoint on `/metrics`",
+     "start": 2181,
+     "end": 2250,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:05.109440Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
    },
    "evidence": [
     {
@@ -1231,6 +1368,18 @@
    "data": {
     "http_path": "/health"
    },
+   "data_evidence": {
+    "http_path": {
+     "quote": "- **Web/Puma:** `/health`",
+     "start": 21824,
+     "end": 21849,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:05.343332Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "- **Web/Puma:** `/health`",
@@ -1266,6 +1415,18 @@
    ],
    "data": {
     "http_path": "/api/v1/streaming/health"
+   },
+   "data_evidence": {
+    "http_path": {
+     "quote": "- **Streaming API:** `/api/v1/streaming/health`",
+     "start": 21850,
+     "end": 21897,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:05.486673Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
    },
    "evidence": [
     {
@@ -1351,6 +1512,21 @@
     "ux.view",
     "product.softwarecapability"
    ],
+   "data": {
+    "status": "delivered"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "review the settings under **Administration** > **Content retention** and set them to values appropriate for your server and users",
+     "start": 22175,
+     "end": 22304,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:05.613513Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "review the settings under **Administration** > **Content retention** and set them to values appropriate for your server and users",
@@ -1376,6 +1552,21 @@
    "acceptable_classes": [
     "data-store.retentionpolicy"
    ],
+   "data": {
+    "status": "delivered"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "The media cache retention setting controls how long media from remote users is cached on your server",
+     "start": 22419,
+     "end": 22519,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:05.745561Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "The media cache retention setting controls how long media from remote users is cached on your server",
@@ -1401,6 +1592,21 @@
    "acceptable_classes": [
     "data-store.retentionpolicy"
    ],
+   "data": {
+    "status": "delivered"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "The user archive retention period controls how long backups generated by your own users are kept",
+     "start": 22522,
+     "end": 22618,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:05.875302Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "The user archive retention period controls how long backups generated by your own users are kept",
@@ -1480,6 +1686,18 @@
    "data": {
     "artifact_type": "configuration"
    },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "The default queues and their priorities are stored in config/sidekiq.yml, but can be overridden by the command-line invocation of Sidekiq",
+     "start": 7239,
+     "end": 7376,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:06.014239Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "The default queues and their priorities are stored in config/sidekiq.yml",
@@ -1505,6 +1723,18 @@
    ],
    "data": {
     "artifact_type": "configuration"
+   },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "In your `.env.production` file, first off make sure that this is set:",
+     "start": 12537,
+     "end": 12606,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:06.114979Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
    },
    "evidence": [
     {
@@ -1536,6 +1766,18 @@
    "data": {
     "artifact_type": "configuration"
    },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "You will have to use a separate `config/database.yml` file for the web processes, and edit it to replace the `production` section as follows:",
+     "start": 19758,
+     "end": 19899,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:06.255346Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "You will have to use a separate `config/database.yml` file for the web processes",
@@ -1566,6 +1808,18 @@
    "data": {
     "artifact_type": "configuration"
    },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "In the `redis-sidekiq.service` file, change the following values:",
+     "start": 15466,
+     "end": 15531,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:06.379805Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "In the `redis-sidekiq.service` file, change the following values:",
@@ -1590,6 +1844,18 @@
    ],
    "data": {
     "artifact_type": "configuration"
+   },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "Make a copy of the Redis configuration file for the new Sidekiq Redis instance:",
+     "start": 15755,
+     "end": 15834,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:06.522282Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
    },
    "evidence": [
     {
@@ -1655,6 +1921,18 @@
    "data": {
     "type": "external"
    },
+   "data_evidence": {
+    "type": {
+     "quote": "Delivery of payloads to other servers.",
+     "start": 6654,
+     "end": 6692,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:06.687562Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Delivery of payloads to other servers.",
@@ -1687,6 +1965,18 @@
    "data": {
     "type": "external"
    },
+   "data_evidence": {
+    "type": {
+     "quote": "interactions with servers providing external services.",
+     "start": 7183,
+     "end": 7237,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:06.880194Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Management of <abbr title=\"Fediverse Auxiliary Service Provider\">FASP</abbr> interactions with servers providing external services.",
@@ -1711,6 +2001,18 @@
    ],
    "data": {
     "constraint_type": "technical"
+   },
+   "data_evidence": {
+    "constraint_type": {
+     "quote": "however the `scheduler` queue should never be run in more than one Sidekiq process at a time",
+     "start": 7999,
+     "end": 8091,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:07.012033Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
    },
    "evidence": [
     {
@@ -1741,6 +2043,18 @@
    "data": {
     "constraint_type": "technical"
    },
+   "data_evidence": {
+    "constraint_type": {
+     "quote": "Mastodon requires a different pooling mode than the default session-based one. Specifically, it needs a transaction-based pooling mode.",
+     "start": 11225,
+     "end": 11360,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:07.175129Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Mastodon requires a different pooling mode than the default session-based one. Specifically, it needs a transaction-based pooling mode.",
@@ -1765,6 +2079,18 @@
    ],
    "data": {
     "constraint_type": "technical"
+   },
+   "data_evidence": {
+    "constraint_type": {
+     "quote": "Since we’re using transaction-based pooling, we can’t use prepared statements.",
+     "start": 12647,
+     "end": 12725,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:07.329834Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
    },
    "evidence": [
     {
@@ -1792,6 +2118,18 @@
    "data": {
     "constraint_type": "technical"
    },
+   "data_evidence": {
+    "constraint_type": {
+     "quote": "You cannot use PgBouncer to perform `db:migrate` tasks",
+     "start": 12950,
+     "end": 13004,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:07.450745Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "You cannot use PgBouncer to perform `db:migrate` tasks",
@@ -1817,6 +2155,18 @@
    ],
    "data": {
     "constraint_type": "technical"
+   },
+   "data_evidence": {
+    "constraint_type": {
+     "quote": "Read replicas are currently not supported for the Sidekiq processes, and using them will lead to failing jobs and data loss.",
+     "start": 19632,
+     "end": 19756,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:07.603124Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
    },
    "evidence": [
     {
@@ -1852,9 +2202,6 @@
      "end": 6320
     }
    ],
-   "data": {
-    "requirement_type": "non-functional"
-   },
    "checked": {
     "by": "user",
     "at": "2026-12-08T14:41:28.698311Z",
@@ -1877,9 +2224,6 @@
      "end": 21753
     }
    ],
-   "data": {
-    "requirement_type": "non-functional"
-   },
    "checked": {
     "by": "user",
     "at": "2026-12-08T14:41:31.886732Z",
@@ -1903,9 +2247,6 @@
      "end": 3133
     }
    ],
-   "data": {
-    "requirement_type": "non-functional"
-   },
    "checked": {
     "by": "user",
     "at": "2026-12-08T14:41:40.243668Z",
@@ -1921,9 +2262,6 @@
    "acceptable_classes": [
     "motivation.constraint"
    ],
-   "data": {
-    "requirement_type": "functional"
-   },
    "evidence": [
     {
      "quote": "this also requires applications to correctly request the streaming URL from the instance endpoint",
@@ -2044,6 +2382,18 @@
    "data": {
     "assessment_type": "risk"
    },
+   "data_evidence": {
+    "assessment_type": {
+     "quote": "However if that instance goes down it can bring the entire Mastodon instance down as well.",
+     "start": 16921,
+     "end": 17011,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:07.778359Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "However if that instance goes down it can bring the entire Mastodon instance down as well.",
@@ -2134,6 +2484,18 @@
    "description": "Because Sidekiq checks queues in order, an overfilled first queue delays tasks in the others.",
    "data": {
     "assessment_type": "risk"
+   },
+   "data_evidence": {
+    "assessment_type": {
+     "quote": "Therefore, if the first queue is overfilled, tasks in the other queues may experience delays.",
+     "start": 7610,
+     "end": 7703,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:36:07.953992Z",
+      "proposal": "a9cf9623-4fc5-450d-ae11-4089403362cc"
+     }
+    }
    },
    "evidence": [
     {

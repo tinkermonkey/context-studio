@@ -6,6 +6,8 @@ with that configuration's model, temperature and output limit; one that names
 none is run with the run's.
 """
 
+from domain.pipelines.advocate_review.advice import MAX_OUTPUT_TOKENS
+
 
 def get_default_config() -> dict:
     """Return the default advocate review configuration."""
@@ -15,7 +17,7 @@ def get_default_config() -> dict:
         "model": "claude-sonnet-5-5",
         "temperature": 0.0,
         # One answer covers every operation asked about, each with a short rationale
-        "max_tokens": 8000,
+        "max_tokens": MAX_OUTPUT_TOKENS,
         # Advocates asked at once
         "concurrency": 4,
         # The most operations one briefing covers; name seqs to ask about others

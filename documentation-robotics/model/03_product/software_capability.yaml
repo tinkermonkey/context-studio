@@ -145,7 +145,7 @@ product.softwarecapability.extraction-benchmarking:
   type: softwarecapability
   layer_id: product
   name: Extraction Benchmarking
-  description: Benchmark replay, gold check and write-back (the gold itself, then the recorded runs' spurious items), comparing two pipelines' proposals, and recording numbered takes of an implementation with their metered cost and scoring their spread (scripts/benchmark_takes.py).
+  description: Benchmark replay, gold check and write-back (the gold itself, the recorded runs' spurious items, then the attribute values), scoring typing, relationships and attribute values, comparing two pipelines' proposals, and recording numbered takes of an implementation with their metered cost and scoring their spread (scripts/benchmark_takes.py, whose fill command records a take's fill_attributes calls).
   attributes:
     status: delivered
   metadata:

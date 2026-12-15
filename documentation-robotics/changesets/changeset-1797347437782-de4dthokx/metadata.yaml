@@ -1,0 +1,14 @@
+id: changeset-1797347437782-de4dthokx
+name: asbuilt-2084-attribute-gold
+description: "As-built record of #2084 (attribute gold, scoring, fill recordings, source pane highlight), to verify the 2084-attribute-gold plan."
+created: 2026-12-15T15:10:37.793Z
+modified: 2026-12-15T15:27:07.538Z
+status: recorded
+baseSnapshot: v2:sha256:115c16392b94e1b3dc1b936240407b0ad0d95166cb9d52bdd0b9fd1c3e51ffdf
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797337943272-uiilmo66t
+scope:
+  since: origin/main
+  codeCommit: 6de30cfd1c7262b8edb8a850c21300f502b4196e

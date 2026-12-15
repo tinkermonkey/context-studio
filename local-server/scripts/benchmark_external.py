@@ -542,6 +542,7 @@ def a_predictions_from_cassette(
             provider,
             document_id,
             resolve_target("find_then_type", "extraction-find-then-type"),
+            attribute_fill=False,  # recorded before #2084: no fill_attributes call
         )
     )
     if provider.misses:
@@ -619,7 +620,10 @@ def record_a(take: int, documents: list[str], cassettes: Path, ledger: Ledger) -
         recorder = RecordingLLMProvider(router, path)
         began = time.perf_counter()
         individuals, relationships = asyncio.run(
-            extract_document(benchmark_ontology(), recorder, document_id, target)
+            # Recorded before #2084: no fill_attributes call
+            extract_document(
+                benchmark_ontology(), recorder, document_id, target, attribute_fill=False
+            )
         )
         latency = time.perf_counter() - began
         failed = recorder.incomplete_count

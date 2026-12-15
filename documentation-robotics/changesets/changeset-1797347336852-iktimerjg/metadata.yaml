@@ -1,0 +1,10 @@
+id: changeset-1797347336852-iktimerjg
+name: reconcile-after-0.3.0
+description: "Reconcile the DR model with the code after 0.3.0 (#2207): record what the 14 commits since 03c5463 built (benchmark scripts for carry, takes and cross-chunk relationships; the review inspector's class and attributes; proposal tools taking proposal_id; advocate opinion measurement; relationship noise thresholds; carry_individuals default), so the model describes the code on main at 2287f83."
+created: 2026-12-15T15:08:56.867Z
+modified: 2026-12-15T15:17:03.476Z
+status: committed
+baseSnapshot: v2:sha256:48afa8b0483bcff34586306b974105a71676a4d287bc96958b51eeb369d951f6
+origin:
+  kind: extract
+purpose: reconcile

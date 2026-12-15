@@ -20,6 +20,7 @@ import {
   VERDICT_LEGEND,
   extractedFromSource,
   isElement,
+  isIndividualUpdate,
   isRelationship,
   reviewSourceId,
   reviewSpans,
@@ -77,12 +78,20 @@ export function useSourcePane({
   onFold,
 }: SourcePaneOptions) {
   const { toast } = useToasts();
-  const elements = useMemo(() => operations.filter(isElement), [operations]);
+  // What is highlighted: every element, and every update of an individual, whose
+  // passages are the evidence for the values it sets (an attribute check, #2084).
+  const elements = useMemo(
+    () => operations.filter((o) => isElement(o) || isIndividualUpdate(o)),
+    [operations],
+  );
   // The source the proposal records it was extracted from, else the one its passages cite.
   const recordedSourceId = proposalSourceId(proposal);
   // The source the elements' and relationships' passages cite most.
   const citedSourceId = useMemo(
-    () => reviewSourceId(operations.filter((o) => isElement(o) || isRelationship(o))),
+    () =>
+      reviewSourceId(
+        operations.filter((o) => isElement(o) || isIndividualUpdate(o) || isRelationship(o)),
+      ),
     [operations],
   );
   // A pane only where there is something to review against the text: elements or

@@ -1,0 +1,16 @@
+id: changeset-1797345287182-701mpgbie
+name: house-milestones-2026-12-15
+description: |-
+  Mirror the new House milestone into the model.
+
+  **In scope:**
+  - Add `product.milestone.advocates-measured-on-schema-proposals`, status `active`. It has no `precedes` links, because House has it waiting on nothing.
+
+  **Done when:** the milestone is in the model with its definition and criteria in `documentation`.
+created: 2026-12-15T14:34:47.194Z
+modified: 2026-12-15T14:35:04.681Z
+status: committed
+baseSnapshot: v2:sha256:115c16392b94e1b3dc1b936240407b0ad0d95166cb9d52bdd0b9fd1c3e51ffdf
+origin:
+  kind: plan
+purpose: plan

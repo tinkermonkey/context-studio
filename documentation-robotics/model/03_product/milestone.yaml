@@ -826,10 +826,50 @@ product.milestone.extractions-attribute-fill-measured:
     documentation: |-
       The benchmark gold records the attribute values each source states, so extraction's attribute precision and recall are scored, not assumed. Follows 0.3.0. GitHub milestone 31.
 
-      - [ ] The benchmark gold records attribute values for every document, checked by a person
-      - [ ] extraction_benchmark.py scores attribute precision and recall, pinned in COMMITTED_SCORES (#2084)
+      - [x] The benchmark gold records attribute values for every document, checked by a person
+      - [x] extraction_benchmark.py scores attribute precision and recall, pinned in COMMITTED_SCORES (#2084)
       - [x] carry_individuals is measured on three takes and its default chosen (#2183)
   metadata:
     created_at: 2026-12-14T23:14:53.613Z
     updated_at: 2026-12-14T23:14:53.613Z
+    version: 1
+product.milestone.advocates-measured-on-schema-proposals:
+  id: 230f96c1-2978-4cfc-ab32-e5e215d74517
+  path: product.milestone.advocates-measured-on-schema-proposals
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: Advocates measured on schema proposals
+  description: "The starter advocates are measured on the kind of proposal their personas were written for: schema changes to the DR spec taxonomy."
+  attributes:
+    status: active
+    documentation: |-
+      The starter advocates are measured on the kind of proposal their personas were written for: schema changes to the DR spec taxonomy.
+
+      Criteria:
+      - The panel is measured on DR spec schema changes with known verdicts, with and without lookups, by a rule set in advance
+      - The panel is measured on a schema pipeline's proposal on the DR spec against a person's blind review
+      - The owner has decided from that evidence whether advocates need stated bars or a briefing change for schema proposals
+  metadata:
+    created_at: 2026-12-15T14:34:50.865Z
+    updated_at: 2026-12-15T14:34:50.865Z
+    version: 1
+product.milestone.dr-model-reconciled-after-0-3-0:
+  id: b7a56e1a-67bf-43cc-b686-7722c3454649
+  path: product.milestone.dr-model-reconciled-after-0-3-0
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: DR model reconciled after 0.3.0
+  description: The Documentation Robotics model describes the code as it stands after 0.3.0, so plans and reviews read a model that matches what was built.
+  attributes:
+    status: active
+    documentation: |-
+      The Documentation Robotics model describes the code as it stands after 0.3.0, so plans and reviews read a model that matches what was built. Follows 0.3.0. GitHub milestone 33.
+
+      - [ ] The model is reconciled with the code after 0.3.0 and landed as an as-built changeset (#2207)
+      - [ ] codebase_verify reports the api, data-store, technology and testing layers in step
+  metadata:
+    created_at: 2026-12-15T14:54:36.982Z
+    updated_at: 2026-12-15T14:54:36.982Z
     version: 1
