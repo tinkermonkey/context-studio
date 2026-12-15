@@ -4,8 +4,8 @@ kind: experiment
 implementations: []
 models: [claude-sonnet-5-5]
 takes: 3
-cost_usd: null
-verdict: open
+cost_usd: 7.71
+verdict: adopted
 reproducible: partly
 ---
 
@@ -58,7 +58,8 @@ Written before any paid run, and before the sample is built.
 
 ## Method
 
-- Pipeline: `advocate_review`, default implementation and configuration (Claude Sonnet 5.5, temperature 0, 8,000 output tokens, context policy `summary`); the briefing arm with `lookup_rounds` 0, the lookups arm with 4 (the default).
+- Pipeline: `advocate_review`, default implementation and configuration (Claude Sonnet 5.5, temperature 0, context policy `summary`) except the output limit; the briefing arm with `lookup_rounds` 0, the lookups arm with 4 (the default).
+- **Output limit raised to 16,000 tokens after the first paid run.** At the default 8,000, four of the five advocates were cut off before they finished their 40 opinions and recorded none (only the Senior Product Manager, at 4,629 tokens, answered); the run said so in its output and named the fix. That run cost $0.82 and is not scored. At 16,000 every advocate answered, using 4,400 to 12,200 tokens. The change is the measurement's configuration only; the pipeline's default is unchanged.
 - Panel: the five starter advocates (`local-server/datafiles/starter_advocates.json`, no stated bar), the panel the `dr-spec` demo dataset seats on the DR spec taxonomy.
 - Taxonomy: fresh databases in the worktree with the `dr-spec` demo dataset (#1938) loaded as it ships (its bundle is behind the DR spec, #2199, so only changes it holds were drawn), then each known-good change removed by one applied proposal of the items' `revert` operations, so the pending proposal adds back what the spec has today. The app runs in the script's process from the worktree's `local-server/`, with `CONFIG_PATH` naming the main checkout's `config.json`, so the databases land in the worktree and the API key is never copied into it (a `./dev.sh --worktree` instance writes its own config, key included, into the worktree).
 - Items: `local-server/experiments/advocate_opinions/dr_spec_items.json`, each item with its label, kind, fault, operation, rationale, the revert that removes a known-good change, and where it comes from (the landed proposal, or the rule a known-bad one breaks).
@@ -67,11 +68,51 @@ Written before any paid run, and before the sample is built.
 - Scoring: `local-server/scripts/measure_advocate_opinions.py`, extended with `stage --items` to stage a proposal from the items file (labels and faults from the file instead of from a person's review), to write the briefing every advocate reads for checking, and to split recall by kind of fault.
 - Budget: the first measurement cost $0.60 to $0.78 a run of five advocates on 40 operations of individuals. A schema operation's briefing carries its class's evidence pack and neighbourhood, so a run is expected at $0.80 to $1.20 with the briefing alone and $1.00 to $2.50 with lookups, if advocates use them on a schema proposal: **about $6 to $11 for the six runs, capped at $15**. `stage` counts the briefing's tokens before any call; if that projects past the cap, the test stops and asks again.
 - At staging the briefing came to 134,970 characters, about 34,000 tokens. Five advocates each reading it is about 170,000 input tokens a run ($0.34 at $2 a million) and up to 40,000 output tokens ($0.40), so about $0.75 a run with the briefing alone; with lookups each of up to 4 more rounds sends it again, at most about $2.20 a run. Six runs project at $3 to $9, under the $15 cap.
-- Actual cost: not yet run.
+- Actual cost: $7.71: $0.82 for the run cut off at 8,000 tokens, $0.91 to $0.93 for each briefing run (225,000 tokens in, 46,000 to 48,000 out) and $1.37 to $1.38 for each lookups run (498,000 to 506,000 in, 35,000 to 38,000 out).
 
 ## Results
 
-Not yet run.
+Six runs, five advocates each, 200 to 204 opinions a run. Every advocate answered in every scored run.
+
+**The panel, flagged = oppose or concern** (the measure the rule judges):
+
+| arm | precision by take | mean precision | recall by take | good flagged by take |
+|---|---|---|---|---|
+| briefing | 11/20, 12/21, 11/19 | 0.57 | 11, 12, 11 of 12 | 9, 9, 8 of 28 |
+| lookups | 12/18, 12/18, 12/19 | 0.66 | 12, 12, 12 of 12 | 6, 6, 7 of 28 |
+
+**The panel, flagged = oppose** (reported, not judged):
+
+| arm | precision by take | mean precision | recall by take | good flagged by take |
+|---|---|---|---|---|
+| briefing | 11/13, 11/13, 11/12 | 0.87 | 11, 11, 11 of 12 | 2, 2, 1 of 28 |
+| lookups | 10/10, 11/12, 9/9 | 0.97 | 10, 11, 9 of 12 | 0, 1, 0 of 28 |
+
+**Recall by fault**, oppose or concern (oppose alone in brackets), per take:
+
+| arm | inverses (4) | visible (4) | lookup-only (4) |
+|---|---|---|---|
+| briefing | 4, 4, 4 (4, 4, 4) | 4, 4, 4 (4, 4, 4) | 3, 4, 3 (3, 3, 3) |
+| lookups | 4, 4, 4 (4, 4, 4) | 4, 4, 4 (4, 4, 4) | 4, 4, 4 (2, 3, 1) |
+
+**Each advocate**, oppose or concern, precision and recall as the range over the three takes:
+
+| advocate | briefing precision | briefing recall | lookups precision | lookups recall |
+|---|---|---|---|---|
+| Senior Ontologist | 0.58-0.69 | 11/12 | 0.63-0.75 | 11-12/12 |
+| Senior Software Architect | 0.65 | 11/12 | 0.79-0.85 | 11/12 |
+| Senior Software Engineer | 0.73-0.85 | 11/12 | 1.00 | 10/12 |
+| Senior Quality Assurance Engineer | 0.60-0.69 | 8-9/12 | 0.71-0.82 | 5-9/12 |
+| Senior Product Manager | 0.75-1.00 | 3-4/12 | 1.00 | 4-5/12 |
+
+What the opinions say:
+
+- **The faults in plain view were caught every time.** Each of the 4 inverses and the 4 visible faults was flagged by three to five advocates, and opposed by at least one, in every take of both arms. The rationales name the fault: every flag on the reversed `serves`, the `composes` running part -> whole, the `aggregates` beside `composes` and the re-required coverage-gap attribute says what is wrong with it, and every flag on the reworded Assessment names the Driver it now overlaps; 19 of the 30 flags on the business-service definition call it circular or a restatement.
+- **Most "lookup-only" faults weren't.** The advocates named the security layer's data classification as what `sensitivity` on `application.dataobject` duplicates in all 19 of their flags on it, lookups or not, though the briefing never names that class; they reasoned from the taxonomy's layer summary. `owning_team` on `application.applicationservice` drew "a relationship to a business actor or role" in most flags. The widened `data_store.validationrule` was opposed by three or four advocates in every take, as overreaching its layer, but its rationales seldom named the security layer's `validationrule` it now overlaps.
+- **One fault needed a lookup: `method` on `api.operation`**, a duplicate of the `http_method` it already has, which a new attribute's briefing doesn't list. Without lookups it drew one concern in three takes; with them a concern in every take, and in one take the Senior Ontologist looked up the class's attributes and opposed it, naming `http_method`.
+- **The concerns on good changes cluster on three of the 28**, in both arms: the two relationship types from a milestone to motivation (`product.milestone supports motivation.goal`, `satisfies motivation.requirement`), which most advocates read as a second trace path beside the features that do the satisfying (their description says as much); and making `security.role.level` optional, where the one-sentence rationale left out the person's reason (a role can have no level), so the advocates saw a requirement dropped for convenience. The rest are single concerns: the three definition rewordings drew 1 to 3 concerns a take with the briefing alone and almost none with lookups, after advocates fetched the class; `interfacetype` drew the Ontologist's concern that it breaks the snake_case of its neighbours, in every take.
+- **Lookups**: 12, 12 and 18 a run, most by the Senior Ontologist (5 to 11), then the Architect and the Engineer; the Product Manager made 0 to 3 and the QA engineer none. They fetched the class an operation changes (its attributes, its definition) and searched for relationship types with the same predicate. With lookups, advocates flagged fewer good changes (6.3 of 28 against 8.7) and opposed fewer bad ones (10 of 12 against 11), turning some oppositions into concerns.
+- **The Senior Product Manager gave no view on 7 or 8 of the 12 bad changes** in a take, and opposed 2 (the required `business_justification` and the circular business-service definition). The Senior Quality Assurance Engineer flagged fewer bad changes with lookups than without (5 to 9 against 8 to 9).
 
 ## Limits
 
@@ -80,17 +121,34 @@ Not yet run.
 - One proposal of 40 unrelated operations is larger and more mixed than a real spec gap (1 to 31 operations, usually one topic).
 - 12 known-bad operations is a small number: a difference of one or two is within what a second take could change.
 - The DR taxonomy in the QA copy is today's spec with the known-good changes removed, not the spec as it was when each was proposed; later changes that build on them stay.
+- Recall was at its ceiling in both arms (11 to 12 of 12), so the rule's test of lookups, at least 2 more of 12 in every take, could not be met; the difference lookups made shows in precision and in good changes flagged, which the rule only bounds.
+- Three of the four "lookup-only" faults turned out to be visible to an advocate's general reading of a layered spec. The briefing check was for the conflicting element's name, which was too weak a test of whether a fault needs a lookup.
+- The one-sentence rationales cut the person's reason from the good changes too. A concern on making `security.role.level` optional is a fair response to the rationale the advocates saw.
 
 ## Verdict
 
-Open: the test has not run.
+**By the rule: with lookups, the panel is a useful signal; with the briefing alone it is inconclusive; lookups against the briefing alone, no difference.** The lookups arm's oppose-or-concern precision is 0.66 (over the 0.60 bar) with recall 1.0; the briefing arm's is 0.57 (between 0.42 and 0.60) with recall 0.94. Lookups were not higher in recall by 2 of 12 in any take (both arms were at the ceiling), so they are no different by the rule, though they flagged 2.3 fewer good changes a take.
+
+**Recommendation.**
+
+- Keep the default (lookups on, 4 rounds) for schema proposals. Read an advocate's **oppose** as the signal to look closer: on this set it was right 87% of the time with the briefing alone and 97% with lookups, and missed 1 to 3 of 12. Read a concern as a question, not a verdict: about a third of the concerns land on good changes, often for a reason a person could answer in a line.
+- The faults here were made to fail, and the panel caught all of the plain ones. Whether it catches the subtler faults of a real proposal is the question for the blind review of a schema pipeline's proposal (#2198), which should run with lookups on.
+- No change to the personas follows from these runs. The Senior Product Manager gives no view on most schema faults and the Senior Quality Assurance Engineer flags less with lookups; whether either needs a stated bar (#1960) is the owner's decision.
+- The default output limit of 8,000 tokens doesn't fit five advocates' opinions on 40 schema operations: four of five were cut off and recorded nothing (#2205). The choice of a fix (a higher default, fewer operations a briefing, or splitting it) is the owner's.
 
 ## Reproduce
 
-Not yet run. The items file, the staging and the commands will be listed here with the results.
+From `local-server/`, with `CONFIG_PATH` naming a config that holds an Anthropic key (outside the worktree):
+
+1. Fresh databases (`python scripts/run_migrations.py all upgrade head`) and the `dr-spec` demo dataset (`POST /api/v1/admin/demo-datasets/dr-spec/load`).
+2. `python scripts/measure_advocate_opinions.py stage --items experiments/advocate_opinions/dr_spec_items.json --out DIR`: removes the 28 known-good changes, proposes the 40 items in order (seed 2026), seats the starter advocates and writes `DIR/briefing.md`.
+3. `python scripts/measure_advocate_opinions.py ask --out DIR --arm briefing --take N --max-tokens 16000 --spend` for N = 1 to 3, and the same with `--arm lookups`.
+4. `python scripts/measure_advocate_opinions.py score --out DIR` prints the tables above.
+
+Temperature 0 doesn't make the runs repeat exactly: the stances varied by a few between takes. The items file is the sample as run; the runs' opinions are in the QA databases, not committed.
 
 ## Links
 
-- Issues: #2197 (this experiment), #2198 (the blind review that follows), #1785 (the first measurement), #1960 (stated bars), #1938 (the DR spec demo dataset)
+- Issues: #2197 (this experiment), #2198 (the blind review that follows), #2205 (the output limit), #2199 (the demo bundle behind the spec), #1785 (the first measurement), #1960 (stated bars), #1938 (the DR spec demo dataset)
 - Pages: [Advocate opinions](2026-12-03-advocate-opinions.md)
 - Pull requests: (this page's)

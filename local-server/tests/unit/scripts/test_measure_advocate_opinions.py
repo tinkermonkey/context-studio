@@ -17,6 +17,7 @@ from scripts.measure_advocate_opinions import (
     RETYPED,
     _pending_copy,
     cost_usd,
+    failed_advocates,
     item_labels,
     item_operation,
     label_operations,
@@ -213,3 +214,20 @@ def test_recall_by_fault_counts_the_bad_operations_flagged_in_each_group():
         "lookup": {"hits": 1, "of": 1, "rate": 1.0},
     }
     assert recall_by_fault(faults, opinions, ("oppose", "concern"))["inverse"]["hits"] == 1
+
+
+def test_a_run_names_the_advocates_that_failed():
+    summary = {
+        "advocates": [
+            {
+                "name": "Ontologist",
+                "status": "failed",
+                "failure_reason": "cut off at the output limit",
+            },
+            {"name": "Engineer", "status": "answered", "failure_reason": None},
+        ]
+    }
+    assert failed_advocates(summary) == [
+        {"name": "Ontologist", "failure_reason": "cut off at the output limit"}
+    ]
+    assert failed_advocates({}) == []

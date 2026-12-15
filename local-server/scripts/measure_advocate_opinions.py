@@ -252,6 +252,15 @@ def score(
     return result
 
 
+def failed_advocates(output_summary: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """The advocates a run asked who recorded no opinions, with the reason."""
+    return [
+        {"name": a["name"], "failure_reason": a.get("failure_reason")}
+        for a in output_summary.get("advocates", [])
+        if a.get("status") == "failed"
+    ]
+
+
 def recall_by_fault(
     faults: Mapping[int, str],
     opinions: Iterable[Mapping[str, Any]],
@@ -545,6 +554,9 @@ def cmd_ask(args: argparse.Namespace) -> int:
     out = Path(args.out)
     stage = json.loads((out / "stage.json").read_text())
     name = f"run-{args.arm}" + (f"-{args.take}" if args.take > 1 else "")
+    config = {**get_default_config(), "lookup_rounds": ARMS[args.arm]}
+    if args.max_tokens:
+        config["max_tokens"] = args.max_tokens
     if (out / f"{name}.json").exists():
         raise SystemExit(f"{out / name}.json exists: one file per take (--take)")
     with _client() as client:
@@ -553,7 +565,7 @@ def cmd_ask(args: argparse.Namespace) -> int:
             PipelineType.ADVOCATE_REVIEW,
             "default",
             configuration,
-            {**get_default_config(), "lookup_rounds": ARMS[args.arm]},
+            config,
         )
         run = _ok(
             client.post(
@@ -576,6 +588,8 @@ def cmd_ask(args: argparse.Namespace) -> int:
         "run_id": run["id"],
         "status": run.get("status"),
         "lookup_rounds": ARMS[args.arm],
+        "max_tokens": config["max_tokens"],
+        "failed": failed_advocates(run.get("output_summary") or {}),
         **run_costs(run.get("llm_metadata") or {}),
         "opinions": mine,
     }
@@ -584,7 +598,10 @@ def cmd_ask(args: argparse.Namespace) -> int:
         f"{name}: run {run['id']} {record['status']}, {len(mine)} opinions,"
         f" {record['tokens_in']}+{record['tokens_out']} tokens, ${record['cost_usd']}"
     )
-    return 0
+    for advocate in record["failed"]:
+        print(f"  {advocate['name']} failed: {advocate['failure_reason']}")
+    # A run where an advocate failed is kept for its cost, but scores a smaller panel
+    return 1 if record["failed"] else 0
 
 
 def report(stage: Mapping[str, Any], runs: list[Mapping[str, Any]]) -> str:
@@ -683,6 +700,12 @@ def main(argv: list[str] | None = None) -> int:
     ask.add_argument("--arm", choices=sorted(ARMS), required=True)
     ask.add_argument("--take", type=int, default=1)
     ask.add_argument("--spend", action="store_true", help="Confirm the LLM calls")
+    ask.add_argument(
+        "--max-tokens",
+        type=int,
+        default=None,
+        help="Each advocate's output limit, for this measurement only (default: the pipeline's)",
+    )
     ask.set_defaults(func=cmd_ask)
     scored = sub.add_parser("score", help="Score the runs against the person's verdicts")
     scored.add_argument("--out", required=True)
