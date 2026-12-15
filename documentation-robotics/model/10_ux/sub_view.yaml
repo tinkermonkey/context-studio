@@ -106,8 +106,6 @@ ux.subview.review-inspector:
     locations:
       - file: ux/src/components/proposals/review/ReviewInspector.tsx
         symbol: ReviewInspector
-      - file: ux/src/components/proposals/review/ReviewInspector.tsx
-        symbol: ux.src.components.proposals.review.ReviewInspector
       - file: ux/src/components/proposals/review/reviewModel.ts
         symbol: carriedBySplit
       - file: ux/src/components/proposals/review/goldModel.ts
