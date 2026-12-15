@@ -41,9 +41,8 @@ def register_individual_extraction(
        - "extraction-single-call": single-call (Anthropic/Claude Opus 5.5)
        - "extraction-find-then-type": find-then-type (Anthropic/Claude Haiku 5.5)
 
-    The two-pass implementation (id "default") was removed in #2182: it scored
-    far below both on the benchmark. Both subclass
-    IndividualExtractionOrchestrator, the shared base.
+    FindThenTypeOrchestrator subclasses IndividualExtractionOrchestrator, the
+    shared base, and SingleCallOrchestrator extends FindThenTypeOrchestrator.
 
     Args:
         impl_registry: PipelineImplementationRegistry instance (optional)

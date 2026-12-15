@@ -1,10 +1,11 @@
 """
 The shared base of the individual extraction implementations.
 
-IndividualExtractionOrchestrator is not registered itself: single_call (the
-type's default) and find_then_type subclass it and say how a pasted text
-(``_extract_text``) and a source's chunks (``_extract_by_chunk``) are
-extracted. The base holds what every implementation does the same way.
+IndividualExtractionOrchestrator is not registered itself. find_then_type
+subclasses it and says how a pasted text (``_extract_text``) and a source's
+chunks (``_extract_by_chunk``) are extracted; single_call (the type's
+default) extends find_then_type, replacing how individuals are found and
+typed. The base holds what every implementation does the same way.
 
 A source (input with ``source_id``, ``page_starts``, ``headings`` or
 ``pages``) is extracted chunk by chunk: the chunks are the run's items, and
@@ -124,7 +125,6 @@ class IndividualExtractionOrchestrator(PipelineOrchestrator):
         status_writer: PipelineRunStatusWriter | None = None,
         config: dict[str, Any] | None = None,
         proposer: "SourceProposer | None" = None,
-        configuration_ref: str | None = None,
     ) -> None:
         """
         Initialize the orchestrator.
@@ -138,13 +138,10 @@ class IndividualExtractionOrchestrator(PipelineOrchestrator):
                 default stage prompts
             proposer: Proposes a run on a source as one change proposal; without
                 one, a source run proposes nothing
-            configuration_ref: The reference of that configuration, recorded
-                with each extraction
         """
         super().__init__(llm_provider, run_id, status_writer)
         self._extraction_service = extraction_service
         self._config = config or {}
-        self._configuration_ref = configuration_ref
         self._stage_prompts = self._config.get("stage_prompts")
         self._proposer = proposer
 

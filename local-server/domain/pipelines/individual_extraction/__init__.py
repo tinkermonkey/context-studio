@@ -1,9 +1,9 @@
 """
 Individual Extraction pipeline implementation.
 
-The individual extraction implementations: single-call (the type's default)
-and find-then-type, both built on IndividualExtractionOrchestrator, their
-shared base.
+The individual extraction implementations: find-then-type, built on
+IndividualExtractionOrchestrator, the shared base, and single-call (the
+type's default), which extends find-then-type.
 """
 
 from domain.pipelines.individual_extraction.bootstrap import (
