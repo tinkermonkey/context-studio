@@ -162,7 +162,7 @@ Turning the setting on changes the relate prompts, so the committed recording (t
 
 On dev, take 1 gains where the others did (`software_architecture` +0.209, `aosa_llvm` +0.116, `mastodon_scaling` +0.103). On the holdout it gains nothing: `activitypub`, which gained about 0.19 in each of takes 2-4, has 8 relationships within reach in take 1 and the relate calls state none of them. Over four pairs every condition still holds, with every take's dev gain at least +0.028.
 
-With the setting on, the default's own takes move more: dev relationship recall ranges over 0.034 across takes 1-4 (0.320-0.354) and holdout over 0.083 (`python scripts/benchmark_takes.py score`). Read against the setting-on arm's range instead (0.04 dev, rounded up), the four-pair mean of +0.048 still passes. A comparison against the new default should measure its noise from these takes, not reuse the bars above.
+With the setting on, the default's own takes move more: dev relationship recall ranges over 0.034 across takes 1-4 (0.320-0.354) and holdout over 0.083 (`python scripts/benchmark_takes.py score`). Read against the setting-on arm's range instead (0.04 dev, rounded up), the four-pair mean of +0.048 still passes. A comparison against the new default uses that range (recall 0.04 dev, 0.09 holdout; the [extraction README](../README.md#how-quality-is-measured) states both), not the bars above.
 
 ### Second verdict
 
