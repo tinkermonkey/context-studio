@@ -80,12 +80,36 @@ export function useClass(id: string) {
   });
 }
 
+/** One class's own attribute definitions: the one query both hooks below share. */
+function classAttributeDefinitionsQuery(classId: string) {
+  return {
+    queryKey: QUERY_KEYS.classAttributeDefinitions(classId),
+    queryFn: () => ontologyService.listClassAttributeDefinitions(classId, { limit: 500 }),
+  };
+}
+
 /** A class's attribute definitions (under the class key, so class mutations refresh it). */
 export function useClassAttributeDefinitions(classId: string) {
-  return useQuery({
-    queryKey: [...QUERY_KEYS.class(classId), "attribute-definitions"],
-    queryFn: () => ontologyService.listClassAttributeDefinitions(classId, { limit: 500 }),
-    enabled: !!classId,
+  return useQuery({ ...classAttributeDefinitionsQuery(classId), enabled: !!classId });
+}
+
+/**
+ * The attribute definitions of several classes, one request each, as
+ * useClassAttributeDefinitions reads them. `loading` holds until every class
+ * has answered; `failed` says a class's request failed, so its attributes are unknown.
+ */
+export function useAttributeDefinitionsOfClasses(classIds: Array<string | null | undefined>) {
+  return useQueries({
+    queries: uniqueIds(classIds).map((classId) => ({
+      ...classAttributeDefinitionsQuery(classId),
+      staleTime: 5 * 60 * 1000,
+      retry: false,
+    })),
+    combine: (results) => ({
+      attributes: results.flatMap((r) => r.data?.items ?? []),
+      loading: results.some((r) => r.isPending),
+      failed: results.some((r) => r.isError),
+    }),
   });
 }
 
