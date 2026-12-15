@@ -1,0 +1,160 @@
+/**
+ * #2193: the review inspector reads an individual operation's attribute values
+ * with its class in view. An update shows its target's class and what the
+ * class means; each value row shows its attribute's definition and allowed
+ * values (inherited ones too), or that the class lacks the attribute; a create
+ * lists the values it sets.
+ */
+import { describe, it, expect, beforeAll, beforeEach, afterEach, afterAll, vi } from "vitest";
+import { screen, waitFor, within } from "@testing-library/react";
+import { http, HttpResponse } from "msw";
+import { setupServer } from "msw/node";
+import { render } from "@/test/test-utils";
+import {
+  component,
+  entityPageHandlers,
+  serviceClass,
+  statusAttribute,
+} from "@/test/entityPageHandlers";
+import { goldPage, proposalHandlers } from "@/test/proposalFixtures";
+import {
+  createChangeProposal,
+  createProposedOperation,
+} from "@/api/services/__tests__/fixtures/proposals.fixtures";
+import type { ChangeProposal } from "@/api/services/proposals";
+import { ProposalDetailPage } from "../ProposalDetailPage";
+
+const server = setupServer(...proposalHandlers, ...entityPageHandlers);
+
+// A Service is a kind of Component here, so it inherits Component's status attribute.
+const service = { ...serviceClass, parent_class_id: component.id };
+const protocolAttribute = {
+  ...statusAttribute,
+  id: "attr-2",
+  class_id: service.id,
+  identifier: "protocol",
+  title: "Protocol",
+  description: "How clients call it.",
+  allowed_values: ["http", "grpc"],
+};
+
+/** The gold attribute check's shape: an update setting the target's values (ind-2, a Service). */
+const update = createProposedOperation({
+  id: "op-values",
+  seq: 1,
+  op: "update",
+  kind: "individual",
+  target_id: "ind-2",
+  base: { data_properties: { component_status: "open", protocol: null, colour: null } },
+  fields: { data_properties: { component_status: "done", protocol: "grpc", colour: "red" } },
+  rationale: "Gold values for Pipeline API.",
+});
+const create = createProposedOperation({
+  id: "op-create",
+  seq: 2,
+  op: "create",
+  kind: "individual",
+  target_id: null,
+  fields: {
+    title: "Job Runner",
+    class_ids: [component.id],
+    data_properties: { component_status: "open" },
+  },
+  base: {},
+});
+
+let proposal: ChangeProposal;
+
+beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
+beforeEach(() => {
+  proposal = createChangeProposal({
+    id: "proposal-1",
+    taxonomy_id: "tax-1",
+    title: "Gold attribute check",
+    source: "mcp",
+    status: "open",
+    operations: structuredClone([update, create]),
+  });
+  server.use(
+    http.get("*/api/proposals/:id", () => HttpResponse.json(proposal)),
+    http.get("*/api/taxonomies/:id/gold", () => HttpResponse.json(goldPage(proposal.operations))),
+    http.get("*/api/taxonomies/:id/classes", () => HttpResponse.json([component, service])),
+    http.get("*/api/classes/:id/attribute-definitions", ({ params }) => {
+      const items =
+        params.id === component.id
+          ? [statusAttribute]
+          : params.id === service.id
+            ? [protocolAttribute]
+            : [];
+      return HttpResponse.json({ items, total: items.length, limit: 500, offset: 0 });
+    }),
+  );
+});
+afterEach(() => server.resetHandlers());
+afterAll(() => server.close());
+
+function renderPage(selectedOperationId: string) {
+  return render(
+    <ProposalDetailPage
+      id="proposal-1"
+      selectedOperationId={selectedOperationId}
+      onSelectOperation={vi.fn()}
+    />,
+  );
+}
+
+describe("an individual update's values in the review inspector", () => {
+  it("shows the target's class under the title and what the class means", async () => {
+    renderPage("op-values");
+    await screen.findByTestId("review-inspector", {}, { timeout: 10000 });
+    await waitFor(() =>
+      expect(screen.getByTestId("review-inspector-class")).toHaveTextContent(
+        /application\.service|ApplicationService/,
+      ),
+    );
+    await waitFor(() =>
+      expect(screen.getByTestId("review-definition")).toHaveTextContent("Exposed behavior"),
+    );
+  });
+
+  it("reads each value with its attribute's definition and allowed values, inherited ones too", async () => {
+    renderPage("op-values");
+    const own = await screen.findByTestId("review-attribute-protocol", {}, { timeout: 10000 });
+    expect(own).toHaveClass("review-attribute");
+    expect(own).toHaveTextContent("How clients call it.");
+    const allowed = within(own).getByRole("list", { name: "Values Protocol allows" });
+    expect(within(allowed).getByText("grpc")).toHaveAttribute("aria-current", "true");
+    expect(within(allowed).getByText("grpc")).toHaveClass("review-attribute__option--chosen");
+    expect(within(allowed).getByText("http")).not.toHaveAttribute("aria-current");
+
+    const inherited = await screen.findByTestId("review-attribute-component_status");
+    expect(inherited).toHaveTextContent("Open or done.");
+    expect(within(inherited).getByText("done")).toHaveAttribute("aria-current", "true");
+    expect(screen.getByTestId("review-diff-row-data_properties.component_status")).toContainElement(
+      inherited,
+    );
+  });
+
+  it("says when the class has no such attribute", async () => {
+    renderPage("op-values");
+    const missing = await screen.findByTestId("review-attribute-colour", {}, { timeout: 10000 });
+    expect(missing).toHaveClass("review-attribute--missing");
+    expect(missing).toHaveTextContent("Its class has no attribute colour.");
+  });
+});
+
+describe("an individual create's values in the review inspector", () => {
+  it("lists the values it sets, each with its attribute's definition", async () => {
+    renderPage("op-create");
+    const values = await screen.findByTestId("review-values", {}, { timeout: 10000 });
+    expect(values).toHaveTextContent("ITS VALUES · 1");
+    expect(
+      within(values).getByTestId("review-diff-row-data_properties.component_status"),
+    ).toHaveTextContent("open");
+    // Only the values: the title and class read in the header.
+    expect(within(values).queryByTestId("review-diff-row-title")).not.toBeInTheDocument();
+    const attribute = await within(values).findByTestId("review-attribute-component_status");
+    expect(attribute).toHaveTextContent("Open or done.");
+    expect(within(attribute).getByText("open")).toHaveAttribute("aria-current", "true");
+  });
+});

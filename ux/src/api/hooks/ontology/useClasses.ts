@@ -90,6 +90,25 @@ export function useClassAttributeDefinitions(classId: string) {
 }
 
 /**
+ * The attribute definitions of several classes, one request each, under each
+ * class's key as useClassAttributeDefinitions reads it. `loading` holds until
+ * every class has answered; a class whose request failed adds nothing.
+ */
+export function useAttributeDefinitionsOfClasses(classIds: Array<string | null | undefined>) {
+  return useQueries({
+    queries: uniqueIds(classIds).map((classId) => ({
+      queryKey: [...QUERY_KEYS.class(classId), "attribute-definitions"],
+      queryFn: () => ontologyService.listClassAttributeDefinitions(classId, { limit: 500 }),
+      staleTime: 5 * 60 * 1000,
+    })),
+    combine: (results) => ({
+      attributes: results.flatMap((r) => r.data?.items ?? []),
+      loading: results.some((r) => r.isPending),
+    }),
+  });
+}
+
+/**
  * Fetch the attribute definitions with these ids, one request each (the API
  * has no ids filter for them). Skips the requests when there are no ids.
  */

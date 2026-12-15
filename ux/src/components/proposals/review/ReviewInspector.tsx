@@ -3,6 +3,7 @@ import { Button, Chip, FormCallout, Panel, TextArea } from "@tinkermonkey/heimda
 import type { ProposedOperation, RejectionReason } from "@/api/services/proposals";
 import type { components } from "@/api/types";
 import type { Opinion } from "@/api/services/advocates";
+import { useAttributeDefinitionsOfClasses } from "@/api/hooks/ontology/useClasses";
 import { OpinionList } from "./AdvocateOpinions";
 import { latestPerAdvocate } from "./opinionModel";
 import {
@@ -20,6 +21,8 @@ import {
 import { operationTitle } from "../OperationDiff";
 import { isLitmus, kindLabel } from "../litmusOperation";
 import {
+  DATA_FIELD_PREFIX,
+  dataValues,
   formatProbability,
   isAwaiting,
   propertyTriples,
@@ -44,6 +47,12 @@ import {
   type NearMatchChoice as Choice,
 } from "../sourceModel";
 import { ReviewClassPicker } from "./ReviewClassPicker";
+import {
+  attributesByIdentifier,
+  individualClassIds,
+  isIndividualValues,
+  type AttributeLookup,
+} from "./individualAttributes";
 import { SplitElement } from "./SplitElement";
 import { CaptureWhy } from "./CaptureWhy";
 import { TierControl } from "./TierControl";
@@ -613,6 +622,31 @@ export function ReviewInspector({
     ? shownClassIds.filter((id): id is string => typeof id === "string").slice(1)
     : [];
   const cls = names.classOf(classId);
+  // An individual's values are read with its class's attributes (#2193): an update's
+  // class is the one it sets, else its target's; a class new in this proposal has none yet.
+  const individualValues = isIndividualValues(operation);
+  const individualUpdate = individualValues && operation.op === "update";
+  const valueClassIds = individualValues
+    ? individualClassIds(operation, context.classIdsOf(operation.target_id))
+    : [];
+  const savedClassIds = valueClassIds.filter((id) => !id.startsWith("$"));
+  const { attributes, loading: attributesLoading } = useAttributeDefinitionsOfClasses(
+    savedClassIds.flatMap(schema.lineage),
+  );
+  const attributeByIdentifier = attributesByIdentifier(savedClassIds, schema.lineage, attributes);
+  const attributesKnown =
+    savedClassIds.length > 0 &&
+    savedClassIds.length === valueClassIds.length &&
+    !attributesLoading &&
+    !schema.loading;
+  const attributeOf = (identifier: string): AttributeLookup =>
+    attributeByIdentifier.get(identifier) ?? (attributesKnown ? "missing" : undefined);
+  // The class whose meaning shows: an element's shown class, an update's first.
+  const meaningClassId = individualUpdate ? valueClassIds[0] : classId;
+  const meaningClass = individualUpdate ? names.classOf(meaningClassId) : cls;
+  const valueCount = element
+    ? Object.keys(dataValues(operation.fields?.data_properties)).length
+    : 0;
   // The class the extraction proposed: a why tells it from what it should have been (#1995).
   const proposedClassIds = operation.fields?.class_ids;
   const proposedClassId =
@@ -1195,6 +1229,17 @@ export function ReviewInspector({
                 operationTitle(operation, context)
               )}
             </h2>
+            {individualUpdate && valueClassIds.length > 0 && (
+              <span data-testid="review-inspector-class">
+                <ClassRefs
+                  ids={valueClassIds}
+                  operation={operation}
+                  operations={operations}
+                  context={context}
+                  schema={schema}
+                />
+              </span>
+            )}
             <span className="review-mono review-muted" data-testid="review-inspector-id">
               {operation.id}
             </span>
@@ -1322,6 +1367,7 @@ export function ReviewInspector({
                 schema={schema}
                 onWide={onWide}
                 omit={MAPPING_FIELDS_SHOWN_AS_CHIPS[operation.kind]}
+                attributeOf={individualValues ? attributeOf : undefined}
               />
             )}
           </Block>
@@ -1350,16 +1396,30 @@ export function ReviewInspector({
           !extraction && quotes.length === 0 && <CaptionedEvidenceBlock operation={operation} />
         )}
 
-        {element && (
+        {(element || (individualUpdate && !!meaningClassId)) && (
           <Block label="What the class means" data-testid="review-definition">
             <Eyebrow>WHAT THE CLASS MEANS</Eyebrow>
-            {classesLoading ? (
+            {classesLoading || (individualUpdate && schema.loading) ? (
               <p className="review-definition review-muted" data-testid="review-definition-loading">
                 Loading…
               </p>
             ) : (
-              <Definition key={classId} text={cls?.description} />
+              <Definition key={meaningClassId} text={meaningClass?.description} />
             )}
+          </Block>
+        )}
+
+        {element && valueCount > 0 && (
+          <Block label="Its values" data-testid="review-values">
+            <Eyebrow>{`ITS VALUES · ${valueCount}`}</Eyebrow>
+            <ChangeBlock
+              operation={operation}
+              operations={operations}
+              context={context}
+              schema={schema}
+              only={(field) => field.startsWith(DATA_FIELD_PREFIX)}
+              attributeOf={attributeOf}
+            />
           </Block>
         )}
 

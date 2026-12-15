@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { Chip } from "@tinkermonkey/heimdall-ui";
 import type { ProposedOperation } from "@/api/services/proposals";
 import {
+  DATA_FIELD_PREFIX,
   SCOPE_VARIANT,
   changeRows,
   fieldLabel,
@@ -17,6 +18,7 @@ import { matchedAlternative, plainEvidenceOf } from "../sourceModel";
 import { showsAsTextDiff, wordDiff, type WordSegment } from "../textDiff";
 import type { OperationContext } from "../useOperationContext";
 import { ClassPill } from "./ReviewPills";
+import type { AttributeLookup } from "./individualAttributes";
 import { longChangeFields } from "./wideDiff";
 import type { ReviewSchema } from "./reviewSchema";
 
@@ -228,6 +230,64 @@ function WordDiff({
   );
 }
 
+/**
+ * What an attribute value is judged against (#2193): the attribute's
+ * definition and the values it allows, the value set marked among them; or
+ * that the individual's classes have no such attribute.
+ */
+function AttributeMeaning({
+  attribute,
+  identifier,
+  value,
+}: {
+  attribute: AttributeLookup;
+  identifier: string;
+  value: unknown;
+}) {
+  if (attribute === undefined) return null;
+  const testId = `review-attribute-${identifier}`;
+  if (attribute === "missing") {
+    return (
+      <p className="review-attribute review-attribute--missing" data-testid={testId}>
+        Its class has no attribute {identifier}.
+      </p>
+    );
+  }
+  const allowed = attribute.allowed_values ?? [];
+  return (
+    <div className="review-attribute" data-testid={testId}>
+      <p className="review-attribute__definition">
+        {attribute.description || "No definition yet."}
+      </p>
+      {allowed.length > 0 && (
+        <ul
+          className="review-attribute__allowed"
+          aria-label={`Values ${attribute.title || identifier} allows`}
+          data-testid={`${testId}-allowed`}
+        >
+          {allowed.map((option) => {
+            const chosen = option === value;
+            return (
+              <li
+                key={option}
+                className={[
+                  "review-attribute__option",
+                  chosen && "review-attribute__option--chosen",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                aria-current={chosen ? "true" : undefined}
+              >
+                {option}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 /** One row of the change: was → now, a word diff for long text, or what a list gained and lost. */
 function ChangeRowView({
   row,
@@ -236,6 +296,7 @@ function ChangeRowView({
   context,
   schema,
   onWide,
+  attributeOf,
 }: {
   row: ChangeRow;
   operation: ProposedOperation;
@@ -244,8 +305,14 @@ function ChangeRowView({
   schema: ReviewSchema;
   /** A long text change: opens it in the wide diff. */
   onWide?: () => void;
+  /** An attribute value's definition, by the attribute's identifier. */
+  attributeOf?: (identifier: string) => AttributeLookup;
 }) {
   const label = labelOf(operation, row.field);
+  const identifier = row.field.startsWith(DATA_FIELD_PREFIX)
+    ? row.field.slice(DATA_FIELD_PREFIX.length)
+    : undefined;
+  const attribute = identifier !== undefined ? attributeOf?.(identifier) : undefined;
   const value = (v: unknown) => (
     <Value
       field={row.field}
@@ -318,7 +385,10 @@ function ChangeRowView({
       data-op={operation.op}
       data-testid={`review-diff-row-${row.field}`}
     >
-      <dt className="review-diff__field">
+      <dt
+        className="review-diff__field"
+        title={attribute && attribute !== "missing" ? attribute.title || undefined : undefined}
+      >
         {label}
         {onWide && (
           <button
@@ -341,6 +411,13 @@ function ChangeRowView({
           </span>
         )}
         {body}
+        {identifier !== undefined && (
+          <AttributeMeaning
+            attribute={attribute}
+            identifier={identifier}
+            value={operation.op === "delete" ? row.before : row.after}
+          />
+        )}
       </dd>
     </div>
   );
@@ -387,6 +464,8 @@ export function ChangeBlock({
   schema,
   onWide,
   omit = [],
+  only,
+  attributeOf,
 }: {
   operation: ProposedOperation;
   operations: ProposedOperation[];
@@ -396,10 +475,16 @@ export function ChangeBlock({
   onWide?: (field: string) => void;
   /** Fields shown elsewhere (a mapping rule's params, as chips). */
   omit?: string[];
+  /** Only these fields (an individual create's attribute values). */
+  only?: (field: string) => boolean;
+  /** An individual's attribute value rows read with their attribute's definition (#2193). */
+  attributeOf?: (identifier: string) => AttributeLookup;
 }) {
   if (operation.op === "merge") return <MergeChange operation={operation} context={context} />;
   const wide = onWide ? longChangeFields(operation) : [];
-  const shown = changeRows(operation).filter((row) => !omit.includes(row.field));
+  const shown = changeRows(operation).filter(
+    (row) => !omit.includes(row.field) && (!only || only(row.field)),
+  );
   const rows = shown.filter((row) => operation.op !== "update" || row.changed);
   const unchanged = operation.op === "update" ? shown.length - rows.length : 0;
   return (
@@ -415,6 +500,7 @@ export function ChangeBlock({
               context={context}
               schema={schema}
               onWide={wide.includes(row.field) ? () => onWide?.(row.field) : undefined}
+              attributeOf={attributeOf}
             />
           ))}
         </dl>

@@ -33,6 +33,8 @@ export interface ReviewSchema {
     sourceClassId: string | null | undefined,
     targetClassId: string | null | undefined,
   ) => PropertyDefinition[];
+  /** A class and the classes it inherits from, nearest first (the id alone when unknown). */
+  lineage: (classId: string | null | undefined) => string[];
   /** Whether a class is the wanted one or inherits from it; any class fits no constraint. */
   fits: (classId: string | null | undefined, wanted: string | null | undefined) => boolean;
 }
@@ -116,6 +118,7 @@ export function buildReviewSchema({
       types.filter(
         (p) => fits(sourceClassId, p.domain_class_id) && fits(targetClassId, p.range_class_id),
       ),
+    lineage,
     fits,
   };
 }
