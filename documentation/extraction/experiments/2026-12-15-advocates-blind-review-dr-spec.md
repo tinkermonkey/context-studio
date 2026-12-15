@@ -2,9 +2,9 @@
 date: 2026-12-15
 kind: experiment
 implementations: []
-models: [claude-sonnet-5-5]
+models: [claude-sonnet-5-5, claude-haiku-5-5]
 takes: 3
-cost_usd: 0.76
+cost_usd: 0.85
 verdict: open
 reproducible: partly
 ---
@@ -76,7 +76,7 @@ A cap of **$30 for the milestone**, this run and #2198's panel runs together, ea
 - **Decision model: Claude Sonnet 5.5** through the LLM provider. The pipeline asks the configured default decision model; the workspace config names none, and the default instance `config.example.json` gives (Clef on Workers AI) needs credentials this machine's config doesn't hold, so the run takes that instance's fallback, `claude-sonnet-5-5`, priced at $2 and $10 a million tokens in and out so the run records its cost. DR's earlier plan was Clef's; a different model will propose different alternatives.
 - Taxonomy: the `dr-spec` demo dataset as it ships (DR spec 0.21.0, #2199), loaded into fresh databases in a folder of their own outside every checkout, `~/workspace/context-studio-runs/2213-dr-spec-reflection/`, so the proposal outlives this worktree and the owner can open it.
 - The app runs in the script's process with `CONFIG_PATH` naming the main checkout's `config.json`, so the API key is never copied into a worktree or the run folder. The databases' paths in that config are relative, which the app reads from its working directory: the script runs from the run folder.
-- Script: `local-server/scripts/reflect_dr_spec.py`: `migrate` (the run folder's databases to the schema's head), `estimate` (no call) and `run --scope SCHEME --spend`. `run` prints and keeps the run's counts and ids only, so nothing describes the operations before the owner has decided them.
+- Script: `local-server/scripts/reflect_dr_spec.py`: `migrate` (the run folder's databases to the schema's head), `estimate` (no call), `run --scope SCHEME --spend` (relationship reflection) and `refine --scope SCHEME --spend` (definition refinement, scoped). `run` prints and keeps the run's counts and ids only, so nothing describes the operations before the owner has decided them.
 - The proposals stay pending and carry no advocate opinions. The starter advocates are seated on the taxonomy's panel by the dataset, but nothing asks them until #2198.
 
 ## The pipeline's run
@@ -87,14 +87,41 @@ A cap of **$30 for the milestone**, this run and #2198's panel runs together, ea
 - 5 calls failed with "no usable answer in the response", and 4 more answered only the first of the three questions. The error didn't say why, and nothing recorded the reply. The likely cause is a reply cut off at the decision model's 2,000 output tokens; the error now says when that happens (#2217).
 - At this rate the three layers the rule allows would give about 12 operations, and the whole taxonomy about 40 for $7 to $11: relationship reflection can't make a proposal of 50 to 150 operations within the budget. The layers after `security` were not run.
 
-**Proposed amendment, pending the owner's yes, before any further paid call** (the owner's answer on #2213: if relationship reflection doesn't give 50 to 150 operations, pick definition or connection refinement and say why):
+**Amendment, approved by the owner before any further paid call** (2026-12-15; the owner's answer on #2213: if relationship reflection doesn't give 50 to 150 operations, pick definition or connection refinement and say why):
 
 - **Definition refinement**, its scoped mode (definition enrichment, #1517), default configuration (Claude Haiku 5.5): one call per class, and each class whose definition, siblings to tell it from, standard or evidence signals come back different becomes one class update. The count is close to the number of classes in scope, known before the run. Connection refinement proposes subclass-of and property-of changes for one scope at a time, and the DR spec's classes hardly use either, so it would propose little.
 - **Scope**, by the same drawn order: `security` (29 classes) and `ux` (23), 52 classes; `testing` (17) as well if they propose fewer than 50 updates.
 - **The 4 relationship operations from `security` stay in the review** and are scored with the rest, and reported apart.
 - Every class in the bundle already has DR's operational definition, written by DR's own enrichment and accepted by a person, so each update proposes a rewording of a definition a person accepted. Expect a higher base rate of rejections than a fresh taxonomy would give; the bars move with it.
-- Cost: under $0.25 for all 198 classes at Haiku's prices, so this step is well under $0.10. The panel on about 56 operations, three takes, projects at $6 to $10.
 - Everything else in the decision rule stands.
+
+**Definition refinement, 2026-12-15** (`reflect_dr_spec.py refine`):
+
+| scheme | run | proposal | classes | operations | cost |
+|---|---|---|---|---|---|
+| `security` | `8ca4af35-f4f8-416d-9b6d-b86d6b2074a5` | `eea0e086-a9bb-48fd-85b7-e3fffe450814` | 29 | 29 | $0.05 |
+| `ux` | `efa017a8-5172-48b3-833c-14730851ade8` | `2fefb96f-546b-4359-9ffb-f37939ffd2b1` | 23 | 23 | $0.04 |
+
+Every class proposed an update; none failed or was refused. 52 updates reach the 50, so `testing` was not run.
+
+**The proposal under review: 56 operations in three pending proposals** on the `dr_spec` taxonomy (4 relationship changes, 29 and 23 class updates), with no advocate opinion recorded and no advocate review run. **Actual cost of the pipeline step: $0.85** ($0.76 reflection, $0.09 definitions), against $3.50 approved and the $5 cap; $29.15 is left for #2198, whose panel on 56 operations (two briefings for the 29- and 23-update proposals, one for the 4) projects at $6 to $10 over three takes.
+
+The databases were copied to `before-review/` in the run folder before the owner's review: accepting an operation in the app applies it to the taxonomy, and #2198 asks the advocates about the taxonomy as the proposals found it.
+
+### How the owner opens the proposals (#2214)
+
+From the main checkout, once this page's pull request is merged and pulled:
+
+1. Build the UI to be served by the local server: `cd ux && npm run build:desktop`
+2. Start the server on the run folder, from the checkout's root: `local-server/.venv/bin/python local-server/desktop_entry.py --data-dir ~/workspace/context-studio-runs/2213-dr-spec-reflection --log-dir ~/workspace/context-studio-runs/2213-dr-spec-reflection/logs --ui-dir ux/dist`. It prints `CS_READY {"port": 8765}` when it listens (another port if 8765 is taken), and writes a `config.json` with defaults, no API key, into the folder: leave it so, so nothing in the window can ask a model.
+3. Open `http://127.0.0.1:8765/app/proposals`. If the app asks for a workspace, choose **Open folder…** and give the run folder's path (the server already holds it; the browser only remembers the choice).
+4. The three open proposals are the review. Open each and decide every operation: accept, reject, or edit and accept. Leave none undecided.
+   - `http://127.0.0.1:8765/app/proposals/69d5208f-beab-46a6-8945-dd33f3b19a3d` (Reflection: Security Layer)
+   - `http://127.0.0.1:8765/app/proposals/eea0e086-a9bb-48fd-85b7-e3fffe450814` (Definition enrichment, 29 classes)
+   - `http://127.0.0.1:8765/app/proposals/2fefb96f-546b-4359-9ffb-f37939ffd2b1` (Definition enrichment, 23 classes)
+5. Don't open the Advocates page's review or ask the panel: the review stays blind until #2198.
+
+Checked before the review, on a copy of the databases: the server starts, the app lists the three proposals as open with every operation awaiting a decision, and it says no API key is set.
 
 ## Results
 
@@ -103,8 +130,9 @@ _#2198._
 ## Limits
 
 - One person's decisions are the reference. A second reviewer would disagree on some operations, and the panel may raise a fair doubt about an operation the owner accepted.
-- The decision model's alternatives are one model's (Sonnet 5.5), not Clef's, the default the pipeline is designed around.
-- One to three layers of one taxonomy, one run each. The operations are relationship types only; the panel is not asked here about definitions, attributes or classes.
+- The decision model's alternatives are one model's (Sonnet 5.5), not Clef's, the default the pipeline is designed around; the definitions are Haiku 5.5's, definition refinement's default.
+- Most of the proposal (52 of 56 operations) rewords definitions a person already accepted in DR, not new changes a spec gap would bring.
+- Two layers of one taxonomy, one run of each pipeline. No attributes or new classes are proposed.
 - The share of bad operations is not known in advance; the bars move with it, and below 10 bad or 10 good operations the verdict is inconclusive by design.
 
 ## Verdict
@@ -117,7 +145,7 @@ From an empty folder outside the workspace, with the server's venv and `CONFIG_P
 
 1. `python <local-server>/scripts/reflect_dr_spec.py migrate`
 2. `python <local-server>/scripts/reflect_dr_spec.py estimate` loads the `dr-spec` demo dataset and prints the table of prompts per scheme (no call).
-3. `python <local-server>/scripts/reflect_dr_spec.py run --scope security --out run-security.json --spend`, then the next schemes in the order above while the operations are under 50.
+3. `python <local-server>/scripts/reflect_dr_spec.py run --scope security --out run-security.json --spend` (relationship reflection), then `refine --scope security --out refine-security.json --spend` and `refine --scope ux --out refine-ux.json --spend` (definition refinement).
 
 Temperature 0 doesn't make a decision model repeat exactly, so a second run proposes a somewhat different set. The proposals and the owner's decisions are in the run folder's databases, not committed.
 

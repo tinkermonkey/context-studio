@@ -23,6 +23,7 @@ from scripts.reflect_dr_spec import (
     projected_cost,
     prompt_tokens,
     sonnet_decision_models,
+    tokens_cost,
 )
 
 
@@ -60,3 +61,15 @@ def test_the_table_lists_the_largest_scheme_first_and_a_total():
 def test_run_refuses_to_spend_without_the_flag():
     with pytest.raises(SystemExit, match="--spend"):
         main(["run", "--scope", "security"])
+
+
+def test_refine_refuses_to_spend_without_the_flag():
+    with pytest.raises(SystemExit, match="--spend"):
+        main(["refine", "--scope", "security"])
+
+
+def test_tokens_are_costed_at_the_models_prices():
+    rate_in, _write, _read, rate_out = PRICES["claude-haiku-5-5"]
+    expected = (2_000_000 * rate_in + 100_000 * rate_out) / 1e6
+    assert tokens_cost("claude-haiku-5-5", 2_000_000, 100_000) == pytest.approx(expected)
+    assert tokens_cost("unpriced-model", 10, 10) is None

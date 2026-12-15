@@ -11,6 +11,7 @@ Usage (from that folder, with the server's venv):
     python .../reflect_dr_spec.py migrate
     python .../reflect_dr_spec.py estimate [--scope SCHEME ...]
     python .../reflect_dr_spec.py run --scope SCHEME --spend
+    python .../reflect_dr_spec.py refine --scope SCHEME --spend
 
 `migrate` brings the folder's databases to the schema's head (run_migrations.py
 takes relative paths from local-server/, the app from the working directory).
@@ -19,6 +20,11 @@ then builds every sorting prompt the run would send (the evidence pack and
 the three questions per relationship type, as the pipeline builds them) and
 counts it, per scheme, with no model call. `run` asks the decision model and
 proposes the change plan; it needs --spend and an Anthropic key in the config.
+
+`refine` runs definition refinement in its scoped mode instead (definition
+enrichment, its default configuration): one call per class of the scheme, each
+changed class one update in one proposal. It records tokens, not dollars, so
+its cost is worked out here from the model's prices.
 
 The decision model is the configured default when there is one, else Claude
 Sonnet 5.5 through the LLM provider (the fallback config.example.json gives
@@ -229,6 +235,49 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def tokens_cost(model: str, tokens_in: int, tokens_out: int) -> float | None:
+    """Dollars for the tokens at the model's prices, or None for a model not priced here."""
+    if model not in PRICES:
+        return None
+    rate_in, _write, _read, rate_out = PRICES[model]
+    return round((tokens_in * rate_in + tokens_out * rate_out) / 1e6, 6)
+
+
+def cmd_refine(args: argparse.Namespace) -> int:
+    if not args.spend:
+        raise SystemExit("refine makes paid calls: pass --spend once the estimate is approved")
+    out = Path(args.out)
+    with _client(spend=False) as client:
+        taxonomy_id = _taxonomy_id(client)
+        run = _ok(
+            client.post(
+                "/api/pipelines/schema_node_definition_refinement/run",
+                json={"taxonomy_id": taxonomy_id, "scope": args.scope},
+            )
+        )
+    result = run.get("output_summary") or {}
+    llm = run.get("llm_metadata") or {}
+    summary = {
+        "run_id": run.get("id"),
+        "scope": args.scope,
+        "classes": result.get("classes"),
+        "operations": result.get("proposed"),
+        "unchanged": result.get("unchanged"),
+        "refused_operations": len(result.get("refused") or []),
+        "error_count": result.get("error_count"),
+        "proposal_id": result.get("proposal_id"),
+        "model": llm.get("model"),
+        "cost_usd": tokens_cost(
+            str(llm.get("model")), int(llm.get("tokens_in") or 0), int(llm.get("tokens_out") or 0)
+        ),
+        "llm_metadata": llm,
+    }
+    out.write_text(json.dumps(summary, indent=1))
+    # Counts and ids only: what the operations propose stays unread until the blind review
+    print(json.dumps({k: v for k, v in summary.items() if k != "llm_metadata"}, indent=1))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -239,8 +288,18 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--scope", required=True, help="the scheme identifier, e.g. security")
     run.add_argument("--out", default="run.json", help="where the run's counts go")
     run.add_argument("--spend", action="store_true", help="allow the paid calls")
+    refine = sub.add_parser("refine", help="definition refinement on one scheme (paid)")
+    refine.add_argument("--scope", required=True, help="the scheme identifier, e.g. security")
+    refine.add_argument("--out", default="refine.json", help="where the run's counts go")
+    refine.add_argument("--spend", action="store_true", help="allow the paid calls")
     args = parser.parse_args(argv)
-    return {"migrate": cmd_migrate, "estimate": cmd_estimate, "run": cmd_run}[args.command](args)
+    commands = {
+        "migrate": cmd_migrate,
+        "estimate": cmd_estimate,
+        "run": cmd_run,
+        "refine": cmd_refine,
+    }
+    return commands[args.command](args)
 
 
 if __name__ == "__main__":
