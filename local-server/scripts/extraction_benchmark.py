@@ -68,6 +68,7 @@ from tests.integration.pipelines._harness.benchmark import (
     SchemaSnapshot,
     benchmark_documents,
     load_gold,
+    load_schema_bundle,
     name_key,
     score,
     validate_gold,
@@ -1815,8 +1816,31 @@ def check_duplicates(api: Any, schema: Any, document_id: str, path: Path) -> dic
     return proposal
 
 
+def describe_values(reference: str, cls: Mapping[str, Any] | None, names: Collection[str]) -> str:
+    """
+    What a reviewer needs to judge an individual's values: its class (title,
+    reference, definition) and each attribute's definition and allowed values.
+    """
+    if cls is None:
+        return f"Class {reference}"
+    lines = [
+        f"Class: {cls.get('title') or reference} ({reference}). {cls.get('description') or ''}"
+    ]
+    attributes = {a["identifier"]: a for a in cls.get("attributes", ())}
+    for name in names:
+        attribute = attributes.get(name, {})
+        line = f"{name}: {(attribute.get('description') or 'no definition').rstrip('.')}."
+        if attribute.get("allowed_values"):
+            line += f" Allowed: {', '.join(map(str, attribute['allowed_values']))}."
+        lines.append(line)
+    return "\n\n".join(lines)
+
+
 def attribute_operations(
-    gold: dict[str, Any], entity_of: Mapping[str, str], source_id: str
+    gold: dict[str, Any],
+    entity_of: Mapping[str, str],
+    source_id: str,
+    classes: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any], list[str]]:
     """
     A gold file's attribute values no person has checked yet, as the
@@ -1827,6 +1851,9 @@ def attribute_operations(
 
     Args:
         entity_of: Gold key -> the dataset's individual under one of its gold names
+        classes: Class reference -> the schema bundle's class (title,
+            description, attributes): each operation's rationale describes
+            the class and the attributes it sets (describe_values)
 
     Returns:
         The operations, {seq: {key, attributes}} for write-gold, and the gold
@@ -1856,6 +1883,9 @@ def attribute_operations(
                 "kind": "individual",
                 "target_id": entity_of[item["key"]],
                 "fields": {"data_properties": values},
+                "rationale": describe_values(
+                    item["class"], (classes or {}).get(item["class"]), list(values)
+                ),
                 "notes": (
                     "; ".join(f"{name} = {json.dumps(value)}" for name, value in values.items())
                     + ". Accept if the passages state them; else reject, noting the right"
@@ -1935,7 +1965,9 @@ def check_attributes(api: Any, schema: Any, document_id: str) -> dict[str, Any]:
     identifier = dataset["identifier"]
     _refuse_unwritten_checks(api, schema, document_id, dataset["id"], "attribute values")
     entity_of = _gold_entities(api, load_gold(document_id), dataset["id"])
-    operations, mapping, missing = attribute_operations(gold, entity_of, source_id)
+    bundle = load_schema_bundle(BENCHMARK_DIR)
+    classes = {class_reference(c, None): c for c in bundle["classes"]}
+    operations, mapping, missing = attribute_operations(gold, entity_of, source_id, classes)
     if missing:
         print(
             f"  note: left out the values of {missing}: dataset {identifier!r} has no "

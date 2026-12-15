@@ -13,6 +13,7 @@ import copy
 from scripts.extraction_benchmark import (
     GOLD_CHECK_KEY,
     attribute_operations,
+    describe_values,
     rewrite_attributes,
     written_by,
 )
@@ -101,6 +102,30 @@ class TestAttributeOperations:
 
     def test_a_gold_file_with_every_value_checked_proposes_nothing(self):
         assert attribute_operations(gold_file(), ENTITIES, "src-1") == ([], {}, [])
+
+    def test_each_update_describes_the_class_and_the_attributes_it_sets(self):
+        cls = {
+            "title": "Feature",
+            "description": "A unit of product functionality.",
+            "attributes": [
+                {
+                    "identifier": "status",
+                    "description": "Where it stands",
+                    "allowed_values": ["planned", "delivered"],
+                },
+                {"identifier": "priority", "description": "How much it matters."},
+            ],
+        }
+
+        operations, _, _ = attribute_operations(
+            gold_with_values(), ENTITIES, "src-1", {"product.softwarecapability": cls}
+        )
+
+        assert operations[0]["rationale"] == (
+            "Class: Feature (product.softwarecapability). A unit of product functionality."
+            "\n\nstatus: Where it stands. Allowed: planned, delivered."
+        )
+        assert describe_values("x.y", None, ["a"]) == "Class x.y"
 
 
 class TestRewriteAttributes:
