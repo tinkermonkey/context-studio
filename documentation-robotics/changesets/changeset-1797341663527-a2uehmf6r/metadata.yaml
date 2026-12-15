@@ -2,7 +2,8 @@ id: changeset-1797341663527-a2uehmf6r
 name: extract-365f91c..95e2991
 description: "As-built record of PR #2203 (carry_individuals on by default at 50 in extraction-single-call), for verifying the plan carry-individuals-on-by-default."
 created: 2026-12-15T13:34:23.540Z
-status: staged
+modified: 2026-12-15T13:53:28.019Z
+status: recorded
 baseSnapshot: v2:sha256:827b4e0755286c42cb7adaefa81c7de92d2553c0e96705a613c64a1747a3793e
 origin:
   kind: extract

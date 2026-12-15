@@ -23,7 +23,7 @@ motivation.assessment.benchmark-gold-is-thin-and-mostly-model-made:
   type: assessment
   layer_id: motivation
   name: Benchmark Gold Is Thin
-  description: "The extraction benchmark has ten documents (eight dev; holdout microservices and activitypub since 2026-12-13, #1968), 836 gold individuals (near duplicates folded into aliases, #2155) and 395 relationships covering 68 of DR's 193 classes. Every gold file was drafted by models and then checked by a person, who confirmed the model's reading more often than they changed it. Scores are means of three takes since 2026-12-14 (#1969): over four takes an implementation's split mean typed F1 moved by at most 0.033 on dev and 0.053 on the holdout, so the 0.08 noise threshold holds on ten documents (#2152), though one document's typed F1 moves by up to 0.13."
+  description: "The extraction benchmark has ten documents (eight dev; holdout microservices and activitypub since 2026-12-13, #1968), 836 gold individuals (near duplicates folded into aliases, #2155) and 395 relationships covering 68 of DR's 193 classes. Every gold file was drafted by models and then checked by a person, who confirmed the model's reading more often than they changed it. Scores are means of three takes since 2026-12-14 (#1969): over four takes an implementation's split mean typed F1 moved by at most 0.033 on dev and 0.053 on the holdout, so the 0.08 noise threshold holds on ten documents (#2152), though one document's typed F1 moves by up to 0.13. Relationship comparisons have their own thresholds per split since 2026-12-15 (#2192): recall 0.02 dev and 0.06 holdout, precision 0.10 and 0.12, measured on single_call's four takes with carry_individuals off, so to be measured again for the new default."
   attributes:
     assessmentType: risk
   source_reference:
@@ -41,7 +41,7 @@ motivation.assessment.relationship-extraction-is-unsolved:
   type: assessment
   layer_id: motivation
   name: Relationship Extraction Is Unsolved
-  description: Best relationship recall is 0.32 dev / 0.16 holdout, limited mostly by the individuals found.
+  description: "Best relationship recall on the ten-document benchmark is 0.341 dev / 0.176 holdout: single_call with carry_individuals 50, its default since 2026-12-15 (#2192), mean of takes 2-4 (0.296 / 0.079 with the setting off). Limited mostly by the individuals found."
   attributes:
     assessmentType: gap
   source_reference:
