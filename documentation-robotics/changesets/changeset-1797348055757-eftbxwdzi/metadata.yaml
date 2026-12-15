@@ -1,0 +1,13 @@
+id: changeset-1797348055757-eftbxwdzi
+name: 2210-review-inspector-source-fix
+description: |-
+  Close a model gap found reviewing PR #2210: `ux.subview.review-inspector` carries a malformed duplicate source location (symbol `ux.src.components.proposals.review.ReviewInspector` in `ReviewInspector.tsx`, beside the correct `ReviewInspector`).
+
+  **Done when:** the element keeps only the `ReviewInspector` symbol for that file.
+created: 2026-12-15T15:20:55.776Z
+modified: 2026-12-15T15:21:06.060Z
+status: committed
+baseSnapshot: v2:sha256:069825e3d6fffe814125250160e36b02d08f30b1e797ea5bee547e6dd66ce40e
+origin:
+  kind: plan
+purpose: plan
