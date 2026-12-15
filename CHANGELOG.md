@@ -4,6 +4,10 @@ What changed in each version of Context Studio, for the person using the app or 
 
 ## Unreleased
 
+### Datasets
+
+- The `dr-spec` demo dataset holds DR spec 0.21.0 (was the spec of 2026-12-03): 198 classes and 1,092 relationship types, with the 43 relationship types, the `motivation.pattern` class and the `obligation` attribute DR landed since. `datafiles/dr_spec.source.json` records the spec version and commit, a unit test pins the bundle to it, and `python scripts/check_dr_spec_bundle.py` checks it against a DR checkout (#2199)
+
 ### Extraction
 
 - The two-pass individual extraction implementation (id `default`, configuration `extraction-default`) is removed, with the Loop A and Loop B (variant tournament) scripts and its recordings. It scored about 0.10 typed F1 and had no benchmark recordings. `single_call` stays the default and `find_then_type` stays selectable. A run that names `default` is refused as an unknown implementation, and a configuration saved on it no longer runs. The triple corpus and the recognition episodes are kept as data. The Karpathy loop's Evaluate replays the benchmark through `benchmark_replay.py` directly (#2182)

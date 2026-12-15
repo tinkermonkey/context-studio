@@ -1,0 +1,15 @@
+id: changeset-1797357227762-qst34t72m
+name: 2199-dr-spec-bundle-refresh
+description: |-
+  Refresh the dr-spec demo bundle to DR spec 0.21.0 (#2199) and add a drift check against it.
+
+  **In scope:** `application.dataobject.dr-spec-demo-bundles` (description says which DR spec the bundle holds); the bundle data, a pinned-version test and a dev-script check, which add no element.
+
+  **Done when:** the bundle matches DR's `spec-to-bundle.ts check`, the element names the spec version, and the tests pin the new counts.
+created: 2026-12-15T17:53:47.775Z
+modified: 2026-12-15T17:57:02.318Z
+status: committed
+baseSnapshot: v2:sha256:f556ab91fbd054948d4e220759f591a8ef32c4f366f0e4fd5b02221904f67840
+origin:
+  kind: plan
+purpose: plan

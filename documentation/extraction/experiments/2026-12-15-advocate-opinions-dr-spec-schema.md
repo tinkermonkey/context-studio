@@ -145,6 +145,8 @@ From `local-server/`, with `CONFIG_PATH` naming a config that holds an Anthropic
 3. `python scripts/measure_advocate_opinions.py ask --out DIR --arm briefing --take N --max-tokens 16000 --spend` for N = 1 to 3, and the same with `--arm lookups`.
 4. `python scripts/measure_advocate_opinions.py score --out DIR` prints the tables above.
 
+The experiment ran on the `dr-spec` bundle of 2026-12-03 (#1953, 197 classes and 1,049 relationship types); #2199 has since refreshed it to DR spec 0.21.0. The items file is unchanged, but a rerun starts from the larger bundle, so its staged sample may differ.
+
 Temperature 0 doesn't make the runs repeat exactly: the stances varied by a few between takes. The items file is the sample as run; the runs' opinions are in the QA databases, not committed.
 
 ## Links

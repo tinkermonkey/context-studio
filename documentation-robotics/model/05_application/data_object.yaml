@@ -21,11 +21,12 @@ application.dataobject.dr-spec-demo-bundles:
   type: dataobject
   layer_id: application
   name: DR Spec Demo Bundles
-  description: "datafiles/c4.bundle.json and dr_spec.bundle.json: the DR spec taxonomy (and the C4 taxonomy its mapping reads it as), schema only, exported with scripts/export_bundle.py --schema-only; refreshed by the command in datafiles/README.md."
+  description: "datafiles/c4.bundle.json and dr_spec.bundle.json: the DR spec taxonomy (and the C4 taxonomy its mapping reads it as), schema only, exported with scripts/export_bundle.py --schema-only; refreshed by the command in datafiles/README.md. dr_spec.source.json says which DR spec version and commit the bundle holds (0.21.0); scripts/check_dr_spec_bundle.py runs DR's spec-to-bundle.ts check against a DR checkout to flag drift."
   source_reference:
     provenance: manual
     locations:
       - file: local-server/datafiles/dr_spec.bundle.json
+      - file: local-server/datafiles/dr_spec.source.json
   metadata:
     created_at: 2026-12-03T22:11:59.949Z
     updated_at: 2026-12-03T22:11:59.949Z
