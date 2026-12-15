@@ -114,7 +114,7 @@ The rule borrowed the 0.08 threshold, which was measured on typed F1. This readi
 
 ### How far relationship scores move
 
-`single_call`'s split means by take (take 1 is the committed recording), from `python scripts/benchmark_takes.py score --json`:
+`single_call`'s split means by take (take 1 is the committed recording), with the setting off: the default arm of `python scripts/benchmark_carry.py score --json` (before #2192, `python scripts/benchmark_takes.py score --json` gave the same, since the default ran with the setting off):
 
 | measure | take 1 | take 2 | take 3 | take 4 | range |
 |---|---|---|---|---|---|
@@ -180,7 +180,7 @@ for take in 2 3 4; do
 done
 ```
 
-The takes are under `tests/integration/fixtures/cassettes/extraction_benchmark_carry/` and the ledger of paid calls in `tests/integration/fixtures/pipelines/extraction_benchmark_carry/ledger.jsonl`. To record a take again (costs): `python scripts/benchmark_carry.py record --take 2 --spend`. Since the setting became the default (#2192), each take's answers are also merged into the default's own recording of that take (the committed recording for take 1, `extraction_benchmark_takes/single_call/take<n>/` for takes 2-4), so the default replays with the setting on and the off arm still replays from the same files.
+The takes are under `tests/integration/fixtures/cassettes/extraction_benchmark_carry/` and the ledger of paid calls in `tests/integration/fixtures/pipelines/extraction_benchmark_carry/ledger.jsonl`. Since the setting became the default (#2192), each take's answers are also merged into the default's own recording of that take (the committed recording for take 1, `extraction_benchmark_takes/single_call/take<n>/` for takes 2-4) with `python scripts/benchmark_carry.py merge`, so the default replays with the setting on and the off arm still replays from the same files. The takes are therefore frozen: `record` reuses every answer the default's recording holds, and it now holds the setting's answers too, so recording a take again would call nothing. A fresh take needs the default's recording from before #2192 as `--base` (for example from `git show` of the parent of this PR's merge).
 
 ## Links
 

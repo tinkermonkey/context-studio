@@ -14,6 +14,11 @@ included, so it replays on its own:
 
     tests/integration/fixtures/cassettes/extraction_benchmark_carry/take<n>/<document>.json
 
+`merge` adds a take's answers to the default's own recording of that take, so
+the default (on since #2192) replays too. Once merged, the default's recording
+answers the setting's prompts, so `record` would reuse them and call nothing:
+a fresh take needs the default's pre-#2192 recording as --base.
+
 Every paid call is metered in
 tests/integration/fixtures/pipelines/extraction_benchmark_carry/ledger.jsonl,
 and a call whose worst case would take the ledger past the cap is not made.
@@ -23,6 +28,7 @@ Usage (from local-server/, venv active):
     python scripts/benchmark_carry.py score          # replay both arms, free
     python scripts/benchmark_carry.py score --json
     python scripts/benchmark_carry.py cost           # what the ledger holds
+    python scripts/benchmark_carry.py merge --take 1 # into the default's recording
 """
 
 import argparse
@@ -263,6 +269,27 @@ def score_takes() -> dict[str, Any]:
     return {"carry_individuals": CARRY, "pairs": pairs, "deltas": deltas, "mean_delta": mean}
 
 
+def merge(take: int) -> list[tuple[str, int]]:
+    """
+    Add take `take`'s answers to the default's recording of that take, so the
+    default replays with the setting on (#2192). An answer the default's
+    recording already has must be the same. Returns each document's count added.
+    """
+    added_by_document = []
+    for carry_file in sorted((CARRY_DIR / f"take{take}").glob("*.json")):
+        default_file = default_take_path(carry_file.stem, take)
+        default = json.loads(default_file.read_text())
+        carry = json.loads(carry_file.read_text())
+        clashes = [k for k in default.keys() & carry.keys() if default[k] != carry[k]]
+        if clashes:
+            raise SystemExit(f"take{take} {carry_file.stem}: {len(clashes)} answers differ")
+        added = {k: v for k, v in carry.items() if k not in default}
+        if added:
+            default_file.write_text(json.dumps({**default, **added}, indent=2))
+        added_by_document.append((carry_file.stem, len(added)))
+    return added_by_document
+
+
 def ledger_cost() -> dict[str, Any]:
     """What the ledger holds, by take: calls, tokens, dollars."""
     rows: dict[str, dict[str, Any]] = {}
@@ -326,11 +353,17 @@ def main() -> int:
     score_cmd = commands.add_parser("score", help="Replay both arms and score them (free)")
     score_cmd.add_argument("--json", action="store_true")
     commands.add_parser("cost", help="The ledger's calls, tokens and dollars")
+    merge_cmd = commands.add_parser("merge", help="Add a take to the default's recording")
+    merge_cmd.add_argument("--take", type=int, required=True, choices=TAKES)
     args = parser.parse_args()
     if args.command == "record":
         if not args.spend:
             raise SystemExit("record calls the live LLM, which costs money; pass --spend")
         record(args.take, args.document or benchmark_documents(), args.budget, args.base)
+        return 0
+    if args.command == "merge":
+        for document_id, added in merge(args.take):
+            print(f"take{args.take} {document_id}: {added} added")
         return 0
     if args.command == "cost":
         print(json.dumps(ledger_cost(), indent=1))
