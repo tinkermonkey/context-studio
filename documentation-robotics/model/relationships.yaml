@@ -14712,6 +14712,11 @@
   layer: product
   category: structural
 - source: product.milestone.extraction-you-can-trust-on-real-documents
+  target: product.milestone.dr-model-reconciled-after-0-3-0
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.extraction-you-can-trust-on-real-documents
   target: product.milestone.extractions-attribute-fill-measured
   predicate: precedes
   layer: product
