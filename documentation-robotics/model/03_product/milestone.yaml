@@ -826,8 +826,8 @@ product.milestone.extractions-attribute-fill-measured:
     documentation: |-
       The benchmark gold records the attribute values each source states, so extraction's attribute precision and recall are scored, not assumed. Follows 0.3.0. GitHub milestone 31.
 
-      - [ ] The benchmark gold records attribute values for every document, checked by a person
-      - [ ] extraction_benchmark.py scores attribute precision and recall, pinned in COMMITTED_SCORES (#2084)
+      - [x] The benchmark gold records attribute values for every document, checked by a person
+      - [x] extraction_benchmark.py scores attribute precision and recall, pinned in COMMITTED_SCORES (#2084)
       - [x] carry_individuals is measured on three takes and its default chosen (#2183)
   metadata:
     created_at: 2026-12-14T23:14:53.613Z

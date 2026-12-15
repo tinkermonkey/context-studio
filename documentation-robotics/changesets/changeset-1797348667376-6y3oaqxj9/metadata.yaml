@@ -1,0 +1,17 @@
+id: changeset-1797348667376-6y3oaqxj9
+name: 2211-review-model-gaps
+description: |-
+  Close the model gaps found reviewing PR #2211 (#2084).
+
+  **In scope:**
+  - `ux.view.proposal-detail-view`: the source pane highlights the passages of every individual created or updated, so an update's "Show in source" works; source location `ux/src/components/proposals/review/useSourcePane.tsx#useSourcePane` added
+  - `product.milestone.extractions-attribute-fill-measured`: its first two criteria ticked, met by this PR
+
+  **Done when:** both land with the PR.
+created: 2026-12-15T15:31:07.386Z
+modified: 2026-12-15T15:31:20.511Z
+status: committed
+baseSnapshot: v2:sha256:ab5acf664ec8bacf5f4088ffe45f6f7f1b7de62b7f5567bca7e2ba64c6e9afef
+origin:
+  kind: plan
+purpose: plan
