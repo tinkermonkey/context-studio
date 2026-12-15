@@ -17523,6 +17523,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.review-inspector-shows-an-individuals-class-and-attributes
+  target: ux.subview.review-inspector
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.review-route-redirects-to-proposal-detail
   target: navigation.route.proposal-review-route
   predicate: tests
@@ -19174,6 +19180,12 @@
   layer: ux
   targetLayer: api
   category: structural
+- source: ux.dataconfig.use-attribute-definitions-of-classes
+  target: api.response.attribute-definition-response
+  predicate: maps-to
+  layer: ux
+  targetLayer: api
+  category: structural
 - source: ux.dataconfig.use-build-graph
   target: api.response.knowledge-graph-response
   predicate: maps-to
@@ -20621,6 +20633,11 @@
   category: structural
 - source: ux.subview.review-inspector
   target: ux.dataconfig.use-attribute-definitions-by-ids
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.subview.review-inspector
+  target: ux.dataconfig.use-attribute-definitions-of-classes
   predicate: binds-to
   layer: ux
   category: structural

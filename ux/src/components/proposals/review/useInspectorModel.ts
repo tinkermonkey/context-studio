@@ -22,6 +22,7 @@ import type { ReviewInspectorProps, ReviewNames } from "./ReviewInspector";
 import type { OperationLink, ReviewPillsValue } from "./ReviewPills";
 import type { EndCandidate, EndInfo } from "./ReviewRelationship";
 import { useReviewSchema } from "./useReviewSchema";
+import { useIndividualAttributes, type IndividualAttributes } from "./individualAttributes";
 import { litmusSuggestion } from "./LitmusAdvice";
 import { additionsBlocked, splitErrorMessage } from "./addFromText";
 import type { useReviewClock } from "./useReviewClock";
@@ -139,6 +140,9 @@ export function useInspectorModel(
 
   // The schema: every relationship type, with the taxonomy's predicate catalog.
   const schema = useReviewSchema(taxonomyId);
+
+  // The selected individual operation's classes and its values' attributes (#2193).
+  const selectedIndividual = useIndividualAttributes(selected, context, schema);
 
   // Individuals a relationship names by id (an existing end, or an edit's): titles and classes.
   const endIds = useMemo(
@@ -584,6 +588,7 @@ export function useInspectorModel(
       operations,
       names,
       schema,
+      individual: operation.id === selected?.id ? selectedIndividual : NO_INDIVIDUAL,
       endOf,
       endCandidates,
       taxonomyId,
@@ -645,3 +650,6 @@ export function useInspectorModel(
 }
 
 export type InspectorModel = ReturnType<typeof useInspectorModel>;
+
+/** What an operation other than the selected one gets: its attributes are not loaded. */
+const NO_INDIVIDUAL: IndividualAttributes = { classIds: [], attributeOf: () => undefined };
