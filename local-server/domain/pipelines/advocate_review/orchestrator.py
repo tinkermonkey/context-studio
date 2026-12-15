@@ -68,7 +68,7 @@ from domain.versioning.claim_refs import EntityRefResolver
 from domain.versioning.exceptions import ChangeProposalNotFoundError
 from domain.versioning.proposals import ChangeProposal, OperationStatus, ProposedOperation
 
-from .advice import Advice, advise, advise_with_lookups
+from .advice import MAX_OUTPUT_TOKENS, Advice, advise, advise_with_lookups
 from .briefing import Briefing, BriefingBuilder
 from .configurations.default import get_default_config
 
@@ -187,7 +187,7 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
         operations = self._operations(proposal, state.input_data.get("seqs"))
         advocates = self._advocates_asked(proposal, state.input_data.get("advocate_ids"))
         claims_to = self._claims_to(state.input_data.get("claims"))
-        run_llm = llm_parameters(state.input_data, self._config, 8000)
+        run_llm = llm_parameters(state.input_data, self._config, MAX_OUTPUT_TOKENS)
         try:
             policy = ContextPolicy(self._config.get("context_policy") or "summary")
         except ValueError as exc:
