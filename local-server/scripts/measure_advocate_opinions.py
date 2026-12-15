@@ -525,7 +525,11 @@ def _stage_items(client: Any, items_file: Path, seed: int) -> dict[str, Any]:
 
 
 def _write_briefing(client: Any, stage: Mapping[str, Any], out: Path) -> int:
-    """The briefing every advocate reads, written to out; returns its length in characters."""
+    """
+    The briefing built the way the pipeline builds it for the sample (the
+    pipeline builds its own when asked; this copy is for checking before a
+    paid run), written to out; returns its length in characters.
+    """
     repo = client.app.state.ontology_repo
     proposal = client.app.state.proposal_service.get(stage["proposal_id"])
     asked = [o for o in proposal.operations if o.seq in set(stage["sample"])]
@@ -692,7 +696,9 @@ def main(argv: list[str] | None = None) -> int:
     source.add_argument("--proposal", help="The reviewed proposal's id")
     source.add_argument("--items", help="An items file of known-good and known-bad changes")
     stage.add_argument("--out", required=True, help="Where the stage and run files go")
-    stage.add_argument("--size", type=int, default=SAMPLE_SIZE)
+    stage.add_argument(
+        "--size", type=int, default=SAMPLE_SIZE, help="Operations to sample (not with --items)"
+    )
     stage.add_argument("--seed", type=int, default=None, help="Default 1785, or 2026 with --items")
     stage.set_defaults(func=_stage_command)
     ask = sub.add_parser("ask", help="Ask the panel about the sample (calls the LLM)")
