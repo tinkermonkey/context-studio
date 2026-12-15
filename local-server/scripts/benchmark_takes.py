@@ -274,7 +274,9 @@ async def replay_take(
     """
     Replay and score one take of a target on every benchmark document. `where`
     gives a document's recording when it is not the target's take_path
-    (scripts/benchmark_carry.py keeps its takes apart).
+    (scripts/benchmark_carry.py keeps its takes apart). The attribute fill runs
+    unless `attribute_fill` is False, as it is for experiments recorded before
+    it had answers in their takes.
     """
     results = []
     for document_id in benchmark_documents():

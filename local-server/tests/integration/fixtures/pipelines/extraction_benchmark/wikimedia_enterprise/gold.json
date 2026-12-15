@@ -741,7 +741,12 @@
     "type": {
      "quote": "improve the user experience of Wikimedia's readers beyond our own websites",
      "start": 784,
-     "end": 858
+     "end": 858,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:10:53.003694Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -922,7 +927,12 @@
     "service_type": {
      "quote": "Retrieve bulk data with the Snapshot API",
      "start": 16820,
-     "end": 16860
+     "end": 16860,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:11:01.929602Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -1050,7 +1060,12 @@
     "status": {
      "quote": "Streaming: Receive streaming (firehose) updates of every change as they occur in real-time",
      "start": 19498,
-     "end": 19588
+     "end": 19588,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:11:15.503500Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -1086,7 +1101,12 @@
     "status": {
      "quote": "Batch: Download compressed files of all articles that were changed, generated hourly",
      "start": 19591,
-     "end": 19675
+     "end": 19675,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:11:42.766320Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -1118,7 +1138,12 @@
     "status": {
      "quote": "Filtering of events by Project or Revision Namespace",
      "start": 19807,
-     "end": 19859
+     "end": 19859,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:22:25.962794Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -1190,7 +1215,12 @@
     "type": {
      "quote": "API responses payloads include article data such as summary, image, Wikidata QID, license, and metadata specific to the last revision",
      "start": 16968,
-     "end": 17101
+     "end": 17101,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:22:38.912430Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -1307,7 +1337,12 @@
     "service_type": {
      "quote": "rely heavily on the changes that are pushed from our community to update their products in real-time, using EventStream APIs to access such changes",
      "start": 18952,
-     "end": 19099
+     "end": 19099,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:23:03.538893Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -1679,7 +1714,12 @@
     "category": {
      "quote": "In the Movement Strategy recommendations to *increase the sustainability of our movement* and *improve user experience*",
      "start": 1395,
-     "end": 1514
+     "end": 1514,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:23:17.017073Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -1871,7 +1911,12 @@
     "category": {
      "quote": "All Enterprise API revenue will unequivocally be used to support the Wikimedia mission—for example, to fund Wikimedia programs",
      "start": 8190,
-     "end": 8316
+     "end": 8316,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:23:26.521827Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -1926,7 +1971,12 @@
     "category": {
      "quote": "Emphasizing a self-funding set of specific use cases",
      "start": 3970,
-     "end": 4022
+     "end": 4022,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:23:38.766964Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -1963,7 +2013,12 @@
     "constraint_type": {
      "quote": "All users of Wikimedia Enterprise services must abide by the copyright licenses on Wikimedia content. They are inherent and cannot be waived.",
      "start": 12014,
-     "end": 12155
+     "end": 12155,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:23:46.093959Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -1996,7 +2051,12 @@
     "constraint_type": {
      "quote": "The LLC is subject to the governance of the Wikimedia Foundation Board of Trustees as described on the *Wikimedia Foundation Commercial Sales and Contracts Policy*.",
      "start": 21556,
-     "end": 21720
+     "end": 21720,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:24:00.241473Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -2029,7 +2089,12 @@
     "constraint_type": {
      "quote": "A human rights assessment is undertaken by the WMF for certain users of paid accounts for the Enterprise APIs",
      "start": 15244,
-     "end": 15353
+     "end": 15353,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:24:40.916261Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -2084,7 +2149,12 @@
     "constraint_type": {
      "quote": "Given the nature of the service, primary decision making for it will rest with the Wikimedia Foundation.",
      "start": 9107,
-     "end": 9211
+     "end": 9211,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:24:48.488619Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -2140,7 +2210,12 @@
     "value_type": {
      "quote": "providing data services at a large scale, so that they are faster and more comprehensive, reliable, and secure",
      "start": 643,
-     "end": 753
+     "end": 753,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:25:00.015312Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -2175,7 +2250,12 @@
     "priority": {
      "quote": "Reusers of our content are looking for three critical components",
      "start": 3742,
-     "end": 3806
+     "end": 3806,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:25:25.731677Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -2210,7 +2290,12 @@
     "priority": {
      "quote": "Reusers of our content are looking for three critical components",
      "start": 3742,
-     "end": 3806
+     "end": 3806,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:25:30.434452Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -2245,7 +2330,12 @@
     "priority": {
      "quote": "Reusers of our content are looking for three critical components",
      "start": 3742,
-     "end": 3806
+     "end": 3806,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:25:33.759471Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -2274,7 +2364,12 @@
     "requirement_type": {
      "quote": "a service that will allow them to filter the changes they receive to limit their processing",
      "start": 19139,
-     "end": 19230
+     "end": 19230,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:25:58.421995Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -2689,7 +2784,12 @@
     "status": {
      "quote": "launched in October 2021 (Press release, OpenFutures article)",
      "start": 431,
-     "end": 492
+     "end": 492,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:26:02.617145Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -2820,7 +2920,12 @@
     "status": {
      "quote": "we have created a solution to ingest Wikimedia content in near real-time without excessive API calls",
      "start": 17392,
-     "end": 17492
+     "end": 17492,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:26:17.303532Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [
@@ -2872,7 +2977,12 @@
     "status": {
      "quote": "Make standard HTTP requests to retrieve documents by name from all supported projects and languages with filters available to limit response",
      "start": 18612,
-     "end": 18752
+     "end": 18752,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:26:28.162257Z",
+      "proposal": "cd24aaa0-d975-4744-93cd-c95c0c6ecefe"
+     }
     }
    },
    "evidence": [

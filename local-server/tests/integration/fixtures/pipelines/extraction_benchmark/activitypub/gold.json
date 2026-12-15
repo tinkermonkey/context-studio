@@ -143,7 +143,12 @@
     "id": {
      "quote": "These terms are provided in the ActivityPub JSON-LD context at `https://www.w3.org/ns/activitystreams`.",
      "start": 12572,
-     "end": 12675
+     "end": 12675,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:27:01.166415Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -596,12 +601,22 @@
     "format": {
      "quote": "Like other ActivityStreams objects, actors have an `id`, which is a URI.",
      "start": 19388,
-     "end": 19460
+     "end": 19460,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:27:32.463730Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     },
     "read_only": {
      "quote": "If an Activity is submitted with a value in the `id` property, servers *MUST* ignore this and generate a new `id` for the Activity.",
      "start": 33793,
-     "end": 33924
+     "end": 33924,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:27:32.463730Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -652,7 +667,12 @@
     "type": {
      "quote": "The value of `source` is itself an object which uses its own `content` and `mediaType` fields to supply source information.",
      "start": 17213,
-     "end": 17336
+     "end": 17336,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:27:46.001350Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -883,7 +903,12 @@
     "protocol": {
      "quote": "The inboxes of actors on federated servers accepts HTTP POST requests, with behaviour described in Delivery.",
      "start": 27944,
-     "end": 28052
+     "end": 28052,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:27:55.456756Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -932,7 +957,12 @@
     "protocol": {
      "quote": "The outbox accepts HTTP POST requests, with behaviour described in Client to Server Interactions.",
      "start": 26900,
-     "end": 26997
+     "end": 26997,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:28:04.547032Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -1008,7 +1038,12 @@
     "format": {
      "quote": "Endpoint URI so this actor's clients may access remote ActivityStreams objects which require authentication to access.",
      "start": 22796,
-     "end": 22914
+     "end": 22914,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:28:13.527925Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -1041,7 +1076,12 @@
     "format": {
      "quote": "this endpoint specifies a URI at which a browser-authenticated user may obtain a new authorization grant",
      "start": 23205,
-     "end": 23309
+     "end": 23309,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:28:18.462794Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -1074,7 +1114,12 @@
     "format": {
      "quote": "this endpoint specifies a URI at which a client may acquire an access token",
      "start": 23441,
-     "end": 23516
+     "end": 23516,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:28:25.552335Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -1106,7 +1151,12 @@
     "format": {
      "quote": "this endpoint specifies a URI at which browser-authenticated users may authorize a client's public key for client to server interactions",
      "start": 23637,
-     "end": 23773
+     "end": 23773,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:28:31.521522Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -1138,7 +1188,12 @@
     "format": {
      "quote": "this endpoint specifies a URI at which a client key may be signed by the actor's key for a time window",
      "start": 23891,
-     "end": 23993
+     "end": 23993,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:28:36.216795Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -1364,7 +1419,12 @@
     "http_method": {
      "quote": "then *MUST* make an HTTP `POST` request to this URL",
      "start": 32477,
-     "end": 32528
+     "end": 32528,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:28:42.125664Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -1398,7 +1458,12 @@
     "http_method": {
      "quote": "You can GET from your inbox to read your latest messages",
      "start": 4959,
-     "end": 5015
+     "end": 5015,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:28:45.970728Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -1427,7 +1492,12 @@
     "http_method": {
      "quote": "An HTTP POST request (with authorization of the submitting user) is then made to the inbox",
      "start": 49296,
-     "end": 49386
+     "end": 49386,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:28:49.636562Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -1461,7 +1531,12 @@
     "http_method": {
      "quote": "You can GET from someone's outbox to see what messages they've posted",
      "start": 5165,
-     "end": 5234
+     "end": 5234,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:29:08.522451Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -1494,7 +1569,12 @@
     "http_method": {
      "quote": "The HTTP GET method may be dereferenced against an object's `id` property to retrieve the activity.",
      "start": 15362,
-     "end": 15461
+     "end": 15461,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:29:12.602969Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -1526,7 +1606,12 @@
     "content_type": {
      "quote": "*MUST* present the ActivityStreams object representation in response to `application/ld+json; profile=\"https://www.w3.org/ns/activitystreams\"`",
      "start": 15594,
-     "end": 15736
+     "end": 15736,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:29:26.064206Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -1555,7 +1640,12 @@
     "content_type": {
      "quote": "*SHOULD* also present the ActivityStreams representation in response to `application/activity+json` as well",
      "start": 15742,
-     "end": 15849
+     "end": 15849,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:29:37.647561Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -1722,7 +1812,12 @@
     "type": {
      "quote": "If OAuth 2.0 bearer tokens RFC6749 RFC6750 are being used for authenticating client to server interactions",
      "start": 23097,
-     "end": 23203
+     "end": 23203,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:29:42.685935Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -3115,7 +3210,12 @@
     "threatens": {
      "quote": "may unintentionally access or modify resources assumed to be protected to be usable by localhost-only",
      "start": 61981,
-     "end": 62082
+     "end": 62082,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:29:53.810348Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -3207,7 +3307,12 @@
     "threatens": {
      "quote": "Servers should implement protections against denial-of-service attacks from other, federated servers.",
      "start": 63284,
-     "end": 63385
+     "end": 63385,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:30:02.911860Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -3236,7 +3341,12 @@
     "threatens": {
      "quote": "It prevents malicious clients from conducting denial-of-service attacks on the server.",
      "start": 63818,
-     "end": 63904
+     "end": 63904,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:30:06.594306Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [
@@ -3265,7 +3375,12 @@
     "threatens": {
      "quote": "In order to prevent a client from being overloaded by oversized Collections",
      "start": 64093,
-     "end": 64168
+     "end": 64168,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:30:14.603601Z",
+      "proposal": "2e517353-5b4e-4a37-8ec4-7cd74de96643"
+     }
     }
    },
    "evidence": [

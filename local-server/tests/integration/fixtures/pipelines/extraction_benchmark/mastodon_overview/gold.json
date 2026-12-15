@@ -332,7 +332,12 @@
     "artifact_type": {
      "quote": "all of Mastodon’s configuration has correct defaults for the development environment, so you do not need an `.env` file",
      "start": 1216,
-     "end": 1335
+     "end": 1335,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:38:18.410956Z",
+      "proposal": "147cfa45-74db-46c0-b011-8071cd2a74ec"
+     }
     }
    },
    "evidence": [
@@ -361,7 +366,12 @@
     "artifact_type": {
      "quote": "the top-level Docker configuration distributed with Mastodon is optimized for the production environment",
      "start": 2051,
-     "end": 2155
+     "end": 2155,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:38:27.212477Z",
+      "proposal": "147cfa45-74db-46c0-b011-8071cd2a74ec"
+     }
     }
    },
    "evidence": [
@@ -394,7 +404,12 @@
     "artifact_type": {
      "quote": "The Docker configuration nested in `.devcontainer/` on the other hand, are meant specifically for development and not production use.",
      "start": 2205,
-     "end": 2338
+     "end": 2338,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:38:30.758402Z",
+      "proposal": "147cfa45-74db-46c0-b011-8071cd2a74ec"
+     }
     }
    },
    "evidence": [

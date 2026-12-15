@@ -43,7 +43,12 @@
     "status": {
      "quote": "Several features are available within Edit Check:",
      "start": 679,
-     "end": 728
+     "end": 728,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:48:51.520064Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -82,7 +87,12 @@
     "status": {
      "quote": "Multi-Check was deployed to all wikis where Reference Check is currently available on June 25, 2025.",
      "start": 14004,
-     "end": 14104
+     "end": 14104,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:48:51.758319Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -120,7 +130,12 @@
     "status": {
      "quote": "Several features are available within Edit Check:",
      "start": 679,
-     "end": 728
+     "end": 728,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:48:51.921853Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -149,7 +164,12 @@
     "status": {
      "quote": "Several features are available within Edit Check:",
      "start": 679,
-     "end": 728
+     "end": 728,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:48:52.049459Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -181,7 +201,12 @@
     "status": {
      "quote": "The Editing team works on new Checks:",
      "start": 814,
-     "end": 851
+     "end": 851,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:48:52.218938Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -214,7 +239,12 @@
     "status": {
      "quote": "Multi-Check was deployed to all wikis where Reference Check is currently available on June 25, 2025.",
      "start": 14004,
-     "end": 14104
+     "end": 14104,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:48:52.392225Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -251,7 +281,12 @@
     "status": {
      "quote": "The team is continuing to work on Suggestion Mode.",
      "start": 3052,
-     "end": 3102
+     "end": 3102,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:48:52.550874Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -289,7 +324,12 @@
     "status": {
      "quote": "The Editing team works on the related features:",
      "start": 871,
-     "end": 918
+     "end": 918,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:48:52.684606Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -348,7 +388,12 @@
     "status": {
      "quote": "Work is also ongoing on improving the functionality of the \"Add a link\" suggestion type",
      "start": 2145,
-     "end": 2232
+     "end": 2232,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:48:52.797693Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -384,7 +429,12 @@
     "status": {
      "quote": "Work to implement the above is ongoing in phab:T327959.",
      "start": 12942,
-     "end": 12997
+     "end": 12997,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:51:39.879722Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -421,7 +471,12 @@
     "status": {
      "quote": "The team is building a way for Suggestions to be stored more efficiently",
      "start": 2762,
-     "end": 2834
+     "end": 2834,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:51:39.997305Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -465,12 +520,22 @@
     "category": {
      "quote": "## Primary audiences",
      "start": 9627,
-     "end": 9647
+     "end": 9647,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:51:40.104145Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     },
     "proficiency": {
      "quote": "This includes people who are editing Wikipedia for the first time.",
      "start": 9981,
-     "end": 10047
+     "end": 10047,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:51:40.104145Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -607,12 +672,22 @@
     "action": {
      "quote": "detect when people are attempting to add *new* content to an existing article *without* a corresponding reference and prompt them to do so",
      "start": 5847,
-     "end": 5985
+     "end": 5985,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:51:40.195246Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     },
     "optional": {
      "quote": "a new step within the *mobile* visual editor's publishing workflow that people will see if/when they add new content *without* a reference",
      "start": 13080,
-     "end": 13218
+     "end": 13218,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:51:40.195246Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -641,7 +716,12 @@
     "status": {
      "quote": "Multi-Check was deployed to all wikis where Reference Check is currently available on June 25, 2025.",
      "start": 14004,
-     "end": 14104
+     "end": 14104,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:51:40.283912Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -670,7 +750,12 @@
     "status": {
      "quote": "In December 2024, we released a new design for the Edit Check desktop experience.",
      "start": 16947,
-     "end": 17028
+     "end": 17028,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:51:40.377385Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -699,7 +784,12 @@
     "status": {
      "quote": "The feature has been available as a Beta Feature globally since early March and at English Wikipedia since early February.",
      "start": 3103,
-     "end": 3225
+     "end": 3225,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:51:40.534662Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -779,7 +869,12 @@
     "type": {
      "quote": "Addition of a toggle-button to hide suggestions temporarily",
      "start": 3417,
-     "end": 3476
+     "end": 3476,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:51:40.624785Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -1228,7 +1323,12 @@
     "status": {
      "quote": "Reference Check caused an **increase in the quality of edits** newcomers publish",
      "start": 18615,
-     "end": 18695
+     "end": 18695,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:52:24.189270Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -1260,7 +1360,12 @@
     "status": {
      "quote": "People shown the Reference Check are **2.2 times more likely** to publish a new content edit that includes a reference",
      "start": 19052,
-     "end": 19170
+     "end": 19170,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:52:24.295217Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -1468,7 +1573,12 @@
     "assessment_type": {
      "quote": "People from Sub-Saharan Africa are underrepresented within the movement",
      "start": 10442,
-     "end": 10513
+     "end": 10513,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:52:24.452374Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -1503,7 +1613,12 @@
     "assessment_type": {
      "quote": "Multi-Check Phase 1 Impact Analysis",
      "start": 16910,
-     "end": 16945
+     "end": 16945,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:52:24.569663Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -1537,7 +1652,12 @@
     "assessment_type": {
      "quote": "Some research was completed to learn if LLMs could be helpful in detecting hallucinated references.",
      "start": 2448,
-     "end": 2547
+     "end": 2547,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:52:24.683870Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [
@@ -1770,12 +1890,22 @@
     "priority": {
      "quote": "The Editing Team thinks it is crucial that moderators be empowered to configure when, and for whom, Edit Check becomes activated.",
      "start": 12243,
-     "end": 12372
+     "end": 12372,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:52:24.794407Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     },
     "requirement_type": {
      "quote": "The Editing Team thinks it is crucial that moderators be empowered to configure when, and for whom, Edit Check becomes activated.",
      "start": 12243,
-     "end": 12372
+     "end": 12372,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:52:24.794407Z",
+      "proposal": "021e33c9-c239-4af1-a2c9-aa04fd107347"
+     }
     }
    },
    "evidence": [

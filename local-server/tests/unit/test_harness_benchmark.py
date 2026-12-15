@@ -363,6 +363,19 @@ class TestAttributeScoring:
 
         assert score(gold, predicted).counts["predicted_values"] == 0
 
+    def test_a_split_pools_the_value_counts_so_a_document_with_none_adds_no_zero(self):
+        gold = _gold_with_values()
+        one_right = score(gold, [Predicted("Gitaly", (COMPONENT,), data={"type": "internal"})])
+        nothing_set = score(gold, [Predicted("Gitaly", (COMPONENT,))])
+        none_found = score(gold, [])
+
+        means = mean_metrics([one_right, nothing_set, none_found])
+
+        # 1 correct of 1 set; 1 of 2 gold values on found individuals
+        assert means["attribute_precision"] == 1.0
+        assert means["attribute_recall"] == 0.5
+        assert means["attribute_recall_all"] == round(1 / 9, 4)
+
     def test_a_boolean_never_equals_a_number(self):
         assert value_key(True) != value_key(1)
         assert value_key(2) == value_key(2.0)

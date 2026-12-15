@@ -539,7 +539,12 @@
     "artifact_type": {
      "quote": "`llvm-as` assembles the textual `.ll` file into a `.bc` file containing the bitcode goop",
      "start": 13022,
-     "end": 13110
+     "end": 13110,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:16.503696Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
     }
    },
    "evidence": [
@@ -583,7 +588,12 @@
     "artifact_type": {
      "quote": "`llvm-as` assembles the textual `.ll` file into a `.bc` file containing the bitcode goop",
      "start": 13022,
-     "end": 13110
+     "end": 13110,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:16.765467Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
     }
    },
    "evidence": [
@@ -917,7 +927,12 @@
     "artifact_type": {
      "quote": "a target description in a declarative domain-specific language (a set of `.td` files) processed by the tblgen tool",
      "start": 27486,
-     "end": 27600
+     "end": 27600,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:16.972987Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
     }
    },
    "evidence": [
@@ -1289,7 +1304,12 @@
     "implementation_format": {
      "quote": "The `RUN` line specifies the command to execute: in this case, the `opt` and `FileCheck` command line tools.",
      "start": 35879,
-     "end": 35987
+     "end": 35987,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:17.292346Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
     }
    },
    "evidence": [
@@ -1326,7 +1346,12 @@
     "status": {
      "quote": "LLVM compilers like Clang support this with the `-flto` or `-O4` command line option.",
      "start": 32520,
-     "end": 32605
+     "end": 32605,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:17.500330Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
     }
    },
    "evidence": [
@@ -1366,7 +1391,12 @@
     "status": {
      "quote": "This feature provides a number of interesting capabilities including support for link-time and install-time optimization",
      "start": 32096,
-     "end": 32216
+     "end": 32216,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:17.712078Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
     }
    },
    "evidence": [
@@ -1401,7 +1431,12 @@
     "status": {
      "quote": "Design of the Retargetable LLVM Code Generator",
      "start": 25340,
-     "end": 25386
+     "end": 25386,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:17.905886Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
     }
    },
    "evidence": [
@@ -1438,7 +1473,12 @@
     "status": {
      "quote": "the LLVM test suite has highly focused regression tests that can load LLVM IR from disk, run it through exactly one optimization pass",
      "start": 35332,
-     "end": 35465
+     "end": 35465,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:18.099329Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
     }
    },
    "evidence": [
@@ -1491,7 +1531,12 @@
     "value_type": {
      "quote": "While this is a social issue, not a technical one, it matters a lot in practice",
      "start": 5890,
-     "end": 5969
+     "end": 5969,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:18.675874Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
     }
    },
    "evidence": [
@@ -1686,7 +1731,12 @@
     "category": {
      "quote": "the three phase design whose major components are the front end, the optimizer and the back end",
      "start": 2711,
-     "end": 2806
+     "end": 2806,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:18.855098Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
     }
    },
    "evidence": [
@@ -1730,7 +1780,12 @@
     "category": {
      "quote": "LLVM was designed as a set of reusable libraries with well-defined interfaces",
      "start": 739,
-     "end": 816
+     "end": 816,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:19.117608Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
     }
    },
    "evidence": [
@@ -1770,7 +1825,12 @@
     "category": {
      "quote": "the power and flexibility that the LLVM architecture derives from LLVM IR",
      "start": 17216,
-     "end": 17289
+     "end": 17289,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:19.335979Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
     }
    },
    "evidence": [
@@ -1962,7 +2022,12 @@
     "category": {
      "quote": "the passes are as loosely coupled as possible: they are expected to stand on their own, or explicitly declare their dependencies among other passes",
      "start": 21567,
-     "end": 21714
+     "end": 21714,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:19.575656Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
     }
    },
    "evidence": [
@@ -2327,7 +2392,12 @@
     "status": {
      "quote": "LLVM is now used as a common infrastructure to implement a broad variety of statically and runtime compiled languages",
      "start": 1947,
-     "end": 2064
+     "end": 2064,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:26.004098Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
     }
    },
    "evidence": [

@@ -73,7 +73,12 @@
     "type": {
      "quote": "Software components are Micro-Web-Services",
      "start": 4153,
-     "end": 4195
+     "end": 4195,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:33:50.945370Z",
+      "proposal": "6ab7d7f6-e6f6-45b2-bb01-e896d12a50eb"
+     }
     }
    },
    "evidence": [
@@ -168,7 +173,12 @@
     "category": {
      "quote": "a **microservice** architecture is an architectural pattern that organizes an application into a collection of loosely coupled, fine-grained services",
      "start": 42,
-     "end": 191
+     "end": 191,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:33:51.090175Z",
+      "proposal": "6ab7d7f6-e6f6-45b2-bb01-e896d12a50eb"
+     }
     }
    },
    "evidence": [
@@ -310,7 +320,12 @@
     "category": {
      "quote": "Ideally, microservices follow a \"share-nothing\" architecture.",
      "start": 15063,
-     "end": 15124
+     "end": 15124,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:33:51.272334Z",
+      "proposal": "6ab7d7f6-e6f6-45b2-bb01-e896d12a50eb"
+     }
     }
    },
    "evidence": [
@@ -361,7 +376,12 @@
     "category": {
      "quote": "each microservice should have its own architectural characteristics (a.k.a. non functional requirements)",
      "start": 15751,
-     "end": 15855
+     "end": 15855,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:33:51.441793Z",
+      "proposal": "6ab7d7f6-e6f6-45b2-bb01-e896d12a50eb"
+     }
     }
    },
    "evidence": [
@@ -1240,7 +1260,12 @@
     "category": {
      "quote": "Architectural decisions commonly begin with identifying these drivers and then aligning architectural characteristics",
      "start": 6825,
-     "end": 6942
+     "end": 6942,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:33:51.608098Z",
+      "proposal": "6ab7d7f6-e6f6-45b2-bb01-e896d12a50eb"
+     }
     }
    },
    "evidence": [
@@ -1458,7 +1483,12 @@
     "type": {
      "quote": "requires a separate contract between microservices and the reporting service",
      "start": 14644,
-     "end": 14720
+     "end": 14720,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:33:51.784067Z",
+      "proposal": "6ab7d7f6-e6f6-45b2-bb01-e896d12a50eb"
+     }
     }
    },
    "evidence": [
@@ -1491,7 +1521,12 @@
     "service_type": {
      "quote": "the use of log aggregation and metrics aggregation as well as distributed tracing tools to ensure the observability of systems composed of microservices",
      "start": 16370,
-     "end": 16522
+     "end": 16522,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:33:51.962186Z",
+      "proposal": "6ab7d7f6-e6f6-45b2-bb01-e896d12a50eb"
+     }
     }
    },
    "evidence": [
@@ -1524,7 +1559,12 @@
     "service_type": {
      "quote": "the use of log aggregation and metrics aggregation as well as distributed tracing tools to ensure the observability of systems composed of microservices",
      "start": 16370,
-     "end": 16522
+     "end": 16522,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:33:52.209533Z",
+      "proposal": "6ab7d7f6-e6f6-45b2-bb01-e896d12a50eb"
+     }
     }
    },
    "evidence": [
@@ -1561,7 +1601,12 @@
     "service_type": {
      "quote": "the use of log aggregation and metrics aggregation as well as distributed tracing tools to ensure the observability of systems composed of microservices",
      "start": 16370,
-     "end": 16522
+     "end": 16522,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:33:52.376050Z",
+      "proposal": "6ab7d7f6-e6f6-45b2-bb01-e896d12a50eb"
+     }
     }
    },
    "evidence": [
@@ -1661,7 +1706,12 @@
     "node_type": {
      "quote": "The service instance and sidecar proxy share a container",
      "start": 17337,
-     "end": 17393
+     "end": 17393,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:33:52.693398Z",
+      "proposal": "6ab7d7f6-e6f6-45b2-bb01-e896d12a50eb"
+     }
     }
    },
    "evidence": [

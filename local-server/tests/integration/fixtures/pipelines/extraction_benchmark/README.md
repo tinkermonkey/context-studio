@@ -249,7 +249,8 @@ behind them (missed, mistyped, spurious, duplicates, known distractors). The rul
   over gold's values on found individuals, so a value left unset counts against it;
   `attribute_recall_all` is over every gold value, found or not. Values on spurious predictions
   are counted (`predicted_values_unmatched`), not scored. `attribute_errors` lists each wrong,
-  missing or extra value.
+  missing or extra value. Over several documents the attribute measures are pooled (their counts
+  summed, then divided), not averaged, so a document with no values to score adds no zero.
 
 Offline, `scripts/benchmark_replay.py` scores one target on these documents from recorded LLM
 responses: an implementation of individual extraction with one of its configurations

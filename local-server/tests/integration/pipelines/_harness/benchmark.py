@@ -869,6 +869,10 @@ def value_key(value: Any) -> tuple[str, Any]:
     return ("other", repr(value))
 
 
+# The counts the attribute measures come from (score_attributes)
+ATTRIBUTE_COUNTS = ("gold_values", "gold_values_found", "predicted_values", "correct_values")
+
+
 def score_attributes(
     gold: Gold, predicted: Sequence[Predicted], matches: Mapping[int, GoldIndividual]
 ) -> AttributeScore:
@@ -904,32 +908,44 @@ def score_attributes(
             )
     gold_values = sum(len(scored_values(g.data)) for g in gold.individuals)
     elsewhere = sum(len(scored_values(p.data)) for i, p in enumerate(predicted) if i not in matches)
-    precision = _ratio(correct, predicted_found)
-    recall = _ratio(correct, gold_found)
-    return AttributeScore(
-        metrics={
-            "attribute_precision": precision,
-            "attribute_recall": recall,
-            "attribute_f1": _f1(precision, recall),
-            "attribute_recall_all": _ratio(correct, gold_values),
-        },
-        counts={
-            "gold_values": gold_values,
-            "gold_values_found": gold_found,
-            "predicted_values": predicted_found,
-            "correct_values": correct,
-            "predicted_values_unmatched": elsewhere,
-        },
-        errors=errors,
-    )
+    counts = {
+        "gold_values": gold_values,
+        "gold_values_found": gold_found,
+        "predicted_values": predicted_found,
+        "correct_values": correct,
+        "predicted_values_unmatched": elsewhere,
+    }
+    return AttributeScore(metrics=attribute_metrics(counts), counts=counts, errors=errors)
+
+
+def attribute_metrics(counts: Mapping[str, int]) -> dict[str, float]:
+    """Attribute precision, recall, F1 and recall over every gold value, from their counts."""
+    correct = counts["correct_values"]
+    precision = _ratio(correct, counts["predicted_values"])
+    recall = _ratio(correct, counts["gold_values_found"])
+    return {
+        "attribute_precision": precision,
+        "attribute_recall": recall,
+        "attribute_f1": _f1(precision, recall),
+        "attribute_recall_all": _ratio(correct, counts["gold_values"]),
+    }
 
 
 def mean_metrics(scores: Sequence[BenchmarkScore]) -> dict[str, float]:
-    """The mean of each metric over several documents' scores ({} for none)."""
+    """
+    The mean of each metric over several documents' scores ({} for none). The
+    attribute measures are pooled instead: their counts are summed over the
+    documents, so a document with no values to score (none in gold, or none
+    set) adds nothing rather than a zero.
+    """
     if not scores:
         return {}
     names = scores[0].metrics.keys()
-    return {name: round(sum(s.metrics[name] for s in scores) / len(scores), 4) for name in names}
+    means = {name: sum(s.metrics[name] for s in scores) / len(scores) for name in names}
+    if "correct_values" in scores[0].counts:
+        pooled = {name: sum(s.counts[name] for s in scores) for name in ATTRIBUTE_COUNTS}
+        means.update(attribute_metrics(pooled))
+    return {name: round(value, 4) for name, value in means.items()}
 
 
 def failure_counts(scores: Sequence[BenchmarkScore]) -> dict[str, int]:

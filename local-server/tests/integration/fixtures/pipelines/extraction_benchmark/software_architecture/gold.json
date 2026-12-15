@@ -489,7 +489,12 @@
     "type": {
      "quote": "software systems have to cater to a variety of stakeholders such as business managers, owners, users, and operators",
      "start": 6893,
-     "end": 7008
+     "end": 7008,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:30:36.445072Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -588,7 +593,12 @@
     "category": {
      "quote": "There are two fundamental laws in software architecture:",
      "start": 819,
-     "end": 875
+     "end": 875,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:30:48.027768Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -620,7 +630,12 @@
     "category": {
      "quote": "There are two fundamental laws in software architecture:",
      "start": 819,
-     "end": 875
+     "end": 875,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:30:57.167916Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -649,7 +664,12 @@
     "category": {
      "quote": "the established way for architects to reduce complexity is to separate the concerns that drive the design",
      "start": 7349,
-     "end": 7454
+     "end": 7454,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:46.329448Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -681,7 +701,12 @@
     "category": {
      "quote": "the idea that the architecture of a software system represents an overall vision of what it should do and how it should do it",
      "start": 8908,
-     "end": 9033
+     "end": 9033,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:46.486612Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -735,7 +760,12 @@
     "category": {
      "quote": "Software architects should use \"fitness functions\" to continuously keep the architecture in check.",
      "start": 2304,
-     "end": 2402
+     "end": 2402,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:46.651785Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -786,7 +816,12 @@
     "category": {
      "quote": "in a single record of the architectural decision (usually an Architecture Decision Record)",
      "start": 6224,
-     "end": 6314
+     "end": 6314,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:46.850479Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -820,7 +855,12 @@
     "category": {
      "quote": "if an architectural decision does not offer tangible business value",
      "start": 6626,
-     "end": 6693
+     "end": 6693,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:32:08.554048Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -903,7 +943,12 @@
     "category": {
      "quote": "This implies that architecture involves dealing with a broad variety of concerns and stakeholders",
      "start": 7185,
-     "end": 7282
+     "end": 7282,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:47.010642Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -949,7 +994,12 @@
     "category": {
      "quote": "the architecture of a software system is more closely related to its quality attributes",
      "start": 7972,
-     "end": 8059
+     "end": 8059,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:47.243725Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -1336,7 +1386,12 @@
     "value_type": {
      "quote": "Software architecture is a means to manage risk and costs in complex IT projects.",
      "start": 11356,
-     "end": 11437
+     "end": 11437,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:47.392794Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -1644,7 +1699,12 @@
     "requirement_type": {
      "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
      "start": 14629,
-     "end": 14770
+     "end": 14770,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:47.583394Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -1676,7 +1736,12 @@
     "requirement_type": {
      "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
      "start": 14629,
-     "end": 14770
+     "end": 14770,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:47.695626Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -1705,7 +1770,12 @@
     "requirement_type": {
      "quote": "how well the system will perform runtime non-functional requirements such as reliability, operability, performance efficiency, security, compatibility",
      "start": 15801,
-     "end": 15951
+     "end": 15951,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:47.841295Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -1734,7 +1804,12 @@
     "requirement_type": {
      "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
      "start": 14629,
-     "end": 14770
+     "end": 14770,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:48.014197Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -1763,7 +1838,12 @@
     "requirement_type": {
      "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
      "start": 14629,
-     "end": 14770
+     "end": 14770,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:48.161725Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -1792,7 +1872,12 @@
     "requirement_type": {
      "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
      "start": 14629,
-     "end": 14770
+     "end": 14770,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:48.305839Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -1821,7 +1906,12 @@
     "requirement_type": {
      "quote": "how well the system will perform runtime non-functional requirements such as reliability, operability, performance efficiency, security, compatibility",
      "start": 15801,
-     "end": 15951
+     "end": 15951,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:48.520722Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -1858,7 +1948,12 @@
     "requirement_type": {
      "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
      "start": 14629,
-     "end": 14770
+     "end": 14770,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:48.744716Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -1887,7 +1982,12 @@
     "requirement_type": {
      "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
      "start": 14629,
-     "end": 14770
+     "end": 14770,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:49.010162Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -1916,7 +2016,12 @@
     "requirement_type": {
      "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
      "start": 14629,
-     "end": 14770
+     "end": 14770,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:49.204080Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -1945,7 +2050,12 @@
     "requirement_type": {
      "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
      "start": 14629,
-     "end": 14770
+     "end": 14770,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:49.395397Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -1974,7 +2084,12 @@
     "requirement_type": {
      "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
      "start": 14629,
-     "end": 14770
+     "end": 14770,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:49.584672Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -2003,7 +2118,12 @@
     "requirement_type": {
      "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
      "start": 14629,
-     "end": 14770
+     "end": 14770,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:49.759810Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -2032,7 +2152,12 @@
     "requirement_type": {
      "quote": "development-time of non-functional requirements such as maintainability and transferability",
      "start": 15993,
-     "end": 16084
+     "end": 16084,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:49.925042Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -2061,7 +2186,12 @@
     "requirement_type": {
      "quote": "It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.",
      "start": 14629,
-     "end": 14770
+     "end": 14770,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:31:50.063793Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -2090,7 +2220,12 @@
     "requirement_type": {
      "quote": "how well the system will perform runtime non-functional requirements such as reliability, operability, performance efficiency, security, compatibility",
      "start": 15801,
-     "end": 15951
+     "end": 15951,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:32:08.692442Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -2119,7 +2254,12 @@
     "requirement_type": {
      "quote": "how well the system will perform runtime non-functional requirements such as reliability, operability, performance efficiency, security, compatibility",
      "start": 15801,
-     "end": 15951
+     "end": 15951,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:32:08.873041Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -2148,7 +2288,12 @@
     "requirement_type": {
      "quote": "how well the system will perform runtime non-functional requirements such as reliability, operability, performance efficiency, security, compatibility",
      "start": 15801,
-     "end": 15951
+     "end": 15951,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:32:09.021148Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -2177,7 +2322,12 @@
     "requirement_type": {
      "quote": "development-time of non-functional requirements such as maintainability and transferability",
      "start": 15993,
-     "end": 16084
+     "end": 16084,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:32:09.262249Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [
@@ -2277,7 +2427,12 @@
     "category": {
      "quote": "match architectural characteristics (aka non-functional requirements) with business requirements. For example:",
      "start": 14673,
-     "end": 14783
+     "end": 14783,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:32:09.505837Z",
+      "proposal": "7b57219f-b346-4bdd-b012-10e09e03842f"
+     }
     }
    },
    "evidence": [

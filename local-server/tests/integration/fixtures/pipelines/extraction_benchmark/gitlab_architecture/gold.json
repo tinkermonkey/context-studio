@@ -218,13 +218,18 @@
     "GitLab CI Multi Runner"
    ],
    "data": {
-    "type": "external"
+    "type": "internal"
    },
    "data_evidence": {
     "type": {
-     "quote": "%% External Components / Applications\n  Geo{{GitLab Geo}} -- TCP 80, 443 --> HTTP\n  Geo -- TCP 22 --> SSH\n  Geo -- TCP 5432 --> PostgreSQL\n  Runner{{GitLab Runner}} -- TCP 443 --> HTTP",
-     "start": 5966,
-     "end": 6150
+     "quote": "GitLab Runner runs jobs and sends the results to GitLab.",
+     "start": 26512,
+     "end": 26568,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:40:05.482981Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -255,13 +260,18 @@
     "GitLab agent"
    ],
    "data": {
-    "type": "external"
+    "type": "internal"
    },
    "data_evidence": {
     "type": {
-     "quote": "Runner{{GitLab Runner}} -- TCP 443 --> HTTP\n  K8sAgent{{GitLab agent}} -- TCP 443 --> HTTP",
-     "start": 6107,
-     "end": 6197
+     "quote": "The GitLab agent for Kubernetes is an active in-cluster\ncomponent for solving GitLab and Kubernetes integration tasks in a secure and\ncloud-native way.",
+     "start": 25709,
+     "end": 25860,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:40:49.911896Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -560,7 +570,12 @@
     "protocol": {
      "quote": "Web HTTP Requests (Viewing the UI/API)",
      "start": 34279,
-     "end": 34317
+     "end": 34317,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:40:55.468104Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -597,7 +612,12 @@
     "protocol": {
      "quote": "GitLab Shell->>+Rails: GET /internal/api/allowed?action=upload_pack&key_id=1",
      "start": 38530,
-     "end": 38606
+     "end": 38606,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:41:13.859082Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -751,12 +771,22 @@
     "http_method": {
      "quote": "AuthorizedKeysCommand->>+Rails: GET /internal/api/authorized_keys?key=AAAA...",
      "start": 38168,
-     "end": 38245
+     "end": 38245,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:45:27.222082Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     },
     "http_path": {
      "quote": "AuthorizedKeysCommand->>+Rails: GET /internal/api/authorized_keys?key=AAAA...",
      "start": 38168,
-     "end": 38245
+     "end": 38245,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:45:27.222082Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -790,12 +820,22 @@
     "http_method": {
      "quote": "GitLab Shell->>+Rails: GET /internal/api/allowed?action=upload_pack&key_id=1",
      "start": 38530,
-     "end": 38606
+     "end": 38606,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:45:42.043296Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     },
     "http_path": {
      "quote": "GitLab Shell->>+Rails: GET /internal/api/allowed?action=upload_pack&key_id=1",
      "start": 38530,
-     "end": 38606
+     "end": 38606,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:45:42.043296Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -825,12 +865,22 @@
     "http_method": {
      "quote": "Git on client->>+Workhorse: GET /info/refs?service=git-upload-pack",
      "start": 35917,
-     "end": 35983
+     "end": 35983,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:45:42.142496Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     },
     "http_path": {
      "quote": "Git on client->>+Workhorse: GET /info/refs?service=git-upload-pack",
      "start": 35917,
-     "end": 35983
+     "end": 35983,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:45:42.142496Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -860,12 +910,22 @@
     "http_method": {
      "quote": "Git on client->>+Workhorse: POST /git-upload-pack",
      "start": 36513,
-     "end": 36562
+     "end": 36562,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:45:42.252989Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     },
     "http_path": {
      "quote": "Git on client->>+Workhorse: POST /git-upload-pack",
      "start": 36513,
-     "end": 36562
+     "end": 36562,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:45:42.252989Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -926,7 +986,12 @@
     "pattern": {
      "quote": "Gitaly-->>-Workhorse: SmartHTTPService.InfoRefsUploadPack response",
      "start": 36344,
-     "end": 36410
+     "end": 36410,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:48.940890Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -1143,7 +1208,12 @@
     "software_type": {
      "quote": "The GitLab application uses PostgreSQL for persistent database information",
      "start": 1911,
-     "end": 1985
+     "end": 1985,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.032180Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -1259,7 +1329,12 @@
     "software_type": {
      "quote": "Time-series database, metrics collection, and query service",
      "start": 15619,
-     "end": 15678
+     "end": 15678,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.137820Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -1684,7 +1759,12 @@
     "service_type": {
      "quote": "S3-compatible object storage service",
      "start": 17140,
-     "end": 17176
+     "end": 17176,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.325058Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -1713,7 +1793,12 @@
     "service_type": {
      "quote": "Cloud-managed services such as Amazon S3, Google Cloud Storage, and Azure Blob Storage are commonly used",
      "start": 28859,
-     "end": 28963
+     "end": 28963,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.425153Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -1742,7 +1827,12 @@
     "service_type": {
      "quote": "Cloud-managed services such as Amazon S3, Google Cloud Storage, and Azure Blob Storage are commonly used",
      "start": 28859,
-     "end": 28963
+     "end": 28963,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.518656Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -1771,7 +1861,12 @@
     "service_type": {
      "quote": "Cloud-managed services such as Amazon S3, Google Cloud Storage, and Azure Blob Storage are commonly used",
      "start": 28859,
-     "end": 28963
+     "end": 28963,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.605013Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -1928,7 +2023,12 @@
     "protocol": {
      "quote": "SSH -- TCP 22 --> GitLabShell",
      "start": 5277,
-     "end": 5306
+     "end": 5306,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.693387Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -2134,7 +2234,12 @@
     "artifact_type": {
      "quote": "`gitlab.yml`: GitLab Rails configuration",
      "start": 43672,
-     "end": 43712
+     "end": 43712,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.797318Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -2168,7 +2273,12 @@
     "artifact_type": {
      "quote": "configuration files include:\n\n- `gitlab.yml`: GitLab Rails configuration\n- `puma.rb`: Puma web server settings",
      "start": 43640,
-     "end": 43750
+     "end": 43750,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.887343Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -2197,7 +2307,12 @@
     "artifact_type": {
      "quote": "configuration files include:\n\n- `gitlab.yml`: GitLab Rails configuration\n- `puma.rb`: Puma web server settings\n- `database.yml`: Database connection settings",
      "start": 43640,
-     "end": 43797
+     "end": 43797,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.976018Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -2229,7 +2344,12 @@
     "artifact_type": {
      "quote": "GitLab Shell has a configuration file at `/home/git/gitlab-shell/config.yml`.",
      "start": 43799,
-     "end": 43876
+     "end": 43876,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.073530Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -2261,7 +2381,12 @@
     "artifact_type": {
      "quote": "the SSH server reads from the\n`~git/.ssh/authorized_keys` file",
      "start": 39311,
-     "end": 39373
+     "end": 39373,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.157390Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -2293,7 +2418,12 @@
     "artifact_type": {
      "quote": "The GitLab init script starts and stops Puma and Sidekiq",
      "start": 41870,
-     "end": 41926
+     "end": 41926,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.245151Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -2834,7 +2964,12 @@
     "provider": {
      "quote": "Authenticate users against centralized LDAP directory",
      "start": 16924,
-     "end": 16977
+     "end": 16977,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.379678Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -2908,7 +3043,12 @@
     "type": {
      "quote": "All these components should run as different system users to GitLab\n(for example, `postgres`, `redis`, and `www-data`, instead of `git`).",
      "start": 41213,
-     "end": 41350
+     "end": 41350,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.470956Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -3032,7 +3172,12 @@
     "engine": {
      "quote": "Praefect <--> PraefectPGSQL[PostgreSQL]",
      "start": 8339,
-     "end": 8378
+     "end": 8378,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.568128Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -3457,7 +3602,12 @@
     "category": {
      "quote": "the shared state between services needs to be carefully considered when\narchitecting new features and adding new components",
      "start": 3947,
-     "end": 4070
+     "end": 4070,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.661692Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -3524,7 +3674,12 @@
     "artifact_type": {
      "quote": "GitLab has configuration files located in `/home/git/gitlab/config/*`.",
      "start": 43549,
-     "end": 43619
+     "end": 43619,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.761429Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -3632,7 +3787,12 @@
     "artifact_type": {
      "quote": "### Init scripts of the services",
      "start": 41836,
-     "end": 41868
+     "end": 41868,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.843848Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
@@ -3737,7 +3897,12 @@
     "artifact_type": {
      "quote": "### Init scripts of the services",
      "start": 41836,
-     "end": 41868
+     "end": 41868,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:57.359198Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
     }
    },
    "evidence": [
