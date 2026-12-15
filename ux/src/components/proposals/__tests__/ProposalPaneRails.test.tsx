@@ -360,6 +360,32 @@ describe("folding a pane to a rail", () => {
     expect(markOf("Router")).not.toHaveClass("review-mark--flash");
   });
 
+  it("highlights an individual update's passages and shows them from the inspector", async () => {
+    // An attribute check (#2084): an update of an individual, with the passage stating its value
+    const start = TEXT.indexOf("requests");
+    proposal = extraction({
+      operations: structuredClone([
+        router,
+        createProposedOperation({
+          id: "op-values",
+          seq: 5,
+          op: "update",
+          kind: "individual",
+          target_id: "ind-1",
+          fields: { data_properties: { protocol: "HTTP" } },
+          evidence: [{ source_id: "src-1", page: null, start, end: start + 8, quote: "requests" }],
+          probability: 1,
+          scope: "additive",
+        }),
+      ]),
+    });
+    const user = await openPage("op-values");
+    await screen.findByTestId("review-source-text");
+    expect(markOf("requests")).toBeDefined();
+    await user.click(screen.getByTestId("review-show-in-source"));
+    await waitFor(() => expect(markOf("requests")).toHaveClass("review-mark--flash"));
+  });
+
   it("keeps A / X working while the source is folded", async () => {
     const user = await openPage("op-gateway");
     await screen.findByTestId("review-source-text");
