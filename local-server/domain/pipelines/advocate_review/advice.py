@@ -57,6 +57,9 @@ from .briefing import Briefing
 _logger = logging.getLogger(__name__)
 
 ADVISE_STAGE = "advise"
+# The output limit of one advocate's answer: a briefing of 40 schema operations
+# took 4,400 to 12,200 tokens per advocate (#2205)
+MAX_OUTPUT_TOKENS = 16000
 STANCES = tuple(s.value for s in Stance)
 
 SYSTEM_PROMPT = """You are {name}, an advocate on the review panel of the {taxonomy} taxonomy. You speak for {constituent}.
@@ -176,7 +179,7 @@ def advise(
     *,
     model: str,
     temperature: float = 0.0,
-    max_tokens: int = 8000,
+    max_tokens: int = MAX_OUTPUT_TOKENS,
     sleep: Callable[[float], None] = time.sleep,
 ) -> Advice:
     """
@@ -246,7 +249,7 @@ async def advise_with_lookups(
     briefing: Briefing,
     *,
     model: str,
-    max_tokens: int = 8000,
+    max_tokens: int = MAX_OUTPUT_TOKENS,
     max_rounds: int = 4,
 ) -> Advice:
     """

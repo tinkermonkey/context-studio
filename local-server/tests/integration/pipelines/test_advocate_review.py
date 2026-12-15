@@ -41,6 +41,7 @@ from domain.pipelines.advocate_review import (
     BriefingBuilder,
     register_advocate_review,
 )
+from domain.pipelines.advocate_review.configurations.default import get_default_config
 from domain.pipelines.entities import (
     AdvocateReviewRun,
     PipelineRunStatus,
@@ -388,6 +389,25 @@ def test_named_advocates_and_seqs_and_an_advocates_own_configuration(world):
     assert report["configuration_ref"] == "careful" and report["version"] == 2
     (opinion,) = [a.opinion for a in world.opinions.opinions(world.proposal.id)]
     assert (opinion.seq, opinion.stance, opinion.advocate_version) == (2, Stance.OPPOSE, 2)
+
+
+def test_a_run_that_names_no_output_limit_gives_each_advocate_16000_tokens(world):
+    # 40 schema operations took up to 12,200 output tokens an advocate; at 8,000
+    # four of the five starter advocates were cut off and recorded nothing (#2205)
+    limits: list[int] = []
+
+    class LimitLLM(PersonaLLM):
+        def complete(self, system_prompt, user_prompt, model, **kwargs):
+            limits.append(kwargs["max_tokens"])
+            return super().complete(system_prompt, user_prompt, model, **kwargs)
+
+    answer = {"opinions": [{"seq": 2, "stance": "oppose", "rationale": "Wrong parent."}]}
+    llm = LimitLLM({"Senior Ontologist": answer, "Senior Software Architect": answer})
+
+    run(world, llm, {"proposal_id": world.proposal.id, "seqs": [2]})
+
+    assert limits and set(limits) == {16000}
+    assert get_default_config()["max_tokens"] == 16000
 
 
 def test_an_advocates_configuration_that_cannot_be_looked_up_fails_that_advocate(world):
