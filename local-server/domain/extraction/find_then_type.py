@@ -1,8 +1,6 @@
 """
-Find-then-type individual extraction: the two calls that replace pass 1.
-
-The two-pass shape asks one call to find a text's individuals and type them,
-against a shortlist of class names. This shape splits that:
+Find-then-type individual extraction: finding a text's individuals and
+typing them are two calls:
 
 - **find** lists what a text mentions, each with its passage, typing nothing;
 - **type** asks, for one mention at a time, which one class of the ontology it
@@ -235,7 +233,7 @@ def mention_context(text: str, mention: Mention) -> str:
 
 def typing_triple(mention: Mention, class_ref: str, confidence: float | None) -> dict[str, Any]:
     """
-    A typed mention as the typing triple the two-pass shape would have given:
+    A typed mention as a typing triple:
     the individual ``is_a`` the class, with the mention's passage as provenance.
     A confidence of None says the typing gave none.
     """

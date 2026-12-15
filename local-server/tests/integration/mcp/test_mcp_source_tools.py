@@ -613,10 +613,8 @@ class TestExtractSource:
         async with mcp_client(setup.workspace, write_tools=setup.tools()) as client:
             _, source, _ = await call(client, "add_source", add_text(house))
 
-            # The two-pass implementation, by its id (the fake stands in for its service)
-            is_error, started, _ = await call(
-                client, "extract_source", {"source_id": source["id"], "implementation": "default"}
-            )
+            # The single-call implementation, the default (the fake stands in for its service)
+            is_error, started, _ = await call(client, "extract_source", {"source_id": source["id"]})
             assert is_error is False
             [run] = started["runs"]
             assert (run["pipeline"], run["status"]) == ("individual_extraction", "pending")
@@ -706,21 +704,21 @@ class TestExtractSource:
                 (
                     {"source_id": ready["id"], "implementation": "nope"},
                     "'nope' is not an individual-extraction implementation that can extract a"
-                    " source (one of: default, find_then_type, single_call)",
+                    " source (one of: find_then_type, single_call)",
                 ),
                 (
-                    # Two-pass's configuration without naming two-pass ("default")
-                    {"source_id": ready["id"], "configuration": "extraction-default"},
-                    "is a configuration of the default implementation, not of the"
+                    # Find-then-type's configuration without naming find-then-type
+                    {"source_id": ready["id"], "configuration": "extraction-find-then-type"},
+                    "is a configuration of the find_then_type implementation, not of the"
                     " 'single_call' implementation",
                 ),
                 (
                     {
                         "source_id": ready["id"],
                         "implementation": "find_then_type",
-                        "configuration": "extraction-default",
+                        "configuration": "extraction-single-call",
                     },
-                    "is a configuration of the default implementation",
+                    "is a configuration of the single_call implementation",
                 ),
                 (
                     {"source_id": ready["id"], "schema": True, "schema_implementation": "nope"},

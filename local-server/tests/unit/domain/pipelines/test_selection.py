@@ -21,7 +21,6 @@ from domain.pipelines.exceptions import (
     UnknownImplementationError,
 )
 from domain.pipelines.individual_extraction.find_then_type import FindThenTypeOrchestrator
-from domain.pipelines.individual_extraction.orchestrator import IndividualExtractionOrchestrator
 from domain.pipelines.individual_extraction.single_call import SingleCallOrchestrator
 from domain.pipelines.registry import (
     PipelineConfigurationRegistry,
@@ -580,15 +579,12 @@ class TestRegisteredPipelines:
                 selection = resolver.resolve(EXTRACTION, implementation_id, ref)
                 assert selection.recognition_model == "claude-haiku-5-5", ref
 
-    def test_the_implementation_named_default_is_two_pass_not_the_default(self, registered):
-        # The id is a name only: two-pass runs when a run names it
-        implementations, _, resolver = registered
+    def test_the_two_pass_implementation_is_no_longer_registered(self, registered):
+        # Its id was "default" (#2182): a run naming it is told what there is
+        _, _, resolver = registered
 
-        selection = resolver.resolve(EXTRACTION, "default")
-
-        assert selection.implementation is IndividualExtractionOrchestrator
-        assert selection.configuration_ref == "extraction-default"
-        assert implementations.default_implementation(EXTRACTION) != "default"
+        with pytest.raises(UnknownImplementationError, match="one of: find_then_type, single_call"):
+            resolver.resolve(EXTRACTION, "default")
 
     def test_every_other_type_still_defaults_to_its_default_implementation(self, registered):
         implementations, _, resolver = registered
@@ -615,18 +611,14 @@ class TestRegisteredPipelines:
         }
 
         assert defaults == {
-            "default": "extraction-default",
             "find_then_type": "extraction-find-then-type",
             "single_call": "extraction-single-call",
         }
 
-    @pytest.mark.parametrize("implementation_id", ["find_then_type", "default"])
-    def test_individual_extraction_runs_on_haiku_with_room_to_think(
-        self, registered, implementation_id
-    ):
+    def test_find_then_type_runs_on_haiku_with_room_to_think(self, registered):
         _, _, resolver = registered
 
-        config = resolver.resolve(EXTRACTION, implementation_id).config
+        config = resolver.resolve(EXTRACTION, "find_then_type").config
 
         assert config["provider"] == "anthropic"
         assert config["model"] == "claude-haiku-5-5"
@@ -663,7 +655,6 @@ class TestRegisteredPipelines:
         }
 
         assert able == {
-            ("individual_extraction", "default"),
             ("individual_extraction", "find_then_type"),
             ("individual_extraction", "single_call"),
             ("schema_extraction", "default"),

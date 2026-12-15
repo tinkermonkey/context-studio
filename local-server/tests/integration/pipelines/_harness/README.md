@@ -235,16 +235,12 @@ Quality tests use per-scenario directory structure for co-location and clarity:
 
 ```
 tests/integration/fixtures/pipelines/
-├── individual_extraction/
-│   ├── README.md              # Provenance for all fixtures
-│   ├── fielding_rest/
+├── individual_extraction/     # the triple corpus: kept as data, no recordings (#2182)
+│   ├── arxiv_crdt_networks/
+│   │   ├── README.md          # Provenance
 │   │   ├── input.json         # Pipeline input
 │   │   ├── expected.json      # Expected output
-│   │   └── cassette.json      # Recorded LLM responses
-│   ├── shapiro_crdt/
-│   │   ├── input.json
-│   │   ├── expected.json
-│   │   └── cassette.json
+│   │   └── distractors.json
 │   └── ...
 ├── schema_extraction/
 │   ├── README.md

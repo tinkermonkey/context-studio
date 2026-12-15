@@ -122,15 +122,12 @@ class TestImplementationChoice:
         assert run.implementation_id == "single_call"
         assert run.configuration_ref == "extraction-single-call"
 
-    def test_the_implementation_named_default_is_two_pass_and_still_reads_a_source(
-        self, service, submitter, source
-    ):
-        # The id "default" is the two-pass implementation's name, not the type's default
-        service.extract(source.id, "home", implementation_id="default")
+    def test_the_removed_two_pass_implementation_starts_no_run(self, service, submitter, source):
+        # Its id was "default" (#2182)
+        with pytest.raises(ValueError, match="'default' is not an individual-extraction"):
+            service.extract(source.id, "home", implementation_id="default")
 
-        [run] = submitter.submitted
-        assert run.implementation_id == "default"
-        assert run.configuration_ref == "extraction-default"
+        assert submitter.submitted == []
 
     def test_a_named_implementation_runs_with_its_own_configuration(
         self, service, submitter, source, registries
@@ -213,20 +210,22 @@ class TestImplementationChoice:
         self, service, submitter, source, registries
     ):
         _, configurations = registries
-        configurations.register(PipelineType.INDIVIDUAL_EXTRACTION, "default", "two-pass-other", {})
+        configurations.register(
+            PipelineType.INDIVIDUAL_EXTRACTION, "single_call", "single-call-other", {}
+        )
         service.extract(
             source.id,
             "home",
-            configuration_ref="two-pass-other",
-            implementation_id="default",
+            configuration_ref="single-call-other",
+            implementation_id="single_call",
         )
 
         [run] = submitter.submitted
-        assert run.implementation_id == "default"
-        assert run.configuration_ref == "two-pass-other"
+        assert run.implementation_id == "single_call"
+        assert run.configuration_ref == "single-call-other"
 
     def test_an_unknown_implementation_is_an_input_error(self, service, submitter, source):
-        with pytest.raises(ValueError, match="'no_such'.*default, find_then_type"):
+        with pytest.raises(ValueError, match="'no_such'.*find_then_type, single_call"):
             service.extract(source.id, "home", implementation_id="no_such")
 
         assert submitter.submitted == []
@@ -245,7 +244,7 @@ class TestImplementationChoice:
         [
             # Its own configuration: registered, so only the implementation check refuses it
             ("text_only", "text-only"),
-            ("no_such", "extraction-default"),
+            ("no_such", "extraction-single-call"),
             ("no_such", "no-such-configuration"),
         ],
     )
@@ -255,7 +254,7 @@ class TestImplementationChoice:
         with pytest.raises(
             ValueError,
             match=f"'{implementation_id}' is not an individual-extraction implementation that"
-            r" can extract a source \(one of: default, find_then_type, single_call\)",
+            r" can extract a source \(one of: find_then_type, single_call\)",
         ):
             service.extract(
                 source.id,
@@ -269,10 +268,10 @@ class TestImplementationChoice:
     @pytest.mark.parametrize(
         "implementation_id, configuration_ref",
         [
-            ("find_then_type", "extraction-default"),
-            ("default", "extraction-find-then-type"),
-            # Nothing named is single-call, so two-pass's configuration is another's
-            (None, "extraction-default"),
+            ("find_then_type", "extraction-single-call"),
+            ("single_call", "extraction-find-then-type"),
+            # Nothing named is single-call, so find-then-type's configuration is another's
+            (None, "extraction-find-then-type"),
             ("find_then_type", "no-such-configuration"),
         ],
     )
@@ -293,8 +292,8 @@ class TestImplementationChoice:
         _, configurations = registries
         configurations.register(
             PipelineType.INDIVIDUAL_EXTRACTION,
-            "default",
-            "two-pass-other",
+            "single_call",
+            "single-call-other",
             {"model": "m", "enabled": False},
         )
 
@@ -302,8 +301,8 @@ class TestImplementationChoice:
             service.extract(
                 source.id,
                 "home",
-                configuration_ref="two-pass-other",
-                implementation_id="default",
+                configuration_ref="single-call-other",
+                implementation_id="single_call",
             )
 
         assert submitter.submitted == []

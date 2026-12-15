@@ -1,12 +1,6 @@
 """
 Memoizing wrapper around an EmbeddingService.
 
-The eval harness (Loop A/B, see `scripts/quality_tournament.py`) embeds the
-same labels many times in one run: the soft-match metric compares the same
-gold and extracted labels across every evaluation, so the underlying
-model forward pass for `.embed(label)` is repeated many times for
-the same text.
-
 `CachingEmbeddingService` wraps any EmbeddingService and memoizes embeddings
 in a plain dict keyed by the exact text: `.embed(text)` and `.embed_batch(texts)`
 both serve cached texts and send only the rest to the model, in one batch for
@@ -15,7 +9,7 @@ service it gives the possible-duplicate finder (#2067), so a proposal read
 re-embeds only the titles it hasn't seen; the cache grows with the distinct
 texts embedded, and lives as long as the process.
 
-The wrapper is safe for the eval seam because the model is deterministic:
+The wrapper is safe because the model is deterministic:
 identical text always yields an identical vector, so a cached `.embed(text)`
 result is indistinguishable from a fresh one — including when the SAME wrapped
 service both builds the index (via `embed_batch` in `reindex_all`) and answers

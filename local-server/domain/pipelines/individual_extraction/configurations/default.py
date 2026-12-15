@@ -1,6 +1,6 @@
 """
-Configurations of the two-pass, find-then-type and single-call Individual
-Extraction implementations, loaded from the JSON files in configs/.
+Configurations of the find-then-type and single-call Individual Extraction
+implementations, loaded from the JSON files in configs/.
 
 Each file's max_tokens is the most output tokens one model call of a run may
 produce. Claude 5.5 models think before they answer and the thinking counts
@@ -18,21 +18,6 @@ def _load_config_from_file(filename: str) -> dict:
         raise FileNotFoundError(f"Configuration file not found: {config_path}")
     with open(config_path, "r") as f:
         return json.load(f)
-
-
-def get_default_config() -> dict:
-    """
-    Return the default individual extraction configuration.
-
-    Loads extraction-default.json, which uses Claude Haiku 5.5 through the
-    Anthropic provider.
-
-    Returns:
-        Configuration dict with LLM settings (Anthropic provider)
-    """
-    config = _load_config_from_file("extraction-default.json")
-    config["description"] = "Default individual extraction pipeline with Anthropic Claude Haiku 5.5"
-    return config
 
 
 def get_find_then_type_config() -> dict:

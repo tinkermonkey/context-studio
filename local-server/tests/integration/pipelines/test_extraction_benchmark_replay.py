@@ -57,71 +57,13 @@ from tests.integration.pipelines._harness.benchmark import (
 
 DOCUMENT = "wikimedia_enterprise"
 ACTOR = "business.businessactor"
-# Implementations by their registry ids. find_then_type and single_call have
-# committed recordings; the two-pass implementation has none since its Gemini
-# recordings were dropped with OpenRouter (#2037). Its id is `default`, a name
-# only: the type's default implementation is single_call.
-TWO_PASS = "default"
+# Implementations by their registry ids, both with committed recordings. The
+# type's default is single_call. The two-pass implementation (id `default`)
+# was removed in #2182.
 FIND_THEN_TYPE = "find_then_type"
 SINGLE_CALL = "single_call"
 ALL_DOCUMENTS = sorted([*DEV_DOCUMENTS, *HOLDOUT_DOCUMENTS])
 _OFFERED = re.compile(r"^- ([a-z\-]+\.[a-z]+) \(", re.MULTILINE)
-
-
-class StubProvider:
-    """
-    Answers the identify stage with one individual whenever its name is in the
-    chunk, typed with a class the prompt offers, and every other call with nothing.
-    """
-
-    def __init__(self, name: str, preferred_class: str) -> None:
-        self._name = name
-        self._preferred = preferred_class
-        self.offered: list[set[str]] = []
-        # (system prompt, model, temperature) of every call
-        self.calls: list[tuple[str, str, object]] = []
-        self.limits: list[object] = []
-
-    def complete(self, system_prompt, user_prompt, model, **kwargs: object) -> LLMResponse:
-        self.calls.append((system_prompt, model, kwargs.get("temperature")))
-        self.limits.append(kwargs.get("max_tokens"))
-        triples = []
-        if "Identify the individuals" in user_prompt:
-            offered = set(_OFFERED.findall(user_prompt))
-            self.offered.append(offered)
-            start = user_prompt.find(self._name)
-            if start >= 0 and offered:
-                label = self._preferred if self._preferred in offered else sorted(offered)[0]
-                triples.append(
-                    {
-                        "subject": {"kind": "individual", "label": self._name},
-                        "predicate": {"label": "is_a"},
-                        "object": {"kind": "class", "label": label},
-                        "confidence": 0.9,
-                        "provenance": {
-                            "text_offset_start": 0,
-                            "text_offset_end": len(self._name),
-                            "raw": self._name,
-                        },
-                    }
-                )
-        return LLMResponse(
-            content=json.dumps({"triples": triples}),
-            tokens_in=1,
-            tokens_out=1,
-            duration_ms=0.0,
-            finish_reason="stop",
-            model=model,
-        )
-
-    async def complete_async(self, **kwargs) -> LLMResponse:
-        return self.complete(**kwargs)
-
-    def is_model_available(self, model: str) -> bool:
-        return True
-
-    def list_available_models(self) -> list[str]:
-        return []
 
 
 @pytest.fixture(scope="module")
@@ -164,14 +106,55 @@ def test_pinned_spec_builds_the_schema_the_gold_files_were_made_against(ontology
     assert built_definitions == bundle_definitions
 
 
+class SingleCallStub:
+    """
+    Answers the find_individuals call with one individual whenever its name
+    is in the text, typed with a class of the catalog, and relate with nothing.
+    """
+
+    def __init__(self, name: str, class_ref: str) -> None:
+        self._name = name
+        self._class_ref = class_ref
+        self.reads: list[str] = []
+        self.catalogs: set[str] = set()
+        self.efforts: list[object] = []
+        self.limits: list[object] = []
+        # (system prompt, model, temperature) of every call
+        self.calls: list[tuple[str, str, object]] = []
+
+    def complete(self, system_prompt, user_prompt, model, **kwargs: object) -> LLMResponse:
+        self.calls.append((system_prompt, model, kwargs.get("temperature")))
+        content = json.dumps({"triples": []})
+        if "<document>" in user_prompt:
+            self.reads.append(user_prompt)
+            self.catalogs.add(system_prompt)
+            self.efforts.append(kwargs.get("effort"))
+            self.limits.append(kwargs.get("max_tokens"))
+            assert f"- {self._class_ref} (" in system_prompt, "the catalog lists the class"
+            found = []
+            if self._name in user_prompt:
+                found = [{"title": self._name, "class": self._class_ref, "quote": self._name}]
+            content = json.dumps({"individuals": found})
+        return LLMResponse(
+            content=content,
+            tokens_in=1,
+            tokens_out=1,
+            duration_ms=0.0,
+            finish_reason="stop",
+            model=model,
+        )
+
+    def forget(self, **_: object) -> None:
+        pass
+
+
 async def test_document_runs_as_a_source_into_scored_predictions(ontology):
-    provider = StubProvider("Wikimedia Foundation", ACTOR)
+    provider = SingleCallStub("Wikimedia Foundation", ACTOR)
     individuals, relationships = await extract_document(
-        ontology, provider, DOCUMENT, resolve_target(TWO_PASS)
+        ontology, provider, DOCUMENT, resolve_target(SINGLE_CALL)
     )
 
-    assert len(provider.offered) > 1, "the document should be extracted chunk by chunk"
-    assert [i.title for i in individuals] == ["Wikimedia Foundation"], "chunks merge into one"
+    assert [i.title for i in individuals] == ["Wikimedia Foundation"]
     assert relationships == []
     assert individuals[0].evidence, "the planned create keeps its passages"
 
@@ -182,15 +165,17 @@ async def test_document_runs_as_a_source_into_scored_predictions(ontology):
 
 
 async def test_a_document_without_a_cassette_is_not_scored(tmp_path, monkeypatch):
-    monkeypatch.setattr("scripts.benchmark_replay.CASSETTE_DIR", tmp_path)
-    result = await replay_document(DOCUMENT, resolve_target(TWO_PASS))
+    monkeypatch.setattr("scripts.benchmark_replay.CASSETTE_DIR", tmp_path / "extraction_benchmark")
+    result = await replay_document(DOCUMENT, resolve_target(SINGLE_CALL))
     assert (result.status, result.score) == ("not_recorded", None)
 
 
 async def test_a_stale_cassette_is_reported_not_scored_as_zero(ontology, tmp_path, monkeypatch):
-    monkeypatch.setattr("scripts.benchmark_replay.CASSETTE_DIR", tmp_path)
-    (tmp_path / f"{DOCUMENT}.json").write_text("{}")
-    result = await replay_document(DOCUMENT, resolve_target(TWO_PASS), ontology)
+    monkeypatch.setattr("scripts.benchmark_replay.CASSETTE_DIR", tmp_path / "extraction_benchmark")
+    target = resolve_target(SINGLE_CALL)
+    cassette_path(DOCUMENT, target).parent.mkdir()
+    cassette_path(DOCUMENT, target).write_text("{}")
+    result = await replay_document(DOCUMENT, target, ontology)
     assert result.status == "stale"
     assert result.score is None
     assert result.misses == result.calls > 0
@@ -285,45 +270,6 @@ async def test_find_then_type_types_a_mention_once_against_the_whole_catalog(ont
     assert relationships == []
 
 
-class SingleCallStub:
-    """
-    Answers the find_individuals call with one individual whenever its name
-    is in the text, typed with a class of the catalog, and relate with nothing.
-    """
-
-    def __init__(self, name: str, class_ref: str) -> None:
-        self._name = name
-        self._class_ref = class_ref
-        self.reads: list[str] = []
-        self.catalogs: set[str] = set()
-        self.efforts: list[object] = []
-        self.limits: list[object] = []
-
-    def complete(self, system_prompt, user_prompt, model, **kwargs: object) -> LLMResponse:
-        content = json.dumps({"triples": []})
-        if "<document>" in user_prompt:
-            self.reads.append(user_prompt)
-            self.catalogs.add(system_prompt)
-            self.efforts.append(kwargs.get("effort"))
-            self.limits.append(kwargs.get("max_tokens"))
-            assert f"- {self._class_ref} (" in system_prompt, "the catalog lists the class"
-            found = []
-            if self._name in user_prompt:
-                found = [{"title": self._name, "class": self._class_ref, "quote": self._name}]
-            content = json.dumps({"individuals": found})
-        return LLMResponse(
-            content=content,
-            tokens_in=1,
-            tokens_out=1,
-            duration_ms=0.0,
-            finish_reason="stop",
-            model=model,
-        )
-
-    def forget(self, **_: object) -> None:
-        pass
-
-
 async def test_single_call_reads_the_whole_document_in_one_call(ontology):
     provider = SingleCallStub("Wikimedia Foundation", ACTOR)
     individuals, relationships = await extract_document(
@@ -356,7 +302,6 @@ def test_with_nothing_asked_for_the_target_is_the_registrys_default_implementati
     assert target.implementation == default_implementation()
     assert target.implementation == implementations.default_implementation(PIPELINE_TYPE)
     assert target.implementation == SINGLE_CALL, "single_call is the type's default"
-    assert TWO_PASS != default_implementation(), "the two-pass id `default` is only a name"
     assert target.orchestrator is implementations.get(PIPELINE_TYPE, target.implementation)
     registered = configurations.get_latest(
         PIPELINE_TYPE, target.implementation, target.configuration
@@ -367,22 +312,13 @@ def test_with_nothing_asked_for_the_target_is_the_registrys_default_implementati
 
 def test_the_run_input_is_the_resolvers():
     """Model, temperature and output-token limit come from the pipeline resolver."""
-    for implementation in (TWO_PASS, FIND_THEN_TYPE):
+    for implementation in (SINGLE_CALL, FIND_THEN_TYPE):
         target = resolve_target(implementation)
         selection = pipeline_resolver().resolve(PIPELINE_TYPE, implementation, target.configuration)
         assert target.run_input({"text": "t"}) == selection.run_input({"text": "t"})
         filled = target.run_input({"text": "t"})
         assert filled["model"] == target.model
         assert filled["max_tokens"] == target.config["max_tokens"]
-
-
-def test_an_implementation_without_recordings_runs_with_its_default_configuration_by_default():
-    """The two-pass implementation has no recordings, so nothing pins its configuration."""
-    target = resolve_target(TWO_PASS)
-
-    assert TWO_PASS not in RECORDED_WITH
-    assert target.configuration == default_configuration(TWO_PASS) == "extraction-default"
-    assert cassette_dir(target).name == "extraction_benchmark"
 
 
 def test_every_recorded_implementation_is_pinned_to_the_configuration_it_was_recorded_with():
@@ -427,19 +363,19 @@ def test_a_new_default_configuration_does_not_inherit_the_recordings(monkeypatch
 
 def test_an_implementation_with_no_recordings_runs_with_its_default_configuration(monkeypatch):
     monkeypatch.setattr("scripts.benchmark_replay.RECORDED_WITH", {})
-    for implementation in (TWO_PASS, FIND_THEN_TYPE):
+    for implementation in (SINGLE_CALL, FIND_THEN_TYPE):
         target = resolve_target(implementation)
         assert target.configuration == default_configuration(implementation)
 
 
 def test_a_configuration_asked_for_by_name_is_the_one_run():
     _, configurations = pipeline_registries()
-    target = resolve_target(TWO_PASS, "extraction-default")
+    target = resolve_target(SINGLE_CALL, "extraction-single-call")
 
-    registered = configurations.get_latest(PIPELINE_TYPE, TWO_PASS, "extraction-default")
+    registered = configurations.get_latest(PIPELINE_TYPE, SINGLE_CALL, "extraction-single-call")
     assert target.config == registered.config
-    assert target.flags == "--implementation default --configuration extraction-default"
-    assert cassette_dir(target).name == "extraction_benchmark"
+    assert target.flags == "--implementation single_call --configuration extraction-single-call"
+    assert cassette_dir(target).name == "extraction_benchmark_single_call"
     other = replace(resolve_target(FIND_THEN_TYPE), configuration="extraction-other")
     assert cassette_dir(other).name == "extraction_benchmark_find_then_type__extraction-other"
 
@@ -448,9 +384,11 @@ def test_a_configuration_asked_for_by_name_is_the_one_run():
     "implementation, configuration, message",
     [
         ("no_such", None, "no implementation 'no_such'"),
+        # The two-pass implementation was removed (#2182)
+        ("default", None, "no implementation 'default'"),
         # A configuration of another implementation is not one of this one's
-        (TWO_PASS, "extraction-find-then-type", "no configuration 'extraction-find-then-type'"),
-        (FIND_THEN_TYPE, "extraction-default", "no configuration 'extraction-default'"),
+        (SINGLE_CALL, "extraction-find-then-type", "no configuration 'extraction-find-then-type'"),
+        (FIND_THEN_TYPE, "extraction-single-call", "no configuration 'extraction-single-call'"),
     ],
 )
 def test_a_target_the_benchmark_cannot_run_is_refused(implementation, configuration, message):
@@ -478,40 +416,40 @@ async def test_the_run_uses_its_configurations_model_temperature_and_stage_promp
     ontology, monkeypatch
 ):
     """A prompt-only experiment is a configuration: its stage prompts are the ones sent."""
-    base = resolve_target(TWO_PASS)
+    base = resolve_target(SINGLE_CALL)
     implementations = PipelineImplementationRegistry()
     configurations = PipelineConfigurationRegistry()
     register_individual_extraction(implementations, configurations)
     configurations.register(
         PIPELINE_TYPE,
-        TWO_PASS,
+        SINGLE_CALL,
         "test-configured",
         {
             **base.config,
             "model": "a-configured-model",
             "temperature": 0.3,
             "max_tokens": 1234,
-            "stage_prompts": {"identify_individuals": {"system": "CONFIGURED IDENTIFY PROMPT"}},
+            "stage_prompts": {"find_individuals": {"system": "CONFIGURED FIND PROMPT\n{catalog}"}},
         },
     )
     monkeypatch.setattr(
         "scripts.benchmark_replay.pipeline_registries", lambda: (implementations, configurations)
     )
-    configured = resolve_target(TWO_PASS, "test-configured")
-    provider = StubProvider("Wikimedia Foundation", ACTOR)
+    configured = resolve_target(SINGLE_CALL, "test-configured")
+    provider = SingleCallStub("Wikimedia Foundation", ACTOR)
     await extract_document(ontology, provider, DOCUMENT, configured)
 
     assert provider.calls
     assert {model for _, model, _ in provider.calls} == {"a-configured-model"}
     assert {temperature for _, _, temperature in provider.calls} == {0.3}
     assert set(provider.limits) == {1234}, "the configuration's output-token limit reaches the call"
-    assert "CONFIGURED IDENTIFY PROMPT" in {system for system, _, _ in provider.calls}
+    assert any(system.startswith("CONFIGURED FIND PROMPT") for system, _, _ in provider.calls)
 
-    plain = StubProvider("Wikimedia Foundation", ACTOR)
+    plain = SingleCallStub("Wikimedia Foundation", ACTOR)
     await extract_document(ontology, plain, DOCUMENT, base)
     assert {model for _, model, _ in plain.calls} == {base.model}
     assert {temperature for _, _, temperature in plain.calls} == {base.temperature}
-    assert "CONFIGURED IDENTIFY PROMPT" not in {system for system, _, _ in plain.calls}
+    assert not any(system.startswith("CONFIGURED FIND PROMPT") for system, _, _ in plain.calls)
 
 
 def test_a_summary_says_what_was_run():
@@ -656,8 +594,8 @@ def test_main_runs_the_target_its_flags_name(monkeypatch, capsys):
     assert [(i, c) for i, c, _ in seen] == [(FIND_THEN_TYPE, "extraction-find-then-type")]
     assert "cassettes: extraction_benchmark_find_then_type/" in capsys.readouterr().out
 
-    _, seen = _run_main(monkeypatch, ["--implementation", TWO_PASS])
-    assert [(i, c) for i, c, _ in seen] == [(TWO_PASS, "extraction-default")]
+    _, seen = _run_main(monkeypatch, ["--implementation", SINGLE_CALL])
+    assert [(i, c) for i, c, _ in seen] == [(SINGLE_CALL, "extraction-single-call")]
 
 
 @pytest.mark.parametrize("status", ["stale", "not_recorded", "failed"])
@@ -717,8 +655,12 @@ def test_main_all_exits_non_zero_when_any_target_is_not_scored(monkeypatch, caps
     "argv, message",
     [
         (["--implementation", "no_such"], "no implementation 'no_such'"),
-        (["--implementation", FIND_THEN_TYPE, "--configuration", "extraction-default"], "no conf"),
-        (["--all", "--implementation", TWO_PASS], "--all replays every recorded target"),
+        (
+            ["--implementation", FIND_THEN_TYPE, "--configuration", "extraction-single-call"],
+            "no conf",
+        ),
+        (["--implementation", "default"], "no implementation 'default'"),
+        (["--all", "--implementation", SINGLE_CALL], "--all replays every recorded target"),
         (["--all", "--record", "--spend"], "--all replays every recorded target"),
         (["--record"], "pass --spend"),
         # On replay the flag did nothing; with --record it overwrote the committed cassette

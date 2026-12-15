@@ -2,6 +2,12 @@
 
 What changed in each version of Context Studio, for the person using the app or building it. Each line ends with its GitHub issue.
 
+## Unreleased
+
+### Extraction
+
+- The two-pass individual extraction implementation (id `default`, configuration `extraction-default`) is removed, with the Loop A and Loop B (variant tournament) scripts and its recordings. It scored about 0.10 typed F1 and had no benchmark recordings. `single_call` stays the default and `find_then_type` stays selectable. A run that names `default` is refused as an unknown implementation, and a configuration saved on it no longer runs. The triple corpus and the recognition episodes are kept as data. The Karpathy loop's Evaluate replays the benchmark through `benchmark_replay.py` directly (#2182)
+
 ## 0.3.0 — 2026-12-14
 
 Extraction you can trust on real documents: the default extraction implementation confirmed on the ten-document benchmark, its gate margins measured, and the proposal tools consistent. No DMG is attached to this version.

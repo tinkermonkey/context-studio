@@ -277,9 +277,7 @@ def ranking_metrics(expected: list[str], ranked_list: list[str]) -> RankingMetri
 # add a soft, tiered signal (partial credit for lemma/stem-normalized or
 # embedding-close matches) plus three diagnostics that decompose a triple miss
 # into "was the entity ever extracted", "was it ever related to anything", and
-# "did the extracted label match the GT label" — see the module docstring in
-# tests/integration/pipelines/_harness/error_report.py for the full failure-
-# stage waterfall built on top of these primitives.
+# "did the extracted label match the GT label".
 # ---------------------------------------------------------------------------
 
 # Embedding-cosine threshold for treating two labels as the "same entity" when

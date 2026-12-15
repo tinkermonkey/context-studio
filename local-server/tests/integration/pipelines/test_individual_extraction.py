@@ -2,13 +2,14 @@
 Integration tests for Individual Extraction pipeline.
 
 Tests verify:
-1. IndividualExtractionOrchestrator.execute() processes extraction state correctly
-2. Configuration registration and versioning with Wave A preservation
-3. Orchestrator produces well-formed triples with confidence and provenance
-4. IndividualExtractionRun rows persisted with source_text_hash and lineage
-5. Cross-paper entity consistency across multiple fixture documents
+1. What individual extraction registers: single_call (the default) and
+   find_then_type
+2. A run with no text is an input error
+3. IndividualExtractionRun rows persisted with source_text_hash and lineage
+4. The hand-authored, corpus-derived and canon fixtures are there, kept as data
 
-Tests use 5 hand-authored fixtures including multi-paper cross-paper consistency.
+How each implementation extracts is in its own tests; how well, in the
+extraction benchmark (scripts/benchmark_replay.py).
 """
 
 import asyncio
@@ -35,10 +36,11 @@ from domain.ontology.entities import Class, ConceptScheme, Taxonomy
 from domain.pipelines.entities import IndividualExtractionRun, PipelineType
 from domain.pipelines.exceptions import PipelineInputError
 from domain.pipelines.individual_extraction import (
-    IndividualExtractionOrchestrator,
     IndividualExtractionState,
     register_individual_extraction,
 )
+from domain.pipelines.individual_extraction.find_then_type import FindThenTypeOrchestrator
+from domain.pipelines.individual_extraction.single_call import SingleCallOrchestrator
 from domain.pipelines.registry import (
     PipelineConfigurationRegistry,
     PipelineImplementationRegistry,
@@ -48,13 +50,7 @@ from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.fakes.fake_llm_provider import FakeLLMProvider
 from tests.fakes.fake_nlp_processor import FakeNLPProcessor
 from tests.fakes.fake_reference_source import FakeReferenceSource
-from tests.integration.fixtures.pipelines.harness import (
-    run_pipeline_against_fixture,
-)
-from tests.utils.canon_assertions import (
-    load_canon,
-    score_triples,
-)
+from tests.utils.canon_assertions import load_canon
 from tests.utils.parent_rows import create_batch_row
 
 # Fixture loading utilities
@@ -67,13 +63,6 @@ CANON_DIR = (
 )
 
 
-def _load_legacy_fixture(fixture_name: str) -> dict:
-    """Load a legacy fixture JSON file (internal use only)."""
-    fixture_path = FIXTURES_DIR / f"{fixture_name}.json"
-    with open(fixture_path, "r") as f:
-        return json.load(f)
-
-
 def load_all_fixtures() -> list[dict]:
     """Load all legacy fixture files from the fixtures directory."""
     fixtures = []
@@ -81,42 +70,6 @@ def load_all_fixtures() -> list[dict]:
         with open(fixture_file, "r") as f:
             fixtures.append(json.load(f))
     return fixtures
-
-
-class TestIndividualExtractionViaHarness:
-    """Harness-based integration tests using shared fixture infrastructure."""
-
-    @pytest.mark.asyncio
-    async def test_harness_loads_and_runs_basic_extraction(
-        self, registered_extraction, extraction_service, ontology_repo
-    ):
-        """Harness successfully loads fixture, runs orchestrator via harness."""
-        # The fixture names its ontology; a run on an ontology that doesn't exist fails
-        ontology_repo.save_taxonomy(
-            Taxonomy(id="test-ontology-123", identifier="fixture_ontology", title="Fixture")
-        )
-        _, config_registry = registered_extraction
-        impl_registry = PipelineImplementationRegistry()
-        register_individual_extraction(impl_registry, config_registry)
-
-        llm_provider = FakeLLMProvider()
-        orchestrator = IndividualExtractionOrchestrator(
-            llm_provider=llm_provider,
-            extraction_service=extraction_service,
-        )
-
-        # Load fixture via harness
-        actual, expected = await run_pipeline_against_fixture(
-            orchestrator,
-            "individual_extraction",
-            "basic",
-        )
-
-        # Verify outputs were loaded and execution succeeded
-        assert actual is not None
-        assert expected is not None
-        assert actual["status"] == "completed"
-        assert "result" in actual
 
 
 @pytest.fixture
@@ -252,38 +205,19 @@ def pipeline_run_repo(session_factory):
 
 
 class TestIndividualExtractionRegistration:
-    """Test pipeline registration and configuration."""
+    """What individual extraction registers (#2182 removed the two-pass implementation)."""
 
-    def test_orchestrator_registered_with_implementation_registry(self, registered_extraction):
-        """IndividualExtractionOrchestrator is registered as 'default' implementation."""
+    def test_single_call_and_find_then_type_are_the_implementations(self, registered_extraction):
         impl_registry, _ = registered_extraction
 
-        impl_class = impl_registry.get(PipelineType.INDIVIDUAL_EXTRACTION, "default")
-        assert impl_class is not None
-        assert impl_class == IndividualExtractionOrchestrator
+        assert impl_registry.list_by_type(PipelineType.INDIVIDUAL_EXTRACTION) == {
+            "find_then_type": FindThenTypeOrchestrator,
+            "single_call": SingleCallOrchestrator,
+        }
+        assert impl_registry.get(PipelineType.INDIVIDUAL_EXTRACTION, "default") is None
 
-    def test_extraction_default_config_registered(self, registered_extraction):
-        """'extraction-default' is registered: Claude Haiku 5.5 through Anthropic."""
-        _, config_registry = registered_extraction
-
-        config = config_registry.get_latest(
-            PipelineType.INDIVIDUAL_EXTRACTION,
-            "default",
-            "extraction-default",
-        )
-        assert config is not None
-        assert config.config["provider"] == "anthropic"
-        assert config.config["model"] == "claude-haiku-5-5"
-        assert config.version == 1
-
-    def test_single_call_is_the_types_default_and_default_is_only_a_name(
-        self, registered_extraction
-    ):
-        """
-        A run that names nothing uses single-call; find-then-type stays
-        selectable, and the two-pass implementation keeps the id 'default' and
-        its own default configuration.
-        """
+    def test_single_call_is_the_types_default(self, registered_extraction):
+        """A run that names nothing uses single-call; find-then-type stays selectable."""
         impl_registry, config_registry = registered_extraction
 
         assert impl_registry.default_implementation(PipelineType.INDIVIDUAL_EXTRACTION) == (
@@ -299,52 +233,15 @@ class TestIndividualExtractionRegistration:
             )
             == "extraction-find-then-type"
         )
-        assert (
-            config_registry.default_configuration(PipelineType.INDIVIDUAL_EXTRACTION, "default")
-            == "extraction-default"
-        )
 
 
 class TestOrchestratorExecution:
     """Test orchestrator.execute() direct method invocation."""
 
-    def test_orchestrator_execute_with_valid_state(self, extraction_service, ontology_repo):
-        """IndividualExtractionOrchestrator.execute() processes state and returns triples."""
-        llm_provider = FakeLLMProvider()
-        orchestrator = IndividualExtractionOrchestrator(
-            llm_provider=llm_provider,
-            extraction_service=extraction_service,
-        )
-
-        ontologies = ontology_repo.list_taxonomies()
-        ontology_id = ontologies[0].id
-
-        fixture = _load_legacy_fixture("fixture_paper_1")
-        state = IndividualExtractionState(
-            run_id=str(uuid4()),
-            pipeline_type=PipelineType.INDIVIDUAL_EXTRACTION,
-            input_data={
-                "text": fixture["source_text"],
-                "ontology_id": ontology_id,
-                "model": "claude-opus-4-7",
-                "temperature": 0.0,
-            },
-        )
-
-        result_state = asyncio.run(orchestrator.execute(state))
-
-        # Verify state has been populated with results
-        assert result_state.extracted_triples is not None
-        assert isinstance(result_state.extracted_triples, list)
-        assert result_state.current_status == "completed"
-        assert result_state.source_text_hash != ""
-        assert result_state.source_text == fixture["source_text"]
-        assert result_state.ontology_id == ontology_id
-
     def test_orchestrator_execute_rejects_missing_text(self, extraction_service):
-        """IndividualExtractionOrchestrator.execute() raises ValueError for missing text."""
+        """A run with no text is an input error, before any model call."""
         llm_provider = FakeLLMProvider()
-        orchestrator = IndividualExtractionOrchestrator(
+        orchestrator = FindThenTypeOrchestrator(
             llm_provider=llm_provider,
             extraction_service=extraction_service,
         )
@@ -359,127 +256,12 @@ class TestOrchestratorExecution:
             },
         )
 
-        import asyncio
-
         with pytest.raises(PipelineInputError, match="text is required"):
             asyncio.run(orchestrator.execute(state))
 
-    def test_orchestrator_execute_populates_metadata(self, extraction_service, ontology_repo):
-        """IndividualExtractionOrchestrator.execute() includes model and token metadata."""
-        llm_provider = FakeLLMProvider()
-        orchestrator = IndividualExtractionOrchestrator(
-            llm_provider=llm_provider,
-            extraction_service=extraction_service,
-        )
 
-        ontologies = ontology_repo.list_taxonomies()
-        ontology_id = ontologies[0].id
-
-        fixture = _load_legacy_fixture("fixture_paper_3")
-        state = IndividualExtractionState(
-            run_id=str(uuid4()),
-            pipeline_type=PipelineType.INDIVIDUAL_EXTRACTION,
-            input_data={
-                "text": fixture["source_text"],
-                "ontology_id": ontology_id,
-                "model": "claude-opus-4-7",
-                "temperature": 0.0,
-            },
-        )
-
-        result_state = asyncio.run(orchestrator.execute(state))
-
-        # Verify metadata is present
-        assert result_state.metadata is not None
-        assert "model" in result_state.metadata
-        assert "tokens_used" in result_state.metadata
-        assert "duration_ms" in result_state.metadata
-
-
-class TestCrossPaperConsistency:
-    """Test extraction consistency across multiple papers mentioning the same entity."""
-
-    def test_multi_paper_extraction_across_john_doe_fixtures(
-        self, extraction_service, ontology_repo
-    ):
-        """Extract from papers 1, 2, and 5 which all mention John Doe."""
-        llm_provider = FakeLLMProvider()
-        orchestrator = IndividualExtractionOrchestrator(
-            llm_provider=llm_provider,
-            extraction_service=extraction_service,
-        )
-
-        ontologies = ontology_repo.list_taxonomies()
-        ontology_id = ontologies[0].id
-
-        # Extract from papers 1, 2, and 5 which all mention John Doe
-        paper_fixtures = [
-            _load_legacy_fixture("fixture_paper_1"),
-            _load_legacy_fixture("fixture_paper_2"),
-            _load_legacy_fixture("fixture_paper_5"),
-        ]
-
-        extraction_results = []
-        import asyncio
-
-        for fixture in paper_fixtures:
-            state = IndividualExtractionState(
-                run_id=str(uuid4()),
-                pipeline_type=PipelineType.INDIVIDUAL_EXTRACTION,
-                input_data={
-                    "text": fixture["source_text"],
-                    "ontology_id": ontology_id,
-                    "model": "claude-opus-4-7",
-                    "temperature": 0.0,
-                },
-            )
-
-            result_state = asyncio.run(orchestrator.execute(state))
-            extraction_results.append(
-                {
-                    "fixture": fixture["name"],
-                    "state": result_state,
-                }
-            )
-
-        # Verify all extractions completed successfully
-        for result in extraction_results:
-            status = result["state"].current_status
-            fixture = result["fixture"]
-            assert status == "completed", f"Extraction failed for {fixture}"
-            triples = result["state"].extracted_triples
-            assert len(triples) >= 0, f"No triples extracted from {fixture}"
-
-    def test_multi_paper_fixture_5_integration(self, extraction_service, ontology_repo):
-        """Fixture 5 mentions John Doe and other entities from earlier papers."""
-        llm_provider = FakeLLMProvider()
-        orchestrator = IndividualExtractionOrchestrator(
-            llm_provider=llm_provider,
-            extraction_service=extraction_service,
-        )
-
-        ontologies = ontology_repo.list_taxonomies()
-        ontology_id = ontologies[0].id
-
-        fixture = _load_legacy_fixture("fixture_paper_5")
-        state = IndividualExtractionState(
-            run_id=str(uuid4()),
-            pipeline_type=PipelineType.INDIVIDUAL_EXTRACTION,
-            input_data={
-                "text": fixture["source_text"],
-                "ontology_id": ontology_id,
-                "model": "claude-opus-4-7",
-                "temperature": 0.0,
-            },
-        )
-
-        result_state = asyncio.run(orchestrator.execute(state))
-
-        # Verify extraction succeeded and text contains expected mentions
-        assert result_state.current_status == "completed"
-        assert "John Doe" in fixture["source_text"]
-        assert "MIT" in fixture["source_text"]
-        assert "AWS" in fixture["source_text"]
+class TestCorpusFixtures:
+    """The hand-authored and corpus-derived fixtures, kept as data."""
 
     def test_cross_paper_fixtures_loaded(self):
         """Verify all hand-authored fixtures are available."""
@@ -507,101 +289,6 @@ class TestCrossPaperConsistency:
             assert (
                 fixture_name in fixture_names
             ), f"Corpus-derived fixture '{fixture_name}' not found in {fixture_names}"
-
-
-class TestCorpusDerivedFixtures:
-    """Test individual extraction with corpus-derived fixtures."""
-
-    def test_corpus_cloud_provisioning_extraction(self, extraction_service, ontology_repo):
-        """Extract from corpus-derived cloud provisioning paper fixture."""
-        llm_provider = FakeLLMProvider()
-        orchestrator = IndividualExtractionOrchestrator(
-            llm_provider=llm_provider,
-            extraction_service=extraction_service,
-        )
-
-        ontologies = ontology_repo.list_taxonomies()
-        ontology_id = ontologies[0].id
-
-        fixture = _load_legacy_fixture("fixture_cloud_provisioning_paper")
-        state = IndividualExtractionState(
-            run_id=str(uuid4()),
-            pipeline_type=PipelineType.INDIVIDUAL_EXTRACTION,
-            input_data={
-                "text": fixture["source_text"],
-                "ontology_id": ontology_id,
-                "model": "claude-opus-4-7",
-                "temperature": 0.0,
-            },
-        )
-
-        result_state = asyncio.run(orchestrator.execute(state))
-
-        # Verify extraction completed successfully
-        assert result_state.current_status == "completed"
-        assert result_state.source_text_hash != ""
-        assert result_state.extracted_triples is not None
-        assert isinstance(result_state.extracted_triples, list)
-
-    def test_corpus_crdt_networks_extraction(self, extraction_service, ontology_repo):
-        """Extract from corpus-derived CRDT networks paper fixture."""
-        llm_provider = FakeLLMProvider()
-        orchestrator = IndividualExtractionOrchestrator(
-            llm_provider=llm_provider,
-            extraction_service=extraction_service,
-        )
-
-        ontologies = ontology_repo.list_taxonomies()
-        ontology_id = ontologies[0].id
-
-        fixture = _load_legacy_fixture("fixture_crdt_networks_paper")
-        state = IndividualExtractionState(
-            run_id=str(uuid4()),
-            pipeline_type=PipelineType.INDIVIDUAL_EXTRACTION,
-            input_data={
-                "text": fixture["source_text"],
-                "ontology_id": ontology_id,
-                "model": "claude-opus-4-7",
-                "temperature": 0.0,
-            },
-        )
-
-        result_state = asyncio.run(orchestrator.execute(state))
-
-        # Verify extraction completed successfully
-        assert result_state.current_status == "completed"
-        assert result_state.source_text_hash != ""
-        assert result_state.extracted_triples is not None
-
-    def test_corpus_kubernetes_energy_extraction(self, extraction_service, ontology_repo):
-        """Extract from corpus-derived Kubernetes energy monitoring fixture."""
-        llm_provider = FakeLLMProvider()
-        orchestrator = IndividualExtractionOrchestrator(
-            llm_provider=llm_provider,
-            extraction_service=extraction_service,
-        )
-
-        ontologies = ontology_repo.list_taxonomies()
-        ontology_id = ontologies[0].id
-
-        fixture = _load_legacy_fixture("fixture_kubernetes_energy_monitoring")
-        state = IndividualExtractionState(
-            run_id=str(uuid4()),
-            pipeline_type=PipelineType.INDIVIDUAL_EXTRACTION,
-            input_data={
-                "text": fixture["source_text"],
-                "ontology_id": ontology_id,
-                "model": "claude-opus-4-7",
-                "temperature": 0.0,
-            },
-        )
-
-        result_state = asyncio.run(orchestrator.execute(state))
-
-        # Verify extraction completed successfully
-        assert result_state.current_status == "completed"
-        assert result_state.source_text_hash != ""
-        assert result_state.extracted_triples is not None
 
 
 class TestIndividualExtractionRunPersistence:
@@ -707,18 +394,9 @@ class TestIndividualExtractionRunPersistence:
 # Canon-driven assertions                                                      #
 # ---------------------------------------------------------------------------- #
 #
-# Where the smoke tests above check structural plumbing (the orchestrator runs
-# without error, the legacy endpoint returns the right shape, runs persist),
-# the tests below check what actually matters: when the pipeline is fed a
-# software-architecture research paper from the canon, does it extract the
-# triples that the canon's gold-standard ontology slice says it should?
-#
-# The CanonAwareFakeLLMProvider replaces the canned "John Doe works for ACME
-# Corp" fake with a paper-aware fake that returns the gold-standard triples for
-# the paper whose source_text is embedded in the user_prompt. This means the
-# assertions exercise the full orchestrator → triple-parsing → state-population
-# code path with realistic data, and a regression in any of those steps will
-# fail the recall threshold rather than silently disappear.
+# The software-architecture canon is gold data: these check the corpus itself
+# and that the canon-aware fake (which answers a paper's prompt with its gold
+# triples) loads every paper.
 
 
 @pytest.fixture(scope="module")
@@ -728,52 +406,8 @@ def canon_bundle():
     return load_canon(CANON_DIR)
 
 
-@pytest.fixture
-def canon_extraction_service(ontology_repo, session_factory):
-    """ExtractionService backed by the CanonAwareFakeLLMProvider."""
-    embedding_service = FakeEmbeddingService()
-    event_publisher = InProcessEventPublisher()
-    extraction_repo = SQLiteExtractionRepository(session_factory)
-    extraction_run_repo = SQLiteExtractionRunRepository(session_factory)
-
-    return ExtractionService(
-        ontology_repo=ontology_repo,
-        embedding_service=embedding_service,
-        llm=CanonAwareFakeLLMProvider(CANON_DIR),
-        nlp=FakeNLPProcessor(),
-        reference_sources=[FakeReferenceSource()],
-        event_publisher=event_publisher,
-        extraction_repo=extraction_repo,
-        extraction_run_repo=extraction_run_repo,
-    )
-
-
-@pytest.fixture
-def canon_orchestrator(canon_extraction_service):
-    """IndividualExtractionOrchestrator wired with the canon-aware service."""
-    return IndividualExtractionOrchestrator(
-        llm_provider=CanonAwareFakeLLMProvider(CANON_DIR),
-        extraction_service=canon_extraction_service,
-    )
-
-
-def _run_paper(orchestrator, ontology_id: str, paper: dict) -> dict:
-    """Drive a single canon paper through the orchestrator and return the state."""
-    state = IndividualExtractionState(
-        run_id=str(uuid4()),
-        pipeline_type=PipelineType.INDIVIDUAL_EXTRACTION,
-        input_data={
-            "text": paper["source_text"],
-            "ontology_id": ontology_id,
-            "model": "claude-opus-4-7",
-            "temperature": 0.0,
-        },
-    )
-    return asyncio.run(orchestrator.execute(state))
-
-
-class TestIndividualExtractionAgainstCanon:
-    """Substantive extraction assertions against the software-architecture canon."""
+class TestCanonCorpus:
+    """The software-architecture canon's papers and gold."""
 
     def test_canon_corpus_loads_with_minimum_papers(self, canon_bundle):
         """At least the seminal 5 papers must be present; 15 is the full Phase 1 target."""
@@ -794,123 +428,6 @@ class TestIndividualExtractionAgainstCanon:
         assert loaded == expected, (
             f"Fake loaded {len(loaded)} papers, canon has {len(expected)}. "
             f"Missing from fake: {expected - loaded}"
-        )
-
-    # Note on assertion strictness
-    # ----------------------------
-    # The CanonAwareFakeLLMProvider returns the canon's gold-standard triples
-    # verbatim. There is no LLM nondeterminism to absorb, so an extractor that
-    # is functioning correctly must achieve precision == recall == F1 == 1.0
-    # on every paper. The tests below assert exact equality. Any drop signals
-    # a real orchestrator / parsing / state-population regression — there's
-    # no acceptable "headroom for the fake to underperform" because the fake
-    # is the gold. The quality floors (recall ≥ 0.5 etc.) belong on the
-    # `@pytest.mark.real_llm` suite that hits Anthropic via prompt_cache, not
-    # on the structural-plumbing canon-fake tests.
-
-    def test_fielding_rest_extraction_perfect_against_canon_fake(
-        self, canon_orchestrator, canon_bundle, ontology_repo
-    ):
-        """Fielding REST paper: canon-fake must yield perfect precision/recall/F1."""
-        paper = canon_bundle.papers["fielding_rest_dissertation_ch5"]
-        ontology_id = ontology_repo.list_taxonomies()[0].id
-
-        result_state = _run_paper(canon_orchestrator, ontology_id, paper)
-        assert result_state.current_status == "completed"
-
-        metrics = score_triples(
-            produced=result_state.extracted_triples or [],
-            expected=paper["expected_relationships"],
-        )
-        assert metrics.recall == 1.0, (
-            f"Canon-fake recall={metrics.recall:.4f} expected 1.0 — "
-            f"orchestrator dropped triples. Missing: {metrics.missing_expected[:5]}"
-        )
-        assert metrics.precision == 1.0, (
-            f"Canon-fake precision={metrics.precision:.4f} expected 1.0 — "
-            f"orchestrator emitted extras. Extra: {metrics.extra_produced[:5]}"
-        )
-
-    def test_crdt_extraction_perfect_against_canon_fake(
-        self, canon_orchestrator, canon_bundle, ontology_repo
-    ):
-        """Shapiro CRDT paper: hierarchical classes + ordered individuals; perfect against fake."""
-        paper = canon_bundle.papers["shapiro_crdt_survey"]
-        ontology_id = ontology_repo.list_taxonomies()[0].id
-
-        result_state = _run_paper(canon_orchestrator, ontology_id, paper)
-        assert result_state.current_status == "completed"
-
-        metrics = score_triples(
-            produced=result_state.extracted_triples or [],
-            expected=paper["expected_relationships"],
-        )
-        assert metrics.f1 == 1.0, (
-            f"Canon-fake F1={metrics.f1:.4f} expected 1.0 "
-            f"(p={metrics.precision}, r={metrics.recall})"
-        )
-
-    def test_microservices_extraction_perfect_against_canon_fake(
-        self, canon_orchestrator, canon_bundle, ontology_repo
-    ):
-        """Fowler article: perfect against fake; multi-sense 'service' in source."""  # noqa: E501
-        paper = canon_bundle.papers["fowler_microservices_article"]
-        ontology_id = ontology_repo.list_taxonomies()[0].id
-
-        result_state = _run_paper(canon_orchestrator, ontology_id, paper)
-        assert result_state.current_status == "completed"
-
-        metrics = score_triples(
-            produced=result_state.extracted_triples or [],
-            expected=paper["expected_relationships"],
-        )
-        assert metrics.f1 == 1.0, (
-            f"Canon-fake F1={metrics.f1:.4f} expected 1.0 "
-            f"(p={metrics.precision}, r={metrics.recall})"
-        )
-
-    def test_all_canon_papers_perfect_against_canon_fake(
-        self, canon_orchestrator, canon_bundle, ontology_repo
-    ):
-        """
-        Rollup: every canon paper must score exact 1.0 under the canon-fake.
-
-        Any regression in any one paper localises here. Catches partial
-        breakage (e.g. one extraction layer mishandling a specific paper)
-        that an averaged-over-corpus assertion would silently hide.
-        """
-        ontology_id = ontology_repo.list_taxonomies()[0].id
-        per_paper_metrics: list[tuple[str, float, float, float]] = []
-        regressions: list[str] = []
-
-        for name, paper in canon_bundle.papers.items():
-            if not paper.get("expected_relationships"):
-                # A few canon papers (e.g., lamport_time_clocks) carry only
-                # property-definition expectations, not triple expectations.
-                continue
-            result_state = _run_paper(canon_orchestrator, ontology_id, paper)
-            assert result_state.current_status == "completed", f"{name} failed"
-
-            metrics = score_triples(
-                produced=result_state.extracted_triples or [],
-                expected=paper["expected_relationships"],
-            )
-            per_paper_metrics.append((name, metrics.precision, metrics.recall, metrics.f1))
-            if metrics.f1 != 1.0:
-                regressions.append(
-                    f"{name}: p={metrics.precision:.4f} r={metrics.recall:.4f} f1={metrics.f1:.4f} "
-                    f"missing={metrics.missing_expected[:3]} extra={metrics.extra_produced[:3]}"
-                )
-
-        # Print a summary; useful when running with `-s` for iteration work.
-        print("\nCanon recall summary:")
-        for name, prec, rec, f1 in sorted(per_paper_metrics):
-            print(f"  {name}: precision={prec:.2f} recall={rec:.2f} f1={f1:.2f}")
-
-        assert (
-            not regressions
-        ), "Canon-fake rollup expects F1=1.0 on every paper. Regressions:\n  " + "\n  ".join(
-            regressions
         )
 
     def test_cross_paper_term_service_appears_across_corpus(self, canon_bundle):

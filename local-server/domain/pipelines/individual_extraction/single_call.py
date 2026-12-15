@@ -10,7 +10,7 @@ proposal), with its individuals found differently:
    for one call is read in as few sections as fit: runs of its chunks, broken
    at a chunk boundary, of at most SECTION_CHARS characters each (and never
    across a part of the text left out of the chunks), one call each.
-2. **Relate**: pass 2, per chunk, between the individuals placed in it: the
+2. **Relate**: per chunk, between the individuals placed in it: the
    find-then-type relate step, unchanged (the predicates each subject class
    allows; FindThenTypeOrchestrator._relate_and_merge), with its
    ``carry_individuals`` setting (off by default).

@@ -13,9 +13,7 @@ for the rationale behind it.
 
 ```
 experiments/
-├── reports/<run_id>.{json,md}   # error reports (§3.2) — one pair per evaluation run
-│                                #   tournament_<run_id>_benchmark.json: the benchmark pass
-│                                #   benchmark_<document>_<label>_<stamp>.{json,md}: a scored proposal
+├── reports/                     # benchmark_<document>_<label>_<stamp>.{json,md}: a scored proposal
 ├── ledger.py                    # read/write helpers + CLI for ledger.jsonl (Loop C); `render` prints a table
 ├── ledger.jsonl                 # append-only experiment record (accepted + rejected)
 ├── campaign.py                  # Loop C's record step: ledger → campaign page → current state
@@ -26,25 +24,15 @@ experiments/
 
 ## `reports/`
 
-Every evaluation of the individual-extraction quality corpus (per variant,
-by `scripts/quality_tournament.py` — see below) writes a `<run_id>.json` / `<run_id>.md` pair here:
-
-- **`<run_id>.json`** — machine-readable: per-scenario strict + soft P/R/F1,
-  `candidate_recall`, `predicate_recall`, `label_accuracy`, dev/holdout means,
-  and every GT triple the strict metric missed, classified by failure stage
-  (`candidate_missing` → `relation_not_derived` → `label_mismatch` →
-  `predicate_mismatch`) with its source sentence and the nearest actual
-  output. This is the primary input to Loop C experimenter agents — the
-  "look at your errors" step, precomputed.
-- **`<run_id>.md`** — a short human/agent-readable digest: top failure
-  classes, the 5 worst scenarios, and a handful of concrete examples.
-
-Report files are generated artifacts (gitignored — see `.gitignore`); only
-this README and the `reports/` directory itself are tracked.
+`scripts/extraction_benchmark.py run` and `score` write each score here as a
+`benchmark_<document>_<label>_<stamp>.json` / `.md` pair: the JSON with every
+measure and the lists behind it, the markdown a short digest. Report files are
+generated artifacts (gitignored — see `.gitignore`); only this README and the
+`reports/` directory itself are tracked.
 
 ## The benchmark
 
-Loop C's objective since 2026-11 (`documentation/karpathy_loop_design.md` §3.4): three long
+Loop C's objective since 2026-11 (`documentation/karpathy_loop_design.md` §3.4): long
 documents with hand-made gold extractions under
 `tests/integration/fixtures/pipelines/extraction_benchmark/` (read its README first). A run is
 scored on the individuals that would reach the review queue: found F1, typed F1, core recall,
@@ -72,15 +60,18 @@ and the model, temperature, output-token limit and stage prompts from the config
 `domain/pipelines/individual_extraction/bootstrap.py` registers them; the script names no model.
 A configuration's stage prompts are the ones sent, so a prompt-only variant is a configuration.
 
-**`default` is a name.** Since 2026-11-17 the type's default implementation is `single_call`
-(before that, from PR #1598, `find_then_type`); the two-pass implementation keeps the id
-`default`, which says nothing about being the default. With no flags the target is the type's
-default implementation, with the configuration its recordings were made with, so
-`python scripts/benchmark_replay.py` replays `single_call`. To replay another, name it:
-`--implementation find_then_type` (prints `dev typed F1 0.368, found F1 0.419` on the ten documents since 2026-12-14; 0.446 and 0.527 on the first three). Two-pass
-(`default`) has no recordings since its Gemini ones were dropped with OpenRouter (#2037; they
-scored dev typed F1 0.101, found F1 0.400). The
+**What runs with no flags.** Two implementations are registered: `single_call`, the type's
+default since 2026-11-17 (before that, from PR #1598, `find_then_type`), and `find_then_type`.
+With no flags the target is the type's default implementation, with the configuration its
+recordings were made with, so `python scripts/benchmark_replay.py` replays `single_call`. To
+replay the other, name it: `--implementation find_then_type` (prints `dev typed F1 0.368, found
+F1 0.419` on the ten documents since 2026-12-14; 0.446 and 0.527 on the first three). The
 refinement loop has no backlog for `single_call`: name `find_then_type` to run it.
+
+The two-pass implementation (id `default`, configuration `extraction-default`) was removed in
+#2182. It had no recordings since its Gemini ones were dropped with OpenRouter (#2037; they
+scored dev typed F1 0.101, found F1 0.400). `--implementation default` is now an unknown
+implementation.
 
 | target | recordings | recorded with |
 |---|---|---|
@@ -88,69 +79,64 @@ refinement loop has no backlog for `single_call`: name `find_then_type` to run i
 | `single_call` + `extraction-single-call` | `cassettes/extraction_benchmark_single_call/` | `claude-opus-5-5`, 2026-11-17 (one take; see `documentation/extraction/experiments/2026-11-17-single-call-implementation.md`) |
 
 Each recorded implementation's benchmark is pinned by name to the configuration it was recorded
-with (`RECORDED_WITH` in the script), not to the implementation's default configuration. For
-two-pass the two differ: its default is `extraction-default`, which moved from Claude Opus to
-Claude Haiku 5.5 on 2026-11-14 (PR #1598), and the cassette key includes the model. Measuring
-two-pass with `extraction-default` is another target
-(`--implementation default --configuration extraction-default`) with a folder of its own
-(`extraction_benchmark__extraction-default/`), and needs its own recording. In general a target's
-folder is `extraction_benchmark` (two-pass) or `extraction_benchmark_<implementation>`, plus
-`__<configuration>` for a configuration other than the one the implementation's benchmark runs
-with. The defaults are the registry's own (`default_implementation`, `default_configuration` of
-the registries; the script asks the resolver), so nothing here spells one.
+with (`RECORDED_WITH` in the script), not to the implementation's default configuration (today
+the two are the same for both). A target's folder is `extraction_benchmark_<implementation>`,
+plus `__<configuration>` for a configuration other than the one the implementation's benchmark
+runs with, so measuring another configuration needs its own recording. The defaults are the
+registry's own (`default_implementation`, `default_configuration` of the registries; the script
+asks the resolver), so nothing here spells one.
 
 The run's input is the resolver's (`PipelineSelection.run_input`): the configuration's model,
 temperature and output-token limit. The output-token limit comes from the configuration since
-PR #1598 (two-pass `extraction-default` 20,000, `extraction-openrouter-default` 8,000,
-`find_then_type` 16,000 on every stage, `single_call` 64,000; 64,000 at most anywhere since
-2026-11-17, when the Anthropic provider began streaming requests for more than 20,000). It is not part of a cassette's
-key, so the committed recordings replay unchanged; a change of limit is still a change of what a
-live recording would get back.
+PR #1598 (`find_then_type` 16,000 on every stage, `single_call` 64,000; 64,000 at most anywhere
+since 2026-11-17, when the Anthropic provider began streaming requests for more than 20,000). It
+is not part of a cassette's key, so the committed recordings replay unchanged; a change of limit
+is still a change of what a live recording would get back.
 
 `benchmark_replay.py` runs the target in process, each document as a source (chunked,
-merged, planned), against the pinned DR spec the gold files were made for, with real embeddings
-and a schema index so the class catalog offered is the one the app would offer. It prints the
-target it resolved (`target: implementation …, configuration …, model …`), and its `--json`
-summary carries the same three fields. It
-reports `not_recorded` or `stale` instead of numbers when the cassettes are missing or no longer
-answer the prompts, and `failed` when the extraction itself failed with every prompt answered (a
-run with a failed chunk is not scored), and exits 2. A run over some of the documents
-(`--document`) is `partial` and prints each document's score without a dev or holdout mean.
-With `--json`, standard output is the JSON and nothing else (the lines for people go to standard
-error). There is no `--model`: a run uses its configuration's model, so another model is another
-configuration, with a cassette folder of its own. Building the ontology takes about a minute.
+merged, planned), against the pinned DR spec the gold files were made for, with real embeddings,
+so the class catalog offered is the one the app would offer. It prints the target it resolved
+(`target: implementation …, configuration …, model …`), and its `--json` summary carries the same
+three fields, the models the recordings hold (`recorded_models`), the status, each document's
+score, the dev and holdout means and the dev `failure_counts`. It reports `not_recorded` or
+`stale` instead of numbers when the cassettes are missing or no longer answer the prompts, and
+`failed` when the extraction itself failed with every prompt answered (a run with a failed chunk
+is not scored), and exits 2. A run over some of the documents (`--document`) is `partial` and
+prints each document's score without a dev or holdout mean. With `--json`, standard output is
+the JSON and nothing else (the lines for people go to standard error). There is no `--model`: a
+run uses its configuration's model, so another model is another configuration, with a cassette
+folder of its own. Building the ontology takes about a minute.
 
 `extraction_benchmark.py run` measures what a user gets: the server's own code, a pipeline
 configuration's model and stage prompts, and a real proposal left in the review queue.
 
 ## Prerequisites to a full run
 
-The recordings the chosen target reads must answer the current prompts: its benchmark cassettes,
-and, for `default`, the triple corpus's (the guard). The cassette key hashes the whole prompt and
-the model, so any change to a prompt, to what feeds it (the class catalog, the predicate list,
-chunking, the DR spec snapshot) or to the model of the configuration invalidates them; the
-tournament then exits 3 and Loop C stops at Evaluate until they are recorded again:
+The chosen target's benchmark recordings must answer the current prompts. The cassette key hashes
+the whole prompt and the model, so any change to a prompt, to what feeds it (the class catalog,
+the predicate list, chunking, the DR spec snapshot) or to the model of the configuration
+invalidates them; the replay then reports `stale`, and Loop C stops at Evaluate until they are
+recorded again:
 
 ```bash
 python scripts/benchmark_replay.py --record --spend --implementation <id> --configuration <ref>
-python scripts/record_default_cassettes.py --record      # the triple corpus (default variants)
-python scripts/validate_tournament_setup.py --implementation <id>   # offline: are the files there?
 ```
 
 A change to a part the implementations share makes every implementation's recordings stale. The
-relationship stage is one: `FIND_THEN_TYPE_STAGES` reuses the two-pass shape's
-`derive_relationships` stage (`domain/extraction/prompts.py`), and chunking, merging and planning
-are common code. `python scripts/benchmark_replay.py --all` replays every recorded target and
-exits non-zero if any is stale; `tests/integration/pipelines/test_extraction_benchmark_replay.py`
-replays both committed sets in CI.
+relationship stage is one: `single_call` and `find_then_type` both end with the same relate stage
+(`derive_relationships` in `domain/extraction/prompts.py`, `ExtractionService.relate`), and
+chunking, merging and planning are common code (`IndividualExtractionOrchestrator`, the
+unregistered base both orchestrators subclass). `python scripts/benchmark_replay.py --all` replays
+every recorded target and exits non-zero if any is stale;
+`tests/integration/pipelines/test_extraction_benchmark_replay.py` replays both committed sets in CI.
 
-The `default` sets were recorded on 2026-11-12 with `google/gemini-3-flash-preview` (34 calls
-each, about 150k tokens per set). Since #2037 the benchmark set is gone and the triple corpus is
-recorded with `default` + `extraction-default` (`claude-haiku-5-5`). Either recorder refuses to save a response the provider cut
-short or errored on part-way: the pipeline reads such a response as "found nothing", and a
-cassette would replay that one-off failure as the pipeline's answer from then on.
+The recorder refuses to save a response the provider cut short or errored on part-way: the
+pipeline reads such a response as "found nothing", and a cassette would replay that one-off
+failure as the pipeline's answer from then on.
 
 ### The baseline (recorded 2026-11-12, `default` with `extraction-openrouter-default`, scored on main at c55e3494)
+
+History: the two-pass implementation these numbers measure was removed in #2182.
 
 | | found F1 | typed F1 | recall (core) | precision | type accuracy | relationship recall |
 |---|---|---|---|---|---|---|
@@ -180,15 +166,20 @@ difference is individuals proposed in several classes at once (GitLab Workhorse 
 **How much a second take moves it.** The documents were recorded three times with nothing changed
 (temperature 0). Dev found F1 came out 0.405 to 0.411 and dev typed F1 0.109 to 0.117; the holdout
 document's typed F1 0.156 to 0.184. About 86% of the individuals an identify call names are the
-same from one take to the next. The accept gate's margins (0.02 on dev, 0.04 on the holdout
-document) are set above that; a gain inside it is not a result.
+same from one take to the next.
+
+Where that baseline lost, on the dev documents: 126 gold individuals not found (41 of them core),
+52 found but not typed correctly, 57 predictions that match nothing, 8 known distractors
+extracted, and 133 of 136 stated relationships missing. By layer, statements were the gap: 2 of
+the 41 motivation-layer individuals on the dev documents were found (1 of 43 on the holdout
+document).
 
 ### The find-then-type implementation (recorded 2026-11-13, Claude Haiku 5.5)
 
 `--implementation find_then_type` runs the benchmark through `FindThenTypeOrchestrator`
 (`domain/pipelines/individual_extraction/find_then_type.py`): each chunk is read once for what it
 mentions, each distinct mention of the source is typed once against every class of the ontology,
-and pass 2 relates the typed individuals of each chunk. It has its own cassettes
+and the relate stage relates the typed individuals of each chunk. It has its own cassettes
 (`tests/integration/fixtures/cassettes/extraction_benchmark_find_then_type/`), recorded with
 `claude-haiku-5-5` through the Anthropic provider: 604 calls for the three documents, of which 570
 are typing calls that share one cached system prompt (the catalog, about 19k tokens), about $0.30
@@ -224,9 +215,9 @@ The other two documents are unchanged. The failure counts below are from the mod
 **Re-scored 2026-12-14, after the near duplicates in the `gitlab_architecture` and `wikimedia_enterprise` gold were folded into aliases (#2155):** dev found F1 0.419, typed F1 0.368; the holdout is unchanged. Per document and for `single_call`: [the ten-document benchmark](../../documentation/extraction/experiments/2026-12-05-ten-document-benchmark.md).
 
 Dev failure counts: 18 core and 67 supporting individuals missed, 15 mistyped, 93 spurious, 9
-known distractors extracted, 109 relationships missed. Against the baseline above, the gain is in
-typing (an individual has one class, chosen from the whole catalog) and in recall (statements are
-found); what it proposes that gold does not hold is now the largest count.
+known distractors extracted, 109 relationships missed. Against the two-pass baseline above, the
+gain is in typing (an individual has one class, chosen from the whole catalog) and in recall
+(statements are found); what it proposes that gold does not hold is now the largest count.
 
 **What is known of its noise, and what is not.** The figures in this list, the whole-definitions
 result above and the model's quoted reasons come from scratch runs made on 2026-11-14 by the
@@ -256,90 +247,18 @@ gate margins measured on the ten-document benchmark (#2152): epsilon 0.03 and ho
 the ranges of four recordings of the unchanged implementation (every stage recorded again) rounded
 up ([three takes](../../documentation/extraction/experiments/2026-12-14-three-takes.md)). The relate
 stage has to stay within its output limit (16,000 now; the cuts were seen at 8,000), or recordings
-of the GitLab document will fail and their experiments end `unmeasured`. The triple-corpus guard does not apply to it: that corpus has no
-recordings of this implementation.
+of the GitLab document will fail and their experiments end `unmeasured`.
 
 `tests/integration/pipelines/test_extraction_benchmark_replay.py` replays these cassettes and the
-`default` ones, so a change that makes either set stale fails that test until they are recorded
-again. It also pins each target's dev typed F1 and found F1 to the committed values (within
-0.0005): a change after the LLM calls (merging, planning, recognition, scoring) makes nothing stale
-and can still move a score. When one legitimately moves, update the pinned values there, the
-tables here and in the design doc, and record the new baseline in the ledger.
+`single_call` ones, so a change that makes either set stale fails that test until they are
+recorded again. It also pins each target's dev typed F1 and found F1 to the committed values
+(within 0.0005): a change after the LLM calls (merging, planning, recognition, scoring) makes
+nothing stale and can still move a score. When one legitimately moves, update the pinned values
+there, the tables here and in the design doc, and record the new baseline in the ledger.
 
 ```bash
 python scripts/benchmark_replay.py --record --spend --implementation find_then_type
 ```
-
-Where the baseline loses, on the dev documents: 126 gold individuals not found (41 of them core),
-52 found but not typed correctly, 57 predictions that match nothing, 8 known distractors
-extracted, and 133 of 136 stated relationships missing. By layer, statements are the gap: 2 of the
-41 motivation-layer individuals on the dev documents are found (1 of 43 on the holdout document).
-
-`python scripts/record_default_cassettes.py --dry-run` prints what a recording would call without
-calling anything.
-
-## Loop B: `scripts/quality_tournament.py`
-
-`python scripts/quality_tournament.py --pipeline individual` runs the variant
-tournament (§4.2): every registered variant (`default`,
-`default+grounding`; see `build_registry()` in that script) is Loop-A-tuned on
-dev, then scored on the full corpus. Each variant says what it runs: an
-implementation, a configuration and the model that configuration names, read
-from the pipeline registry. The `default` variants run the `default`
-implementation with `extraction-openrouter-default`, the configuration the
-triple corpus was recorded with. Output:
-
-- a per-variant error report pair in `reports/tournament_<variant>_<run_id>.{json,md}`
-  (same shape as above — produced by the same `_harness/error_report.py` code);
-- a scoreboard digest in `reports/tournament_<run_id>.md`, ranking variants by
-  mean dev soft-F1 with strict-F1 and the §3.1 diagnostics alongside;
-- a scoreboard telemetry row per variant in
-  `tests/integration/fixtures/pipelines/_metrics/quality_tournament_individual_extraction.jsonl`
-  (gitignored, same JSONL schema `loop_a.py` uses). A row's `model` is
-  the model that ran and its `config_ref` the configuration; `implementation`
-  and `variant` name the rest.
-
-The run ends with the benchmark pass (above) for one target, chosen with `--implementation` and
-`--configuration` (the same defaults as `benchmark_replay.py`):
-
-```bash
-python scripts/quality_tournament.py --implementation find_then_type --passes 1 --restarts 1
-```
-
-It adds a "Benchmark" section to the digest, headed by the implementation, configuration and model
-that ran; `reports/tournament_<run_id>_benchmark.json` with those three fields, each document's
-score and the lists behind it, and a `guard` object; and `benchmark_dev` / `benchmark_holdout` rows
-in the telemetry file. `guard` is the triple corpus's measure for the target: the dev strict-F1 and
-soft-F1 of the `default` variant when the target is the one the corpus was recorded with (`default`
-with `extraction-openrouter-default`), or `{"applies": false, "reason": …}` for any other target
-(`find_then_type`, or `default` with another configuration). For those the corpus's measure is
-listed under its own name in `other_guards`: it still says whether a change made for the target
-damaged the implementation the corpus was recorded with. Loop C reads both from there, never from
-a row of the scoreboard.
-
-A variant whose cassettes no longer answer its prompts is flagged in a "STALE CASSETTES" section
-at the top of the digest. The run exits 3 when the stale recordings are the chosen target's: its
-benchmark cassettes, or a variant that runs its implementation. Any other stale variant is
-flagged only. It exits 4 when the target's benchmark has no score for another reason (not
-recorded, a document missing, the extraction failed); the report's `status` says which. It exits 0
-only when the target's numbers can be read. The extraction service turns a missing recording into "no triples", so before this
-check a stale cassette set read as a pipeline scoring 0.
-
-Each run also scores every variant's tuned config against the Wave 1 DR
-bootstrap scenarios (`dataset_split.py`'s `DR_BOOTSTRAP_SCENARIOS`,
-`karpathy_loop_dr_ontology_design.md` §5) as a **separate, always-reported
-diagnostic pass**: a `bootstrap` row per variant in the same scoreboard
-telemetry file (`fixture_id="bootstrap"`), and its own section in the
-`tournament_<run_id>.md` digest. This pass is a sanity check — real,
-independently-produced ground truth graded against the imported DR spec, too
-thin (2 scenarios currently on disk, of a 4-scenario target — see
-`karpathy_loop_dr_ontology_design.md` §5 — covering at most 4 of 12 layers)
-to holdout-split or optimize
-against — and is never mixed into `dev`/`holdout` aggregation, Loop C's target
-selection (which ranks the benchmark's `failure_counts`), or the §6 accept
-gate: `acceptGate` in `.claude/workflows/karpathy-loop.js` reads the benchmark's
-`dev` and `holdout` measures and the triple corpus's `guard` measure, and
-structurally cannot read bootstrap metrics.
 
 ## Recognition A/B measurement
 
@@ -355,30 +274,30 @@ corpus measures the cross-document case instead. The measuring script ran
 
 `documentation/karpathy_loop_design.md` §4.3/§4.4 — the agent-in-the-loop
 refinement cycle. Each invocation of the Workflow runs exactly **one**
-iteration:
+iteration. (Loops A and B, the triple-corpus tuner and the variant tournament, were removed with
+the two-pass implementation in #2182; Loop C measures with `benchmark_replay.py` directly.)
 
 The iteration refines one implementation, measured with one of its configurations:
 `args.implementation` and `args.configuration`, each defaulting through the pipeline registry as
-in `benchmark_replay.py`. With neither, the workflow passes no flag to the scripts and reads what
-they resolved from the benchmark report: since PR #1598 that is `find_then_type` with
-`extraction-find-then-type`. To refine two-pass, name it: `args: {implementation: "default"}`
-(`default` is its id, not the registry's default). An implementation needs two things in the
-workflow script: a backlog (`BACKLOGS`) and gate margins (`GATE_MARGINS`). Two-pass and
-`find_then_type` have both; for any other the iteration stops with an error instead of borrowing
-another's. What a change could move (`RECORDED_TARGETS`, `TRIPLE_CORPUS_TARGET`) is listed in the
-script too, checked by its mechanics test against what the Python scripts pin, so an incumbent
-measurement that leaves one out of its baseline stops the iteration.
+in `benchmark_replay.py`. An implementation needs two things in the workflow script: a backlog
+(`BACKLOGS`) and gate margins (`GATE_MARGINS`). Only `find_then_type` has them, so name it:
+`args: {implementation: "find_then_type"}`. With no implementation the target is the registry's
+default, `single_call`, which has neither, and the iteration stops after measuring, saying so;
+for any implementation without both it stops with an error instead of borrowing another's. Every
+target that has benchmark recordings is listed in the script (`RECORDED_TARGETS`), checked by its
+mechanics test against what `benchmark_replay.py` pins, so an incumbent measurement that leaves
+one out of its baseline stops the iteration.
 
-1. **Evaluate** — runs Loop B for the target and reads the incumbent's benchmark measures (dev and
-   holdout documents as `_harness/benchmark.py` lists them: since #1968 eight and two, the holdout
-   `microservices` and `activitypub`), its failure counts, and
-   the triple corpus's guard measure from the benchmark report's `guard` object. It also takes the
-   baseline of everything else a change could move: every other recorded benchmark target
-   (`benchmark_replay.py --all`) and the triple corpus's measure when it is not the target's guard
-   (`other_guards`). A stale or missing recording of the target, or of one of those, ends the
-   iteration with `status: "error"` before anything is spent, as does a guard that disagrees with
-   the target's margins; recordings nothing here reads that are stale on `main` are noted
-   (`staleElsewhere`).
+1. **Evaluate** — replays the target's benchmark: `python scripts/benchmark_replay.py
+   [--implementation X --configuration Y] --json`. From its JSON it reads the implementation,
+   configuration and model that ran, the models the recordings hold (`recorded_models`), the
+   status and each document's, the dev and holdout measures (the documents as
+   `_harness/benchmark.py` lists them: since #1968 eight dev and two holdout, `microservices` and
+   `activitypub`) and the dev `failure_counts`. It also takes the baseline of everything else a
+   change could move: every other recorded benchmark target (`benchmark_replay.py --all --json`).
+   A target that is not scored (stale, not recorded, failed), recordings that hold a model other
+   than the configuration's, or another recorded target missing or not scored, ends the iteration
+   with `status: "error"` before anything is spent.
 2. **Select** — reads `ledger.jsonl` for the hypotheses already rejected for this implementation
    and configuration, and already accepted (merged) for this implementation, ranks the benchmark's failure kinds (`missed_core`,
    `missed_supporting`, `mistyped`, `spurious`, `excluded_extracted`, `relationship_missed`) by
@@ -388,34 +307,39 @@ measurement that leaves one out of its baseline stops the iteration.
    cannot record (`typing_majority_vote`: three identical calls are one recording) cannot be
    measured.
 3. **Experiment** — fans out one experimenter agent per hypothesis, each in its own git worktree,
-   each implementing exactly one change. A change to a prompt, or to what feeds one, records again,
-   on its branch, every cassette set it made stale: the target's benchmark, any other
-   implementation's benchmark (the change touched a shared part), and the triple corpus. The
-   candidate is measured by the same steps as the incumbent, and reports the implementation,
-   configuration and model its measurement ran. One that cannot be measured (stale recordings, a
-   failed run) is recorded in the ledger as `unmeasured` with that reason and its worktree is
-   discarded; the hypothesis stays selectable.
+   each implementing exactly one change. Before changing anything, the agent prints the
+   incumbent's concrete cases (each document's `missed`, `mistyped`, `spurious` and
+   `excluded_hits` lists) with a short `python -c` command over `benchmark_replay`'s `replay_all`,
+   which replays the recordings. A change to a prompt, or to what feeds one, records again, on its
+   branch, every benchmark cassette set it made stale: the target's, and any other
+   implementation's (the change touched a shared part). The candidate is measured by the same
+   steps as the incumbent, and reports the implementation, configuration and model its
+   measurement ran. One that cannot be measured (stale recordings, a failed run) is recorded in
+   the ledger as `unmeasured` with that reason and its worktree is discarded; the hypothesis stays
+   selectable.
 4. **Verify** — an adversarial agent checks each candidate: none of the frozen paths changed (the
-   harness, the gold extractions, the schema snapshots, the tournament and benchmark scripts, the
-   ledger, `documentation/extraction/` (only the record step writes the record), and what says which orchestrator and model a target runs: `configs/`, the registry, the
-   bootstrap and `configurations/`), nothing in the diff is specific to a benchmark document, tests
-   reproduce, the target's committed cassettes replay to every number the gate reads (dev found F1
-   and typed F1, holdout typed F1, and the guard as the benchmark report states it), nothing is
-   stale that was not stale on `main`, no cassette file was deleted (a recording is made again,
-   never removed), one change, and the diff matches the hypothesis. It also replays every other
-   recorded target and reports what it sees, with the model its own replay ran.
+   harness, the gold extractions, the schema snapshots, the benchmark scripts, the ledger,
+   `documentation/extraction/` (only the record step writes the record), and what says which
+   orchestrator and model a target runs: `configs/`, the registry, the bootstrap and
+   `configurations/`), nothing in the diff is specific to a benchmark document, tests reproduce,
+   no cassette file was deleted (a recording is made again, never removed), one change, and the
+   diff matches the hypothesis. It runs `benchmark_replay.py --all --json` in the candidate's
+   worktree: the target's entry must be scored and show every number the gate reads (dev found F1
+   and typed F1, holdout typed F1), and it reports every other recorded target as it sees it, with
+   the model its replay ran and the models the recordings hold.
 5. **Decide** — the script, not the verifier's verdict alone, decides where each candidate stands:
+   - `rejected` when a rule was broken: a frozen path changed, or the integrity, single-change,
+     diff, test or score check failed;
    - `unmeasured` when nothing can be said about the hypothesis: no verdict; another recorded
      target not replayed or left stale; a measurement made with a model other than the
      incumbent's (a change of model is not an experiment);
-   - `rejected` when a check failed, or when the change damages another recorded target: its dev
-     typed F1 lower by more than that target's own epsilon, or the triple corpus's strict-F1 lower
-     by more than its guard slack;
+   - `rejected` when the verifier failed it for another reason, or when the change damages another
+     recorded target: its dev typed F1 lower by more than that target's own epsilon (no drop at
+     all for a target with no margins, such as `single_call`);
    - otherwise the accept gate (design doc §6), with the target's margins: benchmark dev found F1
      improves by more than epsilon with typed F1 not regressing, or typed F1 improves by more than
-     epsilon with found F1 dipping at most 0.05; the holdout document's typed F1 does not drop by
-     more than the holdout slack; where the guard applies, the triple corpus's dev strict-F1 does
-     not drop by more than 0.02. A missing number fails the gate. Scores are compared in whole
+     epsilon with found F1 dipping at most 0.05; the holdout documents' typed F1 does not drop by
+     more than the holdout slack. A missing number fails the gate. Scores are compared in whole
      ten-thousandths, so a gain of exactly epsilon never counts.
 
    Of the candidates that pass, the one with the highest dev typed F1 is accepted: merged into
@@ -423,8 +347,8 @@ measurement that leaves one out of its baseline stops the iteration.
    entry, so they are drafted again against the new incumbent. Everything else → discard the
    worktree, a ledger entry with the reason. Every entry records the implementation, the
    configuration, the model the candidate ran beside the incumbent's, the margins used and whether
-   they were provisional, the guard (or that it did not apply), and every other recorded target's
-   measure before and after the change, and the incumbent's numbers it was compared with.
+   they were provisional, every other recorded target's measure before and after the change
+   (`other_targets`), and the incumbent's numbers it was compared with.
 6. **Record** — once every decision's git step is done, one agent writes the iteration down (see
    "The record" below) and commits it on `experiment/karpathy-loop`.
 
@@ -472,34 +396,30 @@ python experiments/ledger.py --also-ledger /tmp/branch-ledger.jsonl rejected-hyp
 ```
 
 The margins are measured with one configuration each. A target with another configuration of the
-same implementation (`{"implementation": "default", "configuration": "two-pass-other"}`) is
-judged by the same figures as provisional ones, with no guard, and has its own hypothesis history.
+same implementation (`{"implementation": "find_then_type", "configuration": "find-then-type-other"}`)
+is judged by the same figures as provisional ones (the result carries `provisionalMargins: true`:
+an accept or a reject under them is not yet a trusted verdict), and has its own hypothesis history.
 
-| implementation | measured with | epsilon | holdout slack | guard | from |
-|---|---|---|---|---|---|
-| `default` | `extraction-default` (provisional since #2037) | 0.02 | 0.04 | dev strict-F1, slack 0.02 | three recordings of the unchanged implementation with the removed `extraction-openrouter-default` (above); no recordings with `extraction-default` yet |
-| `find_then_type` | `extraction-find-then-type` | 0.03 | 0.04 | not applicable | four recordings of the unchanged implementation on the ten documents, every stage recorded again (#2152): dev typed F1 ranged over 0.021, dev found F1 over 0.029, holdout typed F1 over 0.040 |
+| implementation | measured with | epsilon | holdout slack | from |
+|---|---|---|---|---|
+| `find_then_type` | `extraction-find-then-type` | 0.03 | 0.04 | four recordings of the unchanged implementation on the ten documents, every stage recorded again (#2152): dev typed F1 ranged over 0.021, dev found F1 over 0.029, holdout typed F1 over 0.040 |
 
-To run one iteration against `find_then_type` (the registry's default, so `args: {iteration: 1}`
-does the same):
+To run one iteration against `find_then_type`:
 
 ```
 Workflow  scriptPath: .claude/workflows/karpathy-loop.js
           args: {"implementation": "find_then_type", "iteration": 1}
 ```
 
-Its result carries `provisionalMargins: true`: an accept or a reject under provisional margins is
-not yet a trusted verdict (see "The find-then-type implementation" above for what is missing).
-
 Invoke it with the `Workflow` tool by `scriptPath` (`.claude/workflows/karpathy-loop.js`; a
-workflow launched by `name` can run a stale cached copy), e.g. `args: {iteration: 1}`. Each call
+workflow launched by `name` can run a stale cached copy). Each call
 is one iteration: call it repeatedly (e.g. via `/loop`) and thread state through `args` from the
 previous call's return value (`implementation`, `configuration`, `iteration`,
 `consecutiveNoAccept`, `experimentPage`, `hypothesisCount`,
 `integrationBranch`, `holdoutFloors`, `maxConsecutiveNoAccept`, `cumulativeCostUsd`,
 `totalBudgetUsd`). The returned `status` (`"stopped"` / `"accepted"` / `"no_accept"` / `"error"`)
 and `stop` field tell the driver whether to keep iterating: halt whenever `stop` is not null.
-That is when the holdout document's typed floors are met, after three consecutive no-accept
+That is when the holdout documents' typed floors are met, after three consecutive no-accept
 iterations, when the backlog is exhausted, when the budget in `args` is used up (checked before
 an iteration starts, so the last iteration can overrun it), and after every accept. The
 incumbent is measured on `main` and experimenter worktrees fork from `main`, so an accepted
@@ -526,7 +446,7 @@ package — can record a decision without hand-writing JSON:
 
 ```bash
 # from local-server/, venv active
-python experiments/ledger.py append '{"experiment_id": "12-default-copular", ...}'
+python experiments/ledger.py append '{"experiment_id": "12-find_then_type-type_from_all_occurrences", ...}'
 python experiments/ledger.py rejected-hypotheses --implementation find_then_type \
     --configuration extraction-find-then-type
 python experiments/ledger.py accepted-hypotheses --implementation find_then_type
@@ -534,14 +454,13 @@ python experiments/ledger.py accepted-hypotheses --implementation find_then_type
 
 An experiment entry must name the `implementation` and `configuration` it refined and measured
 (`append` refuses one that does not). **Rejections are scoped by both**, because a rejection was
-judged with one configuration's model: `cross_chunk_relationships` rejected for two-pass is still
-open for `find_then_type`, and a hypothesis rejected for two-pass with
-`extraction-openrouter-default` is still open for two-pass with `extraction-default`.
-**Acceptances are scoped by the implementation alone**, because an accepted change is merged into
-the implementation's code, which every configuration of it runs: it is not drafted and paid for
-again under another configuration. Without the flags the commands list everyone's.
-Where the triple-corpus guard does not apply, the entry's `guard` is `{"applies": false,
-"reason": …}`, not another implementation's number.
+judged with one configuration's model: `cross_chunk_relationships` rejected for two-pass was still
+open for `find_then_type`, and a hypothesis rejected for one configuration of an implementation is
+still open for another. **Acceptances are scoped by the implementation alone**, because an
+accepted change is merged into the implementation's code, which every configuration of it runs:
+it is not drafted and paid for again under another configuration. Without the flags the commands
+list everyone's. Entries written before #2182 carry the triple corpus's `guard` (or
+`{"applies": false, …}`) and `other_guards`; later entries carry neither.
 
 Target selection (§4.3 step 2) excludes both sets: a rejected hypothesis
 already failed, and an accepted one is already merged into the incumbent, so
@@ -570,11 +489,12 @@ changed.
 
 The 2026-11-14 reset records the change that made the measurement scripts
 select what they run by implementation and configuration
-(`scripts/quality_tournament.py` and `scripts/benchmark_replay.py` are frozen
-paths, changed by a reviewed PR outside the loop). No score moved: its
-`baseline` field holds `default`'s unchanged baseline and `find_then_type`'s
-first one, each under its implementation, with the configuration it was
-measured with and the margins it is judged by.
+(`scripts/quality_tournament.py`, since removed in #2182, and
+`scripts/benchmark_replay.py` were frozen paths, changed by a reviewed PR
+outside the loop). No score moved: its `baseline` field holds `default`'s
+unchanged baseline and `find_then_type`'s first one, each under its
+implementation, with the configuration it was measured with and the margins it
+is judged by.
 
 `rejected_hypotheses()` and `accepted_hypotheses()` (and any future ledger
 read that feeds a loop decision) are scoped through

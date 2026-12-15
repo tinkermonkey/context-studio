@@ -106,10 +106,10 @@ def test_extraction_never_offers_derived_types(service, house):
     )
     taxonomy = house["taxonomy"]
 
-    catalog = extraction._ontology_class_catalog(taxonomy)
+    catalog = extraction._catalog_classes(taxonomy)
     vocabulary = extraction._ontology_predicate_vocabulary(taxonomy)
 
-    assert [title for _, title in catalog] == ["Tool"]
+    assert [c.title for c in catalog] == ["Tool"]
     assert "includes" not in vocabulary and "pairs with" in vocabulary
     _, by_id = extraction._class_index(taxonomy)
     index = extraction._property_definition_index(taxonomy.id, by_id)

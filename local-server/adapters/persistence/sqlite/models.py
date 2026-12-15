@@ -1254,7 +1254,7 @@ class ExtractionRun(BatchRun):
         id: UUID as string, primary key (FK to batch_runs.id)
         source_document_uri: Optional URI or filename of the source document
         source_text_hash: SHA256 hash of the extracted-from text (audit only)
-        pipeline_config_ref: Pipeline configuration slug (e.g., "extraction-default")
+        pipeline_config_ref: Pipeline configuration slug (e.g., "extraction-single-call")
         model: LLM model name (e.g., "claude-opus-4-7")
         temperature: Sampling temperature (0.0–2.0)
         tokens_used: Total tokens consumed by the LLM call
@@ -1280,7 +1280,7 @@ class ExtractionRun(BatchRun):
     pipeline_config_ref: Mapped[str] = mapped_column(
         String(100),
         nullable=False,
-        doc="Pipeline configuration slug (e.g., 'extraction-default')",
+        doc="Pipeline configuration slug (e.g., 'extraction-single-call')",
     )
     model: Mapped[str] = mapped_column(String(100), nullable=False, doc="LLM model name")
     temperature: Mapped[float] = mapped_column(

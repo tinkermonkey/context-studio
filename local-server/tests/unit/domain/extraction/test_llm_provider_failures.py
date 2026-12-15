@@ -6,7 +6,9 @@ pass (a rate limit, a server error, a timeout) is asked again after a short
 wait, within the same attempts as an incomplete response. One that cannot pass
 (a rejected key, an unknown model) is not asked again. A failure that any other
 text would meet too is reported as such, so a run of many chunks can stop. The
-tokens of every response count, whether or not the extraction used it.
+tokens of every response count, whether or not the extraction used it. These
+rules are the extraction service's for each call; the relate call
+(ExtractionService.relate) shows them.
 """
 
 import json
@@ -20,7 +22,6 @@ sys.path.append(
 
 import pytest
 
-from domain.extraction.entities import ExtractionRunStatus
 from domain.extraction.llm_calls import MAX_LLM_ATTEMPTS as _MAX_LLM_ATTEMPTS
 from domain.extraction.services import ExtractionService
 from domain.pipelines.exceptions import (
@@ -47,7 +48,7 @@ def _typing(label):
     }
 
 
-IDENTIFIED = json.dumps({"triples": [_typing("Nextflow"), _typing("Slurm")]})
+TYPED = [_typing("Nextflow"), _typing("Slurm")]
 RELATED = json.dumps(
     {
         "triples": [
@@ -61,7 +62,7 @@ RELATED = json.dumps(
         ]
     }
 )
-CUT_SHORT = IDENTIFIED[:40]
+CUT_SHORT = RELATED[:40]
 
 SERVER_ERROR = LLMTransientError("OpenRouter API error: 503")
 TIMEOUT = LLMTransientError("OpenRouter did not answer: ReadTimeout")
@@ -114,25 +115,8 @@ class _BareOntologyRepo:
         return []
 
 
-class _RunRepo:
-    def __init__(self):
-        self.run = None
-
-    def save_extraction_run(self, run):
-        self.run = run
-
-    def update_extraction_run(self, run):
-        self.run = run
-
-
-class _Publisher:
-    def publish(self, event):
-        return []
-
-
 def _extract(llm):
-    """Run one extraction; returns (result, stored run, the waits between attempts)."""
-    run_repo = _RunRepo()
+    """Run one relate call; returns (result, the waits between attempts)."""
     waits: list[float] = []
     service = ExtractionService(
         ontology_repo=_BareOntologyRepo(),
@@ -140,83 +124,74 @@ def _extract(llm):
         llm=llm,
         nlp=None,
         reference_sources=[],
-        event_publisher=_Publisher(),
+        event_publisher=None,
         extraction_repo=None,
-        extraction_run_repo=run_repo,
+        extraction_run_repo=None,
         sleep=waits.append,
     )
-    result = service.extract_triples(TEXT, "tax-1", "model-1", 0.0)
-    return result, run_repo.run, waits
+    result = service.relate(TEXT, TYPED, "tax-1", "model-1", 0.0)
+    return result, waits
 
 
 def _labels(result):
     return [(t["subject"]["label"], t["predicate"]["label"]) for t in result.triples]
 
 
-EXPECTED = [("Nextflow", "is_a"), ("Slurm", "is_a"), ("Nextflow", "runs on")]
+EXPECTED = [("Nextflow", "runs on")]
 
 
 class TestTransientFailureIsAskedAgain:
     @pytest.mark.parametrize("failure", [SERVER_ERROR, TIMEOUT, RATE_LIMIT])
     def test_a_failure_that_may_pass_then_an_answer_yields_the_answers_triples(self, failure):
-        llm = _ScriptedLLM(failure, IDENTIFIED, RELATED)
-        result, run, waits = _extract(llm)
+        llm = _ScriptedLLM(failure, RELATED)
+        result, waits = _extract(llm)
         assert _labels(result) == EXPECTED
         assert result.failure_reason is None
         assert result.warnings == []
-        assert run.status == ExtractionRunStatus.COMPLETED
         # The same request is made again, after one wait
         assert llm.calls[0] == llm.calls[1]
-        assert len(llm.calls) == 3
+        assert len(llm.calls) == 2
         assert len(waits) == 1 and waits[0] > 0
         # No response was rejected, so there is none to forget
         assert llm.forgotten == []
 
-    def test_the_relationship_pass_is_asked_again_too(self):
-        llm = _ScriptedLLM(IDENTIFIED, SERVER_ERROR, RELATED)
-        result, _, waits = _extract(llm)
-        assert _labels(result) == EXPECTED
-        assert llm.calls[1] == llm.calls[2]
-        assert len(waits) == 1
-
     def test_each_wait_is_longer_than_the_one_before_and_all_are_short(self):
-        llm = _ScriptedLLM(SERVER_ERROR, SERVER_ERROR, IDENTIFIED, RELATED)
-        result, _, waits = _extract(llm)
+        llm = _ScriptedLLM(SERVER_ERROR, SERVER_ERROR, RELATED)
+        result, waits = _extract(llm)
         assert _labels(result) == EXPECTED
         assert len(waits) == _MAX_LLM_ATTEMPTS - 1
         assert waits == sorted(waits) and waits[0] < waits[-1]
         assert sum(waits) <= 10
 
     def test_an_incomplete_response_is_asked_again_without_waiting(self):
-        llm = _ScriptedLLM(CUT_SHORT, IDENTIFIED, RELATED)
-        result, _, waits = _extract(llm)
+        llm = _ScriptedLLM(CUT_SHORT, RELATED)
+        result, waits = _extract(llm)
         assert _labels(result) == EXPECTED
         assert waits == []
 
     def test_failures_and_incomplete_responses_share_the_attempts(self):
-        llm = _ScriptedLLM(SERVER_ERROR, CUT_SHORT, IDENTIFIED, RELATED)
-        result, _, _ = _extract(llm)
+        llm = _ScriptedLLM(SERVER_ERROR, CUT_SHORT, RELATED)
+        result, _ = _extract(llm)
         assert _labels(result) == EXPECTED
-        assert len(llm.calls) == _MAX_LLM_ATTEMPTS + 1
+        assert len(llm.calls) == _MAX_LLM_ATTEMPTS
 
-        llm = _ScriptedLLM(CUT_SHORT, SERVER_ERROR, CUT_SHORT, IDENTIFIED, RELATED)
-        result, run, _ = _extract(llm)
+        llm = _ScriptedLLM(CUT_SHORT, SERVER_ERROR, CUT_SHORT, RELATED)
+        result, _ = _extract(llm)
         assert len(llm.calls) == _MAX_LLM_ATTEMPTS
         assert result.triples == []
         assert result.incomplete_response is True
-        assert run.status == ExtractionRunStatus.FAILED
 
 
 class TestFailureThatNeverPasses:
     def test_a_server_error_on_every_attempt_fails_this_text_only(self):
         llm = _ScriptedLLM(*[SERVER_ERROR] * _MAX_LLM_ATTEMPTS)
-        result, run, waits = _extract(llm)
+        result, waits = _extract(llm)
         assert len(llm.calls) == _MAX_LLM_ATTEMPTS
         # No wait after the last attempt
         assert len(waits) == _MAX_LLM_ATTEMPTS - 1
         assert result.triples == []
         assert result.failure_reason == (
-            "The LLM request for identify_individuals still failed after"
+            "The LLM request for derive_relationships still failed after"
             f" {_MAX_LLM_ATTEMPTS} attempts: OpenRouter API error: 503"
         )
         assert result.warnings == [f"Extraction failed: {result.failure_reason}"]
@@ -225,20 +200,18 @@ class TestFailureThatNeverPasses:
         assert result.provider_failed is True
         # Another text may be answered: the provider may be back by then
         assert result.provider_refused is False
-        assert run.status == ExtractionRunStatus.FAILED
 
     def test_a_rate_limit_on_every_attempt_is_a_refusal_any_text_would_meet(self):
         llm = _ScriptedLLM(*[RATE_LIMIT] * _MAX_LLM_ATTEMPTS)
-        result, run, _ = _extract(llm)
+        result, _ = _extract(llm)
         assert len(llm.calls) == _MAX_LLM_ATTEMPTS
         assert result.failure_reason == (
-            "The LLM request for identify_individuals still failed after"
+            "The LLM request for derive_relationships still failed after"
             f" {_MAX_LLM_ATTEMPTS} attempts: OpenRouter rate limit exceeded"
         )
         assert result.provider_failed is True
         assert result.provider_refused is True
         assert result.incomplete_response is False
-        assert run.status == ExtractionRunStatus.FAILED
 
 
 class TestAttemptsThatFailedInDifferentWays:
@@ -251,7 +224,7 @@ class TestAttemptsThatFailedInDifferentWays:
     @staticmethod
     def _mixed(last):
         return (
-            "The LLM gave no complete answer for identify_individuals in"
+            "The LLM gave no complete answer for derive_relationships in"
             f" {_MAX_LLM_ATTEMPTS} attempts that failed in different ways, the last with: {last}"
         )
 
@@ -267,7 +240,7 @@ class TestAttemptsThatFailedInDifferentWays:
     )
     def test_a_rate_limit_not_met_by_every_attempt_is_no_refusal(self, attempts):
         llm = _ScriptedLLM(*attempts)
-        result, run, _ = _extract(llm)
+        result, _ = _extract(llm)
         assert len(llm.calls) == _MAX_LLM_ATTEMPTS
         assert result.triples == []
         assert result.failure_reason == self._mixed("OpenRouter rate limit exceeded")
@@ -275,18 +248,17 @@ class TestAttemptsThatFailedInDifferentWays:
         assert result.provider_failed is True
         assert result.provider_refused is False
         assert result.incomplete_response is False
-        assert run.status == ExtractionRunStatus.FAILED
 
     def test_rate_limits_then_a_server_error_reports_the_server_error(self):
         llm = _ScriptedLLM(RATE_LIMIT, RATE_LIMIT, SERVER_ERROR)
-        result, _, _ = _extract(llm)
+        result, _ = _extract(llm)
         assert result.failure_reason == self._mixed("OpenRouter API error: 503")
         assert result.provider_failed is True
         assert result.provider_refused is False
 
     def test_provider_failures_then_an_incomplete_response_is_an_incomplete_response(self):
         llm = _ScriptedLLM(RATE_LIMIT, SERVER_ERROR, CUT_SHORT)
-        result, _, _ = _extract(llm)
+        result, _ = _extract(llm)
         assert result.failure_reason.startswith(
             self._mixed("it holds no complete JSON object")[:-1]
         )
@@ -298,9 +270,9 @@ class TestAttemptsThatFailedInDifferentWays:
     def test_two_kinds_of_failure_that_may_pass_are_one_way_of_failing(self):
         # A server error and a timeout are both "the provider did not answer"
         llm = _ScriptedLLM(SERVER_ERROR, TIMEOUT, SERVER_ERROR)
-        result, _, _ = _extract(llm)
+        result, _ = _extract(llm)
         assert result.failure_reason == (
-            "The LLM request for identify_individuals still failed after"
+            "The LLM request for derive_relationships still failed after"
             f" {_MAX_LLM_ATTEMPTS} attempts: OpenRouter API error: 503"
         )
 
@@ -308,8 +280,8 @@ class TestAttemptsThatFailedInDifferentWays:
 class TestFailureThatCannotPass:
     @pytest.mark.parametrize("refusal", [BAD_KEY, NO_MODEL])
     def test_a_refusal_is_not_asked_again(self, refusal):
-        llm = _ScriptedLLM(refusal, IDENTIFIED, RELATED)
-        result, run, waits = _extract(llm)
+        llm = _ScriptedLLM(refusal, RELATED)
+        result, waits = _extract(llm)
         assert len(llm.calls) == 1
         assert waits == []
         assert result.triples == []
@@ -317,11 +289,10 @@ class TestFailureThatCannotPass:
         assert result.provider_failed is True
         assert result.provider_refused is True
         assert result.incomplete_response is False
-        assert run.status == ExtractionRunStatus.FAILED
 
     def test_a_failure_the_providers_client_already_retried_is_not_asked_again(self):
-        llm = _ScriptedLLM(SDK_OUTAGE, IDENTIFIED, RELATED)
-        result, run, waits = _extract(llm)
+        llm = _ScriptedLLM(SDK_OUTAGE, RELATED)
+        result, waits = _extract(llm)
         assert len(llm.calls) == 1
         assert waits == []
         assert result.triples == []
@@ -330,11 +301,10 @@ class TestFailureThatCannotPass:
         assert result.provider_failed is True
         # The next text may be answered
         assert result.provider_refused is False
-        assert run.status == ExtractionRunStatus.FAILED
 
     def test_a_failure_of_no_known_kind_is_not_asked_again(self):
-        llm = _ScriptedLLM(RuntimeError("OpenRouter response missing 'usage' field"), IDENTIFIED)
-        result, _, waits = _extract(llm)
+        llm = _ScriptedLLM(RuntimeError("OpenRouter response missing 'usage' field"), RELATED)
+        result, waits = _extract(llm)
         assert len(llm.calls) == 1
         assert waits == []
         assert result.failure_reason == "OpenRouter response missing 'usage' field"
@@ -343,45 +313,32 @@ class TestFailureThatCannotPass:
         assert result.provider_refused is False
 
     def test_a_complete_extraction_is_no_refusal(self):
-        result, _, _ = _extract(_ScriptedLLM(IDENTIFIED, RELATED))
+        result, _ = _extract(_ScriptedLLM(RELATED))
         assert result.failure_reason is None
         assert result.provider_failed is False
         assert result.provider_refused is False
 
 
 class TestTokensOfEveryAttemptCount:
-    def test_identify_answered_and_derive_never_complete_counts_all_four_responses(self):
-        llm = _ScriptedLLM(IDENTIFIED, *[RELATED[:30]] * _MAX_LLM_ATTEMPTS)
-        result, run, _ = _extract(llm)
-        assert result.incomplete_response is True
-        assert len(llm.calls) == 1 + _MAX_LLM_ATTEMPTS
-        spent = (1 + _MAX_LLM_ATTEMPTS) * RESPONSE_TOKENS
-        assert result.metadata["tokens_used"] == spent
-        assert run.tokens_used == spent
-        assert run.status == ExtractionRunStatus.FAILED
-
-    def test_identify_never_complete_counts_its_responses(self):
+    def test_a_response_that_never_completes_counts_every_attempt(self):
         llm = _ScriptedLLM(*[CUT_SHORT] * _MAX_LLM_ATTEMPTS)
-        result, run, _ = _extract(llm)
+        result, _ = _extract(llm)
+        assert result.incomplete_response is True
         assert result.metadata["tokens_used"] == _MAX_LLM_ATTEMPTS * RESPONSE_TOKENS
-        assert run.tokens_used == _MAX_LLM_ATTEMPTS * RESPONSE_TOKENS
 
-    def test_a_refusal_after_identify_keeps_what_identify_cost(self):
-        llm = _ScriptedLLM(IDENTIFIED, BAD_KEY)
-        result, run, _ = _extract(llm)
+    def test_a_refusal_after_a_rejected_response_keeps_what_that_response_cost(self):
+        llm = _ScriptedLLM(CUT_SHORT, BAD_KEY)
+        result, _ = _extract(llm)
         assert result.provider_refused is True
         assert result.metadata["tokens_used"] == RESPONSE_TOKENS
-        assert run.tokens_used == RESPONSE_TOKENS
 
     def test_a_call_that_raised_has_no_tokens_to_count(self):
         llm = _ScriptedLLM(*[SERVER_ERROR] * _MAX_LLM_ATTEMPTS)
-        result, run, _ = _extract(llm)
+        result, _ = _extract(llm)
         assert result.metadata["tokens_used"] == 0
-        assert run.tokens_used == 0
 
     def test_a_rejected_response_counts_in_an_extraction_that_then_completes(self):
-        llm = _ScriptedLLM(CUT_SHORT, SERVER_ERROR, IDENTIFIED, RELATED)
-        result, run, _ = _extract(llm)
+        llm = _ScriptedLLM(CUT_SHORT, SERVER_ERROR, RELATED)
+        result, _ = _extract(llm)
         assert _labels(result) == EXPECTED
-        assert result.metadata["tokens_used"] == 3 * RESPONSE_TOKENS
-        assert run.tokens_used == 3 * RESPONSE_TOKENS
+        assert result.metadata["tokens_used"] == 2 * RESPONSE_TOKENS

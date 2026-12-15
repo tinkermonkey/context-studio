@@ -1,14 +1,15 @@
 """
 Phase 2: End-to-end verification of concept-object typing through recognition and apply.
 
-Verifies that a pass-2-introduced concept-object survives the full pipeline:
+Verifies that a concept-object the relate stage introduces survives the full pipeline:
 - typed via range-class inference (`_type_concept_objects`)
 - resolved or minted through the existing recognition cascade (`_recognize_individuals`)
 - persisted as a relationship through the apply service (with label-only cache and
   object-ID resolution from in-pass individual cache)
 - including cross-document/cross-run deduplication behavior
 
-`_extract_triples_two_pass` is the call site that types concept objects.
+`ExtractionService.relate` (the relate stage single_call and find_then_type
+share) is the call site that types concept objects.
 """
 
 import inspect
@@ -654,14 +655,14 @@ class TestConceptObjectTypingFullPipeline:
         # property_definition_id should NOT be stamped (no property found)
         assert not all_relationship_triples[0]["predicate"].get("property_definition_id")
 
-    def test_two_pass_types_concept_objects(
+    def test_the_relate_stage_types_concept_objects(
         self, extraction_service, ontology_repo, ontology_with_properties
     ):
-        """_extract_triples_two_pass types concept objects through _type_concept_objects."""
-        two_pass_source = inspect.getsource(extraction_service._extract_triples_two_pass)
+        """ExtractionService.relate types concept objects through _type_concept_objects."""
+        relate_source = inspect.getsource(extraction_service.relate)
         assert (
-            "_type_concept_objects" in two_pass_source
-        ), "_extract_triples_two_pass must call _type_concept_objects"
+            "_type_concept_objects" in relate_source
+        ), "ExtractionService.relate must call _type_concept_objects"
 
         # Behavioral test: Verify shared _type_concept_objects produces correct output
         tax = ontology_with_properties["taxonomy"]
@@ -697,13 +698,12 @@ class TestConceptObjectTypingFullPipeline:
             }
         ]
 
-        # Call _type_concept_objects as both modes do
+        # Call _type_concept_objects as relate does
         result_triples, warnings = extraction_service._type_concept_objects(
             relationship_triples, pattern_individual_triples, tax
         )
 
-        # Both modes should produce the same output
-        # With new triple ordering: synthetic is_a triples come first
+        # Synthetic is_a triples come first
         assert len(result_triples) == 2
         assert result_triples[0]["predicate"]["label"] == "is_a"
         assert result_triples[0]["subject"]["label"] == "readability"

@@ -34,8 +34,8 @@ Input fixtures are pure data (JSON), never Python. They represent a complete req
   "text": "Sample input text",
   "ontology_id": "onto-12345",
   "pipeline_type": "individual_extraction",
-  "implementation_id": "default",
-  "configuration_ref": "extraction-default"
+  "implementation_id": "single_call",
+  "configuration_ref": "extraction-single-call"
 }
 ```
 

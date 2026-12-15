@@ -1,8 +1,8 @@
 """
 Find-then-type individual extraction: the orchestrator.
 
-The same pipeline as IndividualExtractionOrchestrator (same inputs, same
-result, same proposal), with pass 1 done differently:
+An implementation of the shared IndividualExtractionOrchestrator base (same
+inputs, same result, same proposal as single_call), in three steps:
 
 1. **Find**: each chunk is read once for what it mentions, typing nothing.
 2. **Type**: the mentions are merged over the whole source by their label key
@@ -14,7 +14,7 @@ result, same proposal), with pass 1 done differently:
    "Acme"): the merge makes them one individual when they get the same class.
    Typing calls run side by side; they share one system prompt, which a
    provider can cache.
-3. **Relate**: pass 2, per chunk, between the individuals typed in it. With
+3. **Relate**: per chunk, between the individuals typed in it. With
    the configuration's ``carry_individuals`` setting (a whole number, off by
    default), each chunk's relate call also lists up to that many individuals
    typed in earlier chunks and not in this one, the nearest chunk's first, so
@@ -22,12 +22,11 @@ result, same proposal), with pass 1 done differently:
    earlier chunk can be proposed (#1572). Unmeasured: see
    documentation/extraction/experiments/2026-12-14-cross-chunk-relationships.md.
 
-The result is the triples the two-pass shape gives: a typing triple for each
+The result is the triples every implementation gives: a typing triple for each
 chunk an individual is mentioned in, and the relationship triples, recognized
 against the graph and merged over the source (chunk_merge.py).
 
-Failures keep the rules of the two-pass shape. Nothing that failed reads as
-"found nothing":
+Nothing that failed reads as "found nothing":
 
 - a chunk whose find failed is a failed chunk;
 - a mention that could not be typed is left out, and the chunk it was typed in
@@ -44,8 +43,7 @@ Failures keep the rules of the two-pass shape. Nothing that failed reads as
 - a pasted text has no part to carry on with: any of these fails its run.
 
 A run with failed chunks proposes what it has as a partial proposal, which
-supersedes no other proposal of the source. Progress is counted in chunks, as
-for the two-pass shape: a chunk is done when its relationships are read, so
+supersedes no other proposal of the source. Progress is counted in chunks: a chunk is done when its relationships are read, so
 the count stays at 0 while mentions are found and typed. What the run is doing
 meanwhile is its stage, reported with the chunk count in one write: the stage's
 key (one of STAGE_PROMPTS) with how far through it the run is, in chunks

@@ -47,10 +47,7 @@ BODY = {"text": "Ada Lovelace wrote the first program.", "ontology_id": "tax-1"}
 # Individual extraction's default implementation is single-call; what its
 # default configuration (extraction-single-call) sets
 DEFAULT_PARAMETERS = {"model": "claude-opus-5-5", "temperature": 0.0, "max_tokens": 64000}
-# The two-pass implementation is registered under the id "default": a name, not
-# the type's default. What its default configuration (extraction-default) sets
-TWO_PASS = {"implementation_id": "default"}
-TWO_PASS_PARAMETERS = {"model": "claude-haiku-5-5", "temperature": 0.0, "max_tokens": 20000}
+SINGLE_CALL = {"implementation_id": "single_call"}
 
 
 class RecordingExtraction:
@@ -61,8 +58,8 @@ class RecordingExtraction:
 
     def __init__(self) -> None:
         self.calls: list[dict] = []
-        # Which of the service's calls were made: extract_triples is two-pass's,
-        # find_mentions find-then-type's, find_individuals single-call's
+        # Which of the service's calls were made: find_mentions is
+        # find-then-type's, find_individuals single-call's
         self.made: list[str] = []
 
     def _nothing(self, call: str, kwargs: dict, **result):
@@ -77,9 +74,6 @@ class RecordingExtraction:
             provider_refused=False,
             **result,
         )
-
-    def extract_triples(self, **kwargs):
-        return self._nothing("extract_triples", kwargs, triples=[])
 
     def find_mentions(self, **kwargs):
         return self._nothing("find_mentions", kwargs, mentions=[])
@@ -175,18 +169,22 @@ class TestRunApi:
         # The run records the model it used
         assert run["llm_metadata"]["model"] == DEFAULT_PARAMETERS["model"]
 
-    def test_the_implementation_named_default_is_two_pass_and_still_runs(self, client, extraction):
-        # "default" is the two-pass implementation's id, no longer the type's default
-        response = client.post(RUN, json={**BODY, **TWO_PASS})
+    @pytest.mark.parametrize("run_async", [False, True])
+    def test_default_is_not_an_implementation_of_individual_extraction(
+        self, client, app, extraction, run_async
+    ):
+        # The two-pass implementation that had the id "default" is removed (#2182)
+        response = client.post(
+            RUN, json={**BODY, "implementation_id": "default", "async": run_async}
+        )
 
-        assert response.status_code == status.HTTP_201_CREATED, response.text
-        run = response.json()
-        assert run["implementation_id"] == "default"
-        assert run["configuration_ref"] == "extraction-default"
-        assert extraction.made == ["extract_triples"]
-        assert extraction.parameters() == TWO_PASS_PARAMETERS
-        # Each extraction records the configuration it ran with
-        assert extraction.calls[0]["configuration_ref"] == "extraction-default"
+        assert response.status_code == status.HTTP_404_NOT_FOUND
+        assert response.json()["detail"] == (
+            "'default' is not an implementation of individual_extraction"
+            " (one of: find_then_type, single_call)"
+        )
+        assert app.state.pipeline_run_repo.list() == []
+        assert extraction.calls == []
 
     def test_a_named_configuration_supplies_the_runs_parameters(
         self, client, registries, extraction
@@ -194,17 +192,17 @@ class TestRunApi:
         _, configurations = registries
         configurations.register(
             EXTRACTION,
-            "default",
-            "two-pass-named",
+            "single_call",
+            "single-call-named",
             {"model": "claude-sonnet-5-5", "temperature": 0.2, "max_tokens": 8000},
         )
 
         response = client.post(
-            RUN, json={**BODY, **TWO_PASS, "configuration_ref": "two-pass-named"}
+            RUN, json={**BODY, **SINGLE_CALL, "configuration_ref": "single-call-named"}
         )
 
         assert response.status_code == status.HTTP_201_CREATED, response.text
-        assert response.json()["configuration_ref"] == "two-pass-named"
+        assert response.json()["configuration_ref"] == "single-call-named"
         assert extraction.parameters() == {
             "model": "claude-sonnet-5-5",
             "temperature": 0.2,
@@ -230,14 +228,15 @@ class TestRunApi:
             json={
                 **BODY,
                 "implementation_id": "find_then_type",
-                "configuration_ref": "extraction-default",
+                "configuration_ref": "extraction-single-call",
                 "async": run_async,
             },
         )
 
         assert response.status_code == status.HTTP_404_NOT_FOUND
         assert response.json()["detail"] == (
-            "'extraction-default' is a configuration of the default implementation, not of the"
+            "'extraction-single-call' is a configuration of the single_call implementation, not"
+            " of the"
             " 'find_then_type' implementation of individual_extraction"
             " (one of: extraction-find-then-type)"
         )
@@ -255,7 +254,7 @@ class TestRunApi:
         assert response.status_code == status.HTTP_404_NOT_FOUND
         assert response.json()["detail"] == (
             "'no_such' is not an implementation of individual_extraction"
-            " (one of: default, find_then_type, single_call)"
+            " (one of: find_then_type, single_call)"
         )
 
     @pytest.mark.parametrize("run_async", [False, True])
@@ -264,12 +263,12 @@ class TestRunApi:
     ):
         _, configurations = registries
         configurations.register(
-            EXTRACTION, "default", "switched-off", {"model": "m", "enabled": False}
+            EXTRACTION, "single_call", "switched-off", {"model": "m", "enabled": False}
         )
 
         response = client.post(
             RUN,
-            json={**BODY, **TWO_PASS, "configuration_ref": "switched-off", "async": run_async},
+            json={**BODY, **SINGLE_CALL, "configuration_ref": "switched-off", "async": run_async},
         )
 
         assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
@@ -285,20 +284,20 @@ class TestRunApi:
         _, configurations = registries
         configurations.register(
             EXTRACTION,
-            "default",
-            "extraction-default",
+            "single_call",
+            "extraction-single-call",
             {"model": "m", "enabled": False},
             default=True,
         )
-        configurations.register(EXTRACTION, "default", "two-pass-other", {"model": "m"})
+        configurations.register(EXTRACTION, "single_call", "single-call-other", {"model": "m"})
 
-        response = client.post(RUN, json={**BODY, **TWO_PASS, "async": run_async})
+        response = client.post(RUN, json={**BODY, "async": run_async})
 
         assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
         assert response.json()["detail"] == (
-            "No configuration was named and the default one, 'extraction-default', of the"
-            " 'default' implementation of individual_extraction is disabled"
-            " (enabled: two-pass-other)"
+            "No configuration was named and the default one, 'extraction-single-call', of the"
+            " 'single_call' implementation of individual_extraction is disabled"
+            " (enabled: single-call-other)"
         )
         assert app.state.pipeline_run_repo.list() == []
         assert extraction.calls == []
@@ -344,11 +343,11 @@ class TestRunApi:
         # Only a row written under an earlier bound, or by hand, can hold one
         _, configurations = registries
         configurations.register(
-            EXTRACTION, "default", "too-much", {"model": "m", "max_tokens": 100000}
+            EXTRACTION, "single_call", "too-much", {"model": "m", "max_tokens": 100000}
         )
 
         response = client.post(
-            RUN, json={**BODY, **TWO_PASS, "configuration_ref": "too-much", "async": run_async}
+            RUN, json={**BODY, **SINGLE_CALL, "configuration_ref": "too-much", "async": run_async}
         )
 
         assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
@@ -365,11 +364,11 @@ class TestRunApi:
     ):
         _, configurations = registries
         configurations.register(
-            EXTRACTION, "default", "too-much", {"model": "m", "max_tokens": 100000}
+            EXTRACTION, "single_call", "too-much", {"model": "m", "max_tokens": 100000}
         )
 
         response = client.post(
-            RUN, json={**BODY, **TWO_PASS, "configuration_ref": "too-much", "max_tokens": 9000}
+            RUN, json={**BODY, **SINGLE_CALL, "configuration_ref": "too-much", "max_tokens": 9000}
         )
 
         assert response.status_code == status.HTTP_201_CREATED, response.text
@@ -432,13 +431,13 @@ class TestBatchRoute:
     def test_a_run_is_stored_with_the_version_and_parameters_it_was_accepted_with(
         self, client, app, registries, batch_id
     ):
-        # A second version of two-pass's default configuration: the run is pinned
-        # to it, and stored with its parameters, when it is enqueued
+        # A second version of single-call's default configuration: the run is
+        # pinned to it, and stored with its parameters, when it is enqueued
         _, configurations = registries
         configurations.register(
             EXTRACTION,
-            "default",
-            "extraction-default",
+            "single_call",
+            "extraction-single-call",
             {"model": "second-model", "temperature": 0.2, "max_tokens": 1234},
             default=True,
         )
@@ -446,7 +445,9 @@ class TestBatchRoute:
         response = client.post(
             f"/api/pipelines/batches/{batch_id}/runs",
             json={
-                "runs": [{"pipeline_type": "individual_extraction", **TWO_PASS, "input_data": BODY}]
+                "runs": [
+                    {"pipeline_type": "individual_extraction", **SINGLE_CALL, "input_data": BODY}
+                ]
             },
         )
 
@@ -455,7 +456,7 @@ class TestBatchRoute:
         stored, stored_input = app.state.pipeline_run_repo.claim_next_pending()
         assert stored.id == response.json()["run_ids"][0]
         assert (stored.configuration_slug, stored.configuration_version) == (
-            "extraction-default",
+            "extraction-single-call",
             2,
         )
         assert {key: stored_input[key] for key in ("model", "temperature", "max_tokens")} == {
@@ -489,14 +490,14 @@ class TestBatchRoute:
                     {
                         "pipeline_type": "individual_extraction",
                         "implementation_id": "find_then_type",
-                        "configuration_ref": "extraction-default",
+                        "configuration_ref": "extraction-single-call",
                     }
                 ]
             },
         )
 
         assert response.status_code == status.HTTP_404_NOT_FOUND
-        assert "is a configuration of the default implementation" in response.json()["detail"]
+        assert "is a configuration of the single_call implementation" in response.json()["detail"]
         assert app.state.pipeline_run_repo.list() == []
 
 
@@ -604,7 +605,7 @@ class TestRunPipelineScript:
                 "--implementation",
                 "find_then_type",
                 "--configuration",
-                "extraction-default",
+                "extraction-single-call",
             )
             == 1
         )

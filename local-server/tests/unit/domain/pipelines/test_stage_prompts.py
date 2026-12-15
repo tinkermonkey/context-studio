@@ -13,16 +13,11 @@ sys.path.append(
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 )
 
-from types import SimpleNamespace
 
 import pytest
 
-from domain.extraction.prompts import INDIVIDUAL_EXTRACTION_STAGES
+from domain.extraction.prompts import FIND_THEN_TYPE_STAGES, SINGLE_CALL_STAGES
 from domain.pipelines.entities import PipelineType
-from domain.pipelines.individual_extraction.orchestrator import (
-    IndividualExtractionOrchestrator,
-    IndividualExtractionState,
-)
 from domain.pipelines.ports import LLMResponse
 from domain.pipelines.schema_extraction.orchestrator import (
     SchemaExtractionOrchestrator,
@@ -111,7 +106,7 @@ class TestStripDefaults:
         assert strip_defaults(_STAGES, overrides) == overrides
 
     def test_every_default_uses_only_its_declared_placeholders(self):
-        for stages in (SCHEMA_EXTRACTION_STAGES, INDIVIDUAL_EXTRACTION_STAGES):
+        for stages in (SCHEMA_EXTRACTION_STAGES, FIND_THEN_TYPE_STAGES, SINGLE_CALL_STAGES):
             custom = {
                 s.key: {"system": s.default.system + " ", "user": s.default.user + " "}
                 for s in stages
@@ -186,40 +181,3 @@ class TestSchemaExtractionStagePrompts:
         )
         definition_default = SCHEMA_EXTRACTION_STAGES[1].default
         assert llm.calls[1][0] == definition_default.system
-
-
-class _RecordingExtraction:
-    def __init__(self):
-        self.kwargs: dict = {}
-
-    def extract_triples(self, **kwargs):
-        self.kwargs = kwargs
-        return SimpleNamespace(triples=[], warnings=[], metadata={}, failure_reason=None)
-
-
-class TestIndividualExtractionStagePrompts:
-    def test_declares_its_stages(self):
-        assert IndividualExtractionOrchestrator.STAGE_PROMPTS is INDIVIDUAL_EXTRACTION_STAGES
-        assert [s.key for s in INDIVIDUAL_EXTRACTION_STAGES] == [
-            "identify_individuals",
-            "derive_relationships",
-        ]
-
-    @pytest.mark.asyncio
-    async def test_configured_prompts_reach_the_extraction_service(self):
-        extraction = _RecordingExtraction()
-        overrides = {"identify_individuals": {"system": "Custom."}}
-        orchestrator = IndividualExtractionOrchestrator(
-            llm_provider=None,
-            extraction_service=extraction,
-            config={"stage_prompts": overrides},
-        )
-        state = IndividualExtractionState(
-            run_id="run-1",
-            pipeline_type=PipelineType.INDIVIDUAL_EXTRACTION,
-            input_data={"text": "Nextflow runs pipelines.", "ontology_id": "tax-1", "model": "m"},
-        )
-
-        await orchestrator.execute(state)
-
-        assert extraction.kwargs["stage_prompts"] == overrides

@@ -6,6 +6,8 @@
 **Parent design:** `documentation/karpathy_loop_design.md`
 **External dependency:** `../documentation_robotics/spec` (Documentation Robotics' 12-layer architecture ontology) and `../documentation_robotics_viewer` (a real, dogfooded DR model used as the Wave 1 corpus source)
 
+> **History.** Loops A and B, the two-pass implementation and the triple corpus's recordings this design ran on were removed in #2182; the corpus's texts and gold are kept as data. Loop C now measures on the extraction benchmark (`documentation/karpathy_loop_design.md` §3.4).
+
 ## 1. Purpose
 
 The parent design's individual-extraction corpus is graded against a throwaway 3-class ontology (`individual`/`property`/`entity` — see `test_quality_individual_extraction.py`). With nothing structural to match against, the grounding knobs the parent design widens in Loop A (`similarity_threshold`, `ground_to_schema`, `require_schema_match`) are nearly inert: there's no real class space for candidates to be matched into.

@@ -1,14 +1,15 @@
 """
-Individual Extraction pipeline orchestrator.
+The shared base of the individual extraction implementations.
 
-Wraps Wave A's ExtractionService.extract_triples() as a PipelineOrchestrator,
-maintaining backward compatibility with existing extraction logic while
-integrating with the new pipeline framework.
+IndividualExtractionOrchestrator is not registered itself: single_call (the
+type's default) and find_then_type subclass it and say how a pasted text
+(``_extract_text``) and a source's chunks (``_extract_by_chunk``) are
+extracted. The base holds what every implementation does the same way.
 
-Pasted text is extracted in one call, as before. A source (input with
-``source_id``, ``page_starts``, ``headings`` or ``pages``) is extracted chunk
-by chunk: the chunks are the run's items, and the triples found in each are
-merged over the whole source (see chunk_merge.py). Unless ``skip_boilerplate``
+A source (input with ``source_id``, ``page_starts``, ``headings`` or
+``pages``) is extracted chunk by chunk: the chunks are the run's items, and
+the triples found in each are merged over the whole source (see
+chunk_merge.py). Unless ``skip_boilerplate``
 is false, a source's warranty, safety, legal and contact sections and its
 copies in other languages are left out of the chunks (see
 domain/extraction/section_filter.py); the result's ``skipped_sections`` and
@@ -34,7 +35,6 @@ extractions, or on proposing what they found, carries what its model calls cost
 
 from __future__ import annotations
 
-import asyncio
 import hashlib
 import logging
 from dataclasses import dataclass, field, replace
@@ -43,7 +43,6 @@ from typing import TYPE_CHECKING, Any
 from domain.extraction.chunking import Chunk, Heading, chunk_text
 from domain.extraction.exceptions import InvalidInputError
 from domain.extraction.llm_calls import USAGE_KEYS
-from domain.extraction.prompts import INDIVIDUAL_EXTRACTION_STAGES
 from domain.extraction.section_filter import (
     NOTHING_LEFT,
     SKIP_INPUT,
@@ -60,7 +59,6 @@ from domain.pipelines.exceptions import (
     PipelineExecutionError,
     PipelineInputError,
 )
-from domain.pipelines.individual_extraction.chunk_merge import merge_chunk_triples
 from domain.pipelines.orchestration.base import (
     PipelineOrchestrator,
     PipelineState,
@@ -99,27 +97,21 @@ class IndividualExtractionState(PipelineState):
 
 class IndividualExtractionOrchestrator(PipelineOrchestrator):
     """
-    Orchestrator for individual text extraction operations.
-
-    Wraps ExtractionService.extract_triples() to extract RDF triples from
-    text scoped to a specific ontology. This is a minimal-refactoring wrapper
-    that maintains Wave A's extraction logic while integrating with the new
-    pipeline framework.
+    The shared base of the individual extraction implementations.
 
     Execution:
     - Validate inputs (text, ontology_id, model, and a source's chunking inputs)
-    - Pasted text: call ExtractionService.extract_triples() once
-    - A source: call it once per chunk, reporting progress per chunk and
-      stopping at the next chunk when the run is cancelled, then merge
+    - Pasted text: ``_extract_text``
+    - A source: chunk it (leaving out boilerplate sections), then
+      ``_extract_by_chunk``, and propose what it found
     - Populate PipelineRun.output_summary with triples, warnings and metadata
-    - A failed extraction fails the run (pasted text, every chunk of a source,
-      or a chunk refused as every later one would be) or is reported in
-      ``failed_chunks`` (some chunks of a source)
-    """
+    - A failed extraction fails the run or is reported in ``failed_chunks``,
+      as the implementation says
 
-    # The LLM stages and their default prompts (owned by the extraction
-    # context); a configuration's ``stage_prompts`` override them.
-    STAGE_PROMPTS = INDIVIDUAL_EXTRACTION_STAGES
+    A subclass supplies ``_extract_text``, ``_extract_by_chunk`` and its
+    ``STAGE_PROMPTS`` (its LLM stages and their default prompts, owned by the
+    extraction context; a configuration's ``stage_prompts`` override them).
+    """
 
     # It reads a source chunk by chunk and proposes what it finds
     EXTRACTS_SOURCES = True
@@ -356,7 +348,7 @@ class IndividualExtractionOrchestrator(PipelineOrchestrator):
         self, state: IndividualExtractionState
     ) -> tuple[list[dict[str, Any]], list[str], dict[str, Any]]:
         """
-        Extract a pasted text in one call.
+        Extract a pasted text.
 
         Returns:
             (triples, warnings, metadata)
@@ -366,108 +358,25 @@ class IndividualExtractionOrchestrator(PipelineOrchestrator):
                 response stayed incomplete or the provider did not answer
             PipelineExecutionError: If it failed for another reason
         """
-        result = self._extraction_service.extract_triples(
-            text=state.source_text,
-            ontology_id=state.ontology_id,
-            model=state.model,
-            temperature=state.temperature,
-            stage_prompts=self._stage_prompts,
-            dataset_id=state.input_data.get("dataset_id"),
-            max_tokens=state.max_tokens,
-            configuration_ref=self._configuration_ref,
-        )
-        if result.failure_reason:
-            raise _failure(
-                [result], f"Extraction failed: {result.failure_reason}", state.model, [result]
-            )
-        return result.triples, result.warnings, result.metadata
+        raise NotImplementedError
 
     async def _extract_by_chunk(
         self, state: IndividualExtractionState, chunks: list[Chunk], page_starts: list[int]
     ) -> tuple[list[dict[str, Any]], list[str], dict[str, Any], str | None]:
         """
-        Extract each chunk in turn, then merge the triples over the whole text.
-
-        Progress is reported per chunk. Each chunk starts at an await, so a
-        cancelled run stops before its next chunk. A chunk whose extraction
-        failed adds no triples and says why in its summary's failure_reason;
-        when it failed as every later chunk would too (the provider refuses the
-        model's requests), the run stops there.
+        Extract a source's chunks and merge their triples over the whole text,
+        reporting progress as it goes.
 
         Returns:
             (merged triples, warnings, metadata, a sentence saying which chunks
             failed or None when none did)
 
         Raises:
-            ExtractionFailedError: If the extraction of every chunk failed
-                because an LLM response stayed incomplete or the provider did
-                not answer, or the provider refused a chunk before the last as
-                it would every later one
-            PipelineExecutionError: If every chunk failed, some for another reason
+            ExtractionFailedError: If the extraction failed because an LLM
+                response stayed incomplete or the provider did not answer
+            PipelineExecutionError: If it failed for another reason
         """
-        total = len(chunks)
-        self._report_progress(0, total)
-        chunk_triples: list[tuple[Chunk, list[dict[str, Any]]]] = []
-        warnings: list[str] = []
-        chunk_summaries: list[dict[str, Any]] = []
-        failures: list[tuple[Chunk, Any]] = []
-        results: list[Any] = []
-        for done, chunk in enumerate(chunks, start=1):
-            await asyncio.sleep(0)  # a cancelled run stops here
-            result = self._extraction_service.extract_triples(
-                text=state.source_text[chunk.start : chunk.end],
-                ontology_id=state.ontology_id,
-                model=state.model,
-                temperature=state.temperature,
-                stage_prompts=self._stage_prompts,
-                dataset_id=state.input_data.get("dataset_id"),
-                max_tokens=state.max_tokens,
-                configuration_ref=self._configuration_ref,
-            )
-            results.append(result)
-            if result.failure_reason and result.provider_refused and done < total:
-                raise _failure(
-                    [result],
-                    f"Extraction stopped at chunk {done} of {total}, leaving {total - done}"
-                    " untried, because every later chunk would fail the same way:"
-                    f" {result.failure_reason}",
-                    state.model,
-                    results,
-                )
-            chunk_triples.append((chunk, result.triples))
-            if result.failure_reason:
-                failures.append((chunk, result))
-            warnings.extend(f"Chunk {done} of {total}: {warning}" for warning in result.warnings)
-            chunk_summaries.append(
-                {
-                    "index": chunk.index,
-                    "start": chunk.start,
-                    "end": chunk.end,
-                    "page_first": chunk.page_first,
-                    "page_last": chunk.page_last,
-                    "heading": chunk.heading,
-                    "triples": len(result.triples),
-                    "failure_reason": result.failure_reason,
-                }
-            )
-            self._report_progress(done, total)
-
-        if len(failures) == total:
-            raise _failure(
-                results,
-                f"Extraction failed for every chunk ({total}): {failures[0][1].failure_reason}",
-                state.model,
-                results,
-            )
-
-        metadata = {
-            **_spent(state.model, results),
-            "source_id": state.input_data.get("source_id"),
-            "pages": state.input_data.get("pages"),
-            "chunks": chunk_summaries,
-        }
-        unread = _failed_chunks_note(failures, total, state.run_id) if failures else None
-        return merge_chunk_triples(chunk_triples, page_starts), warnings, metadata, unread
+        raise NotImplementedError
 
 
 def _failure(
@@ -505,28 +414,6 @@ def _spent(model: str, results: list[Any]) -> dict[str, Any]:
         **{key: sum(int(r.metadata.get(key) or 0) for r in results) for key in USAGE_KEYS},
         "duration_ms": sum(int(r.metadata.get("duration_ms") or 0) for r in results),
     }
-
-
-def _failed_chunks_note(failures: list[tuple[Chunk, Any]], total: int, run_id: str) -> str:
-    """
-    A sentence saying which chunks' extraction failed, so what they hold is
-    missing. It leads the run's warnings and goes into its proposal, which
-    reviewers and clients read, so it gives the first failure's reason only
-    when that was written for the caller: any other reason may quote an
-    internal error, and stays in the run's failed_chunks.
-    """
-    numbers = ", ".join(str(chunk.index + 1) for chunk, _ in failures)
-    noun = "chunk" if len(failures) == 1 else "chunks"
-    first = failures[0][1]
-    reason = (
-        first.failure_reason
-        if _reason_is_for_caller(first)
-        else f"an internal error, recorded in failed_chunks of run {run_id}"
-    )
-    return (
-        f"Extraction failed for {len(failures)} of {total} chunks ({noun} {numbers}), so what"
-        f" they hold is missing. First failure: {reason}"
-    )
 
 
 def _page_starts(value: Any) -> list[int]:

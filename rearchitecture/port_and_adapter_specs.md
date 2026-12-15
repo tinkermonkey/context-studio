@@ -183,7 +183,7 @@ class EventPublisher(Protocol):
 
 ### 2.4 SchemaVectorIndex
 
-**Purpose:** Semantic vector search over existing **schema** entities (classes, property definitions, relationships). Maintains the title/definition embeddings of schema entities (kept in sync on write) and searches them by a query embedding. Used by the extraction grounding flow to find which existing schema nodes and relation types an extracted phrase plausibly instantiates.
+**Purpose:** Semantic vector search over existing **schema** entities (classes, property definitions, relationships). Maintains the title/definition embeddings of schema entities (kept in sync on write) and searches them by a query embedding. Used to find which existing schema nodes and relation types a phrase plausibly names, as the chat's entity search does. The two-pass extraction's class-catalog shortlist used it too, until #2182 removed that implementation; `ExtractionService` no longer takes one.
 
 **Defined in:** `domain/ontology/ports.py`
 

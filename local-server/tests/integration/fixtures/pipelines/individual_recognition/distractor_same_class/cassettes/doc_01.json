@@ -1,9 +1,0 @@
-{
-  "17b5319da1bbb033b934b1b41bf081ea86bfaf624b1eeae8c6357721a67920f9": {
-    "content": "{\"triples\": [{\"subject\": {\"kind\": \"individual\", \"id\": \"\", \"label\": \"Beacon Primary Node\"}, \"predicate\": {\"label\": \"is_a\"}, \"object\": {\"kind\": \"class\", \"label\": \"technology.node\"}, \"confidence\": 0.95}]}",
-    "tokens_in": 1,
-    "tokens_out": 1,
-    "model": "claude-opus-4-7",
-    "finish_reason": "stop"
-  }
-}

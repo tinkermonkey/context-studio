@@ -465,7 +465,6 @@ async def lifespan(app: FastAPI):
             event_publisher=event_publisher,
             extraction_repo=extraction_repo,
             extraction_run_repo=extraction_run_repo,
-            schema_index=schema_vector_index,
             individual_index=individual_vector_index,
             individual_recognizer=individual_recognizer,
         )

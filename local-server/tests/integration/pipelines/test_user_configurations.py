@@ -40,35 +40,39 @@ from domain.pipelines.registry import (
 )
 
 EXTRACTION = PipelineType.INDIVIDUAL_EXTRACTION
-CONFIGURATIONS = "/api/pipelines/types/individual_extraction/implementations/default/configurations"
+CONFIGURATIONS = (
+    "/api/pipelines/types/individual_extraction/implementations/single_call/configurations"
+)
 RUN = "/api/pipelines/individual_extraction/run"
-# The configurations here are of the two-pass implementation, whose id is "default"
-# (a name: individual extraction's default implementation is single-call)
+# The configurations here are of the single-call implementation
 BODY = {
     "text": "Ada Lovelace wrote the first program.",
     "ontology_id": "tax-1",
-    "implementation_id": "default",
+    "implementation_id": "single_call",
 }
-# What extraction-default, that implementation's default configuration, sets
-DEFAULT_TEMPERATURE, DEFAULT_MAX_TOKENS = 0.0, 20000
+# What extraction-single-call, that implementation's default configuration, sets
+DEFAULT_TEMPERATURE, DEFAULT_MAX_TOKENS = 0.0, 64000
 # Why a run queued with an earlier version of a stored configuration fails
 CHANGED = (
-    "The configuration {ref!r} of individual_extraction:default was changed or deleted after"
+    "The configuration {ref!r} of individual_extraction:single_call was changed or deleted after"
     " this run was queued: version 1, which the run was accepted with, no longer exists, so"
     " the run cannot execute as it was accepted. Submit the run again."
 )
 
 
 class RecordingExtraction:
-    """Stands in for the extraction service: records what each call was asked to use."""
+    """
+    Stands in for the extraction service: records what each call was asked to
+    use. Single-call's call finds no individuals in any text.
+    """
 
     def __init__(self) -> None:
         self.calls: list[dict] = []
 
-    def extract_triples(self, **kwargs):
+    def find_individuals(self, **kwargs):
         self.calls.append(kwargs)
         return SimpleNamespace(
-            triples=[],
+            individuals=[],
             warnings=[],
             metadata={"model": kwargs["model"], "tokens_used": 0, "duration_ms": 1},
             failure_reason=None,
@@ -76,6 +80,9 @@ class RecordingExtraction:
             provider_failed=False,
             provider_refused=False,
         )
+
+    def recognize(self, triples, ontology_id, dataset_id=None):
+        return triples
 
     def parameters(self) -> list[tuple]:
         """(model, temperature, output limit) of each call made."""
@@ -226,7 +233,7 @@ class TestUnsetParameters:
         # 800 unless the form said otherwise); such a row still means what it says
         PipelineConfigurationRepository(databases.operations).create(
             pipeline_type=EXTRACTION.value,
-            implementation_id="default",
+            implementation_id="single_call",
             name="Old",
             provider="anthropic",
             model="old-model",
@@ -258,7 +265,7 @@ class TestUnsetParameters:
         listed = server().get(CONFIGURATIONS)
 
         assert listed.status_code == status.HTTP_200_OK, listed.text
-        assert max(c["parameters"]["max_tokens"] for c in listed.json()) == 20000
+        assert max(c["parameters"]["max_tokens"] for c in listed.json()) == 64000
 
 
 class TestParameterSettings:
@@ -321,7 +328,7 @@ class TestParameterSettings:
     def test_a_system_configuration_shows_what_it_sets(self, server):
         listed = {c["config_ref"]: c for c in server().get(CONFIGURATIONS).json()}
 
-        default = listed["extraction-default"]
+        default = listed["extraction-single-call"]
         assert default["parameter_settings"] == default["parameters"]
         assert default["parameters"]["max_tokens"] == DEFAULT_MAX_TOKENS
 
@@ -422,9 +429,11 @@ class TestAcrossAnEditAndARestart:
 
         registry = server().app.state.config_registry
 
-        latest = registry.get_latest(EXTRACTION, "default", configuration["config_ref"])
+        latest = registry.get_latest(EXTRACTION, "single_call", configuration["config_ref"])
         assert (latest.version, latest.config["model"]) == (2, "second-model")
-        assert registry.get_version(EXTRACTION, "default", configuration["config_ref"], 1) is None
+        assert (
+            registry.get_version(EXTRACTION, "single_call", configuration["config_ref"], 1) is None
+        )
 
 
 class TestDeletedConfiguration:
@@ -440,9 +449,9 @@ class TestDeletedConfiguration:
 
         assert named.status_code == status.HTTP_404_NOT_FOUND
         assert named.json()["detail"] == (
-            f"'{configuration['config_ref']}' is not a configuration of the 'default'"
+            f"'{configuration['config_ref']}' is not a configuration of the 'single_call'"
             " implementation of individual_extraction"
-            " (one of: extraction-default)"
+            " (one of: extraction-single-call)"
         )
         assert configuration["config_ref"] not in other.json()["detail"]
         assert extraction.calls == []
@@ -457,7 +466,7 @@ class TestListingStoredValues:
         # Only a row written under an earlier bound, or by hand, can hold one
         PipelineConfigurationRepository(databases.operations).create(
             pipeline_type=EXTRACTION.value,
-            implementation_id="default",
+            implementation_id="single_call",
             name="Too much",
             provider="anthropic",
             model="m",

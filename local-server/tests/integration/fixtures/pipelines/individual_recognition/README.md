@@ -29,28 +29,30 @@ registry (persist confirmed variants as `external_references`) or LLM
 adjudication (out of scope: needs a per-(mention, candidate) cassette scheme).
 It is a distinct problem from the casing/pluralization one recognition solves.
 
-## Cassettes (issue #1142 Phase 2)
+## What is kept, and what runs
 
-Each episode has one recorded LLM cassette per document, under
-`<episode>/cassettes/doc_NN.json`, replayed via `CassetteLLMProvider` by the
-full-pipeline episode runner (`_harness/episode_runner.py`, "Level 2"). They
-were produced by `scripts/record_recognition_episode_cassettes.py`, whose
-docstring documents their provenance: no live LLM provider was available when
-they were recorded, so each document's pass-1/pass-2 responses were authored
-by reading the fixture text against the exact prompts `ExtractionService`
-builds, then run for real through `IndividualExtractionOrchestrator` wrapped
-in `RecordingLLMProvider` — every downstream code path (prompt construction,
-response parsing, ontology canonicalization, hashing) executes exactly as it
-would recording against a live model. Pass-1 typing triples mirror the
-ground-truth surfaces in `expected_entities.json` exactly, since both
-episodes' sentences are short and unambiguous enough that a careful reading
-extracts every named individual they mention. Re-record with
-`python scripts/record_recognition_episode_cassettes.py` if a fixture's text
-or the DR ontology changes.
+The episodes' documents and `expected_entities.json` are kept as data. Level 1,
+`tests/integration/pipelines/test_individual_recognition_episode.py`, feeds
+recognition the ground-truth mentions directly and needs no model.
 
-**Level 2 (full pipeline, real cassettes) vs. Level 1 (GT-mention-only)**,
-measured with real embeddings
-(`test_recognition_episode_cassette_replay.py`):
+There are no recordings of a current extraction implementation. Level 2 ran
+each document through the two-pass pipeline from cassettes
+(`<episode>/cassettes/doc_NN.json`, replayed by `_harness/episode_runner.py`,
+recorded by `scripts/record_recognition_episode_cassettes.py`). The cassettes,
+the runner, the recorder and their tests were removed with the two-pass
+implementation in #2182.
+
+## Level 2 results (issue #1142 Phase 2, history)
+
+The Level 2 cassettes were authored, not recorded from a live model: each
+document's pass-1/pass-2 responses were written by reading the fixture text
+against the exact prompts the two-pass pipeline built, then run through its
+orchestrator wrapped in `RecordingLLMProvider`, so every code path after the
+model call ran as it would against a live model. Their typing mirrored the
+ground-truth surfaces in `expected_entities.json` exactly.
+
+**Level 2 (full pipeline, cassettes) vs. Level 1 (GT-mention-only)**,
+measured with real embeddings:
 
 | Episode | Level | precision | recall | node_count_ratio |
 |---|---|---|---|---|
@@ -67,9 +69,7 @@ recall gap versus `surface_variants` is the same already-documented
 abbreviation-alias limitation above (`K8s`/`Kubernetes`, `the Nextflow
 engine`/`Nextflow`), not a new one introduced by the full pipeline.
 
-ADR-1 (cassette hashes are independent of prior documents' graph state) is
-verified directly by
-`test_recognition_episode_cassette_replay.py::TestCassetteHashGraphStateIndependence`,
-which rebuilds a document's pass-1 prompt before and after materializing an
-individual into the graph and asserts the prompt text — and therefore its
-cassette hash key — is unchanged.
+ADR-1 (cassette hashes are independent of prior documents' graph state) was
+checked by a test of the Level 2 replay, which rebuilt a document's pass-1 prompt
+before and after materializing an individual into the graph and found the
+prompt text, and so its cassette key, unchanged.

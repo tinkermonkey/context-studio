@@ -392,9 +392,6 @@ _ORCHESTRATOR_BUILDERS: dict[
     Callable[[LLMProvider, dict[str, Any]], PipelineOrchestrator],
 ] = {
     NoOpPipelineOrchestrator: _build_noop,
-    IndividualExtractionOrchestrator: _individual_extraction_builder(
-        IndividualExtractionOrchestrator
-    ),
     FindThenTypeOrchestrator: _individual_extraction_builder(FindThenTypeOrchestrator),
     SingleCallOrchestrator: _build_single_call,
     SchemaExtractionOrchestrator: _build_schema_extraction,

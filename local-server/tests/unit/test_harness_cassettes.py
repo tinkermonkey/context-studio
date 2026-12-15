@@ -488,6 +488,7 @@ class TestForget:
         repo = Mock()
         repo.get_taxonomy.return_value = SimpleNamespace(id="tax-1", title="Tools")
         repo.list_concept_schemes.return_value = []
+        repo.list_property_definitions.return_value = []
         service = ExtractionService(
             ontology_repo=repo,
             embedding_service=None,
@@ -499,7 +500,15 @@ class TestForget:
             extraction_run_repo=Mock(),
         )
 
-        result = service.extract_triples("Nextflow runs on Slurm.", "tax-1", "m", 0.0)
+        typed = [
+            {
+                "subject": {"kind": "individual", "label": label},
+                "predicate": {"label": "is_a"},
+                "object": {"kind": "class", "label": "Tool"},
+            }
+            for label in ("Nextflow", "Slurm")
+        ]
+        result = service.relate("Nextflow runs on Slurm.", typed, "tax-1", "m", 0.0)
 
         assert result.incomplete_response is True
         assert "its JSON has no triples list" in result.failure_reason

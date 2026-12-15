@@ -4,7 +4,7 @@
 > authored: `input.json` prose, `expected.json` (10 `is_a` + 20 relationship
 > triples, all spec-valid, + 1 `excluded` true-negative), `distractors.json`
 > (1 near-miss). Use this as the pattern for the other five. Still **not** in
-> the scored split — record its `default` cassette, then graduate it (below).
+> the scored split — graduate it (below).
 > Review/adjudicate the GT as your own before graduating.
 
 **Intent:** Waypoint's access-control model: the actors, roles, and permissions governing which secure resources a field technician vs. dispatcher may act on, and the policies that constrain them.
@@ -124,6 +124,6 @@ scoring.
 ## Graduation (moves it into the scored split)
 
 Once GT is authored:
-1. Record its `default` cassette: `pytest --refresh-cassettes -k "test_quality_scenario_with_metrics and sme_waypoint_security_access_control"` (needs live LLM).
+1. (No longer applies: the corpus's recordings and the test that scored them were removed with the two-pass implementation in #2182, so there is no cassette to record.)
 2. In `_harness/dataset_split.py`, move `"sme_waypoint_security_access_control"` from `WAVE5_PENDING_SCENARIOS` into `WAVE5_SME_DEV_SCENARIOS` (uncomment the wiring) so it joins `INDIVIDUAL_EXTRACTION_DEV_SCENARIOS` + `SCENARIO_ONTOLOGY`.
 3. `pytest tests/unit/test_harness_dataset_split.py` to confirm the split is valid.
