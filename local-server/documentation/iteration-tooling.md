@@ -143,7 +143,9 @@ Add a new entry to `logs/extraction-iteration-log.md` using the template:
 - Decision: promote to default / revert / investigate further
 ```
 
-## Caching
+## Caching (removed)
+
+This section is part of the record: nothing in the code reads or writes `.benchmark-cache/` any more, and the runner it cached for was removed in #2182. Benchmark replays today read their recordings from cassettes instead (`python scripts/benchmark_replay.py`).
 
 ### How It Works
 
@@ -290,4 +292,3 @@ Future iterations of this workflow can integrate with CI/CD:
 - **Comparison Script:** `scripts/compare_benchmarks.py`
 - **Diff Script:** `scripts/diff_benchmarks.py`
 - **Makefile:** `Makefile`
-- **Cache Module:** `adapters/llm/prompt_cache.py`
