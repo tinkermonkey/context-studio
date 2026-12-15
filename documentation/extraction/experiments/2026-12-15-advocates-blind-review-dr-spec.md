@@ -4,7 +4,7 @@ kind: experiment
 implementations: []
 models: [claude-sonnet-5-5]
 takes: 3
-cost_usd: null
+cost_usd: 0.76
 verdict: open
 reproducible: partly
 ---
@@ -81,7 +81,20 @@ A cap of **$30 for the milestone**, this run and #2198's panel runs together, ea
 
 ## The pipeline's run
 
-_Filled in after the run (#2213): actual cost, the operation count per scheme, and how the owner opens each proposal._
+**`security`, 2026-12-15** (run `3c0d90cf-a258-49e1-8b51-be1c9ceb1ee3`, proposal `69d5208f-beab-46a6-8945-dd33f3b19a3d`): 106 relationship types asked about; **4 operations** proposed, none refused; **$0.76** (106 calls, 76 seconds).
+
+- 101 types answered, 97 of them reproduced or with nothing better. One relationship type in 25 drew a concrete alternative, not the one in ten assumed above: the spec DR cleaned with its own reflection plan holds up under the same questions.
+- 5 calls failed with "no usable answer in the response", and 4 more answered only the first of the three questions. The error didn't say why, and nothing recorded the reply. The likely cause is a reply cut off at the decision model's 2,000 output tokens; the error now says when that happens (#2217).
+- At this rate the three layers the rule allows would give about 12 operations, and the whole taxonomy about 40 for $7 to $11: relationship reflection can't make a proposal of 50 to 150 operations within the budget. The layers after `security` were not run.
+
+**Proposed amendment, pending the owner's yes, before any further paid call** (the owner's answer on #2213: if relationship reflection doesn't give 50 to 150 operations, pick definition or connection refinement and say why):
+
+- **Definition refinement**, its scoped mode (definition enrichment, #1517), default configuration (Claude Haiku 5.5): one call per class, and each class whose definition, siblings to tell it from, standard or evidence signals come back different becomes one class update. The count is close to the number of classes in scope, known before the run. Connection refinement proposes subclass-of and property-of changes for one scope at a time, and the DR spec's classes hardly use either, so it would propose little.
+- **Scope**, by the same drawn order: `security` (29 classes) and `ux` (23), 52 classes; `testing` (17) as well if they propose fewer than 50 updates.
+- **The 4 relationship operations from `security` stay in the review** and are scored with the rest, and reported apart.
+- Every class in the bundle already has DR's operational definition, written by DR's own enrichment and accepted by a person, so each update proposes a rewording of a definition a person accepted. Expect a higher base rate of rejections than a fresh taxonomy would give; the bars move with it.
+- Cost: under $0.25 for all 198 classes at Haiku's prices, so this step is well under $0.10. The panel on about 56 operations, three takes, projects at $6 to $10.
+- Everything else in the decision rule stands.
 
 ## Results
 
@@ -110,6 +123,6 @@ Temperature 0 doesn't make a decision model repeat exactly, so a second run prop
 
 ## Links
 
-- Issues: #2213 (this run), #2214 (the owner's blind review), #2198 (the panel and the scores), #2215 (the decision it informs), #2199 (the demo bundle), #2205 (the output limit), #1960 (stated bars)
+- Issues: #2213 (this run), #2217 (a reply cut off at the output limit, unexplained), #2214 (the owner's blind review), #2198 (the panel and the scores), #2215 (the decision it informs), #2199 (the demo bundle), #2205 (the output limit), #1960 (stated bars)
 - Pages: [Advocate opinions on the DR spec's schema](2026-12-15-advocate-opinions-dr-spec-schema.md), [Advocate opinions](2026-12-03-advocate-opinions.md)
 - Pull requests: (this page's)

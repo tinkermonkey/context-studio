@@ -36,6 +36,9 @@ from utils.logger import get_logger
 
 logger = get_logger(__name__)
 
+# Stop reasons of a reply cut off by its output limit (Anthropic's, then the generic one)
+CUT_OFF_REASONS = frozenset({"max_tokens", "length"})
+
 SYSTEM_PROMPT = """You are a decision model. You read a piece of text (the state) and answer \
 structured questions about it with probabilities.
 
@@ -201,15 +204,32 @@ class LLMDecisionModel:
     def _parse(
         self, response: LLMResponse, questions: Mapping[str, Question], started: float
     ) -> dict[str, Answer]:
-        return parse_llm_answers(
-            response.content,
-            questions,
-            model_name=self._name,
-            latency_ms=(time.perf_counter() - started) * 1000,
-            cost_usd=request_cost(
-                response.tokens_in, response.tokens_out, self._price_in, self._price_out
-            ),
+        """
+        The answers in the reply. A reply cut off at max_tokens says so, in the
+        error when nothing in it is usable and in a warning when some answers
+        are, so a run's failures can be told apart from replies that are wrong.
+        """
+        cut_off = response.finish_reason in CUT_OFF_REASONS
+        stopped = (
+            f"cut off at max_tokens ({response.tokens_out} of {self._max_tokens} output tokens)"
+            if cut_off
+            else f"stop reason {response.finish_reason}, {response.tokens_out} output tokens"
         )
+        try:
+            answers = parse_llm_answers(
+                response.content,
+                questions,
+                model_name=self._name,
+                latency_ms=(time.perf_counter() - started) * 1000,
+                cost_usd=request_cost(
+                    response.tokens_in, response.tokens_out, self._price_in, self._price_out
+                ),
+            )
+        except DecisionModelError as e:
+            raise DecisionModelError(f"{e} ({stopped})") from e
+        if cut_off:
+            logger.warning("Decision model %s: reply %s", self._name, stopped)
+        return answers
 
     def _kwargs(self, state: str, questions: Mapping[str, Question]) -> dict[str, Any]:
         return {
