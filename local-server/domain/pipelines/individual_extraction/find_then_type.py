@@ -15,12 +15,13 @@ result, same proposal), with pass 1 done differently:
    Typing calls run side by side; they share one system prompt, which a
    provider can cache.
 3. **Relate**: pass 2, per chunk, between the individuals typed in it. With
-   the configuration's ``carry_individuals`` setting (a whole number, off by
-   default), each chunk's relate call also lists up to that many individuals
+   the configuration's ``carry_individuals`` setting (a whole number, off
+   unless the configuration sets it), each chunk's relate call also lists up to that many individuals
    typed in earlier chunks and not in this one, the nearest chunk's first, so
    a relationship the chunk states with an individual named only in an
-   earlier chunk can be proposed (#1572). Unmeasured: see
-   documentation/extraction/experiments/2026-12-14-cross-chunk-relationships.md.
+   earlier chunk can be proposed (#1572). Measured on single_call, whose
+   configuration sets 50 (#2192): see
+   documentation/extraction/experiments/2026-12-14-carry-individuals.md.
 
 The result is the triples the two-pass shape gives: a typing triple for each
 chunk an individual is mentioned in, and the relationship triples, recognized
