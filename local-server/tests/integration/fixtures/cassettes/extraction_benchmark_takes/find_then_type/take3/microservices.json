@@ -831,5 +831,12 @@
     "tokens_out": 1313,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
+  },
+  "a5b04a2f7d45b3e10c3ef0695f6b52b25b22ca87f7703e5f5c6dd7534a6c4ad1": {
+    "content": "```json\n{\"individuals\": [\n{\"item\": 1, \"attributes\": {\"documentation\": \"Integrator factors, such as shared transactions or tightly coupled processes, favor combining services.\"}},\n{\"item\": 2, \"attributes\": {\"documentation\": \"Scaling out only the microservice that supports a resource-constrained function yields resource and cost optimization benefits.\"}},\n{\"item\": 3, \"attributes\": {\"documentation\": \"Fine-grained services are easier to test but often show lower performance and reduced overall reliability due to increased interservice communication.\"}},\n{\"item\": 4, \"attributes\": {\"documentation\": \"The appropriate level of service granularity is determined by business drivers.\"}},\n{\"item\": 5, \"attributes\": {\"documentation\": \"The choice of relationship should balance the principles of DDD with the system's business goals, technical constraints, and operational requirements.\"}},\n{\"item\": 6, \"attributes\": {\"documentation\": \"Because microservices are implemented and deployed independently, running within independent processes, they can be monitored and scaled independently.\"}},\n{\"item\": 7, \"attributes\": {\"documentation\": \"Development and support of many services are more challenging when they are built with different tools and technologies.\"}},\n{\"item\": 8, \"attributes\": {\"documentation\": \"HTTP is unsuitable for internal microservices, which often must be impeccably reliable.\"}},\n{\"item\": 9, \"attributes\": {\"documentation\": \"Architects should not define uniform characteristics for the entire distributed system; characteristics are defined per microservice.\"}},\n{\"item\": 10, \"attributes\": {\"documentation\": \"Each service instance is paired with an instance of a reverse proxy server.\"}},\n{\"item\": 11, \"attributes\": {\"documentation\": \"The reverse proxy paired with a service instance is called a service proxy, sidecar proxy, or sidecar.\"}},\n{\"item\": 12, \"attributes\": {\"node_type\": \"container\", \"documentation\": \"A container in which the service instance and its sidecar proxy share the same container.\"}}\n]}\n```",
+    "tokens_in": 2010,
+    "tokens_out": 1394,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
   }
 }

@@ -1251,5 +1251,12 @@
     "tokens_out": 1473,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
+  },
+  "0918f8fc39b97c4613fad21c43d59d9aa043dd7959fa4208feeaa3ee1ae2b02c": {
+    "content": "```json\n{\"individuals\": [\n{\"item\": 1, \"attributes\": {\"documentation\": \"There are two fundamental laws in software architecture. The first is that everything is a trade-off.\"}},\n{\"item\": 2, \"attributes\": {\"documentation\": \"Why is more important than how. The passage states this as the second principle, that the reasons behind a design matter more than the mechanisms used to implement it.\"}},\n{\"item\": 3, \"attributes\": {\"documentation\": \"The established way for architects to reduce complexity is to separate the concerns that drive the design.\"}},\n{\"item\": 4, \"attributes\": {\"documentation\": \"Architecture should be driven by quality attributes rather than functionality. The passage contrasts this with classic design approaches such as Jackson Structured Programming, which were driven by required functionality and the flow of data through the system.\"}},\n{\"item\": 5, \"attributes\": {\"documentation\": \"The analysis gives a basis for analysis of software systems' behavior before the system has been built.\"}},\n{\"item\": 6, \"attributes\": {\"documentation\": \"Architecturally significant requirements are the outputs of the analysis activity. They are the requirements that have a measurable impact on a software system's architecture.\"}},\n{\"item\": 7, \"attributes\": {\"documentation\": \"Business requirements and environmental contexts of a system may change over time. Such changes arise from legal, social, financial, competitive, and technology concerns.\"}}\n]}\n```",
+    "tokens_in": 1350,
+    "tokens_out": 1049,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
   }
 }

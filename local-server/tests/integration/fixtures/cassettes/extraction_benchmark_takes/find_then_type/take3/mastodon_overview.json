@@ -215,5 +215,12 @@
     "tokens_out": 1188,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
+  },
+  "f7c02d28c3a12037a92b12d8ea8228891d4896833f8d75737dc5ff61196e3282": {
+    "content": "```json\n{\"individuals\": [\n{\"item\": 1, \"attributes\": {\"documentation\": \"A Ruby on Rails application with a React.js front-end.\"}},\n{\"item\": 2, \"attributes\": {\"documentation\": \"Prerequisite runtime needed to run Mastodon, alongside Node.js, PostgreSQL and Redis.\"}},\n{\"item\": 3, \"attributes\": {\"documentation\": \"Prerequisite runtime needed to run Mastodon, alongside Ruby, PostgreSQL and Redis.\"}},\n{\"item\": 4, \"attributes\": {\"documentation\": \"Prerequisite software needed to run Mastodon, alongside Ruby, Node.js and Redis.\"}},\n{\"item\": 5, \"attributes\": {\"documentation\": \"Prerequisite software needed to run Mastodon, alongside Ruby, Node.js and PostgreSQL.\"}},\n{\"item\": 6, \"attributes\": {\"description\": \"Admin account created automatically during db:seed, using a default e-mail address and password.\"}},\n{\"item\": 7, \"attributes\": {\"documentation\": \"Top-level Docker configuration distributed with Mastodon, optimized for the production environment.\"}},\n{\"item\": 8, \"attributes\": {\"documentation\": \"Docker configuration nested in .devcontainer/, meant specifically for development and not production use.\"}},\n{\"item\": 9, \"attributes\": {\"documentation\": \"Top-level Docker configuration optimized for production, and an extremely bad fit for development.\"}}\n]}\n```",
+    "tokens_in": 1587,
+    "tokens_out": 1359,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
   }
 }

@@ -12,5 +12,19 @@
     "tokens_out": 1893,
     "model": "claude-opus-5-5",
     "finish_reason": "end_turn"
+  },
+  "8f756cbd0a021b97e1ec17ed5f69a644b03d98835a7d5cd6fc86b06ea1d1891e": {
+    "content": "{\"individuals\": [\n{\"item\": 1, \"attributes\": {\"documentation\": \"Mastodon is a Ruby on Rails application with a React.js front-end.\"}},\n{\"item\": 2, \"attributes\": {\"description\": \"React.js front-end of the Mastodon Ruby on Rails application.\"}},\n{\"item\": 3, \"attributes\": {\"documentation\": \"Ruby on Rails, the application framework Mastodon is built on.\"}},\n{\"item\": 8, \"attributes\": {\"documentation\": \"Vite runs continuously and re-compiles JS and CSS assets when you change any of the front-end files.\"}},\n{\"item\": 9, \"attributes\": {\"documentation\": \"Follow the standard practices of the Rails and React.js frameworks (MVC Architecture, REST APIs, etc).\"}},\n{\"item\": 10, \"attributes\": {\"documentation\": \"The best way of working with Mastodon in a development environment is installing all the dependencies on your system.\", \"category\": \"development\"}},\n{\"item\": 11, \"attributes\": {\"documentation\": \"The `development` environment, for changing and maintaining the application locally.\"}},\n{\"item\": 12, \"attributes\": {\"documentation\": \"The `test` environment, for running the automated test suite.\"}},\n{\"item\": 13, \"attributes\": {\"documentation\": \"The `staging` environment, for previewing features to end-users.\"}},\n{\"item\": 14, \"attributes\": {\"documentation\": \"The `production` environment, for real world deployment and usage.\"}},\n{\"item\": 15, \"attributes\": {\"documentation\": \"An `.env` file is not needed unless you need to customize something.\"}},\n{\"item\": 16, \"attributes\": {\"documentation\": \"All of Mastodon's configuration has correct defaults for the development environment.\"}},\n{\"item\": 17, \"attributes\": {\"description\": \"Admin account with the e-mail admin@localhost:3000 and password mastodonadmin, created automatically during db:seed.\"}},\n{\"item\": 18, \"attributes\": {\"documentation\": \"Database seeding task that automatically creates an admin account (admin@localhost:3000 / mastodonadmin).\"}},\n{\"item\": 19, \"attributes\": {\"documentation\": \"Top-level Docker configuration distributed with Mastodon, optimized for the production environment.\", \"artifact_type\": \"configuration\"}},\n{\"item\": 20, \"attributes\": {\"documentation\": \"The top-level Docker configuration distributed with Mastodon is optimized for the production environment, and so is an extremely bad fit for development.\"}}\n]}",
+    "tokens_in": 2770,
+    "tokens_out": 1377,
+    "model": "claude-opus-5-5",
+    "finish_reason": "end_turn"
+  },
+  "658ba9e49a6a651ab2d41ccd92f9e5640c68e987bbc71fabbd623db3f17e27fe": {
+    "content": "{\"individuals\": [{\"item\": 1, \"attributes\": {\"artifact_type\": \"configuration\", \"documentation\": \"Docker configuration stored in the `.devcontainer/` directory, meant specifically for development and not for production use.\"}}]}",
+    "tokens_in": 642,
+    "tokens_out": 140,
+    "model": "claude-opus-5-5",
+    "finish_reason": "end_turn"
   }
 }

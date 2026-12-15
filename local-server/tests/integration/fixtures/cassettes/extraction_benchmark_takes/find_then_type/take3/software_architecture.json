@@ -1300,5 +1300,12 @@
     "tokens_out": 430,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
+  },
+  "3b163bef5d1e38b664c3551919657538d5f32b812387ec27de99d05dabf2fb63": {
+    "content": "```json\n{\"individuals\": [\n{\"item\": 1, \"attributes\": {\"requirement_type\": \"non-functional\"}},\n{\"item\": 2, \"attributes\": {\"documentation\": \"Everything is a trade-off\"}},\n{\"item\": 3, \"attributes\": {\"documentation\": \"Why is more important than how\"}},\n{\"item\": 4, \"attributes\": {\"documentation\": \"Synchronous communication between architectural components entangles them and they must share the same architectural characteristics.\"}},\n{\"item\": 5, \"attributes\": {\"documentation\": \"Documenting software architecture facilitates communication between stakeholders, captures early decisions about the high-level design, and allows the reuse of design components between projects.\"}},\n{\"item\": 6, \"attributes\": {\"documentation\": \"Decisions are typically made at the \\\"last responsible moment,\\\" ensuring there is enough information to justify and validate the decision.\"}},\n{\"item\": 7, \"attributes\": {\"documentation\": \"If an architectural decision does not offer tangible business value, or if the business value is misaligned with business stakeholders, it may need to be reconsidered.\"}},\n{\"item\": 8, \"attributes\": {\"documentation\": \"The established way for architects to reduce complexity is to separate the concerns that drive the design.\"}},\n{\"item\": 9, \"attributes\": {\"documentation\": \"It gives a basis for analysis of software systems' behavior before the system has been built.\"}},\n{\"item\": 10, \"attributes\": {\"requirement_type\": \"functional\"}},\n{\"item\": 11, \"attributes\": {\"requirement_type\": \"non-functional\"}},\n{\"item\": 12, \"attributes\": {\"documentation\": \"The event-driven approach of serverless architecture relies on small, task-specific functions that are executed on-demand.\"}}\n]}\n```",
+    "tokens_in": 1619,
+    "tokens_out": 1364,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
   }
 }
