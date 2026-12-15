@@ -1,0 +1,14 @@
+id: changeset-1797340521973-jlum0s3be
+name: extract-2193-as-built
+description: "As-built record of #2193 (review inspector shows an individual's class and its attributes), verifying plan 2193-inspector-class-attributes."
+created: 2026-12-15T13:15:22.000Z
+modified: 2026-12-15T13:32:25.861Z
+status: recorded
+baseSnapshot: v2:sha256:827b4e0755286c42cb7adaefa81c7de92d2553c0e96705a613c64a1747a3793e
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797339944226-iriyjh3wd
+scope:
+  since: origin/main
+  codeCommit: ccbb522248b41df6e0b3ee67998e62614310117b

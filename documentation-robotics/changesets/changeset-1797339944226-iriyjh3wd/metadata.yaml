@@ -1,0 +1,18 @@
+id: changeset-1797339944226-iriyjh3wd
+name: 2193-inspector-class-attributes
+description: |-
+  The Review inspector shows an individual operation's class and that class's attributes beside its values, so a reviewer judges attribute values knowing what the class and each attribute mean and which values are allowed (#2193, milestone "Extraction's attribute fill measured"). Found in #2084's attribute gold check, where the review page showed only the attribute identifier and old → new value.
+
+  **In scope:**
+  - `ux.subview.review-inspector`: an individual update shows its class (the classes it sets, else its target's) and what the class means; each attribute value row of an individual update or create shows the attribute's definition and allowed values (own and inherited attributes, nearest class first), or that the class lacks it; an individual create lists the values it sets
+  - `ux.dataconfig.use-attribute-definitions-of-classes`: the attribute definitions of several classes, one request each, under the class key
+  - `testing.testcasesketch.review-inspector-shows-an-individuals-class-and-attributes`
+
+  **Done when:** the inspector shows class and attribute context for individual operations, Vitest covers it, and the PR is merged.
+created: 2026-12-15T13:05:44.271Z
+modified: 2026-12-15T13:32:25.814Z
+status: committed
+baseSnapshot: v2:sha256:827b4e0755286c42cb7adaefa81c7de92d2553c0e96705a613c64a1747a3793e
+origin:
+  kind: plan
+purpose: plan
