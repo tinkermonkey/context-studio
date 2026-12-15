@@ -13,7 +13,7 @@ proposal), with its individuals found differently:
 2. **Relate**: per chunk, between the individuals placed in it: the
    find-then-type relate step, unchanged (the predicates each subject class
    allows; FindThenTypeOrchestrator._relate_and_merge), with its
-   ``carry_individuals`` setting (off by default).
+   ``carry_individuals`` setting (50 in extraction-single-call since #2192).
 
 An individual is placed in the chunk its passage is in, and in every other
 chunk of its section that names it as written, so each chunk's relationships

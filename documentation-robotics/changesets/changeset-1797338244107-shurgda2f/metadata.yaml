@@ -1,0 +1,19 @@
+id: changeset-1797338244107-shurgda2f
+name: carry-individuals-on-by-default
+description: |-
+  `single_call`'s configuration `extraction-single-call` sets `carry_individuals: 50` by default (#2192). Each chunk's relate call also lists up to 50 individuals typed in earlier chunks, so relationships between individuals no chunk holds together can be proposed. The owner decided on 2026-12-15, after a second reading of #2183's paired takes against relationship noise thresholds measured per split (recall 0.02 dev, 0.06 holdout).
+
+  **In scope:**
+  - `application.applicationprocess.single-call-individual-extraction` (its description says carry is 50 by default)
+  - `application.applicationprocess.find-then-type-individual-extraction` (the setting is off unless a configuration sets it; find_then_type's configuration does not)
+  - `motivation.assessment.relationship-extraction-is-unsolved` (best relationship recall is now the new default's, 0.341 dev / 0.176 holdout)
+  - `motivation.assessment.benchmark-gold-is-thin-and-mostly-model-made` (states the relationship noise thresholds #2192 sets beside the typed F1 one)
+
+  **Done when:** `configs/extraction-single-call.json` sets `carry_individuals: 50`, the committed benchmark recordings replay with it, and the model's descriptions say so.
+created: 2026-12-15T12:37:24.123Z
+modified: 2026-12-15T13:53:28.000Z
+status: committed
+baseSnapshot: v2:sha256:827b4e0755286c42cb7adaefa81c7de92d2553c0e96705a613c64a1747a3793e
+origin:
+  kind: plan
+purpose: plan

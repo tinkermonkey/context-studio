@@ -7,6 +7,7 @@ What changed in each version of Context Studio, for the person using the app or 
 ### Extraction
 
 - The two-pass individual extraction implementation (id `default`, configuration `extraction-default`) is removed, with the Loop A and Loop B (variant tournament) scripts and its recordings. It scored about 0.10 typed F1 and had no benchmark recordings. `single_call` stays the default and `find_then_type` stays selectable. A run that names `default` is refused as an unknown implementation, and a configuration saved on it no longer runs. The triple corpus and the recognition episodes are kept as data. The Karpathy loop's Evaluate replays the benchmark through `benchmark_replay.py` directly (#2182)
+- `single_call` now lists up to 50 individuals from earlier chunks in each chunk's relate call (`carry_individuals: 50` in `extraction-single-call`), so it can propose relationships between individuals in different chunks. Over four paired takes on the benchmark it adds 0.048 dev and 0.072 holdout relationship recall on average (precision up too, typed F1 unchanged), for about $0.04 a document. The committed recording gained the new relate answers ($3.51), so the benchmark replays the new default. Relationship comparisons have their own noise thresholds, measured from four takes: recall 0.02 dev and 0.06 holdout, precision 0.10 and 0.12 (#2192)
 
 ## 0.3.0 — 2026-12-14
 
