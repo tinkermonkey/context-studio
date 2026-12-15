@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797340885848-3seum49gy",
+  "changesetName": "2182-remove-two-pass-as-built",
+  "gitHead": "910cc8130c9cfd843004d43981813013a96ceabb",
+  "since": "365f91cc",
+  "layers": null,
+  "writtenAt": "2026-12-15T13:21:26.533Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
