@@ -27,4 +27,8 @@ python scripts/export_bundle.py dr_spec --schema-only --output datafiles/dr_spec
 python scripts/export_bundle.py c4 --schema-only --output datafiles/c4.bundle.json
 ```
 
+To get a workspace that holds the current spec, import DR's own export of it: from a DR checkout, `npx tsx spec/tools/src/spec-to-bundle.ts export --out FILE`, then `python scripts/import_bundle.py FILE --apply` into a workspace that already holds the old bundle (a few changes, such as a relationship type's inverse, are breaking and wait for review: apply them too). Export with the commands above, then update `dr_spec.source.json` with the DR checkout's spec version (`spec/VERSION`), `git rev-parse HEAD` and the new class and property counts.
+
+`python scripts/check_dr_spec_bundle.py` (from `local-server/`) checks the bundle against a DR checkout with DR's `spec-to-bundle.ts check` and against the version `dr_spec.source.json` records; run it after the DR spec changes. CI has no DR checkout, so `tests/unit/test_dr_spec_bundle_record.py` only pins the bundle to its record.
+
 `--schema-only` leaves out the taxonomy's individuals, which belong to the workspace's datasets, not the spec. Then run `pytest tests/integration/admin/test_demo_dataset_advocates.py`, which loads the bundles into an empty workspace, and update its counts if the spec grew.

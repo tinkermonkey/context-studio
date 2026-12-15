@@ -114,7 +114,7 @@ def test_dr_spec_dataset_is_listed_with_its_bundles(world):
     assert {"software-architecture", "dr-spec"} <= listed.keys()
     dr = listed["dr-spec"]
     assert dr.taxonomy_count == 2
-    assert dr.class_count == 197 + 5
+    assert dr.class_count == 198 + 5
     assert dr.paper_count == 0
     # Developer-only: the first run doesn't offer it (#1939)
     assert dr.audience is DemoDatasetAudience.DEVELOPERS
@@ -128,9 +128,9 @@ def test_loading_dr_spec_imports_the_taxonomy_whole_and_seats_the_starters(world
     result = world.service.execute("dr-spec")
 
     assert result.taxonomies == 2
-    assert result.classes == 197 + 5
+    assert result.classes == 198 + 5
     assert result.concept_schemes == 14
-    assert result.property_definitions == 1049 + 1
+    assert result.property_definitions == 1092 + 1
     assert result.advocates == 5
     # Every operation of both imports applied, breaking ones (required attributes) too
     proposals = world.proposals.list_proposals(ProposalFilter())
