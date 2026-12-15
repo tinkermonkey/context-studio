@@ -854,3 +854,22 @@ product.milestone.advocates-measured-on-schema-proposals:
     created_at: 2026-12-15T14:34:50.865Z
     updated_at: 2026-12-15T14:34:50.865Z
     version: 1
+product.milestone.dr-model-reconciled-after-0-3-0:
+  id: b7a56e1a-67bf-43cc-b686-7722c3454649
+  path: product.milestone.dr-model-reconciled-after-0-3-0
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: DR model reconciled after 0.3.0
+  description: The Documentation Robotics model describes the code as it stands after 0.3.0, so plans and reviews read a model that matches what was built.
+  attributes:
+    status: active
+    documentation: |-
+      The Documentation Robotics model describes the code as it stands after 0.3.0, so plans and reviews read a model that matches what was built. Follows 0.3.0. GitHub milestone 33.
+
+      - [ ] The model is reconciled with the code after 0.3.0 and landed as an as-built changeset (#2207)
+      - [ ] codebase_verify reports the api, data-store, technology and testing layers in step
+  metadata:
+    created_at: 2026-12-15T14:54:36.982Z
+    updated_at: 2026-12-15T14:54:36.982Z
+    version: 1

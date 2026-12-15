@@ -1,0 +1,19 @@
+id: changeset-1797346473316-ptwjs2iwp
+name: house-milestones-2026-12-15-dr-reconcile
+description: |-
+  Mirror the new House milestone "DR model reconciled after 0.3.0" into the model.
+
+  **In scope:**
+  - Add `product.milestone.dr-model-reconciled-after-0-3-0`, status `active` (new).
+  - `product.milestone.extraction-you-can-trust-on-real-documents` `precedes` it.
+
+  No status changes to existing milestones.
+
+  **Done when:** the milestone and its `precedes` link are in the model.
+created: 2026-12-15T14:54:33.327Z
+modified: 2026-12-15T14:55:14.131Z
+status: committed
+baseSnapshot: v2:sha256:657a922a3c39dc15e4096ca05cc802cadc72f100c2790d6c7c79f7582e0cf60d
+origin:
+  kind: plan
+purpose: plan
