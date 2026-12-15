@@ -368,12 +368,17 @@ async def extract_document(
     document_id: str,
     target: BenchmarkTarget | None = None,
     service_class: Callable[..., ExtractionService] = ExtractionService,
+    attribute_fill: bool = True,
 ) -> tuple[list[Predicted], list[PredictedRelationship]]:
     """
     Extract one benchmark document as a source and return what a proposal
     would hold: the planned individual and relationship creates, as predictions.
+    `attribute_fill=False` turns the fill_attributes stage off, for recordings
+    made before it was recorded (#2084).
     """
-    operations = await plan_document(ontology, provider, document_id, target, service_class)
+    operations = await plan_document(
+        ontology, provider, document_id, target, service_class, attribute_fill=attribute_fill
+    )
     return predictions_from_plan(operations, ontology)
 
 
@@ -384,6 +389,7 @@ async def plan_document(
     target: BenchmarkTarget | None = None,
     service_class: Callable[..., ExtractionService] = ExtractionService,
     orchestrator_services: Mapping[str, Any] | None = None,
+    attribute_fill: bool = True,
 ) -> list[Any]:
     """
     Extract one benchmark document as a source and plan its triples as a
@@ -399,6 +405,8 @@ async def plan_document(
     that answers some stages itself (scripts/benchmark_relationships.py).
     `orchestrator_services` are passed to the orchestrator as the app's
     factory passes them (single_call's litmus_advisor: scripts/benchmark_litmus.py).
+    `attribute_fill=False` turns the fill_attributes stage off: the experiments
+    recorded before #2084 hold no fill_attributes call.
     """
     target = target or resolve_target()
     data = (BENCHMARK_DIR / document_id / "source.md").read_bytes()
@@ -417,9 +425,11 @@ async def plan_document(
     orchestrator = target.orchestrator(
         llm_provider=provider,
         extraction_service=service,
-        # The benchmark scores individuals and relationships; its gold records no
-        # attribute values and its recordings hold no fill_attributes call
-        config={**target.config, "fill_attributes": {"enabled": False}},
+        config=(
+            target.config
+            if attribute_fill
+            else {**target.config, "fill_attributes": {"enabled": False}}
+        ),
         **(orchestrator_services or {}),
     )
     state = IndividualExtractionState(
@@ -457,7 +467,10 @@ async def plan_document(
 def predictions_from_plan(
     operations: list[Any], ontology: BenchmarkOntology
 ) -> tuple[list[Predicted], list[PredictedRelationship]]:
-    """Planned operations as predictions: creates only, classes as DR references."""
+    """
+    Planned operations as predictions: creates only, classes as DR references,
+    with the attribute values each create carries.
+    """
     titles: dict[str, str] = {}
     individuals: list[Predicted] = []
     relationships: list[PredictedRelationship] = []
@@ -480,6 +493,7 @@ def predictions_from_plan(
                         for e in draft.evidence
                         if isinstance(e.get("start"), int) and isinstance(e.get("end"), int)
                     ),
+                    data=dict(draft.fields.get("data_properties") or {}),
                 )
             )
     for planned in operations:

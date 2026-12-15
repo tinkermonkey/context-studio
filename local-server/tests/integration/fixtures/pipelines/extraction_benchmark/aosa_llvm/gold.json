@@ -64,9 +64,6 @@
     "Clang compiler",
     "Clang C compiler"
    ],
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "the Clang compiler, a C/C++/Objective-C compiler which provides a number of benefits over the GCC compiler",
@@ -122,9 +119,6 @@
     "optimizer",
     "LLVM Optimizer"
    ],
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "it reads LLVM IR in, chews on it a bit, then emits LLVM IR which hopefully will execute faster",
@@ -155,9 +149,6 @@
     "LLVM's code generator",
     "Retargetable LLVM Code Generator"
    ],
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "The LLVM code generator is responsible for transforming LLVM IR into target specific machine code.",
@@ -182,9 +173,6 @@
     "LLVM pass manager",
     "pass manager"
    ],
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "the LLVM PassManager uses the explicit dependency information to satisfy these dependencies and optimize the execution of passes",
@@ -547,6 +535,18 @@
    "data": {
     "artifact_type": "file"
    },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "`llvm-as` assembles the textual `.ll` file into a `.bc` file containing the bitcode goop",
+     "start": 13022,
+     "end": 13110,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:16.503696Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "here is a simple example of a `.ll` file",
@@ -583,6 +583,18 @@
    ],
    "data": {
     "artifact_type": "file"
+   },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "`llvm-as` assembles the textual `.ll` file into a `.bc` file containing the bitcode goop",
+     "start": 13022,
+     "end": 13110,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:16.765467Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
+    }
    },
    "evidence": [
     {
@@ -740,9 +752,6 @@
     "x86 target",
     "x86 Target Definition"
    ],
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "the x86 back end uses a register-pressure-reducing scheduler since it has very few registers",
@@ -767,9 +776,6 @@
    "class": "application.applicationcomponent",
    "tier": "supporting",
    "description": "The code generator target for PowerPC.",
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "the PowerPC back end uses a latency optimizing scheduler since it has many of them",
@@ -789,9 +795,6 @@
    "class": "application.applicationcomponent",
    "tier": "supporting",
    "description": "The code generator target for ARM.",
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "the ARM back end uses a custom pass to place constant pool islands inside functions where needed",
@@ -920,6 +923,18 @@
    "data": {
     "artifact_type": "file"
    },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "a target description in a declarative domain-specific language (a set of `.td` files) processed by the tblgen tool",
+     "start": 27486,
+     "end": 27600,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:16.972987Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "each target to provide a target description in a declarative domain-specific language (a set of `.td` files) processed by the tblgen tool",
@@ -942,9 +957,6 @@
    "aliases": [
     "tblgen tool"
    ],
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "processed by the tblgen tool",
@@ -1051,9 +1063,6 @@
    "class": "application.applicationcomponent",
    "tier": "core",
    "description": "The tool that assembles a textual .ll file into a .bc bitcode file.",
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "`llvm-as` assembles the textual `.ll` file into a `.bc` file containing the bitcode goop",
@@ -1073,9 +1082,6 @@
    "class": "application.applicationcomponent",
    "tier": "core",
    "description": "The tool that turns a .bc bitcode file into a textual .ll file.",
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "`llvm-dis` turns a `.bc` file into a `.ll` file",
@@ -1099,9 +1105,6 @@
     "opt program",
     "opt command"
    ],
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "The `opt` program is a simple wrapper around the LLVM pass manager, which links in all the standard passes (and can dynamically load plugins containing other passes) and exposes them through to the command line.",
@@ -1124,9 +1127,6 @@
    "aliases": [
     "FileCheck tool"
    ],
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "The `FileCheck` tool verifies that its standard input matches a series of `CHECK` directives.",
@@ -1150,9 +1150,6 @@
     "LLVM BugPoint",
     "LLVM BugPoint tool"
    ],
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "The LLVM BugPoint tool uses the IR serialization and modular design of LLVM to automate this process.",
@@ -1254,9 +1251,6 @@
     ".a files",
     ".a archive libraries"
    ],
-   "data": {
-    "artifact_type": "library"
-   },
    "evidence": [
     {
      "quote": "which are then built into a series of archive libraries (`.a` files on Unix systems)",
@@ -1303,6 +1297,21 @@
    "aliases": [
     "constprop test"
    ],
+   "data": {
+    "implementation_format": "automated"
+   },
+   "data_evidence": {
+    "implementation_format": {
+     "quote": "The `RUN` line specifies the command to execute: in this case, the `opt` and `FileCheck` command line tools.",
+     "start": 35879,
+     "end": 35987,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:17.292346Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Here is a simple test case that checks to see that the constant propagation pass is working with add instructions",
@@ -1330,6 +1339,21 @@
    "acceptable_classes": [
     "product.feature"
    ],
+   "data": {
+    "status": "delivered"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "LLVM compilers like Clang support this with the `-flto` or `-O4` command line option.",
+     "start": 32520,
+     "end": 32605,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:17.500330Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Link-Time Optimization (LTO) addresses the problem where the compiler traditionally only sees one translation unit",
@@ -1342,9 +1366,6 @@
      "end": 32605
     }
    ],
-   "data": {
-    "status": "delivered"
-   },
    "checked": {
     "by": "user",
     "at": "2026-12-13T12:46:17.763880Z",
@@ -1363,6 +1384,21 @@
    "acceptable_classes": [
     "product.feature"
    ],
+   "data": {
+    "status": "delivered"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "This feature provides a number of interesting capabilities including support for link-time and install-time optimization",
+     "start": 32096,
+     "end": 32216,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:17.712078Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Install-time optimization is the idea of delaying code generation even later than link time, all the way to install time",
@@ -1388,6 +1424,21 @@
    "acceptable_classes": [
     "motivation.value"
    ],
+   "data": {
+    "status": "delivered"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "Design of the Retargetable LLVM Code Generator",
+     "start": 25340,
+     "end": 25386,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:17.905886Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Another advantage of the three-phase design (which follows directly from retargetability)",
@@ -1417,6 +1468,18 @@
    ],
    "data": {
     "status": "delivered"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "the LLVM test suite has highly focused regression tests that can load LLVM IR from disk, run it through exactly one optimization pass",
+     "start": 35332,
+     "end": 35465,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:18.099329Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
+    }
    },
    "evidence": [
     {
@@ -1461,6 +1524,21 @@
    "class": "motivation.value",
    "tier": "supporting",
    "description": "Different skills are needed for front ends and for the optimizer and back end, so separating them eases contribution.",
+   "data": {
+    "value_type": "social"
+   },
+   "data_evidence": {
+    "value_type": {
+     "quote": "While this is a social issue, not a technical one, it matters a lot in practice",
+     "start": 5890,
+     "end": 5969,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:18.675874Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "the skills required to implement a front end are different than those required for the optimizer and back end",
@@ -1649,6 +1727,18 @@
    "data": {
     "category": "architecture"
    },
+   "data_evidence": {
+    "category": {
+     "quote": "the three phase design whose major components are the front end, the optimizer and the back end",
+     "start": 2711,
+     "end": 2806,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:18.855098Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "the three phase design whose major components are the front end, the optimizer and the back end",
@@ -1686,6 +1776,18 @@
    "data": {
     "category": "architecture"
    },
+   "data_evidence": {
+    "category": {
+     "quote": "LLVM was designed as a set of reusable libraries with well-defined interfaces",
+     "start": 739,
+     "end": 816,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:19.117608Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "LLVM was designed as a set of reusable libraries with well-defined interfaces",
@@ -1716,6 +1818,21 @@
    "acceptable_classes": [
     "motivation.requirement"
    ],
+   "data": {
+    "category": "architecture"
+   },
+   "data_evidence": {
+    "category": {
+     "quote": "the power and flexibility that the LLVM architecture derives from LLVM IR",
+     "start": 17216,
+     "end": 17289,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:19.335979Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "LLVM IR is both well specified and the *only* interface to the optimizer",
@@ -1728,9 +1845,6 @@
      "end": 17407
     }
    ],
-   "data": {
-    "category": "architecture"
-   },
    "checked": {
     "by": "user",
     "at": "2026-12-13T12:47:40.148043Z",
@@ -1901,6 +2015,21 @@
    "acceptable_classes": [
     "motivation.requirement"
    ],
+   "data": {
+    "category": "architecture"
+   },
+   "data_evidence": {
+    "category": {
+     "quote": "the passes are as loosely coupled as possible: they are expected to stand on their own, or explicitly declare their dependencies among other passes",
+     "start": 21567,
+     "end": 21714,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:19.575656Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "the passes are as loosely coupled as possible: they are expected to stand on their own, or explicitly declare their dependencies among other passes",
@@ -1908,9 +2037,6 @@
      "end": 21714
     }
    ],
-   "data": {
-    "category": "architecture"
-   },
    "checked": {
     "by": "user",
     "at": "2026-12-13T12:48:34.632558Z",
@@ -1930,9 +2056,6 @@
      "end": 31749
     }
    ],
-   "data": {
-    "category": "architecture"
-   },
    "checked": {
     "by": "user",
     "at": "2026-12-13T12:48:37.693051Z",
@@ -1961,9 +2084,6 @@
      "end": 27128
     }
    ],
-   "data": {
-    "category": "architecture"
-   },
    "checked": {
     "by": "user",
     "at": "2026-12-13T12:48:50.396046Z",
@@ -1998,9 +2118,6 @@
    "aliases": [
     "willingness to reevaluate previous decisions"
    ],
-   "data": {
-    "category": "development"
-   },
    "evidence": [
     {
      "quote": "our willingness to reconsider previous decisions and make widespread changes to APIs without worrying about backwards compatibility",
@@ -2203,9 +2320,6 @@
    "class": "motivation.assessment",
    "tier": "supporting",
    "description": "LLVM cannot yet be subset by feature: the code generator is too monolithic.",
-   "data": {
-    "assessment_type": "gap"
-   },
    "evidence": [
     {
      "quote": "the code generator is still too monolithic: it isn't currently possible to subset LLVM based on features",
@@ -2237,9 +2351,6 @@
      "end": 39356
     }
    ],
-   "data": {
-    "assessment_type": "gap"
-   },
    "checked": {
     "by": "user",
     "at": "2026-12-13T12:51:14.992574Z",
@@ -2276,6 +2387,18 @@
    ],
    "data": {
     "status": "achieved"
+   },
+   "data_evidence": {
+    "status": {
+     "quote": "LLVM is now used as a common infrastructure to implement a broad variety of statically and runtime compiled languages",
+     "start": 1947,
+     "end": 2064,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:54:26.004098Z",
+      "proposal": "a34ca14b-1437-44f3-8254-23b74dcd166f"
+     }
+    }
    },
    "evidence": [
     {

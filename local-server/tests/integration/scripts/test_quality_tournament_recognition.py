@@ -260,7 +260,9 @@ class TestBuildRecognitionReports:
         try:
             embedding = OnnxEmbedding()
             embedding.embed("warmup")
-        except OSError as exc:
+        except (OSError, RuntimeError) as exc:
+            # RuntimeError: the network guard refused the hub's download, or the
+            # cached copy has no ONNX export (OnnxEmbedding._model_dir)
             pytest.skip(f"Embedding model unavailable offline: {exc}")
 
         reports = await _build_recognition_reports(embedding)

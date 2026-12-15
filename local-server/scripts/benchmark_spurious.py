@@ -114,7 +114,10 @@ def _replays(document_id: str) -> list[RecordedRun]:
             continue
         provider = CassetteLLMProvider(path)
         individuals, _ = asyncio.run(
-            benchmark_replay.extract_document(_ontology(), provider, document_id, target)
+            # Only the individuals are read, so the attribute values are not asked for
+            benchmark_replay.extract_document(
+                _ontology(), provider, document_id, target, attribute_fill=False
+            )
         )
         if provider.misses:
             raise SystemExit(

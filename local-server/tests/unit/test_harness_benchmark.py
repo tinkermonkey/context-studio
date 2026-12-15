@@ -1,5 +1,6 @@
 """Unit tests for scoring an extraction run against a benchmark gold extraction."""
 
+import dataclasses
 import json
 import os
 import shutil
@@ -26,7 +27,9 @@ from tests.integration.pipelines._harness.benchmark import (
     name_key,
     predictions_from_triples,
     score,
+    score_attributes,
     validate_gold,
+    value_key,
 )
 
 COMPONENT = "application.applicationcomponent"
@@ -290,6 +293,95 @@ class TestScore:
         assert counts["relationship_missed"] == 2
 
 
+def _gold_with_values() -> Gold:
+    """The sample gold, with attribute values on Gitaly and Redis."""
+    gold = _gold()
+    gitaly, redis, *rest = gold.individuals
+    return dataclasses.replace(
+        gold,
+        individuals=(
+            dataclasses.replace(gitaly, data={"type": "internal", "documentation": "prose"}),
+            dataclasses.replace(redis, data={"software_type": "cache", "port": 6379}),
+            *rest,
+        ),
+    )
+
+
+class TestAttributeScoring:
+    def test_values_compare_on_found_individuals_and_a_missing_one_counts_against_recall(self):
+        gold = _gold_with_values()
+        predicted = [
+            Predicted("Gitaly", (COMPONENT,), data={"type": "Internal "}),
+            Predicted("Redis", (SOFTWARE,), data={"software_type": "dbms"}),
+        ]
+
+        result = score(gold, predicted)
+
+        # gold: type (Gitaly), software_type and port (Redis); documentation is prose, not scored
+        assert result.counts["gold_values"] == 3
+        assert result.counts["gold_values_found"] == 3
+        assert result.counts["predicted_values"] == 2
+        assert result.counts["correct_values"] == 1
+        assert result.metrics["attribute_precision"] == 0.5
+        assert result.metrics["attribute_recall"] == round(1 / 3, 4)
+        assert {(e["key"], e["attribute"]) for e in result.attribute_errors} == {
+            ("redis", "software_type"),
+            ("redis", "port"),
+        }
+
+    def test_recall_is_over_found_individuals_and_recall_all_over_every_value(self):
+        gold = _gold_with_values()
+        predicted = [Predicted("Gitaly", (COMPONENT,), data={"type": "internal"})]
+
+        result = score(gold, predicted)
+
+        assert result.metrics["attribute_precision"] == 1.0
+        assert result.metrics["attribute_recall"] == 1.0
+        assert result.metrics["attribute_recall_all"] == round(1 / 3, 4)
+
+    def test_a_value_gold_lacks_is_wrong_and_values_off_found_individuals_are_only_counted(self):
+        gold = _gold_with_values()
+        predicted = [
+            Predicted("Gitaly", (COMPONENT,), data={"type": "internal", "protocol": "gRPC"}),
+            Predicted("Bash", (SOFTWARE,), data={"software_type": "shell"}),
+        ]
+
+        attributes = score_attributes(gold, predicted, {0: gold.individuals[0]})
+
+        assert attributes.metrics["attribute_precision"] == 0.5
+        assert attributes.counts["predicted_values_unmatched"] == 1
+
+    def test_objects_arrays_and_prose_are_not_scored(self):
+        gold = _gold()
+        predicted = [
+            Predicted(
+                "Gitaly",
+                (COMPONENT,),
+                data={"properties": {"a": 1}, "tags": ["x"], "description": "d"},
+            )
+        ]
+
+        assert score(gold, predicted).counts["predicted_values"] == 0
+
+    def test_a_split_pools_the_value_counts_so_a_document_with_none_adds_no_zero(self):
+        gold = _gold_with_values()
+        one_right = score(gold, [Predicted("Gitaly", (COMPONENT,), data={"type": "internal"})])
+        nothing_set = score(gold, [Predicted("Gitaly", (COMPONENT,))])
+        none_found = score(gold, [])
+
+        means = mean_metrics([one_right, nothing_set, none_found])
+
+        # 1 correct of 1 set; 1 of 2 gold values on found individuals
+        assert means["attribute_precision"] == 1.0
+        assert means["attribute_recall"] == 0.5
+        assert means["attribute_recall_all"] == round(1 / 9, 4)
+
+    def test_a_boolean_never_equals_a_number(self):
+        assert value_key(True) != value_key(1)
+        assert value_key(2) == value_key(2.0)
+        assert value_key("A  b") == value_key("a b")
+
+
 class TestPredictionsFromTriples:
     def test_typing_triples_become_individuals_and_the_rest_relationships(self):
         triples = [
@@ -357,6 +449,25 @@ class TestGoldFiles:
         problems = validate_gold(document_id, tmp_path)
         assert any("is also a name of" in p and second["key"] in p for p in problems), problems
         assert f"{first['key']}: evidence needs quote, start and end" in problems
+
+    def test_a_value_without_a_value_or_with_a_misplaced_quote_is_reported(self, tmp_path):
+        document_id = "edit_check"
+        shutil.copy(BENCHMARK_DIR / SCHEMA_BUNDLE, tmp_path / SCHEMA_BUNDLE)
+        shutil.copytree(BENCHMARK_DIR / document_id, tmp_path / document_id)
+        path = tmp_path / document_id / "gold.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        item = data["individuals"][0]
+        quote = item["evidence"][0]
+        item["data_evidence"] = {
+            "unset": dict(quote),
+            "moved": {**quote, "start": quote["start"] + 1},
+        }
+        item["data"] = {**item.get("data", {}), "moved": "x"}
+        path.write_text(json.dumps(data), encoding="utf-8")
+
+        problems = validate_gold(document_id, tmp_path)
+        assert f"{item['key']}: data_evidence for unset, which has no value" in problems
+        assert any(p.startswith(f"{item['key']} moved: quote is not at") for p in problems)
 
     @pytest.mark.parametrize("document_id", benchmark_documents())
     def test_aliases_do_not_collide_between_individuals(self, document_id):

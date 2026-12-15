@@ -303,3 +303,24 @@ product.workflowstep.fold-the-near-duplicate-gold-individuals:
     created_at: 2026-12-14T20:51:42.459Z
     updated_at: 2026-12-14T20:51:42.459Z
     version: 1
+product.workflowstep.check-the-attribute-values:
+  id: 378c7238-57fd-447a-8eba-c3f5069de0b3
+  path: product.workflowstep.check-the-attribute-values
+  spec_node_id: product.workflowstep
+  type: workflowstep
+  layer_id: product
+  name: Check the Attribute Values
+  description: extraction_benchmark.py check --attributes (#2084) loads a document's gold individuals, without values, into a dataset of its own (gold-attributes-<document>), then proposes one update per individual setting its unchecked values, with the passage for each; the reviewer accepts an update whose passages state its values or rejects it with the right value noted, and write-gold marks each accepted value checked and removes a rejected update's values, printing the note.
+  attributes:
+    sequence: 6
+    action: Propose gold's attribute values with their passages, judge each individual's values and write them back
+    outcome: Each attribute value in gold is one a person confirmed the document states
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/extraction_benchmark.py
+        symbol: check_attributes
+  metadata:
+    created_at: 2026-12-15T12:51:10.534Z
+    updated_at: 2026-12-15T12:51:10.534Z
+    version: 1

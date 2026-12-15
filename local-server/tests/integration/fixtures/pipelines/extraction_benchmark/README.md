@@ -93,7 +93,10 @@ scores (a renamed or split class changes what "correct" means).
     be written from a statement. Where two items sit in the same list, the one the document treats
     at more length is core.
   - `description`: one sentence, in our words
-  - `data`: values for the class's attributes, only where the text gives them
+  - `data`: values for the class's attributes, only where the text states them, in words or by
+    an unmistakable marker (see "Attribute values")
+  - `data_evidence`: for each value in `data`, the passage that states it (`quote`, `start`,
+    `end`) and, once a person has confirmed it in an attribute check, `checked`
   - `evidence[]`: verbatim passages, with character offsets into `source.md`
   - `checked`: `{"by", "at", "proposal"}` once a person has confirmed it in a gold check (see
     "Checking the gold" below; `proposal` is the check's proposal); absent while only models
@@ -127,6 +130,18 @@ scores (a renamed or split class changes what "correct" means).
    `motivation.driver`; a specific problem, weakness or gap that puts something at risk ("one Redis
    instance can take the whole server down") is a `motivation.assessment`, linked `associated-with`
    to the driver it threatens where the text names one (the reviewer's rule, 2026-12-13).
+
+### Attribute values
+
+`data` holds a value for a class attribute only where the document states it, in words or by
+an unmistakable marker (a status table, a heading such as "Risks", a Mermaid label), judged over
+the whole document (#2084). A value is never guessed from the individual's title or from what is
+usual, an enum value is one of the attribute's allowed values exactly, and an attribute two
+values fit equally is left out. Object and list attributes and prose ones (`documentation`,
+`description`, `summary`, `examples`, `example`) are not recorded: they are not scored.
+The values were drafted twice by models, one pass seeing the earlier, looser values and one not;
+where the passes differed a third pass decided, and a person then checked each value in the app
+(see "Checking the attribute values").
 
 ## How they were made
 
@@ -226,6 +241,18 @@ behind them (missed, mistyped, spurious, duplicates, known distractors). The rul
 - A relationship's ends are resolved by any name of an individual the run found, so a
   relationship stated under an alias counts. A title the run gave to two found statements names
   neither.
+- Attribute values (#2084) are compared on found individuals only, using the prediction that
+  found each one; of several predictions that name one individual, only that one's values are
+  read. Any text value, an enum or date included, matches ignoring case and runs of whitespace;
+  a boolean or number matches exactly (a boolean is never a number). For an enum that is the same
+  as exact: gold's value must be one of the allowed values (`validate`), and the fill stage leaves
+  out any value that is not one. Object, list and prose attributes are not scored. `attribute_precision` is the correct values over the values the run set on found
+  individuals, so a value gold lacks counts against it; `attribute_recall` is the correct values
+  over gold's values on found individuals, so a value left unset counts against it;
+  `attribute_recall_all` is over every gold value, found or not. Values on spurious predictions
+  are counted (`predicted_values_unmatched`), not scored. `attribute_errors` lists each wrong,
+  missing or extra value. Over several documents the attribute measures are pooled (their counts
+  summed, then divided), not averaged, so a document with no values to score adds no zero.
 
 Offline, `scripts/benchmark_replay.py` scores one target on these documents from recorded LLM
 responses: an implementation of individual extraction with one of its configurations
@@ -354,3 +381,27 @@ individual as its one near match and the reason in its note. In review:
   says so in a note.
 - **Accept as new** keeps an individual apart (marked checked); **reject** excludes it, or
   leaves an excluded label as it was.
+
+### Checking the attribute values
+
+Each value in `data` is checked against the passage gold records for it (`data_evidence`):
+
+```bash
+python scripts/extraction_benchmark.py check --document edit_check --attributes
+# review the proposal it prints at /app/proposals/<id>
+python scripts/extraction_benchmark.py write-gold --document edit_check --proposal <id>
+```
+
+`check --attributes` works in a dataset of its own, `gold-attributes-<document>`. On first use
+it is made with the source and the gold individuals (titles and classes, no values), applied.
+It then proposes one update per individual with unchecked values, setting them, with the
+passage for each (a proposal changes an individual's values once). In review:
+
+- **Accept** an update whose values the passages state: each value is marked `checked`.
+- **Reject** an update with a wrong value, noting the right value and any to keep: write-gold
+  removes its values and prints the note, and the corrections are written into `data` by hand
+  (with a `checked` naming the proposal). The review page offers no edit of a value on an update;
+  an edit made through the API (`applied_fields.data_properties`) is written, checked.
+
+Running `check --attributes` again proposes only the values still unchecked.
+

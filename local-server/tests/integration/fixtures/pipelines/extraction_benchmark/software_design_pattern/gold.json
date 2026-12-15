@@ -277,9 +277,6 @@
    "class": "motivation.assessment",
    "tier": "core",
    "description": "Using patterns where they do not fit can add needless complexity.",
-   "data": {
-    "assessment_type": "risk"
-   },
    "evidence": [
     {
      "quote": "Inappropriate use of patterns may unnecessarily increase complexity.",
@@ -326,9 +323,6 @@
    "aliases": [
     "Additional levels of indirection"
    ],
-   "data": {
-    "assessment_type": "risk"
-   },
    "evidence": [
     {
      "quote": "design patterns may introduce additional levels of indirection, which may complicate the resulting design and decrease runtime performance",
@@ -348,9 +342,6 @@
    "class": "motivation.assessment",
    "tier": "supporting",
    "description": "Pattern authors use a variety of documentation formats; none is standard.",
-   "data": {
-    "assessment_type": "gap"
-   },
    "evidence": [
     {
      "quote": "There is no single, standard format for documenting design patterns.",

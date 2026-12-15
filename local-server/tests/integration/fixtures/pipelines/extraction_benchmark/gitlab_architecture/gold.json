@@ -68,9 +68,6 @@
     "GitLab web app",
     "GitLab Rails application"
    ],
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "used to run the core Rails Application that provides the user facing features in GitLab",
@@ -98,9 +95,6 @@
    "aliases": [
     "Workhorse"
    ],
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "GitLab Workhorse is a program designed at GitLab to help alleviate pressure from Puma.",
@@ -125,9 +119,6 @@
    "class": "application.applicationcomponent",
    "tier": "core",
    "description": "The add-on program that handles SSH-based git sessions and maintains the list of authorized keys.",
-   "data": {
-    "type": "internal"
-   },
    "evidence": [
     {
      "quote": "GitLab Shell is a program designed at GitLab to handle SSH-based `git` sessions, and modifies the list of authorized keys.",
@@ -152,9 +143,6 @@
    "class": "application.applicationcomponent",
    "tier": "core",
    "description": "The Git RPC service that handles all Git-level access in GitLab, executing Git operations for the other components.",
-   "data": {
-    "type": "service-component"
-   },
    "evidence": [
     {
      "quote": "Gitaly is a service designed by GitLab to remove our need for NFS for Git storage in distributed deployments of GitLab",
@@ -179,9 +167,6 @@
    "class": "application.applicationcomponent",
    "tier": "core",
    "description": "A transparent proxy between Git clients and Gitaly that coordinates replication of repository updates to secondary nodes.",
-   "data": {
-    "type": "service-component"
-   },
    "evidence": [
     {
      "quote": "Praefect is a transparent proxy between each Git client and the Gitaly coordinating the replication of\nrepository updates to secondary nodes.",
@@ -232,6 +217,21 @@
     "Runner",
     "GitLab CI Multi Runner"
    ],
+   "data": {
+    "type": "internal"
+   },
+   "data_evidence": {
+    "type": {
+     "quote": "GitLab Runner runs jobs and sends the results to GitLab.",
+     "start": 26512,
+     "end": 26568,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:40:05.482981Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "GitLab Runner runs jobs and sends the results to GitLab.",
@@ -259,6 +259,21 @@
    "aliases": [
     "GitLab agent"
    ],
+   "data": {
+    "type": "internal"
+   },
+   "data_evidence": {
+    "type": {
+     "quote": "The GitLab agent for Kubernetes is an active in-cluster\ncomponent for solving GitLab and Kubernetes integration tasks in a secure and\ncloud-native way.",
+     "start": 25709,
+     "end": 25860,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:40:49.911896Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "The GitLab agent for Kubernetes is an active in-cluster\ncomponent for solving GitLab and Kubernetes integration tasks in a secure and\ncloud-native way.",
@@ -324,9 +339,6 @@
     "GitLab AI Gateway",
     "SaaS model gateway"
    ],
-   "data": {
-    "type": "service-component"
-   },
    "evidence": [
     {
      "quote": "GitLab AI Gateway is a standalone-service that will give access to AI features to all users of\nGitLab",
@@ -351,9 +363,6 @@
    "class": "application.applicationcomponent",
    "tier": "core",
    "description": "The service behind GitLab's agentic AI features, deployed through Runway.",
-   "data": {
-    "type": "service-component"
-   },
    "evidence": [
     {
      "quote": "GitLab Duo Workflow Service is our agentic AI Features that is deployed via our Runway service",
@@ -557,6 +566,18 @@
    "data": {
     "protocol": "HTTP"
    },
+   "data_evidence": {
+    "protocol": {
+     "quote": "Web HTTP Requests (Viewing the UI/API)",
+     "start": 34279,
+     "end": 34317,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:40:55.468104Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "GitLab serves web pages and the GitLab API using the Puma\napplication server.",
@@ -587,6 +608,18 @@
    "data": {
     "protocol": "HTTP"
    },
+   "data_evidence": {
+    "protocol": {
+     "quote": "GitLab Shell->>+Rails: GET /internal/api/allowed?action=upload_pack&key_id=1",
+     "start": 38530,
+     "end": 38606,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:41:13.859082Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "without using the Rails internal API",
@@ -614,9 +647,6 @@
    "acceptable_classes": [
     "application.applicationservice"
    ],
-   "data": {
-    "protocol": "gRPC"
-   },
    "evidence": [
     {
      "quote": "Workhorse->>+Gitaly: SmartHTTPService.InfoRefsUploadPack request",
@@ -639,9 +669,6 @@
    "acceptable_classes": [
     "application.applicationservice"
    ],
-   "data": {
-    "protocol": "gRPC"
-   },
    "evidence": [
     {
      "quote": "GitLab Shell->>+Gitaly: SSHService.SSHUploadPack request",
@@ -736,6 +763,32 @@
    "class": "api.operation",
    "tier": "supporting",
    "description": "Internal API operation that looks up the key ID for an SSH key presented by a client.",
+   "data": {
+    "http_method": "GET",
+    "http_path": "/internal/api/authorized_keys"
+   },
+   "data_evidence": {
+    "http_method": {
+     "quote": "AuthorizedKeysCommand->>+Rails: GET /internal/api/authorized_keys?key=AAAA...",
+     "start": 38168,
+     "end": 38245,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:45:27.222082Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    },
+    "http_path": {
+     "quote": "AuthorizedKeysCommand->>+Rails: GET /internal/api/authorized_keys?key=AAAA...",
+     "start": 38168,
+     "end": 38245,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:45:27.222082Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "AuthorizedKeysCommand->>+Rails: GET /internal/api/authorized_keys?key=AAAA...",
@@ -759,6 +812,32 @@
     "/api/internal/allowed",
     "Internal API allowed endpoint"
    ],
+   "data": {
+    "http_method": "GET",
+    "http_path": "/internal/api/allowed"
+   },
+   "data_evidence": {
+    "http_method": {
+     "quote": "GitLab Shell->>+Rails: GET /internal/api/allowed?action=upload_pack&key_id=1",
+     "start": 38530,
+     "end": 38606,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:45:42.043296Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    },
+    "http_path": {
+     "quote": "GitLab Shell->>+Rails: GET /internal/api/allowed?action=upload_pack&key_id=1",
+     "start": 38530,
+     "end": 38606,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:45:42.043296Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "GitLab Shell->>+Rails: GET /internal/api/allowed?action=upload_pack&key_id=1",
@@ -778,6 +857,32 @@
    "class": "api.operation",
    "tier": "supporting",
    "description": "Git smart-HTTP operation that advertises references at the start of a fetch.",
+   "data": {
+    "http_method": "GET",
+    "http_path": "/info/refs"
+   },
+   "data_evidence": {
+    "http_method": {
+     "quote": "Git on client->>+Workhorse: GET /info/refs?service=git-upload-pack",
+     "start": 35917,
+     "end": 35983,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:45:42.142496Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    },
+    "http_path": {
+     "quote": "Git on client->>+Workhorse: GET /info/refs?service=git-upload-pack",
+     "start": 35917,
+     "end": 35983,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:45:42.142496Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Git on client->>+Workhorse: GET /info/refs?service=git-upload-pack",
@@ -797,6 +902,32 @@
    "class": "api.operation",
    "tier": "supporting",
    "description": "Git smart-HTTP operation that transfers the pack during a fetch.",
+   "data": {
+    "http_method": "POST",
+    "http_path": "/git-upload-pack"
+   },
+   "data_evidence": {
+    "http_method": {
+     "quote": "Git on client->>+Workhorse: POST /git-upload-pack",
+     "start": 36513,
+     "end": 36562,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:45:42.252989Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    },
+    "http_path": {
+     "quote": "Git on client->>+Workhorse: POST /git-upload-pack",
+     "start": 36513,
+     "end": 36562,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:45:42.252989Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Git on client->>+Workhorse: POST /git-upload-pack",
@@ -822,9 +953,6 @@
    "acceptable_classes": [
     "application.applicationprocess"
    ],
-   "data": {
-    "pattern": "request-reply"
-   },
    "evidence": [
     {
      "quote": "When making a request to an HTTP Endpoint (think `/users/sign_in`) the request takes the following path through the GitLab Service:",
@@ -854,6 +982,18 @@
    "data": {
     "pattern": "request-reply"
    },
+   "data_evidence": {
+    "pattern": {
+     "quote": "Gitaly-->>-Workhorse: SmartHTTPService.InfoRefsUploadPack response",
+     "start": 36344,
+     "end": 36410,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:48.940890Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Git operations over HTTP use the stateless \"smart\" protocol described in the\nGit documentation, but responsibility\nfor handling these operations is split across several GitLab components.",
@@ -880,9 +1020,6 @@
    "acceptable_classes": [
     "application.applicationprocess"
    ],
-   "data": {
-    "pattern": "request-reply"
-   },
    "evidence": [
     {
      "quote": "Git operations over SSH can use the stateful protocol described in the\nGit documentation, but\nresponsibility for handling them is split across several GitLab components.",
@@ -928,9 +1065,6 @@
    "class": "technology.systemsoftware",
    "tier": "core",
    "description": "The bundled open source web server: the ingress for all HTTP requests, which it routes to the right sub-system and for which it terminates SSL.",
-   "data": {
-    "software_type": "middleware"
-   },
    "evidence": [
     {
      "quote": "NGINX has an Ingress port for all HTTP requests and routes them to the appropriate sub-systems within GitLab.",
@@ -959,9 +1093,6 @@
     "Apache httpd",
     "httpd"
    ],
-   "data": {
-    "software_type": "middleware"
-   },
    "evidence": [
     {
      "quote": "A typical installation uses NGINX or Apache as a web server to proxy through\nGitLab Workhorse",
@@ -990,9 +1121,6 @@
     "Puma application server",
     "Puma (GitLab Rails)"
    ],
-   "data": {
-    "software_type": "middleware"
-   },
    "evidence": [
     {
      "quote": "Puma is a Ruby application server that is used to run the core Rails Application",
@@ -1023,9 +1151,6 @@
    "acceptable_classes": [
     "application.applicationcomponent"
    ],
-   "data": {
-    "software_type": "middleware"
-   },
    "evidence": [
     {
      "quote": "Sidekiq is a Ruby background job processor that pulls jobs from the Redis queue and processes them.",
@@ -1045,9 +1170,6 @@
    "class": "technology.systemsoftware",
    "tier": "core",
    "description": "The non-persistent key-value store holding session data, cache and background job queues.",
-   "data": {
-    "software_type": "cache"
-   },
    "evidence": [
     {
      "quote": "Redis is packaged to provide a place to store:",
@@ -1082,6 +1204,18 @@
    "data": {
     "software_type": "dbms"
    },
+   "data_evidence": {
+    "software_type": {
+     "quote": "The GitLab application uses PostgreSQL for persistent database information",
+     "start": 1911,
+     "end": 1985,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.032180Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "The GitLab application uses PostgreSQL for persistent database information",
@@ -1106,9 +1240,6 @@
    "class": "technology.systemsoftware",
    "tier": "core",
    "description": "A service discovery and configuration tool used for database node discovery and failover.",
-   "data": {
-    "software_type": "middleware"
-   },
    "evidence": [
     {
      "quote": "Consul is a tool for service discovery and configuration.",
@@ -1128,9 +1259,6 @@
    "class": "technology.systemsoftware",
    "tier": "core",
    "description": "A lightweight connection pooler for PostgreSQL.",
-   "data": {
-    "software_type": "middleware"
-   },
    "evidence": [
     {
      "quote": "Lightweight connection pooler for PostgreSQL.",
@@ -1150,9 +1278,6 @@
    "class": "technology.systemsoftware",
    "tier": "core",
    "description": "Manages leader selection and replication for the highly available PostgreSQL cluster.",
-   "data": {
-    "software_type": "middleware"
-   },
    "evidence": [
     {
      "quote": "Manage PostgreSQL HA cluster leader selection and replication",
@@ -1172,9 +1297,6 @@
    "class": "technology.systemsoftware",
    "tier": "core",
    "description": "A distributed search engine that provides improved search within GitLab.",
-   "data": {
-    "software_type": "dbms"
-   },
    "evidence": [
     {
      "quote": "Elasticsearch is a distributed RESTful search engine built for the cloud.",
@@ -1200,6 +1322,21 @@
    "acceptable_classes": [
     "technology.technologyservice"
    ],
+   "data": {
+    "software_type": "dbms"
+   },
+   "data_evidence": {
+    "software_type": {
+     "quote": "Time-series database, metrics collection, and query service",
+     "start": 15619,
+     "end": 15678,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.137820Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Prometheus is a time-series tool that helps GitLab administrators expose metrics about the individual processes used to provide GitLab the service.",
@@ -1482,9 +1619,6 @@
    "aliases": [
     "Linux"
    ],
-   "data": {
-    "software_type": "operating-system"
-   },
    "evidence": [
     {
      "quote": "A typical install of GitLab is on GNU/Linux",
@@ -1621,6 +1755,18 @@
    "data": {
     "service_type": "storage"
    },
+   "data_evidence": {
+    "service_type": {
+     "quote": "S3-compatible object storage service",
+     "start": 17140,
+     "end": 17176,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.325058Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "GitLab requires an S3-compatible object storage for storing data such as CI artifacts, LFS objects, uploads, and container registry images.",
@@ -1642,6 +1788,18 @@
    "description": "A cloud-managed object storage service commonly used with GitLab.",
    "data": {
     "service_type": "storage"
+   },
+   "data_evidence": {
+    "service_type": {
+     "quote": "Cloud-managed services such as Amazon S3, Google Cloud Storage, and Azure Blob Storage are commonly used",
+     "start": 28859,
+     "end": 28963,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.425153Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
    },
    "evidence": [
     {
@@ -1665,6 +1823,18 @@
    "data": {
     "service_type": "storage"
    },
+   "data_evidence": {
+    "service_type": {
+     "quote": "Cloud-managed services such as Amazon S3, Google Cloud Storage, and Azure Blob Storage are commonly used",
+     "start": 28859,
+     "end": 28963,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.518656Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Google Cloud Storage",
@@ -1686,6 +1856,18 @@
    "description": "A cloud-managed object storage service commonly used with GitLab.",
    "data": {
     "service_type": "storage"
+   },
+   "data_evidence": {
+    "service_type": {
+     "quote": "Cloud-managed services such as Amazon S3, Google Cloud Storage, and Azure Blob Storage are commonly used",
+     "start": 28859,
+     "end": 28963,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.605013Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
    },
    "evidence": [
     {
@@ -1709,9 +1891,6 @@
    "aliases": [
     "SMTP"
    ],
-   "data": {
-    "service_type": "messaging"
-   },
    "evidence": [
     {
      "quote": "SMTP[SMTP Gateway]",
@@ -1734,9 +1913,6 @@
    "aliases": [
     "Runway service"
    ],
-   "data": {
-    "service_type": "compute"
-   },
    "evidence": [
     {
      "quote": "deployed via our Runway service",
@@ -1812,9 +1988,6 @@
     "TCP 80, 443",
     "Web HTTP Requests interface"
    ],
-   "data": {
-    "protocol": "https"
-   },
    "evidence": [
     {
      "quote": "HTTP -- TCP 80, 443 --> NGINX",
@@ -1846,6 +2019,18 @@
    "data": {
     "protocol": "tcp"
    },
+   "data_evidence": {
+    "protocol": {
+     "quote": "SSH -- TCP 22 --> GitLabShell",
+     "start": 5277,
+     "end": 5306,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.693387Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "SSH -- TCP 22 --> GitLabShell",
@@ -1876,9 +2061,6 @@
    "acceptable_classes": [
     "technology.technologyinterface"
    ],
-   "data": {
-    "path_type": "point-to-point"
-   },
    "evidence": [
     {
      "quote": "By default, communication between Puma and Workhorse is via a Unix domain socket, but forwarding\nrequests via TCP is also supported.",
@@ -1948,9 +2130,6 @@
     "Omnibus",
     "official Linux package"
    ],
-   "data": {
-    "artifact_type": "archive"
-   },
    "evidence": [
     {
      "quote": "which is deployed using our\nofficial GitLab Helm chart and the official Linux package",
@@ -1979,9 +2158,6 @@
     "GitLab chart",
     "Charts"
    ],
-   "data": {
-    "artifact_type": "archive"
-   },
    "evidence": [
     {
      "quote": "add support for your feature or service to\nthe official GitLab Helm chart",
@@ -2054,6 +2230,18 @@
    "data": {
     "artifact_type": "configuration"
    },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "`gitlab.yml`: GitLab Rails configuration",
+     "start": 43672,
+     "end": 43712,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.797318Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "`gitlab.yml`: GitLab Rails configuration",
@@ -2081,6 +2269,18 @@
    "data": {
     "artifact_type": "configuration"
    },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "configuration files include:\n\n- `gitlab.yml`: GitLab Rails configuration\n- `puma.rb`: Puma web server settings",
+     "start": 43640,
+     "end": 43750,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.887343Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "`puma.rb`: Puma web server settings",
@@ -2102,6 +2302,18 @@
    "description": "The database connection settings file.",
    "data": {
     "artifact_type": "configuration"
+   },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "configuration files include:\n\n- `gitlab.yml`: GitLab Rails configuration\n- `puma.rb`: Puma web server settings\n- `database.yml`: Database connection settings",
+     "start": 43640,
+     "end": 43797,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:49.976018Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
    },
    "evidence": [
     {
@@ -2128,6 +2340,18 @@
    "data": {
     "artifact_type": "configuration"
    },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "GitLab Shell has a configuration file at `/home/git/gitlab-shell/config.yml`.",
+     "start": 43799,
+     "end": 43876,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.073530Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "GitLab Shell has a configuration file at `/home/git/gitlab-shell/config.yml`.",
@@ -2153,6 +2377,18 @@
    "data": {
     "artifact_type": "file"
    },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "the SSH server reads from the\n`~git/.ssh/authorized_keys` file",
+     "start": 39311,
+     "end": 39373,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.157390Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "the SSH server reads from the\n`~git/.ssh/authorized_keys` file to determine what command to run for a given\nSSH session",
@@ -2177,6 +2413,18 @@
    ],
    "data": {
     "artifact_type": "script"
+   },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "The GitLab init script starts and stops Puma and Sidekiq",
+     "start": 41870,
+     "end": 41926,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.245151Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
    },
    "evidence": [
     {
@@ -2712,6 +2960,18 @@
    "data": {
     "provider": "ldap"
    },
+   "data_evidence": {
+    "provider": {
+     "quote": "Authenticate users against centralized LDAP directory",
+     "start": 16924,
+     "end": 16977,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.379678Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Authenticate users against centralized LDAP directory",
@@ -2731,9 +2991,6 @@
    "class": "security.authenticationconfig",
    "tier": "supporting",
    "description": "SSH connections all authenticate as the git user; the presented SSH key (or certificate) identifies the GitLab user.",
-   "data": {
-    "provider": "local"
-   },
    "evidence": [
     {
      "quote": "To the SSH server, all connections are authenticated as the `git` user; GitLab\nusers are differentiated by the SSH key presented by the client.",
@@ -2756,9 +3013,6 @@
    "aliases": [
     "SSH certificates"
    ],
-   "data": {
-    "provider": "local"
-   },
    "evidence": [
     {
      "quote": "SSH certificates may be used",
@@ -2784,6 +3038,18 @@
    ],
    "data": {
     "type": "system"
+   },
+   "data_evidence": {
+    "type": {
+     "quote": "All these components should run as different system users to GitLab\n(for example, `postgres`, `redis`, and `www-data`, instead of `git`).",
+     "start": 41213,
+     "end": 41350,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.470956Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
    },
    "evidence": [
     {
@@ -2818,9 +3084,6 @@
     "product.persona",
     "business.businessrole"
    ],
-   "data": {
-    "type": "human"
-   },
    "evidence": [
     {
      "quote": "GitLab provides two \"interfaces\" for end users to access the service:",
@@ -2844,9 +3107,6 @@
     "motivation.constraint",
     "motivation.principle"
    ],
-   "data": {
-    "requirement_type": "non-functional"
-   },
    "evidence": [
     {
      "quote": "All these components should run as different system users to GitLab\n(for example, `postgres`, `redis`, and `www-data`, instead of `git`).",
@@ -2905,6 +3165,21 @@
    "acceptable_classes": [
     "technology.systemsoftware"
    ],
+   "data": {
+    "engine": "PostgreSQL"
+   },
+   "data_evidence": {
+    "engine": {
+     "quote": "Praefect <--> PraefectPGSQL[PostgreSQL]",
+     "start": 8339,
+     "end": 8378,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.568128Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "Praefect <--> PraefectPGSQL[PostgreSQL]",
@@ -2950,9 +3225,6 @@
     "API-first",
     "Exchange information through APIs, not files"
    ],
-   "data": {
-    "category": "architecture"
-   },
    "evidence": [
     {
      "quote": "Since components written with the API-first philosophy in mind are compatible with both methods",
@@ -2980,9 +3252,6 @@
    "acceptable_classes": [
     "motivation.requirement"
    ],
-   "data": {
-    "category": "architecture"
-   },
    "evidence": [
     {
      "quote": "all\nnew features and services must be written to consider Kubernetes compatibility first",
@@ -3006,9 +3275,6 @@
     "motivation.assessment",
     "motivation.driver"
    ],
-   "data": {
-    "constraint_type": "technical"
-   },
    "evidence": [
     {
      "quote": "Shared files are not an option for the application running on the Kubernetes\n  platform.",
@@ -3105,9 +3371,6 @@
    "acceptable_classes": [
     "motivation.requirement"
    ],
-   "data": {
-    "category": "development"
-   },
    "evidence": [
     {
      "quote": "Managing settings in UI is usually a better user experience compared to managing configuration files.",
@@ -3332,6 +3595,21 @@
    "class": "motivation.principle",
    "tier": "supporting",
    "description": "",
+   "data": {
+    "category": "architecture"
+   },
+   "data_evidence": {
+    "category": {
+     "quote": "the shared state between services needs to be carefully considered when\narchitecting new features and adding new components",
+     "start": 3947,
+     "end": 4070,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.661692Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "In other words, the shared state between services needs to be carefully considered when",
@@ -3389,6 +3667,21 @@
    "class": "technology.artifact",
    "tier": "supporting",
    "description": "",
+   "data": {
+    "artifact_type": "configuration"
+   },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "GitLab has configuration files located in `/home/git/gitlab/config/*`.",
+     "start": 43549,
+     "end": 43619,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.761429Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "GitLab has configuration files located in `/home/git/gitlab/config/*`.",
@@ -3487,6 +3780,21 @@
    "class": "technology.artifact",
    "tier": "supporting",
    "description": "",
+   "data": {
+    "artifact_type": "script"
+   },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "### Init scripts of the services",
+     "start": 41836,
+     "end": 41868,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:50.843848Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "$ /etc/init.d/postgresql",
@@ -3582,6 +3890,21 @@
    "class": "technology.artifact",
    "tier": "supporting",
    "description": "",
+   "data": {
+    "artifact_type": "script"
+   },
+   "data_evidence": {
+    "artifact_type": {
+     "quote": "### Init scripts of the services",
+     "start": 41836,
+     "end": 41868,
+     "checked": {
+      "by": "user",
+      "at": "2026-12-15T14:47:57.359198Z",
+      "proposal": "6ce5ffce-d573-482e-9228-7c89d621c99f"
+     }
+    }
+   },
    "evidence": [
     {
      "quote": "SSH daemon:\n\n```plaintext\n/etc/init.d/sshd",

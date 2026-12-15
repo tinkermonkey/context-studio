@@ -57,6 +57,11 @@ export function isElement(operation: ProposedOperation): boolean {
   return operation.op === "create" && operation.kind === "individual";
 }
 
+/** An update of an existing individual (its values, title or classes). */
+export function isIndividualUpdate(operation: ProposedOperation): boolean {
+  return operation.op === "update" && operation.kind === "individual";
+}
+
 export function isRelationship(operation: ProposedOperation): boolean {
   return operation.kind === "relationship";
 }

@@ -13613,6 +13613,16 @@
   predicate: serves
   layer: product
   category: structural
+- source: product.feature.benchmark-scores-attribute-values
+  target: product.softwarecapability.extraction-benchmarking
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.benchmark-scores-attribute-values
+  target: product.milestone.extractions-attribute-fill-measured
+  predicate: scheduled-for
+  layer: product
+  category: structural
 - source: product.feature.capture-the-why-in-review
   target: product.softwarecapability.proposal-review-and-apply
   predicate: realizes
@@ -15101,6 +15111,11 @@
   layer: product
   category: structural
 - source: product.userworkflow.check-benchmark-gold-workflow
+  target: product.workflowstep.check-the-attribute-values
+  predicate: composes
+  layer: product
+  category: structural
+- source: product.userworkflow.check-benchmark-gold-workflow
   target: product.workflowstep.check-the-spurious-candidates
   predicate: composes
   layer: product
@@ -15275,6 +15290,11 @@
   category: structural
 - source: product.workflowstep.ask-the-agent-about-the-model
   target: product.feature.mcp-integration-settings
+  predicate: uses
+  layer: product
+  category: structural
+- source: product.workflowstep.check-the-attribute-values
+  target: product.feature.benchmark-scores-attribute-values
   predicate: uses
   layer: product
   category: structural
@@ -16964,6 +16984,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.attribute-values-are-scored-on-found-individuals
+  target: product.feature.benchmark-scores-attribute-values
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
 - source: testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding
   target: business.businessservice.pipeline-benchmarking-service
   predicate: tests
@@ -17800,6 +17826,12 @@
   category: structural
 - source: testing.testcasesketch.test-list-demo-datasets-test-each-dataset-says-who-it-is-for
   target: application.applicationcomponent.canon-demo-dataset-loader
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.the-attribute-check-proposes-values-and-writes-the-verdicts-back
+  target: application.applicationprocess.benchmark-gold-write-back
   predicate: tests
   layer: testing
   targetLayer: application

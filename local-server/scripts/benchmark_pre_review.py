@@ -639,6 +639,7 @@ def record_benchmark(arm: str) -> None:
                         cast(LLMProvider, _Chain(replays, recorder)),
                         document_id,
                         cast(BenchmarkTarget, target),
+                        attribute_fill=False,  # recorded before #2084: no fill_attributes call
                     )
                 )
             except Exception as exc:  # a failed take records nothing, so it is recorded again
@@ -696,6 +697,7 @@ def score_benchmark_take(arm: str, document_id: str, take: int) -> dict[str, Any
                 cast(LLMProvider, chain),
                 document_id,
                 cast(BenchmarkTarget, target),
+                attribute_fill=False,  # recorded before #2084: no fill_attributes call
             )
         )
     except Exception as exc:
