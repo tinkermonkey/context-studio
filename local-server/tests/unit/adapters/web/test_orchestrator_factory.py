@@ -17,10 +17,8 @@ from adapters.factories.orchestrator_factory import (
 )
 from domain.pipelines.bootstrap import register_pipelines
 from domain.pipelines.entities import PipelineRunStatus, PipelineType
-from domain.pipelines.individual_extraction.orchestrator import (
-    IndividualExtractionOrchestrator,
-    IndividualExtractionState,
-)
+from domain.pipelines.individual_extraction.find_then_type import FindThenTypeOrchestrator
+from domain.pipelines.individual_extraction.orchestrator import IndividualExtractionState
 from domain.pipelines.orchestration.noop import (
     NoOpPipelineOrchestrator,
     NoOpPipelineState,
@@ -135,23 +133,23 @@ class TestCreateOrchestratorNoOp:
 
 
 class TestCreateOrchestratorIndividualExtraction:
-    """Test create_orchestrator for IndividualExtractionOrchestrator."""
+    """Test create_orchestrator for an individual extraction implementation (find-then-type)."""
 
     def test_creates_with_extraction_service(
         self,
         mock_llm_provider,
         mock_extraction_service,
     ):
-        """Test that IndividualExtractionOrchestrator is created with extraction_service."""
+        """Test that FindThenTypeOrchestrator is created with extraction_service."""
         services = {"extraction_service": mock_extraction_service}
 
         orchestrator = create_orchestrator(
-            IndividualExtractionOrchestrator,
+            FindThenTypeOrchestrator,
             llm_provider=mock_llm_provider,
             services=services,
         )
 
-        assert isinstance(orchestrator, IndividualExtractionOrchestrator)
+        assert isinstance(orchestrator, FindThenTypeOrchestrator)
         assert orchestrator._llm_provider is mock_llm_provider
         assert orchestrator._extraction_service is mock_extraction_service
 
@@ -159,7 +157,7 @@ class TestCreateOrchestratorIndividualExtraction:
         """Test that ValueError is raised when extraction_service is missing."""
         with pytest.raises(ValueError) as exc_info:
             create_orchestrator(
-                IndividualExtractionOrchestrator,
+                FindThenTypeOrchestrator,
                 llm_provider=mock_llm_provider,
                 services={},
             )
@@ -172,7 +170,7 @@ class TestCreateOrchestratorIndividualExtraction:
 
         with pytest.raises(ValueError) as exc_info:
             create_orchestrator(
-                IndividualExtractionOrchestrator,
+                FindThenTypeOrchestrator,
                 llm_provider=mock_llm_provider,
                 services=services,
             )
@@ -185,7 +183,7 @@ class TestCreateOrchestratorIndividualExtraction:
 
         with pytest.raises(ValueError) as exc_info:
             create_orchestrator(
-                IndividualExtractionOrchestrator,
+                FindThenTypeOrchestrator,
                 llm_provider=mock_llm_provider,
                 services=services,
             )
@@ -203,12 +201,12 @@ class TestCreateOrchestratorIndividualExtraction:
         }
 
         orchestrator = create_orchestrator(
-            IndividualExtractionOrchestrator,
+            FindThenTypeOrchestrator,
             llm_provider=mock_llm_provider,
             services=services,
         )
 
-        assert isinstance(orchestrator, IndividualExtractionOrchestrator)
+        assert isinstance(orchestrator, FindThenTypeOrchestrator)
         assert orchestrator._run_id == "test-run-789"
         assert orchestrator._status_writer is mock_status_writer
 
@@ -950,7 +948,7 @@ class TestASelectedRunRecordsItsOrigin:
     def resolver(self):
         return register_pipelines(PipelineImplementationRegistry(), PipelineConfigurationRegistry())
 
-    @pytest.mark.parametrize("implementation_id", ["default", "find_then_type"])
+    @pytest.mark.parametrize("implementation_id", ["single_call", "find_then_type"])
     def test_an_extraction_proposes_through_a_service_recording_the_origin(
         self, resolver, implementation_id, mock_llm_provider
     ):

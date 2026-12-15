@@ -2,27 +2,15 @@
 
 This document describes the benchmarking iteration loop for knowledge graph extraction pipeline improvements.
 
+> **Removed in #2182:** `make benchmark-experiment`, `scripts/run_benchmark.py` (the TekGen and WebNLG runs) and `configs/extraction-default.json`, with the two-pass implementation they ran. The Makefile keeps only `make benchmark-canon`. The sections below on the experiment target, promoting a config and the agent workflow are kept as the record of how it worked. To measure an individual-extraction change today, replay the extraction benchmark (`python scripts/benchmark_replay.py`; see `local-server/experiments/README.md`).
+
 ## Quick Start
 
 From the `local-server/` directory:
 
 ```bash
-# 1. Create an experimental config by copying the default as a starting point
-cp configs/extraction-default.json configs/extraction-experimental.json
-
-# 2. Edit the experimental config with your hypothesis changes
-vim configs/extraction-experimental.json
-
-# 3. Run the benchmark experiment (both datasets, auto-diff against baseline)
-make benchmark-experiment PIPELINE=configs/extraction-experimental.json
-
-# 4. Review the output summary and decision guidance
-
-# 5. If results are broadly positive, promote the config to default
-cp configs/extraction-experimental.json configs/extraction-default.json
-
-# 6. Append entry to iteration log
-vim logs/extraction-iteration-log.md
+# The canon benchmark, the one target the Makefile still has
+make benchmark-canon
 ```
 
 ## How It Works
@@ -52,7 +40,7 @@ Supported parameters:
 - `user_prompt_template`: User message template (can contain `{ontology}` and `{text}` placeholders)
 - `seed`: Optional integer for reproducible generation (passed to model if supported)
 
-### 2. Run Benchmark Experiment
+### 2. Run Benchmark Experiment (removed in #2182, except `make benchmark-canon`)
 
 ```bash
 make benchmark-experiment PIPELINE=configs/extraction-experimental.json
@@ -131,7 +119,7 @@ canon avg-F1 *and* maintain TekGen/WebNLG F1 within ±0.02 to be promoted.
 A canon improvement at the cost of a Text2KG regression is not net positive;
 both are valid baselines.
 
-### 4. Promote to Default (if improved)
+### 4. Promote to Default (if improved; removed in #2182)
 
 ```bash
 cp configs/extraction-experimental.json configs/extraction-default.json
@@ -155,7 +143,9 @@ Add a new entry to `logs/extraction-iteration-log.md` using the template:
 - Decision: promote to default / revert / investigate further
 ```
 
-## Caching
+## Caching (removed)
+
+This section is part of the record: nothing in the code reads or writes `.benchmark-cache/` any more, and the runner it cached for was removed in #2182. Benchmark replays today read their recordings from cassettes instead (`python scripts/benchmark_replay.py`).
 
 ### How It Works
 
@@ -201,8 +191,7 @@ make benchmark-experiment PIPELINE=configs/extraction-experimental.json
 ```
 local-server/
 ├── configs/
-│   ├── extraction-default.json      (production config)
-│   └── extraction-experimental.json (created on-demand for iterations, not in git)
+│   └── extraction-*.json            (the pipeline configurations)
 ├── datafiles/
 │   └── canon/
 │       └── software_architecture/   (canon corpus: canon.json + paper_*.json × 15)
@@ -240,7 +229,7 @@ wrong.
 
 ## Workflow for Agents
 
-Agents can drive the full loop by:
+(Removed in #2182 with `make benchmark-experiment`; for individual extraction the agent-driven loop is Loop C, `.claude/workflows/karpathy-loop.js`.) Agents drove the full loop by:
 
 1. **Read** latest baseline from `reports/baseline-comparison.json`
 2. **Read** iteration log from `logs/extraction-iteration-log.md`
@@ -298,8 +287,8 @@ Future iterations of this workflow can integrate with CI/CD:
 ## References
 
 - **Iteration Log:** `logs/extraction-iteration-log.md`
-- **Benchmark Script:** `scripts/run_benchmark.py`
+- **Benchmark Script:** `scripts/run_benchmark.py` (removed in #2182)
+- **Canon Benchmark Script:** `scripts/run_canon_benchmark.py`
 - **Comparison Script:** `scripts/compare_benchmarks.py`
 - **Diff Script:** `scripts/diff_benchmarks.py`
 - **Makefile:** `Makefile`
-- **Cache Module:** `adapters/llm/prompt_cache.py`

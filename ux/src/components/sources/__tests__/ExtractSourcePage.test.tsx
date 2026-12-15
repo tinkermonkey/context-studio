@@ -30,12 +30,12 @@ vi.mock("@/components/ui/Toast", () => ({
 const house = createTaxonomy({ id: "tax-house", identifier: "house", title: "House" });
 const home = createDataset({ id: "ds-home", taxonomy_id: "tax-house", identifier: "home" });
 const cabin = createDataset({ id: "ds-cabin", taxonomy_id: "tax-house", identifier: "cabin" });
-// The default configuration of the implementation that is called "default".
+// The default configuration of the single_call implementation.
 const defaultConfig = createConfiguration({ is_default: true });
-const openRouterConfig = createConfiguration({
+const singleCallOtherConfig = createConfiguration({
   id: "cfg-3",
-  config_ref: "extraction-openrouter-default",
-  provider: "openrouter",
+  config_ref: "single-call-other-model",
+  model: "claude-sonnet",
 });
 const disabledConfig = createConfiguration({
   id: "cfg-4",
@@ -64,9 +64,9 @@ const findThenTypeConfig = createConfiguration({
   is_default: true,
 });
 // Here find_then_type is the default implementation (on the server it is
-// single_call), and the two-pass one is merely called "default". The default
-// is listed last among those offered, so the page can rely on neither the
-// name nor the order: it follows is_default.
+// single_call). The default is listed last among those offered, so the page
+// can rely on neither the order nor which one the server makes its default:
+// it follows is_default.
 const IMPLEMENTATIONS = [
   {
     id: "text_only",
@@ -76,9 +76,9 @@ const IMPLEMENTATIONS = [
     extracts_sources: false,
   },
   {
-    id: "default",
+    id: "single_call",
     pipeline_type: "individual_extraction",
-    source_configuration: "extraction-default",
+    source_configuration: "extraction-single-call",
     is_default: false,
     extracts_sources: true,
   },
@@ -99,12 +99,14 @@ const schemaAltConfig = createConfiguration({
   id: "cfg-s2",
   config_ref: "schema-extraction-alt",
   pipeline_type: "schema_extraction",
+  implementation_id: "default",
   model: "claude-opus",
 });
 const schemaConfig = createConfiguration({
   id: "cfg-s1",
   config_ref: "schema-extraction-default",
   pipeline_type: "schema_extraction",
+  implementation_id: "default",
   model: "gemini-flash",
   is_default: true,
 });
@@ -132,7 +134,7 @@ function serve({
   taxonomy = house,
   configs = [
     defaultConfig,
-    openRouterConfig,
+    singleCallOtherConfig,
     disabledConfig,
     openConfig,
     findThenTypeOtherConfig,
@@ -251,7 +253,7 @@ describe("ExtractSourcePage — configure", () => {
       "true",
     );
     // The implementations that can extract a source (text_only can't), with the one
-    // the API marks as default chosen: find_then_type, not the one called "default".
+    // the API marks as default chosen: find_then_type, not the one listed first.
     const implementation = screen.getByTestId("extract-implementation");
     expect(implementation).toHaveAccessibleName("Individual extraction: implementation");
     expect(screen.getByTestId("extract-picker")).toHaveAccessibleName("Individual extraction");
@@ -260,7 +262,7 @@ describe("ExtractSourcePage — configure", () => {
       within(implementation)
         .getAllByRole("option")
         .map((o) => o.getAttribute("value")),
-    ).toEqual(["default", "find_then_type"]);
+    ).toEqual(["single_call", "find_then_type"]);
     const config = screen.getByTestId("extract-configuration");
     expect(config).toHaveAccessibleName("Individual extraction: configuration");
     // Its default configuration, though another is listed first.
@@ -409,25 +411,25 @@ describe("ExtractSourcePage — configure", () => {
     await waitFor(() => expect(config).toHaveValue("extraction-find-then-type"));
     await user.selectOptions(config, "find-then-type-other-model");
 
-    await user.selectOptions(implementation, "default");
+    await user.selectOptions(implementation, "single_call");
 
     // The configuration chosen for the other implementation is dropped for
     // this one's default; its disabled configuration is not offered.
-    expect(implementation).toHaveValue("default");
-    await waitFor(() => expect(config).toHaveValue("extraction-default"));
+    expect(implementation).toHaveValue("single_call");
+    await waitFor(() => expect(config).toHaveValue("extraction-single-call"));
     expect(
       within(config)
         .getAllByRole("option")
         .map((o) => o.getAttribute("value")),
-    ).toEqual(["extraction-default", "extraction-openrouter-default"]);
-    expect(configRequests).toEqual(["find_then_type", "default"]);
+    ).toEqual(["extraction-single-call", "single-call-other-model"]);
+    expect(configRequests).toEqual(["find_then_type", "single_call"]);
 
     await user.click(screen.getByTestId("extract-start"));
     await waitFor(() => expect(extractBodies).toHaveLength(1));
     expect(extractBodies[0]).toEqual({
       dataset: "ds-home",
-      implementation_id: "default",
-      configuration_ref: "extraction-default",
+      implementation_id: "single_call",
+      configuration_ref: "extraction-single-call",
       schema: false,
       skip_boilerplate: true,
     });
@@ -448,7 +450,7 @@ describe("ExtractSourcePage — configure", () => {
       "The provider refused the request.",
     );
 
-    await user.selectOptions(implementation, "default");
+    await user.selectOptions(implementation, "single_call");
     expect(screen.queryByText("The provider refused the request.")).not.toBeInTheDocument();
   });
 
@@ -593,7 +595,7 @@ describe("ExtractSourcePage — progress and result", () => {
     expect(bar).toHaveAttribute("aria-valuenow", "33");
     expect(bar).toHaveClass("progress-bar--amber");
     expect(screen.getByTestId("extract-run-tally")).toHaveTextContent(
-      "run run-1234 · individual_extraction · extraction-default",
+      "run run-1234 · individual_extraction · extraction-single-call",
     );
 
     expect(within(screen.getByTestId("extract-chunk-1")).getByText("read")).toHaveClass(

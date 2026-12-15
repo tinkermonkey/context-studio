@@ -1,70 +1,24 @@
 """
-Default stage prompts for LLM individual extraction (ExtractionService.extract_triples).
+Default stage prompts for LLM individual extraction.
 
-Pass 1 identifies and types the individuals a text mentions; pass 2 derives
-the relationships between them. A pipeline configuration can override either
-through ``stage_prompts``; see domain/pipelines/stage_prompts.py.
+The find-then-type shape (domain/extraction/find_then_type.py) finds what a
+text mentions without typing it, then types each mention against the
+ontology's whole class catalog. The single-call shape
+(domain/extraction/single_call.py) finds and types every individual of a whole
+text in one call against the whole class catalog with full definitions. Both
+then derive the relationships between the individuals they typed with the
+same relate stage (``DERIVE_RELATIONSHIPS``). A pipeline configuration can
+override any stage through ``stage_prompts``; see
+domain/pipelines/stage_prompts.py.
 
-The find-then-type shape (domain/extraction/find_then_type.py) has stages of
-its own for pass 1: one finds what a text mentions without typing it, one
-types each mention against the ontology's whole class catalog. Its
-relationships are pass 2, unchanged.
-
-The single-call shape (domain/extraction/single_call.py) has one stage of its
-own for pass 1: one call finds and types every individual of a whole text
-against the whole class catalog with full definitions. Its relationships are
-pass 2 too.
-
-The defaults render byte-identical to the prompts recorded in the quality-test
+The defaults render byte-identical to the prompts recorded in the benchmark
 cassettes, so changing a default invalidates those recordings. That includes
 the indentation inside the user templates.
 """
 
 from domain.pipelines.stage_prompts import StageDefinition, StagePrompt
 
-IDENTIFY_INDIVIDUALS = "identify_individuals"
 DERIVE_RELATIONSHIPS = "derive_relationships"
-
-_IDENTIFY_SYSTEM = """You are an expert knowledge graph extraction assistant.
-Your task is to identify the individuals a text mentions, scoped to an ontology context.
-
-Extract triples in the following JSON format:
-{
-  "triples": [
-    {
-      "subject": {"kind": "individual", "id": "...", "label": "...", "class_id": "..."},
-      "predicate": {"property_definition_id": "...", "label": "is_a"},
-      "object": {"kind": "class", "id": "...", "label": "..."},
-      "confidence": 0.95,
-      "provenance": {"text_offset_start": 0, "text_offset_end": 10, "raw": "..."}
-    }
-  ]
-}
-
-For each extracted triple, set provenance.raw to an exact, verbatim substring from
-the source text (not a paraphrase), and set text_offset_start/text_offset_end to the
-best-effort character positions of that substring.
-
-Extract every distinct individual (a concrete named thing, concept, or component)
-the text mentions. For each individual, emit exactly one typing triple: subject =
-the individual, predicate.label = "is_a", object = the ontology class it belongs to.
-For an "is_a" triple, object.kind must be "class" and object.label MUST be one of
-the class references listed in the prompt, copied EXACTLY (do not invent, rename,
-pluralize, or reformat class references). Every distinct individual the text
-mentions MUST appear: when no listed class fits well, still emit the individual,
-choosing the CLOSEST listed class rather than omitting it — never drop an
-individual for lack of a perfect type. Do NOT emit relationship triples between
-individuals in this step.
-
-Return only valid JSON. If no individuals can be extracted, return {"triples": []}."""
-
-_IDENTIFY_USER = """Identify the individuals in the following text, scoped to the ontology
-        context provided.
-
-Text:
-{text}
-
-{grounding}"""
 
 _DERIVE_SYSTEM = """You are an expert knowledge graph extraction assistant.
 Your task is to state the relationships a text asserts between a fixed set of
@@ -113,43 +67,27 @@ Ontology: {ontology}
 Identified individuals:
 {individuals}{allowed}"""
 
-INDIVIDUAL_EXTRACTION_STAGES: tuple[StageDefinition, ...] = (
-    StageDefinition(
-        key=IDENTIFY_INDIVIDUALS,
-        label="Identify individuals",
-        description=(
-            "Pass 1: lists every individual the text mentions and types each one "
-            "against the ontology's classes."
-        ),
-        placeholders={
-            "text": "The source text",
-            "grounding": (
-                "The ontology title and, when it has classes, the class catalog "
-                "relevant to the text"
-            ),
-        },
-        default=StagePrompt(system=_IDENTIFY_SYSTEM, user=_IDENTIFY_USER),
+# The relate stage both implementations share: the relationships between the
+# individuals typed in a chunk
+DERIVE_RELATIONSHIPS_STAGE = StageDefinition(
+    key=DERIVE_RELATIONSHIPS,
+    label="Derive relationships",
+    description=(
+        "States the relationships the text asserts between the typed "
+        "individuals, using the predicates the ontology allows."
     ),
-    StageDefinition(
-        key=DERIVE_RELATIONSHIPS,
-        label="Derive relationships",
-        description=(
-            "Pass 2: states the relationships the text asserts between the "
-            "identified individuals, using the predicates the ontology allows."
+    placeholders={
+        "predicate_instruction": (
+            "(system prompt) How to choose predicate.label: from the subject "
+            "class's predicates, from the ontology's predicates, or free-form "
+            "when the ontology defines none"
         ),
-        placeholders={
-            "predicate_instruction": (
-                "(system prompt) How to choose predicate.label: from the subject "
-                "class's predicates, from the ontology's predicates, or free-form "
-                "when the ontology defines none"
-            ),
-            "text": "The source text",
-            "ontology": "The ontology title",
-            "individuals": "The identified individuals, one per line with their class",
-            "allowed": "The allowed predicates block (empty when the ontology defines none)",
-        },
-        default=StagePrompt(system=_DERIVE_SYSTEM, user=_DERIVE_USER),
-    ),
+        "text": "The source text",
+        "ontology": "The ontology title",
+        "individuals": "The identified individuals, one per line with their class",
+        "allowed": "The allowed predicates block (empty when the ontology defines none)",
+    },
+    default=StagePrompt(system=_DERIVE_SYSTEM, user=_DERIVE_USER),
 )
 
 FIND_MENTIONS = "find_mentions"
@@ -241,7 +179,7 @@ FIND_THEN_TYPE_STAGES: tuple[StageDefinition, ...] = (
         },
         default=StagePrompt(system=_TYPE_SYSTEM, user=_TYPE_USER),
     ),
-    next(stage for stage in INDIVIDUAL_EXTRACTION_STAGES if stage.key == DERIVE_RELATIONSHIPS),
+    DERIVE_RELATIONSHIPS_STAGE,
 )
 
 FIND_INDIVIDUALS = "find_individuals"
@@ -249,7 +187,7 @@ FIND_INDIVIDUALS = "find_individuals"
 # The prompt of the one call that finds and types a whole document's
 # individuals (domain/extraction/single_call.py), from the head-to-head's arm B
 # (documentation/extraction/experiments/2026-11-15-head-to-head.md) without its
-# relationships: those are pass 2, as for find-then-type.
+# relationships: the relate stage states those, as for find-then-type.
 _FIND_INDIVIDUALS_SYSTEM = """You are an expert knowledge graph extraction assistant.
 Your task is to read one document and list, for a model of its subject in the ontology
 below, every individual the document states.
@@ -308,7 +246,7 @@ SINGLE_CALL_STAGES: tuple[StageDefinition, ...] = (
         },
         default=StagePrompt(system=_FIND_INDIVIDUALS_SYSTEM, user=_FIND_INDIVIDUALS_USER),
     ),
-    next(stage for stage in INDIVIDUAL_EXTRACTION_STAGES if stage.key == DERIVE_RELATIONSHIPS),
+    DERIVE_RELATIONSHIPS_STAGE,
 )
 
 PRE_REVIEW = "pre_review"

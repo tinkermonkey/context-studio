@@ -5,12 +5,11 @@ Read/write helpers for `local-server/experiments/ledger.jsonl` — one JSON
 line per experiment (accepted and rejected), in the exact shape specified by
 `documentation/karpathy_loop_design.md` §8:
 
-    {"experiment_id": "12-default-full_class_catalog", "iteration": 12,
-     "implementation": "default", "configuration": "extraction-openrouter-default",
+    {"experiment_id": "12-find_then_type-full_class_catalog", "iteration": 12,
+     "implementation": "find_then_type", "configuration": "extraction-find-then-type",
      "hypothesis": "full_class_catalog",
-     "variant": "default+full_class_catalog", "diff_stat": "...", "base_commit": "...",
+     "variant": "find_then_type+full_class_catalog", "diff_stat": "...", "base_commit": "...",
      "dev": {"typed_f1": 0.41, "f1": 0.58}, "holdout": {"typed_f1": 0.37, "f1": 0.55},
-     "guard": {"applies": true, "strict_f1": 0.92, "soft_f1": 0.93},
      "decision": "accepted", "reason": "", "cost_usd": 0.11, "agent": "worktree-2"}
 
 Entries the loop writes also carry `incumbent` (the dev and holdout measures
@@ -21,24 +20,22 @@ by `experiments/campaign.py` (the loop's record step), which `render` filters on
 measured: the pipeline implementation and the configuration it ran with, the
 pair every run is selected by. An experiment entry must carry both.
 
-`dev` and `holdout` are the extraction benchmark's measures and `guard` the
-triple corpus's (entries before the 2026-11 baseline reset carry triple-corpus
-metrics in `dev`/`holdout`). The guard applies only to the target the triple
-corpus has recordings of (the two-pass implementation, id `default`, with
-`extraction-default` since #2037; entries before it name
-`extraction-openrouter-default`); for any other target the entry records
-`"guard": {"applies": false, "reason": "..."}`, never another target's
-number. A `decision: "unmeasured"` entry has all three null when the candidate
-could not be measured, and its claimed numbers when it was measured but the
-verifier returned nothing.
+`dev` and `holdout` are the extraction benchmark's measures (entries before
+the 2026-11 baseline reset carry triple-corpus metrics in them). Entries
+written before #2182 also carry `guard` and `other_guards`, the triple corpus's
+measures of the two-pass implementation (id `default`), which was removed with
+its recordings; the loop writes neither any more, and the table still shows
+the old ones. A `decision: "unmeasured"` entry has its measures null when the
+candidate could not be measured, and its claimed numbers when it was measured
+but the verifier returned nothing.
 
 **Rejections are scoped by implementation and configuration; acceptances by
 implementation.** A hypothesis is a change to one implementation's code. A
 rejection was a judgement made with one configuration's model, so
 `rejected_hypotheses` takes both: `cross_chunk_relationships` rejected for
-`default` is still open for `find_then_type`, and one rejected for `default`
-with `extraction-openrouter-default` is still open for `default` with
-`extraction-default`. An acceptance merged the change into the
+`single_call` is still open for `find_then_type`, and one rejected for
+`find_then_type` with one configuration is still open for it with another. An
+acceptance merged the change into the
 implementation's code, which every configuration of it runs, so
 `accepted_hypotheses` takes the implementation alone: a merged hypothesis is
 not drafted and paid for again under another configuration. An entry written
@@ -50,8 +47,8 @@ bootstrap-scenario diagnostics (`karpathy_loop_dr_ontology_design.md` §5,
 `dataset_split.py`'s `DR_BOOTSTRAP_SCENARIOS`), logged for visibility only.
 It is not in `REQUIRED_FIELDS` and nothing that reads the ledger
 (`rejected_hypotheses`, the §6 accept gate) ever consults it — see
-`acceptGate` in `.claude/workflows/karpathy-loop.js`, which reads only `dev`,
-`holdout` and `guard`.
+`acceptGate` in `.claude/workflows/karpathy-loop.js`, which reads only `dev`
+and `holdout`.
 
 The ledger is the loop's negative-result memory (design doc §6 guardrails):
 `rejected_hypotheses()` is consulted by target selection (§4.3 step 2) so a
@@ -605,7 +602,10 @@ def _change(measure: Any) -> Optional[float]:
 
 
 def _other_targets(entry: dict[str, Any]) -> str:
-    """What the change did to every other recorded target and the triple corpus."""
+    """
+    What the change did to every other recorded target, and, in entries written
+    before #2182, to the triple corpus.
+    """
     parts = []
     for other in entry.get("other_targets") or []:
         change = _change(other.get("dev_typed_f1"))

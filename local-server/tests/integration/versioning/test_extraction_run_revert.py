@@ -1,10 +1,11 @@
 """
 Integration test: an extraction run can be reverted.
 
-A real ExtractionService.extract_triples run against SQLite records one
-change event, an ``extraction_result`` CREATE tagged with the run id, through
-the real ChangeEventRecorder. Reverting the run must succeed, leave that event
-and the extraction run record in place, and not touch the graph caches.
+An extraction run saved to SQLite whose ExtractionCompleted event goes
+through the real ChangeEventRecorder records one change event, an
+``extraction_result`` CREATE tagged with the run id. Reverting the run must
+succeed, leave that event and the extraction run record in place, and not
+touch the graph caches.
 """
 
 import os
@@ -12,7 +13,6 @@ import sys
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-import json
 import tempfile
 from pathlib import Path
 
@@ -23,24 +23,20 @@ from sqlalchemy.orm import sessionmaker
 from adapters.events.change_recorder import ChangeEventRecorder
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
-from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
 from adapters.persistence.sqlite.extraction_run_repo import SQLiteExtractionRunRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.transaction import SharedSessionFactory, SqliteTransactionScope
+from domain.extraction.entities import ExtractionRun, ExtractionRunStatus
 from domain.extraction.events import ExtractionCompleted
-from domain.extraction.services import ExtractionService
 from domain.ontology.entities import Class, ConceptScheme, Taxonomy
 from domain.ontology.events import GraphInvalidated
 from domain.versioning.revert_service import RevertService
 from domain.versioning.value_objects import ChangeOperation
-from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.fakes.fake_event_publisher import FakeEventPublisher
-from tests.fakes.fake_llm_provider import FakeLLMProvider
-from tests.fakes.fake_nlp_processor import FakeNLPProcessor
-from tests.fakes.fake_reference_source import FakeReferenceSource
 
 TAXONOMY_ID = "tx-extract"
+RUN_ID = "run-extract"
 
 
 @pytest.fixture(params=["plain", "atomic"])
@@ -84,35 +80,41 @@ def extraction_run_repo(session_factory):
 
 
 @pytest.fixture()
-def extraction_service(session_factory, ontology_repo, change_repo, extraction_run_repo):
+def completed_run(change_repo, extraction_run_repo):
+    """A completed extraction run whose completion event the recorder logged."""
+    extraction_run_repo.save_extraction_run(
+        ExtractionRun(
+            id=RUN_ID,
+            source_document_uri=None,
+            source_text_hash="0" * 64,
+            pipeline_config_ref="extraction-single-call",
+            model="test-model",
+            temperature=0.0,
+            tokens_used=0,
+            duration_ms=0,
+            triples_extracted=0,
+            triples_committed=0,
+            status=ExtractionRunStatus.COMPLETED,
+        )
+    )
     publisher = InProcessEventPublisher()
     recorder = ChangeEventRecorder(change_repo)
     publisher.subscribe(ExtractionCompleted, recorder.on_extraction_completed)
-    return ExtractionService(
-        ontology_repo=ontology_repo,
-        embedding_service=FakeEmbeddingService(),
-        llm=FakeLLMProvider(response_content=json.dumps({"individuals": [], "triples": []})),
-        nlp=FakeNLPProcessor(),
-        reference_sources=[FakeReferenceSource()],
-        event_publisher=publisher,
-        extraction_repo=SQLiteExtractionRepository(session_factory),
-        extraction_run_repo=extraction_run_repo,
+    failures = publisher.publish(
+        ExtractionCompleted(result_id=RUN_ID, entity_count=0, duration_ms=0, batch_run_id=RUN_ID)
     )
+    assert failures == []
+    return RUN_ID
 
 
 def test_revert_extraction_run(
-    extraction_service, change_repo, ontology_repo, extraction_run_repo, session_factory
+    completed_run, change_repo, ontology_repo, extraction_run_repo, session_factory
 ):
     """Reverting a completed extraction run succeeds and changes nothing."""
-    extraction_service.extract_triples(
-        text="Ada Lovelace wrote the first program.",
-        ontology_id=TAXONOMY_ID,
-        model="test-model",
-        temperature=0.0,
-    )
     events = change_repo.get_changes(limit=None).events
     assert len(events) == 1
     run_id = events[0].batch_run_id
+    assert run_id == completed_run
     assert run_id == events[0].entity_id
     assert events[0].operation == ChangeOperation.CREATE
 

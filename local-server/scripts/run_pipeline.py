@@ -45,8 +45,8 @@ Examples:
     # Name the implementation and one of its configurations
     python scripts/run_pipeline.py \\
         --type individual_extraction \\
-        --implementation default \\
-        --configuration extraction-default \\
+        --implementation single_call \\
+        --configuration extraction-single-call \\
         --input examples/input.json \\
         --output /tmp/output.json
 """
@@ -86,9 +86,6 @@ from adapters.persistence.sqlite.litmus_repo import SQLiteLitmusRepository
 from adapters.persistence.sqlite.connection import DatabaseManager
 from adapters.persistence.sqlite.entity_source_repo import SQLiteEntitySourceRepository
 from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
-from adapters.persistence.sqlite.extraction_run_repo import (
-    SQLiteExtractionRunRepository,
-)
 from adapters.persistence.sqlite.individual_vector_index import SqliteIndividualVectorIndex
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
@@ -422,8 +419,6 @@ def build_app_state(
         reference_sources=reference_sources,
         event_publisher=event_publisher,
         extraction_repo=extraction_repo,
-        extraction_run_repo=SQLiteExtractionRunRepository(local_session_factory),
-        schema_index=schema_vector_index,
         individual_index=individual_vector_index,
     )
     # Litmus tests: a litmus_drafting run proposes them, and a revert undoes them

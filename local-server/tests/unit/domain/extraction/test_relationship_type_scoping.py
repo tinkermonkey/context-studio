@@ -31,7 +31,6 @@ def extraction(ontology):
         reference_sources=[],
         event_publisher=FakeEventPublisher(),
         extraction_repo=Mock(),
-        extraction_run_repo=Mock(),
     )
 
 
@@ -94,8 +93,8 @@ def relation(subject, predicate, obj):
 
 
 def stamped(extraction, taxonomy, individuals, relationships):
-    triples, _ = extraction._type_concept_objects(relationships, individuals, taxonomy)
-    return [t["predicate"]["property_definition_id"] for t in triples if t in relationships]
+    triples, _ = extraction._stamp_property_definitions(relationships, individuals, taxonomy)
+    return [t["predicate"]["property_definition_id"] for t in triples]
 
 
 def test_a_predicate_resolves_to_the_runs_taxonomy_only(extraction, taxonomies):

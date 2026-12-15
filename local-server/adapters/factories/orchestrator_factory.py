@@ -28,7 +28,6 @@ from domain.pipelines.individual_extraction.find_then_type import (
     FindThenTypeOrchestrator,
 )
 from domain.pipelines.individual_extraction.orchestrator import (
-    IndividualExtractionOrchestrator,
     IndividualExtractionState,
 )
 from domain.pipelines.individual_extraction.single_call import SingleCallOrchestrator
@@ -90,26 +89,21 @@ def _source_proposer(services: dict[str, Any]) -> SourceProposer | None:
     return SourceProposer(proposal_service, ontology_repo, services.get("pipeline_run_repo"))
 
 
-def _individual_extraction_builder(
-    orchestrator_class: type[IndividualExtractionOrchestrator],
-) -> Callable[[LLMProvider, dict[str, Any]], PipelineOrchestrator]:
-    """The builder of an individual extraction orchestrator over the extraction service."""
-
-    def build(llm_provider: LLMProvider, services: dict[str, Any]) -> PipelineOrchestrator:
-        extraction_service = services.get("extraction_service")
-        if not extraction_service:
-            raise ValueError(f"extraction_service is required for {orchestrator_class.__name__}")
-        return orchestrator_class(
-            llm_provider=llm_provider,
-            extraction_service=extraction_service,
-            run_id=services.get("run_id"),
-            status_writer=services.get("status_writer"),
-            config=services.get("config"),
-            proposer=_source_proposer(services),
-            configuration_ref=services.get("configuration_ref"),
-        )
-
-    return build
+def _build_find_then_type(
+    llm_provider: LLMProvider, services: dict[str, Any]
+) -> PipelineOrchestrator:
+    """Find-then-type individual extraction over the extraction service."""
+    extraction_service = services.get("extraction_service")
+    if not extraction_service:
+        raise ValueError("extraction_service is required for FindThenTypeOrchestrator")
+    return FindThenTypeOrchestrator(
+        llm_provider=llm_provider,
+        extraction_service=extraction_service,
+        run_id=services.get("run_id"),
+        status_writer=services.get("status_writer"),
+        config=services.get("config"),
+        proposer=_source_proposer(services),
+    )
 
 
 def _build_single_call(llm_provider: LLMProvider, services: dict[str, Any]) -> PipelineOrchestrator:
@@ -124,7 +118,6 @@ def _build_single_call(llm_provider: LLMProvider, services: dict[str, Any]) -> P
         status_writer=services.get("status_writer"),
         config=services.get("config"),
         proposer=_source_proposer(services),
-        configuration_ref=services.get("configuration_ref"),
         litmus_advisor=services.get("litmus_advisor"),
     )
 
@@ -392,10 +385,7 @@ _ORCHESTRATOR_BUILDERS: dict[
     Callable[[LLMProvider, dict[str, Any]], PipelineOrchestrator],
 ] = {
     NoOpPipelineOrchestrator: _build_noop,
-    IndividualExtractionOrchestrator: _individual_extraction_builder(
-        IndividualExtractionOrchestrator
-    ),
-    FindThenTypeOrchestrator: _individual_extraction_builder(FindThenTypeOrchestrator),
+    FindThenTypeOrchestrator: _build_find_then_type,
     SingleCallOrchestrator: _build_single_call,
     SchemaExtractionOrchestrator: _build_schema_extraction,
     SchemaGroundingOrchestrator: _build_schema_grounding,

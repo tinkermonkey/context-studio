@@ -1109,10 +1109,10 @@ async def run_pipeline(
     Invoke a pipeline by type.
 
     The request body structure depends on the pipeline type. Supported types:
-    - individual_extraction: requires text and ontology_id. With the find-then-type
-      and two-pass implementations, an unknown ontology_id is a 400, and an extraction that
-      fails because an LLM response stays incomplete is a 500 whose detail
-      gives the reason; with async either fails the run instead
+    - individual_extraction: requires text and ontology_id. An unknown
+      ontology_id is a 400, and an extraction that fails because an LLM
+      response stays incomplete is a 500 whose detail gives the reason; with
+      async either fails the run instead
     - schema_extraction: requires documents, optional scope
     - schema_node_grounding: requires node_id (a class) or node_label; optional
       sources (default: the configuration's sources). An unknown node_id is a 400;

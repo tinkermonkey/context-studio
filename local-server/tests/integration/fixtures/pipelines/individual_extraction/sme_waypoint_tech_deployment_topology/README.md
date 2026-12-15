@@ -135,6 +135,6 @@ scoring.
 ## Graduation (moves it into the scored split)
 
 Once GT is authored:
-1. Record its `default` cassette: `pytest --refresh-cassettes -k "test_quality_scenario_with_metrics and sme_waypoint_tech_deployment_topology"` (needs live LLM).
+1. (No longer applies: the corpus's recordings and the test that scored them were removed with the two-pass implementation in #2182, so there is no cassette to record.)
 2. In `_harness/dataset_split.py`, move `"sme_waypoint_tech_deployment_topology"` from `WAVE5_PENDING_SCENARIOS` into `WAVE5_SME_HOLDOUT_SCENARIOS` (uncomment the wiring) so it joins `INDIVIDUAL_EXTRACTION_HOLDOUT_SCENARIOS` + `SCENARIO_ONTOLOGY`.
 3. `pytest tests/unit/test_harness_dataset_split.py` to confirm the split is valid.

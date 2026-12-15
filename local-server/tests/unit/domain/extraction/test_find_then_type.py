@@ -466,7 +466,6 @@ def _service(llm):
         reference_sources=[],
         event_publisher=None,
         extraction_repo=None,
-        extraction_run_repo=None,
         sleep=_no_sleep,
     )
 

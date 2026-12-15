@@ -7,7 +7,7 @@ a section of one too long for one call) and list every individual in it with
 its class, offering every class of the ontology with its whole definition, by
 kind. It is the head-to-head's arm B
 (documentation/extraction/experiments/2026-11-15-head-to-head.md) without its
-relationships, which pass 2 states as for find-then-type.
+relationships, which the relate stage states as for find-then-type.
 
 The catalog is in the system prompt, the same byte for byte for every call
 against the ontology, so a provider that caches system prompts reads it once.

@@ -27,9 +27,6 @@ from sqlalchemy.orm import sessionmaker
 
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
-from adapters.persistence.sqlite.extraction_run_repo import (
-    SQLiteExtractionRunRepository,
-)
 from adapters.persistence.sqlite.interchange_repo import SQLiteInterchangeRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
@@ -135,12 +132,6 @@ def extraction_repository(session_factory):
 
 
 @pytest.fixture
-def extraction_run_repository(session_factory):
-    """Create a real SQLiteExtractionRunRepository for extraction run queries."""
-    return SQLiteExtractionRunRepository(session_factory)
-
-
-@pytest.fixture
 def interchange_repository(session_factory):
     """Create a real SQLiteInterchangeRepository for change event queries."""
     return SQLiteInterchangeRepository(session_factory)
@@ -155,11 +146,6 @@ def extraction_service(
     session_factory,
 ):
     """Create ExtractionService with fake adapters."""
-    from adapters.persistence.sqlite.extraction_run_repo import (
-        SQLiteExtractionRunRepository,
-    )
-
-    extraction_run_repo = SQLiteExtractionRunRepository(session_factory)
 
     service = ExtractionService(
         ontology_repo=populated_repository,
@@ -169,7 +155,6 @@ def extraction_service(
         reference_sources=[FakeReferenceSource()],
         event_publisher=event_publisher,
         extraction_repo=extraction_repository,
-        extraction_run_repo=extraction_run_repo,
     )
     return service
 

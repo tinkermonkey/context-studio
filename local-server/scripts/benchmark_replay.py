@@ -12,7 +12,6 @@ stage prompts from the configuration, as
 here names a model. With no flags the target is the type's default
 implementation (`single_call`) with the configuration its recordings were
 made with (`RECORDED_WITH`, else the implementation's default configuration).
-The two-pass implementation's id is `default`: a name, not the type's default.
 
 Each document goes through the path a user's source takes: its markdown
 headings are read, the text is chunked, each chunk is extracted by the
@@ -22,14 +21,12 @@ hold. Those planned creates are what is scored
 (tests/integration/pipelines/_harness/benchmark.py).
 
 The ontology is built from the pinned DR spec snapshot the gold files were made
-against, with real embeddings and a schema vector index, so each prompt carries
-the class catalog the app would offer.
+against, with real embeddings, so each prompt carries the class catalog the app
+would offer.
 
 Offline by default: every LLM call is answered from a recorded cassette. Each
 target has its own folder under tests/integration/fixtures/cassettes/
-(`cassette_dir`): `extraction_benchmark/` for the two-pass implementation (id `default`,
-which has no recordings since its Gemini ones were dropped with OpenRouter, #2037),
-`extraction_benchmark_<implementation>/` for any other, and a
+(`cassette_dir`): `extraction_benchmark_<implementation>/`, with a
 `__<configuration>` suffix for a configuration other than the one the
 implementation's benchmark runs with. A document with no cassette is reported
 as not recorded; a cassette that no longer answers the pipeline's prompts is
@@ -62,10 +59,8 @@ from adapters.embedding.onnx_embedding import OnnxEmbedding
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.connection import create_local_db_engine, create_session_factory
 from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
-from adapters.persistence.sqlite.extraction_run_repo import SQLiteExtractionRunRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
-from adapters.persistence.sqlite.schema_vector_index import SqliteSchemaVectorIndex
 from adapters.sources.readers import MarkdownReader
 from domain.extraction.services import ExtractionService
 from domain.ontology.ports import EmbeddingService, OntologyRepository
@@ -119,8 +114,7 @@ from tests.integration.pipelines._harness.dr_spec import (
 BENCHMARK_DR_SPEC_VERSION = "0.11.0"
 EMBEDDING_MODEL = "all-MiniLM-L12-v2"
 PIPELINE_TYPE = PipelineType.INDIVIDUAL_EXTRACTION
-# The folder of the two-pass implementation's recordings (id `default`; none
-# are committed); every other target's folder is named after it (cassette_dir).
+# The name every target's recordings folder starts with (cassette_dir).
 CASSETTE_DIR = (
     Path(__file__).resolve().parents[1]
     / "tests"
@@ -129,9 +123,6 @@ CASSETTE_DIR = (
     / "cassettes"
     / "extraction_benchmark"
 )
-# The implementation whose recordings are in CASSETTE_DIR itself: the first
-# benchmark recorded, before the implementation could be chosen.
-UNSUFFIXED_IMPLEMENTATION = "default"
 # The configuration each implementation's committed recordings were made with,
 # by name. The cassette key includes the model, so naming the configuration
 # keeps the recordings answering whatever the implementation's default
@@ -273,15 +264,11 @@ def resolve_target(
 
 def cassette_dir(target: BenchmarkTarget) -> Path:
     """
-    Where a target's recordings are: CASSETTE_DIR for the two-pass
-    implementation (id `default`, the first benchmark recorded),
-    `<CASSETTE_DIR>_<implementation>` for any other, and a
+    Where a target's recordings are: `<CASSETTE_DIR>_<implementation>`, with a
     `__<configuration>` suffix for a configuration other than the one the
     implementation's benchmark runs with.
     """
-    name = CASSETTE_DIR.name
-    if target.implementation != UNSUFFIXED_IMPLEMENTATION:
-        name += f"_{target.implementation}"
+    name = f"{CASSETTE_DIR.name}_{target.implementation}"
     if target.configuration != benchmark_configuration(target.implementation):
         name += f"__{target.configuration}"
     return CASSETTE_DIR.with_name(name)
@@ -312,7 +299,6 @@ class BenchmarkOntology:
     repo: OntologyRepository
     taxonomy_id: str
     embedding: Any
-    schema_index: Any
     class_refs: dict[str, str]
     predicates: dict[str, str]
 
@@ -324,11 +310,10 @@ def benchmark_ontology(embedding_model: str | None = EMBEDDING_MODEL) -> Benchma
     version's bundle) once per process (about a minute) for each embedding model
     asked for.
 
-    The two-pass implementation offers the classes the schema index finds for a
-    chunk, so its prompts, and the recordings that answer them, depend on the
-    embedding model. `embedding_model=None` embeds with the hash-based fake
-    instead: no model and no network, for runs whose prompts don't depend on
-    which classes the index finds.
+    The extraction service embeds labels with it, so the embedding model is
+    part of what a run measures. `embedding_model=None` embeds with the
+    hash-based fake instead: no model and no network, for runs that don't need
+    the real model.
     """
     engine = create_local_db_engine("sqlite:///:memory:")
     Base.metadata.create_all(engine)
@@ -337,10 +322,7 @@ def benchmark_ontology(embedding_model: str | None = EMBEDDING_MODEL) -> Benchma
     embedding: EmbeddingService = (
         OnnxEmbedding(model_name=embedding_model) if embedding_model else FakeEmbeddingService()
     )
-    # The import leaves the schema index out: index once afterwards, not per entity
     import_dr_spec_bundle(session_factory, embedding, dr_spec_bundle(BENCHMARK_DR_SPEC_VERSION))
-    schema_index = SqliteSchemaVectorIndex(session_factory, embedding)
-    schema_index.reindex_all()
     taxonomy = repo.get_by_identifier(DR_SPEC_TAXONOMY_IDENTIFIER)
     if taxonomy is None:
         raise RuntimeError("The DR spec snapshot imported no taxonomy")
@@ -352,9 +334,7 @@ def benchmark_ontology(embedding_model: str | None = EMBEDDING_MODEL) -> Benchma
         if (ref := c.external_references[0].identifier if c.external_references else c.identifier)
     }
     predicates = {p.id: p.identifier for p in repo.list_predicates(taxonomy.id)}
-    return BenchmarkOntology(
-        session_factory, repo, taxonomy.id, embedding, schema_index, class_refs, predicates
-    )
+    return BenchmarkOntology(session_factory, repo, taxonomy.id, embedding, class_refs, predicates)
 
 
 def cassette_path(document_id: str, target: BenchmarkTarget | None = None) -> Path:
@@ -419,8 +399,6 @@ async def plan_document(
         reference_sources=[FakeReferenceSource()],
         event_publisher=InProcessEventPublisher(),
         extraction_repo=SQLiteExtractionRepository(ontology.session_factory),
-        extraction_run_repo=SQLiteExtractionRunRepository(ontology.session_factory),
-        schema_index=ontology.schema_index,
     )
     orchestrator = target.orchestrator(
         llm_provider=provider,

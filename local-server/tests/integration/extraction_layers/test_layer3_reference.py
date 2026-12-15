@@ -176,7 +176,6 @@ def _build_extraction_service() -> ExtractionService:
         reference_sources=[FakeReferenceSource()],
         event_publisher=MagicMock(),
         extraction_repo=MagicMock(),
-        extraction_run_repo=MagicMock(),
     )
 
 

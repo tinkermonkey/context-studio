@@ -1,0 +1,2 @@
+- {"type":"relationship-delete","elementId":"application.applicationservice.extraction-service::depends-on::application.applicationservice.schema-vector-index","layerName":"application","before":{"source":"application.applicationservice.extraction-service","target":"application.applicationservice.schema-vector-index","predicate":"depends-on","layer":"application"},"timestamp":"2026-12-15T13:22:23.322Z","sequenceNumber":0}
+#

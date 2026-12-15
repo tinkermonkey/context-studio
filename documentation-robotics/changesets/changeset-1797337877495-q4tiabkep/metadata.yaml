@@ -1,0 +1,29 @@
+id: changeset-1797337877495-q4tiabkep
+name: 2182-remove-two-pass
+description: |-
+  Remove the two-pass individual extraction implementation (registered as `default`, configuration `extraction-default`), along with Loop A and the variant tournament. That leaves `single_call` (the type's default) and `find_then_type`. The Karpathy loop's Evaluate now replays the benchmark target directly. What is extracted is unchanged: the pipeline's input and output contract stays, and only one method of extraction goes.
+
+  **In scope**
+  - `application.applicationprocess.individual-extraction-pipeline`: becomes the shared base the two implementations subclass, and is no longer registered itself.
+  - `application.applicationservice.extraction-port`: loses `extract_triples`.
+  - `application.applicationservice.extraction-service`:
+    - no longer depends on `application.applicationservice.schema-vector-index` (the class-catalog retrieval that used it was two-pass only);
+    - no longer keeps an extraction run, so it drops its links to `application.applicationservice.extraction-run-repository` and `data-model.objectschema.extraction-run` (the record and its table stay until #2200);
+    - drops the dead concept-object typing in relate, which now only stamps each relationship's property definition.
+  - The refinement loop (`.claude/workflows/karpathy-loop.js`, `product.feature.extraction-refinement-loop`): Evaluate replays the benchmark through `scripts/benchmark_replay.py`, with no tournament and no triple-corpus guard.
+  - Test sketches:
+    - `testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle`: no quality tournament or cassette recorders.
+    - `testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding`: no schema index.
+  - The corpora (the triple corpus and the recognition episodes) are kept as data. Only their two-pass recordings go.
+
+  **Done when**
+  - Individual extraction registers only `single_call` (the default) and `find_then_type`.
+  - The loop evaluates `find_then_type` by replay, with no tournament.
+  - #2182 is merged.
+created: 2026-12-15T12:31:17.507Z
+modified: 2026-12-15T13:50:16.685Z
+status: committed
+baseSnapshot: v2:sha256:827b4e0755286c42cb7adaefa81c7de92d2553c0e96705a613c64a1747a3793e
+origin:
+  kind: plan
+purpose: plan

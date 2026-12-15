@@ -43,7 +43,7 @@ application.applicationservice.extraction-service:
   type: applicationservice
   layer_id: application
   name: Extraction Service
-  description: Domain service orchestrating four-layer knowledge extraction pipeline (KG context, LLM, NLP, reference enrichment) — coordinates layer execution, recovers from failures, deduplicates entities by label similarity, and persists results
+  description: "Domain service with two parts that share the LLM port. The four-layer entity extraction behind the extraction routes (KG context, LLM, NLP, reference enrichment): it coordinates the layers, recovers from failures, deduplicates entities by label similarity and persists results. And the individual-extraction calls the pipelines context reaches through ExtractionPort (find_mentions, typing_prompt, type_mention, find_individuals, review_individuals, fill_attributes, relate, recognize): the relate stage stamps each relationship with the property definition its predicate names and keeps only relationships between two typed individuals."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -735,7 +735,7 @@ application.applicationservice.extraction-port:
   type: applicationservice
   layer_id: application
   name: ExtractionPort
-  description: "Hexagonal port: what the pipelines context needs from the extraction context (extract_triples); decouples the individual-extraction orchestrator from ExtractionService, which satisfies it structurally."
+  description: "Hexagonal port: what the pipelines context needs from the extraction context (find_mentions, typing_prompt, type_mention, find_individuals, review_individuals, fill_attributes, relate, recognize); decouples the individual-extraction implementations from ExtractionService, which satisfies it structurally."
   attributes:
     serviceType: synchronous
   source_reference:

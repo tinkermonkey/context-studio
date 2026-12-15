@@ -83,7 +83,6 @@ def _build_service_over_dr():
         reference_sources=[],
         event_publisher=Mock(),
         extraction_repo=Mock(),
-        extraction_run_repo=Mock(),
         individual_index=index,
     )
     return service, repo, index, emb

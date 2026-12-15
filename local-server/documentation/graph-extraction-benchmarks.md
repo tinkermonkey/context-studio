@@ -4,6 +4,8 @@
 
 This document tracks the performance of the knowledge graph extraction pipeline across different dataset tracks, configurations, and iterations.
 
+It is a record: the TekGen/WebNLG runner (`scripts/run_benchmark.py`) and `configs/extraction-default.json` were removed in #2182.
+
 ## Baseline (Phase 4.5) — 2026-05-08
 
 **Note:** The triple extraction endpoint (POST /api/extraction/extract) is currently implemented as a specification stub returning empty triples. This baseline establishes the zero-state measurement point. Since the stub returns empty predictions and all API calls incur near-zero processing time, all metrics, costs, and durations reflect zero actual extraction work. Full extraction implementation will follow in subsequent iterations.

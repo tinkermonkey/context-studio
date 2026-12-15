@@ -13,6 +13,7 @@ records what its model calls cost.
 """
 
 import json
+import re
 import threading
 import time
 from types import SimpleNamespace
@@ -78,49 +79,60 @@ FRENCH_PAGE = [
 
 
 class FakeExtraction:
-    """Finds the model, its maker and their relationship in whatever chunk it is given."""
+    """
+    The extraction port a single-call run uses: the single call finds the
+    model and its maker in whatever text it is given, relate says the one is
+    made by the other where a chunk says so, and recognition finds the
+    kitchen refrigerator near the model.
+    """
+
+    MODEL = "Whirlpool WRF555SDFZ"
 
     def __init__(self, house):
         self.house = house
+        # The single calls made: one per section of the source
         self.calls = 0
-        # The (model, output-token limit) each call was asked to use
+        # The (call, model, output-token limit) each call was asked to use
         self.parameters: set = set()
 
-    def extract_triples(self, text, ontology_id, model, temperature, max_tokens=None, **_):
+    def _result(self, **fields):
+        return SimpleNamespace(
+            warnings=[],
+            metadata={"tokens_used": 1},
+            failure_reason=None,
+            incomplete_response=False,
+            provider_failed=False,
+            provider_refused=False,
+            **fields,
+        )
+
+    def find_individuals(self, text, ontology_id, model, temperature, max_tokens=None, **_):
         self.calls += 1
-        self.parameters.add((model, max_tokens))
-        triples = []
+        self.parameters.add(("find_individuals", model, max_tokens))
+        individuals = []
         if "WRF555SDFZ" in text:
             start = text.index("WRF555SDFZ")
-            triples.append(
-                {
-                    "subject": {"kind": "individual", "id": "", "label": "Whirlpool WRF555SDFZ"},
-                    "predicate": {"property_definition_id": "", "label": "is_a"},
-                    "object": {"kind": "class", "id": "", "label": "house_appliance"},
-                    "confidence": 0.94,
-                    "provenance": {"quote": "WRF555SDFZ", "start": start, "end": start + 10},
-                    "near_matches": [
-                        {
-                            "entity_id": self.house["fridge"],
-                            "label": "Kitchen refrigerator",
-                            "similarity": 0.93,
-                        }
-                    ],
-                }
+            mention = Mention(self.MODEL, "thing", "WRF555SDFZ", start, start + 10)
+            individuals.append(FoundIndividual(mention, "house_appliance"))
+        if "made by Acme" in text:
+            acme = text.index("Acme")
+            individuals.append(
+                FoundIndividual(Mention("Acme", "thing", "Acme", acme, acme + 4), "Business")
             )
+        return self._result(individuals=individuals)
+
+    def fill_attributes(self, targets, ontology_id, model, temperature, **_):
+        """No class of the fake ontology has attributes."""
+        return AttributeValuesResult()
+
+    def relate(self, text, typing_triples, ontology_id, model, temperature, max_tokens=None, **_):
+        self.parameters.add(("relate", model, max_tokens))
+        triples = []
         if "made by Acme" in text:
             start = text.index("made by Acme")
-            acme = text.index("Acme")
-            triples += [
+            triples.append(
                 {
-                    "subject": {"kind": "individual", "id": "", "label": "Acme"},
-                    "predicate": {"property_definition_id": "", "label": "is_a"},
-                    "object": {"kind": "class", "id": "", "label": "Business"},
-                    "confidence": 0.9,
-                    "provenance": {"quote": "Acme", "start": acme, "end": acme + 4},
-                },
-                {
-                    "subject": {"kind": "individual", "id": "", "label": "Whirlpool WRF555SDFZ"},
+                    "subject": {"kind": "individual", "id": "", "label": self.MODEL},
                     "predicate": {
                         "property_definition_id": self.house["made_by"],
                         "label": "made_by",
@@ -128,11 +140,21 @@ class FakeExtraction:
                     "object": {"kind": "individual", "id": "", "label": "Acme"},
                     "confidence": 0.86,
                     "provenance": {"quote": "made by Acme", "start": start, "end": start + 12},
-                },
-            ]
-        return SimpleNamespace(
-            triples=triples, warnings=[], metadata={"tokens_used": 1}, failure_reason=None
-        )
+                }
+            )
+        return self._result(triples=triples)
+
+    def recognize(self, triples, ontology_id, dataset_id=None):
+        for triple in triples:
+            if triple["subject"]["label"] == self.MODEL and triple["object"]["kind"] == "class":
+                triple["near_matches"] = [
+                    {
+                        "entity_id": self.house["fridge"],
+                        "label": "Kitchen refrigerator",
+                        "similarity": 0.93,
+                    }
+                ]
+        return triples
 
 
 @pytest.fixture()
@@ -270,13 +292,12 @@ def finished(app, run_id):
 
 def extract(client, source_id, **body):
     """
-    Extract a source with the two-pass implementation, whose service the fakes
-    here stand in for, unless the body names another. Its id is "default": a
-    name, not the type's default (see TestDefaultImplementation).
+    Extract a source with the single-call implementation, the type's default,
+    whose service the fakes here stand in for, unless the body names another.
     """
     return client.post(
         f"/api/sources/{source_id}/extract",
-        json={"dataset": "home", "implementation_id": "default", **body},
+        json={"dataset": "home", "implementation_id": "single_call", **body},
     )
 
 
@@ -293,7 +314,8 @@ class TestDefaultImplementation:
         assert stored.implementation_id == "single_call"
         assert stored.configuration_ref == "extraction-single-call"
 
-    def test_naming_default_extracts_with_two_pass(self, client, app, house):
+    def test_naming_default_is_refused(self, client, house):
+        """The two-pass implementation, whose id was "default", is gone (#2182)."""
         source = add_pdf(client, house)
 
         response = client.post(
@@ -301,12 +323,13 @@ class TestDefaultImplementation:
             json={"dataset": "home", "implementation_id": "default"},
         )
 
-        assert response.status_code == 202, response.text
-        stored = app.state.runs.get(response.json()["runs"][0]["run_id"])
-        assert (stored.implementation_id, stored.configuration_ref) == (
-            "default",
-            "extraction-default",
+        assert response.status_code == 422, response.text
+        assert response.json()["detail"] == (
+            "'default' is not an individual-extraction implementation that can extract a"
+            " source (one of: find_then_type, single_call)"
         )
+        listed = client.get(f"/api/sources/{source['id']}").json()
+        assert listed["last_extraction"] is None
 
 
 class TestExtractRoute:
@@ -322,7 +345,7 @@ class TestExtractRoute:
         assert stored.status is PipelineRunStatus.PENDING
         assert stored.input_summary["source_id"] == source["id"]
         assert stored.input_summary["dataset_id"] == house["home"]
-        assert stored.configuration_ref == "extraction-default"
+        assert stored.configuration_ref == "extraction-single-call"
 
     def test_schema_adds_a_schema_extraction_run(self, client, app, house):
         source = add_pdf(client, house)
@@ -378,13 +401,19 @@ class TestExtractRoute:
         self, client, app, house, extraction
     ):
         source = add_pdf(client, house)
-        [run] = extract(client, source["id"], configuration_ref="extraction-default").json()["runs"]
+        [run] = extract(client, source["id"], configuration_ref="extraction-single-call").json()[
+            "runs"
+        ]
         app.state.executor.start()
 
         done = wait_for(lambda: finished(app, run["run_id"]))
 
         assert done.status is PipelineRunStatus.COMPLETED, done.failure_reason
-        assert extraction.parameters == {("claude-haiku-5-5", 20000)}
+        # The single call gets the configuration's limit, relate its own lower one
+        assert extraction.parameters == {
+            ("find_individuals", "claude-opus-5-5", 64000),
+            ("relate", "claude-opus-5-5", 16000),
+        }
 
     def test_the_schema_run_is_chosen_as_any_run_is(self, client, app, house):
         source = add_pdf(client, house)
@@ -414,13 +443,16 @@ class TestExtractRoute:
         [
             ({"implementation_id": "no_such"}, "no_such"),
             (
-                {"implementation_id": "no_such", "configuration_ref": "extraction-default"},
+                {"implementation_id": "no_such", "configuration_ref": "extraction-single-call"},
                 "'no_such' is not an individual-extraction implementation that can extract a"
-                " source (one of: default, find_then_type, single_call)",
+                " source (one of: find_then_type, single_call)",
             ),
             (
-                {"implementation_id": "find_then_type", "configuration_ref": "extraction-default"},
-                "extraction-default",
+                {
+                    "implementation_id": "find_then_type",
+                    "configuration_ref": "extraction-single-call",
+                },
+                "extraction-single-call",
             ),
         ],
     )
@@ -497,7 +529,9 @@ class TestExtractionToProposal:
             "i1",
             "Whirlpool WRF555SDFZ",
         )
-        assert model.probability == 0.94
+        # The single call gives its typing no confidence; relate gives its own
+        assert model.probability is None
+        assert made_by.probability == 0.86
         assert model.alternatives == [
             {"kind": "existing", "entity_id": house["fridge"], "similarity": 0.93}
         ]
@@ -525,10 +559,10 @@ class TestExtractionToProposal:
                 "status": "completed",
                 "items_done": 1,
                 "items_total": 1,
-                # The two-pass implementation reports chunks only
-                "stage": None,
-                "stage_done": None,
-                "stage_total": None,
+                # The stage it last reported: its one chunk's relationships were read
+                "stage": "derive_relationships",
+                "stage_done": 1,
+                "stage_total": 1,
                 "proposal_id": proposal.id,
                 "operations": 3,
             }
@@ -843,31 +877,16 @@ class TestFindThenTypeStage:
         assert done.proposal_id
 
 
-class TwoPassLLM:
+class ExtractionLLM:
     """
-    Answers the extraction service's two passes as real models do (#1450): pass 1
-    types each individual with an is_a triple whose property_definition_id is
-    "is_a", copied from the prompt's example; pass 2 names the relationship.
+    Answers the extraction service's calls as real models do. The single call
+    lists the model and its maker with their classes; find lists the names a
+    chunk mentions; typing gives each name its class; relate names the
+    relationship between them.
     """
 
-    IDENTIFIED = {
-        "triples": [
-            {
-                "subject": {"kind": "individual", "id": "", "label": "WRF555SDFZ", "class_id": ""},
-                "predicate": {"property_definition_id": "is_a", "label": "is_a"},
-                "object": {"kind": "class", "id": "", "label": "house_appliance"},
-                "confidence": 0.95,
-                "provenance": {"text_offset_start": 0, "text_offset_end": 0, "raw": "WRF555SDFZ"},
-            },
-            {
-                "subject": {"kind": "individual", "id": "", "label": "Acme", "class_id": ""},
-                "predicate": {"property_definition_id": "is_a", "label": "is_a"},
-                "object": {"kind": "class", "id": "", "label": "Business"},
-                "confidence": 0.9,
-                "provenance": {"text_offset_start": 0, "text_offset_end": 0, "raw": "Acme"},
-            },
-        ]
-    }
+    # The title of each name's class
+    CLASSES = {"WRF555SDFZ": "Appliance", "Acme": "Business"}
     RELATED = {
         "triples": [
             {
@@ -884,27 +903,67 @@ class TwoPassLLM:
         ]
     }
 
+    @staticmethod
+    def call_of(user_prompt):
+        """The extraction call a request is for."""
+        if user_prompt.startswith("List the elements"):
+            return "find_mentions"
+        if "Candidate: " in user_prompt:
+            return "type_mention"
+        if "<document>" in user_prompt:
+            return "find_individuals"
+        return "derive_relationships"
+
+    def class_ref(self, system_prompt, name):
+        """The reference the prompt's catalog gives the class of this name."""
+        title = self.CLASSES[name]
+        return re.search(rf"^- (\S+?):? \(?{title}\b", system_prompt, re.MULTILINE).group(1)
+
+    def answer(self, system_prompt, user_prompt):
+        call = self.call_of(user_prompt)
+        named = [name for name in self.CLASSES if name in user_prompt]
+        if call == "find_mentions":
+            return {"mentions": [{"name": n, "kind": "thing", "quote": n} for n in named]}
+        if call == "type_mention":
+            candidate = user_prompt.split("Candidate: ")[1].splitlines()[0]
+            return {"class": self.class_ref(system_prompt, candidate), "confidence": 0.9}
+        if call == "find_individuals":
+            return {
+                "individuals": [
+                    {"title": n, "class": self.class_ref(system_prompt, n), "quote": n}
+                    for n in named
+                ]
+            }
+        return self.RELATED
+
     def complete(self, system_prompt, user_prompt, model, **_):
-        identifying = "identify the individuals" in system_prompt
-        content = json.dumps(self.IDENTIFIED if identifying else self.RELATED)
+        content = json.dumps(self.answer(system_prompt, user_prompt))
         return LLMResponse(content, 10, 20, duration_ms=5, finish_reason="stop", model=model)
 
+    def forget(self, **request):
+        pass
 
-class TestTwoPassExtractionToProposal:
-    """The real orchestrator and extraction service, with a fake LLM, on a source."""
+
+def _extraction_service(parts, llm):
+    """The real extraction service over the test's ontology and this LLM."""
+    return ExtractionService(
+        ontology_repo=parts.repo,
+        embedding_service=FakeEmbeddingService(),
+        llm=llm,
+        nlp=Mock(),
+        reference_sources=[],
+        event_publisher=InProcessEventPublisher(),
+        extraction_repo=Mock(),
+        sleep=lambda seconds: None,
+    )
+
+
+class TestSingleCallServiceToProposal:
+    """The real single-call orchestrator and extraction service, with a fake LLM, on a source."""
 
     @pytest.fixture()
     def extraction(self, parts):
-        return ExtractionService(
-            ontology_repo=parts.repo,
-            embedding_service=FakeEmbeddingService(),
-            llm=TwoPassLLM(),
-            nlp=Mock(),
-            reference_sources=[],
-            event_publisher=InProcessEventPublisher(),
-            extraction_repo=Mock(),
-            extraction_run_repo=Mock(),
-        )
+        return _extraction_service(parts, ExtractionLLM())
 
     def test_typed_individuals_and_their_relationship_are_proposed(self, client, app, parts, house):
         source = add_pdf(client, house)
@@ -956,8 +1015,8 @@ class RefusingLLM:
         raise LLMRequestRefusedError("OpenRouter API key is invalid or unauthorized")
 
 
-class NeverRelatingLLM(TwoPassLLM):
-    """Answers the identify pass; every answer to the derive pass is cut short."""
+class NeverTypingLLM(ExtractionLLM):
+    """Answers every call but typing; every answer to typing is cut short."""
 
     def __init__(self):
         self.calls = 0
@@ -965,15 +1024,12 @@ class NeverRelatingLLM(TwoPassLLM):
     def complete(self, system_prompt, user_prompt, model, **_):
         self.calls += 1
         response = super().complete(system_prompt, user_prompt, model)
-        if "identify the individuals" in system_prompt:
+        if self.call_of(user_prompt) != "type_mention":
             return response
-        return LLMResponse(response.content[:30], 10, 20, 5, finish_reason="length", model=model)
-
-    def forget(self, **request):
-        pass
+        return LLMResponse(response.content[:10], 10, 20, 5, finish_reason="stop", model=model)
 
 
-class FailingFirstLLM(TwoPassLLM):
+class FailingFirstLLM(ExtractionLLM):
     """Fails its first requests with these errors, in order, then answers."""
 
     def __init__(self, *failures):
@@ -987,33 +1043,25 @@ class FailingFirstLLM(TwoPassLLM):
         return super().complete(system_prompt, user_prompt, model)
 
 
-def _run_to_end(client, app, house, pages):
-    """Extract a PDF of these pages and return its run once it has ended."""
+def _run_to_end(client, app, house, pages, implementation_id):
+    """Extract a PDF of these pages with this implementation and return its run once it has ended."""
     source = add_pdf(client, house, pages=pages)
-    [run] = extract(client, source["id"]).json()["runs"]
+    [run] = extract(client, source["id"], implementation_id=implementation_id).json()["runs"]
     app.state.executor.start()
     return wait_for(lambda: finished(app, run["run_id"]))
 
 
 class TestFailedExtractionRun:
     """
-    The real orchestrator and extraction service over a provider that fails,
+    The real orchestrators and extraction service over a provider that fails,
     run by the executor: what the stored run says of the failure and its cost.
+    A failure of one chunk is find-then-type's, which reads each chunk in its
+    own calls (a single call reads the whole of these sources at once).
     """
 
     @pytest.fixture()
     def extraction(self, parts, llm):
-        return ExtractionService(
-            ontology_repo=parts.repo,
-            embedding_service=FakeEmbeddingService(),
-            llm=llm,
-            nlp=Mock(),
-            reference_sources=[],
-            event_publisher=InProcessEventPublisher(),
-            extraction_repo=Mock(),
-            extraction_run_repo=Mock(),
-            sleep=lambda seconds: None,
-        )
+        return _extraction_service(parts, llm)
 
     class TestProviderDownForTheFirstChunk:
         """Chunk 1 is lost to provider failures; the provider then answers."""
@@ -1021,7 +1069,7 @@ class TestFailedExtractionRun:
         ATTEMPTS = {
             "server errors": (
                 [LLMTransientError("OpenRouter API error: 503")] * 3,
-                "The LLM request for identify_individuals still failed after 3 attempts:"
+                "The LLM request for find_mentions still failed after 3 attempts:"
                 " OpenRouter API error: 503",
             ),
             # The rate limit was met once, by the last attempt, and never asked again
@@ -1031,7 +1079,7 @@ class TestFailedExtractionRun:
                     LLMTransientError("OpenRouter API error: 503"),
                     LLMRateLimitError("OpenRouter rate limit exceeded"),
                 ],
-                "The LLM gave no complete answer for identify_individuals in 3 attempts"
+                "The LLM gave no complete answer for find_mentions in 3 attempts"
                 " that failed in different ways, the last with: OpenRouter rate limit exceeded",
             ),
             # A direct provider's outage, which its SDK already retried: one request
@@ -1052,19 +1100,20 @@ class TestFailedExtractionRun:
         def test_the_run_goes_on_and_tells_the_caller_why_the_chunk_failed(
             self, client, app, house, llm, attempts
         ):
-            done = _run_to_end(client, app, house, _long_pages(4))
+            done = _run_to_end(client, app, house, _long_pages(4), "find_then_type")
 
             reason = attempts[1]
             assert done.status is PipelineRunStatus.COMPLETED, done.failure_reason
             total = done.items_total
             assert total >= 3
-            # The failed requests for chunk 1, then two passes for each later chunk
-            assert llm.calls == len(attempts[0]) + 2 * (total - 1)
+            # The failed requests for chunk 1's find, a find for each later chunk,
+            # and one typing call for the one name they mention (nothing to relate)
+            assert llm.calls == len(attempts[0]) + (total - 1) + 1
             failed = done.output_summary["failed_chunks"]
             assert [(c["index"], c["failure_reason"]) for c in failed] == [(0, reason)]
             assert done.output_summary["warnings"][0] == (
-                f"Extraction failed for 1 of {total} chunks (chunk 1), so what they hold is"
-                f" missing. First failure: {reason}"
+                f"Extraction failed for 1 of {total} chunks (chunk 1), so what they hold, or"
+                f" part of it, is missing. First failure: {reason}"
             )
 
     class TestRejectedKey:
@@ -1073,34 +1122,34 @@ class TestFailedExtractionRun:
             return RefusingLLM()
 
         def test_the_run_stops_at_its_first_chunk_and_says_why(self, client, app, house, llm):
-            done = _run_to_end(client, app, house, _long_pages(4))
+            done = _run_to_end(client, app, house, _long_pages(4), "find_then_type")
 
             assert done.status is PipelineRunStatus.FAILED
             assert done.items_total >= 3
             # One request in all, not one per chunk
             assert llm.calls == 1
             assert done.failure_reason == (
-                f"Extraction stopped at chunk 1 of {done.items_total}, leaving"
-                f" {done.items_total - 1} untried, because every later chunk would fail the"
-                " same way: OpenRouter API key is invalid or unauthorized"
+                f"Extraction stopped at chunk 1 of {done.items_total}, because every later"
+                " call would fail the same way: OpenRouter API key is invalid or unauthorized"
             )
             assert done.proposal_id is None
             assert done.llm_metadata["tokens_used"] == 0
 
-    class TestRelationshipPassThatNeverCompletes:
+    class TestTypingThatNeverCompletes:
         @pytest.fixture()
         def llm(self):
-            return NeverRelatingLLM()
+            return NeverTypingLLM()
 
         def test_the_failed_run_records_the_tokens_of_every_attempt(self, client, app, house, llm):
-            done = _run_to_end(client, app, house, (PAGE_1, PAGE_2))
+            done = _run_to_end(client, app, house, (PAGE_1, PAGE_2), "find_then_type")
 
             assert done.status is PipelineRunStatus.FAILED
             assert done.failure_reason.startswith(
-                "Extraction failed for every chunk (1): The LLM response for"
-                " derive_relationships was still incomplete after 3 attempts"
+                "Typing failed for every one of the 2 mentions: The LLM response for"
+                " type_mention was still incomplete after 3 attempts"
             )
-            # The identify call and the three derive attempts, 30 tokens each
-            assert llm.calls == 4
-            assert done.llm_metadata["tokens_used"] == 120
+            # The find call and the three attempts to type each of its two mentions,
+            # 30 tokens each
+            assert llm.calls == 7
+            assert done.llm_metadata["tokens_used"] == 210
             assert done.llm_metadata["model"]

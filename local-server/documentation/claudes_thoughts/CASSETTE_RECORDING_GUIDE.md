@@ -1,5 +1,7 @@
 # Cassette Re-Recording Guide
 
+> **History.** The two-pass implementation, the triple corpus's cassettes (`individual_extraction_default/`), `record_default_cassettes.py` and `quality_tournament.py` were removed in #2182, so none of the commands below runs. Benchmark recordings are made with `python scripts/benchmark_replay.py --record --spend --implementation <id> --configuration <ref>` (`local-server/experiments/README.md`).
+
 ## Context
 The extraction service prompts were updated to implement two-pass extraction (individual identification + relationship derivation). This invalidated all existing cassettes, requiring them to be re-recorded with the new prompts.
 

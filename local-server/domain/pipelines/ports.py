@@ -151,7 +151,7 @@ class LLMProvider(Protocol):
 
 class TripleExtractionResult(Protocol):
     """
-    Result returned by ExtractionPort.extract_triples().
+    Result returned by ExtractionPort.relate().
 
     Matches the shape of domain.extraction.entities.TripleExtractionResult
     without importing it, breaking the cross-context dependency.
@@ -178,35 +178,12 @@ class ExtractionPort(Protocol):
     """
     Port describing what the pipelines context needs from the extraction context.
 
-    Decouples IndividualExtractionOrchestrator from the concrete ExtractionService.
-    Any object that exposes extract_triples() with this signature satisfies the protocol.
+    Decouples the individual-extraction implementations from the concrete
+    ExtractionService, which satisfies the protocol structurally.
     """
 
-    def extract_triples(
-        self,
-        text: str,
-        ontology_id: str,
-        model: str,
-        temperature: float,
-        stage_prompts: Mapping[str, Any] | None = None,
-        dataset_id: str | None = None,
-        max_tokens: int | None = None,
-        configuration_ref: str | None = None,
-    ) -> TripleExtractionResult:
-        """
-        Extract RDF triples from text scoped to a specific ontology.
-
-        stage_prompts are a configuration's prompt overrides (stage key ->
-        {"system", "user"}); None uses the default prompts. dataset_id scopes
-        recognition to the dataset the run extracts into. max_tokens is the
-        most output tokens one LLM call may produce (here and in the calls
-        below); None leaves each stage its own limit. configuration_ref is
-        the run's configuration, recorded with the extraction.
-        """
-        ...
-
-    # Find-then-type extraction: the calls FindThenTypeOrchestrator makes in
-    # place of extract_triples (see domain/extraction/find_then_type.py).
+    # The calls FindThenTypeOrchestrator and SingleCallOrchestrator make (see
+    # domain/extraction/find_then_type.py).
 
     def find_mentions(
         self,

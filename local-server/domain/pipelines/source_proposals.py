@@ -18,7 +18,7 @@ A new proposal supersedes the open proposal of an older extraction of the
 same source by the same pipeline and implementation into the same dataset from
 the same pages: what it still awaits is rejected (no decision is recorded),
 since the new run repeats what still applies. Proposals of different
-implementations of the pipeline (two-pass `default` and `find_then_type`, say)
+implementations of the pipeline (`single_call` and `find_then_type`, say)
 never supersede each other: they stay open side by side, so a reviewer can
 compare them. A proposal's implementation is the one its origin records
 (`ChangeProposal.origin`); one made before proposals recorded their origin

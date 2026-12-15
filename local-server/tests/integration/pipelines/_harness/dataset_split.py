@@ -1,5 +1,10 @@
 """Fixed dev/holdout scenario split for individual_extraction quality fixtures (§3.3).
 
+The corpus is kept as data: its recordings of the removed two-pass
+implementation, and the tournament and recorder that read this split, were
+removed in #2182. The extraction benchmark (scripts/benchmark_replay.py) is
+what measures the implementations now.
+
 Also assigns each scenario an `OntologyContext` (`PLACEHOLDER` or `DR_SPEC`) —
 which ontology it is graded against — per the per-scenario ontology context
 gap identified against `documentation/karpathy_loop_dr_ontology_design.md`.
@@ -188,9 +193,8 @@ WAVE3_SME_SCENARIOS: list[str] = WAVE3_SME_DEV_SCENARIOS + WAVE3_SME_HOLDOUT_SCE
 # relationship palette for the target layer); the SME authors the prose + GT.
 #
 # STAGING: every Wave 5 scenario starts in WAVE5_PENDING_SCENARIOS — scaffolded
-# but NOT scored (no GT, no cassette), so it never enters INDIVIDUAL_EXTRACTION_
-# SCENARIOS, SCENARIO_ONTOLOGY, or the tournament replay guard. GRADUATION (per
-# each README): once its GT is authored and its `default` cassette recorded,
+# but NOT scored (no GT), so it never enters INDIVIDUAL_EXTRACTION_SCENARIOS or
+# SCENARIO_ONTOLOGY. GRADUATION (per each README): once its GT is authored,
 # move the name from WAVE5_PENDING_SCENARIOS into WAVE5_SME_DEV_SCENARIOS or
 # WAVE5_SME_HOLDOUT_SCENARIOS below — that single move folds it into the scored
 # dev/holdout split AND the DR_SPEC ontology map (both derive from these lists),
@@ -346,23 +350,6 @@ WAVE4_INFORMAL_SCENARIOS: list[str] = [
 
 SCENARIO_ONTOLOGY.update(
     {scenario: OntologyContext.DR_SPEC for scenario in WAVE4_INFORMAL_SCENARIOS}
-)
-
-# Every corpus scenario a cassette-replayed tournament variant (`default`,
-# `default+grounding`) is run against: the scored dev/holdout split plus the
-# always-reported Wave 1 bootstrap, Wave 4 informal and relabeled-arxiv
-# diagnostic groups. The single source of truth for the cassette recorder
-# (`scripts/record_default_cassettes.py`) and the tournament's replay guard
-# (`scripts/quality_tournament.py`) -- add a new replayed group HERE so the
-# recorder and the guard cannot drift apart (issue #1259). Ordered and
-# de-duplicated (the groups are disjoint today).
-REPLAY_SCENARIOS: list[str] = list(
-    dict.fromkeys(
-        INDIVIDUAL_EXTRACTION_SCENARIOS
-        + DR_BOOTSTRAP_SCENARIOS
-        + WAVE4_INFORMAL_SCENARIOS
-        + RELABELED_ARXIV_SCENARIOS
-    )
 )
 
 # Recognition episodes (issue #1142): multi-document episodes for measuring

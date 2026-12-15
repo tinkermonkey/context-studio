@@ -10,7 +10,6 @@ import tempfile
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
-from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 from uuid import uuid4
 
@@ -26,6 +25,7 @@ from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.pipeline_run_repo import PipelineRepository
 from adapters.web.pipelines_routes import router
 from domain.pipelines.schema_node_grounding.ports import GroundingQueryResult
+from domain.extraction.entities import FoundIndividualsResult
 from domain.extraction.exceptions import InvalidInputError
 from domain.pipelines.apply_result import ApplyResult
 from domain.pipelines.entities import PipelineRunStatus, PipelineType, StageProgress
@@ -36,9 +36,7 @@ from domain.pipelines.exceptions import (
     PipelineStorageError,
 )
 from domain.pipelines.individual_extraction.bootstrap import register_individual_extraction
-from domain.pipelines.individual_extraction.orchestrator import (
-    IndividualExtractionOrchestrator,
-)
+from domain.pipelines.individual_extraction.single_call import SingleCallOrchestrator
 from domain.pipelines.orchestration.noop import NoOpPipelineOrchestrator
 from domain.pipelines.registry import (
     PipelineConfigurationRegistry,
@@ -213,15 +211,6 @@ class TestPipelineImplementationEndpoints:
         assert response.status_code == status.HTTP_200_OK
         assert sorted(response.json(), key=lambda i: i["id"]) == [
             {
-                # Two-pass: its id is a name, it is not the type's default
-                "id": "default",
-                "pipeline_type": "individual_extraction",
-                "is_default": False,
-                "default_configuration": "extraction-default",
-                "extracts_sources": True,
-                "source_configuration": "extraction-default",
-            },
-            {
                 "id": "find_then_type",
                 "pipeline_type": "individual_extraction",
                 "is_default": False,
@@ -275,17 +264,17 @@ class TestPipelineImplementationEndpoints:
             registries["implementation_registry"], registries["config_registry"]
         )
         registries["config_registry"].register(
-            PipelineType.INDIVIDUAL_EXTRACTION, "default", "two-pass-other", {"model": "m"}
+            PipelineType.INDIVIDUAL_EXTRACTION, "single_call", "single-call-other", {"model": "m"}
         )
 
         response = client.get(
-            "/api/pipelines/types/individual_extraction/implementations/default/configurations"
+            "/api/pipelines/types/individual_extraction/implementations/single_call/configurations"
         )
 
         assert response.status_code == status.HTTP_200_OK
         assert {c["config_ref"]: c["is_default"] for c in response.json()} == {
-            "extraction-default": True,
-            "two-pass-other": False,
+            "extraction-single-call": True,
+            "single-call-other": False,
         }
 
 
@@ -1673,7 +1662,7 @@ class TestRunStatusLifecycle:
 
 
 class _FailingExtraction:
-    """An extraction service whose extraction fails, or whose ontology is unknown."""
+    """An extraction service whose single call fails, or whose ontology is unknown."""
 
     def __init__(
         self,
@@ -1691,11 +1680,11 @@ class _FailingExtraction:
         self._provider_refused = provider_refused
         self._tokens_used = tokens_used
 
-    def extract_triples(self, text, ontology_id, model, **_):
+    def find_individuals(self, text, ontology_id, model, **_):
         if self._unknown_ontology:
             raise InvalidInputError(f"Ontology {ontology_id} not found")
-        return SimpleNamespace(
-            triples=[],
+        return FoundIndividualsResult(
+            individuals=[],
             warnings=[f"Extraction failed: {self._failure_reason}"],
             metadata={
                 "model": model,
@@ -1720,18 +1709,18 @@ class TestIndividualExtractionFailures:
         ptype = PipelineType.INDIVIDUAL_EXTRACTION
         registries["implementation_registry"].register_impl(
             ptype,
-            "default",
-            IndividualExtractionOrchestrator,
+            "single_call",
+            SingleCallOrchestrator,
             default=True,
         )
-        registries["config_registry"].register(ptype, "default", "default", {"model": "m"})
+        registries["config_registry"].register(ptype, "single_call", "single-call", {"model": "m"})
         client.app.state.ontology_repo.get_taxonomy.return_value = None
         client.app.state.extraction_service = extraction
         return client.post(
             f"/api/pipelines/{ptype.value}/run",
             json={
-                "implementation_id": "default",
-                "configuration_ref": "default",
+                "implementation_id": "single_call",
+                "configuration_ref": "single-call",
                 "text": "Ada Lovelace wrote the first program.",
                 "ontology_id": "tax-1",
                 "model": "m",
@@ -1765,7 +1754,7 @@ class TestIndividualExtractionFailures:
         self, client, registries, pipeline_run_repo
     ):
         reason = (
-            "The LLM response for identify_individuals was still incomplete after 3 attempts:"
+            "The LLM response for find_individuals was still incomplete after 3 attempts:"
             " it holds no complete JSON object (finish_reason=error)"
         )
         response = self._post(client, registries, _FailingExtraction(failure_reason=reason))
@@ -1799,7 +1788,7 @@ class TestIndividualExtractionFailures:
         # A provider failure that outlasted its retries is no refusal, and its
         # reason is still the provider's, written for the caller
         reason = (
-            "The LLM request for identify_individuals still failed after 3 attempts:"
+            "The LLM request for find_individuals still failed after 3 attempts:"
             " OpenRouter API error: 503"
         )
         response = self._post(
@@ -1936,7 +1925,7 @@ class TestRunSourceText:
             client,
             registries,
             PipelineType.INDIVIDUAL_EXTRACTION,
-            IndividualExtractionOrchestrator,
+            SingleCallOrchestrator,
             {"text": text, "ontology_id": "tax-1"},
         )
         assert created["source_text"] == text

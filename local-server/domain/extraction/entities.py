@@ -173,7 +173,7 @@ class ExtractionRun:
             (always None on domain entity; not populated from persistence)
         source_document_uri: Optional URI/filename of the source document
         source_text_hash: SHA256 hash of the extracted-from text (audit)
-        pipeline_config_ref: Pipeline configuration slug (e.g., "extraction-default")
+        pipeline_config_ref: Pipeline configuration slug (e.g., "extraction-single-call")
             Validation that this slug exists is deferred to the repository.
         model: LLM model name (e.g., "gpt-4", "claude-opus")
         temperature: Sampling temperature (0.0–2.0, typically 0.0–1.0)

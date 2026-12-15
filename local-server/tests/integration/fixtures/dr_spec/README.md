@@ -21,12 +21,12 @@ extracted via `tests/integration/pipelines/_harness/dr_spec.py`.
 
 | Snapshot | Source commit | Used by |
 |---|---|---|
-| `dr_spec_0.8.4` bundle | `89f87e94` ("Bump spec version to 0.8.4") | `PINNED_DR_SPEC_VERSION`: the DR ontology of the integration tests and of `scripts/record_recognition_episode_cassettes.py` |
+| `dr_spec_0.8.4` bundle | `89f87e94` ("Bump spec version to 0.8.4") | `PINNED_DR_SPEC_VERSION`: the DR ontology of the integration tests (the recognition episodes' Level 1 test among them) |
 | `dr_spec_0.10.0` (bundle and tar) | `9aaf1317` ("spec: retire supports-goals and fulfills-requirements; fix 18 four-part relationship ids") | `GOLDEN_DR_SPEC_VERSION`: the DR golden tests, whose fixtures DR made from this spec. The bundle is the ontology of `test_evidence_pack_dr_golden.py`, `test_notes_to_claims_dr_golden.py` and `test_claims_file.py`; the tar is read by `test_evidence_pack_dr_golden.py` |
 | `dr_spec_0.11.0.bundle.json.xz` | `a06f0564` (the commit the workspace's DR taxonomy mirrored when the extraction benchmark was made) | `BENCHMARK_DR_SPEC_VERSION` in `scripts/benchmark_replay.py`: the ontology the benchmark documents are extracted against. `test_extraction_benchmark_replay.py` checks it builds the same classes, definitions and relationship types as `fixtures/pipelines/extraction_benchmark/dr_spec.bundle.json.xz`. |
 
 Moving `PINNED_DR_SPEC_VERSION` to a new spec version means updating the expected
-counts and re-recording the cassettes. `GOLDEN_DR_SPEC_VERSION` stays put until the golden
+counts and re-recording any cassettes recorded against it. `GOLDEN_DR_SPEC_VERSION` stays put until the golden
 fixtures are regenerated from a newer spec.
 
 To regenerate a bundle, import the spec's taxonomy into a workspace and export it:

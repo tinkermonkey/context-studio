@@ -17,6 +17,8 @@ import pytest
 from domain.litmus.advice import advice_from_evidence
 from domain.pipelines.entities import PipelineRunStatus, PipelineType
 from domain.pipelines.exceptions import PipelineInputError
+from domain.pipelines.individual_extraction.chunk_merge import merge_chunk_triples
+from domain.pipelines.individual_extraction.find_then_type import _failed_chunks_note
 from domain.pipelines.individual_extraction.orchestrator import (
     IndividualExtractionOrchestrator,
     IndividualExtractionState,
@@ -161,7 +163,7 @@ ADVICE = {
     ],
 }
 
-CUT_OFF = "The LLM response for identify_individuals was still incomplete after 3 attempts"
+CUT_OFF = "The LLM response for find_individuals was still incomplete after 3 attempts"
 
 
 class ChunkExtraction:
@@ -173,7 +175,7 @@ class ChunkExtraction:
     def __init__(self, *answers):
         self._answers = list(answers)
 
-    def extract_triples(self, text, ontology_id, model, temperature, **_):
+    def answer(self):
         answer = self._answers.pop(0)
         if isinstance(answer, str):
             return SimpleNamespace(
@@ -196,10 +198,30 @@ class ChunkExtraction:
         )
 
 
+class ChunkByChunk(IndividualExtractionOrchestrator):
+    """
+    The shared base reading each chunk with ChunkExtraction's next answer. A
+    chunk that fails is reported as the implementations report it: in
+    failed_chunks, and in the note that leads the proposal's rationale.
+    """
+
+    async def _extract_by_chunk(self, state, chunks, page_starts):
+        read, rows, failures = [], [], []
+        for chunk in chunks:
+            answer = self._extraction_service.answer()
+            read.append((chunk, answer.triples))
+            rows.append({"index": chunk.index, "failure_reason": answer.failure_reason})
+            if answer.failure_reason:
+                failures.append((chunk, answer))
+        unread = _failed_chunks_note(failures, len(chunks), state.run_id) if failures else None
+        metadata = {"model": state.model, "chunks": rows}
+        return merge_chunk_triples(read, page_starts), [], metadata, unread
+
+
 async def extract_source(proposer, house, run_id, minute, *chunk_answers):
-    """Run the individual-extraction orchestrator over a three-chunk source, proposing for real."""
+    """Run an individual extraction over a three-chunk source, proposing for real."""
     text = " ".join("word " * 11 + "end." for _ in range(300))  # 18,299 characters
-    orchestrator = IndividualExtractionOrchestrator(
+    orchestrator = ChunkByChunk(
         llm_provider=None,
         extraction_service=ChunkExtraction(*chunk_answers),
         run_id=run_id,
@@ -662,7 +684,7 @@ class TestProposeIndividuals:
         )
 
     def test_the_rationale_says_what_the_run_could_not_read(self, service, repo, house):
-        note = "Extraction failed for 1 of 3 chunks (chunk 2), so what they hold is missing."
+        note = "Extraction failed for 1 of 3 chunks (chunk 2), so what they hold, or part of it, is missing."
         outcome = SourceProposer(run_proposals(service), repo).propose_individuals(
             "r", run_input(house), [typing("WRF555", "house_appliance")], note
         )
@@ -759,7 +781,7 @@ class TestProposeIndividuals:
         rationale = service.get(run.result["proposal_id"]).rationale
         assert "SQL" not in rationale and "sqlite3" not in rationale
         assert (
-            "Extraction failed for 1 of 3 chunks (chunk 1), so what they hold is missing."
+            "Extraction failed for 1 of 3 chunks (chunk 1), so what they hold, or part of it, is missing."
             " First failure: an internal error, recorded in failed_chunks of run r1."
         ) in rationale
         assert run.result["failed_chunks"][0]["failure_reason"] == sql
@@ -775,7 +797,7 @@ class TestProposeIndividuals:
         assert partial.result["proposal_id"] is None
         reason = partial.result["no_proposal_reason"]
         assert reason == (
-            "Extraction failed for 2 of 3 chunks (chunks 1, 2), so what they hold is missing."
+            "Extraction failed for 2 of 3 chunks (chunks 1, 2), so what they hold, or part of it, is missing."
             f" First failure: {CUT_OFF}. The run found no candidates in what it could read."
         )
         assert f"Nothing to propose. {reason}" in partial.result["warnings"]

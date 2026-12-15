@@ -1,0 +1,14 @@
+id: changeset-1797340885848-3seum49gy
+name: 2182-remove-two-pass-as-built
+description: "As-built record of #2182 (the two-pass individual extraction removal), for verifying the plan 2182-remove-two-pass."
+created: 2026-12-15T13:21:25.868Z
+modified: 2026-12-15T13:50:16.716Z
+status: recorded
+baseSnapshot: v2:sha256:827b4e0755286c42cb7adaefa81c7de92d2553c0e96705a613c64a1747a3793e
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797337877495-q4tiabkep
+scope:
+  since: 365f91cc
+  codeCommit: 910cc8130c9cfd843004d43981813013a96ceabb

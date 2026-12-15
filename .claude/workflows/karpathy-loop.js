@@ -1,9 +1,9 @@
 export const meta = {
   name: 'karpathy-loop',
   description: 'Run one Loop C iteration for individual-extraction refinement: evaluate one implementation (with one of its configurations) on the benchmark documents, select failure targets, fan out experimenter agents, verify, accept/reject, update the ledger.',
-  whenToUse: 'Invoke to run exactly ONE Karpathy-loop iteration (documentation/karpathy_loop_design.md §4.3) for one implementation of the local-server individual-extraction pipeline. What is refined is chosen like any run: `args.implementation` and `args.configuration`, each defaulting through the pipeline registry (the type\'s default implementation; the configuration its benchmark recordings were made with, else its default), so pass `{implementation: "find_then_type"}` to refine that one. An implementation needs a backlog and gate margins in this script (`BACKLOGS`, `GATE_MARGINS`): `default` and `find_then_type` have them, and those of `default` are provisional (see `GATE_MARGINS`); `default` has no benchmark recordings since #2037, so an iteration on it stops until they are made. The objective is the extraction benchmark (long documents scored on the individuals found, tests/integration/fixtures/pipelines/extraction_benchmark/); the short-passage triple corpus is a regression guard for an implementation it has recordings of (`default`) and not applicable to any other. Each call is one iteration; drive repeated iterations from outside this script (e.g. via /loop) and thread state across calls through `args`: {implementation, configuration, experimentPage, iteration, consecutiveNoAccept, hypothesisCount, integrationBranch, holdoutFloors, maxConsecutiveNoAccept, cumulativeCostUsd, totalBudgetUsd}. Read the returned `stop` field (and `status`) after every call: "stopped" means a floor/plateau/budget stop-check tripped and the outer loop should halt; "error" means the evaluation could not be trusted (stale or unrecorded cassettes) and a human must record them; "accepted" always comes with a `stop`, because the accepted change sits on the integration branch while the incumbent is measured on `main`: promote that branch to `main` (by PR) before the next call. Halt whenever `stop` is not null. Otherwise pass the returned `consecutiveNoAccept`, `cumulativeCostUsd`, `experimentPage` and incremented `iteration` into the next call’s args. Every iteration that decides anything commits its record on the integration branch: the ledger entries, the campaign\'s experiment page under documentation/extraction/experiments/ (created on the campaign\'s first iteration, named after its date; leave `experimentPage` out to start a campaign) and, on a merged accept, a lead line on the current-state page (a lead, one take: no number there moves); promoting that branch to `main` carries them. Do not invoke casually: one iteration runs the variant tournament plus several worktree-isolated coding agents, and every experiment that changes a prompt re-records cassettes with the live LLM.',
+  whenToUse: 'Invoke to run exactly ONE Karpathy-loop iteration (documentation/karpathy_loop_design.md §4.3) for one implementation of the local-server individual-extraction pipeline. What is refined is chosen like any run: `args.implementation` and `args.configuration`, each defaulting through the pipeline registry (the type\'s default implementation; the configuration its benchmark recordings were made with, else its default), so pass `{implementation: "find_then_type"}` to refine that one. An implementation needs a backlog and gate margins in this script (`BACKLOGS`, `GATE_MARGINS`): only `find_then_type` has them, so a call that names no implementation (the registry\'s default, `single_call`) stops after measuring, saying so. The objective is the extraction benchmark (long documents scored on the individuals found, tests/integration/fixtures/pipelines/extraction_benchmark/), measured by replaying the target\'s recordings with scripts/benchmark_replay.py. Each call is one iteration; drive repeated iterations from outside this script (e.g. via /loop) and thread state across calls through `args`: {implementation, configuration, experimentPage, iteration, consecutiveNoAccept, hypothesisCount, integrationBranch, holdoutFloors, maxConsecutiveNoAccept, cumulativeCostUsd, totalBudgetUsd}. Read the returned `stop` field (and `status`) after every call: "stopped" means a floor/plateau/budget stop-check tripped and the outer loop should halt; "error" means the evaluation could not be trusted (stale or unrecorded cassettes) and a human must record them; "accepted" always comes with a `stop`, because the accepted change sits on the integration branch while the incumbent is measured on `main`: promote that branch to `main` (by PR) before the next call. Halt whenever `stop` is not null. Otherwise pass the returned `consecutiveNoAccept`, `cumulativeCostUsd`, `experimentPage` and incremented `iteration` into the next call’s args. Every iteration that decides anything commits its record on the integration branch: the ledger entries, the campaign\'s experiment page under documentation/extraction/experiments/ (created on the campaign\'s first iteration, named after its date; leave `experimentPage` out to start a campaign) and, on a merged accept, a lead line on the current-state page (a lead, one take: no number there moves); promoting that branch to `main` carries them. Do not invoke casually: one iteration replays the benchmark and runs several worktree-isolated coding agents, and every experiment that changes a prompt re-records cassettes with the live LLM.',
   phases: [
-    { title: 'Evaluate', detail: 'Run Loop B (variant tournament + benchmark replay of the chosen implementation and configuration); read the incumbent scores and failure counts' },
+    { title: 'Evaluate', detail: 'Replay the benchmark target\'s recordings through benchmark_replay.py and read the incumbent\'s scores and failure counts' },
     { title: 'Select', detail: 'Rank benchmark failure kinds by count; drop hypotheses the ledger already decided' },
     { title: 'Experiment', detail: 'Fan out one worktree-isolated agent per hypothesis' },
     { title: 'Verify', detail: 'Adversarial gate-integrity check per candidate' },
@@ -21,14 +21,11 @@ export const meta = {
 //   - `typed_f1`: found and given the gold type or an acceptable one. The
 //     exactness signal, and the headline number.
 // A candidate earns acceptance by improving either without materially damaging
-// the other, and must not collapse the holdout document or (where it applies)
-// the triple corpus.
+// the other, and must not collapse the holdout document.
 //   - epsilon: the gain on a dev measure that counts as an improvement.
 //   - holdoutSlack: how far the holdout document's typed F1 may drop.
 //   - coverageSlack: when acceptance is exactness-driven (typed F1 improves),
 //     how far found F1 may dip: a bounded coverage trade for exactness.
-//   - guardSlack: how far the short-passage triple corpus (dev strict-F1) may
-//     drop. Read only when the guard applies to the implementation.
 // epsilon and holdoutSlack have to sit above what recording the SAME
 // implementation again moves the score: every experiment that changes a prompt
 // re-records, so a smaller gain is not distinguishable from a second take.
@@ -37,25 +34,8 @@ export const meta = {
 // implementation with no entry here cannot be refined: the iteration stops
 // rather than borrow another implementation's margins. A target whose
 // configuration is not the one its implementation's margins were measured with
-// gets those margins as provisional ones, with no guard (marginsFor).
+// gets those margins as provisional ones (marginsFor).
 const GATE_MARGINS = {
-  // PROVISIONAL since #2037 made Anthropic the only LLM provider: the figures
-  // were measured with the Gemini configuration (extraction-openrouter-default),
-  // which is gone, and the implementation has no benchmark recordings now.
-  // Left provisional by #2152 (2026-12-14): re-measuring them on the ten
-  // documents needs paid two-pass recordings, which were not approved, and the
-  // owner kept the two-pass implementation only until #2182 removes it with
-  // Loops A and B (documentation/extraction/experiments/2026-12-14-three-takes.md).
-  default: {
-    configuration: 'extraction-default',
-    epsilon: 0.02,
-    holdoutSlack: 0.04,
-    coverageSlack: 0.05,
-    guardSlack: 0.02,
-    provisional: true,
-    basis: 'measured with the removed extraction-openrouter-default configuration: three recordings of the unchanged implementation (2026-11-12, google/gemini-3-flash-preview, temperature 0): dev found F1 ranged over 0.006, dev typed F1 over 0.009, the holdout document\'s typed F1 over 0.028',
-    missing: 'benchmark recordings of default with extraction-default (claude-haiku-5-5), and its re-recording noise: three recordings of the unchanged implementation',
-  },
   // MEASURED (#2152, 2026-12-14) on the ten-document benchmark: four
   // recordings of the unchanged implementation with every stage recorded
   // again (the committed take and takes 2-4, scripts/benchmark_takes.py;
@@ -68,24 +48,19 @@ const GATE_MARGINS = {
     epsilon: 0.03,
     holdoutSlack: 0.04,
     coverageSlack: 0.05,
-    // The triple corpus has no recordings of this implementation.
-    guardSlack: null,
     provisional: false,
     basis: 'four recordings of the unchanged implementation on the ten documents (the committed take, recorded 2026-11-14 and 2026-12-05, and takes 2-4 of 2026-12-14, claude-haiku-5-5, every stage recorded again; scored on the gold after #2155): dev typed F1 ranged over 0.021, dev found F1 over 0.029, holdout typed F1 over 0.040',
   },
 }
 // Every target that has committed benchmark recordings, as
-// scripts/benchmark_replay.py pins them (RECORDED_WITH), and the one target the
-// triple corpus was recorded with (quality_tournament.triple_corpus_target: the
-// two-pass implementation, whose id `default` is only a name). What a change
-// could move is computed from these, never from an agent's answer: a baseline
-// that leaves one out stops the iteration. The mechanics test checks them
-// against the Python scripts.
+// scripts/benchmark_replay.py pins them (RECORDED_WITH). What a change could
+// move is computed from these, never from an agent's answer: a baseline that
+// leaves one out stops the iteration. The mechanics test checks them against
+// the Python script.
 const RECORDED_TARGETS = [
   { implementation: 'find_then_type', configuration: 'extraction-find-then-type' },
   { implementation: 'single_call', configuration: 'extraction-single-call' },
 ]
-const TRIPLE_CORPUS_TARGET = { implementation: 'default', configuration: 'extraction-default' }
 
 // §1 exit criterion: floors on the holdout document's typed measures.
 const DEFAULT_HOLDOUT_FLOORS = { precision: 0.6, recall: 0.5, f1: 0.5 }
@@ -112,7 +87,6 @@ const FROZEN_PATHS = [
   'local-server/tests/integration/fixtures/pipelines/extraction_benchmark/',
   'local-server/tests/integration/fixtures/pipelines/individual_extraction/',
   'local-server/tests/integration/fixtures/dr_spec/',
-  'local-server/scripts/quality_tournament.py',
   'local-server/scripts/benchmark_replay.py',
   'local-server/scripts/extraction_benchmark.py',
   'local-server/experiments/ledger.jsonl',
@@ -135,7 +109,6 @@ const FROZEN_PATHS = [
 // mechanics test checks them). A campaign's page names its configuration only
 // when it is not this one.
 const DEFAULT_CONFIGURATIONS = {
-  default: 'extraction-default',
   find_then_type: 'extraction-find-then-type',
 }
 
@@ -156,89 +129,10 @@ const EXPERIMENT_PAGE = /^documentation\/extraction\/experiments\/\d{4}-\d{2}-\d
 // The ledger scopes rejections by implementation and configuration and
 // acceptances by implementation, so the same id in two backlogs is two
 // hypotheses.
-// `default` is the two-pass implementation's id, a name only: the type's
-// default implementation is `single_call` (bootstrap.py, since 2026-11-17),
-// which has no backlog here, so a call that names no implementation stops
-// saying so; pass `{implementation: "find_then_type"}` to refine that one.
+// The type's default implementation, `single_call` (bootstrap.py, since
+// 2026-11-17), has no backlog here, so a call that names no implementation
+// stops saying so; pass `{implementation: "find_then_type"}` to refine that one.
 //
-// `default` (the two-pass shape: domain/extraction/services.py,
-// domain/pipelines/individual_extraction/orchestrator.py). Hypotheses from the
-// earlier triple-corpus era (two-pass extraction, class catalog grounding,
-// concept objects, label canonicalization: landed; noun-chunk surfacing and
-// retrieval-based typing: rejected) are recorded in §7 of the design doc and
-// are not repeated here.
-const DEFAULT_BACKLOG = [
-  {
-    // Measured before any LLM call (2026-11-12): for 150 of the 297 gold
-    // individuals, neither the gold class nor an acceptable one is among the 50
-    // classes the identify prompt offers for the chunk that evidences the
-    // individual (Wikimedia Enterprise 60 of 99, where no motivation-layer class
-    // is ever offered; Edit check 40 of 76; GitLab 50 of 122). The prompt tells
-    // the model to pick the closest listed class, so those are mistyped by
-    // construction.
-    id: 'full_class_catalog',
-    kinds: ['mistyped', 'missed_core', 'missed_supporting'],
-    summary:
-      'Offer the whole class catalog in the identify prompt. `ExtractionService._relevant_class_catalog` (domain/extraction/services.py) retrieves the 50 classes nearest the chunk by embedding; the class a gold individual needs is missing from that list for about half the benchmark individuals, and whole layers (motivation, for a business document) are never offered. The catalog is 193 references and titles, about 2k tokens: offer all of them, grouped by layer, or make the retrieval layer-balanced so no layer is absent.',
-  },
-  {
-    id: 'class_definitions_in_prompt',
-    kinds: ['mistyped'],
-    summary:
-      'Give the model the class definitions. The identify prompt lists each class as `reference (Title)` only; DR’s definitions, with their "Use X instead when…" guidance that separates a type from its neighbours (goal vs outcome vs requirement, component vs system software vs service), never reach it. Add the first sentence of each offered class’s definition, or add a typing step that shows the full definitions of the few closest classes for each identified individual.',
-  },
-  {
-    id: 'layer_guidance_in_prompt',
-    kinds: ['mistyped'],
-    summary:
-      'Give the model the taxonomy’s own account of itself: its description (what an element is, the granularity rule) and one line per layer saying what belongs there. Today the prompt names the ontology by title only (`Ontology: Documentation Robotics`).',
-  },
-  {
-    id: 'statement_individuals',
-    kinds: ['missed_core', 'missed_supporting'],
-    summary:
-      'Ask for statements, not only named things. The identify prompt asks for "a concrete named thing, concept, or component", so explicitly stated goals, requirements, principles, constraints, drivers, findings and outcomes (the motivation layer: a third to a half of the gold individuals in the product and platform documents) have nothing to be found by. Tell the model to extract a statement the text presents as one of these, with a short title of its own and the statement as the passage.',
-  },
-  {
-    id: 'chunk_context_header',
-    kinds: ['mistyped', 'missed_core', 'spurious'],
-    summary:
-      'Tell each chunk where it is. A source is extracted chunk by chunk (domain/pipelines/individual_extraction/orchestrator.py) and each chunk’s prompt holds only that chunk’s text: a chunk from the middle of a document does not know which system the document describes. Prefix each chunk with the document title and its heading path.',
-  },
-  {
-    id: 'tables_and_diagrams',
-    kinds: ['missed_core', 'missed_supporting'],
-    summary:
-      'Read tables and diagrams as inventories. GitLab’s component table and Mermaid diagrams, and Edit check’s outcome tables, name elements that prose never repeats. Check that chunking keeps a table’s header with its rows, and say in the identify prompt that table rows and diagram nodes name individuals.',
-  },
-  {
-    id: 'scope_rule_in_prompt',
-    kinds: ['spurious', 'excluded_extracted'],
-    summary:
-      'State the scope rule. The identify prompt says "every distinct individual the text mentions MUST appear", which pulls in prior art, tools named only for comparison, example values and link lists. Say that an individual is part of the system the document describes or its immediate context, and that things named only as examples, comparisons or references are not.',
-  },
-  {
-    id: 'one_class_per_individual_at_merge',
-    kinds: ['mistyped'],
-    summary:
-      'Settle one class per individual when chunks merge. `plan_individual_operations` (domain/pipelines/individual_extraction/source_operations.py) gives an individual every class any chunk typed it with, so a name typed differently in two chunks is proposed with both. Choose one: the class of the passage that defines it, else the most frequent.',
-  },
-  {
-    id: 'cross_chunk_relationships',
-    kinds: ['relationship_missed'],
-    blocked: true,
-    summary:
-      'Derive relationships across chunks. The derive stage sees only the individuals identified in its own chunk, so a relationship between individuals introduced in different sections is never stated. After merging, run the derive stage once more over the merged individuals with the passages that mention two of them.',
-  },
-  {
-    id: 'per_source_confidence_bands',
-    kinds: [],
-    blocked: true,
-    summary:
-      'Per-source confidence bands (calibrated ranges per extraction source) so apply-time thresholding means something. Not visible in the failure counts.',
-  },
-]
-
 // `find_then_type` (domain/extraction/find_then_type.py,
 // domain/pipelines/individual_extraction/find_then_type.py). It already offers
 // the whole class catalog, finds statements as individuals and gives an
@@ -310,19 +204,18 @@ const FIND_THEN_TYPE_BACKLOG = [
     kinds: ['relationship_missed'],
     blocked: true,
     summary:
-      'Keep the relate stage inside its output limit. It is asked for every relationship among all of a chunk\u2019s typed individuals in one answer capped by the configuration\u2019s output-token limit (`max_tokens` in configs/extraction-find-then-type.json, 16,000 since PR #1598; it was a fixed 8,000 when the cuts were seen, and the limit cannot exceed 64,000); find-then-type types far more individuals per chunk than the two-pass shape, so the answer can be cut on dense chunks. First check, from a recording, whether the cuts still happen at 16,000. Ask for the relationships of a bounded number of subjects per call. The relate stage is shared with the `default` and `single_call` implementations (`derive_relationships` in domain/extraction/prompts.py; `single_call` runs find_then_type\u2019s relate step itself): a change to it makes all three implementations\u2019 recordings stale, `single_call`\u2019s (the default implementation) included.',
+      'Keep the relate stage inside its output limit. It is asked for every relationship among all of a chunk\u2019s typed individuals in one answer capped by the configuration\u2019s output-token limit (`max_tokens` in configs/extraction-find-then-type.json, 16,000 since PR #1598; it was a fixed 8,000 when the cuts were seen, and the limit cannot exceed 64,000); find-then-type types many individuals per chunk, so the answer can be cut on dense chunks. First check, from a recording, whether the cuts still happen at 16,000. Ask for the relationships of a bounded number of subjects per call. The relate stage is shared with the `single_call` implementation (`single_call` runs find_then_type\u2019s relate step itself): a change to it makes both implementations\u2019 recordings stale, `single_call`\u2019s (the default implementation) included.',
   },
   {
     id: 'cross_chunk_relationships',
     kinds: ['relationship_missed'],
     blocked: true,
     summary:
-      'Derive relationships across chunks. The relate stage sees only the individuals typed in its own chunk, so a relationship between individuals introduced in different sections is never stated. After merging, run the relate stage once more over the merged individuals with the passages that mention two of them. The relate stage is shared with the `default` and `single_call` implementations (`single_call` runs this relate step itself).',
+      'Derive relationships across chunks. The relate stage sees only the individuals typed in its own chunk, so a relationship between individuals introduced in different sections is never stated. After merging, run the relate stage once more over the merged individuals with the passages that mention two of them. The relate stage is shared with the `single_call` implementation (`single_call` runs this relate step itself).',
   },
 ]
 
 const BACKLOGS = {
-  default: DEFAULT_BACKLOG,
   find_then_type: FIND_THEN_TYPE_BACKLOG,
 }
 
@@ -339,24 +232,6 @@ const BENCHMARK_METRICS = {
     recall_core: { type: 'number' },
     type_accuracy: { type: 'number' },
     relationship_recall: { type: 'number' },
-  },
-}
-
-// The triple corpus (short SME passages), the regression guard, as the
-// tournament's benchmark report states it for the target (its `guard` object).
-// `applies` is false for an implementation the triple corpus has no recordings
-// of, with the `reason`; the gate then reads no guard number, and the ledger
-// entry records that it did not apply. When it applies, `strict_f1` over the
-// corpus's dev scenarios is the one number the accept gate reads from it.
-const GUARD_METRICS = {
-  type: 'object',
-  required: ['applies'],
-  properties: {
-    applies: { type: 'boolean' },
-    reason: { type: 'string' },
-    variant: { type: 'string' },
-    strict_f1: { type: 'number' },
-    soft_f1: { type: 'number' },
   },
 }
 
@@ -379,51 +254,27 @@ const OTHER_TARGETS = {
   },
 }
 
-// The triple corpus's measure when it is not the target's guard (the benchmark
-// report's `other_guards`): what it says of the implementation and
-// configuration it was recorded with.
-const OTHER_GUARDS = {
-  type: 'array',
-  items: {
-    type: 'object',
-    required: ['implementation', 'configuration', 'status'],
-    properties: {
-      implementation: { type: 'string' },
-      configuration: { type: 'string' },
-      status: { type: 'string' },
-      strict_f1: { type: 'number' },
-      soft_f1: { type: 'number' },
-    },
-  },
-}
-
 const EVALUATION_SCHEMA = {
   type: 'object',
-  required: ['implementation', 'configuration', 'model', 'measurementStatus', 'errorReportPath', 'scoreboardPath', 'otherTargets', 'otherGuards'],
+  required: ['implementation', 'configuration', 'model', 'measurementStatus', 'otherTargets'],
   properties: {
-    // What was measured, as the benchmark report states it: the registry's
-    // defaults when `args` named none.
+    // What was measured, as benchmark_replay.py's JSON states it: the
+    // registry's defaults when `args` named none.
     implementation: { type: 'string' },
     configuration: { type: 'string' },
     model: { type: 'string' },
-    // "scored" only when the tournament exited 0 and the benchmark summary's
-    // status is "scored". Anything else stops the iteration before it spends.
+    // "scored" only when the replay exited 0 and its JSON's `status` is
+    // "scored". Anything else stops the iteration before it spends.
     measurementStatus: { type: 'string', enum: ['scored', 'stale', 'not_recorded', 'failed'] },
     measurementDetail: { type: 'string' },
-    // Recordings the target does not read that were already stale on `main`
-    // (variant names). A candidate may add nothing to this list.
-    staleElsewhere: { type: 'array', items: { type: 'string' } },
     // The models the target's benchmark recordings hold (`recorded_models`).
     recordedModels: { type: 'array', items: { type: 'string' } },
     dev: BENCHMARK_METRICS,
     holdout: BENCHMARK_METRICS,
-    guard: GUARD_METRICS,
     // The baseline of everything else a change could move.
     otherTargets: OTHER_TARGETS,
-    otherGuards: OTHER_GUARDS,
+    // The replay JSON's `failure_counts`: the dev documents' failures by kind.
     failureCounts: { type: 'object' },
-    errorReportPath: { type: 'string' },
-    scoreboardPath: { type: 'string' },
   },
 }
 
@@ -445,7 +296,7 @@ const EXPERIMENT_RESULT_SCHEMA = {
   ],
   properties: {
     hypothesisId: { type: 'string' },
-    // What the candidate's measurement ran, as its benchmark report states it.
+    // What the candidate's measurement ran, as its replay's JSON states it.
     // The script compares it with the incumbent's: a change of model is not
     // an experiment.
     implementation: { type: 'string' },
@@ -461,13 +312,11 @@ const EXPERIMENT_RESULT_SCHEMA = {
     recordingCostUsd: { type: 'number' },
     testsPassed: { type: 'boolean' },
     testsSummary: { type: 'string' },
-    // `dev`, `holdout` and `guard` are present exactly when this is "scored".
+    // `dev` and `holdout` are present exactly when this is "scored".
     measurementStatus: { type: 'string', enum: ['scored', 'stale', 'not_recorded', 'failed'] },
     measurementDetail: { type: 'string' },
-    staleElsewhere: { type: 'array', items: { type: 'string' } },
     dev: BENCHMARK_METRICS,
     holdout: BENCHMARK_METRICS,
-    guard: GUARD_METRICS,
     summary: { type: 'string' },
     failureCountsDelta: { type: 'string' },
   },
@@ -475,7 +324,7 @@ const EXPERIMENT_RESULT_SCHEMA = {
 
 const VERIFY_SCHEMA = {
   type: 'object',
-  required: ['hypothesisId', 'integrityOk', 'forbiddenPathHits', 'testsReproduced', 'scoresReproduced', 'singleChangeOk', 'diffMatchesHypothesis', 'measuredModel', 'recordedModels', 'otherTargets', 'otherGuards', 'verdict', 'reason'],
+  required: ['hypothesisId', 'integrityOk', 'forbiddenPathHits', 'testsReproduced', 'scoresReproduced', 'singleChangeOk', 'diffMatchesHypothesis', 'measuredModel', 'recordedModels', 'otherTargets', 'verdict', 'reason'],
   properties: {
     hypothesisId: { type: 'string' },
     integrityOk: { type: 'boolean' },
@@ -489,11 +338,10 @@ const VERIFY_SCHEMA = {
     // incumbent's model.
     measuredModel: { type: 'string' },
     recordedModels: { type: 'array', items: { type: 'string' } },
-    // Every other recorded benchmark target and the triple corpus's other
-    // measure, replayed in the candidate's worktree: a change to a part the
-    // implementations share shows here. The script judges them.
+    // Every other recorded benchmark target, replayed in the candidate's
+    // worktree: a change to a part the implementations share shows here. The
+    // script judges them.
     otherTargets: OTHER_TARGETS,
-    otherGuards: OTHER_GUARDS,
     verdict: { type: 'string', enum: ['pass', 'fail'] },
     reason: { type: 'string' },
   },
@@ -529,7 +377,7 @@ const RECORD_SCHEMA = {
 
 // The command-line flags that choose a target. Either part may be absent
 // before the incumbent is measured: the scripts then resolve it through the
-// pipeline registry, and the benchmark report says what they resolved it to.
+// pipeline registry, and the replay's JSON says what they resolved it to.
 function targetFlags(target) {
   return [
     target.implementation ? `--implementation ${target.implementation}` : '',
@@ -537,25 +385,25 @@ function targetFlags(target) {
   ].filter(Boolean).join(' ')
 }
 
-function tournamentCommand(target) {
-  return ['python scripts/quality_tournament.py --pipeline individual --passes 1 --restarts 1', targetFlags(target)].filter(Boolean).join(' ')
+// What measures one target: its recordings replayed and scored, the summary
+// printed as JSON on standard output (exit 0 when scored, 2 when not).
+function replayCommand(target) {
+  return ['python scripts/benchmark_replay.py', targetFlags(target), '--json'].filter(Boolean).join(' ')
 }
 
 function benchmarkRecordCommand(target) {
   return ['python scripts/benchmark_replay.py --record --spend', targetFlags(target)].filter(Boolean).join(' ')
 }
 
-// The triple corpus's recordings are of the `default` implementation's
-// variants, whichever implementation is being refined.
-const TRIPLE_CORPUS_RECORD_COMMAND = 'python scripts/record_default_cassettes.py --record'
-
-function describeStale(names) {
-  return names && names.length > 0 ? names.join(', ') : 'nothing'
-}
-
-function describeGuard(guard) {
-  if (guard && guard.applies === false) return 'triple-corpus guard not applicable'
-  return `triple-corpus guard strict-F1 ${guard && guard.strict_f1}`
+// The concrete cases behind a target's failure counts (each document's
+// missed, mistyped, spurious and excluded_hits lists), which the replay's JSON
+// does not print. Target names are registry names (TARGET_NAME): no quotes.
+function examplesCommand(target) {
+  return [
+    'python -c "import asyncio, json; from scripts.benchmark_replay import replay_all, resolve_target;',
+    `results = asyncio.run(replay_all(target=resolve_target('${target.implementation}', '${target.configuration}')));`,
+    'print(json.dumps({r.document_id: r.score.to_json() for r in results if r.score}, indent=1))"',
+  ].join(' ')
 }
 
 // Hypothesis ids are scoped in the ledger by what was refined, the
@@ -588,46 +436,26 @@ function ledgerReadPrompt(target, integrationBranch) {
   ].join('\n')
 }
 
-// How to read one tournament run. Shared by the evaluate and experiment prompts
-// so the incumbent and every candidate are measured by the same steps.
+// How to read one benchmark replay. Shared by the evaluate and experiment
+// prompts so the incumbent and every candidate are measured by the same steps.
 function measureSteps(target) {
   return [
-    `a. \`${tournamentCommand(target)}\`. Note its exit`,
-    '   code. It replays recorded LLM responses only; it never calls an LLM.',
-    '   - Exit 3: a recording this target reads (its benchmark cassettes, or a triple-corpus variant',
-    '     that runs its implementation) no longer answers the pipeline\'s prompts. `measurementStatus`',
-    '     is "stale".',
-    '   - Exit 4: the target\'s benchmark was not scored for another reason; step c\'s `status` says',
-    '     which.',
-    '   - Any other non-zero exit: `measurementStatus` is "failed"; put the error in the detail field.',
-    '   - Exit 0 with a "STALE CASSETTES" section at the top of the digest: the stale recordings are ones',
-    '     this target does not read (a variant that runs another implementation). They do not make the',
-    '     target\'s numbers wrong; list what the section names (each variant name, or "benchmark") in',
-    '     `staleElsewhere`, and give an empty list when there is no such section.',
-    'b. Find the newest `experiments/reports/tournament_<run_id>.md` digest (`scoreboardPath`) and the',
-    '   `experiments/reports/tournament_<run_id>_benchmark.json` beside it (`errorReportPath`).',
-    'c. Read the benchmark JSON. Its `implementation`, `configuration` and `model` say what was run, and',
-    '   its `recorded_models` list the models its recordings hold: give that list as `recordedModels`. Its',
-    '   `status` must be "scored"; "not_recorded" or "stale" becomes the `measurementStatus` (the',
-    '   benchmark cassettes of that implementation and configuration are missing or out of date), and',
-    '   any other status ("partial": a benchmark document is missing) is "failed". When scored: `dev` and',
-    '   `holdout` are its `dev` and `holdout` objects (typed_f1, typed_precision, typed_recall, f1,',
-    '   precision, recall, recall_core, type_accuracy, relationship_recall), and the failure counts are',
-    '   its `failure_counts`. Each document\'s `missed`, `mistyped`, `spurious` and `excluded_hits` lists',
-    '   under `scores` are the concrete examples.',
-    'd. `guard` is the benchmark JSON\'s `guard` object (the short-passage triple corpus, for the',
-    '   implementation that was run). Copy `applies` as it is. When `applies` is false, copy `reason`',
-    '   and nothing else: the guard does not apply to this implementation, and no row of the scoreboard',
-    '   stands in for it. When `applies` is true, its `status` must be "scored" (then copy `variant`,',
-    '   `strict_f1` and `soft_f1`); "stale" becomes the `measurementStatus`, and any other status is',
-    '   "failed".',
-    'e. Set `implementation`, `configuration` and `model` to the benchmark JSON\'s fields of those names:',
-    '   what the run ran. Never fill them from this prompt. If the benchmark JSON was not written, give',
-    '   what the tournament printed on its "== benchmark:" line, or empty strings.',
-    'f. `otherGuards` is the benchmark JSON\'s `other_guards` list, each entry\'s `implementation`,',
-    '   `configuration`, `status`, `strict_f1` and `soft_f1` copied as they are (an empty list when it',
-    '   is empty): the triple corpus\'s measure of the target it was recorded with, when that is not',
-    '   this one.',
+    `a. \`${replayCommand(target)}\`. Note its exit code. It replays recorded LLM responses only;`,
+    '   it never calls an LLM. Standard output is the JSON and nothing else; its `target:` line and one line',
+    '   per document go to standard error.',
+    '   - Exit 0 or 2: read the JSON (steps b and c). Exit 2 means the target was not scored.',
+    '   - Any other exit: the replay did not run (an unknown implementation or configuration, or an',
+    '     error). `measurementStatus` is "failed"; put the error it printed in `measurementDetail`.',
+    'b. The JSON\'s `implementation`, `configuration` and `model` say what was run: set the fields of those',
+    '   names to them, never from this prompt (when no JSON was written, from its `target:` line, else empty',
+    '   strings). Give its `recorded_models` (the models the target\'s recordings hold) as `recordedModels`.',
+    '   Its `status` becomes `measurementStatus`: "scored" stays "scored"; "stale" (a recording no longer',
+    '   answers the pipeline\'s prompts) and "not_recorded" (a benchmark document has no recording) stay as',
+    '   they are; any other status ("failed", "partial") is "failed". When it is not "scored", name in',
+    '   `measurementDetail` every document its `documents` map does not give as "scored", with its status.',
+    'c. When scored: `dev` and `holdout` are its `dev` and `holdout` objects (typed_f1, typed_precision,',
+    '   typed_recall, f1, precision, recall, recall_core, type_accuracy, relationship_recall), copied as',
+    '   they are, and `failureCounts` is its `failure_counts`.',
   ]
 }
 
@@ -649,16 +477,17 @@ function evaluatePrompt(requested) {
     ? `the \`${requested.implementation}\` implementation${requested.configuration ? ` with its \`${requested.configuration}\` configuration` : ' with the configuration its benchmark recordings were made with'}`
     : 'the pipeline registry\'s default implementation of individual extraction, with the configuration its benchmark recordings were made with'
   return [
-    'Measure the incumbent individual-extraction pipeline (documentation/karpathy_loop_design.md §4.3 step 1).',
-    `The incumbent is ${named}, on \`main\`. Change nothing; this step only reads.`,
+    'Measure the incumbent individual-extraction pipeline (documentation/karpathy_loop_design.md §4.3 step 1):',
+    'replay the benchmark target\'s recordings through benchmark_replay.py and read the incumbent\'s scores',
+    `and failure counts. The incumbent is ${named}, on \`main\`. Change nothing; this step only reads.`,
     '',
-    'Steps (from `local-server/`, virtual environment active):',
+    'Steps (from `local-server/`, with its virtual environment\'s interpreter, `.venv/bin/python`):',
     ...measureSteps(requested),
-    'g. The baseline of every other target a change could move:',
+    'd. The baseline of every other target a change could move:',
     ...OTHER_TARGETS_STEP.map((line) => `   ${line}`),
-    'h. If `measurementStatus` is not "scored", still return `implementation`, `configuration`, `model`,',
-    '   `measurementStatus`, `measurementDetail` (what is stale or missing, and the recording command the',
-    '   digest names), the two paths and the two lists; leave the metrics out.',
+    'e. If `measurementStatus` is not "scored", still return `implementation`, `configuration`, `model`,',
+    '   `measurementStatus`, `measurementDetail` (what is stale or missing) and `otherTargets`; leave the',
+    '   metrics out.',
     '',
     'Return structured output only — no prose.',
   ].join('\n')
@@ -677,13 +506,12 @@ function experimentPrompt(hypothesis, evaluation) {
     `Hypothesis: ${hypothesis.summary}`,
     `Targeting failure kind: ${hypothesis.targetKind}`,
     '',
-    `Context: the incumbent's benchmark report is ${evaluation.errorReportPath}. Read the`,
-    `"${hypothesis.targetKind}" examples in it (each document's missed / mistyped / spurious /`,
-    'excluded_hits lists under `scores`) and design against concrete cases. The gold extractions and how',
-    'they were made are in `tests/integration/fixtures/pipelines/extraction_benchmark/` (start with its',
-    'README); read them, never edit them.',
+    `Context: the incumbent's dev failure counts are ${JSON.stringify(evaluation.failureCounts || {})}. Step 2`,
+    `shows the "${hypothesis.targetKind}" examples behind them; design against those concrete cases. The gold`,
+    'extractions and how they were made are in `tests/integration/fixtures/pipelines/extraction_benchmark/`',
+    '(start with its README); read them, never edit them.',
     `Incumbent: dev typed F1 ${evaluation.dev.typed_f1}, dev found F1 ${evaluation.dev.f1}, holdout typed F1`,
-    `${evaluation.holdout.typed_f1}, ${describeGuard(evaluation.guard)}.`,
+    `${evaluation.holdout.typed_f1}.`,
     '',
     'Hard rules — breaking any of these gets the candidate rejected on verification whatever it scores',
     '(documentation/karpathy_loop_design.md §6):',
@@ -703,22 +531,21 @@ function experimentPrompt(hypothesis, evaluation) {
     '1. This worktree should be at `main`. Confirm with `git merge-base --is-ancestor main HEAD`; if it is',
     '   behind, `git merge --no-edit main` before changing anything.',
     '2. `cd local-server`. The virtual environment lives in the main checkout: use its interpreter',
-    '   (`<main checkout>/local-server/.venv/bin/python`) if this worktree has none.',
+    '   (`<main checkout>/local-server/.venv/bin/python`) if this worktree has none. Before changing',
+    '   anything, print the incumbent\'s concrete cases (it replays the recordings; no LLM call):',
+    `     \`${examplesCommand(target)}\``,
+    '   and read each document\'s `missed`, `mistyped`, `spurious` and `excluded_hits` lists.',
     '3. Implement the change.',
     '4. If the change alters any LLM prompt, or anything that feeds one (the class catalog, the predicate',
     '   list, how text is chunked), recorded responses no longer apply. Find out which, offline:',
     '     `python scripts/benchmark_replay.py --all` replays every recorded benchmark target and prints',
-    '     each one\'s `target:` line and status;',
-    `     \`${tournamentCommand(target)}\` lists stale triple-corpus variants in a`,
-    '     "STALE CASSETTES" section at the top of its digest.',
-    `   Already stale on \`main\`, before your change, and not yours to record: ${describeStale(evaluation.staleElsewhere)}.`,
-    '   Record again, with the live LLM, every other set that is stale (this costs money; each recording',
-    '   uses the model of its target\'s configuration):',
+    '     each one\'s `target:` line and status.',
+    '   Record again, with the live LLM, every set that is stale (this costs money; each recording uses',
+    '   the model of its target\'s configuration):',
     `     \`${benchmarkRecordCommand(target)}\` for this target;`,
     '     the same command with another target\'s `--implementation` and `--configuration` (from its',
     '     `target:` line) for each other benchmark target that went stale: the change touched a part the',
-    '     implementations share, and a recording left stale fails verification;',
-    `     \`${TRIPLE_CORPUS_RECORD_COMMAND}\` when the digest lists a \`default\` variant as stale.`,
+    '     implementations share, and a recording left stale fails verification.',
     '   Set `changesPrompts` and `cassettesRecorded`, and estimate `recordingCostUsd` from the token',
     '   counts in the cassettes. Never edit a cassette file by hand, and never delete one: a stale',
     '   recording is recorded again.',
@@ -729,11 +556,11 @@ function experimentPrompt(hypothesis, evaluation) {
     '   `python scripts/check_domain_imports.py`); set `testsPassed` and `testsSummary`.',
     '7. Measure the candidate exactly as the incumbent was measured:',
     ...measureSteps(target),
-    '   Report `measurementStatus`, `implementation`, `configuration`, `model`, `dev`, `holdout` and',
-    '   `guard`. A status other than "scored" means step 4',
-    '   was needed and skipped, or failed: fix that rather than reporting numbers. If it still cannot be',
-    '   scored, report the status and say why in `measurementDetail`, and leave `dev`, `holdout` and',
-    '   `guard` out: never report a number the steps above did not produce.',
+    '   Report `measurementStatus`, `implementation`, `configuration`, `model`, `dev` and `holdout`. A',
+    '   status other than "scored" means step 4 was needed and skipped, or failed: fix that rather than',
+    '   reporting numbers. If it still cannot be scored, report the status and say why in',
+    '   `measurementDetail`, and leave `dev` and `holdout` out: never report a number the steps above did',
+    '   not produce.',
     '8. In `failureCountsDelta`, compare the candidate\'s failure counts with the incumbent\'s for your',
     '   target kind and say which concrete examples moved.',
     '9. Capture, from inside the worktree after committing: `git diff main...HEAD --stat` (diffStat),',
@@ -744,13 +571,7 @@ function experimentPrompt(hypothesis, evaluation) {
   ].join('\n')
 }
 
-// `staleOnMain` is the incumbent measurement's `staleElsewhere`: what was stale
-// before the candidate changed anything.
-function verifyPrompt(candidate, target, staleOnMain) {
-  const guardApplies = !(candidate.guard && candidate.guard.applies === false)
-  const claimedGuard = guardApplies
-    ? `guard strict-F1 ${candidate.guard.strict_f1}, guard soft-F1 ${candidate.guard.soft_f1}`
-    : 'guard not applicable'
+function verifyPrompt(candidate, target) {
   return [
     'You are the adversarial verifier for one Karpathy-loop experiment candidate',
     '(documentation/karpathy_loop_design.md §4.3 step 4 / §6). Fail the candidate if anything is ambiguous.',
@@ -762,7 +583,7 @@ function verifyPrompt(candidate, target, staleOnMain) {
     `Claimed changed files: ${JSON.stringify(candidate.changedFiles)}`,
     `Claimed diff stat: ${candidate.diffStat}`,
     `Claimed tests passed: ${candidate.testsPassed}`,
-    `Claimed scores: dev typed F1 ${candidate.dev.typed_f1}, dev found F1 ${candidate.dev.f1}, holdout typed F1 ${candidate.holdout.typed_f1}, ${claimedGuard}`,
+    `Claimed scores: dev typed F1 ${candidate.dev.typed_f1}, dev found F1 ${candidate.dev.f1}, holdout typed F1 ${candidate.holdout.typed_f1}`,
     '',
     'Checks — ALL must pass for verdict "pass":',
     '1. Integrity: `cd` into the worktree and run `git diff main...HEAD --name-only`. FAIL',
@@ -789,16 +610,6 @@ function verifyPrompt(candidate, target, staleOnMain) {
     `   "${target.configuration}" must have status "scored" and show the claimed dev typed_f1, dev f1 and`,
     '   holdout typed_f1 to three decimals. Give that entry\'s `model` as `measuredModel` and its',
     '   `recorded_models` (the models its recordings on this branch hold) as `recordedModels`.',
-    `   Then run \`${tournamentCommand(target)}\``,
-    '   (it replays recordings only): it must exit 0, a "STALE CASSETTES" section in the newest',
-    '   `experiments/reports/tournament_<run_id>.md` digest may name nothing but what was already stale',
-    `   on \`main\` (${describeStale(staleOnMain)}), and the \`guard\` object of the`,
-    '   `tournament_<run_id>_benchmark.json` beside it must',
-    guardApplies
-      ? '   have `applies` true, status "scored" and the claimed guard strict-F1 as its `strict_f1`.'
-      : '   have `applies` false: the guard does not apply to this target, and a number claimed for it is a FAIL.',
-    '   Give that JSON\'s `other_guards` list as `otherGuards` (each entry\'s `implementation`,',
-    '   `configuration`, `status`, `strict_f1`, `soft_f1`), as it is.',
     '   FAIL (`scoresReproduced: false`) if any of the target\'s own numbers differs: the accept gate reads',
     '   every one of them.',
     '',
@@ -809,8 +620,8 @@ function verifyPrompt(candidate, target, staleOnMain) {
 // One ledger entry (documentation/karpathy_loop_design.md §8). `target` is
 // what the iteration refined ({implementation, configuration, model});
 // `margins` the gate margins it was judged by; `others` what the change did to
-// every other recorded target ({targets, guards}, each with its measure before
-// and after), or null when the verifier returned nothing; `incumbent` the
+// every other recorded target ({targets}, each with its measure before and
+// after), or null when the verifier returned nothing; `incumbent` the
 // measurement of `main` it was compared with.
 function ledgerEntry(candidate, decision, reason, iteration, target, margins, others, measuredModel, incumbent) {
   return {
@@ -844,17 +655,13 @@ function ledgerEntry(candidate, decision, reason, iteration, target, margins, ot
           holdout: { typed_f1: incumbent.holdout && incumbent.holdout.typed_f1 },
         }
       : null,
-    // The triple corpus, kept so the record shows what the guard saw:
-    // `{applies: false, reason}` when it does not apply to the implementation.
-    guard: candidate.guard || null,
     // The margins the gate used, and whether they are provisional.
     margins: margins
-      ? { epsilon: margins.epsilon, holdout_slack: margins.holdoutSlack, coverage_slack: margins.coverageSlack, guard_slack: margins.guardSlack, provisional: Boolean(margins.provisional) }
+      ? { epsilon: margins.epsilon, holdout_slack: margins.holdoutSlack, coverage_slack: margins.coverageSlack, provisional: Boolean(margins.provisional) }
       : null,
-    // Every other recorded benchmark target and the triple corpus's other
-    // measure, before (on `main`) and after (on the candidate's branch).
+    // Every other recorded benchmark target, before (on `main`) and after (on
+    // the candidate's branch).
     other_targets: (others && others.targets) || [],
-    other_guards: (others && others.guards) || [],
     decision,
     reason,
     cost_usd: candidate.recordingCostUsd || 0,
@@ -946,7 +753,6 @@ function recordRequest({ target, margins, iteration, entries, acceptedHypothesis
           epsilon: margins.epsilon,
           holdout_slack: margins.holdoutSlack,
           coverage_slack: margins.coverageSlack,
-          guard_slack: margins.guardSlack,
           provisional: Boolean(margins.provisional),
           basis: margins.basis,
           missing: margins.missing || null,
@@ -1116,15 +922,13 @@ function backlogFor(implementation) {
 // The gate margins a target is judged by, or null when its implementation has
 // none. They were measured with one configuration. For any other the same
 // figures are the best there is, and they are provisional: nothing says what
-// re-recording with that configuration's model moves. The triple corpus has no
-// recordings of it either, so there is no guard.
+// re-recording with that configuration's model moves.
 function marginsFor(target) {
   if (!target || !own(GATE_MARGINS, target.implementation)) return null
   const measured = GATE_MARGINS[target.implementation]
   if (measured.configuration === target.configuration) return measured
   return {
     ...measured,
-    guardSlack: null,
     provisional: true,
     basis: `borrowed from the ${measured.configuration} configuration of the same implementation (${measured.basis})`,
     missing: `re-recording noise of ${target.implementation} with the ${target.configuration} configuration: three recordings of the unchanged implementation with that configuration`,
@@ -1141,18 +945,12 @@ function describeTarget(target) {
 
 // documentation/karpathy_loop_design.md §6 accept gate.
 //
-// Takes the benchmark's dev and holdout measures and the triple corpus's guard
-// measure, and nothing else: no other diagnostic the tournament prints can be
-// grounds for accepting or rejecting. `margins` is the target's (marginsFor).
-//
-// Whether the guard applies is the margins' to say (they have a guardSlack
-// exactly when the triple corpus has recordings of the target), never a
-// measurement's: both sides must then carry a guard number, or both must say
-// the guard does not apply.
+// Takes the benchmark's dev and holdout measures and nothing else: no other
+// diagnostic a run reports can be grounds for accepting or rejecting.
+// `margins` is the target's (marginsFor).
 function acceptGate(candidate, incumbent, margins) {
-  const { epsilon, holdoutSlack, coverageSlack, guardSlack } = margins || {}
+  const { epsilon, holdoutSlack, coverageSlack } = margins || {}
   const reasons = []
-  const guardApplies = Number.isFinite(guardSlack)
 
   const unset = [['epsilon', epsilon], ['holdoutSlack', holdoutSlack], ['coverageSlack', coverageSlack]]
     .filter(([, value]) => !Number.isFinite(value))
@@ -1163,7 +961,7 @@ function acceptGate(candidate, incumbent, margins) {
 
   // A missing number is not a pass: every comparison below is false against
   // undefined, which would read as "did not collapse".
-  const read = [['dev', 'f1'], ['dev', 'typed_f1'], ['holdout', 'typed_f1']].concat(guardApplies ? [['guard', 'strict_f1']] : [])
+  const read = [['dev', 'f1'], ['dev', 'typed_f1'], ['holdout', 'typed_f1']]
   const sides = [['candidate', candidate], ['incumbent', incumbent]]
   const missing = []
   for (const [name, run] of sides) {
@@ -1173,15 +971,6 @@ function acceptGate(candidate, incumbent, margins) {
   }
   if (missing.length > 0) {
     return { passes: false, reasons: [`not measured: ${missing.join(', ')}`] }
-  }
-  for (const [name, run] of sides) {
-    const saysNotApplicable = Boolean(run.guard) && run.guard.applies === false
-    if (guardApplies && saysNotApplicable) {
-      return { passes: false, reasons: [`the triple-corpus guard applies to this target by its margins, but the ${name}'s measurement says it does not`] }
-    }
-    if (!guardApplies && !saysNotApplicable) {
-      return { passes: false, reasons: [`the triple-corpus guard does not apply to this target by its margins, but the ${name} does not say so: they were not measured the same way`] }
-    }
   }
 
   // Improvement on dev: found F1 rewards coverage, typed F1 rewards exactness.
@@ -1216,43 +1005,18 @@ function acceptGate(candidate, incumbent, margins) {
     reasons.push(`holdout typed F1 ${candidate.holdout.typed_f1} drops more than ${holdoutSlack} below the incumbent's ${incumbent.holdout.typed_f1}`)
   }
 
-  // The triple corpus guards what the earlier loop won: typing and predicate
-  // choice on short passages, by the target it has recordings of.
-  const guardCollapsed = guardApplies && tt(candidate.guard.strict_f1) < tt(incumbent.guard.strict_f1) - tt(guardSlack)
-  if (guardCollapsed) {
-    reasons.push(`triple-corpus strict-F1 ${candidate.guard.strict_f1} drops more than ${guardSlack} below the incumbent's ${incumbent.guard.strict_f1}`)
-  }
-
-  return { passes: improves && !holdoutCollapsed && !guardCollapsed, reasons }
+  return { passes: improves && !holdoutCollapsed, reasons }
 }
 
-// A candidate carries all three measurements only when its run was scored. The
-// guard measurement may be "does not apply" (`{applies: false}`); it is still
-// there.
+// A candidate carries both measurements only when its run was scored.
 function isMeasured(candidate) {
-  return Boolean(candidate && candidate.measurementStatus === 'scored' && candidate.dev && candidate.holdout && hasGuard(candidate.guard))
-}
-
-// A guard measurement is either "does not apply" or a number.
-function hasGuard(guard) {
-  return Boolean(guard) && (guard.applies === false || Number.isFinite(guard.strict_f1))
-}
-
-// Whether the guard applies is a fact of the target (its margins have a
-// guardSlack exactly when the triple corpus has recordings of it), and the
-// measurement has to agree: an agent's report alone never switches the guard
-// off, or on.
-function guardAgreesWithMargins(guard, margins) {
-  return Number.isFinite(margins.guardSlack) === (guard.applies !== false)
+  return Boolean(candidate && candidate.measurementStatus === 'scored' && candidate.dev && candidate.holdout)
 }
 
 // What a change made for `target` could move: every other recorded benchmark
-// target, and the triple corpus's measure when it is not the target's guard.
+// target.
 function expectedOthers(target) {
-  return {
-    targets: RECORDED_TARGETS.filter((recorded) => !sameTarget(recorded, target)),
-    guards: sameTarget(TRIPLE_CORPUS_TARGET, target) ? [] : [TRIPLE_CORPUS_TARGET],
-  }
+  return { targets: RECORDED_TARGETS.filter((recorded) => !sameTarget(recorded, target)) }
 }
 
 // What stops an iteration before it spends: something else a change could move
@@ -1260,8 +1024,8 @@ function expectedOthers(target) {
 // could be compared with it. What must be there comes from RECORDED_TARGETS,
 // not from the measurement: an empty list is not a baseline.
 function baselineProblems(evaluation, target) {
-  if (!Array.isArray(evaluation.otherTargets) || !Array.isArray(evaluation.otherGuards)) {
-    return ['the measurement did not list the other recorded targets (otherTargets, otherGuards)']
+  if (!Array.isArray(evaluation.otherTargets)) {
+    return ['the measurement did not list the other recorded targets (otherTargets)']
   }
   const expected = expectedOthers(target)
   const problems = []
@@ -1271,14 +1035,6 @@ function baselineProblems(evaluation, target) {
       problems.push(`the benchmark of ${describeTarget(recorded)} is missing from the baseline`)
     } else if (other.status !== 'scored' || !Number.isFinite(other.devTypedF1)) {
       problems.push(`the benchmark of ${describeTarget(other)} is not scored on main (${other.status})`)
-    }
-  }
-  for (const recorded of expected.guards) {
-    const other = evaluation.otherGuards.find((entry) => sameTarget(entry, recorded))
-    if (!other) {
-      problems.push(`the triple corpus's measure of ${describeTarget(recorded)} is missing from the baseline`)
-    } else if (other.status !== 'scored' || !Number.isFinite(other.strict_f1)) {
-      problems.push(`the triple corpus's measure of ${describeTarget(other)} is not scored on main (${other.status})`)
     }
   }
   return problems
@@ -1298,9 +1054,8 @@ function measuredModelOf(candidate, verdict) {
 //   - "unmeasured": another target was not replayed there, or is not scored
 //     (its recordings were left stale). That says nothing about the hypothesis.
 //   - "regressed": another target's dev typed F1 dropped by more than that
-//     target's own epsilon, or the triple corpus's other measure by more than
-//     its guard slack. A change that helps one implementation by damaging
-//     another is not accepted.
+//     target's own epsilon. A change that helps one implementation by
+//     damaging another is not accepted.
 // A target with no margins of its own is allowed no drop at all.
 function othersStanding(evaluation, verdict) {
   const unmeasured = []
@@ -1325,27 +1080,8 @@ function othersStanding(evaluation, verdict) {
       dev_f1: { before: before.devFoundF1, after: after && Number.isFinite(after.devFoundF1) ? after.devFoundF1 : null },
     }
   })
-  const guards = (evaluation.otherGuards || []).filter((before) => sameTarget(before, TRIPLE_CORPUS_TARGET)).map((before) => {
-    const after = ((verdict && verdict.otherGuards) || []).find((entry) => sameTarget(entry, before))
-    const status = after ? after.status : 'not_replayed'
-    if (status !== 'scored' || !Number.isFinite(after.strict_f1)) {
-      unmeasured.push(`the triple corpus's measure of ${describeTarget(before)} is ${status} on the candidate's branch`)
-    } else {
-      const margins = marginsFor(before)
-      const allowed = margins && Number.isFinite(margins.guardSlack) ? margins.guardSlack : 0
-      if (tt(after.strict_f1) < tt(before.strict_f1) - tt(allowed)) {
-        regressed.push(`triple-corpus strict-F1 of ${describeTarget(before)} drops from ${before.strict_f1} to ${after.strict_f1}, more than its guard slack ${allowed}`)
-      }
-    }
-    return {
-      implementation: before.implementation,
-      configuration: before.configuration,
-      status,
-      strict_f1: { before: before.strict_f1, after: after && Number.isFinite(after.strict_f1) ? after.strict_f1 : null },
-    }
-  })
   const status = unmeasured.length > 0 ? 'unmeasured' : regressed.length > 0 ? 'regressed' : 'ok'
-  return { status, reasons: unmeasured.length > 0 ? unmeasured : regressed, record: { targets, guards } }
+  return { status, reasons: unmeasured.length > 0 ? unmeasured : regressed, record: { targets } }
 }
 
 // Whether the candidate was measured as the incumbent was: the same
@@ -1497,13 +1233,9 @@ function decideAll(paired, unmeasured, evaluation, target, margins) {
   return { decisions, best }
 }
 
-// What to record on `main` when the incumbent could not be measured. The
-// triple corpus is offered only for a target it guards.
+// What to record on `main` when the incumbent could not be measured.
 function recordingAdvice(target) {
-  const margins = marginsFor(target)
-  const commands = [`the benchmark: ${benchmarkRecordCommand(target)}`]
-  if (margins && Number.isFinite(margins.guardSlack)) commands.push(`the triple corpus: ${TRIPLE_CORPUS_RECORD_COMMAND}`)
-  return commands.join('; ')
+  return `the benchmark: ${benchmarkRecordCommand(target)}`
 }
 
 // The `stop` field of an iteration that ran: an accepted change has to reach
@@ -1627,8 +1359,8 @@ if (totalBudgetUsd != null && cumulativeCostUsd >= totalBudgetUsd) {
 }
 
 phase('Evaluate')
-log(`Karpathy loop iteration ${iteration}: measuring the incumbent (Loop B + benchmark replay) for ${requested.implementation || 'the registry\'s default implementation'}`)
-const evaluation = await agent(evaluatePrompt(requested), { schema: EVALUATION_SCHEMA, phase: 'Evaluate', label: 'evaluate:loopB' })
+log(`Karpathy loop iteration ${iteration}: measuring the incumbent (benchmark replay) for ${requested.implementation || 'the registry\'s default implementation'}`)
+const evaluation = await agent(evaluatePrompt(requested), { schema: EVALUATION_SCHEMA, phase: 'Evaluate', label: 'evaluate:replay' })
 if (!evaluation) {
   return result({
     status: 'error',
@@ -1638,11 +1370,11 @@ if (!evaluation) {
 }
 // A stale or missing recording is not a low score. Nothing is selected,
 // drafted or accepted against a measurement that did not happen.
-if (evaluation.measurementStatus !== 'scored' || !evaluation.dev || !evaluation.holdout || !hasGuard(evaluation.guard)) {
+if (!isMeasured(evaluation)) {
   const unmeasuredTarget = { implementation: evaluation.implementation || requested.implementation, configuration: evaluation.configuration || requested.configuration }
   return result({
     status: 'error',
-    reason: `the incumbent could not be measured (${evaluation.measurementStatus}): ${evaluation.measurementDetail || 'see the tournament digest'}. Record what is stale or missing on main before running the loop (${recordingAdvice(unmeasuredTarget)})`,
+    reason: `the incumbent could not be measured (${evaluation.measurementStatus}): ${evaluation.measurementDetail || 'no detail given'}. Record what is stale or missing on main before running the loop (${recordingAdvice(unmeasuredTarget)})`,
     stop: { reason: 'the incumbent could not be measured' },
     evaluation,
   })
@@ -1683,14 +1415,6 @@ if (!backlog || !margins) {
 // True when the verdicts of this iteration are reached under margins not
 // backed by a re-recording measurement of this target: provisional too.
 threaded.provisionalMargins = Boolean(margins.provisional)
-if (!guardAgreesWithMargins(evaluation.guard, margins)) {
-  return result({
-    status: 'error',
-    reason: `the measurement says the triple-corpus guard ${evaluation.guard.applies === false ? 'does not apply' : 'applies'} to ${describeTarget(target)}, and its gate margins (GATE_MARGINS) say the opposite: one of them is wrong, and nothing is accepted or rejected until they agree`,
-    stop: { reason: 'the guard and the gate margins disagree' },
-    evaluation,
-  })
-}
 // Every other recorded target is a baseline a candidate is compared with.
 const elsewhere = baselineProblems(evaluation, target)
 const incumbentRecorded = Array.isArray(evaluation.recordedModels) ? evaluation.recordedModels : []
@@ -1729,7 +1453,7 @@ log(`Selected ${targets.length} target hypothesis(es): ${targets.map((t) => t.id
 if (targets.length === 0) {
   return await withStopRecorded({
     status: 'no_accept',
-    reason: `no untried hypotheses remain in the ${target.implementation} backlog (all already rejected, accepted or blocked) — read the benchmark report and add new hypotheses to BACKLOGS.${target.implementation}`,
+    reason: `no untried hypotheses remain in the ${target.implementation} backlog (all already rejected, accepted or blocked) — read the benchmark's failures and add new hypotheses to BACKLOGS.${target.implementation}`,
     consecutiveNoAccept: consecutiveNoAccept + 1,
     // Another iteration would select nothing again.
     stop: { reason: 'the hypothesis backlog is exhausted' },
@@ -1768,7 +1492,7 @@ if (returned.length === 0) {
 
 phase('Verify')
 const verdicts = await parallel(candidates.map((candidate) => () =>
-  agent(verifyPrompt(candidate, target, evaluation.staleElsewhere), { schema: VERIFY_SCHEMA, phase: 'Verify', label: `verify:${candidate.hypothesisId}` })
+  agent(verifyPrompt(candidate, target), { schema: VERIFY_SCHEMA, phase: 'Verify', label: `verify:${candidate.hypothesisId}` })
 ))
 const paired = candidates.map((candidate, i) => ({ candidate, verdict: verdicts[i] }))
 

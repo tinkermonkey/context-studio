@@ -375,12 +375,6 @@ def add_lead(
 
 
 def _decision_rule(margins: dict[str, Any], base_commit: str) -> str:
-    guard = margins.get("guard_slack")
-    guard_line = (
-        f"the triple-corpus guard: its dev strict-F1 down by at most {guard};"
-        if isinstance(guard, (int, float))
-        else "the triple-corpus guard: not applicable to this target (no recordings of it);"
-    )
     if margins.get("provisional"):
         status = (
             f"These margins are **provisional**: set from {margins.get('basis')}. Still to "
@@ -401,7 +395,6 @@ def _decision_rule(margins: dict[str, Any], base_commit: str) -> str:
             f" {margins.get('coverage_slack')};",
             f"- the holdout document's typed F1 down by at most {margins.get('holdout_slack')}"
             " (a veto only; it never chooses);",
-            f"- {guard_line}",
             "- every other recorded benchmark target's dev typed F1 down by no more than its own ε;"
             " a candidate measured with another model is not judged;",
             "- of the candidates that pass, the one with the highest dev typed F1 is accepted, one"

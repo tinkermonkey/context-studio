@@ -1,8 +1,0 @@
-{
-  "provider": "anthropic",
-  "model": "claude-haiku-5-5",
-  "temperature": 0.0,
-  "max_tokens": 20000,
-  "seed": null,
-  "recognition_model": "claude-haiku-5-5"
-}

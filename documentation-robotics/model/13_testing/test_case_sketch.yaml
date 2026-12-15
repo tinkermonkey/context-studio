@@ -479,7 +479,7 @@ testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding:
   type: testcasesketch
   layer_id: testing
   name: Benchmark replay runs offline with the fake embedding
-  description: The benchmark ontology built with embedding_model=None embeds with the hash-based fake, so the replay tests whose prompts don't depend on the schema index (find-then-type, single call, stale cassette) run with no model and no network; only the two-pass recordings need the pinned model.
+  description: "The benchmark ontology built with embedding_model=None embeds with the hash-based fake, so the replay tests (find-then-type, single call, stale cassette) run with no model and no network. The benchmark ontology builds no schema vector index: nothing that extracts reads one since the two-pass implementation was removed (#2182)."
   attributes:
     status: automated
     implementationFormat: automated
@@ -1195,7 +1195,7 @@ testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle:
   type: testcasesketch
   layer_id: testing
   name: Benchmarks and tests build the DR ontology from a bundle
-  description: The DR taxonomy the benchmark replay, the recognition episodes, the quality tournament, the cassette recorders, the evidence-pack golden test and the notes-to-claims golden test run against is read from the committed schema-only bundle of its spec version (tests/integration/fixtures/dr_spec/dr_spec_<version>.bundle.json.xz) and imported through the standard bundle import. The bundles were exported from what the (removed) DR spec loader built, in the order it built it, with the bundle's own source reference dropped after import, so every prompt hashes as before and the recorded cassettes replay unchanged.
+  description: The DR taxonomy the benchmark replay (which also records its cassettes), the recognition episodes, the evidence-pack golden test and the notes-to-claims golden test run against is read from the committed schema-only bundle of its spec version (tests/integration/fixtures/dr_spec/dr_spec_<version>.bundle.json.xz) and imported through the standard bundle import. The bundles were exported from what the (removed) DR spec loader built, in the order it built it, with the bundle's own source reference dropped after import, so every prompt hashes as before and the recorded cassettes replay unchanged.
   attributes:
     status: automated
     implementationFormat: automated

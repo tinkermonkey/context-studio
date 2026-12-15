@@ -508,7 +508,7 @@ class ConfigurationVersion:
     Attributes:
         pipeline_type: Type of pipeline
         implementation_id: Implementation identifier
-        config_ref: Configuration reference slug (e.g., 'extraction-default')
+        config_ref: Configuration reference slug (e.g., 'extraction-single-call')
         version: Version number (auto-incremented on update)
         config: Configuration dict (immutable once set)
     """
@@ -544,7 +544,7 @@ class PipelineConfigurationRegistry:
     in domain/pipelines/{type}/configurations/default.py. After a server restart, all
     configurations are re-registered in the same order with the same version numbers.
 
-    Therefore, a PipelineRun referencing (slug="extraction-default", version=3)
+    Therefore, a PipelineRun referencing (slug="extraction-single-call", version=3)
     created before restart will successfully resolve after restart, because version 3
     is regenerated from code. This is correct and intentional.
 

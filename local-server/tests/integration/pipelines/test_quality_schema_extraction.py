@@ -46,9 +46,6 @@ from adapters.persistence.sqlite.connection import (
     create_session_factory,
 )
 from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
-from adapters.persistence.sqlite.extraction_run_repo import (
-    SQLiteExtractionRunRepository,
-)
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from config import get_settings
@@ -536,7 +533,6 @@ def extraction_service(ontology_repo, session_factory):
     embedding_service = FakeEmbeddingService()
     event_publisher = InProcessEventPublisher()
     extraction_repo = SQLiteExtractionRepository(session_factory)
-    extraction_run_repo = SQLiteExtractionRunRepository(session_factory)
     llm_provider = FakeLLMProvider()
 
     return ExtractionService(
@@ -547,7 +543,6 @@ def extraction_service(ontology_repo, session_factory):
         reference_sources=[FakeReferenceSource()],
         event_publisher=event_publisher,
         extraction_repo=extraction_repo,
-        extraction_run_repo=extraction_run_repo,
     )
 
 
