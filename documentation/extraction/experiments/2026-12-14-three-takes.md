@@ -192,6 +192,8 @@ python scripts/benchmark_takes.py score
 python scripts/benchmark_takes.py cost      # calls, tokens and dollars of the paid takes
 ```
 
+Since #2192 `single_call`'s configuration sets `carry_individuals: 50`, so `benchmark_takes.py score` replays `single_call` with it on and prints higher relationship recall than this page's tables (typed F1 is unchanged). This page's `single_call` relationship numbers are the default arm of `python scripts/benchmark_carry.py score --json`, which replays the same takes with the setting off.
+
 The takes are under `tests/integration/fixtures/cassettes/extraction_benchmark_takes/` and the
 ledger of paid calls in `tests/integration/fixtures/pipelines/extraction_benchmark_takes/ledger.jsonl`.
 To record a take again (costs): `python scripts/benchmark_takes.py record --implementation

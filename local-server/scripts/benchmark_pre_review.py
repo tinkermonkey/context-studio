@@ -65,6 +65,7 @@ from domain.extraction.pre_review import (  # noqa: E402
 )
 from domain.extraction.prompts import PRE_REVIEW_STAGE  # noqa: E402
 from domain.extraction.single_call import build_catalog, parse_individuals  # noqa: E402
+from domain.pipelines.individual_extraction.find_then_type import CARRY_SETTING  # noqa: E402
 from domain.pipelines.ports import LLMProvider  # noqa: E402
 from tests.integration.pipelines._harness.benchmark import (  # noqa: E402
     BENCHMARK_DIR,
@@ -456,11 +457,19 @@ REVIEW_SETTINGS = {
 
 
 class _ArmTarget:
-    """single_call's target with the arm's pre_review setting in its configuration."""
+    """
+    single_call's target with the arm's pre_review setting in its configuration,
+    and `carry_individuals` off, as every arm was recorded before #2192 turned it
+    on in extraction-single-call.
+    """
 
     def __init__(self, base: Any, setting: Mapping[str, Any] | None) -> None:
         self._base = base
-        self.config = {**base.config, **({"pre_review": dict(setting)} if setting else {})}
+        self.config = {
+            **base.config,
+            CARRY_SETTING: 0,
+            **({"pre_review": dict(setting)} if setting else {}),
+        }
 
     def __getattr__(self, name: str) -> Any:
         return getattr(self._base, name)

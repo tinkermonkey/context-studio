@@ -1,9 +1,11 @@
 """
-`single_call` with `carry_individuals` on, against the default, take by take
+`single_call` with `carry_individuals` on, against the setting off, take by take
 (documentation/extraction/experiments/2026-12-14-carry-individuals.md, #2183).
+The setting is on by default since #2192; the "default" arm is the default's
+configuration with it off, as it was recorded.
 
-Take n of the setting is paired with the default's take n (takes 2-4,
-scripts/benchmark_takes.py). It replays that take's recorded answer for every
+Take n of the setting is paired with the default's take n (take 1, the
+committed recording, and takes 2-4, scripts/benchmark_takes.py). It replays that take's recorded answer for every
 prompt the setting leaves unchanged (the find-individuals call, and the relate
 call of a chunk with nothing to carry) and calls the model only for the relate
 prompts it changes. The two arms of a pair share their individuals, so their
@@ -11,6 +13,11 @@ difference is the relate step's alone. Each take is saved whole, reused answers
 included, so it replays on its own:
 
     tests/integration/fixtures/cassettes/extraction_benchmark_carry/take<n>/<document>.json
+
+`merge` adds a take's answers to the default's own recording of that take, so
+the default (on since #2192) replays too. Once merged, the default's recording
+answers the setting's prompts, so `record` would reuse them and call nothing:
+a fresh take needs the default's pre-#2192 recording as --base.
 
 Every paid call is metered in
 tests/integration/fixtures/pipelines/extraction_benchmark_carry/ledger.jsonl,
@@ -21,6 +28,7 @@ Usage (from local-server/, venv active):
     python scripts/benchmark_carry.py score          # replay both arms, free
     python scripts/benchmark_carry.py score --json
     python scripts/benchmark_carry.py cost           # what the ledger holds
+    python scripts/benchmark_carry.py merge --take 1 # into the default's recording
 """
 
 import argparse
@@ -62,7 +70,9 @@ from tests.integration.pipelines._harness.cassettes import (  # noqa: E402
 )
 
 CARRY = 50
-TAKES = (2, 3, 4)
+# Take 1 pairs with the committed recording: recorded on 2026-12-15 (#2192),
+# when the setting became the default, so the default's recording replays.
+TAKES = (1, 2, 3, 4)
 CARRY_DIR = CASSETTE_DIR.with_name("extraction_benchmark_carry")
 LEDGER = BENCHMARK_DIR.with_name("extraction_benchmark_carry") / "ledger.jsonl"
 # The owner's approval (2026-12-14): about $25 for three takes on the ten documents
@@ -88,9 +98,15 @@ class CarryTarget(BenchmarkTarget):
         return {**super().config, CARRY_SETTING: self.carry}
 
 
-def carry_target() -> CarryTarget:
+def carry_target(carry: int = CARRY) -> CarryTarget:
+    """The default's target with `carry_individuals` at `carry` (0: off)."""
     default = resolve_target("single_call")
-    return CarryTarget(default.implementation, default.configuration, default.selection)
+    return CarryTarget(default.implementation, default.configuration, default.selection, carry)
+
+
+def off_target() -> CarryTarget:
+    """The default's target with the setting off: the other arm of each pair."""
+    return carry_target(0)
 
 
 def take_path(document_id: str, take: int) -> Path:
@@ -221,7 +237,7 @@ def _arm(results: list[DocumentResult], target: BenchmarkTarget) -> dict[str, An
 
 def score_takes() -> dict[str, Any]:
     """Both arms of every pair, scored, with the paired differences and their means."""
-    default = resolve_target("single_call")
+    default = off_target()
     pairs: dict[int, Any] = {}
     for take in TAKES:
         if not (CARRY_DIR / f"take{take}").is_dir():
@@ -251,6 +267,27 @@ def score_takes() -> dict[str, Any]:
         else {}
     )
     return {"carry_individuals": CARRY, "pairs": pairs, "deltas": deltas, "mean_delta": mean}
+
+
+def merge(take: int) -> list[tuple[str, int]]:
+    """
+    Add take `take`'s answers to the default's recording of that take, so the
+    default replays with the setting on (#2192). An answer the default's
+    recording already has must be the same. Returns each document's count added.
+    """
+    added_by_document = []
+    for carry_file in sorted((CARRY_DIR / f"take{take}").glob("*.json")):
+        default_file = default_take_path(carry_file.stem, take)
+        default = json.loads(default_file.read_text())
+        carry = json.loads(carry_file.read_text())
+        clashes = [k for k in default.keys() & carry.keys() if default[k] != carry[k]]
+        if clashes:
+            raise SystemExit(f"take{take} {carry_file.stem}: {len(clashes)} answers differ")
+        added = {k: v for k, v in carry.items() if k not in default}
+        if added:
+            default_file.write_text(json.dumps({**default, **added}, indent=2))
+        added_by_document.append((carry_file.stem, len(added)))
+    return added_by_document
 
 
 def ledger_cost() -> dict[str, Any]:
@@ -316,11 +353,17 @@ def main() -> int:
     score_cmd = commands.add_parser("score", help="Replay both arms and score them (free)")
     score_cmd.add_argument("--json", action="store_true")
     commands.add_parser("cost", help="The ledger's calls, tokens and dollars")
+    merge_cmd = commands.add_parser("merge", help="Add a take to the default's recording")
+    merge_cmd.add_argument("--take", type=int, required=True, choices=TAKES)
     args = parser.parse_args()
     if args.command == "record":
         if not args.spend:
             raise SystemExit("record calls the live LLM, which costs money; pass --spend")
         record(args.take, args.document or benchmark_documents(), args.budget, args.base)
+        return 0
+    if args.command == "merge":
+        for document_id, added in merge(args.take):
+            print(f"take{args.take} {document_id}: {added} added")
         return 0
     if args.command == "cost":
         print(json.dumps(ledger_cost(), indent=1))
