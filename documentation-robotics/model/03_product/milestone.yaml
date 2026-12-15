@@ -863,12 +863,12 @@ product.milestone.dr-model-reconciled-after-0-3-0:
   name: DR model reconciled after 0.3.0
   description: The Documentation Robotics model describes the code as it stands after 0.3.0, so plans and reviews read a model that matches what was built.
   attributes:
-    status: active
+    status: completed
     documentation: |-
-      The Documentation Robotics model describes the code as it stands after 0.3.0, so plans and reviews read a model that matches what was built. Follows 0.3.0. GitHub milestone 33.
+      The Documentation Robotics model describes the code as it stands after 0.3.0, so plans and reviews read a model that matches what was built. Follows 0.3.0. GitHub milestone 33. Reached 2026-12-15.
 
-      - [ ] The model is reconciled with the code after 0.3.0 and landed as an as-built changeset (#2207)
-      - [ ] codebase_verify reports the api, data-store, technology and testing layers in step
+      - [x] The model is reconciled with the code after 0.3.0 and landed as an as-built changeset (#2207)
+      - [x] codebase_verify reports technology in step, and each remaining api, data-store and testing difference is a DR analyzer gap with a filed DR issue (#2189, #2178, #2159, #1993)
   metadata:
     created_at: 2026-12-15T14:54:36.982Z
     updated_at: 2026-12-15T14:54:36.982Z

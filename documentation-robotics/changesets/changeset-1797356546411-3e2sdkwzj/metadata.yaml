@@ -1,0 +1,15 @@
+id: changeset-1797356546411-3e2sdkwzj
+name: house-milestones-2026-12-15-dr-reconcile-reached
+description: |-
+  Mirror House: the milestone "DR model reconciled after 0.3.0" is reached.
+
+  **In scope:** `product.milestone.dr-model-reconciled-after-0-3-0`, status `active → completed`, with reachedOn and the reworded second criterion in its documentation.
+
+  **Done when:** the element reads completed and its criteria match House.
+created: 2026-12-15T17:42:26.427Z
+modified: 2026-12-15T17:42:33.914Z
+status: committed
+baseSnapshot: v2:sha256:a73444b6079ba873b193662da65bd4cdce0d073ecb0db49c3e9c2287c16bb408
+origin:
+  kind: plan
+purpose: plan
