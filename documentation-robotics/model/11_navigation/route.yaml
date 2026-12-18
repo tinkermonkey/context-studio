@@ -1,3 +1,23 @@
+navigation.route.advocates-route:
+  id: fa58ebb3-ed8f-4a7d-af23-c0c06636b399
+  path: navigation.route.advocates-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Advocates Route
+  description: Route for the Advocates page — /app/advocates, with the open advocate in ?selected.
+  attributes:
+    type: public
+    title: /app/advocates
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/advocates.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
 navigation.route.app-root-route:
   id: 3751a813-b9e2-4fae-ad18-cc1f31377eb5
   path: navigation.route.app-root-route
@@ -18,146 +38,6 @@ navigation.route.app-root-route:
     created_at: 2026-03-24T09:20:07.548Z
     updated_at: 2026-03-24T09:20:07.548Z
     version: 1
-navigation.route.datasets-route:
-  id: 16df9462-4b03-4924-889e-4834f03aa772
-  path: navigation.route.datasets-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Datasets Route
-  description: Route for the dataset workspace management page — /app/datasets
-  attributes:
-    type: public
-    title: /app/data/datasets
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/data/datasets.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-03-24T09:20:12.797Z
-    updated_at: 2026-03-24T09:20:12.797Z
-    version: 1
-navigation.route.taxonomies-route:
-  id: c5fcfaa8-d362-49b7-ab14-35d040b48cfe
-  path: navigation.route.taxonomies-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Taxonomies Route
-  description: Route for /app/taxonomies — renders Taxonomies View
-  attributes:
-    type: protected
-    title: /app/schema/taxonomies
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/schema/taxonomies.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-05-08T10:03:18.901Z
-    updated_at: 2026-05-08T10:03:18.902Z
-    version: 1
-navigation.route.concept-schemes-route:
-  id: 4e630648-630f-4eaa-9ac2-fed53c102329
-  path: navigation.route.concept-schemes-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Concept Schemes Route
-  description: Route for /app/concept-schemes — renders Concept Schemes View
-  attributes:
-    type: protected
-    title: /app/schema/schemes
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/schema/schemes.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-05-08T10:03:19.193Z
-    updated_at: 2026-05-08T10:03:19.193Z
-    version: 1
-navigation.route.classes-route:
-  id: 421aec8f-b5dc-44f3-9324-2d56f3430ab5
-  path: navigation.route.classes-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Classes Route
-  description: Route for /app/classes — renders Classes View
-  attributes:
-    type: protected
-    title: /app/schema/classes
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/schema/classes.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-05-08T10:03:19.494Z
-    updated_at: 2026-05-08T10:03:19.494Z
-    version: 1
-navigation.route.individuals-route:
-  id: 3236e2ec-fe22-4125-9a59-cf0adc292513
-  path: navigation.route.individuals-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Individuals Route
-  description: Route for /app/individuals — renders Individuals View
-  attributes:
-    type: protected
-    title: /app/data/individuals
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/data/individuals.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-05-08T10:03:19.786Z
-    updated_at: 2026-05-08T10:03:19.786Z
-    version: 1
-navigation.route.properties-route:
-  id: fe87aac8-c4a9-4988-b29c-3e19026490b2
-  path: navigation.route.properties-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Properties Route
-  description: Route for /app/properties — renders Properties View
-  attributes:
-    type: protected
-    title: /app/schema/properties
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/schema/properties.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-05-08T10:03:20.080Z
-    updated_at: 2026-05-08T10:03:20.080Z
-    version: 1
-navigation.route.relationships-route:
-  id: 52194df4-909f-476f-acfe-50efcfdb34c0
-  path: navigation.route.relationships-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Relationships Route
-  description: Route for /app/relationships — renders Relationships View
-  attributes:
-    type: protected
-    title: /app/schema/relationships
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/schema/relationships.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-05-08T10:03:20.374Z
-    updated_at: 2026-05-08T10:03:20.374Z
-    version: 1
 navigation.route.app-shell-route:
   id: c7bd2665-92a0-452b-abb7-dbb956d2e245
   path: navigation.route.app-shell-route
@@ -172,140 +52,6 @@ navigation.route.app-shell-route:
     provenance: extracted
     locations:
       - file: ux/src/routes/app.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-navigation.route.claims-route:
-  id: 088a2c79-09c5-46d7-bf26-fb9184856e68
-  path: navigation.route.claims-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Claims Route
-  description: /app/claims, with the filters in the search params (taxonomy, state, proposal) so a proposal's claims can be linked to (#2023).
-  attributes:
-    type: public
-    title: /app/claims
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/claims.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-navigation.route.contact-sheet-route:
-  id: 9e83bd4f-f05e-46c1-81e7-e113d5501fb4
-  path: navigation.route.contact-sheet-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Contact Sheet Route
-  attributes:
-    type: public
-    title: /app/contact-sheet
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/contact-sheet.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-navigation.route.individual-detail-route:
-  id: ca2bd7d3-43ed-438d-b28b-c2d9d311130a
-  path: navigation.route.individual-detail-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Individual Detail Route
-  attributes:
-    type: public
-    title: /app/data/individuals/$id
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/data/individuals_.$id.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-navigation.route.sources-route:
-  id: 55da4f67-1e37-4d24-be5f-469668812969
-  path: navigation.route.sources-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Sources Route
-  attributes:
-    type: public
-    title: /app/data/sources
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/data/sources.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-navigation.route.extract-source-route:
-  id: 240f35cd-5577-41f8-ba0e-41410506881d
-  path: navigation.route.extract-source-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Extract Source Route
-  attributes:
-    type: public
-    title: /app/data/sources/$sourceId/extract
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/data/sources_.$sourceId.extract.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-navigation.route.graph-route:
-  id: 4ecab85d-201e-4b33-9b00-b5515d1e5a98
-  path: navigation.route.graph-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Graph Route
-  attributes:
-    type: public
-    title: /app/graph
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/graph/index.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-navigation.route.dashboard-route:
-  id: 7ef9ed8b-9223-4751-98e5-3ae3c7249c26
-  path: navigation.route.dashboard-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Dashboard Route
-  attributes:
-    type: public
-    title: /app/
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/index.tsx
         symbol: Route
   metadata:
     created_at: 2026-11-19T14:59:11.248Z
@@ -349,24 +95,314 @@ navigation.route.benchmark-gold-route:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
     version: 1
-navigation.route.pipelines-route:
-  id: f5ca53ce-6a25-4d6d-80c7-72f6fd47b474
-  path: navigation.route.pipelines-route
+navigation.route.claims-route:
+  id: 088a2c79-09c5-46d7-bf26-fb9184856e68
+  path: navigation.route.claims-route
   spec_node_id: navigation.route
   type: route
   layer_id: navigation
-  name: Pipelines Route
+  name: Claims Route
+  description: /app/claims, with the filters in the search params (taxonomy, state, proposal) so a proposal's claims can be linked to (#2023).
   attributes:
     type: public
-    title: /app/pipelines/
+    title: /app/claims
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/routes/app/pipelines/index.tsx
+      - file: ux/src/routes/app/claims.tsx
         symbol: Route
   metadata:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+navigation.route.class-detail-route:
+  id: 36cb0ddd-4dc9-478b-9983-e143b5d2aacf
+  path: navigation.route.class-detail-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Class Detail Route
+  attributes:
+    type: public
+    title: /app/schema/classes/$id
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/schema/classes_.$id.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+navigation.route.classes-route:
+  id: 421aec8f-b5dc-44f3-9324-2d56f3430ab5
+  path: navigation.route.classes-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Classes Route
+  description: Route for /app/classes — renders Classes View
+  attributes:
+    type: protected
+    title: /app/schema/classes
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/schema/classes.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-05-08T10:03:19.494Z
+    updated_at: 2026-05-08T10:03:19.494Z
+    version: 1
+navigation.route.concept-scheme-detail-route:
+  id: 7e596539-db76-464e-b956-a2900cf16e7f
+  path: navigation.route.concept-scheme-detail-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Concept Scheme Detail Route
+  attributes:
+    type: public
+    title: /app/schema/schemes/$id
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/schema/schemes_.$id.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+navigation.route.concept-schemes-index-route:
+  id: df343fe9-f6a2-474f-bbde-e23c86994510
+  path: navigation.route.concept-schemes-index-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Concept Schemes Index Route
+  attributes:
+    type: public
+    title: /app/schema/schemes/
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/schema/schemes.index.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+navigation.route.concept-schemes-route:
+  id: 4e630648-630f-4eaa-9ac2-fed53c102329
+  path: navigation.route.concept-schemes-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Concept Schemes Route
+  description: Route for /app/concept-schemes — renders Concept Schemes View
+  attributes:
+    type: protected
+    title: /app/schema/schemes
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/schema/schemes.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-05-08T10:03:19.193Z
+    updated_at: 2026-05-08T10:03:19.193Z
+    version: 1
+navigation.route.contact-sheet-route:
+  id: 9e83bd4f-f05e-46c1-81e7-e113d5501fb4
+  path: navigation.route.contact-sheet-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Contact Sheet Route
+  attributes:
+    type: public
+    title: /app/contact-sheet
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/contact-sheet.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+navigation.route.dashboard-route:
+  id: 7ef9ed8b-9223-4751-98e5-3ae3c7249c26
+  path: navigation.route.dashboard-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Dashboard Route
+  attributes:
+    type: public
+    title: /app/
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/index.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+navigation.route.datasets-route:
+  id: 16df9462-4b03-4924-889e-4834f03aa772
+  path: navigation.route.datasets-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Datasets Route
+  description: Route for the dataset workspace management page — /app/datasets
+  attributes:
+    type: public
+    title: /app/data/datasets
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/data/datasets.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-03-24T09:20:12.797Z
+    updated_at: 2026-03-24T09:20:12.797Z
+    version: 1
+navigation.route.extract-source-route:
+  id: 240f35cd-5577-41f8-ba0e-41410506881d
+  path: navigation.route.extract-source-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Extract Source Route
+  attributes:
+    type: public
+    title: /app/data/sources/$sourceId/extract
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/data/sources_.$sourceId.extract.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+navigation.route.graph-route:
+  id: 4ecab85d-201e-4b33-9b00-b5515d1e5a98
+  path: navigation.route.graph-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Graph Route
+  attributes:
+    type: public
+    title: /app/graph
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/graph/index.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+navigation.route.grounding-workflows-route:
+  id: a9bad71f-a29f-4af6-b647-ee04b8127e55
+  path: navigation.route.grounding-workflows-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Grounding Workflows Route
+  attributes:
+    type: public
+    title: /app/reference/workflows
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/reference/workflows.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+navigation.route.index-redirect-route:
+  id: 5254fc4a-20d1-486d-af0f-6ada1218530f
+  path: navigation.route.index-redirect-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Index Redirect Route
+  attributes:
+    type: redirect
+    title: /
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/index.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+navigation.route.individual-detail-route:
+  id: ca2bd7d3-43ed-438d-b28b-c2d9d311130a
+  path: navigation.route.individual-detail-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Individual Detail Route
+  attributes:
+    type: public
+    title: /app/data/individuals/$id
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/data/individuals_.$id.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+navigation.route.individuals-route:
+  id: 3236e2ec-fe22-4125-9a59-cf0adc292513
+  path: navigation.route.individuals-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Individuals Route
+  description: Route for /app/individuals — renders Individuals View
+  attributes:
+    type: protected
+    title: /app/data/individuals
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/data/individuals.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-05-08T10:03:19.786Z
+    updated_at: 2026-05-08T10:03:19.786Z
+    version: 1
+navigation.route.mapping-detail-route:
+  id: 957a32a4-1000-4bd8-bc94-3f987d3bd50f
+  path: navigation.route.mapping-detail-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Mapping Detail Route
+  attributes:
+    type: public
+    title: /app/schema/mappings/$id
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/routes/app/schema/mappings_.$id.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-12-01T21:35:52.069Z
+    updated_at: 2026-12-01T21:35:52.069Z
     version: 1
 navigation.route.pipeline-runs-route:
   id: 1a026dcf-d598-4b07-ab3c-5c7bda378ccd
@@ -387,40 +423,59 @@ navigation.route.pipeline-runs-route:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
     version: 1
-navigation.route.run-wizard-route:
-  id: 0228edab-0253-4476-af33-bdd95e47f358
-  path: navigation.route.run-wizard-route
+navigation.route.pipelines-route:
+  id: f5ca53ce-6a25-4d6d-80c7-72f6fd47b474
+  path: navigation.route.pipelines-route
   spec_node_id: navigation.route
   type: route
   layer_id: navigation
-  name: Run Wizard Route
+  name: Pipelines Route
   attributes:
     type: public
-    title: /app/pipelines/types/$type/run
+    title: /app/pipelines/
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/routes/app/pipelines/types/$type/run.tsx
+      - file: ux/src/routes/app/pipelines/index.tsx
         symbol: Route
   metadata:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
     version: 1
-navigation.route.proposals-route:
-  id: f81ad5ce-cc16-4d33-af7e-4a2f56141e4d
-  path: navigation.route.proposals-route
+navigation.route.properties-route:
+  id: fe87aac8-c4a9-4988-b29c-3e19026490b2
+  path: navigation.route.properties-route
   spec_node_id: navigation.route
   type: route
   layer_id: navigation
-  name: Proposals Route
-  description: "/app/proposals: the review queue. Search params: ?status= (open when absent), ?taxonomy= and ?q= (the search text, trimmed; #1800)."
+  name: Properties Route
+  description: Route for /app/properties — renders Properties View
   attributes:
-    type: public
-    title: /app/proposals
+    type: protected
+    title: /app/schema/properties
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/routes/app/proposals.tsx
+      - file: ux/src/routes/app/schema/properties.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-05-08T10:03:20.080Z
+    updated_at: 2026-05-08T10:03:20.080Z
+    version: 1
+navigation.route.proposal-compare-route:
+  id: b745e3f4-4165-45f0-b978-4737671a4b30
+  path: navigation.route.proposal-compare-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Proposal Compare Route
+  attributes:
+    type: public
+    title: /app/proposals/$proposalId/compare/$otherId
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/proposals_.$proposalId_.compare.$otherId.tsx
         symbol: Route
   metadata:
     created_at: 2026-11-19T14:59:11.248Z
@@ -446,25 +501,6 @@ navigation.route.proposal-detail-route:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
     version: 1
-navigation.route.proposal-compare-route:
-  id: b745e3f4-4165-45f0-b978-4737671a4b30
-  path: navigation.route.proposal-compare-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Proposal Compare Route
-  attributes:
-    type: public
-    title: /app/proposals/$proposalId/compare/$otherId
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/proposals_.$proposalId_.compare.$otherId.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
 navigation.route.proposal-review-route:
   id: 38613674-f44f-4b14-b599-70815cc44c07
   path: navigation.route.proposal-review-route
@@ -480,6 +516,26 @@ navigation.route.proposal-review-route:
     provenance: extracted
     locations:
       - file: ux/src/routes/app/proposals_.$proposalId_.review.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+navigation.route.proposals-route:
+  id: f81ad5ce-cc16-4d33-af7e-4a2f56141e4d
+  path: navigation.route.proposals-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Proposals Route
+  description: "/app/proposals: the review queue. Search params: ?status= (open when absent), ?taxonomy= and ?q= (the search text, trimmed; #1800)."
+  attributes:
+    type: public
+    title: /app/proposals
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/proposals.tsx
         symbol: Route
   metadata:
     created_at: 2026-11-19T14:59:11.248Z
@@ -504,100 +560,82 @@ navigation.route.reference-sources-route:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
     version: 1
-navigation.route.grounding-workflows-route:
-  id: a9bad71f-a29f-4af6-b647-ee04b8127e55
-  path: navigation.route.grounding-workflows-route
+navigation.route.relationships-route:
+  id: 52194df4-909f-476f-acfe-50efcfdb34c0
+  path: navigation.route.relationships-route
   spec_node_id: navigation.route
   type: route
   layer_id: navigation
-  name: Grounding Workflows Route
+  name: Relationships Route
+  description: Route for /app/relationships — renders Relationships View
   attributes:
-    type: public
-    title: /app/reference/workflows
+    type: protected
+    title: /app/schema/relationships
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/routes/app/reference/workflows.tsx
+      - file: ux/src/routes/app/schema/relationships.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-05-08T10:03:20.374Z
+    updated_at: 2026-05-08T10:03:20.374Z
+    version: 1
+navigation.route.review-value-route:
+  id: 5ec2abf6-87d0-4b6c-a0c3-c7e32680a5f3
+  path: navigation.route.review-value-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Review Value Route
+  attributes:
+    type: public
+    title: /app/pipelines/review-value
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/routes/app/pipelines/review-value.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-12-04T21:40:57.736Z
+    updated_at: 2026-12-04T21:40:57.736Z
+    version: 1
+navigation.route.run-wizard-route:
+  id: 0228edab-0253-4476-af33-bdd95e47f358
+  path: navigation.route.run-wizard-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Run Wizard Route
+  attributes:
+    type: public
+    title: /app/pipelines/types/$type/run
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/pipelines/types/$type/run.tsx
         symbol: Route
   metadata:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
     version: 1
-navigation.route.class-detail-route:
-  id: 36cb0ddd-4dc9-478b-9983-e143b5d2aacf
-  path: navigation.route.class-detail-route
+navigation.route.schema-graph-route:
+  id: a1018fdd-e9ad-4e97-8e9e-4da5cdd5aa6a
+  path: navigation.route.schema-graph-route
   spec_node_id: navigation.route
   type: route
   layer_id: navigation
-  name: Class Detail Route
+  name: Schema Graph Route
   attributes:
     type: public
-    title: /app/schema/classes/$id
+    title: /app/graph/schema
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/routes/app/schema/classes_.$id.tsx
+      - file: ux/src/routes/app/graph/schema.tsx
         symbol: Route
   metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-navigation.route.concept-schemes-index-route:
-  id: df343fe9-f6a2-474f-bbde-e23c86994510
-  path: navigation.route.concept-schemes-index-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Concept Schemes Index Route
-  attributes:
-    type: public
-    title: /app/schema/schemes/
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/schema/schemes.index.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-navigation.route.concept-scheme-detail-route:
-  id: 7e596539-db76-464e-b956-a2900cf16e7f
-  path: navigation.route.concept-scheme-detail-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Concept Scheme Detail Route
-  attributes:
-    type: public
-    title: /app/schema/schemes/$id
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/schema/schemes_.$id.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-navigation.route.taxonomy-detail-route:
-  id: 3ac4a16b-ee29-454f-a0bb-e7dddb816940
-  path: navigation.route.taxonomy-detail-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Taxonomy Detail Route
-  attributes:
-    type: public
-    title: /app/schema/taxonomies/$id
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/schema/taxonomies_.$id.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
+    created_at: 2026-12-13T19:17:35.802Z
+    updated_at: 2026-12-13T19:17:35.802Z
     version: 1
 navigation.route.settings-route:
   id: 3136818d-ed3d-48c6-a641-56f1bb5d126f
@@ -613,6 +651,64 @@ navigation.route.settings-route:
     provenance: extracted
     locations:
       - file: ux/src/routes/app/settings.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+navigation.route.sources-route:
+  id: 55da4f67-1e37-4d24-be5f-469668812969
+  path: navigation.route.sources-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Sources Route
+  attributes:
+    type: public
+    title: /app/data/sources
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/data/sources.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+navigation.route.taxonomies-route:
+  id: c5fcfaa8-d362-49b7-ab14-35d040b48cfe
+  path: navigation.route.taxonomies-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Taxonomies Route
+  description: Route for /app/taxonomies — renders Taxonomies View
+  attributes:
+    type: protected
+    title: /app/schema/taxonomies
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/schema/taxonomies.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-05-08T10:03:18.901Z
+    updated_at: 2026-05-08T10:03:18.902Z
+    version: 1
+navigation.route.taxonomy-detail-route:
+  id: 3ac4a16b-ee29-454f-a0bb-e7dddb816940
+  path: navigation.route.taxonomy-detail-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Taxonomy Detail Route
+  attributes:
+    type: public
+    title: /app/schema/taxonomies/$id
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/schema/taxonomies_.$id.tsx
         symbol: Route
   metadata:
     created_at: 2026-11-19T14:59:11.248Z
@@ -637,25 +733,6 @@ navigation.route.versioning-route:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
     version: 1
-navigation.route.index-redirect-route:
-  id: 5254fc4a-20d1-486d-af0f-6ada1218530f
-  path: navigation.route.index-redirect-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Index Redirect Route
-  attributes:
-    type: redirect
-    title: /
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/index.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
 navigation.route.welcome-route:
   id: 2dd041f4-8566-4f96-8d0d-7e6cc7190053
   path: navigation.route.welcome-route
@@ -674,81 +751,4 @@ navigation.route.welcome-route:
   metadata:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-navigation.route.mapping-detail-route:
-  id: 957a32a4-1000-4bd8-bc94-3f987d3bd50f
-  path: navigation.route.mapping-detail-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Mapping Detail Route
-  attributes:
-    type: public
-    title: /app/schema/mappings/$id
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/routes/app/schema/mappings_.$id.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-12-01T21:35:52.069Z
-    updated_at: 2026-12-01T21:35:52.069Z
-    version: 1
-navigation.route.advocates-route:
-  id: fa58ebb3-ed8f-4a7d-af23-c0c06636b399
-  path: navigation.route.advocates-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Advocates Route
-  description: Route for the Advocates page — /app/advocates, with the open advocate in ?selected.
-  attributes:
-    type: public
-    title: /app/advocates
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/advocates.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-12-03T22:51:02.318Z
-    updated_at: 2026-12-03T22:51:02.318Z
-    version: 1
-navigation.route.review-value-route:
-  id: 5ec2abf6-87d0-4b6c-a0c3-c7e32680a5f3
-  path: navigation.route.review-value-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Review Value Route
-  attributes:
-    type: public
-    title: /app/pipelines/review-value
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/routes/app/pipelines/review-value.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-12-04T21:40:57.736Z
-    updated_at: 2026-12-04T21:40:57.736Z
-    version: 1
-navigation.route.schema-graph-route:
-  id: a1018fdd-e9ad-4e97-8e9e-4da5cdd5aa6a
-  path: navigation.route.schema-graph-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Schema Graph Route
-  attributes:
-    type: public
-    title: /app/graph/schema
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/graph/schema.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-12-13T19:17:35.802Z
-    updated_at: 2026-12-13T19:17:35.802Z
     version: 1

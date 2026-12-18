@@ -1,3 +1,163 @@
+application.applicationfunction.advocate-hit-rate:
+  id: 0481a519-4ada-429f-86df-ff8d5204c4c5
+  path: application.applicationfunction.advocate-hit-rate
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Advocate Hit Rate
+  description: '#2025: AdvocateService.hit_rates reads SQLiteAdvocateRepository.hit_rates, one grouped query that counts each judged claim once by its current verdict''s validity (agent notes "opinion:<id>", superseded claims left out) per advocate and persona version. The hit rate is real_defect / judged; list_advocates and the advocates API carry it overall and per version, with the judged count.'
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/persistence/sqlite/advocate_repo.py
+        symbol: SQLiteAdvocateRepository.hit_rates
+  metadata:
+    created_at: 2026-12-05T13:11:08.311Z
+    updated_at: 2026-12-05T13:11:08.311Z
+    version: 1
+application.applicationfunction.advocate-lookup-tools:
+  id: b6063396-399b-4a19-94f6-99bc8a333599
+  path: application.applicationfunction.advocate-lookup-tools
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Advocate lookup tools
+  description: "adapters/chat/taxonomy_tools.py (#1782): taxonomy id -> search_entities, get_entity, list_relationships and get_neighbors limited to that taxonomy (TaxonomyScopedTool over the chat's read tools, TaxonomyScope deciding membership): a call about an entity outside it is refused, one may name a scheme, class or relationship type by identifier, and list items naming an entity outside it are left out (outside_taxonomy_left_out counts them). Wired from app.py with the ChatModel port; an advocate gets lookup_rounds rounds (default 4) through the tool loop, and each call is recorded on its opinions. The tools read the taxonomy before the proposal is applied, and the briefing says so."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/chat/taxonomy_tools.py
+        symbol: build_taxonomy_lookup_tools
+  metadata:
+    created_at: 2026-11-29T10:54:18.392Z
+    updated_at: 2026-11-29T10:54:18.392Z
+    version: 1
+application.applicationfunction.anchored-text-edits:
+  id: 14637868-2c83-4c7a-88e4-6271802fb97d
+  path: application.applicationfunction.anchored-text-edits
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Anchored text edits
+  description: "apply_text_edits (domain/versioning/text_edits.py) applies an ordered list of anchored edits to a text and names the edit whose anchor is missing or not unique. ProposalService uses it three ways: at propose and amend it resolves an update's edits against the current text into the operation's fields and base (and keeps the edits); at apply it applies them again to the current text and records the text it applied to; and staleness asks whether the anchors still match instead of comparing the field with base."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/text_edits.py
+        symbol: apply_text_edits
+  metadata:
+    created_at: 2026-11-25T02:12:36.073Z
+    updated_at: 2026-11-25T02:12:36.073Z
+    version: 1
+application.applicationfunction.attribute-value-filling:
+  id: 664846c7-714c-4633-b544-58dd4f840731
+  path: application.applicationfunction.attribute-value-filling
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Attribute Value Filling
+  description: The fill_attributes stage (domain/extraction/attribute_values.py fill_attribute_values; ExtractionService.fill_attributes), called by FindThenTypeOrchestrator (so by SingleCallOrchestrator too) after the relationships are read and the triples merged. Each typed individual whose class has attributes (its own, then its parents') is given with its passage to one LLM call per 20 individuals, against the attributes of their classes; the answer's values are checked as a proposal checks a create and kept on the typing triple as attribute_values. plan_individual_operations puts those that fit the individual's classes on its create as data_properties. A batch that could not be read leaves its individuals without values and a warning says so; it never fails the run.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/extraction/attribute_values.py
+        symbol: fill_attribute_values
+  metadata:
+    created_at: 2026-12-08T21:16:47.372Z
+    updated_at: 2026-12-08T21:16:47.372Z
+    version: 1
+application.applicationfunction.boilerplate-section-skip:
+  id: ae1fab7d-b976-4a3f-a2da-3a9fb654d209
+  path: application.applicationfunction.boilerplate-section-skip
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Boilerplate Section Skip
+  description: "Finds the sections of a source text extraction leaves out: other-language copies and warranty, safety, legal and contact sections. Before it judges any section it checks the whole source is English by its share of English stopwords; a source that isn't is skipped by nothing, and its runs warn that the skip doesn't support its language. It also warns when a long source has too few headings for the skip to see its sections."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/extraction/section_filter.py
+        symbol: skipped_sections
+      - file: local-server/domain/extraction/section_filter.py
+        symbol: is_english
+      - file: local-server/domain/extraction/section_filter.py
+        symbol: unsupported_language_note
+  metadata:
+    created_at: 2026-12-04T21:39:34.246Z
+    updated_at: 2026-12-04T21:39:34.246Z
+    version: 1
+application.applicationfunction.bulk-operation-expansion:
+  id: 2afd50e2-9c5b-4b86-bdf3-7e634a174e44
+  path: application.applicationfunction.bulk-operation-expansion
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Bulk operation expansion
+  description: "ProposalService.propose and amend turn a bulk filter (delete or move every individual of class X, within a dataset or not) into ordinary individual delete or class_ids update operations: direct members only, frozen when the proposal is written, each carrying the filter as its `bulk` group. Refuses a filter that matches nothing, an explicit operation on a target the filter covers (conflicting_op), and a proposal over the 500-operation cap after expansion (the error points to the bundle import)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.propose
+      - file: local-server/domain/versioning/bulk.py
+        symbol: expand
+      - file: local-server/domain/versioning/bulk.py
+  metadata:
+    created_at: 2026-12-13T16:46:42.596Z
+    updated_at: 2026-12-13T16:46:42.596Z
+    version: 1
+application.applicationfunction.claim-ref-resolution:
+  id: dfc6a11f-5137-41d6-928a-57762cae336f
+  path: application.applicationfunction.claim-ref-resolution
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Claim Ref Resolution
+  description: Resolves a claim's entity names (class, scheme, taxonomy or relationship type identifier, or <class identifier>.<attribute identifier>) to entity ids in one taxonomy; names that resolve to nothing are returned as unresolved refs. Moved from notes_to_claims/context.py (EntityRefResolver) to domain/versioning/claim_refs.py so the notes-to-claims pipeline and the claims file importer share it.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/claim_refs.py
+        symbol: EntityRefResolver
+  metadata:
+    created_at: 2026-12-03T14:33:07.340Z
+    updated_at: 2026-12-03T14:33:07.340Z
+    version: 1
+application.applicationfunction.definition-enrichment:
+  id: bdf246d5-10d5-4d11-8a59-00fb12e81d48
+  path: application.applicationfunction.definition-enrichment
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Definition Enrichment
+  description: Enriches schema-node definitions in the background and proposes them.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/schema_node_definition_refinement/enrichment.py
+        symbol: DefinitionEnrichment
+  metadata:
+    created_at: 2026-11-19T14:52:33.537Z
+    updated_at: 2026-11-19T14:52:33.537Z
+    version: 1
+application.applicationfunction.domain-import-check:
+  id: 606dd263-18a3-481f-bafe-263edcad6526
+  path: application.applicationfunction.domain-import-check
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Domain import check
+  description: "scripts/check_domain_imports.py: fails when domain/ imports infrastructure, imports another context's private names or modules, or constructs another context's application service; and when any import sits below the top of a module in domain/, adapters/, utils/, app.py or config.py without being a named deferral in DEFERRED_IMPORTS (heavy packages kept off the start-up path, #1721)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/check_domain_imports.py
+        symbol: check_domain_imports
+  metadata:
+    created_at: 2026-11-24T12:27:23.131Z
+    updated_at: 2026-11-24T12:27:23.131Z
+    version: 1
 application.applicationfunction.embedding-generation:
   id: a76818f8-38c0-4efd-b0bb-202d225665bb
   path: application.applicationfunction.embedding-generation
@@ -14,37 +174,113 @@ application.applicationfunction.embedding-generation:
     created_at: 2026-03-24T09:22:47.738Z
     updated_at: 2026-03-24T09:22:47.738Z
     version: 1
-application.applicationfunction.sparql-query-function:
-  id: da100225-d1ea-4a66-9fb9-9d7b9d487a1e
-  path: application.applicationfunction.sparql-query-function
+application.applicationfunction.evidence-pack-building:
+  id: dadc4ca9-d0c6-4033-8c07-8d483afe57ad
+  path: application.applicationfunction.evidence-pack-building
   spec_node_id: application.applicationfunction
   type: applicationfunction
   layer_id: application
-  name: SPARQL Query Function
-  description: Application function that executes SPARQL queries over the in-memory graph constructed by RDFLib in the Graph Analysis bounded context
+  name: Evidence Pack Building
+  description: Assembles the evidence (definitions, peers, edges, intent) a decision model sees for a schema question.
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/graph/services.py
+      - file: local-server/domain/ontology/evidence.py
+        symbol: EvidencePackBuilder
   metadata:
-    created_at: 2026-03-24T09:22:48.055Z
-    updated_at: 2026-03-24T09:22:48.055Z
+    created_at: 2026-11-19T14:52:33.537Z
+    updated_at: 2026-11-19T14:52:33.537Z
     version: 1
-application.applicationfunction.network-metrics-function:
-  id: 3beb34e2-4eba-413d-b99d-b34c0236c8e9
-  path: application.applicationfunction.network-metrics-function
+application.applicationfunction.fix-on-the-owning-taxonomy:
+  id: 5aa4e608-9787-42bf-9114-efc6fb93af47
+  path: application.applicationfunction.fix-on-the-owning-taxonomy
   spec_node_id: application.applicationfunction
   type: applicationfunction
   layer_id: application
-  name: Network Metrics Function
-  description: Application function that computes graph network metrics (centrality, density, clustering) using NetworkX within the Graph Analysis bounded context
+  name: Fix on the Owning Taxonomy
+  description: "ProposalService: for each mapping use on another taxonomy, the open proposal on that taxonomy with an undecided operation that stops the rule (or the settings) naming the entity is the one that must land first (fixed_elsewhere: proposal id, title, status, the fixing seq and its status), computed on every read, no table or column; such a use carries no suggested fixes. propose_rule_fixes takes mapping and mapping_rule fixes for one taxonomy and adds them to the open proposal into_proposal_id names, or the taxonomy's one open proposal (next free seqs); proposes a new one (rationale naming the blocked proposal) when none is open or new_proposal is set; with several open and no choice it refuses with rule_fix_choose_proposal."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.propose_rule_fixes
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService._fixed_elsewhere
+      - file: local-server/domain/mapping/in_use.py
+        symbol: FixElsewhere
+  metadata:
+    created_at: 2026-12-03T21:15:07.311Z
+    updated_at: 2026-12-03T21:15:07.311Z
+    version: 1
+application.applicationfunction.grounding-scoring:
+  id: 411aeb37-0ce3-4777-8f8b-54ea10162169
+  path: application.applicationfunction.grounding-scoring
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Grounding Scoring
+  description: Scores external grounding candidates for a schema node.
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/graph/services.py
+      - file: local-server/domain/pipelines/schema_node_grounding/scoring.py
+        symbol: GroundingScorer
   metadata:
-    created_at: 2026-03-24T09:22:53.409Z
-    updated_at: 2026-03-24T09:22:53.409Z
+    created_at: 2026-11-19T14:52:33.537Z
+    updated_at: 2026-11-19T14:52:33.537Z
+    version: 1
+application.applicationfunction.in-use-inspection:
+  id: 20fb0102-7e43-43b2-b0c0-341339bdb767
+  path: application.applicationfunction.in-use-inspection
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: In-Use Inspection
+  description: Finds what blocks deleting or retyping a schema entity (edges, individuals) and checks replacements.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/versioning/in_use.py
+        symbol: InUseInspector
+  metadata:
+    created_at: 2026-11-19T14:52:33.537Z
+    updated_at: 2026-11-19T14:52:33.537Z
+    version: 1
+application.applicationfunction.individual-extraction-apply:
+  id: a2497ebd-e318-48df-a297-701496296129
+  path: application.applicationfunction.individual-extraction-apply
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Individual Extraction Apply
+  description: Turns an individual-extraction run's candidates into a change proposal (individuals, classes, relationships, provenance).
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/individual_extraction/apply_service.py
+        symbol: IndividualExtractionApplyService
+  metadata:
+    created_at: 2026-11-19T14:52:33.537Z
+    updated_at: 2026-11-19T14:52:33.537Z
+    version: 1
+application.applicationfunction.individual-pre-review:
+  id: a70825fd-8882-4682-9bff-f8c25814c6b6
+  path: application.applicationfunction.individual-pre-review
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Individual Pre-Review
+  description: The pre_review stage (domain/extraction/pre_review.py review_individuals; ExtractionService.review_individuals), called by SingleCallOrchestrator between find_individuals and derive_relationships when the configuration has a pre_review setting {model, effort, max_tokens}. One LLM call per section, against the same class catalog in a cached system prompt, given the section's text and its numbered individuals. It asks the split question where the split witness fires and the retype question of every individual, and answers split, retype or unsure per individual. The orchestrator replaces a split individual by its parts and gives a retyped one its new class before relating. An unusable answer keeps its individual as extracted; a failed call keeps the section's individuals and counts them as not reviewed in the run's metadata, never failing the run.
+  attributes:
+    documentation: "Input: section text, catalog, individuals. Output: per-individual PreReviewVerdict; the orchestrator replaces a split individual by its parts and a retyped one's class before relating."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/extraction/pre_review.py
+        symbol: review_individuals
+  metadata:
+    created_at: 2026-11-22T14:48:01.263Z
+    updated_at: 2026-11-22T14:48:01.263Z
     version: 1
 application.applicationfunction.llm-provider-routing:
   id: b42daa9e-049c-4203-b652-00acf9293b52
@@ -62,19 +298,340 @@ application.applicationfunction.llm-provider-routing:
     created_at: 2026-03-24T09:22:53.703Z
     updated_at: 2026-03-24T09:22:53.703Z
     version: 1
-application.applicationfunction.individual-extraction-apply:
-  id: a2497ebd-e318-48df-a297-701496296129
-  path: application.applicationfunction.individual-extraction-apply
+application.applicationfunction.mapping-check:
+  id: 0f79e36f-56cb-4e00-b361-13eda52f65ab
+  path: application.applicationfunction.mapping-check
   spec_node_id: application.applicationfunction
   type: applicationfunction
   layer_id: application
-  name: Individual Extraction Apply
-  description: Turns an individual-extraction run's candidates into a change proposal (individuals, classes, relationships, provenance).
+  name: Mapping Check
+  description: "Reports what is wrong with a stored mapping that proposals did not catch: broken references, guard values no longer allowed, and element rules an earlier unguarded rule for the same class makes unreachable. Each broken reference and disallowed guard value carries suggested_fixes from suggest_fixes (drop the parts that name it, narrow the guard, edit the settings or delete the rule), as ready operations without a seq, to propose on the mapping's source taxonomy."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/mapping/services.py
+        symbol: MappingService.check_mapping
+  metadata:
+    created_at: 2026-12-01T18:06:18.282Z
+    updated_at: 2026-12-01T18:06:18.282Z
+    version: 1
+application.applicationfunction.mapping-in-use-check:
+  id: 7ef06d90-9785-47ac-898e-dc22eb16a48c
+  path: application.applicationfunction.mapping-in-use-check
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Mapping In-Use Check
+  description: "Finds the mapping rules (and mapping settings) that name an entity a proposal operation would remove: a class, predicate, relationship type or attribute delete, or an allowed value a guard tests. Flags them on review as mapping_in_use with the order to fix them (rules on another taxonomy are fixed on the owning taxonomy first), each use nothing in the proposal fixes yet carrying suggested fixes (Mapping Rule Fix Suggestions); apply refuses the operation until none names the entity."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/mapping/in_use.py
+        symbol: MappingUse
+  metadata:
+    created_at: 2026-12-01T18:06:18.281Z
+    updated_at: 2026-12-01T18:06:18.281Z
+    version: 1
+application.applicationfunction.mapping-rule-choices:
+  id: ce5d0910-7bc8-41f5-9b5f-8086d2bbe1bc
+  path: application.applicationfunction.mapping-rule-choices
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Mapping Rule Choices
+  description: "MappingService.choices: what each side of a mapping offers a rule, read from the two taxonomies: classes, predicates, relationship types and attributes (with their owner and allowed values), for the rule editor's pickers."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/mapping/services.py
+        symbol: MappingService.choices
+  metadata:
+    created_at: 2026-12-03T16:30:02.962Z
+    updated_at: 2026-12-03T16:30:02.962Z
+    version: 1
+application.applicationfunction.mapping-rule-effect:
+  id: 87bc0127-9297-4ec2-98dc-23d570643400
+  path: application.applicationfunction.mapping-rule-effect
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Mapping Rule Effect
+  description: "rule_scope (domain/mapping/effect.py, pure) reads what a rule's params match in its source taxonomy's data: an element rule the individuals of its source class that pass its guard, a derived rule the individuals of its via classes, a containment rule the relationships of its relationship type, an identity, fold or relationship rule the relationships whose type uses its predicate. ProposalService counts them and takes a sample (up to 5) for each rule update a suggested fix makes, as RuleEffect; an entity the proposal creates matches nothing yet (names_new)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/rule_replacements.py
+        symbol: rule_effect
+      - file: local-server/domain/mapping/effect.py
+        symbol: rule_scope
+  metadata:
+    created_at: 2026-12-03T16:29:48.668Z
+    updated_at: 2026-12-03T16:29:48.668Z
+    version: 1
+application.applicationfunction.mapping-rule-fix-suggestions:
+  id: ed9b8482-c67f-4bde-a722-d96d9c75eb5e
+  path: application.applicationfunction.mapping-rule-fix-suggestions
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Mapping Rule Fix Suggestions
+  description: "suggest_fixes (domain/mapping/fixes.py, pure): for one mapping use (a rule or a mapping's settings naming what a change removes), the edits that would stop it naming it, as whole mapping_rule or mapping operations, the ones that keep most of the rule first: retarget_rule (the delete names a successor), narrow_guard (only allowed values go), drop_parts (an optional guard, setter or list id goes), edit_settings, delete_rule (always). Each fix is checked with check_params / check_settings and must name nothing the change removes (a deleted class's attributes included). ProposalService.mapping_uses attaches them to each unfixed MappingUse with the seq each takes: the highest free seq ahead of the change (after the create of a successor it names), else the next after the proposal's last; a rule of another taxonomy gets no seq and no $ref successor."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/mapping/fixes.py
+        symbol: suggest_fixes
+  metadata:
+    created_at: 2026-12-03T14:59:35.907Z
+    updated_at: 2026-12-03T14:59:35.907Z
+    version: 1
+application.applicationfunction.mapping-rule-replacement-candidates:
+  id: 42eb48ca-5386-425b-814f-5811bfe41f06
+  path: application.applicationfunction.mapping-rule-replacement-candidates
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Mapping Rule Replacement Candidates
+  description: "ProposalService gathers, for each pending class, predicate or relationship-type delete a mapping rule names, the entities that could take its place: the successor it names (proposed_replacement_id, an id or a $ref), a class's parent class, and entities of the same kind on the proposal's taxonomy with the same identifier or title (existing, or created by the proposal). Each candidate substitutes the deleted entity (and, for a class, each of its attributes by the candidate's same-identifier attribute). suggest_fixes turns each into its own retarget_rule (or edit_settings) fix with its basis (successor, parent, same_name); candidates that give the same params are offered once, the first basis kept. A rule of another taxonomy gets no candidate that names a $ref."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/rule_replacements.py
+        symbol: replacements_for
+      - file: local-server/domain/mapping/fixes.py
+        symbol: Replacement
+  metadata:
+    created_at: 2026-12-03T16:29:48.668Z
+    updated_at: 2026-12-03T16:29:48.668Z
+    version: 1
+application.applicationfunction.mapping-rules-at-risk:
+  id: 4c80884b-35b2-403b-9d69-873ab56a43ff
+  path: application.applicationfunction.mapping-rules-at-risk
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Mapping Rules At Risk
+  description: "ProposalService.mapping_rules_at_risk: the open proposals whose pending or failed operations would orphan one of a mapping's rules or its settings. It takes the entities the mapping names (mapping_rule_refs, plus the class or relationship type that owns a named attribute), lists the open proposals with an undecided operation on one of them (ProposalFilter.target_ids), and keeps the mapping_uses of those proposals that are this mapping's, each with its proposal and operation and whether another operation of that proposal already fixes it."
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/pipelines/individual_extraction/apply_service.py
-        symbol: IndividualExtractionApplyService
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.mapping_rules_at_risk
+  metadata:
+    created_at: 2026-12-03T19:01:24.023Z
+    updated_at: 2026-12-03T19:01:24.023Z
+    version: 1
+application.applicationfunction.merge-individuals:
+  id: e2f8cd92-3cb6-4b98-84b4-709b3a4e478f
+  path: application.applicationfunction.merge-individuals
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Merge Individuals
+  description: "OntologyService.merge_individuals, applied for a proposal's merge operation: repoints the merged individuals' relationships to the survivor (dropping self-loops and ones identical to the survivor's), unions external references, adds their titles and alternative labels to the survivor's alternative_labels, copies their source passages under the merge, then deletes them, all as change events of the proposal's run so revert restores them. Refuses as a whole when a repointed relationship would leave its type's domain or range (#2068)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/ontology/services.py
+        symbol: merge_individuals
+  metadata:
+    created_at: 2026-12-08T19:15:21.901Z
+    updated_at: 2026-12-08T19:15:21.901Z
+    version: 1
+application.applicationfunction.network-metrics-function:
+  id: 3beb34e2-4eba-413d-b99d-b34c0236c8e9
+  path: application.applicationfunction.network-metrics-function
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Network Metrics Function
+  description: Application function that computes graph network metrics (centrality, density, clustering) using NetworkX within the Graph Analysis bounded context
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/graph/services.py
+  metadata:
+    created_at: 2026-03-24T09:22:53.409Z
+    updated_at: 2026-03-24T09:22:53.409Z
+    version: 1
+application.applicationfunction.possible-duplicate-finder:
+  id: ae6c5550-cc6f-43ae-8e6d-131f69f34ce9
+  path: application.applicationfunction.possible-duplicate-finder
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Possible Duplicate Finder
+  description: "Finds what a pending or failed individual create may duplicate in its dataset as it is now: the same title in any class, the same individual_key in its classes, or a title embedding at or above the recognition threshold; each match says how it matched and the proposal that landed it. Evidence only: it never merges, rejects or redirects a create (#2067)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/pipelines/individual_extraction/possible_duplicates.py
+        symbol: IndividualDuplicateFinder
+  metadata:
+    created_at: 2026-12-08T17:39:21.098Z
+    updated_at: 2026-12-08T17:39:21.098Z
+    version: 1
+application.applicationfunction.proposal-amendment:
+  id: 1cfa18f9-eea8-4d52-b9e6-854d6f0df711
+  path: application.applicationfunction.proposal-amendment
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Proposal amendment
+  description: "ProposalService.amend: replaces, adds and removes pending operations of an open proposal by seq in one call, validating and scoping them as propose does (dry_run too), keeping each replaced version in amendments, and restates the proposal's title and rationale (#2077; neither sends an operation back for review); then the approval policy runs over the operations that changed, as on propose."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.amend
+  metadata:
+    created_at: 2026-11-24T12:39:53.767Z
+    updated_at: 2026-11-24T12:39:53.767Z
+    version: 1
+application.applicationfunction.proposal-document-export:
+  id: dfd57950-71ef-4492-929c-183e3ce1abb1
+  path: application.applicationfunction.proposal-document-export
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Proposal Document Export
+  description: "export_document: any proposal as a context-studio-proposal document, each operation naming its target and the entities its fields point at by identifier, with its decision (status, reason, the reviewer's edits, what an applied create made, decided_at, decided_by); operations of a kind the document doesn't carry are listed under skipped."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_document.py
+        symbol: export_document
+  metadata:
+    created_at: 2026-12-03T14:50:28.967Z
+    updated_at: 2026-12-03T14:50:28.967Z
+    version: 1
+application.applicationfunction.proposal-document-import:
+  id: 7a768624-d277-4243-bf71-b9599acd95b2
+  path: application.applicationfunction.proposal-document-import
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Proposal Document Import
+  description: "read_document and import_document: check a context-studio-proposal document, resolve every name to the taxonomy's entities (or to ones created earlier in the document), and propose its operations as one change proposal through ProposalService. Reports every problem at once as ProposalDocumentError and stores nothing; an exported document's decisions are ignored."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_document.py
+        symbol: import_document
+      - file: local-server/domain/versioning/proposal_document.py
+        symbol: read_document
+  metadata:
+    created_at: 2026-12-03T14:50:28.967Z
+    updated_at: 2026-12-03T14:50:28.967Z
+    version: 1
+application.applicationfunction.proposal-linking:
+  id: 3f70b472-6ba0-44b5-ab8e-45cdca8d4f6e
+  path: application.applicationfunction.proposal-linking
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Proposal linking
+  description: "Records and reads proposal links (supersedes, reverses) for a proposal, both directions; #1667's reversal planning records its reverses link here."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.links_of
+  metadata:
+    created_at: 2026-11-24T12:39:53.767Z
+    updated_at: 2026-11-24T12:39:53.767Z
+    version: 1
+application.applicationfunction.proposal-withdrawal:
+  id: 23d1fed8-d320-4431-bb8f-458ab534e9f4
+  path: application.applicationfunction.proposal-withdrawal
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Proposal withdrawal
+  description: "ProposalService.withdraw: on an open proposal, rolls back what it applied (the revert path: RevertService, decisions superseded), marks its undecided operations withdrawn, sets the proposal withdrawn, and records a supersedes link from the proposal named as its replacement, if any. Refused when the rollback conflicts, with the blockers."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.withdraw
+  metadata:
+    created_at: 2026-11-24T12:39:53.767Z
+    updated_at: 2026-11-24T12:39:53.767Z
+    version: 1
+application.applicationfunction.reversal-planning:
+  id: 7160f59e-05dd-410b-bba5-1d66c8ade2fc
+  path: application.applicationfunction.reversal-planning
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Reversal Planning
+  description: "Plans the reversal of a decided proposal from its run's change events, newest first: create to delete, delete to a restore create, update to update or move (class, mapping rule and relationship moves). Covers mappings, mapping rules and litmus tests too; a derived field (a type's predicate_id) follows its source; moves run after the restores they need; a reversed relationship type's swapped or re-made relationships are left to the type."
+  attributes:
+    documentation: PR 10. Owned by ProposalService.propose_reversal; refuses while an open reversal of the same proposal exists.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/reversal.py
+        symbol: plan_reversal
+  accepted_gaps:
+    - direction: outgoing
+      predicate: realizes
+      other_spec_node_id: business.businessfunction
+      reason: Adjudication is modelled as a business process and service, not a business function; the planner reaches the business through ProposalService.
+      decided_by: agent
+      decided_at: 2026-11-19T17:02:32.491Z
+      changeset: changeset-1795107225483-xwgktrnaj
+  metadata:
+    created_at: 2026-11-19T16:59:46.680Z
+    updated_at: 2026-11-19T16:59:46.680Z
+    version: 1
+application.applicationfunction.schema-change-flag:
+  id: 7a7836bf-1d9c-4428-8584-988b02012a73
+  path: application.applicationfunction.schema-change-flag
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Schema Change Flag
+  description: 'ProposalService.flag_schema_change (domain/versioning/proposal_service.py), also reached from apply and reject when an annotation carries schema_change: checks the operation has a standing decision (apply/reject record it first; 409), resolves affected ids or identifiers through EntityRefResolver to the taxonomy''s classes, predicates and attributes (others go to unresolved_refs), submits the claim through ClaimService.submit (key decision:<id>#schema, note_ref decision:<id>, note_source following who flagged it: reviewer when a person did (flagged_by, or at apply/reject the decision''s decided_by, is "user"), else agent with note_agent naming the agent, note_text the decision''s reason as a split of the reason records it, subject the operation''s target for a scheme, class, property or attribute), then writes annotations.schema_change = {claim_id, claim_key, text, intended_class?} on the decision through ChangeProposalRepository.set_decision_annotations, in one TransactionScope so neither is left without the other. Apply and reject refuse a schema_change before deciding anything when the service has no claim repository. Flagging again replaces the claim''s text by key and the link. Carried forward: an operation decided again after a reopen, with no new schema_change, gets its superseded decision''s link, so the claim stays linked. A mistaken flag is not un-flagged: its claim is judged "not a defect", which is kept as the outcome; agree-with-my-reason works on it once triaged, as on any decision-reason claim. A re-split of the decision''s reason keeps the claim (ClaimService.retire_note_claims keeps the #schema key). Logs one info line per flag (proposal, operation, decision, claim key).'
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.flag_schema_change
+  metadata:
+    created_at: 2026-12-13T15:22:15.063Z
+    updated_at: 2026-12-13T15:22:15.063Z
+    version: 1
+application.applicationfunction.schema-connection-refinement-apply:
+  id: 82e1733d-fbec-4d69-a0ba-6803dda34b43
+  path: application.applicationfunction.schema-connection-refinement-apply
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Schema Connection Refinement Apply
+  description: Applies a connection-refinement run's connections as a proposal.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/schema_node_connection_refinement/apply_service.py
+        symbol: SchemaConnectionRefinementApplyService
+  metadata:
+    created_at: 2026-11-19T14:52:33.537Z
+    updated_at: 2026-11-19T14:52:33.537Z
+    version: 1
+application.applicationfunction.schema-definition-refinement-apply:
+  id: c68874ce-54aa-4212-b2a5-655dbedbdd47
+  path: application.applicationfunction.schema-definition-refinement-apply
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Schema Definition Refinement Apply
+  description: Applies a definition-refinement run's definitions as a proposal.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/schema_node_definition_refinement/apply_service.py
+        symbol: SchemaDefinitionRefinementApplyService
   metadata:
     created_at: 2026-11-19T14:52:33.537Z
     updated_at: 2026-11-19T14:52:33.537Z
@@ -113,108 +670,6 @@ application.applicationfunction.schema-grounding-apply:
     created_at: 2026-11-19T14:52:33.537Z
     updated_at: 2026-11-19T14:52:33.537Z
     version: 1
-application.applicationfunction.schema-definition-refinement-apply:
-  id: c68874ce-54aa-4212-b2a5-655dbedbdd47
-  path: application.applicationfunction.schema-definition-refinement-apply
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Schema Definition Refinement Apply
-  description: Applies a definition-refinement run's definitions as a proposal.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/schema_node_definition_refinement/apply_service.py
-        symbol: SchemaDefinitionRefinementApplyService
-  metadata:
-    created_at: 2026-11-19T14:52:33.537Z
-    updated_at: 2026-11-19T14:52:33.537Z
-    version: 1
-application.applicationfunction.schema-connection-refinement-apply:
-  id: 82e1733d-fbec-4d69-a0ba-6803dda34b43
-  path: application.applicationfunction.schema-connection-refinement-apply
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Schema Connection Refinement Apply
-  description: Applies a connection-refinement run's connections as a proposal.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/schema_node_connection_refinement/apply_service.py
-        symbol: SchemaConnectionRefinementApplyService
-  metadata:
-    created_at: 2026-11-19T14:52:33.537Z
-    updated_at: 2026-11-19T14:52:33.537Z
-    version: 1
-application.applicationfunction.in-use-inspection:
-  id: 20fb0102-7e43-43b2-b0c0-341339bdb767
-  path: application.applicationfunction.in-use-inspection
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: In-Use Inspection
-  description: Finds what blocks deleting or retyping a schema entity (edges, individuals) and checks replacements.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/versioning/in_use.py
-        symbol: InUseInspector
-  metadata:
-    created_at: 2026-11-19T14:52:33.537Z
-    updated_at: 2026-11-19T14:52:33.537Z
-    version: 1
-application.applicationfunction.evidence-pack-building:
-  id: dadc4ca9-d0c6-4033-8c07-8d483afe57ad
-  path: application.applicationfunction.evidence-pack-building
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Evidence Pack Building
-  description: Assembles the evidence (definitions, peers, edges, intent) a decision model sees for a schema question.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/ontology/evidence.py
-        symbol: EvidencePackBuilder
-  metadata:
-    created_at: 2026-11-19T14:52:33.537Z
-    updated_at: 2026-11-19T14:52:33.537Z
-    version: 1
-application.applicationfunction.grounding-scoring:
-  id: 411aeb37-0ce3-4777-8f8b-54ea10162169
-  path: application.applicationfunction.grounding-scoring
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Grounding Scoring
-  description: Scores external grounding candidates for a schema node.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/schema_node_grounding/scoring.py
-        symbol: GroundingScorer
-  metadata:
-    created_at: 2026-11-19T14:52:33.537Z
-    updated_at: 2026-11-19T14:52:33.537Z
-    version: 1
-application.applicationfunction.definition-enrichment:
-  id: bdf246d5-10d5-4d11-8a59-00fb12e81d48
-  path: application.applicationfunction.definition-enrichment
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Definition Enrichment
-  description: Enriches schema-node definitions in the background and proposes them.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/schema_node_definition_refinement/enrichment.py
-        symbol: DefinitionEnrichment
-  metadata:
-    created_at: 2026-11-19T14:52:33.537Z
-    updated_at: 2026-11-19T14:52:33.537Z
-    version: 1
 application.applicationfunction.schema-neighborhood-traversal:
   id: 11a58016-ee7a-4ec5-97dc-a4c22df985f4
   path: application.applicationfunction.schema-neighborhood-traversal
@@ -232,24 +687,21 @@ application.applicationfunction.schema-neighborhood-traversal:
     created_at: 2026-11-19T14:52:33.537Z
     updated_at: 2026-11-19T14:52:33.537Z
     version: 1
-application.applicationfunction.individual-pre-review:
-  id: a70825fd-8882-4682-9bff-f8c25814c6b6
-  path: application.applicationfunction.individual-pre-review
+application.applicationfunction.sparql-query-function:
+  id: da100225-d1ea-4a66-9fb9-9d7b9d487a1e
+  path: application.applicationfunction.sparql-query-function
   spec_node_id: application.applicationfunction
   type: applicationfunction
   layer_id: application
-  name: Individual Pre-Review
-  description: The pre_review stage (domain/extraction/pre_review.py review_individuals; ExtractionService.review_individuals), called by SingleCallOrchestrator between find_individuals and derive_relationships when the configuration has a pre_review setting {model, effort, max_tokens}. One LLM call per section, against the same class catalog in a cached system prompt, given the section's text and its numbered individuals. It asks the split question where the split witness fires and the retype question of every individual, and answers split, retype or unsure per individual. The orchestrator replaces a split individual by its parts and gives a retyped one its new class before relating. An unusable answer keeps its individual as extracted; a failed call keeps the section's individuals and counts them as not reviewed in the run's metadata, never failing the run.
-  attributes:
-    documentation: "Input: section text, catalog, individuals. Output: per-individual PreReviewVerdict; the orchestrator replaces a split individual by its parts and a retyped one's class before relating."
+  name: SPARQL Query Function
+  description: Application function that executes SPARQL queries over the in-memory graph constructed by RDFLib in the Graph Analysis bounded context
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: local-server/domain/extraction/pre_review.py
-        symbol: review_individuals
+      - file: local-server/domain/graph/services.py
   metadata:
-    created_at: 2026-11-22T14:48:01.263Z
-    updated_at: 2026-11-22T14:48:01.263Z
+    created_at: 2026-03-24T09:22:48.055Z
+    updated_at: 2026-03-24T09:22:48.055Z
     version: 1
 application.applicationfunction.split-witness:
   id: 1161928f-6219-40a9-bb81-99e8ca10dc1c
@@ -268,294 +720,6 @@ application.applicationfunction.split-witness:
     created_at: 2026-11-22T14:48:01.264Z
     updated_at: 2026-11-22T14:48:01.264Z
     version: 1
-application.applicationfunction.domain-import-check:
-  id: 606dd263-18a3-481f-bafe-263edcad6526
-  path: application.applicationfunction.domain-import-check
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Domain import check
-  description: "scripts/check_domain_imports.py: fails when domain/ imports infrastructure, imports another context's private names or modules, or constructs another context's application service; and when any import sits below the top of a module in domain/, adapters/, utils/, app.py or config.py without being a named deferral in DEFERRED_IMPORTS (heavy packages kept off the start-up path, #1721)."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/scripts/check_domain_imports.py
-        symbol: check_domain_imports
-  metadata:
-    created_at: 2026-11-24T12:27:23.131Z
-    updated_at: 2026-11-24T12:27:23.131Z
-    version: 1
-application.applicationfunction.proposal-amendment:
-  id: 1cfa18f9-eea8-4d52-b9e6-854d6f0df711
-  path: application.applicationfunction.proposal-amendment
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Proposal amendment
-  description: "ProposalService.amend: replaces, adds and removes pending operations of an open proposal by seq in one call, validating and scoping them as propose does (dry_run too), keeping each replaced version in amendments, and restates the proposal's title and rationale (#2077; neither sends an operation back for review); then the approval policy runs over the operations that changed, as on propose."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService.amend
-  metadata:
-    created_at: 2026-11-24T12:39:53.767Z
-    updated_at: 2026-11-24T12:39:53.767Z
-    version: 1
-application.applicationfunction.proposal-withdrawal:
-  id: 23d1fed8-d320-4431-bb8f-458ab534e9f4
-  path: application.applicationfunction.proposal-withdrawal
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Proposal withdrawal
-  description: "ProposalService.withdraw: on an open proposal, rolls back what it applied (the revert path: RevertService, decisions superseded), marks its undecided operations withdrawn, sets the proposal withdrawn, and records a supersedes link from the proposal named as its replacement, if any. Refused when the rollback conflicts, with the blockers."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService.withdraw
-  metadata:
-    created_at: 2026-11-24T12:39:53.767Z
-    updated_at: 2026-11-24T12:39:53.767Z
-    version: 1
-application.applicationfunction.proposal-linking:
-  id: 3f70b472-6ba0-44b5-ab8e-45cdca8d4f6e
-  path: application.applicationfunction.proposal-linking
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Proposal linking
-  description: "Records and reads proposal links (supersedes, reverses) for a proposal, both directions; #1667's reversal planning records its reverses link here."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService.links_of
-  metadata:
-    created_at: 2026-11-24T12:39:53.767Z
-    updated_at: 2026-11-24T12:39:53.767Z
-    version: 1
-application.applicationfunction.reversal-planning:
-  id: 7160f59e-05dd-410b-bba5-1d66c8ade2fc
-  path: application.applicationfunction.reversal-planning
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Reversal Planning
-  description: "Plans the reversal of a decided proposal from its run's change events, newest first: create to delete, delete to a restore create, update to update or move (class, mapping rule and relationship moves). Covers mappings, mapping rules and litmus tests too; a derived field (a type's predicate_id) follows its source; moves run after the restores they need; a reversed relationship type's swapped or re-made relationships are left to the type."
-  attributes:
-    documentation: PR 10. Owned by ProposalService.propose_reversal; refuses while an open reversal of the same proposal exists.
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/reversal.py
-        symbol: plan_reversal
-  accepted_gaps:
-    - direction: outgoing
-      predicate: realizes
-      other_spec_node_id: business.businessfunction
-      reason: Adjudication is modelled as a business process and service, not a business function; the planner reaches the business through ProposalService.
-      decided_by: agent
-      decided_at: 2026-11-19T17:02:32.491Z
-      changeset: changeset-1795107225483-xwgktrnaj
-  metadata:
-    created_at: 2026-11-19T16:59:46.680Z
-    updated_at: 2026-11-19T16:59:46.680Z
-    version: 1
-application.applicationfunction.anchored-text-edits:
-  id: 14637868-2c83-4c7a-88e4-6271802fb97d
-  path: application.applicationfunction.anchored-text-edits
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Anchored text edits
-  description: "apply_text_edits (domain/versioning/text_edits.py) applies an ordered list of anchored edits to a text and names the edit whose anchor is missing or not unique. ProposalService uses it three ways: at propose and amend it resolves an update's edits against the current text into the operation's fields and base (and keeps the edits); at apply it applies them again to the current text and records the text it applied to; and staleness asks whether the anchors still match instead of comparing the field with base."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/text_edits.py
-        symbol: apply_text_edits
-  metadata:
-    created_at: 2026-11-25T02:12:36.073Z
-    updated_at: 2026-11-25T02:12:36.073Z
-    version: 1
-application.applicationfunction.mapping-in-use-check:
-  id: 7ef06d90-9785-47ac-898e-dc22eb16a48c
-  path: application.applicationfunction.mapping-in-use-check
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Mapping In-Use Check
-  description: "Finds the mapping rules (and mapping settings) that name an entity a proposal operation would remove: a class, predicate, relationship type or attribute delete, or an allowed value a guard tests. Flags them on review as mapping_in_use with the order to fix them (rules on another taxonomy are fixed on the owning taxonomy first), each use nothing in the proposal fixes yet carrying suggested fixes (Mapping Rule Fix Suggestions); apply refuses the operation until none names the entity."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/mapping/in_use.py
-        symbol: MappingUse
-  metadata:
-    created_at: 2026-12-01T18:06:18.281Z
-    updated_at: 2026-12-01T18:06:18.281Z
-    version: 1
-application.applicationfunction.mapping-check:
-  id: 0f79e36f-56cb-4e00-b361-13eda52f65ab
-  path: application.applicationfunction.mapping-check
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Mapping Check
-  description: "Reports what is wrong with a stored mapping that proposals did not catch: broken references, guard values no longer allowed, and element rules an earlier unguarded rule for the same class makes unreachable. Each broken reference and disallowed guard value carries suggested_fixes from suggest_fixes (drop the parts that name it, narrow the guard, edit the settings or delete the rule), as ready operations without a seq, to propose on the mapping's source taxonomy."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/mapping/services.py
-        symbol: MappingService.check_mapping
-  metadata:
-    created_at: 2026-12-01T18:06:18.282Z
-    updated_at: 2026-12-01T18:06:18.282Z
-    version: 1
-application.applicationfunction.proposal-document-import:
-  id: 7a768624-d277-4243-bf71-b9599acd95b2
-  path: application.applicationfunction.proposal-document-import
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Proposal Document Import
-  description: "read_document and import_document: check a context-studio-proposal document, resolve every name to the taxonomy's entities (or to ones created earlier in the document), and propose its operations as one change proposal through ProposalService. Reports every problem at once as ProposalDocumentError and stores nothing; an exported document's decisions are ignored."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/proposal_document.py
-        symbol: import_document
-      - file: local-server/domain/versioning/proposal_document.py
-        symbol: read_document
-  metadata:
-    created_at: 2026-12-03T14:50:28.967Z
-    updated_at: 2026-12-03T14:50:28.967Z
-    version: 1
-application.applicationfunction.proposal-document-export:
-  id: dfd57950-71ef-4492-929c-183e3ce1abb1
-  path: application.applicationfunction.proposal-document-export
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Proposal Document Export
-  description: "export_document: any proposal as a context-studio-proposal document, each operation naming its target and the entities its fields point at by identifier, with its decision (status, reason, the reviewer's edits, what an applied create made, decided_at, decided_by); operations of a kind the document doesn't carry are listed under skipped."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/proposal_document.py
-        symbol: export_document
-  metadata:
-    created_at: 2026-12-03T14:50:28.967Z
-    updated_at: 2026-12-03T14:50:28.967Z
-    version: 1
-application.applicationfunction.claim-ref-resolution:
-  id: dfc6a11f-5137-41d6-928a-57762cae336f
-  path: application.applicationfunction.claim-ref-resolution
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Claim Ref Resolution
-  description: Resolves a claim's entity names (class, scheme, taxonomy or relationship type identifier, or <class identifier>.<attribute identifier>) to entity ids in one taxonomy; names that resolve to nothing are returned as unresolved refs. Moved from notes_to_claims/context.py (EntityRefResolver) to domain/versioning/claim_refs.py so the notes-to-claims pipeline and the claims file importer share it.
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/claim_refs.py
-        symbol: EntityRefResolver
-  metadata:
-    created_at: 2026-12-03T14:33:07.340Z
-    updated_at: 2026-12-03T14:33:07.340Z
-    version: 1
-application.applicationfunction.mapping-rule-fix-suggestions:
-  id: ed9b8482-c67f-4bde-a722-d96d9c75eb5e
-  path: application.applicationfunction.mapping-rule-fix-suggestions
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Mapping Rule Fix Suggestions
-  description: "suggest_fixes (domain/mapping/fixes.py, pure): for one mapping use (a rule or a mapping's settings naming what a change removes), the edits that would stop it naming it, as whole mapping_rule or mapping operations, the ones that keep most of the rule first: retarget_rule (the delete names a successor), narrow_guard (only allowed values go), drop_parts (an optional guard, setter or list id goes), edit_settings, delete_rule (always). Each fix is checked with check_params / check_settings and must name nothing the change removes (a deleted class's attributes included). ProposalService.mapping_uses attaches them to each unfixed MappingUse with the seq each takes: the highest free seq ahead of the change (after the create of a successor it names), else the next after the proposal's last; a rule of another taxonomy gets no seq and no $ref successor."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/mapping/fixes.py
-        symbol: suggest_fixes
-  metadata:
-    created_at: 2026-12-03T14:59:35.907Z
-    updated_at: 2026-12-03T14:59:35.907Z
-    version: 1
-application.applicationfunction.mapping-rule-replacement-candidates:
-  id: 42eb48ca-5386-425b-814f-5811bfe41f06
-  path: application.applicationfunction.mapping-rule-replacement-candidates
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Mapping Rule Replacement Candidates
-  description: "ProposalService gathers, for each pending class, predicate or relationship-type delete a mapping rule names, the entities that could take its place: the successor it names (proposed_replacement_id, an id or a $ref), a class's parent class, and entities of the same kind on the proposal's taxonomy with the same identifier or title (existing, or created by the proposal). Each candidate substitutes the deleted entity (and, for a class, each of its attributes by the candidate's same-identifier attribute). suggest_fixes turns each into its own retarget_rule (or edit_settings) fix with its basis (successor, parent, same_name); candidates that give the same params are offered once, the first basis kept. A rule of another taxonomy gets no candidate that names a $ref."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/rule_replacements.py
-        symbol: replacements_for
-      - file: local-server/domain/mapping/fixes.py
-        symbol: Replacement
-  metadata:
-    created_at: 2026-12-03T16:29:48.668Z
-    updated_at: 2026-12-03T16:29:48.668Z
-    version: 1
-application.applicationfunction.mapping-rule-effect:
-  id: 87bc0127-9297-4ec2-98dc-23d570643400
-  path: application.applicationfunction.mapping-rule-effect
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Mapping Rule Effect
-  description: "rule_scope (domain/mapping/effect.py, pure) reads what a rule's params match in its source taxonomy's data: an element rule the individuals of its source class that pass its guard, a derived rule the individuals of its via classes, a containment rule the relationships of its relationship type, an identity, fold or relationship rule the relationships whose type uses its predicate. ProposalService counts them and takes a sample (up to 5) for each rule update a suggested fix makes, as RuleEffect; an entity the proposal creates matches nothing yet (names_new)."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/rule_replacements.py
-        symbol: rule_effect
-      - file: local-server/domain/mapping/effect.py
-        symbol: rule_scope
-  metadata:
-    created_at: 2026-12-03T16:29:48.668Z
-    updated_at: 2026-12-03T16:29:48.668Z
-    version: 1
-application.applicationfunction.mapping-rule-choices:
-  id: ce5d0910-7bc8-41f5-9b5f-8086d2bbe1bc
-  path: application.applicationfunction.mapping-rule-choices
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Mapping Rule Choices
-  description: "MappingService.choices: what each side of a mapping offers a rule, read from the two taxonomies: classes, predicates, relationship types and attributes (with their owner and allowed values), for the rule editor's pickers."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/mapping/services.py
-        symbol: MappingService.choices
-  metadata:
-    created_at: 2026-12-03T16:30:02.962Z
-    updated_at: 2026-12-03T16:30:02.962Z
-    version: 1
-application.applicationfunction.mapping-rules-at-risk:
-  id: 4c80884b-35b2-403b-9d69-873ab56a43ff
-  path: application.applicationfunction.mapping-rules-at-risk
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Mapping Rules At Risk
-  description: "ProposalService.mapping_rules_at_risk: the open proposals whose pending or failed operations would orphan one of a mapping's rules or its settings. It takes the entities the mapping names (mapping_rule_refs, plus the class or relationship type that owns a named attribute), lists the open proposals with an undecided operation on one of them (ProposalFilter.target_ids), and keeps the mapping_uses of those proposals that are this mapping's, each with its proposal and operation and whether another operation of that proposal already fixes it."
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService.mapping_rules_at_risk
-  metadata:
-    created_at: 2026-12-03T19:01:24.023Z
-    updated_at: 2026-12-03T19:01:24.023Z
-    version: 1
 application.applicationfunction.staged-mapping-fixes-apply-first:
   id: ce1c81b6-f6a9-4b69-b4ea-41cb13c30558
   path: application.applicationfunction.staged-mapping-fixes-apply-first
@@ -573,44 +737,6 @@ application.applicationfunction.staged-mapping-fixes-apply-first:
     created_at: 2026-12-03T19:02:49.047Z
     updated_at: 2026-12-03T19:02:49.047Z
     version: 1
-application.applicationfunction.fix-on-the-owning-taxonomy:
-  id: 5aa4e608-9787-42bf-9114-efc6fb93af47
-  path: application.applicationfunction.fix-on-the-owning-taxonomy
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Fix on the Owning Taxonomy
-  description: "ProposalService: for each mapping use on another taxonomy, the open proposal on that taxonomy with an undecided operation that stops the rule (or the settings) naming the entity is the one that must land first (fixed_elsewhere: proposal id, title, status, the fixing seq and its status), computed on every read, no table or column; such a use carries no suggested fixes. propose_rule_fixes takes mapping and mapping_rule fixes for one taxonomy and adds them to the open proposal into_proposal_id names, or the taxonomy's one open proposal (next free seqs); proposes a new one (rationale naming the blocked proposal) when none is open or new_proposal is set; with several open and no choice it refuses with rule_fix_choose_proposal."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService.propose_rule_fixes
-      - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService._fixed_elsewhere
-      - file: local-server/domain/mapping/in_use.py
-        symbol: FixElsewhere
-  metadata:
-    created_at: 2026-12-03T21:15:07.311Z
-    updated_at: 2026-12-03T21:15:07.311Z
-    version: 1
-application.applicationfunction.advocate-lookup-tools:
-  id: b6063396-399b-4a19-94f6-99bc8a333599
-  path: application.applicationfunction.advocate-lookup-tools
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Advocate lookup tools
-  description: "adapters/chat/taxonomy_tools.py (#1782): taxonomy id -> search_entities, get_entity, list_relationships and get_neighbors limited to that taxonomy (TaxonomyScopedTool over the chat's read tools, TaxonomyScope deciding membership): a call about an entity outside it is refused, one may name a scheme, class or relationship type by identifier, and list items naming an entity outside it are left out (outside_taxonomy_left_out counts them). Wired from app.py with the ChatModel port; an advocate gets lookup_rounds rounds (default 4) through the tool loop, and each call is recorded on its opinions. The tools read the taxonomy before the proposal is applied, and the briefing says so."
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/chat/taxonomy_tools.py
-        symbol: build_taxonomy_lookup_tools
-  metadata:
-    created_at: 2026-11-29T10:54:18.392Z
-    updated_at: 2026-11-29T10:54:18.392Z
-    version: 1
 application.applicationfunction.tool-loop:
   id: b28bce2e-8aec-435e-9490-4d48726d45ab
   path: application.applicationfunction.tool-loop
@@ -627,130 +753,4 @@ application.applicationfunction.tool-loop:
   metadata:
     created_at: 2026-12-03T23:43:10.157Z
     updated_at: 2026-12-03T23:43:10.157Z
-    version: 1
-application.applicationfunction.boilerplate-section-skip:
-  id: ae1fab7d-b976-4a3f-a2da-3a9fb654d209
-  path: application.applicationfunction.boilerplate-section-skip
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Boilerplate Section Skip
-  description: "Finds the sections of a source text extraction leaves out: other-language copies and warranty, safety, legal and contact sections. Before it judges any section it checks the whole source is English by its share of English stopwords; a source that isn't is skipped by nothing, and its runs warn that the skip doesn't support its language. It also warns when a long source has too few headings for the skip to see its sections."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/extraction/section_filter.py
-        symbol: skipped_sections
-      - file: local-server/domain/extraction/section_filter.py
-        symbol: is_english
-      - file: local-server/domain/extraction/section_filter.py
-        symbol: unsupported_language_note
-  metadata:
-    created_at: 2026-12-04T21:39:34.246Z
-    updated_at: 2026-12-04T21:39:34.246Z
-    version: 1
-application.applicationfunction.advocate-hit-rate:
-  id: 0481a519-4ada-429f-86df-ff8d5204c4c5
-  path: application.applicationfunction.advocate-hit-rate
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Advocate Hit Rate
-  description: '#2025: AdvocateService.hit_rates reads SQLiteAdvocateRepository.hit_rates, one grouped query that counts each judged claim once by its current verdict''s validity (agent notes "opinion:<id>", superseded claims left out) per advocate and persona version. The hit rate is real_defect / judged; list_advocates and the advocates API carry it overall and per version, with the judged count.'
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/persistence/sqlite/advocate_repo.py
-        symbol: SQLiteAdvocateRepository.hit_rates
-  metadata:
-    created_at: 2026-12-05T13:11:08.311Z
-    updated_at: 2026-12-05T13:11:08.311Z
-    version: 1
-application.applicationfunction.possible-duplicate-finder:
-  id: ae6c5550-cc6f-43ae-8e6d-131f69f34ce9
-  path: application.applicationfunction.possible-duplicate-finder
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Possible Duplicate Finder
-  description: "Finds what a pending or failed individual create may duplicate in its dataset as it is now: the same title in any class, the same individual_key in its classes, or a title embedding at or above the recognition threshold; each match says how it matched and the proposal that landed it. Evidence only: it never merges, rejects or redirects a create (#2067)."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/pipelines/individual_extraction/possible_duplicates.py
-        symbol: IndividualDuplicateFinder
-  metadata:
-    created_at: 2026-12-08T17:39:21.098Z
-    updated_at: 2026-12-08T17:39:21.098Z
-    version: 1
-application.applicationfunction.merge-individuals:
-  id: e2f8cd92-3cb6-4b98-84b4-709b3a4e478f
-  path: application.applicationfunction.merge-individuals
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Merge Individuals
-  description: "OntologyService.merge_individuals, applied for a proposal's merge operation: repoints the merged individuals' relationships to the survivor (dropping self-loops and ones identical to the survivor's), unions external references, adds their titles and alternative labels to the survivor's alternative_labels, copies their source passages under the merge, then deletes them, all as change events of the proposal's run so revert restores them. Refuses as a whole when a repointed relationship would leave its type's domain or range (#2068)."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/ontology/services.py
-        symbol: merge_individuals
-  metadata:
-    created_at: 2026-12-08T19:15:21.901Z
-    updated_at: 2026-12-08T19:15:21.901Z
-    version: 1
-application.applicationfunction.attribute-value-filling:
-  id: 664846c7-714c-4633-b544-58dd4f840731
-  path: application.applicationfunction.attribute-value-filling
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Attribute Value Filling
-  description: The fill_attributes stage (domain/extraction/attribute_values.py fill_attribute_values; ExtractionService.fill_attributes), called by FindThenTypeOrchestrator (so by SingleCallOrchestrator too) after the relationships are read and the triples merged. Each typed individual whose class has attributes (its own, then its parents') is given with its passage to one LLM call per 20 individuals, against the attributes of their classes; the answer's values are checked as a proposal checks a create and kept on the typing triple as attribute_values. plan_individual_operations puts those that fit the individual's classes on its create as data_properties. A batch that could not be read leaves its individuals without values and a warning says so; it never fails the run.
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/extraction/attribute_values.py
-        symbol: fill_attribute_values
-  metadata:
-    created_at: 2026-12-08T21:16:47.372Z
-    updated_at: 2026-12-08T21:16:47.372Z
-    version: 1
-application.applicationfunction.schema-change-flag:
-  id: 7a7836bf-1d9c-4428-8584-988b02012a73
-  path: application.applicationfunction.schema-change-flag
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Schema Change Flag
-  description: 'ProposalService.flag_schema_change (domain/versioning/proposal_service.py), also reached from apply and reject when an annotation carries schema_change: checks the operation has a standing decision (apply/reject record it first; 409), resolves affected ids or identifiers through EntityRefResolver to the taxonomy''s classes, predicates and attributes (others go to unresolved_refs), submits the claim through ClaimService.submit (key decision:<id>#schema, note_ref decision:<id>, note_source following who flagged it: reviewer when a person did (flagged_by, or at apply/reject the decision''s decided_by, is "user"), else agent with note_agent naming the agent, note_text the decision''s reason as a split of the reason records it, subject the operation''s target for a scheme, class, property or attribute), then writes annotations.schema_change = {claim_id, claim_key, text, intended_class?} on the decision through ChangeProposalRepository.set_decision_annotations, in one TransactionScope so neither is left without the other. Apply and reject refuse a schema_change before deciding anything when the service has no claim repository. Flagging again replaces the claim''s text by key and the link. Carried forward: an operation decided again after a reopen, with no new schema_change, gets its superseded decision''s link, so the claim stays linked. A mistaken flag is not un-flagged: its claim is judged "not a defect", which is kept as the outcome; agree-with-my-reason works on it once triaged, as on any decision-reason claim. A re-split of the decision''s reason keeps the claim (ClaimService.retire_note_claims keeps the #schema key). Logs one info line per flag (proposal, operation, decision, claim key).'
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService.flag_schema_change
-  metadata:
-    created_at: 2026-12-13T15:22:15.063Z
-    updated_at: 2026-12-13T15:22:15.063Z
-    version: 1
-application.applicationfunction.bulk-operation-expansion:
-  id: 2afd50e2-9c5b-4b86-bdf3-7e634a174e44
-  path: application.applicationfunction.bulk-operation-expansion
-  spec_node_id: application.applicationfunction
-  type: applicationfunction
-  layer_id: application
-  name: Bulk operation expansion
-  description: "ProposalService.propose and amend turn a bulk filter (delete or move every individual of class X, within a dataset or not) into ordinary individual delete or class_ids update operations: direct members only, frozen when the proposal is written, each carrying the filter as its `bulk` group. Refuses a filter that matches nothing, an explicit operation on a target the filter covers (conflicting_op), and a proposal over the 500-operation cap after expansion (the error points to the bundle import)."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService.propose
-      - file: local-server/domain/versioning/bulk.py
-        symbol: expand
-      - file: local-server/domain/versioning/bulk.py
-  metadata:
-    created_at: 2026-12-13T16:46:42.596Z
-    updated_at: 2026-12-13T16:46:42.596Z
     version: 1

@@ -1,59 +1,3 @@
-technology.systemsoftware.python:
-  id: d3a2f657-63bd-400d-a680-0210c78741d1
-  path: technology.systemsoftware.python
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: Python
-  description: "Backend runtime for local-server: Python 3.14 (#1648), the version pinned in local-server/.python-version. In development local-server/.venv is built from that pinned interpreter (dev.sh uses uv, else python3.14 on PATH, and refuses a venv on another version, #1926); in the desktop app a standalone CPython 3.14 bundled in the app, run isolated (python -I)."
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/requirements.txt
-  metadata:
-    created_at: 2026-05-07T22:14:21.881Z
-    updated_at: 2026-05-07T22:14:21.882Z
-    version: 1
-technology.systemsoftware.fast-api:
-  id: 8c59c9c2-f8ce-41a6-9a21-741d543f451d
-  path: technology.systemsoftware.fast-api
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: FastAPI
-  description: Python HTTP API framework — provides route declarations, dependency injection, and automatic OpenAPI spec generation for the backend
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/requirements.txt
-        symbol: fastapi
-  metadata:
-    created_at: 2026-05-07T22:14:28.763Z
-    updated_at: 2026-05-07T22:14:28.764Z
-    version: 1
-technology.systemsoftware.sqlalchemy:
-  id: f04a4a91-1f72-4f8f-8db6-53b1313d88e4
-  path: technology.systemsoftware.sqlalchemy
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: SQLAlchemy
-  description: Python ORM and SQL toolkit (v2.0+) used for all SQLite persistence — models, repositories, and connection management in local-server
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/requirements.txt
-        symbol: sqlalchemy
-  metadata:
-    created_at: 2026-05-07T22:14:30.118Z
-    updated_at: 2026-05-07T22:14:30.119Z
-    version: 1
 technology.systemsoftware.alembic:
   id: f390418a-1d19-443b-9fa0-46f16f21314f
   path: technology.systemsoftware.alembic
@@ -72,233 +16,6 @@ technology.systemsoftware.alembic:
   metadata:
     created_at: 2026-05-07T22:14:31.499Z
     updated_at: 2026-05-07T22:14:31.499Z
-    version: 1
-technology.systemsoftware.pydantic:
-  id: 1c99df39-7178-477e-b4bf-4940d323dab3
-  path: technology.systemsoftware.pydantic
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: Pydantic
-  description: Data validation library used exclusively in the adapter/web layer — Pydantic schemas define request and response shapes for all FastAPI routes
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/requirements.txt
-        symbol: pydantic
-  metadata:
-    created_at: 2026-05-07T22:14:35.262Z
-    updated_at: 2026-05-07T22:14:35.262Z
-    version: 1
-technology.systemsoftware.spa-cy:
-  id: 7c952006-e3a2-4c72-b236-842a330f5430
-  path: technology.systemsoftware.spa-cy
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: spaCy
-  description: Industrial-strength NLP library used by SpacyProcessor adapter for tokenization, named entity recognition, and linguistic feature extraction
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/requirements.txt
-        symbol: spacy
-  metadata:
-    created_at: 2026-05-07T22:14:38.485Z
-    updated_at: 2026-05-07T22:14:38.485Z
-    version: 1
-technology.systemsoftware.network-x:
-  id: 2e4f203f-6844-4478-a940-581fb0ed1c7f
-  path: technology.systemsoftware.network-x
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: NetworkX
-  description: Python graph library (v3.1+) used by NetworkXGraphEngine adapter — provides directed graph construction, shortest path, centrality, and community detection algorithms
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/requirements.txt
-        symbol: networkx
-  metadata:
-    created_at: 2026-05-07T22:14:42.665Z
-    updated_at: 2026-05-07T22:14:42.665Z
-    version: 1
-technology.systemsoftware.rdflib:
-  id: 00b63b48-83d7-4707-bf7c-a46ae692cf3f
-  path: technology.systemsoftware.rdflib
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: RDFLib
-  description: Python RDF library used by the graph adapter for RDF graph construction, SPARQL query execution, and ontology triple management
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/requirements.txt
-        symbol: rdflib
-  metadata:
-    created_at: 2026-05-07T22:14:43.935Z
-    updated_at: 2026-05-07T22:14:43.936Z
-    version: 1
-technology.systemsoftware.duck-db:
-  id: 6e8f65e7-7434-41ca-990e-b9b3e7ef7371
-  path: technology.systemsoftware.duck-db
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: DuckDB
-  description: In-process analytical SQL engine used by DuckDBSyncAdapter for serializing the local knowledge graph to Parquet format for remote sync
-  attributes:
-    softwareType: dbms
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/requirements.txt
-        symbol: duckdb
-  metadata:
-    created_at: 2026-05-07T22:14:45.418Z
-    updated_at: 2026-05-07T22:14:45.418Z
-    version: 1
-technology.systemsoftware.react:
-  id: d0f3a83a-bea7-46a3-94d3-bd14c1fc6807
-  path: technology.systemsoftware.react
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: React
-  description: JavaScript UI library (v19.1) powering the Context Studio front-end — all UX components are React functional components with hooks
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/package.json
-        symbol: react
-  metadata:
-    created_at: 2026-05-07T22:14:48.747Z
-    updated_at: 2026-05-07T22:14:48.747Z
-    version: 1
-technology.systemsoftware.vite:
-  id: ea06db87-30b6-491b-8e54-8a49fa8221b6
-  path: technology.systemsoftware.vite
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: Vite
-  description: Frontend build tool (v6.2) for the React UX — handles TypeScript compilation, hot module replacement, and production bundling
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/package.json
-  metadata:
-    created_at: 2026-05-07T22:14:50.065Z
-    updated_at: 2026-05-07T22:14:50.066Z
-    version: 1
-technology.systemsoftware.tan-stack-router:
-  id: 6f3dba1e-729d-4728-9f64-cca1af9382c5
-  path: technology.systemsoftware.tan-stack-router
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: TanStack Router
-  description: Type-safe file-based router (v1.116) for the React UX — manages all client-side navigation routes
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/package.json
-        symbol: "@tanstack/react-router"
-  metadata:
-    created_at: 2026-05-07T22:14:51.661Z
-    updated_at: 2026-05-07T22:14:51.662Z
-    version: 1
-technology.systemsoftware.tan-stack-query:
-  id: 3ae35e7f-3b44-497a-8df7-bc389e49ee53
-  path: technology.systemsoftware.tan-stack-query
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: TanStack Query
-  description: Server-state management library (v5.83) for the React UX — handles API data fetching, caching, and synchronization
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/package.json
-        symbol: "@tanstack/react-query"
-  metadata:
-    created_at: 2026-05-07T22:14:54.922Z
-    updated_at: 2026-05-07T22:14:54.922Z
-    version: 1
-technology.systemsoftware.tailwind-css:
-  id: f812888a-4e4c-4846-b635-aafd756f2939
-  path: technology.systemsoftware.tailwind-css
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: Tailwind CSS
-  description: Utility-first CSS framework (v4.1) used for all frontend styling in the React UX
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/package.json
-        symbol: tailwindcss
-  metadata:
-    created_at: 2026-05-07T22:14:57.665Z
-    updated_at: 2026-05-07T22:14:57.665Z
-    version: 1
-technology.systemsoftware.uvicorn:
-  id: 05b9fccd-47e8-4326-b85c-5557948f2164
-  path: technology.systemsoftware.uvicorn
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: uvicorn
-  description: ASGI server that serves the FastAPI application. Configured with standard extras for websocket and HTTP/2 support.
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/requirements.txt
-        symbol: uvicorn[standard]
-  metadata:
-    created_at: 2026-05-10T11:53:32.795Z
-    updated_at: 2026-05-10T11:53:32.795Z
-    version: 1
-technology.systemsoftware.boto3:
-  id: 2c04861f-884d-4e78-9d40-52206ddf966d
-  path: technology.systemsoftware.boto3
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: boto3
-  description: AWS SDK for Python. Used by the S3 sync adapter to push and pull DuckDB snapshot files to remote storage.
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/requirements.txt
-        symbol: boto3
-  metadata:
-    created_at: 2026-05-10T11:53:37.212Z
-    updated_at: 2026-05-10T11:53:37.212Z
     version: 1
 technology.systemsoftware.anthropic-sdk:
   id: a294e0d2-410f-4d36-9e97-8bfa5b3ccff1
@@ -319,6 +36,121 @@ technology.systemsoftware.anthropic-sdk:
     created_at: 2026-05-10T11:53:40.847Z
     updated_at: 2026-05-10T11:53:40.847Z
     version: 1
+technology.systemsoftware.axios:
+  id: 1e98cedb-dca7-4d8e-a0e1-2840f64624e0
+  path: technology.systemsoftware.axios
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: Axios
+  description: Promise-based HTTP client used by the type-safe API layer for communicating with the FastAPI backend
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/package.json
+        symbol: axios
+  metadata:
+    created_at: 2026-05-11T12:08:04.567Z
+    updated_at: 2026-05-11T12:08:04.567Z
+    version: 1
+technology.systemsoftware.boto3:
+  id: 2c04861f-884d-4e78-9d40-52206ddf966d
+  path: technology.systemsoftware.boto3
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: boto3
+  description: AWS SDK for Python. Used by the S3 sync adapter to push and pull DuckDB snapshot files to remote storage.
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/requirements.txt
+        symbol: boto3
+  metadata:
+    created_at: 2026-05-10T11:53:37.212Z
+    updated_at: 2026-05-10T11:53:37.212Z
+    version: 1
+technology.systemsoftware.certifi:
+  id: 9e9bc00d-755f-498f-9deb-2ef62ef6685d
+  path: technology.systemsoftware.certifi
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: certifi
+  description: Mozilla's CA bundle as a Python package; desktop_entry.py points SSL_CERT_FILE at it so the reference proxy's urllib verifies HTTPS under a bundled interpreter (#1509).
+  attributes:
+    softwareType: library
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/requirements.txt
+        symbol: certifi
+  metadata:
+    created_at: 2026-12-01T17:50:22.434Z
+    updated_at: 2026-12-01T17:50:22.434Z
+    version: 1
+technology.systemsoftware.duck-db:
+  id: 6e8f65e7-7434-41ca-990e-b9b3e7ef7371
+  path: technology.systemsoftware.duck-db
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: DuckDB
+  description: In-process analytical SQL engine used by DuckDBSyncAdapter for serializing the local knowledge graph to Parquet format for remote sync
+  attributes:
+    softwareType: dbms
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/requirements.txt
+        symbol: duckdb
+  metadata:
+    created_at: 2026-05-07T22:14:45.418Z
+    updated_at: 2026-05-07T22:14:45.418Z
+    version: 1
+technology.systemsoftware.fast-api:
+  id: 8c59c9c2-f8ce-41a6-9a21-741d543f451d
+  path: technology.systemsoftware.fast-api
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: FastAPI
+  description: Python HTTP API framework — provides route declarations, dependency injection, and automatic OpenAPI spec generation for the backend
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/requirements.txt
+        symbol: fastapi
+  metadata:
+    created_at: 2026-05-07T22:14:28.763Z
+    updated_at: 2026-05-07T22:14:28.764Z
+    version: 1
+technology.systemsoftware.heimdall-ui:
+  id: 000b2711-2fd9-43b7-8fcf-06726919d200
+  path: technology.systemsoftware.heimdall-ui
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: Heimdall UI
+  description: "@tinkermonkey/heimdall-ui design system: shell, navigation, inputs, overlays, data display, graph and chat components for the UX."
+  attributes:
+    softwareType: middleware
+    documentation: "@tinkermonkey/heimdall-ui 0.24.1, installed from the npm registry and pinned exactly in ux/package.json. ESM only, one module per source file; dropdown panels (RowMenu, Select, FilterDropdown, EntityPicker) render in a portal on document.body."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/package.json
+        symbol: "@tinkermonkey/heimdall-ui"
+  metadata:
+    created_at: 2026-11-19T14:57:00.157Z
+    updated_at: 2026-11-19T14:57:00.157Z
+    version: 1
 technology.systemsoftware.httpx:
   id: 81f58122-8f3e-47d0-b416-78b327c903f4
   path: technology.systemsoftware.httpx
@@ -338,119 +170,24 @@ technology.systemsoftware.httpx:
     created_at: 2026-05-10T11:53:47.382Z
     updated_at: 2026-05-10T11:53:47.382Z
     version: 1
-technology.systemsoftware.pyarrow:
-  id: 32243de7-0597-469f-8c6a-2503ce901685
-  path: technology.systemsoftware.pyarrow
+technology.systemsoftware.huggingface-hub:
+  id: 507609c8-74c2-4340-a704-b384b004471d
+  path: technology.systemsoftware.huggingface-hub
   spec_node_id: technology.systemsoftware
   type: systemsoftware
   layer_id: technology
-  name: pyarrow
-  description: Apache Arrow columnar data format library used for Parquet file serialization in DuckDB-based remote sync operations
+  name: huggingface-hub
+  description: Fetches the embedding model's files from the Hugging Face hub once, when no bundled model folder is configured; the payload build uses the same call to bundle them.
   attributes:
-    softwareType: middleware
+    softwareType: library
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
       - file: local-server/requirements.txt
-        symbol: pyarrow
+        symbol: huggingface-hub
   metadata:
-    created_at: 2026-05-11T12:07:53.240Z
-    updated_at: 2026-05-11T12:07:53.240Z
-    version: 1
-technology.systemsoftware.python-multipart:
-  id: bb1965e5-4c96-43eb-b463-763d662c60b5
-  path: technology.systemsoftware.python-multipart
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: python-multipart
-  description: Python library providing multipart form data parsing, enabling FastAPI file upload endpoints for ontology import operations
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/requirements.txt
-        symbol: python-multipart
-  metadata:
-    created_at: 2026-05-11T12:07:53.872Z
-    updated_at: 2026-05-11T12:07:53.872Z
-    version: 1
-technology.systemsoftware.tan-stack-table:
-  id: 2e9d4f1e-09af-4095-a03f-0650c60234b1
-  path: technology.systemsoftware.tan-stack-table
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: TanStack Table
-  description: TanStack Table (formerly React Table) used for building data-intensive tables with sorting, filtering, and pagination in the Context Studio UX
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/package.json
-        symbol: "@tanstack/react-table"
-  metadata:
-    created_at: 2026-05-11T12:08:01.815Z
-    updated_at: 2026-05-11T12:08:01.815Z
-    version: 1
-technology.systemsoftware.tan-stack-form:
-  id: 1e280935-e3bd-40b2-9a0b-b2dcfac71b6d
-  path: technology.systemsoftware.tan-stack-form
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: TanStack Form
-  description: TanStack Form library used for type-safe form state management in Context Studio UX components
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/package.json
-        symbol: "@tanstack/react-form"
-  metadata:
-    created_at: 2026-05-11T12:08:02.751Z
-    updated_at: 2026-05-11T12:08:02.751Z
-    version: 1
-technology.systemsoftware.zustand:
-  id: c51d8fb6-9d30-4bd0-b107-d1a2e788a196
-  path: technology.systemsoftware.zustand
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: Zustand
-  description: Zustand lightweight state management library used for complex UI state in Context Studio React components
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/package.json
-        symbol: zustand
-  metadata:
-    created_at: 2026-05-11T12:08:03.643Z
-    updated_at: 2026-05-11T12:08:03.643Z
-    version: 1
-technology.systemsoftware.axios:
-  id: 1e98cedb-dca7-4d8e-a0e1-2840f64624e0
-  path: technology.systemsoftware.axios
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: Axios
-  description: Promise-based HTTP client used by the type-safe API layer for communicating with the FastAPI backend
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/package.json
-        symbol: axios
-  metadata:
-    created_at: 2026-05-11T12:08:04.567Z
-    updated_at: 2026-05-11T12:08:04.567Z
+    created_at: 2026-12-13T17:34:57.969Z
+    updated_at: 2026-12-13T17:34:57.969Z
     version: 1
 technology.systemsoftware.mcp-python-sdk:
   id: 2e001e07-d3db-4e2d-a20b-26cb512c774b
@@ -471,62 +208,43 @@ technology.systemsoftware.mcp-python-sdk:
     created_at: 2026-11-19T14:57:00.157Z
     updated_at: 2026-11-19T14:57:00.157Z
     version: 1
-technology.systemsoftware.reference-api-buddy:
-  id: 8f8bc68b-4ef5-4ab8-bb05-20093ce51358
-  path: technology.systemsoftware.reference-api-buddy
+technology.systemsoftware.network-x:
+  id: 2e4f203f-6844-4478-a940-581fb0ed1c7f
+  path: technology.systemsoftware.network-x
   spec_node_id: technology.systemsoftware
   type: systemsoftware
   layer_id: technology
-  name: reference-api-buddy
-  description: Caching HTTP proxy library behind the in-process reference proxy, pinned at 0.6.0. Does not cache upstream errors, passes upstream statuses through, completes a throttled request's in-flight entry, forwards PATCH and write-method bodies, and takes its cache-entry cap from cache.max_cache_entries; the proxy adapter carries no workarounds for these.
-  attributes:
-    softwareType: cache
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/requirements.txt
-        symbol: reference-api-buddy
-  metadata:
-    created_at: 2026-11-19T14:57:00.157Z
-    updated_at: 2026-11-19T14:57:00.157Z
-    version: 1
-technology.systemsoftware.pypdf:
-  id: a8ef27c7-e311-4061-baea-47478ec474f4
-  path: technology.systemsoftware.pypdf
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: pypdf
-  description: PDF text extraction for PDF sources.
+  name: NetworkX
+  description: Python graph library (v3.1+) used by NetworkXGraphEngine adapter — provides directed graph construction, shortest path, centrality, and community detection algorithms
   attributes:
     softwareType: middleware
   source_reference:
     provenance: extracted
     locations:
       - file: local-server/requirements.txt
-        symbol: pypdf
+        symbol: networkx
   metadata:
-    created_at: 2026-11-19T14:57:00.157Z
-    updated_at: 2026-11-19T14:57:00.157Z
+    created_at: 2026-05-07T22:14:42.665Z
+    updated_at: 2026-05-07T22:14:42.665Z
     version: 1
-technology.systemsoftware.trafilatura:
-  id: b35798e6-fb2b-4c04-9c56-7090b904e59a
-  path: technology.systemsoftware.trafilatura
+technology.systemsoftware.onnxruntime:
+  id: 478c4dc5-9069-4e89-9adc-9997a1f2f3f4
+  path: technology.systemsoftware.onnxruntime
   spec_node_id: technology.systemsoftware
   type: systemsoftware
   layer_id: technology
-  name: trafilatura
-  description: Main-text extraction from HTML pages for web sources.
+  name: onnxruntime
+  description: "ONNX Runtime: runs the all-MiniLM-L12-v2 ONNX export for the embedding adapter, on CPU, with no PyTorch. Pinned in local-server/constraints.txt."
   attributes:
     softwareType: middleware
   source_reference:
     provenance: extracted
     locations:
       - file: local-server/requirements.txt
-        symbol: trafilatura
+        symbol: onnxruntime
   metadata:
-    created_at: 2026-11-19T14:57:00.157Z
-    updated_at: 2026-11-19T14:57:00.157Z
+    created_at: 2026-12-13T16:45:40.096Z
+    updated_at: 2026-12-13T16:45:40.096Z
     version: 1
 technology.systemsoftware.open-telemetry-python-sdk:
   id: 04a6548d-1ec9-40b5-8603-7e3eaf35aa7f
@@ -566,25 +284,213 @@ technology.systemsoftware.open-telemetry-web-sdk:
     created_at: 2026-11-19T14:57:00.157Z
     updated_at: 2026-11-19T14:57:00.157Z
     version: 1
-technology.systemsoftware.heimdall-ui:
-  id: 000b2711-2fd9-43b7-8fcf-06726919d200
-  path: technology.systemsoftware.heimdall-ui
+technology.systemsoftware.pyarrow:
+  id: 32243de7-0597-469f-8c6a-2503ce901685
+  path: technology.systemsoftware.pyarrow
   spec_node_id: technology.systemsoftware
   type: systemsoftware
   layer_id: technology
-  name: Heimdall UI
-  description: "@tinkermonkey/heimdall-ui design system: shell, navigation, inputs, overlays, data display, graph and chat components for the UX."
+  name: pyarrow
+  description: Apache Arrow columnar data format library used for Parquet file serialization in DuckDB-based remote sync operations
   attributes:
     softwareType: middleware
-    documentation: "@tinkermonkey/heimdall-ui 0.24.1, installed from the npm registry and pinned exactly in ux/package.json. ESM only, one module per source file; dropdown panels (RowMenu, Select, FilterDropdown, EntityPicker) render in a portal on document.body."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/requirements.txt
+        symbol: pyarrow
+  metadata:
+    created_at: 2026-05-11T12:07:53.240Z
+    updated_at: 2026-05-11T12:07:53.240Z
+    version: 1
+technology.systemsoftware.pydantic:
+  id: 1c99df39-7178-477e-b4bf-4940d323dab3
+  path: technology.systemsoftware.pydantic
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: Pydantic
+  description: Data validation library used exclusively in the adapter/web layer — Pydantic schemas define request and response shapes for all FastAPI routes
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/requirements.txt
+        symbol: pydantic
+  metadata:
+    created_at: 2026-05-07T22:14:35.262Z
+    updated_at: 2026-05-07T22:14:35.262Z
+    version: 1
+technology.systemsoftware.pypdf:
+  id: a8ef27c7-e311-4061-baea-47478ec474f4
+  path: technology.systemsoftware.pypdf
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: pypdf
+  description: PDF text extraction for PDF sources.
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/requirements.txt
+        symbol: pypdf
+  metadata:
+    created_at: 2026-11-19T14:57:00.157Z
+    updated_at: 2026-11-19T14:57:00.157Z
+    version: 1
+technology.systemsoftware.python:
+  id: d3a2f657-63bd-400d-a680-0210c78741d1
+  path: technology.systemsoftware.python
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: Python
+  description: "Backend runtime for local-server: Python 3.14 (#1648), the version pinned in local-server/.python-version. In development local-server/.venv is built from that pinned interpreter (dev.sh uses uv, else python3.14 on PATH, and refuses a venv on another version, #1926); in the desktop app a standalone CPython 3.14 bundled in the app, run isolated (python -I)."
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/requirements.txt
+  metadata:
+    created_at: 2026-05-07T22:14:21.881Z
+    updated_at: 2026-05-07T22:14:21.882Z
+    version: 1
+technology.systemsoftware.python-multipart:
+  id: bb1965e5-4c96-43eb-b463-763d662c60b5
+  path: technology.systemsoftware.python-multipart
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: python-multipart
+  description: Python library providing multipart form data parsing, enabling FastAPI file upload endpoints for ontology import operations
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/requirements.txt
+        symbol: python-multipart
+  metadata:
+    created_at: 2026-05-11T12:07:53.872Z
+    updated_at: 2026-05-11T12:07:53.872Z
+    version: 1
+technology.systemsoftware.rdflib:
+  id: 00b63b48-83d7-4707-bf7c-a46ae692cf3f
+  path: technology.systemsoftware.rdflib
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: RDFLib
+  description: Python RDF library used by the graph adapter for RDF graph construction, SPARQL query execution, and ontology triple management
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/requirements.txt
+        symbol: rdflib
+  metadata:
+    created_at: 2026-05-07T22:14:43.935Z
+    updated_at: 2026-05-07T22:14:43.936Z
+    version: 1
+technology.systemsoftware.react:
+  id: d0f3a83a-bea7-46a3-94d3-bd14c1fc6807
+  path: technology.systemsoftware.react
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: React
+  description: JavaScript UI library (v19.1) powering the Context Studio front-end — all UX components are React functional components with hooks
+  attributes:
+    softwareType: middleware
   source_reference:
     provenance: extracted
     locations:
       - file: ux/package.json
-        symbol: "@tinkermonkey/heimdall-ui"
+        symbol: react
+  metadata:
+    created_at: 2026-05-07T22:14:48.747Z
+    updated_at: 2026-05-07T22:14:48.747Z
+    version: 1
+technology.systemsoftware.reference-api-buddy:
+  id: 8f8bc68b-4ef5-4ab8-bb05-20093ce51358
+  path: technology.systemsoftware.reference-api-buddy
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: reference-api-buddy
+  description: Caching HTTP proxy library behind the in-process reference proxy, pinned at 0.6.0. Does not cache upstream errors, passes upstream statuses through, completes a throttled request's in-flight entry, forwards PATCH and write-method bodies, and takes its cache-entry cap from cache.max_cache_entries; the proxy adapter carries no workarounds for these.
+  attributes:
+    softwareType: cache
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/requirements.txt
+        symbol: reference-api-buddy
   metadata:
     created_at: 2026-11-19T14:57:00.157Z
     updated_at: 2026-11-19T14:57:00.157Z
+    version: 1
+technology.systemsoftware.scipy:
+  id: 9d0b49d6-7fb8-4b78-a1fc-8342068dbbf3
+  path: technology.systemsoftware.scipy
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: scipy
+  description: Numerical library that NetworkX's PageRank imports; declared directly because it used to arrive only through scikit-learn and sentence-transformers.
+  attributes:
+    softwareType: library
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/requirements.txt
+        symbol: scipy
+  metadata:
+    created_at: 2026-12-13T17:34:57.969Z
+    updated_at: 2026-12-13T17:34:57.969Z
+    version: 1
+technology.systemsoftware.spa-cy:
+  id: 7c952006-e3a2-4c72-b236-842a330f5430
+  path: technology.systemsoftware.spa-cy
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: spaCy
+  description: Industrial-strength NLP library used by SpacyProcessor adapter for tokenization, named entity recognition, and linguistic feature extraction
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/requirements.txt
+        symbol: spacy
+  metadata:
+    created_at: 2026-05-07T22:14:38.485Z
+    updated_at: 2026-05-07T22:14:38.485Z
+    version: 1
+technology.systemsoftware.sqlalchemy:
+  id: f04a4a91-1f72-4f8f-8db6-53b1313d88e4
+  path: technology.systemsoftware.sqlalchemy
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: SQLAlchemy
+  description: Python ORM and SQL toolkit (v2.0+) used for all SQLite persistence — models, repositories, and connection management in local-server
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/requirements.txt
+        symbol: sqlalchemy
+  metadata:
+    created_at: 2026-05-07T22:14:30.118Z
+    updated_at: 2026-05-07T22:14:30.119Z
     version: 1
 technology.systemsoftware.sqlite:
   id: 9c2027e2-136a-41aa-8e07-30f9f18364fa
@@ -605,39 +511,6 @@ technology.systemsoftware.sqlite:
     created_at: 2026-11-19T14:57:00.157Z
     updated_at: 2026-11-19T14:57:00.157Z
     version: 1
-technology.systemsoftware.certifi:
-  id: 9e9bc00d-755f-498f-9deb-2ef62ef6685d
-  path: technology.systemsoftware.certifi
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: certifi
-  description: Mozilla's CA bundle as a Python package; desktop_entry.py points SSL_CERT_FILE at it so the reference proxy's urllib verifies HTTPS under a bundled interpreter (#1509).
-  attributes:
-    softwareType: library
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/requirements.txt
-        symbol: certifi
-  metadata:
-    created_at: 2026-12-01T17:50:22.434Z
-    updated_at: 2026-12-01T17:50:22.434Z
-    version: 1
-technology.systemsoftware.tauri:
-  id: 22237bf0-adad-480e-a910-ded1b197c28d
-  path: technology.systemsoftware.tauri
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: Tauri
-  description: "Tauri v2 desktop framework (Rust): owns the app window and its system webview, the bundle, and code signing of the shell. The shell built on it starts and supervises the local server."
-  attributes:
-    softwareType: middleware
-  metadata:
-    created_at: 2026-11-24T13:56:14.944Z
-    updated_at: 2026-11-24T13:56:14.944Z
-    version: 1
 technology.systemsoftware.system-web-view:
   id: cdffbad5-ecf7-42b2-a37e-55a266304f59
   path: technology.systemsoftware.system-web-view
@@ -652,24 +525,114 @@ technology.systemsoftware.system-web-view:
     created_at: 2026-11-24T13:56:14.948Z
     updated_at: 2026-11-24T13:56:14.948Z
     version: 1
-technology.systemsoftware.onnxruntime:
-  id: 478c4dc5-9069-4e89-9adc-9997a1f2f3f4
-  path: technology.systemsoftware.onnxruntime
+technology.systemsoftware.tailwind-css:
+  id: f812888a-4e4c-4846-b635-aafd756f2939
+  path: technology.systemsoftware.tailwind-css
   spec_node_id: technology.systemsoftware
   type: systemsoftware
   layer_id: technology
-  name: onnxruntime
-  description: "ONNX Runtime: runs the all-MiniLM-L12-v2 ONNX export for the embedding adapter, on CPU, with no PyTorch. Pinned in local-server/constraints.txt."
+  name: Tailwind CSS
+  description: Utility-first CSS framework (v4.1) used for all frontend styling in the React UX
   attributes:
     softwareType: middleware
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/requirements.txt
-        symbol: onnxruntime
+      - file: ux/package.json
+        symbol: tailwindcss
   metadata:
-    created_at: 2026-12-13T16:45:40.096Z
-    updated_at: 2026-12-13T16:45:40.096Z
+    created_at: 2026-05-07T22:14:57.665Z
+    updated_at: 2026-05-07T22:14:57.665Z
+    version: 1
+technology.systemsoftware.tan-stack-form:
+  id: 1e280935-e3bd-40b2-9a0b-b2dcfac71b6d
+  path: technology.systemsoftware.tan-stack-form
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: TanStack Form
+  description: TanStack Form library used for type-safe form state management in Context Studio UX components
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/package.json
+        symbol: "@tanstack/react-form"
+  metadata:
+    created_at: 2026-05-11T12:08:02.751Z
+    updated_at: 2026-05-11T12:08:02.751Z
+    version: 1
+technology.systemsoftware.tan-stack-query:
+  id: 3ae35e7f-3b44-497a-8df7-bc389e49ee53
+  path: technology.systemsoftware.tan-stack-query
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: TanStack Query
+  description: Server-state management library (v5.83) for the React UX — handles API data fetching, caching, and synchronization
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/package.json
+        symbol: "@tanstack/react-query"
+  metadata:
+    created_at: 2026-05-07T22:14:54.922Z
+    updated_at: 2026-05-07T22:14:54.922Z
+    version: 1
+technology.systemsoftware.tan-stack-router:
+  id: 6f3dba1e-729d-4728-9f64-cca1af9382c5
+  path: technology.systemsoftware.tan-stack-router
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: TanStack Router
+  description: Type-safe file-based router (v1.116) for the React UX — manages all client-side navigation routes
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/package.json
+        symbol: "@tanstack/react-router"
+  metadata:
+    created_at: 2026-05-07T22:14:51.661Z
+    updated_at: 2026-05-07T22:14:51.662Z
+    version: 1
+technology.systemsoftware.tan-stack-table:
+  id: 2e9d4f1e-09af-4095-a03f-0650c60234b1
+  path: technology.systemsoftware.tan-stack-table
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: TanStack Table
+  description: TanStack Table (formerly React Table) used for building data-intensive tables with sorting, filtering, and pagination in the Context Studio UX
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/package.json
+        symbol: "@tanstack/react-table"
+  metadata:
+    created_at: 2026-05-11T12:08:01.815Z
+    updated_at: 2026-05-11T12:08:01.815Z
+    version: 1
+technology.systemsoftware.tauri:
+  id: 22237bf0-adad-480e-a910-ded1b197c28d
+  path: technology.systemsoftware.tauri
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: Tauri
+  description: "Tauri v2 desktop framework (Rust): owns the app window and its system webview, the bundle, and code signing of the shell. The shell built on it starts and supervises the local server."
+  attributes:
+    softwareType: middleware
+  metadata:
+    created_at: 2026-11-24T13:56:14.944Z
+    updated_at: 2026-11-24T13:56:14.944Z
     version: 1
 technology.systemsoftware.tokenizers:
   id: 62f99749-c77b-42f9-862b-526a5f1acf7f
@@ -690,41 +653,78 @@ technology.systemsoftware.tokenizers:
     created_at: 2026-12-13T16:45:40.097Z
     updated_at: 2026-12-13T16:45:40.097Z
     version: 1
-technology.systemsoftware.huggingface-hub:
-  id: 507609c8-74c2-4340-a704-b384b004471d
-  path: technology.systemsoftware.huggingface-hub
+technology.systemsoftware.trafilatura:
+  id: b35798e6-fb2b-4c04-9c56-7090b904e59a
+  path: technology.systemsoftware.trafilatura
   spec_node_id: technology.systemsoftware
   type: systemsoftware
   layer_id: technology
-  name: huggingface-hub
-  description: Fetches the embedding model's files from the Hugging Face hub once, when no bundled model folder is configured; the payload build uses the same call to bundle them.
+  name: trafilatura
+  description: Main-text extraction from HTML pages for web sources.
   attributes:
-    softwareType: library
+    softwareType: middleware
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
       - file: local-server/requirements.txt
-        symbol: huggingface-hub
+        symbol: trafilatura
   metadata:
-    created_at: 2026-12-13T17:34:57.969Z
-    updated_at: 2026-12-13T17:34:57.969Z
+    created_at: 2026-11-19T14:57:00.157Z
+    updated_at: 2026-11-19T14:57:00.157Z
     version: 1
-technology.systemsoftware.scipy:
-  id: 9d0b49d6-7fb8-4b78-a1fc-8342068dbbf3
-  path: technology.systemsoftware.scipy
+technology.systemsoftware.uvicorn:
+  id: 05b9fccd-47e8-4326-b85c-5557948f2164
+  path: technology.systemsoftware.uvicorn
   spec_node_id: technology.systemsoftware
   type: systemsoftware
   layer_id: technology
-  name: scipy
-  description: Numerical library that NetworkX's PageRank imports; declared directly because it used to arrive only through scikit-learn and sentence-transformers.
+  name: uvicorn
+  description: ASGI server that serves the FastAPI application. Configured with standard extras for websocket and HTTP/2 support.
   attributes:
-    softwareType: library
+    softwareType: middleware
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
       - file: local-server/requirements.txt
-        symbol: scipy
+        symbol: uvicorn[standard]
   metadata:
-    created_at: 2026-12-13T17:34:57.969Z
-    updated_at: 2026-12-13T17:34:57.969Z
+    created_at: 2026-05-10T11:53:32.795Z
+    updated_at: 2026-05-10T11:53:32.795Z
+    version: 1
+technology.systemsoftware.vite:
+  id: ea06db87-30b6-491b-8e54-8a49fa8221b6
+  path: technology.systemsoftware.vite
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: Vite
+  description: Frontend build tool (v6.2) for the React UX — handles TypeScript compilation, hot module replacement, and production bundling
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/package.json
+  metadata:
+    created_at: 2026-05-07T22:14:50.065Z
+    updated_at: 2026-05-07T22:14:50.066Z
+    version: 1
+technology.systemsoftware.zustand:
+  id: c51d8fb6-9d30-4bd0-b107-d1a2e788a196
+  path: technology.systemsoftware.zustand
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: Zustand
+  description: Zustand lightweight state management library used for complex UI state in Context Studio React components
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/package.json
+        symbol: zustand
+  metadata:
+    created_at: 2026-05-11T12:08:03.643Z
+    updated_at: 2026-05-11T12:08:03.643Z
     version: 1

@@ -1,21 +1,21 @@
-application.applicationevent.ontology-changed-event:
-  id: 4e7c9bff-d979-4b67-8e6d-79fa8c265000
-  path: application.applicationevent.ontology-changed-event
+application.applicationevent.extraction-completed-event:
+  id: edaeeb0e-55a9-4edb-a60e-a9bc0e659074
+  path: application.applicationevent.extraction-completed-event
   spec_node_id: application.applicationevent
   type: applicationevent
   layer_id: application
-  name: Ontology Changed Event
-  description: Domain events fired when ontology entities are created, updated, or deleted (TaxonomyCreated, ClassCreated, ClassUpdated, ClassDeleted, ClassMoved, etc.)
+  name: Extraction Completed Event
+  description: Domain event fired when an entity extraction pipeline run completes successfully. Carries the run's batch_run_id explicitly, so the change event recorder tags the change with it without an ambient context.
   attributes:
     eventType: domain
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/ontology/events.py
-        symbol: TaxonomyCreated
+      - file: local-server/domain/extraction/events.py
+        symbol: ExtractionCompleted
   metadata:
-    created_at: 2026-05-11T12:03:19.406Z
-    updated_at: 2026-05-11T12:03:19.406Z
+    created_at: 2026-05-11T12:03:20.400Z
+    updated_at: 2026-05-11T12:03:20.400Z
     version: 1
 application.applicationevent.graph-invalidated-event:
   id: b5217713-cb66-4caa-9cbb-6ecc8a43577c
@@ -36,24 +36,24 @@ application.applicationevent.graph-invalidated-event:
     created_at: 2026-05-11T12:03:19.900Z
     updated_at: 2026-05-11T12:03:19.900Z
     version: 1
-application.applicationevent.extraction-completed-event:
-  id: edaeeb0e-55a9-4edb-a60e-a9bc0e659074
-  path: application.applicationevent.extraction-completed-event
+application.applicationevent.ontology-changed-event:
+  id: 4e7c9bff-d979-4b67-8e6d-79fa8c265000
+  path: application.applicationevent.ontology-changed-event
   spec_node_id: application.applicationevent
   type: applicationevent
   layer_id: application
-  name: Extraction Completed Event
-  description: Domain event fired when an entity extraction pipeline run completes successfully. Carries the run's batch_run_id explicitly, so the change event recorder tags the change with it without an ambient context.
+  name: Ontology Changed Event
+  description: Domain events fired when ontology entities are created, updated, or deleted (TaxonomyCreated, ClassCreated, ClassUpdated, ClassDeleted, ClassMoved, etc.)
   attributes:
     eventType: domain
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/extraction/events.py
-        symbol: ExtractionCompleted
+      - file: local-server/domain/ontology/events.py
+        symbol: TaxonomyCreated
   metadata:
-    created_at: 2026-05-11T12:03:20.400Z
-    updated_at: 2026-05-11T12:03:20.400Z
+    created_at: 2026-05-11T12:03:19.406Z
+    updated_at: 2026-05-11T12:03:19.406Z
     version: 1
 application.applicationevent.sync-completed-event:
   id: f5547717-1f69-4d92-8925-50ac56132e42

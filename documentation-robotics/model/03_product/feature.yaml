@@ -1,845 +1,3 @@
-product.feature.proposal-review-page:
-  id: ff4fcd32-3de3-4f39-bf0c-da37e372efff
-  path: product.feature.proposal-review-page
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Proposal Review Page
-  description: "/app/proposals/$id: the one review surface for every proposal (extraction, client plan, MCP, bundle, reflection, gold check, reversal). A source pane when the proposal cites a passage; the list with change-plan groupings, Select and the bulk bar (not on gold checks), conflict cards and filters; the review inspector for every operation kind with reason codes; panes that fold to rails; a wide side-by-side diff overlay. /review and ?op= redirect here."
-  attributes:
-    priority: critical
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.proposal-queue-and-detail:
-  id: a8577e48-5a9d-4764-97e4-e7bcfed3f854
-  path: product.feature.proposal-queue-and-detail
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Proposal Queue and Detail
-  description: "Proposal list with the needs-decision banner, status filters (reversed included) and a search box (words or the start of an id), and each proposal's header and status strip: the copyable short id, apply, revert (which proposes the reversal of a decided proposal), landed and reversal chips, apply results, export and compare. /app/proposals/<short id> opens a proposal by its short id."
-  attributes:
-    priority: high
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.compare-two-pipelines:
-  id: bdc6ade6-f0bc-4470-931a-0cddc4adb797
-  path: product.feature.compare-two-pipelines
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Compare Two Pipelines
-  description: "/app/proposals/$id/compare/$otherId: two pipelines' proposals for one source, decided once for both."
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.gold-mode:
-  id: c1f12d93-69dc-48a5-b6b0-bcfb0baf56e0
-  path: product.feature.gold-mode
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Gold Mode
-  description: "/app/pipelines/gold: review gold-check proposals for benchmark documents and export gold."
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.sources-page-and-extract-flow:
-  id: 003bc8f9-829c-440d-a0f6-4a700e395481
-  path: product.feature.sources-page-and-extract-flow
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Sources Page and Extract Flow
-  description: Add a file, page or text as a source, pick a dataset and configuration, and follow extraction stage progress to its proposal.
-  attributes:
-    priority: high
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.approval-policy:
-  id: 7c8cd320-6a1a-44bb-9d6e-6e44ad240800
-  path: product.feature.approval-policy
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Approval Policy
-  description: Per-taxonomy auto-apply rules for routine changes. REST only; no screen.
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.export-bundle:
-  id: 55c60001-ee33-42d7-a349-52f9b60e2700
-  path: product.feature.export-bundle
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Export Bundle
-  description: JSON snapshot of a taxonomy, optionally with a dataset or schema only, from the taxonomy page.
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.mcp-integration-settings:
-  id: 9a645a53-88e8-438c-a0ae-b7ce5aeaebb2
-  path: product.feature.mcp-integration-settings
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: MCP Integration Settings
-  description: "Configuration, Integrations: shows the MCP token and the claude mcp add command."
-  attributes:
-    priority: high
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.demo-dataset-loader:
-  id: 2073d453-2f7b-4764-b8a0-db24e782bb04
-  path: product.feature.demo-dataset-loader
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Demo Dataset Loader
-  description: "Load a demo dataset (Software Architecture, or the Documentation Robotics spec taxonomy) with the starter advocates seated on the panels of the taxonomies it loads. Each dataset has an audience: an empty Dashboard offers the datasets for users (Software Architecture), and the demo dataset picker lists every one, developer datasets marked."
-  attributes:
-    priority: low
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.dataset-selector:
-  id: 31cd4892-4005-4564-822e-a05165a6a65c
-  path: product.feature.dataset-selector
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Dataset Selector
-  description: A dataset picker (DatasetSelect, also inside the entity navigator) that scopes the dashboard, graph, relationships and data pages.
-  attributes:
-    priority: high
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.graph-view:
-  id: c31a5486-4fee-456d-a8ec-1874d4014939
-  path: product.feature.graph-view
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Data Graph View
-  description: "/app/graph, the data graph: individuals and their relationships over the schema, with layouts, focus, metrics, path finder and SPARQL editor."
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.chat-panel:
-  id: 56dc4ba0-f44a-43a0-87a6-52d2dd8c21e4
-  path: product.feature.chat-panel
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Chat Panel
-  description: The in-app chat (Cmd-J) mounted in the app shell, so it is on every page, with 'Ask about this' entry points on entity pages and proposal cards.
-  attributes:
-    priority: high
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.claims-page:
-  id: bce00938-7614-44ac-8234-3afe04d69674
-  path: product.feature.claims-page
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Claims Page
-  description: "/app/claims: filter (by state, default those still needing attention, and by the proposal a claim's note came from), claim inspector (state, verdict history, the resolving proposal, supersession), verdicts, a one-click agree on claims from the person's own decision reasons, and export (#2022, #2023, #2028)."
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.runs-page:
-  id: ceeaf27a-3692-43bf-8639-cb661d17e535
-  path: product.feature.runs-page
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Runs Page
-  description: "/app/pipelines/runs: filter runs, run detail drawer with per-pipeline review, apply selected candidates, revert; batch detail."
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.pipeline-run-wizard:
-  id: 982be5c0-d053-4c2d-b841-0c36b4db07cb
-  path: product.feature.pipeline-run-wizard
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Pipeline Run Wizard
-  description: "/app/pipelines and the per-type run wizard: choose implementation and configuration and start a run."
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.change-history-and-sync:
-  id: 560c1673-a36b-4222-93f6-e7b76ee760db
-  path: product.feature.change-history-and-sync
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Change History and Sync
-  description: "/app/versioning: change history list and sync status, push and pull."
-  attributes:
-    priority: low
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.schema-and-data-pages:
-  id: b4cd6079-77d9-4f1e-8c00-c7012ea47787
-  path: product.feature.schema-and-data-pages
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Schema and Data Pages
-  description: Taxonomy, scheme, class, property, relationship, dataset and individual pages, list and detail, sharing the entity navigator and the CRUD drawers and dialogs.
-  attributes:
-    priority: critical
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.inline-suggesters-in-drawers:
-  id: 05e9146f-9da3-44c3-b0da-89254ed5cf06
-  path: product.feature.inline-suggesters-in-drawers
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Inline Suggesters in Drawers
-  description: "SuggestField in the taxonomy, scheme, class, property and create drawers: run a refinement or grounding suggestion and receive it as a proposal."
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.pending-changes-on-entity-pages:
-  id: 7d15c7e9-de9c-427f-a935-1f86a101a632
-  path: product.feature.pending-changes-on-entity-pages
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Pending Changes on Entity Pages
-  description: Pending proposal operations shown on taxonomy and class pages and the property drawer, linking to the proposal.
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.source-citations-on-entity-pages:
-  id: 26dd8271-0035-4c85-be2d-5e4f57de37ad
-  path: product.feature.source-citations-on-entity-pages
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Source Citations on Entity Pages
-  description: "EntitySources on individual pages and the relationship drawer: the source, page and quote each fact came from."
-  attributes:
-    priority: high
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
-product.feature.reference-sources-and-grounding-workflows:
-  id: 20159868-98c6-4054-937b-29b3af86f377
-  path: product.feature.reference-sources-and-grounding-workflows
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Reference Sources and Grounding Workflows
-  description: "/app/reference: reference source settings and grounding workflows, with their drawers."
-  attributes:
-    priority: low
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.308Z
-    updated_at: 2026-11-19T16:21:41.308Z
-    version: 1
-product.feature.installable-desktop-app:
-  id: 9826ccdf-3109-4bb2-8968-338a63540270
-  path: product.feature.installable-desktop-app
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Installable Desktop App
-  description: A Tauri desktop build of Context Studio that starts the local server from a bundled runtime and opens the UI without ./dev.sh. app/build_release.sh builds the app and DMG.
-  attributes:
-    priority: high
-    status: planned
-  source_reference:
-    provenance: manual
-    locations:
-      - file: app/README.md
-  metadata:
-    created_at: 2026-11-19T16:21:41.308Z
-    updated_at: 2026-11-19T16:21:41.308Z
-    version: 1
-product.feature.configuration-settings:
-  id: a9fb04c1-b064-4963-b22e-a2e80ef04ca7
-  path: product.feature.configuration-settings
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Configuration Settings
-  description: "/app/settings: edit, reset and inspect config.json sections (LLM providers, decision models, sources, sync, MCP)."
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:34:19.519Z
-    updated_at: 2026-11-19T16:34:19.519Z
-    version: 1
-product.feature.system-health-and-background-tasks:
-  id: 3a0a204d-8b08-4929-8a0b-2fb94aaededc
-  path: product.feature.system-health-and-background-tasks
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: System Health and Background Tasks
-  description: Health of the database, embedding, NLP and LLM services, usage trends and background tasks, shown on the Dashboard and in the status bar.
-  attributes:
-    priority: low
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:34:19.519Z
-    updated_at: 2026-11-19T16:34:19.519Z
-    version: 1
-product.feature.owl-skos-and-graph-ml-import-and-export:
-  id: 78628959-e16a-44f7-acc4-2a43d27956ff
-  path: product.feature.owl-skos-and-graph-ml-import-and-export
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: OWL SKOS and GraphML Import and Export
-  description: Import and export a taxonomy as OWL, SKOS or GraphML, with import runs and their change events. REST only; no screen.
-  attributes:
-    priority: low
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:34:19.519Z
-    updated_at: 2026-11-19T16:34:19.519Z
-    version: 1
-product.feature.extraction-pre-review:
-  id: 1c728762-652b-4b4a-836b-1a90b968303d
-  path: product.feature.extraction-pre-review
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Extraction Pre-Review
-  description: "An optional stage of individual extraction that reviews each extracted element before a person does: it splits an element that names several things and retypes one whose class is not the best fit. Built behind a pipeline configuration's pre_review setting, which no built-in configuration has. Assessed 2026-11-23 (documentation/extraction/experiments/2026-11-22-pre-review-stage.md): inconclusive, so it stays off; showing its verdicts in a proposal is not built."
-  attributes:
-    priority: medium
-    status: proposed
-    size: m
-  metadata:
-    created_at: 2026-11-22T14:48:01.260Z
-    updated_at: 2026-11-22T14:48:01.260Z
-    version: 1
-product.feature.reversal-proposals:
-  id: ebe4a2fb-8dbd-49a8-bc4b-a60dac529cd3
-  path: product.feature.reversal-proposals
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Reversal Proposals
-  description: "Undo a decided proposal by proposing its reversal: a new proposal built from the run's change events (restoring deleted entities with their ids), decided operation by operation like any other, on top of the latest state."
-  attributes:
-    priority: high
-    status: delivered
-    size: l
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/reversal.py
-        symbol: plan_reversal
-  metadata:
-    created_at: 2026-11-19T16:59:05.121Z
-    updated_at: 2026-11-19T16:59:05.121Z
-    version: 1
-product.feature.mapping-pages:
-  id: 2fa71a19-f80d-4add-bad5-2170d53dc46c
-  path: product.feature.mapping-pages
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Mapping Pages
-  description: A read-only page for a mapping between taxonomies (rules by kind, in order, as source-to-target chips, broken references marked from the check), mapping and mapping-rule operations on the review page, and 'Used by mapping rules' on class and relationship-type pages. Editing stays in proposals.
-  attributes:
-    priority: high
-    status: delivered
-  metadata:
-    created_at: 2026-12-01T21:35:52.067Z
-    updated_at: 2026-12-01T21:35:52.067Z
-    version: 1
-product.feature.proposal-document:
-  id: 5a60179a-d371-496c-b1b9-efd50514636f
-  path: product.feature.proposal-document
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Proposal Document
-  description: Submit a proposal as a context-studio-proposal document, and export any proposal, decided or not, as the same document with every operation's decision, edits and replacement. Over REST, the chat/MCP tools and two scripts.
-  attributes:
-    priority: high
-    status: developing
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/proposals_routes.py
-  metadata:
-    created_at: 2026-12-03T14:50:50.908Z
-    updated_at: 2026-12-03T14:50:50.908Z
-    version: 1
-product.feature.import-claims-file:
-  id: 9c2ac0f0-5e69-49b4-8a93-38445ca81014
-  path: product.feature.import-claims-file
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Import Claims File
-  description: Import a client's review claims from a context-studio-claims JSONL file (scripts/import_claims.py), with no client-specific code in Context Studio.
-  attributes:
-    priority: high
-    status: developing
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/scripts/import_claims.py
-  metadata:
-    created_at: 2026-12-03T14:33:11.692Z
-    updated_at: 2026-12-03T14:33:11.692Z
-    version: 1
-product.feature.suggested-mapping-rule-fixes:
-  id: 9ff50530-4c5c-46fb-b296-d545023c6cf5
-  path: product.feature.suggested-mapping-rule-fixes
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Suggested Mapping-Rule Fixes
-  description: "When a proposed change would orphan a mapping rule, the proposal shows, for each rule nothing in it fixes yet, ready fixes: retarget the rule to the replacement the delete names, narrow its guard, drop the parts that name the entity, edit the mapping's settings, or delete the rule. A person or an agent adds one to the proposal (amend) and the change goes through; a rule of another taxonomy's mapping is fixed by proposing the operation there."
-  attributes:
-    priority: high
-    status: delivered
-    size: m
-  accepted_gaps:
-    - direction: incoming
-      predicate: realizes
-      other_spec_node_id: ux.view
-      reason: "#1871 delivers the fixes on the proposal read and the MCP proposal tools only; showing them on the review page is later work in the same milestone."
-      decided_by: agent
-      decided_at: 2026-12-03T15:00:02.865Z
-      changeset: changeset-1796309960915-fijbhv6ft
-  metadata:
-    created_at: 2026-12-03T14:59:35.907Z
-    updated_at: 2026-12-03T14:59:35.907Z
-    version: 1
-product.feature.mapping-rule-replacement-suggestions:
-  id: 17958e47-3e4a-415f-b237-bed8f8275e94
-  path: product.feature.mapping-rule-replacement-suggestions
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Mapping Rule Replacement Suggestions
-  description: "When a proposal deletes, merges, splits or renames a class, predicate or relationship type a mapping rule (or a mapping's settings) names, its suggested fixes offer each replacement candidate as its own ready retarget: the successor the proposal names (merge, rename, split), the class's parent, or a same-named entity on the taxonomy (or one the proposal creates). Each says where it came from (basis) and what the retargeted rule would then match (effect: the individuals or relationships of its source taxonomy's data, a count and a sample). Never picks for the user; the one-click edit in review is #1865."
-  attributes:
-    priority: high
-    status: delivered
-    size: m
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/rule_replacements.py
-  accepted_gaps:
-    - direction: incoming
-      predicate: realizes
-      other_spec_node_id: ux.view
-      reason: "#1867 is server side only (Austin, 2026-12-03); the review page renders the one-click edit in #1865."
-      decided_by: agent
-      decided_at: 2026-12-03T16:30:02.503Z
-      changeset: changeset-1796315372159-s9pudhe7r
-  metadata:
-    created_at: 2026-12-03T16:29:48.668Z
-    updated_at: 2026-12-03T16:29:48.668Z
-    version: 1
-product.feature.propose-mapping-rule-changes:
-  id: afdbab31-469d-4e28-a34e-3dddf743a622
-  path: product.feature.propose-mapping-rule-changes
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Propose Mapping-Rule Changes
-  description: "On the mapping page each rule and the mapping's settings get Propose a change and Propose delete: an editor for that rule kind's params (entity pickers scoped to the mapping's source or target taxonomy) adds a mapping_rule or mapping operation to an open proposal on the mapping's source taxonomy, or starts one. Rules the check marks broken show the server's suggested fixes, each opening the editor pre-filled. 'Used by mapping rules' entries deep-link to the rule on the mapping page (#1874)."
-  attributes:
-    priority: high
-    status: developing
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/mappings/editor/ProposeMappingChangeDrawer.tsx
-        symbol: ProposeMappingChangeDrawer
-  metadata:
-    created_at: 2026-12-03T16:30:19.146Z
-    updated_at: 2026-12-03T16:30:19.146Z
-    version: 1
-product.feature.mapping-rules-at-risk:
-  id: e940d4bf-7403-4436-a964-129c013ec80d
-  path: product.feature.mapping-rules-at-risk
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Mapping Rules At Risk
-  description: "On the mapping page, each rule (and the mapping's settings) that a pending or failed delete, or allowed-value removal, in an open proposal would orphan is flagged before it blocks anyone. The flag names the proposal and operation, links to it, and offers the fix there: Propose a change or Propose delete opens the drawer with that proposal picked (#1868)."
-  attributes:
-    priority: high
-    status: delivered
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/mappings/MappingRules.tsx
-        symbol: RulesAtRisk
-      - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService.mapping_rules_at_risk
-  metadata:
-    created_at: 2026-12-03T19:01:39.946Z
-    updated_at: 2026-12-03T19:01:39.946Z
-    version: 1
-product.feature.fix-blocked-rules-from-review:
-  id: 7072248e-1ec5-44e6-a1ec-1d3b2c4ae35f
-  path: product.feature.fix-blocked-rules-from-review
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Fix Blocked Rules from Review
-  description: "On the proposal review page, a delete (or allowed-value removal) that mapping rules block offers the server's suggested fixes as actions, per rule: Remove rule, Edit rule (the rule editor drawer, prefilled, adding to this proposal) and Point at <entity> for each replacement candidate with its basis and effect, never pre-selected. Choosing one adds the operation to the same proposal at the seq the server gives, so review then shows the use as fixed. Rules on another taxonomy get a note that their fix needs a proposal there (#1866). #1865."
-  attributes:
-    priority: high
-    status: developing
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/review/BlockedChangeFixes.tsx
-        symbol: BlockedChangeFixes
-  metadata:
-    created_at: 2026-12-03T19:02:58.608Z
-    updated_at: 2026-12-03T19:02:58.608Z
-    version: 1
-product.feature.warn-before-proposing-a-delete:
-  id: 3f93f1e1-2f21-453a-a902-ddb4c6888e00
-  path: product.feature.warn-before-proposing-a-delete
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Warn Before Proposing a Delete
-  description: "In the class and relationship-type drawers, deleting something mapping rules name (a class's attributes included) opens a Propose delete drawer instead of deleting directly: it lists each rule with the server's suggested fixes (Point at <entity>, Remove rule, Edit rule and the other fix kinds, as in review), none pre-selected. Chosen fixes are held in the drawer; Propose delete creates one proposal with the delete and every chosen fix at the seq the server suggested, so the proposal arrives with those rules shown as fixed. A fix whose seq comes after the delete still runs ahead of it at apply. A rule left unfixed is fixed in review. #1870."
-  attributes:
-    priority: high
-    status: developing
-  metadata:
-    created_at: 2026-12-03T20:11:29.856Z
-    updated_at: 2026-12-03T20:11:29.856Z
-    version: 1
-product.feature.apply-failures-point-to-the-fix:
-  id: 5e6c4ace-6d54-448d-9843-10c8afa15603
-  path: product.feature.apply-failures-point-to-the-fix
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Apply Failures Point to the Fix
-  description: "An operation whose apply failed with mapping_in_use names the mapping rules that block it and offers the fix as actions, in the apply results table and in the review inspector: for a rule this proposal can fix, the actions of Fix Blocked Rules from Review (Point at, Remove rule, Edit rule); for a rule on another taxonomy, a link to that taxonomy and to the mapping. Once nothing names the entity (read whenever the proposal is read), the failure says so and offers Retry; when every rule is fixed by a staged operation, Retry with its fixes applies those fixes and the change together, a later-seq fix running just ahead of the change (#1869)."
-  attributes:
-    priority: high
-    status: delivered
-  metadata:
-    created_at: 2026-12-03T20:10:05.109Z
-    updated_at: 2026-12-03T20:10:05.109Z
-    version: 1
-product.feature.warn-before-removing-an-attribute-or-allowed-value:
-  id: 9074818a-4395-41f9-8977-963cc484e2ae
-  path: product.feature.warn-before-removing-an-attribute-or-allowed-value
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Warn Before Removing an Attribute or Allowed Value
-  description: "In the class drawer's Attributes list and the relationship-type drawer's Edge Attributes, each attribute has Remove and each of its allowed values (when it has two or more) a remove ×. When a mapping rule names the attribute, the removal opens the Propose delete drawer: the rules it would break with review's fixes from a dry run, chosen fixes held and proposed with the removal in one proposal. When none does, a confirm, then the change is made directly. #1949, follow-up to #1870."
-  attributes:
-    priority: medium
-    status: developing
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/ontology/AttributeRemovals.tsx
-        symbol: AttributeRemovals
-  metadata:
-    created_at: 2026-12-03T20:54:00.690Z
-    updated_at: 2026-12-03T20:54:00.690Z
-    version: 1
-product.feature.fix-rules-on-the-owning-taxonomy:
-  id: 0931f82d-3a4a-4840-a1d7-27596cb23a73
-  path: product.feature.fix-rules-on-the-owning-taxonomy
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Fix Rules on the Owning Taxonomy
-  description: "When the mapping rules that block a delete (or allowed-value removal) belong to a mapping on another taxonomy, each of the server's suggested fixes for such a rule is offered under 'Start a proposal on <taxonomy>'. Where the chosen fix goes: with no open proposal there, a new one whose rationale names the blocked proposal; with one open, that one (named); with several open, the user first picks which one the fix joins, or a new proposal; nothing is picked for them. In the review inspector, the apply-failure state and the propose-delete drawer. The blocked change then shows which proposal must land first and its state; once it lands, the rule no longer names the entity, the refusal clears and the failure says the change can now be applied (#1866). The link is computed, not stored."
-  attributes:
-    priority: high
-    status: delivered
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/review/BlockedChangeFixes.tsx
-        symbol: BlockedChangeFixes
-  metadata:
-    created_at: 2026-12-03T21:15:07.311Z
-    updated_at: 2026-12-03T21:15:07.311Z
-    version: 1
-product.feature.advocates-page:
-  id: b2d495ed-2913-4abe-965b-c36ecd0fda6f
-  path: product.feature.advocates-page
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Advocates page
-  description: Define, edit and retire advocates, and assign a panel of them to each taxonomy. Each advocate shows its hit rate per persona version from judged claims (#2025).
-  attributes:
-    priority: medium
-    status: proposed
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/advocates/AdvocatesPage.tsx
-        symbol: AdvocatesPage
-  metadata:
-    created_at: 2026-11-29T10:54:50.383Z
-    updated_at: 2026-11-29T10:54:50.383Z
-    version: 1
-product.feature.advocate-opinions-in-review:
-  id: 29b798cb-7b86-49fa-8dad-90170c885927
-  path: product.feature.advocate-opinions-in-review
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Advocate opinions in review
-  description: The proposal review surface shows each operation's opinions (stance per advocate, rationale on open, stale ones marked) and a panel summary, with an Ask the advocates action.
-  attributes:
-    priority: medium
-    status: delivered
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
-  metadata:
-    created_at: 2026-11-29T10:54:51.104Z
-    updated_at: 2026-11-29T10:54:51.104Z
-    version: 1
-product.feature.run-cost-and-stage-progress:
-  id: 944b9aba-b045-4ae1-8909-16f1a8dc274c
-  path: product.feature.run-cost-and-stage-progress
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Run Cost and Stage Progress
-  description: A run records its token split and cost; configurations of priced models show a price so the Extract page estimates one; schema runs report every stage.
-  attributes:
-    priority: medium
-    status: delivered
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/pipelines/pricing.py
-        symbol: run_cost_usd
-  metadata:
-    created_at: 2026-12-04T17:39:11.651Z
-    updated_at: 2026-12-04T17:39:11.651Z
-    version: 1
-product.feature.review-value:
-  id: 551fe637-8f0c-4fa3-9235-155c36ae8f37
-  path: product.feature.review-value
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Review Value
-  description: "/app/pipelines/review-value: what each extraction pipeline and version saves the person reviewing it, from normal reviews: kept as proposed, class changed, rejected, added per document, minutes per kept element, cost per document and why elements are rejected."
-  attributes:
-    priority: high
-    status: developing
-  metadata:
-    created_at: 2026-12-04T21:41:06.738Z
-    updated_at: 2026-12-04T21:41:06.738Z
-    version: 1
-product.feature.litmus-test-library:
-  id: 5b540ffd-c463-4422-8585-8524e0fdb16b
-  path: product.feature.litmus-test-library
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Litmus Test Library
-  description: 'Each taxonomy has a library of litmus tests: polarizing yes/no questions ("Is this part of the application being modeled?") that separate near-neighbours, each attached with a polarity (a yes pulls toward the node, or pushes away) to the classes, predicates, individuals and relationships it separates, with examples (a snippet, the expected answer, a one-line reason, and where it came from: gold, reviewer or draft). Tests change only through proposals and are read over REST and MCP. In v1 they are advisory: nothing retypes on its own (#1993, design #1333).'
-  attributes:
-    priority: high
-    status: developing
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/litmus/services.py
-        symbol: LitmusService
-  metadata:
-    created_at: 2026-12-04T23:01:48.296Z
-    updated_at: 2026-12-04T23:01:48.296Z
-    version: 1
-product.feature.from-scratch-baseline-review:
-  id: 41643d95-7837-442e-b150-faff62edc10a
-  path: product.feature.from-scratch-baseline-review
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: From-Scratch Baseline Review
-  description: Start an empty review of a source from its Extract page, with no pipeline, and add every element from the text by hand. It is timed and recorded like any review, and Review value shows it as the baseline row each pipeline is measured against.
-  attributes:
-    priority: medium
-    status: developing
-  metadata:
-    created_at: 2026-12-04T23:34:39.819Z
-    updated_at: 2026-12-04T23:34:39.819Z
-    version: 1
-product.feature.capture-the-why-in-review:
-  id: 451bdb8b-c950-4b2a-9809-c488908ec285
-  path: product.feature.capture-the-why-in-review
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Capture the Why in Review
-  description: "Next to Accept and Reject on an extracted element, 'Why?' records what it should have been (another class, a new entity the taxonomy has no class for, or nothing) and one line on why. It becomes a proposal on the class's taxonomy, held for review: an example (origin reviewer) on each litmus test between the two classes, or a draft test that tells them apart when none can take one (#1995)."
-  attributes:
-    priority: medium
-    status: developing
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/review/CaptureWhy.tsx
-        symbol: CaptureWhy
-  metadata:
-    created_at: 2026-12-05T01:07:56.325Z
-    updated_at: 2026-12-05T01:07:56.325Z
-    version: 1
-product.feature.claims-from-conversations:
-  id: 90c9de63-f5ba-4924-81f4-67d92df07c15
-  path: product.feature.claims-from-conversations
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Claims from conversations
-  description: "#2021: when a subject-matter expert works through a taxonomy with Claude Code or another MCP client, a problem or intent they state becomes a claim (submit_claims, note source reviewer, note ref conversation:<client>:<date>, note text their words) and their judgment a verdict (judge_claim, adjudicated_by their name). The agent checks list_claims on the entity first so a judgment lands on the existing claim. The MCP server's instructions say when to record; the practice's rules (tinkermonkey/claude-plugins) say the same for Claude Code sessions."
-  attributes:
-    status: delivered
-    priority: high
-  metadata:
-    created_at: 2026-12-05T13:11:13.829Z
-    updated_at: 2026-12-05T13:11:13.829Z
-    version: 1
-product.feature.proposals-resolve-claims:
-  id: 70e7816b-2dea-428b-b7ed-3fe14ad101c5
-  path: product.feature.proposals-resolve-claims
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Proposals resolve claims
-  description: "#2022: a proposal's operation names the claims it resolves (resolves_claim_ids: REST create and amend, MCP propose_changes); once that operation applies, each claim reads resolved with the operation and its proposal named (resolved_by_operation_id, resolved_by_proposal_id, derived on read from the applied operation, not stored on the claim). Rejected, withdrawn or reverted, the claims stay or return to open. list_claims and the Claims page show the state (open, resolved, not a defect) and filter by it."
-  attributes:
-    status: delivered
-    priority: high
-  metadata:
-    created_at: 2026-12-05T13:11:13.829Z
-    updated_at: 2026-12-05T13:11:13.829Z
-    version: 1
-product.feature.claim-history:
-  id: d519d664-af7e-4b21-89e2-cc49930d2383
-  path: product.feature.claim-history
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Claim history
-  description: "#2028: a claim reads open, triaged, judged, resolved, not a defect or superseded; lists and the Claims page default to those still needing attention. A re-split supersedes instead of deleting, verdicts keep their history, a note's text is stored once, and the claims export carries states, verdict history and supersession."
-  attributes:
-    status: planned
-    priority: high
-  metadata:
-    created_at: 2026-12-05T13:11:13.829Z
-    updated_at: 2026-12-05T13:11:13.829Z
-    version: 1
-product.feature.proposal-review-splits-its-reasons-into-claims:
-  id: 7a0a46bb-a132-4fb3-af99-3297f3ec8b04
-  path: product.feature.proposal-review-splits-its-reasons-into-claims
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Proposal review splits its reasons into claims
-  description: "#2023: once a proposal's operations are decided, an agent runs notes_to_claims with scope proposal_id (proposers' op:<operation id> notes and decision:<decision id> reasons, and advocates' opinions) and then claim_triage on the claims it stored, over MCP (so it works for a mirrored taxonomy such as dr_spec); the proposal tools' descriptions and the practice's proposal review (practice:pr-review, /review-and-merge) say to. Claims split from Austin's own decision reasons wait for his verdict, with a one-click agree on the Claims page; the Claims page filters by the proposal a claim's note came from."
-  attributes:
-    status: delivered
-    priority: high
-  metadata:
-    created_at: 2026-12-05T13:11:13.829Z
-    updated_at: 2026-12-05T13:11:13.829Z
-    version: 1
 product.feature.advocate-concerns-become-claims:
   id: 564b313d-b938-4e2b-857c-b5a4ac7c3a98
   path: product.feature.advocate-concerns-become-claims
@@ -875,6 +33,265 @@ product.feature.advocate-hit-rate:
     created_at: 2026-12-05T13:11:13.830Z
     updated_at: 2026-12-05T13:11:13.830Z
     version: 1
+product.feature.advocate-opinions-in-review:
+  id: 29b798cb-7b86-49fa-8dad-90170c885927
+  path: product.feature.advocate-opinions-in-review
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Advocate opinions in review
+  description: The proposal review surface shows each operation's opinions (stance per advocate, rationale on open, stale ones marked) and a panel summary, with an Ask the advocates action.
+  attributes:
+    priority: medium
+    status: delivered
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
+  metadata:
+    created_at: 2026-11-29T10:54:51.104Z
+    updated_at: 2026-11-29T10:54:51.104Z
+    version: 1
+product.feature.advocates-page:
+  id: b2d495ed-2913-4abe-965b-c36ecd0fda6f
+  path: product.feature.advocates-page
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Advocates page
+  description: Define, edit and retire advocates, and assign a panel of them to each taxonomy. Each advocate shows its hit rate per persona version from judged claims (#2025).
+  attributes:
+    priority: medium
+    status: proposed
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/advocates/AdvocatesPage.tsx
+        symbol: AdvocatesPage
+  metadata:
+    created_at: 2026-11-29T10:54:50.383Z
+    updated_at: 2026-11-29T10:54:50.383Z
+    version: 1
+product.feature.apply-failures-point-to-the-fix:
+  id: 5e6c4ace-6d54-448d-9843-10c8afa15603
+  path: product.feature.apply-failures-point-to-the-fix
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Apply Failures Point to the Fix
+  description: "An operation whose apply failed with mapping_in_use names the mapping rules that block it and offers the fix as actions, in the apply results table and in the review inspector: for a rule this proposal can fix, the actions of Fix Blocked Rules from Review (Point at, Remove rule, Edit rule); for a rule on another taxonomy, a link to that taxonomy and to the mapping. Once nothing names the entity (read whenever the proposal is read), the failure says so and offers Retry; when every rule is fixed by a staged operation, Retry with its fixes applies those fixes and the change together, a later-seq fix running just ahead of the change (#1869)."
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-12-03T20:10:05.109Z
+    updated_at: 2026-12-03T20:10:05.109Z
+    version: 1
+product.feature.approval-policy:
+  id: 7c8cd320-6a1a-44bb-9d6e-6e44ad240800
+  path: product.feature.approval-policy
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Approval Policy
+  description: Per-taxonomy auto-apply rules for routine changes. REST only; no screen.
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.benchmark-scores-attribute-values:
+  id: d5926051-5cb3-4cd6-a14e-7018dd173ab5
+  path: product.feature.benchmark-scores-attribute-values
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Benchmark Scores Attribute Values
+  description: "#2084: the benchmark gold records the attribute values each document states (data, with the passage for each in data_evidence, 193 values on nine documents, every one checked by a person), and the benchmark scores extraction's attribute fill on the individuals a run found: attribute precision and recall, and recall over every gold value, pooled over a split's documents (counts summed, so a document with no values to score adds no zero). Object, list and prose attributes are not scored. The replay runs the fill_attributes stage; COMMITTED_SCORES pins attribute precision and recall for single_call and find_then_type."
+  attributes:
+    priority: medium
+    status: delivered
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/pipelines/_harness/benchmark.py
+        symbol: score_attributes
+  metadata:
+    created_at: 2026-12-15T12:51:10.534Z
+    updated_at: 2026-12-15T12:51:10.534Z
+    version: 1
+product.feature.capture-the-why-in-review:
+  id: 451bdb8b-c950-4b2a-9809-c488908ec285
+  path: product.feature.capture-the-why-in-review
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Capture the Why in Review
+  description: "Next to Accept and Reject on an extracted element, 'Why?' records what it should have been (another class, a new entity the taxonomy has no class for, or nothing) and one line on why. It becomes a proposal on the class's taxonomy, held for review: an example (origin reviewer) on each litmus test between the two classes, or a draft test that tells them apart when none can take one (#1995)."
+  attributes:
+    priority: medium
+    status: developing
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/CaptureWhy.tsx
+        symbol: CaptureWhy
+  metadata:
+    created_at: 2026-12-05T01:07:56.325Z
+    updated_at: 2026-12-05T01:07:56.325Z
+    version: 1
+product.feature.change-history-and-sync:
+  id: 560c1673-a36b-4222-93f6-e7b76ee760db
+  path: product.feature.change-history-and-sync
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Change History and Sync
+  description: "/app/versioning: change history list and sync status, push and pull."
+  attributes:
+    priority: low
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.chat-panel:
+  id: 56dc4ba0-f44a-43a0-87a6-52d2dd8c21e4
+  path: product.feature.chat-panel
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Chat Panel
+  description: The in-app chat (Cmd-J) mounted in the app shell, so it is on every page, with 'Ask about this' entry points on entity pages and proposal cards.
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.claim-history:
+  id: d519d664-af7e-4b21-89e2-cc49930d2383
+  path: product.feature.claim-history
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Claim history
+  description: "#2028: a claim reads open, triaged, judged, resolved, not a defect or superseded; lists and the Claims page default to those still needing attention. A re-split supersedes instead of deleting, verdicts keep their history, a note's text is stored once, and the claims export carries states, verdict history and supersession."
+  attributes:
+    status: planned
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:13.829Z
+    updated_at: 2026-12-05T13:11:13.829Z
+    version: 1
+product.feature.claims-from-conversations:
+  id: 90c9de63-f5ba-4924-81f4-67d92df07c15
+  path: product.feature.claims-from-conversations
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Claims from conversations
+  description: "#2021: when a subject-matter expert works through a taxonomy with Claude Code or another MCP client, a problem or intent they state becomes a claim (submit_claims, note source reviewer, note ref conversation:<client>:<date>, note text their words) and their judgment a verdict (judge_claim, adjudicated_by their name). The agent checks list_claims on the entity first so a judgment lands on the existing claim. The MCP server's instructions say when to record; the practice's rules (tinkermonkey/claude-plugins) say the same for Claude Code sessions."
+  attributes:
+    status: delivered
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:13.829Z
+    updated_at: 2026-12-05T13:11:13.829Z
+    version: 1
+product.feature.claims-page:
+  id: bce00938-7614-44ac-8234-3afe04d69674
+  path: product.feature.claims-page
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Claims Page
+  description: "/app/claims: filter (by state, default those still needing attention, and by the proposal a claim's note came from), claim inspector (state, verdict history, the resolving proposal, supersession), verdicts, a one-click agree on claims from the person's own decision reasons, and export (#2022, #2023, #2028)."
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.compare-two-pipelines:
+  id: bdc6ade6-f0bc-4470-931a-0cddc4adb797
+  path: product.feature.compare-two-pipelines
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Compare Two Pipelines
+  description: "/app/proposals/$id/compare/$otherId: two pipelines' proposals for one source, decided once for both."
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.configuration-settings:
+  id: a9fb04c1-b064-4963-b22e-a2e80ef04ca7
+  path: product.feature.configuration-settings
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Configuration Settings
+  description: "/app/settings: edit, reset and inspect config.json sections (LLM providers, decision models, sources, sync, MCP)."
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:34:19.519Z
+    updated_at: 2026-11-19T16:34:19.519Z
+    version: 1
+product.feature.dataset-selector:
+  id: 31cd4892-4005-4564-822e-a05165a6a65c
+  path: product.feature.dataset-selector
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Dataset Selector
+  description: A dataset picker (DatasetSelect, also inside the entity navigator) that scopes the dashboard, graph, relationships and data pages.
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.demo-dataset-loader:
+  id: 2073d453-2f7b-4764-b8a0-db24e782bb04
+  path: product.feature.demo-dataset-loader
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Demo Dataset Loader
+  description: "Load a demo dataset (Software Architecture, or the Documentation Robotics spec taxonomy) with the starter advocates seated on the panels of the taxonomies it loads. Each dataset has an audience: an empty Dashboard offers the datasets for users (Software Architecture), and the demo dataset picker lists every one, developer datasets marked."
+  attributes:
+    priority: low
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.export-bundle:
+  id: 55c60001-ee33-42d7-a349-52f9b60e2700
+  path: product.feature.export-bundle
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Export Bundle
+  description: JSON snapshot of a taxonomy, optionally with a dataset or schema only, from the taxonomy page.
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
 product.feature.extraction-fills-class-attributes:
   id: a61b021a-dd15-4e29-a2bc-fe6d20d4bab0
   path: product.feature.extraction-fills-class-attributes
@@ -891,36 +308,21 @@ product.feature.extraction-fills-class-attributes:
     created_at: 2026-12-08T21:16:52.416Z
     updated_at: 2026-12-08T21:16:52.416Z
     version: 1
-product.feature.schema-change-as-a-review-outcome:
-  id: 931badbe-4444-41e1-8b42-692239ef2f9b
-  path: product.feature.schema-change-as-a-review-outcome
+product.feature.extraction-pre-review:
+  id: 1c728762-652b-4b4a-836b-1a90b968303d
+  path: product.feature.extraction-pre-review
   spec_node_id: product.feature
   type: feature
   layer_id: product
-  name: Schema change as a review outcome
-  description: '#2131: "Schema needs to change" on an operation in review (Review page and gold mode) and over MCP (flag_schema_change): the reviewer''s text, the classes, predicates or attributes it names, the change it suggests and the intended typing. Recorded as a claim linked from the decision: a reviewer claim when a person flags it, an agent claim naming the agent when an agent does; the element is still decided under today''s schema. Carried into benchmark gold (write-gold) and counted apart by scoring.'
-  attributes:
-    status: planned
-    priority: high
-    size: m
-  metadata:
-    created_at: 2026-12-13T15:22:15.063Z
-    updated_at: 2026-12-13T15:22:15.063Z
-    version: 1
-product.feature.schema-graph-view:
-  id: 7d8f5fd3-52ae-46cd-8095-535f511a657d
-  path: product.feature.schema-graph-view
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Schema Graph View
-  description: "/app/graph/schema: the ontology itself as a graph. One taxonomy at a time, its classes in one lane per concept scheme, property definitions as domain→range edges and subclass-of edges; the inspector lists a class's properties, including ones with no range class."
+  name: Extraction Pre-Review
+  description: "An optional stage of individual extraction that reviews each extracted element before a person does: it splits an element that names several things and retypes one whose class is not the best fit. Built behind a pipeline configuration's pre_review setting, which no built-in configuration has. Assessed 2026-11-23 (documentation/extraction/experiments/2026-11-22-pre-review-stage.md): inconclusive, so it stays off; showing its verdicts in a proposal is not built."
   attributes:
     priority: medium
-    status: developing
+    status: proposed
+    size: m
   metadata:
-    created_at: 2026-12-13T19:17:43.323Z
-    updated_at: 2026-12-13T19:17:43.323Z
+    created_at: 2026-11-22T14:48:01.260Z
+    updated_at: 2026-11-22T14:48:01.260Z
     version: 1
 product.feature.extraction-refinement-loop:
   id: c9fcd69e-585c-4746-bfe7-3caf3ad78e22
@@ -963,23 +365,621 @@ product.feature.extraction-refinement-loop:
     created_at: 2026-12-15T12:31:34.949Z
     updated_at: 2026-12-15T12:31:34.949Z
     version: 1
-product.feature.benchmark-scores-attribute-values:
-  id: d5926051-5cb3-4cd6-a14e-7018dd173ab5
-  path: product.feature.benchmark-scores-attribute-values
+product.feature.fix-blocked-rules-from-review:
+  id: 7072248e-1ec5-44e6-a1ec-1d3b2c4ae35f
+  path: product.feature.fix-blocked-rules-from-review
   spec_node_id: product.feature
   type: feature
   layer_id: product
-  name: Benchmark Scores Attribute Values
-  description: "#2084: the benchmark gold records the attribute values each document states (data, with the passage for each in data_evidence, 193 values on nine documents, every one checked by a person), and the benchmark scores extraction's attribute fill on the individuals a run found: attribute precision and recall, and recall over every gold value, pooled over a split's documents (counts summed, so a document with no values to score adds no zero). Object, list and prose attributes are not scored. The replay runs the fill_attributes stage; COMMITTED_SCORES pins attribute precision and recall for single_call and find_then_type."
+  name: Fix Blocked Rules from Review
+  description: "On the proposal review page, a delete (or allowed-value removal) that mapping rules block offers the server's suggested fixes as actions, per rule: Remove rule, Edit rule (the rule editor drawer, prefilled, adding to this proposal) and Point at <entity> for each replacement candidate with its basis and effect, never pre-selected. Choosing one adds the operation to the same proposal at the seq the server gives, so review then shows the use as fixed. Rules on another taxonomy get a note that their fix needs a proposal there (#1866). #1865."
+  attributes:
+    priority: high
+    status: developing
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/BlockedChangeFixes.tsx
+        symbol: BlockedChangeFixes
+  metadata:
+    created_at: 2026-12-03T19:02:58.608Z
+    updated_at: 2026-12-03T19:02:58.608Z
+    version: 1
+product.feature.fix-rules-on-the-owning-taxonomy:
+  id: 0931f82d-3a4a-4840-a1d7-27596cb23a73
+  path: product.feature.fix-rules-on-the-owning-taxonomy
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Fix Rules on the Owning Taxonomy
+  description: "When the mapping rules that block a delete (or allowed-value removal) belong to a mapping on another taxonomy, each of the server's suggested fixes for such a rule is offered under 'Start a proposal on <taxonomy>'. Where the chosen fix goes: with no open proposal there, a new one whose rationale names the blocked proposal; with one open, that one (named); with several open, the user first picks which one the fix joins, or a new proposal; nothing is picked for them. In the review inspector, the apply-failure state and the propose-delete drawer. The blocked change then shows which proposal must land first and its state; once it lands, the rule no longer names the entity, the refusal clears and the failure says the change can now be applied (#1866). The link is computed, not stored."
+  attributes:
+    priority: high
+    status: delivered
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/BlockedChangeFixes.tsx
+        symbol: BlockedChangeFixes
+  metadata:
+    created_at: 2026-12-03T21:15:07.311Z
+    updated_at: 2026-12-03T21:15:07.311Z
+    version: 1
+product.feature.from-scratch-baseline-review:
+  id: 41643d95-7837-442e-b150-faff62edc10a
+  path: product.feature.from-scratch-baseline-review
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: From-Scratch Baseline Review
+  description: Start an empty review of a source from its Extract page, with no pipeline, and add every element from the text by hand. It is timed and recorded like any review, and Review value shows it as the baseline row each pipeline is measured against.
+  attributes:
+    priority: medium
+    status: developing
+  metadata:
+    created_at: 2026-12-04T23:34:39.819Z
+    updated_at: 2026-12-04T23:34:39.819Z
+    version: 1
+product.feature.gold-mode:
+  id: c1f12d93-69dc-48a5-b6b0-bcfb0baf56e0
+  path: product.feature.gold-mode
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Gold Mode
+  description: "/app/pipelines/gold: review gold-check proposals for benchmark documents and export gold."
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.graph-view:
+  id: c31a5486-4fee-456d-a8ec-1874d4014939
+  path: product.feature.graph-view
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Data Graph View
+  description: "/app/graph, the data graph: individuals and their relationships over the schema, with layouts, focus, metrics, path finder and SPARQL editor."
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.import-claims-file:
+  id: 9c2ac0f0-5e69-49b4-8a93-38445ca81014
+  path: product.feature.import-claims-file
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Import Claims File
+  description: Import a client's review claims from a context-studio-claims JSONL file (scripts/import_claims.py), with no client-specific code in Context Studio.
+  attributes:
+    priority: high
+    status: developing
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/import_claims.py
+  metadata:
+    created_at: 2026-12-03T14:33:11.692Z
+    updated_at: 2026-12-03T14:33:11.692Z
+    version: 1
+product.feature.inline-suggesters-in-drawers:
+  id: 05e9146f-9da3-44c3-b0da-89254ed5cf06
+  path: product.feature.inline-suggesters-in-drawers
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Inline Suggesters in Drawers
+  description: "SuggestField in the taxonomy, scheme, class, property and create drawers: run a refinement or grounding suggestion and receive it as a proposal."
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.installable-desktop-app:
+  id: 9826ccdf-3109-4bb2-8968-338a63540270
+  path: product.feature.installable-desktop-app
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Installable Desktop App
+  description: A Tauri desktop build of Context Studio that starts the local server from a bundled runtime and opens the UI without ./dev.sh. app/build_release.sh builds the app and DMG.
+  attributes:
+    priority: high
+    status: planned
+  source_reference:
+    provenance: manual
+    locations:
+      - file: app/README.md
+  metadata:
+    created_at: 2026-11-19T16:21:41.308Z
+    updated_at: 2026-11-19T16:21:41.308Z
+    version: 1
+product.feature.litmus-test-library:
+  id: 5b540ffd-c463-4422-8585-8524e0fdb16b
+  path: product.feature.litmus-test-library
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Litmus Test Library
+  description: 'Each taxonomy has a library of litmus tests: polarizing yes/no questions ("Is this part of the application being modeled?") that separate near-neighbours, each attached with a polarity (a yes pulls toward the node, or pushes away) to the classes, predicates, individuals and relationships it separates, with examples (a snippet, the expected answer, a one-line reason, and where it came from: gold, reviewer or draft). Tests change only through proposals and are read over REST and MCP. In v1 they are advisory: nothing retypes on its own (#1993, design #1333).'
+  attributes:
+    priority: high
+    status: developing
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/litmus/services.py
+        symbol: LitmusService
+  metadata:
+    created_at: 2026-12-04T23:01:48.296Z
+    updated_at: 2026-12-04T23:01:48.296Z
+    version: 1
+product.feature.mapping-pages:
+  id: 2fa71a19-f80d-4add-bad5-2170d53dc46c
+  path: product.feature.mapping-pages
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Mapping Pages
+  description: A read-only page for a mapping between taxonomies (rules by kind, in order, as source-to-target chips, broken references marked from the check), mapping and mapping-rule operations on the review page, and 'Used by mapping rules' on class and relationship-type pages. Editing stays in proposals.
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-12-01T21:35:52.067Z
+    updated_at: 2026-12-01T21:35:52.067Z
+    version: 1
+product.feature.mapping-rule-replacement-suggestions:
+  id: 17958e47-3e4a-415f-b237-bed8f8275e94
+  path: product.feature.mapping-rule-replacement-suggestions
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Mapping Rule Replacement Suggestions
+  description: "When a proposal deletes, merges, splits or renames a class, predicate or relationship type a mapping rule (or a mapping's settings) names, its suggested fixes offer each replacement candidate as its own ready retarget: the successor the proposal names (merge, rename, split), the class's parent, or a same-named entity on the taxonomy (or one the proposal creates). Each says where it came from (basis) and what the retargeted rule would then match (effect: the individuals or relationships of its source taxonomy's data, a count and a sample). Never picks for the user; the one-click edit in review is #1865."
+  attributes:
+    priority: high
+    status: delivered
+    size: m
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/rule_replacements.py
+  accepted_gaps:
+    - direction: incoming
+      predicate: realizes
+      other_spec_node_id: ux.view
+      reason: "#1867 is server side only (Austin, 2026-12-03); the review page renders the one-click edit in #1865."
+      decided_by: agent
+      decided_at: 2026-12-03T16:30:02.503Z
+      changeset: changeset-1796315372159-s9pudhe7r
+  metadata:
+    created_at: 2026-12-03T16:29:48.668Z
+    updated_at: 2026-12-03T16:29:48.668Z
+    version: 1
+product.feature.mapping-rules-at-risk:
+  id: e940d4bf-7403-4436-a964-129c013ec80d
+  path: product.feature.mapping-rules-at-risk
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Mapping Rules At Risk
+  description: "On the mapping page, each rule (and the mapping's settings) that a pending or failed delete, or allowed-value removal, in an open proposal would orphan is flagged before it blocks anyone. The flag names the proposal and operation, links to it, and offers the fix there: Propose a change or Propose delete opens the drawer with that proposal picked (#1868)."
+  attributes:
+    priority: high
+    status: delivered
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/MappingRules.tsx
+        symbol: RulesAtRisk
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.mapping_rules_at_risk
+  metadata:
+    created_at: 2026-12-03T19:01:39.946Z
+    updated_at: 2026-12-03T19:01:39.946Z
+    version: 1
+product.feature.mcp-integration-settings:
+  id: 9a645a53-88e8-438c-a0ae-b7ce5aeaebb2
+  path: product.feature.mcp-integration-settings
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: MCP Integration Settings
+  description: "Configuration, Integrations: shows the MCP token and the claude mcp add command."
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.owl-skos-and-graph-ml-import-and-export:
+  id: 78628959-e16a-44f7-acc4-2a43d27956ff
+  path: product.feature.owl-skos-and-graph-ml-import-and-export
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: OWL SKOS and GraphML Import and Export
+  description: Import and export a taxonomy as OWL, SKOS or GraphML, with import runs and their change events. REST only; no screen.
+  attributes:
+    priority: low
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:34:19.519Z
+    updated_at: 2026-11-19T16:34:19.519Z
+    version: 1
+product.feature.pending-changes-on-entity-pages:
+  id: 7d15c7e9-de9c-427f-a935-1f86a101a632
+  path: product.feature.pending-changes-on-entity-pages
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Pending Changes on Entity Pages
+  description: Pending proposal operations shown on taxonomy and class pages and the property drawer, linking to the proposal.
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.pipeline-run-wizard:
+  id: 982be5c0-d053-4c2d-b841-0c36b4db07cb
+  path: product.feature.pipeline-run-wizard
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Pipeline Run Wizard
+  description: "/app/pipelines and the per-type run wizard: choose implementation and configuration and start a run."
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.proposal-document:
+  id: 5a60179a-d371-496c-b1b9-efd50514636f
+  path: product.feature.proposal-document
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Proposal Document
+  description: Submit a proposal as a context-studio-proposal document, and export any proposal, decided or not, as the same document with every operation's decision, edits and replacement. Over REST, the chat/MCP tools and two scripts.
+  attributes:
+    priority: high
+    status: developing
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+  metadata:
+    created_at: 2026-12-03T14:50:50.908Z
+    updated_at: 2026-12-03T14:50:50.908Z
+    version: 1
+product.feature.proposal-queue-and-detail:
+  id: a8577e48-5a9d-4764-97e4-e7bcfed3f854
+  path: product.feature.proposal-queue-and-detail
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Proposal Queue and Detail
+  description: "Proposal list with the needs-decision banner, status filters (reversed included) and a search box (words or the start of an id), and each proposal's header and status strip: the copyable short id, apply, revert (which proposes the reversal of a decided proposal), landed and reversal chips, apply results, export and compare. /app/proposals/<short id> opens a proposal by its short id."
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.proposal-review-page:
+  id: ff4fcd32-3de3-4f39-bf0c-da37e372efff
+  path: product.feature.proposal-review-page
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Proposal Review Page
+  description: "/app/proposals/$id: the one review surface for every proposal (extraction, client plan, MCP, bundle, reflection, gold check, reversal). A source pane when the proposal cites a passage; the list with change-plan groupings, Select and the bulk bar (not on gold checks), conflict cards and filters; the review inspector for every operation kind with reason codes; panes that fold to rails; a wide side-by-side diff overlay. /review and ?op= redirect here."
+  attributes:
+    priority: critical
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.proposal-review-splits-its-reasons-into-claims:
+  id: 7a0a46bb-a132-4fb3-af99-3297f3ec8b04
+  path: product.feature.proposal-review-splits-its-reasons-into-claims
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Proposal review splits its reasons into claims
+  description: "#2023: once a proposal's operations are decided, an agent runs notes_to_claims with scope proposal_id (proposers' op:<operation id> notes and decision:<decision id> reasons, and advocates' opinions) and then claim_triage on the claims it stored, over MCP (so it works for a mirrored taxonomy such as dr_spec); the proposal tools' descriptions and the practice's proposal review (practice:pr-review, /review-and-merge) say to. Claims split from Austin's own decision reasons wait for his verdict, with a one-click agree on the Claims page; the Claims page filters by the proposal a claim's note came from."
+  attributes:
+    status: delivered
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:13.829Z
+    updated_at: 2026-12-05T13:11:13.829Z
+    version: 1
+product.feature.proposals-resolve-claims:
+  id: 70e7816b-2dea-428b-b7ed-3fe14ad101c5
+  path: product.feature.proposals-resolve-claims
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Proposals resolve claims
+  description: "#2022: a proposal's operation names the claims it resolves (resolves_claim_ids: REST create and amend, MCP propose_changes); once that operation applies, each claim reads resolved with the operation and its proposal named (resolved_by_operation_id, resolved_by_proposal_id, derived on read from the applied operation, not stored on the claim). Rejected, withdrawn or reverted, the claims stay or return to open. list_claims and the Claims page show the state (open, resolved, not a defect) and filter by it."
+  attributes:
+    status: delivered
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:13.829Z
+    updated_at: 2026-12-05T13:11:13.829Z
+    version: 1
+product.feature.propose-mapping-rule-changes:
+  id: afdbab31-469d-4e28-a34e-3dddf743a622
+  path: product.feature.propose-mapping-rule-changes
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Propose Mapping-Rule Changes
+  description: "On the mapping page each rule and the mapping's settings get Propose a change and Propose delete: an editor for that rule kind's params (entity pickers scoped to the mapping's source or target taxonomy) adds a mapping_rule or mapping operation to an open proposal on the mapping's source taxonomy, or starts one. Rules the check marks broken show the server's suggested fixes, each opening the editor pre-filled. 'Used by mapping rules' entries deep-link to the rule on the mapping page (#1874)."
+  attributes:
+    priority: high
+    status: developing
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/editor/ProposeMappingChangeDrawer.tsx
+        symbol: ProposeMappingChangeDrawer
+  metadata:
+    created_at: 2026-12-03T16:30:19.146Z
+    updated_at: 2026-12-03T16:30:19.146Z
+    version: 1
+product.feature.reference-sources-and-grounding-workflows:
+  id: 20159868-98c6-4054-937b-29b3af86f377
+  path: product.feature.reference-sources-and-grounding-workflows
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Reference Sources and Grounding Workflows
+  description: "/app/reference: reference source settings and grounding workflows, with their drawers."
+  attributes:
+    priority: low
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.308Z
+    updated_at: 2026-11-19T16:21:41.308Z
+    version: 1
+product.feature.reversal-proposals:
+  id: ebe4a2fb-8dbd-49a8-bc4b-a60dac529cd3
+  path: product.feature.reversal-proposals
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Reversal Proposals
+  description: "Undo a decided proposal by proposing its reversal: a new proposal built from the run's change events (restoring deleted entities with their ids), decided operation by operation like any other, on top of the latest state."
+  attributes:
+    priority: high
+    status: delivered
+    size: l
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/reversal.py
+        symbol: plan_reversal
+  metadata:
+    created_at: 2026-11-19T16:59:05.121Z
+    updated_at: 2026-11-19T16:59:05.121Z
+    version: 1
+product.feature.review-value:
+  id: 551fe637-8f0c-4fa3-9235-155c36ae8f37
+  path: product.feature.review-value
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Review Value
+  description: "/app/pipelines/review-value: what each extraction pipeline and version saves the person reviewing it, from normal reviews: kept as proposed, class changed, rejected, added per document, minutes per kept element, cost per document and why elements are rejected."
+  attributes:
+    priority: high
+    status: developing
+  metadata:
+    created_at: 2026-12-04T21:41:06.738Z
+    updated_at: 2026-12-04T21:41:06.738Z
+    version: 1
+product.feature.run-cost-and-stage-progress:
+  id: 944b9aba-b045-4ae1-8909-16f1a8dc274c
+  path: product.feature.run-cost-and-stage-progress
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Run Cost and Stage Progress
+  description: A run records its token split and cost; configurations of priced models show a price so the Extract page estimates one; schema runs report every stage.
   attributes:
     priority: medium
     status: delivered
   source_reference:
     provenance: manual
     locations:
-      - file: local-server/tests/integration/pipelines/_harness/benchmark.py
-        symbol: score_attributes
+      - file: local-server/domain/pipelines/pricing.py
+        symbol: run_cost_usd
   metadata:
-    created_at: 2026-12-15T12:51:10.534Z
-    updated_at: 2026-12-15T12:51:10.534Z
+    created_at: 2026-12-04T17:39:11.651Z
+    updated_at: 2026-12-04T17:39:11.651Z
+    version: 1
+product.feature.runs-page:
+  id: ceeaf27a-3692-43bf-8639-cb661d17e535
+  path: product.feature.runs-page
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Runs Page
+  description: "/app/pipelines/runs: filter runs, run detail drawer with per-pipeline review, apply selected candidates, revert; batch detail."
+  attributes:
+    priority: medium
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.schema-and-data-pages:
+  id: b4cd6079-77d9-4f1e-8c00-c7012ea47787
+  path: product.feature.schema-and-data-pages
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Schema and Data Pages
+  description: Taxonomy, scheme, class, property, relationship, dataset and individual pages, list and detail, sharing the entity navigator and the CRUD drawers and dialogs.
+  attributes:
+    priority: critical
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.schema-change-as-a-review-outcome:
+  id: 931badbe-4444-41e1-8b42-692239ef2f9b
+  path: product.feature.schema-change-as-a-review-outcome
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Schema change as a review outcome
+  description: '#2131: "Schema needs to change" on an operation in review (Review page and gold mode) and over MCP (flag_schema_change): the reviewer''s text, the classes, predicates or attributes it names, the change it suggests and the intended typing. Recorded as a claim linked from the decision: a reviewer claim when a person flags it, an agent claim naming the agent when an agent does; the element is still decided under today''s schema. Carried into benchmark gold (write-gold) and counted apart by scoring.'
+  attributes:
+    status: planned
+    priority: high
+    size: m
+  metadata:
+    created_at: 2026-12-13T15:22:15.063Z
+    updated_at: 2026-12-13T15:22:15.063Z
+    version: 1
+product.feature.schema-graph-view:
+  id: 7d8f5fd3-52ae-46cd-8095-535f511a657d
+  path: product.feature.schema-graph-view
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Schema Graph View
+  description: "/app/graph/schema: the ontology itself as a graph. One taxonomy at a time, its classes in one lane per concept scheme, property definitions as domain→range edges and subclass-of edges; the inspector lists a class's properties, including ones with no range class."
+  attributes:
+    priority: medium
+    status: developing
+  metadata:
+    created_at: 2026-12-13T19:17:43.323Z
+    updated_at: 2026-12-13T19:17:43.323Z
+    version: 1
+product.feature.source-citations-on-entity-pages:
+  id: 26dd8271-0035-4c85-be2d-5e4f57de37ad
+  path: product.feature.source-citations-on-entity-pages
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Source Citations on Entity Pages
+  description: "EntitySources on individual pages and the relationship drawer: the source, page and quote each fact came from."
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.sources-page-and-extract-flow:
+  id: 003bc8f9-829c-440d-a0f6-4a700e395481
+  path: product.feature.sources-page-and-extract-flow
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Sources Page and Extract Flow
+  description: Add a file, page or text as a source, pick a dataset and configuration, and follow extraction stage progress to its proposal.
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:21:41.307Z
+    updated_at: 2026-11-19T16:21:41.307Z
+    version: 1
+product.feature.suggested-mapping-rule-fixes:
+  id: 9ff50530-4c5c-46fb-b296-d545023c6cf5
+  path: product.feature.suggested-mapping-rule-fixes
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Suggested Mapping-Rule Fixes
+  description: "When a proposed change would orphan a mapping rule, the proposal shows, for each rule nothing in it fixes yet, ready fixes: retarget the rule to the replacement the delete names, narrow its guard, drop the parts that name the entity, edit the mapping's settings, or delete the rule. A person or an agent adds one to the proposal (amend) and the change goes through; a rule of another taxonomy's mapping is fixed by proposing the operation there."
+  attributes:
+    priority: high
+    status: delivered
+    size: m
+  accepted_gaps:
+    - direction: incoming
+      predicate: realizes
+      other_spec_node_id: ux.view
+      reason: "#1871 delivers the fixes on the proposal read and the MCP proposal tools only; showing them on the review page is later work in the same milestone."
+      decided_by: agent
+      decided_at: 2026-12-03T15:00:02.865Z
+      changeset: changeset-1796309960915-fijbhv6ft
+  metadata:
+    created_at: 2026-12-03T14:59:35.907Z
+    updated_at: 2026-12-03T14:59:35.907Z
+    version: 1
+product.feature.system-health-and-background-tasks:
+  id: 3a0a204d-8b08-4929-8a0b-2fb94aaededc
+  path: product.feature.system-health-and-background-tasks
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: System Health and Background Tasks
+  description: Health of the database, embedding, NLP and LLM services, usage trends and background tasks, shown on the Dashboard and in the status bar.
+  attributes:
+    priority: low
+    status: delivered
+  metadata:
+    created_at: 2026-11-19T16:34:19.519Z
+    updated_at: 2026-11-19T16:34:19.519Z
+    version: 1
+product.feature.warn-before-proposing-a-delete:
+  id: 3f93f1e1-2f21-453a-a902-ddb4c6888e00
+  path: product.feature.warn-before-proposing-a-delete
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Warn Before Proposing a Delete
+  description: "In the class and relationship-type drawers, deleting something mapping rules name (a class's attributes included) opens a Propose delete drawer instead of deleting directly: it lists each rule with the server's suggested fixes (Point at <entity>, Remove rule, Edit rule and the other fix kinds, as in review), none pre-selected. Chosen fixes are held in the drawer; Propose delete creates one proposal with the delete and every chosen fix at the seq the server suggested, so the proposal arrives with those rules shown as fixed. A fix whose seq comes after the delete still runs ahead of it at apply. A rule left unfixed is fixed in review. #1870."
+  attributes:
+    priority: high
+    status: developing
+  metadata:
+    created_at: 2026-12-03T20:11:29.856Z
+    updated_at: 2026-12-03T20:11:29.856Z
+    version: 1
+product.feature.warn-before-removing-an-attribute-or-allowed-value:
+  id: 9074818a-4395-41f9-8977-963cc484e2ae
+  path: product.feature.warn-before-removing-an-attribute-or-allowed-value
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Warn Before Removing an Attribute or Allowed Value
+  description: "In the class drawer's Attributes list and the relationship-type drawer's Edge Attributes, each attribute has Remove and each of its allowed values (when it has two or more) a remove ×. When a mapping rule names the attribute, the removal opens the Propose delete drawer: the rules it would break with review's fixes from a dry run, chosen fixes held and proposed with the removal in one proposal. When none does, a confirm, then the change is made directly. #1949, follow-up to #1870."
+  attributes:
+    priority: medium
+    status: developing
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/ontology/AttributeRemovals.tsx
+        symbol: AttributeRemovals
+  metadata:
+    created_at: 2026-12-03T20:54:00.690Z
+    updated_at: 2026-12-03T20:54:00.690Z
     version: 1

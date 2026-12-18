@@ -1,411 +1,3 @@
-api.requestbody.taxonomy-create-request:
-  id: 1aaf2fb9-0efe-417a-a264-bc30c16d20a3
-  path: api.requestbody.taxonomy-create-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: TaxonomyCreateRequest
-  description: Request body to create a new taxonomy with title and optional description
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: TaxonomyCreateRequest
-  metadata:
-    created_at: 2026-05-08T11:44:57.425Z
-    updated_at: 2026-05-08T11:44:57.425Z
-    version: 1
-api.requestbody.taxonomy-update-request:
-  id: d9da05eb-4516-494c-a4d5-227f9a99c661
-  path: api.requestbody.taxonomy-update-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: TaxonomyUpdateRequest
-  description: Request body to update an existing taxonomy's title or description
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: TaxonomyUpdateRequest
-  metadata:
-    created_at: 2026-05-08T11:44:57.785Z
-    updated_at: 2026-05-08T11:44:57.785Z
-    version: 1
-api.requestbody.concept-scheme-create-request:
-  id: e3230990-8dc0-4450-9d9e-b6e662763598
-  path: api.requestbody.concept-scheme-create-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: ConceptSchemeCreateRequest
-  description: Request body to create a new SKOS concept scheme with title and optional description
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: ConceptSchemeCreateRequest
-  metadata:
-    created_at: 2026-05-08T11:44:58.137Z
-    updated_at: 2026-05-08T11:44:58.137Z
-    version: 1
-api.requestbody.concept-scheme-update-request:
-  id: c6bab7c1-1cea-4a73-9f60-4e0588a82bdd
-  path: api.requestbody.concept-scheme-update-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: ConceptSchemeUpdateRequest
-  description: Request body to update an existing concept scheme's title or description
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: ConceptSchemeUpdateRequest
-  metadata:
-    created_at: 2026-05-08T11:44:58.497Z
-    updated_at: 2026-05-08T11:44:58.497Z
-    version: 1
-api.requestbody.class-create-request:
-  id: fd76382b-867a-4079-8e1f-08bddebd2045
-  path: api.requestbody.class-create-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: ClassCreateRequest
-  description: Request body to create a new ontology class with label, definition, and optional parent class
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: ClassCreateRequest
-  metadata:
-    created_at: 2026-05-08T11:45:04.598Z
-    updated_at: 2026-05-08T11:45:04.598Z
-    version: 1
-api.requestbody.class-update-request:
-  id: a41f471e-06b5-4f38-b8ae-b4e6232034d6
-  path: api.requestbody.class-update-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: ClassUpdateRequest
-  description: Request body to update an existing ontology class label or definition
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: ClassUpdateRequest
-  metadata:
-    created_at: 2026-05-08T11:45:04.939Z
-    updated_at: 2026-05-08T11:45:04.939Z
-    version: 1
-api.requestbody.class-move-request:
-  id: e4074a4b-a03b-45fb-af16-9cfc23739ca2
-  path: api.requestbody.class-move-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: ClassMoveRequest
-  description: Request body to move an ontology class to a new parent class in the hierarchy
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: ClassMoveRequest
-  metadata:
-    created_at: 2026-05-08T11:45:05.279Z
-    updated_at: 2026-05-08T11:45:05.279Z
-    version: 1
-api.requestbody.relationship-create-request:
-  id: 1d1b1db4-41e6-43c0-854f-535c4046d752
-  path: api.requestbody.relationship-create-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: RelationshipCreateRequest
-  description: Request body to create a directed typed relationship between two ontology entities
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: RelationshipCreateRequest
-  metadata:
-    created_at: 2026-05-08T11:45:12.458Z
-    updated_at: 2026-05-08T11:45:12.458Z
-    version: 1
-api.requestbody.property-definition-create-request:
-  id: f5b0a52d-518f-47e0-926a-85ab866151db
-  path: api.requestbody.property-definition-create-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: PropertyDefinitionCreateRequest
-  description: Request body to create a new property definition (object property) for ontology relationships
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: PropertyDefinitionCreateRequest
-  metadata:
-    created_at: 2026-05-08T11:45:12.808Z
-    updated_at: 2026-05-08T11:45:12.808Z
-    version: 1
-api.requestbody.property-definition-update-request:
-  id: 6d5b9cee-3bcf-4941-a683-6c699ed9fd87
-  path: api.requestbody.property-definition-update-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: PropertyDefinitionUpdateRequest
-  description: Request body to update an existing property definition's label or metadata
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: PropertyDefinitionUpdateRequest
-  metadata:
-    created_at: 2026-05-08T11:45:13.155Z
-    updated_at: 2026-05-08T11:45:13.155Z
-    version: 1
-api.requestbody.individual-create-request:
-  id: c27c4fc0-97f0-44d0-9ed1-f0db752b86c9
-  path: api.requestbody.individual-create-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: IndividualCreateRequest
-  description: Request body to create a new ontology individual (named instance) with class membership and properties
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: IndividualCreateRequest
-  metadata:
-    created_at: 2026-05-08T11:45:13.570Z
-    updated_at: 2026-05-08T11:45:13.570Z
-    version: 1
-api.requestbody.individual-update-request:
-  id: a1e423d8-cb8d-4ae8-94da-5859d744f1d0
-  path: api.requestbody.individual-update-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: IndividualUpdateRequest
-  description: Request body to update an existing ontology individual's label or properties
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: IndividualUpdateRequest
-  metadata:
-    created_at: 2026-05-08T11:45:14.080Z
-    updated_at: 2026-05-08T11:45:14.080Z
-    version: 1
-api.requestbody.individual-class-request:
-  id: 03e68462-e349-459d-96a8-59c068df07e1
-  path: api.requestbody.individual-class-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: IndividualClassRequest
-  description: Request body specifying a single class ID for managing individual class membership
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: IndividualClassRequest
-  metadata:
-    created_at: 2026-05-08T11:45:18.231Z
-    updated_at: 2026-05-08T11:45:18.231Z
-    version: 1
-api.requestbody.individual-class-list-request:
-  id: ba16e07f-8c4d-489a-b6ff-c5591f5fb8f2
-  path: api.requestbody.individual-class-list-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: IndividualClassListRequest
-  description: Request body providing an ordered list of class IDs to reorder individual class membership
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: IndividualClassListRequest
-  metadata:
-    created_at: 2026-05-08T11:45:18.603Z
-    updated_at: 2026-05-08T11:45:18.603Z
-    version: 1
-api.requestbody.cycle-check-request:
-  id: a8e45720-a421-49d0-ab4e-3827df9ad9fb
-  path: api.requestbody.cycle-check-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: CycleCheckRequest
-  description: Request body specifying a starting node ID for directed cycle detection in the knowledge graph
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/graph.py
-        symbol: CycleCheckRequest
-  metadata:
-    created_at: 2026-05-08T11:46:32.890Z
-    updated_at: 2026-05-08T11:46:32.890Z
-    version: 1
-api.requestbody.sparqlrequest:
-  id: d67ae73b-06d4-4ace-83dd-6d962850307a
-  path: api.requestbody.sparqlrequest
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: SPARQLRequest
-  description: Request body containing a SPARQL query string with optional result limit for knowledge graph querying
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/graph.py
-        symbol: SPARQLRequest
-  metadata:
-    created_at: 2026-05-08T11:46:33.293Z
-    updated_at: 2026-05-08T11:46:33.293Z
-    version: 1
-api.requestbody.export-request:
-  id: cc5cb7d3-f452-4c17-915c-c5f9e2f5801e
-  path: api.requestbody.export-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: ExportRequest
-  description: Request body specifying export format (SKOS/OWL/GraphML) and scope for data interchange export
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/interchange.py
-        symbol: ExportRequest
-  metadata:
-    created_at: 2026-05-08T11:47:00.280Z
-    updated_at: 2026-05-08T11:47:00.280Z
-    version: 1
-api.requestbody.reference-search-request:
-  id: aea5c118-7a13-46e5-b006-61d9ad6a8c19
-  path: api.requestbody.reference-search-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: ReferenceSearchRequest
-  description: Request body with a search query and optional source filters for searching external knowledge references
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/reference.py
-        symbol: ReferenceSearchRequest
-  metadata:
-    created_at: 2026-05-08T11:47:13.656Z
-    updated_at: 2026-05-08T11:47:13.656Z
-    version: 1
-api.requestbody.reference-relations-request:
-  id: 72f4de77-c873-462d-a6eb-e64a480bc5f2
-  path: api.requestbody.reference-relations-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: ReferenceRelationsRequest
-  description: Request body specifying a concept URI and relation types to fetch from external reference sources
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/reference.py
-        symbol: ReferenceRelationsRequest
-  metadata:
-    created_at: 2026-05-08T11:47:14.140Z
-    updated_at: 2026-05-08T11:47:14.140Z
-    version: 1
-api.requestbody.extract-request:
-  id: a41ff927-303a-4d6b-83ab-c96488630c19
-  path: api.requestbody.extract-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: ExtractRequest
-  description: Request body specifying text and optional configuration for entity extraction from unstructured text
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/extraction.py
-        symbol: ExtractRequest
-  metadata:
-    created_at: 2026-05-08T11:47:28.885Z
-    updated_at: 2026-05-08T11:47:28.885Z
-    version: 1
-api.requestbody.analyze-text-request:
-  id: f46aaaff-f977-41f7-9c2b-83faf0dae3e3
-  path: api.requestbody.analyze-text-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: AnalyzeTextRequest
-  description: Request body containing text for NLP analysis including entity recognition and relationship detection
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/extraction.py
-        symbol: AnalyzeTextRequest
-  metadata:
-    created_at: 2026-05-08T11:47:29.366Z
-    updated_at: 2026-05-08T11:47:29.366Z
-    version: 1
-api.requestbody.enrich-from-references-request:
-  id: 6f9f8c11-ef26-470b-9af3-3fc0c40ddf08
-  path: api.requestbody.enrich-from-references-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: EnrichFromReferencesRequest
-  description: Request body specifying entity IDs and reference sources for enriching ontology entities from external knowledge
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/extraction.py
-        symbol: EnrichFromReferencesRequest
-  metadata:
-    created_at: 2026-05-08T11:47:29.834Z
-    updated_at: 2026-05-08T11:47:29.834Z
-    version: 1
-api.requestbody.config-section-update-request:
-  id: 6ab6d184-431e-4c7b-8ea3-5c5e6c34d4ea
-  path: api.requestbody.config-section-update-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: ConfigSectionUpdateRequest
-  description: Request body containing key-value pairs to update a specific section of the application configuration
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/admin.py
-        symbol: ConfigSectionUpdateRequest
-  metadata:
-    created_at: 2026-05-08T11:47:36.870Z
-    updated_at: 2026-05-08T11:47:36.870Z
-    version: 1
-api.requestbody.taxonomy-publish-request:
-  id: fdadf165-5068-4314-ac25-34b28ec8b41d
-  path: api.requestbody.taxonomy-publish-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: TaxonomyPublishRequest
-  description: Request body for publishing a taxonomy with optional commit message
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: TaxonomyPublishRequest
-  metadata:
-    created_at: 2026-05-11T12:02:52.577Z
-    updated_at: 2026-05-11T12:02:52.577Z
-    version: 1
 api.requestbody.accept-rest-request:
   id: 55fa8cce-d2a8-46a9-aa3a-5bb9c85ff999
   path: api.requestbody.accept-rest-request
@@ -437,6 +29,37 @@ api.requestbody.add-individual-request:
   metadata:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
+    version: 1
+api.requestbody.add-source-request:
+  id: 1c4f3b17-5d3b-4b4f-99c9-642623a9afe2
+  path: api.requestbody.add-source-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: Add Source Request
+  description: Either a multipart/form-data file upload (PDF, Markdown, HTML or plain text) or a JSON body with a url to fetch or a title and pasted text (read from the request in the handler, no Pydantic model).
+  attributes:
+    required: true
+  metadata:
+    created_at: 2026-11-19T15:45:33.526Z
+    updated_at: 2026-11-19T15:45:33.526Z
+    version: 1
+api.requestbody.analyze-text-request:
+  id: f46aaaff-f977-41f7-9c2b-83faf0dae3e3
+  path: api.requestbody.analyze-text-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: AnalyzeTextRequest
+  description: Request body containing text for NLP analysis including entity recognition and relationship detection
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/extraction.py
+        symbol: AnalyzeTextRequest
+  metadata:
+    created_at: 2026-05-08T11:47:29.366Z
+    updated_at: 2026-05-08T11:47:29.366Z
     version: 1
 api.requestbody.apply-run-request:
   id: 154e9615-4c61-46b3-a29c-035449db8aeb
@@ -502,6 +125,37 @@ api.requestbody.attribute-definition-update-request:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
+api.requestbody.bulk-filter-request:
+  id: aa1e6d3f-3bc8-464f-b441-720ad83545c0
+  path: api.requestbody.bulk-filter-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: BulkFilterRequest
+  description: "One bulk filter on create (bulk) or amend (add_bulk) of a change proposal: op delete or move, class_id, to_class_id for a move, rationale."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/schemas/proposals.py
+        symbol: BulkFilterRequest
+  metadata:
+    created_at: 2026-12-13T17:47:13.057Z
+    updated_at: 2026-12-13T17:47:13.057Z
+    version: 1
+api.requestbody.bundle-document:
+  id: 2bd95fa7-9654-4673-94b1-6b60a9e3b53c
+  path: api.requestbody.bundle-document
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: Bundle Document
+  description: A context-studio-bundle JSON document (v3, whose entries may list previous_identifiers and whose top level may name its source revision; a class may carry standard_reference, evidence_signals and distinguish_from and an attribute its schema, all optional; v0 to v2 still import), taken as a free-form object.
+  attributes:
+    required: true
+  metadata:
+    created_at: 2026-11-19T15:45:33.526Z
+    updated_at: 2026-11-19T15:45:33.526Z
+    version: 1
 api.requestbody.change-proposal-apply-request:
   id: f2ce40ad-fac1-4f20-a346-c1c42e7f5756
   path: api.requestbody.change-proposal-apply-request
@@ -554,6 +208,25 @@ api.requestbody.change-proposal-landed-request:
     created_at: 2026-11-19T15:15:02.502Z
     updated_at: 2026-11-19T15:15:02.502Z
     version: 1
+api.requestbody.change-proposal-reject-request:
+  id: 6bd9313f-caf6-463f-b6da-a160e5ca06ab
+  path: api.requestbody.change-proposal-reject-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: ChangeProposalRejectRequest
+  description: "Operations to reject (all pending or failed ones when omitted), one reason code for every rejected operation (RejectionReason, now including incorrect, keep_current and outdated), an optional note and annotations per operation (#2131: schema_change, so a rejected element can still say the schema needs to change)."
+  attributes:
+    required: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/proposals.py
+        symbol: ChangeProposalRejectRequest
+  metadata:
+    created_at: 2026-11-19T15:45:33.526Z
+    updated_at: 2026-11-19T15:45:33.526Z
+    version: 1
 api.requestbody.change-proposal-reopen-request:
   id: 4f327465-f1f5-4778-b79c-c63d6a22230a
   path: api.requestbody.change-proposal-reopen-request
@@ -602,6 +275,125 @@ api.requestbody.claims-submit-request:
     created_at: 2026-11-19T15:15:02.502Z
     updated_at: 2026-11-19T15:15:02.502Z
     version: 1
+api.requestbody.class-create-request:
+  id: fd76382b-867a-4079-8e1f-08bddebd2045
+  path: api.requestbody.class-create-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: ClassCreateRequest
+  description: Request body to create a new ontology class with label, definition, and optional parent class
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: ClassCreateRequest
+  metadata:
+    created_at: 2026-05-08T11:45:04.598Z
+    updated_at: 2026-05-08T11:45:04.598Z
+    version: 1
+api.requestbody.class-move-request:
+  id: e4074a4b-a03b-45fb-af16-9cfc23739ca2
+  path: api.requestbody.class-move-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: ClassMoveRequest
+  description: Request body to move an ontology class to a new parent class in the hierarchy
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: ClassMoveRequest
+  metadata:
+    created_at: 2026-05-08T11:45:05.279Z
+    updated_at: 2026-05-08T11:45:05.279Z
+    version: 1
+api.requestbody.class-update-request:
+  id: a41f471e-06b5-4f38-b8ae-b4e6232034d6
+  path: api.requestbody.class-update-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: ClassUpdateRequest
+  description: Request body to update an existing ontology class label or definition
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: ClassUpdateRequest
+  metadata:
+    created_at: 2026-05-08T11:45:04.939Z
+    updated_at: 2026-05-08T11:45:04.939Z
+    version: 1
+api.requestbody.concept-scheme-create-request:
+  id: e3230990-8dc0-4450-9d9e-b6e662763598
+  path: api.requestbody.concept-scheme-create-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: ConceptSchemeCreateRequest
+  description: Request body to create a new SKOS concept scheme with title and optional description
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: ConceptSchemeCreateRequest
+  metadata:
+    created_at: 2026-05-08T11:44:58.137Z
+    updated_at: 2026-05-08T11:44:58.137Z
+    version: 1
+api.requestbody.concept-scheme-update-request:
+  id: c6bab7c1-1cea-4a73-9f60-4e0588a82bdd
+  path: api.requestbody.concept-scheme-update-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: ConceptSchemeUpdateRequest
+  description: Request body to update an existing concept scheme's title or description
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: ConceptSchemeUpdateRequest
+  metadata:
+    created_at: 2026-05-08T11:44:58.497Z
+    updated_at: 2026-05-08T11:44:58.497Z
+    version: 1
+api.requestbody.config-section-update-request:
+  id: 6ab6d184-431e-4c7b-8ea3-5c5e6c34d4ea
+  path: api.requestbody.config-section-update-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: ConfigSectionUpdateRequest
+  description: Request body containing key-value pairs to update a specific section of the application configuration
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/admin.py
+        symbol: ConfigSectionUpdateRequest
+  metadata:
+    created_at: 2026-05-08T11:47:36.870Z
+    updated_at: 2026-05-08T11:47:36.870Z
+    version: 1
+api.requestbody.cycle-check-request:
+  id: a8e45720-a421-49d0-ab4e-3827df9ad9fb
+  path: api.requestbody.cycle-check-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: CycleCheckRequest
+  description: Request body specifying a starting node ID for directed cycle detection in the knowledge graph
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/graph.py
+        symbol: CycleCheckRequest
+  metadata:
+    created_at: 2026-05-08T11:46:32.890Z
+    updated_at: 2026-05-08T11:46:32.890Z
+    version: 1
 api.requestbody.dataset-create-request:
   id: be2ac174-2292-429f-8f81-f98b4222d983
   path: api.requestbody.dataset-create-request
@@ -633,6 +425,57 @@ api.requestbody.enqueue-batch-runs-request:
   metadata:
     created_at: 2026-11-19T15:15:02.502Z
     updated_at: 2026-11-19T15:15:02.502Z
+    version: 1
+api.requestbody.enrich-from-references-request:
+  id: 6f9f8c11-ef26-470b-9af3-3fc0c40ddf08
+  path: api.requestbody.enrich-from-references-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: EnrichFromReferencesRequest
+  description: Request body specifying entity IDs and reference sources for enriching ontology entities from external knowledge
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/extraction.py
+        symbol: EnrichFromReferencesRequest
+  metadata:
+    created_at: 2026-05-08T11:47:29.834Z
+    updated_at: 2026-05-08T11:47:29.834Z
+    version: 1
+api.requestbody.export-request:
+  id: cc5cb7d3-f452-4c17-915c-c5f9e2f5801e
+  path: api.requestbody.export-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: ExportRequest
+  description: Request body specifying export format (SKOS/OWL/GraphML) and scope for data interchange export
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/interchange.py
+        symbol: ExportRequest
+  metadata:
+    created_at: 2026-05-08T11:47:00.280Z
+    updated_at: 2026-05-08T11:47:00.280Z
+    version: 1
+api.requestbody.extract-request:
+  id: a41ff927-303a-4d6b-83ab-c96488630c19
+  path: api.requestbody.extract-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: ExtractRequest
+  description: Request body specifying text and optional configuration for entity extraction from unstructured text
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/extraction.py
+        symbol: ExtractRequest
+  metadata:
+    created_at: 2026-05-08T11:47:28.885Z
+    updated_at: 2026-05-08T11:47:28.885Z
     version: 1
 api.requestbody.grounding-workflow-create:
   id: 32bd3b6a-2768-4a55-84e4-8ad551a76c20
@@ -666,6 +509,88 @@ api.requestbody.grounding-workflow-update:
     created_at: 2026-11-19T15:15:02.502Z
     updated_at: 2026-11-19T15:15:02.502Z
     version: 1
+api.requestbody.import-ontology-upload:
+  id: 7fdd2c20-43d6-4f28-9f69-94a7d269cac8
+  path: api.requestbody.import-ontology-upload
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: Import Ontology Upload
+  description: "multipart/form-data upload for an ontology import: format, the file, dry_run and conflict resolutions (FastAPI form parameters, no Pydantic model)."
+  attributes:
+    required: true
+  metadata:
+    created_at: 2026-11-19T15:45:33.526Z
+    updated_at: 2026-11-19T15:45:33.526Z
+    version: 1
+api.requestbody.individual-class-list-request:
+  id: ba16e07f-8c4d-489a-b6ff-c5591f5fb8f2
+  path: api.requestbody.individual-class-list-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: IndividualClassListRequest
+  description: Request body providing an ordered list of class IDs to reorder individual class membership
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: IndividualClassListRequest
+  metadata:
+    created_at: 2026-05-08T11:45:18.603Z
+    updated_at: 2026-05-08T11:45:18.603Z
+    version: 1
+api.requestbody.individual-class-request:
+  id: 03e68462-e349-459d-96a8-59c068df07e1
+  path: api.requestbody.individual-class-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: IndividualClassRequest
+  description: Request body specifying a single class ID for managing individual class membership
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: IndividualClassRequest
+  metadata:
+    created_at: 2026-05-08T11:45:18.231Z
+    updated_at: 2026-05-08T11:45:18.231Z
+    version: 1
+api.requestbody.individual-create-request:
+  id: c27c4fc0-97f0-44d0-9ed1-f0db752b86c9
+  path: api.requestbody.individual-create-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: IndividualCreateRequest
+  description: Request body to create a new ontology individual (named instance) with class membership and properties
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: IndividualCreateRequest
+  metadata:
+    created_at: 2026-05-08T11:45:13.570Z
+    updated_at: 2026-05-08T11:45:13.570Z
+    version: 1
+api.requestbody.individual-update-request:
+  id: a1e423d8-cb8d-4ae8-94da-5859d744f1d0
+  path: api.requestbody.individual-update-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: IndividualUpdateRequest
+  description: Request body to update an existing ontology individual's label or properties
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: IndividualUpdateRequest
+  metadata:
+    created_at: 2026-05-08T11:45:14.080Z
+    updated_at: 2026-05-08T11:45:14.080Z
+    version: 1
 api.requestbody.pair-decision-request:
   id: f78c9174-c057-44d1-9659-ed0781ea856e
   path: api.requestbody.pair-decision-request
@@ -681,57 +606,6 @@ api.requestbody.pair-decision-request:
   metadata:
     created_at: 2026-11-19T15:15:02.502Z
     updated_at: 2026-11-19T15:15:02.502Z
-    version: 1
-api.requestbody.send-message-request:
-  id: 33d4fbd1-e722-4297-8f0f-384958440df0
-  path: api.requestbody.send-message-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: SendMessageRequest
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/chat.py
-        symbol: SendMessageRequest
-  metadata:
-    created_at: 2026-11-19T15:15:02.502Z
-    updated_at: 2026-11-19T15:15:02.502Z
-    version: 1
-api.requestbody.source-extract-request:
-  id: 1cdccc94-e021-4fe8-b9b1-945c43aea4fc
-  path: api.requestbody.source-extract-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: SourceExtractRequest
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/sources.py
-        symbol: SourceExtractRequest
-  metadata:
-    created_at: 2026-11-19T15:15:02.502Z
-    updated_at: 2026-11-19T15:15:02.502Z
-    version: 1
-api.requestbody.change-proposal-reject-request:
-  id: 6bd9313f-caf6-463f-b6da-a160e5ca06ab
-  path: api.requestbody.change-proposal-reject-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: ChangeProposalRejectRequest
-  description: "Operations to reject (all pending or failed ones when omitted), one reason code for every rejected operation (RejectionReason, now including incorrect, keep_current and outdated), an optional note and annotations per operation (#2131: schema_change, so a rejected element can still say the schema needs to change)."
-  attributes:
-    required: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/proposals.py
-        symbol: ChangeProposalRejectRequest
-  metadata:
-    created_at: 2026-11-19T15:45:33.526Z
-    updated_at: 2026-11-19T15:45:33.526Z
     version: 1
 api.requestbody.pipeline-configuration-create-request:
   id: 26397492-62eb-4e5f-b000-a7ad0a4a07d7
@@ -790,47 +664,39 @@ api.requestbody.pipeline-run-request:
     created_at: 2026-11-19T15:45:33.526Z
     updated_at: 2026-11-19T15:45:33.526Z
     version: 1
-api.requestbody.import-ontology-upload:
-  id: 7fdd2c20-43d6-4f28-9f69-94a7d269cac8
-  path: api.requestbody.import-ontology-upload
+api.requestbody.property-definition-create-request:
+  id: f5b0a52d-518f-47e0-926a-85ab866151db
+  path: api.requestbody.property-definition-create-request
   spec_node_id: api.requestbody
   type: requestbody
   layer_id: api
-  name: Import Ontology Upload
-  description: "multipart/form-data upload for an ontology import: format, the file, dry_run and conflict resolutions (FastAPI form parameters, no Pydantic model)."
-  attributes:
-    required: true
+  name: PropertyDefinitionCreateRequest
+  description: Request body to create a new property definition (object property) for ontology relationships
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: PropertyDefinitionCreateRequest
   metadata:
-    created_at: 2026-11-19T15:45:33.526Z
-    updated_at: 2026-11-19T15:45:33.526Z
+    created_at: 2026-05-08T11:45:12.808Z
+    updated_at: 2026-05-08T11:45:12.808Z
     version: 1
-api.requestbody.add-source-request:
-  id: 1c4f3b17-5d3b-4b4f-99c9-642623a9afe2
-  path: api.requestbody.add-source-request
+api.requestbody.property-definition-update-request:
+  id: 6d5b9cee-3bcf-4941-a683-6c699ed9fd87
+  path: api.requestbody.property-definition-update-request
   spec_node_id: api.requestbody
   type: requestbody
   layer_id: api
-  name: Add Source Request
-  description: Either a multipart/form-data file upload (PDF, Markdown, HTML or plain text) or a JSON body with a url to fetch or a title and pasted text (read from the request in the handler, no Pydantic model).
-  attributes:
-    required: true
+  name: PropertyDefinitionUpdateRequest
+  description: Request body to update an existing property definition's label or metadata
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: PropertyDefinitionUpdateRequest
   metadata:
-    created_at: 2026-11-19T15:45:33.526Z
-    updated_at: 2026-11-19T15:45:33.526Z
-    version: 1
-api.requestbody.bundle-document:
-  id: 2bd95fa7-9654-4673-94b1-6b60a9e3b53c
-  path: api.requestbody.bundle-document
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: Bundle Document
-  description: A context-studio-bundle JSON document (v3, whose entries may list previous_identifiers and whose top level may name its source revision; a class may carry standard_reference, evidence_signals and distinguish_from and an attribute its schema, all optional; v0 to v2 still import), taken as a free-form object.
-  attributes:
-    required: true
-  metadata:
-    created_at: 2026-11-19T15:45:33.526Z
-    updated_at: 2026-11-19T15:45:33.526Z
+    created_at: 2026-05-08T11:45:13.155Z
+    updated_at: 2026-05-08T11:45:13.155Z
     version: 1
 api.requestbody.proposal-amend-request:
   id: fd15fb42-71b1-4fae-a7d1-07f2ff724ef0
@@ -851,23 +717,6 @@ api.requestbody.proposal-amend-request:
     created_at: 2026-11-24T12:39:53.769Z
     updated_at: 2026-11-24T12:39:53.769Z
     version: 1
-api.requestbody.proposal-withdraw-request:
-  id: 2dc0c1e8-dca1-4e39-b81e-dfc4cca04877
-  path: api.requestbody.proposal-withdraw-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: Proposal Withdraw Request
-  description: "{superseded_by?: proposal id, note?}."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/schemas/proposals.py
-        symbol: ChangeProposalWithdrawRequest
-  metadata:
-    created_at: 2026-11-24T12:39:53.770Z
-    updated_at: 2026-11-24T12:39:53.770Z
-    version: 1
 api.requestbody.proposal-document:
   id: bcf2b01a-7732-4002-b36a-2f82e48ecfa7
   path: api.requestbody.proposal-document
@@ -885,22 +734,73 @@ api.requestbody.proposal-document:
     created_at: 2026-12-03T14:50:28.967Z
     updated_at: 2026-12-03T14:50:28.967Z
     version: 1
-api.requestbody.source-from-scratch-request:
-  id: 547ca1ff-f46c-439b-a812-56034bcb9b96
-  path: api.requestbody.source-from-scratch-request
+api.requestbody.proposal-withdraw-request:
+  id: 2dc0c1e8-dca1-4e39-b81e-dfc4cca04877
+  path: api.requestbody.proposal-withdraw-request
   spec_node_id: api.requestbody
   type: requestbody
   layer_id: api
-  name: SourceFromScratchRequest
-  description: The dataset the review adds its elements to.
+  name: Proposal Withdraw Request
+  description: "{superseded_by?: proposal id, note?}."
   source_reference:
     provenance: manual
     locations:
-      - file: local-server/adapters/web/schemas/sources.py
-        symbol: SourceFromScratchRequest
+      - file: local-server/adapters/web/schemas/proposals.py
+        symbol: ChangeProposalWithdrawRequest
   metadata:
-    created_at: 2026-12-04T23:34:29.633Z
-    updated_at: 2026-12-04T23:34:29.633Z
+    created_at: 2026-11-24T12:39:53.770Z
+    updated_at: 2026-11-24T12:39:53.770Z
+    version: 1
+api.requestbody.reference-relations-request:
+  id: 72f4de77-c873-462d-a6eb-e64a480bc5f2
+  path: api.requestbody.reference-relations-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: ReferenceRelationsRequest
+  description: Request body specifying a concept URI and relation types to fetch from external reference sources
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/reference.py
+        symbol: ReferenceRelationsRequest
+  metadata:
+    created_at: 2026-05-08T11:47:14.140Z
+    updated_at: 2026-05-08T11:47:14.140Z
+    version: 1
+api.requestbody.reference-search-request:
+  id: aea5c118-7a13-46e5-b006-61d9ad6a8c19
+  path: api.requestbody.reference-search-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: ReferenceSearchRequest
+  description: Request body with a search query and optional source filters for searching external knowledge references
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/reference.py
+        symbol: ReferenceSearchRequest
+  metadata:
+    created_at: 2026-05-08T11:47:13.656Z
+    updated_at: 2026-05-08T11:47:13.656Z
+    version: 1
+api.requestbody.relationship-create-request:
+  id: 1d1b1db4-41e6-43c0-854f-535c4046d752
+  path: api.requestbody.relationship-create-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: RelationshipCreateRequest
+  description: Request body to create a directed typed relationship between two ontology entities
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: RelationshipCreateRequest
+  metadata:
+    created_at: 2026-05-08T11:45:12.458Z
+    updated_at: 2026-05-08T11:45:12.458Z
     version: 1
 api.requestbody.schema-change-request:
   id: a175428d-ed5f-4ceb-879a-a823ec5a1cd2
@@ -919,20 +819,120 @@ api.requestbody.schema-change-request:
     created_at: 2026-12-13T15:22:15.063Z
     updated_at: 2026-12-13T15:22:15.063Z
     version: 1
-api.requestbody.bulk-filter-request:
-  id: aa1e6d3f-3bc8-464f-b441-720ad83545c0
-  path: api.requestbody.bulk-filter-request
+api.requestbody.send-message-request:
+  id: 33d4fbd1-e722-4297-8f0f-384958440df0
+  path: api.requestbody.send-message-request
   spec_node_id: api.requestbody
   type: requestbody
   layer_id: api
-  name: BulkFilterRequest
-  description: "One bulk filter on create (bulk) or amend (add_bulk) of a change proposal: op delete or move, class_id, to_class_id for a move, rationale."
+  name: SendMessageRequest
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/chat.py
+        symbol: SendMessageRequest
+  metadata:
+    created_at: 2026-11-19T15:15:02.502Z
+    updated_at: 2026-11-19T15:15:02.502Z
+    version: 1
+api.requestbody.source-extract-request:
+  id: 1cdccc94-e021-4fe8-b9b1-945c43aea4fc
+  path: api.requestbody.source-extract-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: SourceExtractRequest
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/sources.py
+        symbol: SourceExtractRequest
+  metadata:
+    created_at: 2026-11-19T15:15:02.502Z
+    updated_at: 2026-11-19T15:15:02.502Z
+    version: 1
+api.requestbody.source-from-scratch-request:
+  id: 547ca1ff-f46c-439b-a812-56034bcb9b96
+  path: api.requestbody.source-from-scratch-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: SourceFromScratchRequest
+  description: The dataset the review adds its elements to.
   source_reference:
     provenance: manual
     locations:
-      - file: local-server/adapters/web/schemas/proposals.py
-        symbol: BulkFilterRequest
+      - file: local-server/adapters/web/schemas/sources.py
+        symbol: SourceFromScratchRequest
   metadata:
-    created_at: 2026-12-13T17:47:13.057Z
-    updated_at: 2026-12-13T17:47:13.057Z
+    created_at: 2026-12-04T23:34:29.633Z
+    updated_at: 2026-12-04T23:34:29.633Z
+    version: 1
+api.requestbody.sparqlrequest:
+  id: d67ae73b-06d4-4ace-83dd-6d962850307a
+  path: api.requestbody.sparqlrequest
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: SPARQLRequest
+  description: Request body containing a SPARQL query string with optional result limit for knowledge graph querying
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/graph.py
+        symbol: SPARQLRequest
+  metadata:
+    created_at: 2026-05-08T11:46:33.293Z
+    updated_at: 2026-05-08T11:46:33.293Z
+    version: 1
+api.requestbody.taxonomy-create-request:
+  id: 1aaf2fb9-0efe-417a-a264-bc30c16d20a3
+  path: api.requestbody.taxonomy-create-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: TaxonomyCreateRequest
+  description: Request body to create a new taxonomy with title and optional description
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: TaxonomyCreateRequest
+  metadata:
+    created_at: 2026-05-08T11:44:57.425Z
+    updated_at: 2026-05-08T11:44:57.425Z
+    version: 1
+api.requestbody.taxonomy-publish-request:
+  id: fdadf165-5068-4314-ac25-34b28ec8b41d
+  path: api.requestbody.taxonomy-publish-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: TaxonomyPublishRequest
+  description: Request body for publishing a taxonomy with optional commit message
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: TaxonomyPublishRequest
+  metadata:
+    created_at: 2026-05-11T12:02:52.577Z
+    updated_at: 2026-05-11T12:02:52.577Z
+    version: 1
+api.requestbody.taxonomy-update-request:
+  id: d9da05eb-4516-494c-a4d5-227f9a99c661
+  path: api.requestbody.taxonomy-update-request
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: TaxonomyUpdateRequest
+  description: Request body to update an existing taxonomy's title or description
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: TaxonomyUpdateRequest
+  metadata:
+    created_at: 2026-05-08T11:44:57.785Z
+    updated_at: 2026-05-08T11:44:57.785Z
     version: 1

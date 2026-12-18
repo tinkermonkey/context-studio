@@ -1,3 +1,151 @@
+ux.actioncomponent.accept-with-another-title:
+  id: 0e5a4063-90c8-40f2-937a-1f2202ab298d
+  path: ux.actioncomponent.accept-with-another-title
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Accept With Another Title
+  description: "OR ANOTHER TITLE in the review inspector, for an individual create awaiting a decision (key T): an inline title field filled with the proposed title and an optional class pick; Enter accepts it with edits {title, class_ids?}, recorded as applied_with_edits. The decision line then reads 'Accepted as <title>, proposed <title>'. Disabled, with a note, while an existing individual is chosen (#2069)."
+  attributes:
+    type: button
+    label: Accept with another title
+    style: secondary
+    channel: web
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/AcceptWithTitle.tsx
+        symbol: AcceptWithTitle
+  metadata:
+    created_at: 2026-12-08T17:02:06.286Z
+    updated_at: 2026-12-08T17:02:06.286Z
+    version: 1
+ux.actioncomponent.agree-with-my-reason:
+  id: 0a512171-9db8-4969-8136-d90cd5421a6e
+  path: ux.actioncomponent.agree-with-my-reason
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Agree With My Reason
+  description: "#2023, #2058: on a claim split from the person's own decision reason, one click records the claim's triage as their verdict, with their reason as rationale; the button names the validity it records (e.g. 'Agree: works as designed'), is disabled with a note to triage first when the claim is untriaged, and no verdict is recorded without the click."
+  attributes:
+    type: button
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/claims/AgreeWithReason.tsx
+        symbol: AgreeWithReason
+  metadata:
+    created_at: 2026-12-05T13:11:08.312Z
+    updated_at: 2026-12-05T13:11:08.312Z
+ux.actioncomponent.all-demo-datasets-button:
+  id: 1660b7c6-c0a2-4a76-b1ab-4cafe04ba0ef
+  path: ux.actioncomponent.all-demo-datasets-button
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: All Demo Datasets Button
+  description: '"All demo datasets" in the Dashboard''s empty state, shown when some demo datasets are not for users: opens the demo dataset picker, which lists every dataset, developer ones marked.'
+  attributes:
+    type: button
+    label: All demo datasets
+    icon: data
+    style: ghost
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/index.tsx
+        symbol: EmptyState
+  accepted_gaps:
+    - direction: outgoing
+      predicate: binds-to
+      other_spec_node_id: ux.dataconfig
+      reason: The button only opens the picker drawer (local state); it reads no data. The empty state binds to useDemoDatasets to decide whether to show it.
+      decided_by: agent
+      decided_at: 2026-12-13T19:39:41.783Z
+      changeset: changeset-1797190739095-046k5a780
+    - direction: incoming
+      predicate: composes
+      other_spec_node_id: ux.view
+      reason: It is composed by the Dashboard's empty state subview (ux.subview.dashboard-empty-state), not directly by a view.
+      decided_by: agent
+      decided_at: 2026-12-13T19:39:53.296Z
+      changeset: changeset-1797190739095-046k5a780
+    - direction: outgoing
+      predicate: triggers
+      other_spec_node_id: api.operation
+      reason: Opening the picker calls no API itself; the picker's list and its Load buttons (DemoDatasetList) call the demo dataset operations.
+      decided_by: agent
+      decided_at: 2026-12-13T19:40:11.935Z
+      changeset: changeset-1797190739095-046k5a780
+  metadata:
+    created_at: 2026-12-13T19:39:03.738Z
+    updated_at: 2026-12-13T19:39:03.738Z
+    version: 1
+ux.actioncomponent.bulk-select:
+  id: 711171d5-6955-4d13-b26a-c89022e15469
+  path: ux.actioncomponent.bulk-select
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Bulk Select
+  description: "Select ▾ (all ready · at threshold · all awaiting) and the bulk bar: Accept N ready, Reject all (with one reason code). On every proposal except gold checks."
+  attributes:
+    type: menu
+    label: Select
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/ReviewBulk.tsx
+        symbol: BulkSelect
+  metadata:
+    created_at: 2026-11-19T17:00:51.603Z
+    updated_at: 2026-11-19T17:00:51.603Z
+    version: 1
+ux.actioncomponent.gold-mark-correct:
+  id: e4e22b08-2065-4830-b040-aa1aa22c64c9
+  path: ux.actioncomponent.gold-mark-correct
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Gold Mark Correct
+  description: "The gold check's bulk bar: N selected, Clear and Mark N correct, which accepts each checked row on its own apply, elements before relationships, with its review time and gold notes."
+  attributes:
+    type: button
+    label: Mark N correct
+    style: primary
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/ReviewBulk.tsx
+        symbol: GoldBulkBar
+      - file: ux/src/components/proposals/review/useInspectorModel.ts
+        symbol: acceptEach
+      - file: ux/src/components/proposals/ProposalDetailPage.tsx
+        symbol: ProposalDetailPage
+  metadata:
+    created_at: 2026-12-05T13:26:42.725Z
+    updated_at: 2026-12-05T13:26:42.725Z
+    version: 1
+ux.actioncomponent.near-match-choice:
+  id: b4c2e7b3-b56f-4994-9ae8-955ea2fab16f
+  path: ux.actioncomponent.near-match-choice
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Near Match Choice
+  description: "The one place a reviewer settles whether a proposed create is already in the dataset: a radio choice of the extraction's near matches plus individuals that landed since the create was proposed (with how each matched and the proposal it landed from), and Create new. A create that failed on an exact title clash opens on the clashing individual. Hovering or focusing a candidate opens its card (NearMatchCard, in the app's hover overlay): title, classes, description, other names, how it matched, where it landed from and a few of its relationships. Choosing a candidate applies the create as that individual."
+  attributes:
+    type: menu
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/SourcePassage.tsx
+        symbol: NearMatchChoice
+  metadata:
+    created_at: 2026-12-13T16:08:37.021Z
+    updated_at: 2026-12-13T16:08:37.021Z
+    version: 1
 ux.actioncomponent.not-an-element-button:
   id: 84275f84-4063-4778-a4bc-1372303bb08d
   path: ux.actioncomponent.not-an-element-button
@@ -19,6 +167,60 @@ ux.actioncomponent.not-an-element-button:
   metadata:
     created_at: 2026-11-24T12:33:48.266Z
     updated_at: 2026-11-24T12:33:48.266Z
+    version: 1
+ux.actioncomponent.proposal-short-id:
+  id: 6b080030-7b7d-48e6-b563-ea63b8cf0dbb
+  path: ux.actioncomponent.proposal-short-id
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Proposal Short Id
+  description: "ProposalShortId: a proposal's short id (the first 8 characters of its id) as a button that copies it to the clipboard, with a toast that says whether it was copied. On each row of the proposal list and in the proposal header's status row."
+  attributes:
+    type: button
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/ProposalShortId.tsx
+        symbol: ProposalShortId
+  accepted_gaps:
+    - direction: outgoing
+      predicate: binds-to
+      other_spec_node_id: ux.dataconfig
+      reason: Takes the proposal id as a prop from its parent; reads no data of its own.
+      decided_by: agent
+      decided_at: 2026-12-01T14:41:33.447Z
+      changeset: changeset-1796136027271-0py117cvk
+    - direction: outgoing
+      predicate: triggers
+      other_spec_node_id: api.operation
+      reason: Copies the short id to the clipboard; calls no API.
+      decided_by: agent
+      decided_at: 2026-12-01T14:41:33.830Z
+      changeset: changeset-1796136027271-0py117cvk
+  metadata:
+    created_at: 2026-12-01T14:41:08.708Z
+    updated_at: 2026-12-01T14:41:08.708Z
+    version: 1
+ux.actioncomponent.reject-reason-picker:
+  id: d4f67081-1be6-41d9-b495-7ea4d1c5724f
+  path: ux.actioncomponent.reject-reason-picker
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Reject Reason Picker
+  description: "'Or reject it, because': the reason-code buttons filtered by operation kind (outdated leads when stale) plus an optional note, in the inspector; the same picker in the bulk reject dialog."
+  attributes:
+    type: button
+    label: Reject reason
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/RejectReasonPicker.tsx
+        symbol: RejectReasonPicker
+  metadata:
+    created_at: 2026-11-19T17:00:51.603Z
+    updated_at: 2026-11-19T17:00:51.603Z
     version: 1
 ux.actioncomponent.reverse-relationship-button:
   id: a734b104-2bd4-4b17-b5f1-02dc21239857
@@ -63,119 +265,29 @@ ux.actioncomponent.revert-control:
     created_at: 2026-11-19T17:00:51.603Z
     updated_at: 2026-11-19T17:00:51.603Z
     version: 1
-ux.actioncomponent.reject-reason-picker:
-  id: d4f67081-1be6-41d9-b495-7ea4d1c5724f
-  path: ux.actioncomponent.reject-reason-picker
+ux.actioncomponent.review-focus-enter:
+  id: 57e4b440-516d-4ab1-b97d-f861751f146a
+  path: ux.actioncomponent.review-focus-enter
   spec_node_id: ux.actioncomponent
   type: actioncomponent
   layer_id: ux
-  name: Reject Reason Picker
-  description: "'Or reject it, because': the reason-code buttons filtered by operation kind (outdated leads when stale) plus an optional note, in the inspector; the same picker in the bulk reject dialog."
+  name: Review Focus Enter
+  description: "Focused review in the proposal page header (F): enters focus mode, so the source, operations and details fill the window without scrolling past the summary and advocate panels first (#2063)."
   attributes:
     type: button
-    label: Reject reason
+    label: Focused review
+    icon: fullscreen
+    style: ghost
+    channel: web
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/components/proposals/RejectReasonPicker.tsx
-        symbol: RejectReasonPicker
+      - file: ux/src/components/proposals/ProposalDetailPage.tsx
+        symbol: ProposalDetailPage
   metadata:
-    created_at: 2026-11-19T17:00:51.603Z
-    updated_at: 2026-11-19T17:00:51.603Z
+    created_at: 2026-12-08T13:51:58.304Z
+    updated_at: 2026-12-08T13:51:58.304Z
     version: 1
-ux.actioncomponent.bulk-select:
-  id: 711171d5-6955-4d13-b26a-c89022e15469
-  path: ux.actioncomponent.bulk-select
-  spec_node_id: ux.actioncomponent
-  type: actioncomponent
-  layer_id: ux
-  name: Bulk Select
-  description: "Select ▾ (all ready · at threshold · all awaiting) and the bulk bar: Accept N ready, Reject all (with one reason code). On every proposal except gold checks."
-  attributes:
-    type: menu
-    label: Select
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/review/ReviewBulk.tsx
-        symbol: BulkSelect
-  metadata:
-    created_at: 2026-11-19T17:00:51.603Z
-    updated_at: 2026-11-19T17:00:51.603Z
-    version: 1
-ux.actioncomponent.wide-diff-button:
-  id: d1bf277e-8056-4237-a41c-aee3c2d3da37
-  path: ux.actioncomponent.wide-diff-button
-  spec_node_id: ux.actioncomponent
-  type: actioncomponent
-  layer_id: ux
-  name: Wide Diff Button
-  description: "⤤ Wide on a long-text diff row, or W in the inspector: opens the wide diff overlay on that field."
-  attributes:
-    type: icon-button
-    label: Wide
-    icon: maximize-2
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/review/ReviewChange.tsx
-        symbol: ChangeRowView
-  metadata:
-    created_at: 2026-11-19T17:00:51.603Z
-    updated_at: 2026-11-19T17:00:51.603Z
-    version: 1
-ux.actioncomponent.proposal-short-id:
-  id: 6b080030-7b7d-48e6-b563-ea63b8cf0dbb
-  path: ux.actioncomponent.proposal-short-id
-  spec_node_id: ux.actioncomponent
-  type: actioncomponent
-  layer_id: ux
-  name: Proposal Short Id
-  description: "ProposalShortId: a proposal's short id (the first 8 characters of its id) as a button that copies it to the clipboard, with a toast that says whether it was copied. On each row of the proposal list and in the proposal header's status row."
-  attributes:
-    type: button
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/ProposalShortId.tsx
-        symbol: ProposalShortId
-  accepted_gaps:
-    - direction: outgoing
-      predicate: binds-to
-      other_spec_node_id: ux.dataconfig
-      reason: Takes the proposal id as a prop from its parent; reads no data of its own.
-      decided_by: agent
-      decided_at: 2026-12-01T14:41:33.447Z
-      changeset: changeset-1796136027271-0py117cvk
-    - direction: outgoing
-      predicate: triggers
-      other_spec_node_id: api.operation
-      reason: Copies the short id to the clipboard; calls no API.
-      decided_by: agent
-      decided_at: 2026-12-01T14:41:33.830Z
-      changeset: changeset-1796136027271-0py117cvk
-  metadata:
-    created_at: 2026-12-01T14:41:08.708Z
-    updated_at: 2026-12-01T14:41:08.708Z
-    version: 1
-ux.actioncomponent.agree-with-my-reason:
-  id: 0a512171-9db8-4969-8136-d90cd5421a6e
-  path: ux.actioncomponent.agree-with-my-reason
-  spec_node_id: ux.actioncomponent
-  type: actioncomponent
-  layer_id: ux
-  name: Agree With My Reason
-  description: "#2023, #2058: on a claim split from the person's own decision reason, one click records the claim's triage as their verdict, with their reason as rationale; the button names the validity it records (e.g. 'Agree: works as designed'), is disabled with a note to triage first when the claim is untriaged, and no verdict is recorded without the click."
-  attributes:
-    type: button
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/claims/AgreeWithReason.tsx
-        symbol: AgreeWithReason
-  metadata:
-    created_at: 2026-12-05T13:11:08.312Z
-    updated_at: 2026-12-05T13:11:08.312Z
 ux.actioncomponent.review-focus-toggle:
   id: 0274b5c6-4216-4fd8-8108-275868be1ba1
   path: ux.actioncomponent.review-focus-toggle
@@ -200,76 +312,6 @@ ux.actioncomponent.review-focus-toggle:
   metadata:
     created_at: 2026-12-05T13:26:42.725Z
     updated_at: 2026-12-05T13:26:42.725Z
-    version: 1
-ux.actioncomponent.gold-mark-correct:
-  id: e4e22b08-2065-4830-b040-aa1aa22c64c9
-  path: ux.actioncomponent.gold-mark-correct
-  spec_node_id: ux.actioncomponent
-  type: actioncomponent
-  layer_id: ux
-  name: Gold Mark Correct
-  description: "The gold check's bulk bar: N selected, Clear and Mark N correct, which accepts each checked row on its own apply, elements before relationships, with its review time and gold notes."
-  attributes:
-    type: button
-    label: Mark N correct
-    style: primary
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/review/ReviewBulk.tsx
-        symbol: GoldBulkBar
-      - file: ux/src/components/proposals/review/useInspectorModel.ts
-        symbol: acceptEach
-      - file: ux/src/components/proposals/ProposalDetailPage.tsx
-        symbol: ProposalDetailPage
-  metadata:
-    created_at: 2026-12-05T13:26:42.725Z
-    updated_at: 2026-12-05T13:26:42.725Z
-    version: 1
-ux.actioncomponent.review-focus-enter:
-  id: 57e4b440-516d-4ab1-b97d-f861751f146a
-  path: ux.actioncomponent.review-focus-enter
-  spec_node_id: ux.actioncomponent
-  type: actioncomponent
-  layer_id: ux
-  name: Review Focus Enter
-  description: "Focused review in the proposal page header (F): enters focus mode, so the source, operations and details fill the window without scrolling past the summary and advocate panels first (#2063)."
-  attributes:
-    type: button
-    label: Focused review
-    icon: fullscreen
-    style: ghost
-    channel: web
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/proposals/ProposalDetailPage.tsx
-        symbol: ProposalDetailPage
-  metadata:
-    created_at: 2026-12-08T13:51:58.304Z
-    updated_at: 2026-12-08T13:51:58.304Z
-    version: 1
-ux.actioncomponent.accept-with-another-title:
-  id: 0e5a4063-90c8-40f2-937a-1f2202ab298d
-  path: ux.actioncomponent.accept-with-another-title
-  spec_node_id: ux.actioncomponent
-  type: actioncomponent
-  layer_id: ux
-  name: Accept With Another Title
-  description: "OR ANOTHER TITLE in the review inspector, for an individual create awaiting a decision (key T): an inline title field filled with the proposed title and an optional class pick; Enter accepts it with edits {title, class_ids?}, recorded as applied_with_edits. The decision line then reads 'Accepted as <title>, proposed <title>'. Disabled, with a note, while an existing individual is chosen (#2069)."
-  attributes:
-    type: button
-    label: Accept with another title
-    style: secondary
-    channel: web
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/review/AcceptWithTitle.tsx
-        symbol: AcceptWithTitle
-  metadata:
-    created_at: 2026-12-08T17:02:06.286Z
-    updated_at: 2026-12-08T17:02:06.286Z
     version: 1
 ux.actioncomponent.schema-needs-to-change:
   id: 56d1f107-c87a-4e12-ac9e-5976193795d7
@@ -298,66 +340,24 @@ ux.actioncomponent.schema-needs-to-change:
     created_at: 2026-12-13T15:22:15.064Z
     updated_at: 2026-12-13T15:22:15.064Z
     version: 1
-ux.actioncomponent.near-match-choice:
-  id: b4c2e7b3-b56f-4994-9ae8-955ea2fab16f
-  path: ux.actioncomponent.near-match-choice
+ux.actioncomponent.wide-diff-button:
+  id: d1bf277e-8056-4237-a41c-aee3c2d3da37
+  path: ux.actioncomponent.wide-diff-button
   spec_node_id: ux.actioncomponent
   type: actioncomponent
   layer_id: ux
-  name: Near Match Choice
-  description: "The one place a reviewer settles whether a proposed create is already in the dataset: a radio choice of the extraction's near matches plus individuals that landed since the create was proposed (with how each matched and the proposal it landed from), and Create new. A create that failed on an exact title clash opens on the clashing individual. Hovering or focusing a candidate opens its card (NearMatchCard, in the app's hover overlay): title, classes, description, other names, how it matched, where it landed from and a few of its relationships. Choosing a candidate applies the create as that individual."
+  name: Wide Diff Button
+  description: "⤤ Wide on a long-text diff row, or W in the inspector: opens the wide diff overlay on that field."
   attributes:
-    type: menu
+    type: icon-button
+    label: Wide
+    icon: maximize-2
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
-      - file: ux/src/components/proposals/SourcePassage.tsx
-        symbol: NearMatchChoice
+      - file: ux/src/components/proposals/review/ReviewChange.tsx
+        symbol: ChangeRowView
   metadata:
-    created_at: 2026-12-13T16:08:37.021Z
-    updated_at: 2026-12-13T16:08:37.021Z
-    version: 1
-ux.actioncomponent.all-demo-datasets-button:
-  id: 1660b7c6-c0a2-4a76-b1ab-4cafe04ba0ef
-  path: ux.actioncomponent.all-demo-datasets-button
-  spec_node_id: ux.actioncomponent
-  type: actioncomponent
-  layer_id: ux
-  name: All Demo Datasets Button
-  description: '"All demo datasets" in the Dashboard''s empty state, shown when some demo datasets are not for users: opens the demo dataset picker, which lists every dataset, developer ones marked.'
-  attributes:
-    type: button
-    label: All demo datasets
-    icon: data
-    style: ghost
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/index.tsx
-        symbol: EmptyState
-  accepted_gaps:
-    - direction: outgoing
-      predicate: binds-to
-      other_spec_node_id: ux.dataconfig
-      reason: The button only opens the picker drawer (local state); it reads no data. The empty state binds to useDemoDatasets to decide whether to show it.
-      decided_by: agent
-      decided_at: 2026-12-13T19:39:41.783Z
-      changeset: changeset-1797190739095-046k5a780
-    - direction: incoming
-      predicate: composes
-      other_spec_node_id: ux.view
-      reason: It is composed by the Dashboard's empty state subview (ux.subview.dashboard-empty-state), not directly by a view.
-      decided_by: agent
-      decided_at: 2026-12-13T19:39:53.296Z
-      changeset: changeset-1797190739095-046k5a780
-    - direction: outgoing
-      predicate: triggers
-      other_spec_node_id: api.operation
-      reason: Opening the picker calls no API itself; the picker's list and its Load buttons (DemoDatasetList) call the demo dataset operations.
-      decided_by: agent
-      decided_at: 2026-12-13T19:40:11.935Z
-      changeset: changeset-1797190739095-046k5a780
-  metadata:
-    created_at: 2026-12-13T19:39:03.738Z
-    updated_at: 2026-12-13T19:39:03.738Z
+    created_at: 2026-11-19T17:00:51.603Z
+    updated_at: 2026-11-19T17:00:51.603Z
     version: 1

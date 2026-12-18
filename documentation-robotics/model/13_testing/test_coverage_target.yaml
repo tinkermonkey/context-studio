@@ -1,102 +1,40 @@
-testing.testcoveragetarget.ontology-crud:
-  id: bf5c11f4-704a-4dec-9924-2e0ea3b4f39b
-  path: testing.testcoveragetarget.ontology-crud
+testing.testcoveragetarget.adapter-integration-tests:
+  id: b9c8e827-e9b6-4f4c-9291-511691f6a8f5
+  path: testing.testcoveragetarget.adapter-integration-tests
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Ontology CRUD
-  description: Coverage target for the full CRUD lifecycle of ontology entities (Taxonomy, ConceptScheme, Class) via the OntologyManagement bounded context and REST API
+  name: Adapter Integration Tests
+  description: "Adapter suites against real SQLite and providers: repositories, vector indexes, transaction scope."
   attributes:
-    targetType: api-endpoint
-    priority: critical
-    description: OntologyManagement bounded context CRUD operations
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/tests/unit
-  metadata:
-    created_at: 2026-03-24T09:21:27.012Z
-    updated_at: 2026-03-24T09:21:27.012Z
-    version: 1
-testing.testcoveragetarget.graph-analysis:
-  id: dab3e0c6-4978-4332-83be-b5f1a666969a
-  path: testing.testcoveragetarget.graph-analysis
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Graph Analysis
-  description: Coverage target for in-memory graph construction, traversal, SPARQL query execution, and network metrics computation
-  attributes:
-    targetType: business-workflow
-    priority: critical
-    description: Graph Analysis bounded context services
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/tests/unit
-  metadata:
-    created_at: 2026-03-24T09:21:27.315Z
-    updated_at: 2026-03-24T09:21:27.315Z
-    version: 1
-testing.testcoveragetarget.extraction-pipeline:
-  id: 1cff8007-885c-4c1d-9926-89f73d6b1b83
-  path: testing.testcoveragetarget.extraction-pipeline
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Extraction Pipeline
-  description: "Coverage target for the RAG pipeline: text input -> NLP extraction -> embedding -> entity output via the KnowledgeExtraction bounded context"
-  attributes:
-    targetType: business-workflow
+    targetType: application-component
     priority: high
-    description: KnowledgeExtraction bounded context services
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/tests/unit
+      - file: local-server/tests/integration/adapters
   metadata:
-    created_at: 2026-03-24T09:21:33.400Z
-    updated_at: 2026-03-24T09:21:33.400Z
+    created_at: 2026-11-19T15:04:45.527Z
+    updated_at: 2026-11-19T15:04:45.527Z
     version: 1
-testing.testcoveragetarget.llm-pipeline-execution:
-  id: 47acdde6-08ca-4caa-a60e-e968190efaa8
-  path: testing.testcoveragetarget.llm-pipeline-execution
+testing.testcoveragetarget.adapter-unit-tests:
+  id: 7042770d-173c-43e5-81ec-995366cf5a0f
+  path: testing.testcoveragetarget.adapter-unit-tests
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: LLM Pipeline Execution
-  description: "Coverage target for pipeline execution: registry and selection, background run executor, run lifecycle (pending, running, cancel, resume, apply, revert) and LLM metadata on runs."
+  name: Adapter Unit Tests
+  description: "Unit suites for adapters with fakes: LLM providers and router, decision models, chat tools, interchange (DR) adapters, request guard, events, NLP (40 test files)."
   attributes:
-    targetType: business-workflow
+    targetType: integration-flow
     priority: high
-    description: LLMPipelineManagement bounded context services
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/tests/unit
+      - file: local-server/tests/unit/adapters
   metadata:
-    created_at: 2026-03-24T09:21:33.697Z
-    updated_at: 2026-03-24T09:21:33.697Z
-    version: 1
-testing.testcoveragetarget.versioning-workflow:
-  id: 69cc3ed3-2773-4ac6-aaa6-49f0e0b4ae8c
-  path: testing.testcoveragetarget.versioning-workflow
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Versioning Workflow
-  description: "Coverage target for change management: change proposals (create, decide, apply, reject, reopen, revert, land), approval policies, claims, gold decisions, change events and sync."
-  attributes:
-    targetType: business-workflow
-    priority: critical
-    description: VersionControl bounded context versioning and changeset lifecycle
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/tests/unit
-  metadata:
-    created_at: 2026-03-24T09:21:39.202Z
-    updated_at: 2026-03-24T09:21:39.202Z
+    created_at: 2026-05-10T11:54:31.167Z
+    updated_at: 2026-05-10T11:54:31.167Z
     version: 1
 testing.testcoveragetarget.admin-health:
   id: 5bff5373-8d1d-4dcf-963b-97b5175ee916
@@ -118,24 +56,84 @@ testing.testcoveragetarget.admin-health:
     created_at: 2026-03-24T09:21:39.519Z
     updated_at: 2026-03-24T09:21:39.519Z
     version: 1
-testing.testcoveragetarget.interchange-integration-tests:
-  id: d2878f80-86be-434f-b14c-18b80de01984
-  path: testing.testcoveragetarget.interchange-integration-tests
+testing.testcoveragetarget.advocates:
+  id: 6cb0a5f2-6349-4de7-9c31-03389de1b833
+  path: testing.testcoveragetarget.advocates
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Interchange Integration Tests
-  description: Integration test suite for SKOS/OWL/GraphML round-trip serialization, import run lifecycle, and persistence adapter correctness (6 test files)
+  name: Advocates
+  description: Domain unit tests with fake ports (staleness, digest, panel), the pipeline over a recorded LLM cassette, repository and route tests, MCP tool tests, UI component tests for the Advocates page and a taxonomy's panel (AdvocatesPage, TaxonomyPanelEditor) and for the review surface.
+  attributes:
+    targetType: application-component
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/advocacy/test_advocate_service.py
+      - file: local-server/tests/integration/test_advocate_repository.py
+      - file: local-server/tests/unit/domain/advocacy/test_opinion_service.py
+      - file: local-server/tests/integration/test_advocate_opinions.py
+      - file: ux/src/components/advocates/__tests__/AdvocatesPage.test.tsx
+      - file: ux/src/components/advocates/__tests__/TaxonomyPanelEditor.test.tsx
+  metadata:
+    created_at: 2026-11-29T10:54:56.463Z
+    updated_at: 2026-11-29T10:54:56.463Z
+    version: 1
+testing.testcoveragetarget.anchored-text-edits:
+  id: 3874b539-24aa-4db6-8d74-20d4c681c498
+  path: testing.testcoveragetarget.anchored-text-edits
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Anchored text edits
+  description: apply_text_edits (insert, replace, delete; missing and ambiguous anchors; order); propose and amend resolve edits and refuse bad anchors; apply reapplies edits to text changed since the proposal, keeps that change and records what it applied to; an anchor that no longer matches makes the operation stale and apply fails as target_changed naming it; propose_changes over MCP and POST /proposals take edits; the review inspector notes an edited field and the stale cause.
+  attributes:
+    targetType: api-endpoint
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/versioning/test_proposal_text_edits.py
+  metadata:
+    created_at: 2026-11-25T02:12:36.073Z
+    updated_at: 2026-11-25T02:12:36.073Z
+    version: 1
+testing.testcoveragetarget.chat-and-mcp-integration-tests:
+  id: 8eb4d619-c8b8-4198-87d9-66cfef03a41a
+  path: testing.testcoveragetarget.chat-and-mcp-integration-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Chat And MCP Integration Tests
+  description: Integration suites for the chat service, chat routes, tool parity between chat and MCP, and the MCP endpoint.
   attributes:
     targetType: integration-flow
     priority: high
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/tests/integration/interchange/
+      - file: local-server/tests/integration/chat
   metadata:
-    created_at: 2026-05-08T12:21:07.031Z
-    updated_at: 2026-05-08T12:21:07.031Z
+    created_at: 2026-11-19T15:04:45.527Z
+    updated_at: 2026-11-19T15:04:45.527Z
+    version: 1
+testing.testcoveragetarget.domain-unit-tests:
+  id: 181286a0-98d3-46ea-b9d1-48f02f3f49b4
+  path: testing.testcoveragetarget.domain-unit-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Domain Unit Tests
+  description: Pure unit suites for the domain contexts (ontology, graph, extraction, pipelines, versioning, chat, decision, interchange, admin) with fake ports (96 test files).
+  attributes:
+    targetType: business-workflow
+    priority: critical
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/domain
+  metadata:
+    created_at: 2026-05-10T11:54:35.237Z
+    updated_at: 2026-05-10T11:54:35.237Z
     version: 1
 testing.testcoveragetarget.e2e-test-suite:
   id: 1aa03e06-03b2-4186-9809-efbca7962695
@@ -156,6 +154,162 @@ testing.testcoveragetarget.e2e-test-suite:
     created_at: 2026-05-08T12:21:07.826Z
     updated_at: 2026-05-08T12:21:07.826Z
     version: 1
+testing.testcoveragetarget.extraction-pipeline:
+  id: 1cff8007-885c-4c1d-9926-89f73d6b1b83
+  path: testing.testcoveragetarget.extraction-pipeline
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Extraction Pipeline
+  description: "Coverage target for the RAG pipeline: text input -> NLP extraction -> embedding -> entity output via the KnowledgeExtraction bounded context"
+  attributes:
+    targetType: business-workflow
+    priority: high
+    description: KnowledgeExtraction bounded context services
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit
+  metadata:
+    created_at: 2026-03-24T09:21:33.400Z
+    updated_at: 2026-03-24T09:21:33.400Z
+    version: 1
+testing.testcoveragetarget.graph-analysis:
+  id: dab3e0c6-4978-4332-83be-b5f1a666969a
+  path: testing.testcoveragetarget.graph-analysis
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Graph Analysis
+  description: Coverage target for in-memory graph construction, traversal, SPARQL query execution, and network metrics computation
+  attributes:
+    targetType: business-workflow
+    priority: critical
+    description: Graph Analysis bounded context services
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit
+  metadata:
+    created_at: 2026-03-24T09:21:27.315Z
+    updated_at: 2026-03-24T09:21:27.315Z
+    version: 1
+testing.testcoveragetarget.interchange-integration-tests:
+  id: d2878f80-86be-434f-b14c-18b80de01984
+  path: testing.testcoveragetarget.interchange-integration-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Interchange Integration Tests
+  description: Integration test suite for SKOS/OWL/GraphML round-trip serialization, import run lifecycle, and persistence adapter correctness (6 test files)
+  attributes:
+    targetType: integration-flow
+    priority: high
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/integration/interchange/
+  metadata:
+    created_at: 2026-05-08T12:21:07.031Z
+    updated_at: 2026-05-08T12:21:07.031Z
+    version: 1
+testing.testcoveragetarget.llm-pipeline-execution:
+  id: 47acdde6-08ca-4caa-a60e-e968190efaa8
+  path: testing.testcoveragetarget.llm-pipeline-execution
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: LLM Pipeline Execution
+  description: "Coverage target for pipeline execution: registry and selection, background run executor, run lifecycle (pending, running, cancel, resume, apply, revert) and LLM metadata on runs."
+  attributes:
+    targetType: business-workflow
+    priority: high
+    description: LLMPipelineManagement bounded context services
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit
+  metadata:
+    created_at: 2026-03-24T09:21:33.697Z
+    updated_at: 2026-03-24T09:21:33.697Z
+    version: 1
+testing.testcoveragetarget.mapping-pages:
+  id: 18ab6ac1-ed52-4da6-8f5b-b381eb7b6cd9
+  path: testing.testcoveragetarget.mapping-pages
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Mapping Pages
+  description: The mapping page's rules by kind and flagged rules, the taxonomy page's mappings list, 'Used by mapping rules' on classes, the review renderer for mapping and mapping-rule operations, and the E2E that reviews and accepts a rule operation.
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/routes/app/schema/__tests__/-mappings.test.tsx
+  metadata:
+    created_at: 2026-12-01T21:36:17.108Z
+    updated_at: 2026-12-01T21:36:17.108Z
+    version: 1
+testing.testcoveragetarget.one-review-page:
+  id: 8e4bb446-1ff3-46bc-b490-a9798acea6a7
+  path: testing.testcoveragetarget.one-review-page
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: One Review Page
+  description: "Proposal detail as the one review surface: source pane only when cited, the list's groupings, Select and bulk bar (hidden on gold checks), the inspector for every operation kind, reason buttons per kind, keys, ?selected= and the /review and ?op= redirects."
+  attributes:
+    targetType: ui-component
+    priority: critical
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalReviewAgainstSource.test.tsx
+  metadata:
+    created_at: 2026-11-19T17:01:49.996Z
+    updated_at: 2026-11-19T17:01:49.996Z
+    version: 1
+testing.testcoveragetarget.ontology-crud:
+  id: bf5c11f4-704a-4dec-9924-2e0ea3b4f39b
+  path: testing.testcoveragetarget.ontology-crud
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Ontology CRUD
+  description: Coverage target for the full CRUD lifecycle of ontology entities (Taxonomy, ConceptScheme, Class) via the OntologyManagement bounded context and REST API
+  attributes:
+    targetType: api-endpoint
+    priority: critical
+    description: OntologyManagement bounded context CRUD operations
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit
+  metadata:
+    created_at: 2026-03-24T09:21:27.012Z
+    updated_at: 2026-03-24T09:21:27.012Z
+    version: 1
+testing.testcoveragetarget.pane-rails:
+  id: 2b23489f-c273-4236-b17c-1fbbb865e902
+  path: testing.testcoveragetarget.pane-rails
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Pane Rails
+  description: "Folding the source or list pane to a rail: the map, notch and position, [ and ] keys, one rail at a time, the list never folds without source text, J/K and A/X while folded, the choice remembered."
+  attributes:
+    targetType: library
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalPaneRails.test.tsx
+  metadata:
+    created_at: 2026-11-19T17:01:49.996Z
+    updated_at: 2026-11-19T17:01:49.996Z
+    version: 1
 testing.testcoveragetarget.performance-test-suite:
   id: d1c171b7-3105-42ea-9494-cf34902d8490
   path: testing.testcoveragetarget.performance-test-suite
@@ -175,24 +329,157 @@ testing.testcoveragetarget.performance-test-suite:
     created_at: 2026-05-08T12:21:11.060Z
     updated_at: 2026-05-08T12:21:11.060Z
     version: 1
-testing.testcoveragetarget.versioning-integration-tests:
-  id: b5e05ece-1f94-48b0-9ea9-7ff031f64015
-  path: testing.testcoveragetarget.versioning-integration-tests
+testing.testcoveragetarget.pipeline-integration-tests:
+  id: 3878e47e-5426-40ad-86e6-925733d28533
+  path: testing.testcoveragetarget.pipeline-integration-tests
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Versioning Integration Tests
-  description: "Integration suites for the versioning context against real SQLite: proposals and their operations, decisions and gold, claims, approval policy, bundle and drift import, provenance, change events (18 test files)."
+  name: Pipeline Integration Tests
+  description: Integration suites for every pipeline type (extraction, grounding, refinement, reflection, claims) with recorded LLM cassettes and quality floors.
   attributes:
-    targetType: integration-flow
+    targetType: business-workflow
+    priority: critical
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/integration/pipelines
+  metadata:
+    created_at: 2026-11-19T15:04:45.527Z
+    updated_at: 2026-11-19T15:04:45.527Z
+    version: 1
+testing.testcoveragetarget.playwright-e2e-tests:
+  id: 8cb26666-59a2-4ad2-8e6f-57447ec975ec
+  path: testing.testcoveragetarget.playwright-e2e-tests
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Playwright E2E Tests
+  description: "Playwright end-to-end specs over the running stack: data, design, graph, ontology management, pipelines, proposals, schema and shell."
+  attributes:
+    targetType: business-workflow
     priority: high
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/tests/integration/versioning/
+      - file: ux/e2e/tests
   metadata:
-    created_at: 2026-05-08T12:21:12.236Z
-    updated_at: 2026-05-08T12:21:12.236Z
+    created_at: 2026-11-19T15:04:45.527Z
+    updated_at: 2026-11-19T15:04:45.527Z
+    version: 1
+testing.testcoveragetarget.proposal-amend-withdraw-and-links:
+  id: 42be87dc-1192-4817-82ea-849ebcbc1f46
+  path: testing.testcoveragetarget.proposal-amend-withdraw-and-links
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Proposal amend withdraw and links
+  description: Amend (replace, add, remove; dry run; decided operations refused; amendments kept), withdraw (nothing applied; partly applied rolls back and ends withdrawn; a conflicting rollback is refused with blockers; with and without superseded_by), propose with supersedes, link reads both ways, MCP tools amend_proposal and withdraw_proposal and their REST parity.
+  attributes:
+    targetType: api-endpoint
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_proposal_amend_withdraw_routes.py
+  metadata:
+    created_at: 2026-11-24T12:40:02.838Z
+    updated_at: 2026-11-24T12:40:02.838Z
+    version: 1
+testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called:
+  id: 93c433c3-43cb-46f2-b2d9-9712ace91584
+  path: testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Proposal API reads the way it is called
+  description: Unknown query parameters refused, the status filter, seq defaulting, review_url and the short-id get in test_proposal_api_reads_as_called.py; the guard in test_query_params.py; ProposalService.get's prefix resolution in test_proposal_service.py; the UI's parameter names against the OpenAPI spec in ux/src/api/__tests__/queryParams.test.ts.
+  attributes:
+    targetType: api-endpoint
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_proposal_api_reads_as_called.py
+        symbol: TestUnknownQueryParameters
+  metadata:
+    created_at: 2026-12-08T21:22:22.391Z
+    updated_at: 2026-12-08T21:22:22.391Z
+    version: 1
+testing.testcoveragetarget.proposal-reversal:
+  id: a1cf1d62-91ea-494a-b079-c26bf3143e03
+  path: testing.testcoveragetarget.proposal-reversal
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Proposal Reversal
+  description: "Reversal planning and the reversal endpoint: event-to-operation mapping (create, update, move, delete as restore create, relationship side effects), $ref wiring, refusals (not landed, open reversal exists, id now taken), the reverses link both ways (proposal_links, #1624), and the original moving to reversed when the reversal lands, also in part."
+  attributes:
+    targetType: application-component
+    priority: critical
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_proposal_reversal_routes.py
+        symbol: TestPlanning
+  metadata:
+    created_at: 2026-11-19T17:01:49.996Z
+    updated_at: 2026-11-19T17:01:49.996Z
+    version: 1
+testing.testcoveragetarget.proposal-search-and-short-id:
+  id: 391c39d8-26c9-4030-9a28-b1f5621617a7
+  path: testing.testcoveragetarget.proposal-search-and-short-id
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Proposal search and short id
+  description: ProposalFilter.query (words in title or rationale, id prefixes of 4+ hex characters, dashes, case) in test_proposal_filter_query.py, and GET /api/proposals?q= with its total in test_proposals_routes.py.
+  attributes:
+    targetType: api-endpoint
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/test_proposal_filter_query.py
+  metadata:
+    created_at: 2026-12-01T14:41:08.714Z
+    updated_at: 2026-12-01T14:41:08.714Z
+    version: 1
+testing.testcoveragetarget.reject-reason-codes:
+  id: c33aee09-82a0-491d-9954-d006e4a34706
+  path: testing.testcoveragetarget.reject-reason-codes
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Reject Reason Codes
+  description: Rejecting any operation kind, singly and in bulk, with each reason code including incorrect, keep_current and outdated; gold only special-cases duplicate; system rejections keep their text and no code.
+  attributes:
+    targetType: api-endpoint
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_proposals_routes.py
+        symbol: test_an_update_is_rejected_with_the_new_reason_codes
+  metadata:
+    created_at: 2026-11-19T17:01:49.996Z
+    updated_at: 2026-11-19T17:01:49.996Z
+    version: 1
+testing.testcoveragetarget.revert-and-reversal-ui:
+  id: 70063fe9-dd24-41d3-b5d0-7db40eb36448
+  path: testing.testcoveragetarget.revert-and-reversal-ui
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Revert and Reversal UI
+  description: The Revert control by landing state, the in-place revert dialog listing overwritten edits, the propose-reversal dialog, and the lineage rail's reversal nodes (reversal open, reversed by with N of M changes reversed).
+  attributes:
+    targetType: ui-component
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalReversal.test.tsx
+  metadata:
+    created_at: 2026-11-19T17:01:49.996Z
+    updated_at: 2026-11-19T17:01:49.996Z
     version: 1
 testing.testcoveragetarget.route-integration-tests:
   id: 3a1df1b8-e1a5-489a-a07c-ea1b1df8ae95
@@ -213,43 +500,43 @@ testing.testcoveragetarget.route-integration-tests:
     created_at: 2026-05-08T12:21:16.528Z
     updated_at: 2026-05-08T12:21:16.528Z
     version: 1
-testing.testcoveragetarget.adapter-unit-tests:
-  id: 7042770d-173c-43e5-81ec-995366cf5a0f
-  path: testing.testcoveragetarget.adapter-unit-tests
+testing.testcoveragetarget.source-integration-tests:
+  id: 50adc368-3b9b-41b2-bc70-2e5b18e36ace
+  path: testing.testcoveragetarget.source-integration-tests
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Adapter Unit Tests
-  description: "Unit suites for adapters with fakes: LLM providers and router, decision models, chat tools, interchange (DR) adapters, request guard, events, NLP (40 test files)."
+  name: Source Integration Tests
+  description: "Integration suites for sources: readers, fetching, file store and source routes."
   attributes:
     targetType: integration-flow
     priority: high
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/tests/unit/adapters
+      - file: local-server/tests/integration/sources
   metadata:
-    created_at: 2026-05-10T11:54:31.167Z
-    updated_at: 2026-05-10T11:54:31.167Z
+    created_at: 2026-11-19T15:04:45.527Z
+    updated_at: 2026-11-19T15:04:45.527Z
     version: 1
-testing.testcoveragetarget.domain-unit-tests:
-  id: 181286a0-98d3-46ea-b9d1-48f02f3f49b4
-  path: testing.testcoveragetarget.domain-unit-tests
+testing.testcoveragetarget.ux-api-client-tests:
+  id: c9334fee-7742-4d62-ae59-02c30dd6857c
+  path: testing.testcoveragetarget.ux-api-client-tests
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Domain Unit Tests
-  description: Pure unit suites for the domain contexts (ontology, graph, extraction, pipelines, versioning, chat, decision, interchange, admin) with fake ports (96 test files).
+  name: UX API Client Tests
+  description: Vitest (and MSW) suites for API services, TanStack Query hooks and mutation error handling.
   attributes:
-    targetType: business-workflow
-    priority: critical
+    targetType: integration-flow
+    priority: medium
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/tests/unit/domain
+      - file: ux/src/api
   metadata:
-    created_at: 2026-05-10T11:54:35.237Z
-    updated_at: 2026-05-10T11:54:35.237Z
+    created_at: 2026-11-19T15:04:45.527Z
+    updated_at: 2026-11-19T15:04:45.527Z
     version: 1
 testing.testcoveragetarget.ux-component-tests:
   id: d0cf0376-3130-4ce1-a505-fbc1909d7577
@@ -289,215 +576,44 @@ testing.testcoveragetarget.ux-route-tests:
     created_at: 2026-11-19T15:04:45.527Z
     updated_at: 2026-11-19T15:04:45.527Z
     version: 1
-testing.testcoveragetarget.ux-api-client-tests:
-  id: c9334fee-7742-4d62-ae59-02c30dd6857c
-  path: testing.testcoveragetarget.ux-api-client-tests
+testing.testcoveragetarget.versioning-integration-tests:
+  id: b5e05ece-1f94-48b0-9ea9-7ff031f64015
+  path: testing.testcoveragetarget.versioning-integration-tests
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: UX API Client Tests
-  description: Vitest (and MSW) suites for API services, TanStack Query hooks and mutation error handling.
+  name: Versioning Integration Tests
+  description: "Integration suites for the versioning context against real SQLite: proposals and their operations, decisions and gold, claims, approval policy, bundle and drift import, provenance, change events (18 test files)."
   attributes:
     targetType: integration-flow
-    priority: medium
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api
-  metadata:
-    created_at: 2026-11-19T15:04:45.527Z
-    updated_at: 2026-11-19T15:04:45.527Z
-    version: 1
-testing.testcoveragetarget.playwright-e2e-tests:
-  id: 8cb26666-59a2-4ad2-8e6f-57447ec975ec
-  path: testing.testcoveragetarget.playwright-e2e-tests
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Playwright E2E Tests
-  description: "Playwright end-to-end specs over the running stack: data, design, graph, ontology management, pipelines, proposals, schema and shell."
-  attributes:
-    targetType: business-workflow
     priority: high
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/e2e/tests
+      - file: local-server/tests/integration/versioning/
   metadata:
-    created_at: 2026-11-19T15:04:45.527Z
-    updated_at: 2026-11-19T15:04:45.527Z
+    created_at: 2026-05-08T12:21:12.236Z
+    updated_at: 2026-05-08T12:21:12.236Z
     version: 1
-testing.testcoveragetarget.pipeline-integration-tests:
-  id: 3878e47e-5426-40ad-86e6-925733d28533
-  path: testing.testcoveragetarget.pipeline-integration-tests
+testing.testcoveragetarget.versioning-workflow:
+  id: 69cc3ed3-2773-4ac6-aaa6-49f0e0b4ae8c
+  path: testing.testcoveragetarget.versioning-workflow
   spec_node_id: testing.testcoveragetarget
   type: testcoveragetarget
   layer_id: testing
-  name: Pipeline Integration Tests
-  description: Integration suites for every pipeline type (extraction, grounding, refinement, reflection, claims) with recorded LLM cassettes and quality floors.
+  name: Versioning Workflow
+  description: "Coverage target for change management: change proposals (create, decide, apply, reject, reopen, revert, land), approval policies, claims, gold decisions, change events and sync."
   attributes:
     targetType: business-workflow
     priority: critical
+    description: VersionControl bounded context versioning and changeset lifecycle
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/tests/integration/pipelines
+      - file: local-server/tests/unit
   metadata:
-    created_at: 2026-11-19T15:04:45.527Z
-    updated_at: 2026-11-19T15:04:45.527Z
-    version: 1
-testing.testcoveragetarget.chat-and-mcp-integration-tests:
-  id: 8eb4d619-c8b8-4198-87d9-66cfef03a41a
-  path: testing.testcoveragetarget.chat-and-mcp-integration-tests
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Chat And MCP Integration Tests
-  description: Integration suites for the chat service, chat routes, tool parity between chat and MCP, and the MCP endpoint.
-  attributes:
-    targetType: integration-flow
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/tests/integration/chat
-  metadata:
-    created_at: 2026-11-19T15:04:45.527Z
-    updated_at: 2026-11-19T15:04:45.527Z
-    version: 1
-testing.testcoveragetarget.source-integration-tests:
-  id: 50adc368-3b9b-41b2-bc70-2e5b18e36ace
-  path: testing.testcoveragetarget.source-integration-tests
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Source Integration Tests
-  description: "Integration suites for sources: readers, fetching, file store and source routes."
-  attributes:
-    targetType: integration-flow
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/tests/integration/sources
-  metadata:
-    created_at: 2026-11-19T15:04:45.527Z
-    updated_at: 2026-11-19T15:04:45.527Z
-    version: 1
-testing.testcoveragetarget.adapter-integration-tests:
-  id: b9c8e827-e9b6-4f4c-9291-511691f6a8f5
-  path: testing.testcoveragetarget.adapter-integration-tests
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Adapter Integration Tests
-  description: "Adapter suites against real SQLite and providers: repositories, vector indexes, transaction scope."
-  attributes:
-    targetType: application-component
-    priority: high
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/tests/integration/adapters
-  metadata:
-    created_at: 2026-11-19T15:04:45.527Z
-    updated_at: 2026-11-19T15:04:45.527Z
-    version: 1
-testing.testcoveragetarget.proposal-amend-withdraw-and-links:
-  id: 42be87dc-1192-4817-82ea-849ebcbc1f46
-  path: testing.testcoveragetarget.proposal-amend-withdraw-and-links
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Proposal amend withdraw and links
-  description: Amend (replace, add, remove; dry run; decided operations refused; amendments kept), withdraw (nothing applied; partly applied rolls back and ends withdrawn; a conflicting rollback is refused with blockers; with and without superseded_by), propose with supersedes, link reads both ways, MCP tools amend_proposal and withdraw_proposal and their REST parity.
-  attributes:
-    targetType: api-endpoint
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/routes/test_proposal_amend_withdraw_routes.py
-  metadata:
-    created_at: 2026-11-24T12:40:02.838Z
-    updated_at: 2026-11-24T12:40:02.838Z
-    version: 1
-testing.testcoveragetarget.reject-reason-codes:
-  id: c33aee09-82a0-491d-9954-d006e4a34706
-  path: testing.testcoveragetarget.reject-reason-codes
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Reject Reason Codes
-  description: Rejecting any operation kind, singly and in bulk, with each reason code including incorrect, keep_current and outdated; gold only special-cases duplicate; system rejections keep their text and no code.
-  attributes:
-    targetType: api-endpoint
-    priority: high
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/routes/test_proposals_routes.py
-        symbol: test_an_update_is_rejected_with_the_new_reason_codes
-  metadata:
-    created_at: 2026-11-19T17:01:49.996Z
-    updated_at: 2026-11-19T17:01:49.996Z
-    version: 1
-testing.testcoveragetarget.proposal-reversal:
-  id: a1cf1d62-91ea-494a-b079-c26bf3143e03
-  path: testing.testcoveragetarget.proposal-reversal
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Proposal Reversal
-  description: "Reversal planning and the reversal endpoint: event-to-operation mapping (create, update, move, delete as restore create, relationship side effects), $ref wiring, refusals (not landed, open reversal exists, id now taken), the reverses link both ways (proposal_links, #1624), and the original moving to reversed when the reversal lands, also in part."
-  attributes:
-    targetType: application-component
-    priority: critical
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/routes/test_proposal_reversal_routes.py
-        symbol: TestPlanning
-  metadata:
-    created_at: 2026-11-19T17:01:49.996Z
-    updated_at: 2026-11-19T17:01:49.996Z
-    version: 1
-testing.testcoveragetarget.one-review-page:
-  id: 8e4bb446-1ff3-46bc-b490-a9798acea6a7
-  path: testing.testcoveragetarget.one-review-page
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: One Review Page
-  description: "Proposal detail as the one review surface: source pane only when cited, the list's groupings, Select and bulk bar (hidden on gold checks), the inspector for every operation kind, reason buttons per kind, keys, ?selected= and the /review and ?op= redirects."
-  attributes:
-    targetType: ui-component
-    priority: critical
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/__tests__/ProposalReviewAgainstSource.test.tsx
-  metadata:
-    created_at: 2026-11-19T17:01:49.996Z
-    updated_at: 2026-11-19T17:01:49.996Z
-    version: 1
-testing.testcoveragetarget.pane-rails:
-  id: 2b23489f-c273-4236-b17c-1fbbb865e902
-  path: testing.testcoveragetarget.pane-rails
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Pane Rails
-  description: "Folding the source or list pane to a rail: the map, notch and position, [ and ] keys, one rail at a time, the list never folds without source text, J/K and A/X while folded, the choice remembered."
-  attributes:
-    targetType: library
-    priority: medium
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/__tests__/ProposalPaneRails.test.tsx
-  metadata:
-    created_at: 2026-11-19T17:01:49.996Z
-    updated_at: 2026-11-19T17:01:49.996Z
+    created_at: 2026-03-24T09:21:39.202Z
+    updated_at: 2026-03-24T09:21:39.202Z
     version: 1
 testing.testcoveragetarget.wide-diff-overlay:
   id: e7c09edb-c083-43a3-8cd7-6e846aa31c49
@@ -517,120 +633,4 @@ testing.testcoveragetarget.wide-diff-overlay:
   metadata:
     created_at: 2026-11-19T17:01:49.996Z
     updated_at: 2026-11-19T17:01:49.996Z
-    version: 1
-testing.testcoveragetarget.revert-and-reversal-ui:
-  id: 70063fe9-dd24-41d3-b5d0-7db40eb36448
-  path: testing.testcoveragetarget.revert-and-reversal-ui
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Revert and Reversal UI
-  description: The Revert control by landing state, the in-place revert dialog listing overwritten edits, the propose-reversal dialog, and the lineage rail's reversal nodes (reversal open, reversed by with N of M changes reversed).
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/__tests__/ProposalReversal.test.tsx
-  metadata:
-    created_at: 2026-11-19T17:01:49.996Z
-    updated_at: 2026-11-19T17:01:49.996Z
-    version: 1
-testing.testcoveragetarget.anchored-text-edits:
-  id: 3874b539-24aa-4db6-8d74-20d4c681c498
-  path: testing.testcoveragetarget.anchored-text-edits
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Anchored text edits
-  description: apply_text_edits (insert, replace, delete; missing and ambiguous anchors; order); propose and amend resolve edits and refuse bad anchors; apply reapplies edits to text changed since the proposal, keeps that change and records what it applied to; an anchor that no longer matches makes the operation stale and apply fails as target_changed naming it; propose_changes over MCP and POST /proposals take edits; the review inspector notes an edited field and the stale cause.
-  attributes:
-    targetType: api-endpoint
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/unit/domain/versioning/test_proposal_text_edits.py
-  metadata:
-    created_at: 2026-11-25T02:12:36.073Z
-    updated_at: 2026-11-25T02:12:36.073Z
-    version: 1
-testing.testcoveragetarget.proposal-search-and-short-id:
-  id: 391c39d8-26c9-4030-9a28-b1f5621617a7
-  path: testing.testcoveragetarget.proposal-search-and-short-id
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Proposal search and short id
-  description: ProposalFilter.query (words in title or rationale, id prefixes of 4+ hex characters, dashes, case) in test_proposal_filter_query.py, and GET /api/proposals?q= with its total in test_proposals_routes.py.
-  attributes:
-    targetType: api-endpoint
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/unit/domain/test_proposal_filter_query.py
-  metadata:
-    created_at: 2026-12-01T14:41:08.714Z
-    updated_at: 2026-12-01T14:41:08.714Z
-    version: 1
-testing.testcoveragetarget.mapping-pages:
-  id: 18ab6ac1-ed52-4da6-8f5b-b381eb7b6cd9
-  path: testing.testcoveragetarget.mapping-pages
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Mapping Pages
-  description: The mapping page's rules by kind and flagged rules, the taxonomy page's mappings list, 'Used by mapping rules' on classes, the review renderer for mapping and mapping-rule operations, and the E2E that reviews and accepts a rule operation.
-  attributes:
-    targetType: ui-component
-    priority: high
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/routes/app/schema/__tests__/-mappings.test.tsx
-  metadata:
-    created_at: 2026-12-01T21:36:17.108Z
-    updated_at: 2026-12-01T21:36:17.108Z
-    version: 1
-testing.testcoveragetarget.advocates:
-  id: 6cb0a5f2-6349-4de7-9c31-03389de1b833
-  path: testing.testcoveragetarget.advocates
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Advocates
-  description: Domain unit tests with fake ports (staleness, digest, panel), the pipeline over a recorded LLM cassette, repository and route tests, MCP tool tests, UI component tests for the Advocates page and a taxonomy's panel (AdvocatesPage, TaxonomyPanelEditor) and for the review surface.
-  attributes:
-    targetType: application-component
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/unit/domain/advocacy/test_advocate_service.py
-      - file: local-server/tests/integration/test_advocate_repository.py
-      - file: local-server/tests/unit/domain/advocacy/test_opinion_service.py
-      - file: local-server/tests/integration/test_advocate_opinions.py
-      - file: ux/src/components/advocates/__tests__/AdvocatesPage.test.tsx
-      - file: ux/src/components/advocates/__tests__/TaxonomyPanelEditor.test.tsx
-  metadata:
-    created_at: 2026-11-29T10:54:56.463Z
-    updated_at: 2026-11-29T10:54:56.463Z
-    version: 1
-testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called:
-  id: 93c433c3-43cb-46f2-b2d9-9712ace91584
-  path: testing.testcoveragetarget.proposal-api-reads-the-way-it-is-called
-  spec_node_id: testing.testcoveragetarget
-  type: testcoveragetarget
-  layer_id: testing
-  name: Proposal API reads the way it is called
-  description: Unknown query parameters refused, the status filter, seq defaulting, review_url and the short-id get in test_proposal_api_reads_as_called.py; the guard in test_query_params.py; ProposalService.get's prefix resolution in test_proposal_service.py; the UI's parameter names against the OpenAPI spec in ux/src/api/__tests__/queryParams.test.ts.
-  attributes:
-    targetType: api-endpoint
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/routes/test_proposal_api_reads_as_called.py
-        symbol: TestUnknownQueryParameters
-  metadata:
-    created_at: 2026-12-08T21:22:22.391Z
-    updated_at: 2026-12-08T21:22:22.391Z
     version: 1

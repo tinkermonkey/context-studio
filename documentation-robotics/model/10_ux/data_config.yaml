@@ -1,3 +1,38 @@
+ux.dataconfig.pane-rail-preference:
+  id: 99cabef0-ea7b-4aa5-99ab-58ffe9813012
+  path: ux.dataconfig.pane-rail-preference
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: Pane Rail Preference
+  description: Which left pane is folded, remembered per viewer in local storage.
+  attributes:
+    source: local-storage
+    target: ux.librarycomponent.pane-rail
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/paneFold.ts
+        symbol: usePaneFold
+  accepted_gaps:
+    - direction: outgoing
+      predicate: maps-to
+      other_spec_node_id: api.response
+      reason: A per-viewer UI preference kept in local storage; no API behind it.
+      decided_by: agent
+      decided_at: 2026-11-19T17:02:36.894Z
+      changeset: changeset-1795107225483-xwgktrnaj
+    - direction: incoming
+      predicate: binds-to
+      other_spec_node_id: ux.subview
+      reason: Bound by the proposal detail view and its two rail instances, which own the fold state; no subview reads it.
+      decided_by: agent
+      decided_at: 2026-11-19T17:02:37.569Z
+      changeset: changeset-1795107225483-xwgktrnaj
+  metadata:
+    created_at: 2026-11-19T17:00:51.604Z
+    updated_at: 2026-11-19T17:00:51.604Z
+    version: 1
 ux.dataconfig.use-accept-rest:
   id: f292237a-eb95-4af6-9012-a296c905e221
   path: ux.dataconfig.use-accept-rest
@@ -78,6 +113,74 @@ ux.dataconfig.use-add-source:
     created_at: 2026-11-19T15:50:49.276Z
     updated_at: 2026-11-19T15:50:49.276Z
     version: 1
+ux.dataconfig.use-advocate-hit-rates:
+  id: 5de7285a-2c5a-4488-8260-5f961ffe3bee
+  path: ux.dataconfig.use-advocate-hit-rates
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useAdvocateHitRates
+  description: "#2025: an advocate's hit rate over all versions and per persona version, read with the advocate (hit_rate, version_hit_rates) by useAdvocates."
+  attributes:
+    source: api
+    target: advocate.hit_rate, advocate.version_hit_rates
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/advocates.ts
+        symbol: useAdvocates
+  metadata:
+    created_at: 2026-12-05T13:11:08.313Z
+    updated_at: 2026-12-05T13:11:08.313Z
+    version: 1
+ux.dataconfig.use-advocates:
+  id: aa602108-2604-4633-8e38-0e8fcfb17e56
+  path: ux.dataconfig.use-advocates
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useAdvocates
+  description: GET /api/advocates (include_retired when asked).
+  attributes:
+    source: api
+    target: api.operation.list-advocates
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: useAdvocates
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
+ux.dataconfig.use-agree-with-claim:
+  id: 65e796f8-ec71-4a15-987c-05a64a41217f
+  path: ux.dataconfig.use-agree-with-claim
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useAgreeWithClaim
+  description: POST /api/claims/{claim_id}/agree.
+  attributes:
+    source: api
+    target: claim
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/claims/useClaimMutations.ts
+        symbol: useAgreeWithClaim
+  accepted_gaps:
+    - direction: incoming
+      predicate: binds-to
+      other_spec_node_id: ux.view
+      reason: Agree is offered in the claim inspector (a subview) for the selected claim; the Claims view itself does not call it.
+      decided_by: agent
+      decided_at: 2026-12-05T13:13:10.434Z
+      changeset: changeset-1796476224930-761buatko
+  metadata:
+    created_at: 2026-12-05T13:11:08.313Z
+    updated_at: 2026-12-05T13:11:08.313Z
+    version: 1
 ux.dataconfig.use-all-change-proposals:
   id: 5320183c-c548-41af-b1bf-00525851d229
   path: ux.dataconfig.use-all-change-proposals
@@ -97,6 +200,26 @@ ux.dataconfig.use-all-change-proposals:
   metadata:
     created_at: 2026-11-19T15:50:49.276Z
     updated_at: 2026-11-19T15:50:49.276Z
+    version: 1
+ux.dataconfig.use-amend-change-proposal:
+  id: db44fa59-34d3-49a5-a4a9-a81916eb14e2
+  path: ux.dataconfig.use-amend-change-proposal
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useAmendChangeProposal
+  description: POST /api/proposals/{proposal_id}/amend.
+  attributes:
+    source: api
+    target: POST /api/proposals/{proposal_id}/amend
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+        symbol: useAmendChangeProposal
+  metadata:
+    created_at: 2026-12-03T16:30:19.147Z
+    updated_at: 2026-12-03T16:30:19.147Z
     version: 1
 ux.dataconfig.use-apply-change-proposal:
   id: 7fc6e0ab-5211-4764-9e26-19f4b7df27b9
@@ -138,6 +261,26 @@ ux.dataconfig.use-apply-run:
     created_at: 2026-11-19T15:50:49.276Z
     updated_at: 2026-11-19T15:50:49.276Z
     version: 1
+ux.dataconfig.use-ask-advocates:
+  id: b6690bcf-5eb0-41c9-bd11-7b42bb0adb55
+  path: ux.dataconfig.use-ask-advocates
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useAskAdvocates
+  description: Starts an advocate_review run on a proposal.
+  attributes:
+    source: api
+    target: api.operation.ask-advocates
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: useAskAdvocates
+  metadata:
+    created_at: 2026-12-04T15:00:41.177Z
+    updated_at: 2026-12-04T15:00:41.177Z
+    version: 1
 ux.dataconfig.use-attribute-definitions-by-ids:
   id: aa2565c0-061d-44a6-864f-0189c6e1f32b
   path: ux.dataconfig.use-attribute-definitions-by-ids
@@ -157,6 +300,26 @@ ux.dataconfig.use-attribute-definitions-by-ids:
   metadata:
     created_at: 2026-11-19T15:50:49.276Z
     updated_at: 2026-11-19T15:50:49.276Z
+    version: 1
+ux.dataconfig.use-attribute-definitions-of-classes:
+  id: fe5a2f72-1687-4fd5-8639-35eae2bfdc35
+  path: ux.dataconfig.use-attribute-definitions-of-classes
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useAttributeDefinitionsOfClasses
+  description: "GET /api/classes/{class_id}/attribute-definitions for several classes, one request each, under each class's key (so class mutations refresh it): the Review inspector reads an individual's class and its ancestors' attributes with it."
+  attributes:
+    source: api
+    target: api.operation.list-class-attribute-definitions
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/ontology/useClasses.ts
+        symbol: useAttributeDefinitionsOfClasses
+  metadata:
+    created_at: 2026-12-15T13:05:59.266Z
+    updated_at: 2026-12-15T13:05:59.266Z
     version: 1
 ux.dataconfig.use-build-graph:
   id: e6ad4fdf-9530-4644-b999-2ac52df61f65
@@ -317,6 +480,26 @@ ux.dataconfig.use-claim:
   metadata:
     created_at: 2026-11-19T15:50:49.276Z
     updated_at: 2026-11-19T15:50:49.276Z
+    version: 1
+ux.dataconfig.use-claim-categories:
+  id: 981bd983-ce99-449f-90a4-b5e7c3276e20
+  path: ux.dataconfig.use-claim-categories
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useClaimCategories
+  description: GET /api/claims/{claim_id}/categories.
+  attributes:
+    source: api
+    target: api.operation.get-claim-categories
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/claims/useClaims.ts
+        symbol: useClaimCategories
+  metadata:
+    created_at: 2026-12-03T15:49:42.225Z
+    updated_at: 2026-12-03T15:49:42.225Z
     version: 1
 ux.dataconfig.use-claims:
   id: 17350d8a-430a-425d-ab8d-9c984e974e71
@@ -517,6 +700,46 @@ ux.dataconfig.use-config:
   metadata:
     created_at: 2026-11-19T15:50:49.276Z
     updated_at: 2026-11-19T15:50:49.276Z
+    version: 1
+ux.dataconfig.use-create-advocate:
+  id: e1cd90f7-f7f9-4c5e-bd3d-1f5ce5f3c9a6
+  path: ux.dataconfig.use-create-advocate
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useCreateAdvocate
+  description: POST /api/advocates.
+  attributes:
+    source: api
+    target: api.operation.create-advocate
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: useCreateAdvocate
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
+ux.dataconfig.use-create-change-proposal:
+  id: 7ab342ba-0053-466e-9bac-37a2ca0a3538
+  path: ux.dataconfig.use-create-change-proposal
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useCreateChangeProposal
+  description: POST /api/proposals.
+  attributes:
+    source: api
+    target: POST /api/proposals
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+        symbol: useCreateChangeProposal
+  metadata:
+    created_at: 2026-12-03T16:30:19.147Z
+    updated_at: 2026-12-03T16:30:19.147Z
     version: 1
 ux.dataconfig.use-create-class:
   id: def8f477-4a42-4a36-8571-2af6a1186e1d
@@ -737,6 +960,26 @@ ux.dataconfig.use-decide-pair:
   metadata:
     created_at: 2026-11-19T15:50:49.276Z
     updated_at: 2026-11-19T15:50:49.276Z
+    version: 1
+ux.dataconfig.use-delete-attribute-definition:
+  id: 299a0c0a-8f1d-4875-a51d-f37f884a8766
+  path: ux.dataconfig.use-delete-attribute-definition
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useDeleteAttributeDefinition
+  description: DELETE /api/attribute-definitions/{attribute_definition_id}. On success refreshes the class attribute lists and the edge attribute lists.
+  attributes:
+    source: api
+    target: api.operation.delete-attribute-definition
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/ontology/useClasses.ts
+        symbol: useDeleteAttributeDefinition
+  metadata:
+    created_at: 2026-12-03T20:54:00.690Z
+    updated_at: 2026-12-03T20:54:00.690Z
     version: 1
 ux.dataconfig.use-delete-class:
   id: 896c3b67-ca4f-4f75-a45d-75346de4c803
@@ -962,6 +1205,26 @@ ux.dataconfig.use-edge-attributes:
     created_at: 2026-11-19T15:50:49.277Z
     updated_at: 2026-11-19T15:50:49.277Z
     version: 1
+ux.dataconfig.use-enqueue-batch-runs:
+  id: 039ed83e-0e53-4200-b872-c1528a4370df
+  path: ux.dataconfig.use-enqueue-batch-runs
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useEnqueueBatchRuns
+  description: "POST /api/pipelines/batches, then POST /api/pipelines/batches/{id}/runs: one run per spec in one batch."
+  attributes:
+    source: api
+    target: api.operation.enqueue-batch-runs
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/pipeline/usePipelineMutations.ts
+        symbol: useEnqueueBatchRuns
+  metadata:
+    created_at: 2026-11-24T13:56:46.248Z
+    updated_at: 2026-11-24T13:56:46.248Z
+    version: 1
 ux.dataconfig.use-entities-by-id:
   id: e8e8eb89-b97a-4a18-a708-12a63e3422dd
   path: ux.dataconfig.use-entities-by-id
@@ -981,6 +1244,26 @@ ux.dataconfig.use-entities-by-id:
   metadata:
     created_at: 2026-11-19T15:50:49.277Z
     updated_at: 2026-11-19T15:50:49.277Z
+    version: 1
+ux.dataconfig.use-entity-changes:
+  id: 8ddae2ba-3d75-4bc1-870d-a4334a68cb5c
+  path: ux.dataconfig.use-entity-changes
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useEntityChanges
+  description: GET /api/v1/versioning/changes/{entity_id}.
+  attributes:
+    source: api
+    target: api.operation.get-change-history-by-entity
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/versioning/index.ts
+        symbol: useEntityChanges
+  metadata:
+    created_at: 2026-12-13T20:11:42.410Z
+    updated_at: 2026-12-13T20:11:42.410Z
     version: 1
 ux.dataconfig.use-entity-counts:
   id: 30a791ef-83ac-4861-ac76-ec77f31cffcb
@@ -1082,6 +1365,26 @@ ux.dataconfig.use-export-claims:
     created_at: 2026-11-19T15:50:49.277Z
     updated_at: 2026-11-19T15:50:49.277Z
     version: 1
+ux.dataconfig.use-export-gold:
+  id: 3156ecae-63e2-439a-9d6f-201c67ff7e62
+  path: ux.dataconfig.use-export-gold
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useExportGold
+  description: "GET /api/taxonomies/{taxonomy_id}/gold/export: downloads the taxonomy's gold as JSONL."
+  attributes:
+    source: api
+    target: api.operation.export-gold
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/proposals/useExportGold.ts
+        symbol: useExportGold
+  metadata:
+    created_at: 2026-12-04T17:25:57.906Z
+    updated_at: 2026-12-04T17:25:57.906Z
+    version: 1
 ux.dataconfig.use-extract-source:
   id: 6598619a-677a-4390-8d2a-77d06caa14da
   path: ux.dataconfig.use-extract-source
@@ -1121,6 +1424,26 @@ ux.dataconfig.use-extraction-run:
   metadata:
     created_at: 2026-11-19T15:50:49.277Z
     updated_at: 2026-11-19T15:50:49.277Z
+    version: 1
+ux.dataconfig.use-flag-schema-change:
+  id: 3b007f2b-8e8e-4cf7-9dbe-47dd90ada6f6
+  path: ux.dataconfig.use-flag-schema-change
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useFlagSchemaChange
+  description: POST /api/proposals/{proposal_id}/operations/{operation_id}/schema-change; invalidates the proposal, its decisions and the taxonomy's claims.
+  attributes:
+    source: api
+    target: /api/proposals/{proposal_id}/operations/{operation_id}/schema-change
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+        symbol: useFlagSchemaChange
+  metadata:
+    created_at: 2026-12-13T15:22:15.066Z
+    updated_at: 2026-12-13T15:22:15.066Z
     version: 1
 ux.dataconfig.use-graph-metrics:
   id: f00876d5-296e-4453-8887-2432f26c25eb
@@ -1362,6 +1685,66 @@ ux.dataconfig.use-individuals-in-classes:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
     version: 1
+ux.dataconfig.use-inspector-model:
+  id: 71644fa2-805f-4aaa-83a6-70d5d04e7614
+  path: ux.dataconfig.use-inspector-model
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useInspectorModel
+  description: Derives the inspector's data for any operation of a proposal (pills, evidence, the change, why, decided record, verbs, applicable reason codes) from the proposal and the entities it names.
+  attributes:
+    source: state
+    target: api.response.change-proposal-response
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/useInspectorModel.ts
+        symbol: useInspectorModel
+  metadata:
+    created_at: 2026-11-19T17:00:51.604Z
+    updated_at: 2026-11-19T17:00:51.604Z
+    version: 1
+ux.dataconfig.use-litmus-tests:
+  id: f5f35cae-bb92-4e11-abf0-a74789ffd54e
+  path: ux.dataconfig.use-litmus-tests
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useLitmusTests
+  description: GET /api/litmus-tests?entity_id= for each entity given.
+  attributes:
+    source: api
+    target: api.operation.list-litmus-tests
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/litmus/index.ts
+        symbol: useLitmusTests
+  metadata:
+    created_at: 2026-12-05T00:26:08.071Z
+    updated_at: 2026-12-05T00:26:08.071Z
+    version: 1
+ux.dataconfig.use-litmus-tests-by-ids:
+  id: cded946b-e932-457b-9e03-134e54c2c9be
+  path: ux.dataconfig.use-litmus-tests-by-ids
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useLitmusTestsByIds
+  description: GET /api/litmus-tests/{test_id} for each test id given (the tests litmus operations name by id), for their question.
+  attributes:
+    source: api
+    target: /api/litmus-tests/{test_id}
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/litmus/index.ts
+        symbol: useLitmusTestsByIds
+  metadata:
+    created_at: 2026-12-05T01:45:34.466Z
+    updated_at: 2026-12-05T01:45:34.466Z
+    version: 1
 ux.dataconfig.use-load-demo-dataset:
   id: b0cbbc41-b561-47f8-b341-db93e11e3347
   path: ux.dataconfig.use-load-demo-dataset
@@ -1382,6 +1765,126 @@ ux.dataconfig.use-load-demo-dataset:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
     version: 1
+ux.dataconfig.use-mapping:
+  id: 9962b072-2c46-4a8f-a52a-cbe6b9a92859
+  path: ux.dataconfig.use-mapping
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useMapping
+  description: GET /api/mappings/{mapping_id}.
+  attributes:
+    source: api
+    target: GET /api/mappings/{mapping_id}
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/mappings/index.ts
+        symbol: useMapping
+  metadata:
+    created_at: 2026-12-01T21:35:52.068Z
+    updated_at: 2026-12-01T21:35:52.068Z
+    version: 1
+ux.dataconfig.use-mapping-check:
+  id: 92843190-e0ce-4443-97f5-712b499df31e
+  path: ux.dataconfig.use-mapping-check
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useMappingCheck
+  description: GET /api/mappings/{mapping_id}/check.
+  attributes:
+    source: api
+    target: GET /api/mappings/{mapping_id}/check
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/mappings/index.ts
+        symbol: useMappingCheck
+  metadata:
+    created_at: 2026-12-01T21:35:52.068Z
+    updated_at: 2026-12-01T21:35:52.068Z
+    version: 1
+ux.dataconfig.use-mapping-choices:
+  id: bcb8ac2f-e7f6-4ea0-86d2-ba5376b5ae00
+  path: ux.dataconfig.use-mapping-choices
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useMappingChoices
+  description: GET /api/mappings/{mapping_id}/choices.
+  attributes:
+    source: api
+    target: GET /api/mappings/{mapping_id}/choices
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/mappings/index.ts
+        symbol: useMappingChoices
+  metadata:
+    created_at: 2026-12-03T16:30:19.147Z
+    updated_at: 2026-12-03T16:30:19.147Z
+    version: 1
+ux.dataconfig.use-mapping-rules-at-risk:
+  id: 20897079-636a-4d73-a548-e57d9e9cfd45
+  path: ux.dataconfig.use-mapping-rules-at-risk
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useMappingRulesAtRisk
+  description: GET /api/mappings/{mapping_id}/at-risk.
+  attributes:
+    source: api
+    target: /api/mappings/{mapping_id}/at-risk
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/mappings/index.ts
+        symbol: useMappingRulesAtRisk
+  metadata:
+    created_at: 2026-12-03T19:01:39.946Z
+    updated_at: 2026-12-03T19:01:39.946Z
+    version: 1
+ux.dataconfig.use-mapping-uses:
+  id: cc2cfb0c-a9ff-47cc-9412-d350bc6bfe11
+  path: ux.dataconfig.use-mapping-uses
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useMappingUses
+  description: GET /api/mappings/uses.
+  attributes:
+    source: api
+    target: api.operation.list-mapping-uses
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/mappings/index.ts
+        symbol: useMappingUses
+  metadata:
+    created_at: 2026-12-01T21:35:52.068Z
+    updated_at: 2026-12-01T21:35:52.068Z
+    version: 1
+ux.dataconfig.use-mappings:
+  id: a44c9b3b-5f54-42c3-bbd0-315fac50736e
+  path: ux.dataconfig.use-mappings
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useMappings
+  description: GET /api/mappings (a taxonomy's mappings).
+  attributes:
+    source: api
+    target: GET /api/mappings
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/mappings/index.ts
+        symbol: useMappings
+  metadata:
+    created_at: 2026-12-01T21:35:52.068Z
+    updated_at: 2026-12-01T21:35:52.068Z
+    version: 1
 ux.dataconfig.use-mcp-connection:
   id: b0caae85-ad52-4b39-b744-3f7c36ac6854
   path: ux.dataconfig.use-mcp-connection
@@ -1401,6 +1904,26 @@ ux.dataconfig.use-mcp-connection:
   metadata:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
+    version: 1
+ux.dataconfig.use-measure-litmus-test:
+  id: ea480afe-c1f9-4098-b40a-5a1f6d1287cf
+  path: ux.dataconfig.use-measure-litmus-test
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useMeasureLitmusTest
+  description: POST /api/litmus-tests/{test_id}/measure; refreshes the litmus test lists after.
+  attributes:
+    source: api
+    target: api.operation.measure-litmus-test
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/litmus/index.ts
+        symbol: useMeasureLitmusTest
+  metadata:
+    created_at: 2026-12-05T00:26:08.071Z
+    updated_at: 2026-12-05T00:26:08.071Z
     version: 1
 ux.dataconfig.use-move-class:
   id: 2b269727-930d-4f1c-ad2b-cca7cae10220
@@ -1441,6 +1964,26 @@ ux.dataconfig.use-move-scheme:
   metadata:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
+    version: 1
+ux.dataconfig.use-panel:
+  id: 1392a2d3-a169-437c-965d-2dbd4d34e106
+  path: ux.dataconfig.use-panel
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: usePanel
+  description: GET /api/taxonomies/{taxonomy_id}/advocates.
+  attributes:
+    source: api
+    target: api.operation.get-panel
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: usePanel
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
     version: 1
 ux.dataconfig.use-parameter-bounds:
   id: d8002ba5-79ee-4260-8a28-afad71ea4031
@@ -1622,6 +2165,26 @@ ux.dataconfig.use-predicates-by-ids:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
     version: 1
+ux.dataconfig.use-preview-change-proposal:
+  id: e41805de-650e-44b4-9bf6-937d9556a390
+  path: ux.dataconfig.use-preview-change-proposal
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: usePreviewChangeProposal
+  description: "POST /api/proposals?dry_run=true: the proposal as it would be stored (blockers, mapping_in_use with suggested fixes), nothing stored."
+  attributes:
+    source: api
+    target: api.operation.create-proposal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/proposals/useProposals.ts
+        symbol: usePreviewChangeProposal
+  metadata:
+    created_at: 2026-12-03T20:11:29.857Z
+    updated_at: 2026-12-03T20:11:29.857Z
+    version: 1
 ux.dataconfig.use-properties:
   id: db41ed6f-a423-4ddb-9440-038be4946d7f
   path: ux.dataconfig.use-properties
@@ -1701,6 +2264,102 @@ ux.dataconfig.use-proposal-decisions:
   metadata:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
+    version: 1
+ux.dataconfig.use-proposal-opinions:
+  id: 9ae973b3-c0be-4192-8ec5-e486563f91f5
+  path: ux.dataconfig.use-proposal-opinions
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useProposalOpinions
+  description: Reads a proposal's opinions, re-reading every two seconds while a run asks.
+  attributes:
+    source: api
+    target: api.operation.list-proposal-opinions
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: useProposalOpinions
+  metadata:
+    created_at: 2026-12-04T15:00:41.177Z
+    updated_at: 2026-12-04T15:00:41.177Z
+    version: 1
+ux.dataconfig.use-propose-reversal:
+  id: b7aa8378-6f6f-4389-a828-fdb4e775f4c7
+  path: ux.dataconfig.use-propose-reversal
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useProposeReversal
+  description: POST /api/proposals/{proposal_id}/reversal.
+  attributes:
+    source: api
+    target: api.operation.propose-reversal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+        symbol: useProposeReversal
+  accepted_gaps:
+    - direction: outgoing
+      predicate: maps-to
+      other_spec_node_id: api.requestbody
+      reason: The mutation sends no body (POST /reversal takes only the path id).
+      decided_by: agent
+      decided_at: 2026-11-19T17:02:36.245Z
+      changeset: changeset-1795107225483-xwgktrnaj
+  metadata:
+    created_at: 2026-11-19T17:00:51.604Z
+    updated_at: 2026-11-19T17:00:51.604Z
+    version: 1
+ux.dataconfig.use-propose-review-why:
+  id: 9d80080f-380f-4ef7-a6a0-dcba4af4ee74
+  path: ux.dataconfig.use-propose-review-why
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useProposeReviewWhy
+  description: Mutation posting a reviewer's why to /api/proposals/{id}/why; caches the new proposal.
+  attributes:
+    source: api
+    target: api.operation.propose-review-why
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+        symbol: useProposeReviewWhy
+  metadata:
+    created_at: 2026-12-05T01:07:56.325Z
+    updated_at: 2026-12-05T01:07:56.325Z
+    version: 1
+ux.dataconfig.use-propose-rule-fixes:
+  id: fb1c2851-4e2c-4548-b59c-99703fa92430
+  path: ux.dataconfig.use-propose-rule-fixes
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: Use Propose Rule Fixes
+  description: "useProposeRuleFixes: the mutation behind Start a proposal on <taxonomy> (POST /api/proposals/rule-fixes); invalidates the proposal queries so the blocked change shows the proposal that must land first."
+  attributes:
+    source: api
+    target: /api/proposals/rule-fixes
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+        symbol: useProposeRuleFixes
+  accepted_gaps:
+    - direction: incoming
+      predicate: binds-to
+      other_spec_node_id: ux.view
+      reason: Bound by the blocked-change-fixes subview, which three views embed (review page, apply failure, delete drawer); no single view binds it.
+      decided_by: agent
+      decided_at: 2026-12-03T21:30:22.609Z
+      changeset: changeset-1796332485812-7oj9q5wa7
+  metadata:
+    created_at: 2026-12-03T21:15:15.950Z
+    updated_at: 2026-12-03T21:15:15.950Z
     version: 1
 ux.dataconfig.use-publish-diff-stats:
   id: 7778cad7-5277-494c-94af-3e65979f8664
@@ -1982,6 +2641,26 @@ ux.dataconfig.use-reorder-individual-classes:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
     version: 1
+ux.dataconfig.use-retire-advocate:
+  id: 747ca3cf-10bb-4fd6-b4c1-b96080652020
+  path: ux.dataconfig.use-retire-advocate
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useRetireAdvocate
+  description: DELETE /api/advocates/{advocate_id}.
+  attributes:
+    source: api
+    target: api.operation.retire-advocate
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: useRetireAdvocate
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
 ux.dataconfig.use-revert-run:
   id: 5bd62172-44ca-41f3-aa5a-0e1b766412c6
   path: ux.dataconfig.use-revert-run
@@ -2001,6 +2680,26 @@ ux.dataconfig.use-revert-run:
   metadata:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
+    version: 1
+ux.dataconfig.use-review-value:
+  id: b6fb8a63-5794-4f08-9897-77a635f32937
+  path: ux.dataconfig.use-review-value
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useReviewValue
+  description: GET /api/review-value.
+  attributes:
+    source: api
+    target: api.operation.get-review-value
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/proposals/useReviewValue.ts
+        symbol: useReviewValue
+  metadata:
+    created_at: 2026-12-04T21:40:57.736Z
+    updated_at: 2026-12-04T21:40:57.736Z
     version: 1
 ux.dataconfig.use-run-grounding-workflow:
   id: 1a89cf1c-c0aa-4834-9691-573b58dafea8
@@ -2061,6 +2760,26 @@ ux.dataconfig.use-run-wizard:
   metadata:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
+    version: 1
+ux.dataconfig.use-schema-graph-view:
+  id: b8d1ddf5-16d0-4bbb-bdd9-071105e7ac60
+  path: ux.dataconfig.use-schema-graph-view
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useSchemaGraphView
+  description: GET /api/graph/schema-view.
+  attributes:
+    source: api
+    target: api.operation.get-schema-graph-view
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/graph/index.ts
+        symbol: useSchemaGraphView
+  metadata:
+    created_at: 2026-12-13T19:17:43.323Z
+    updated_at: 2026-12-13T19:17:43.323Z
     version: 1
 ux.dataconfig.use-scheme:
   id: 057eebfb-4144-4d06-bf57-a7c327a98603
@@ -2162,6 +2881,26 @@ ux.dataconfig.use-schemes-by-ids:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
     version: 1
+ux.dataconfig.use-seats-by-advocate:
+  id: 11e82a1b-31dc-4b84-92f0-4f011fad8285
+  path: ux.dataconfig.use-seats-by-advocate
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useSeatsByAdvocate
+  description: GET /api/taxonomies/{taxonomy_id}/advocates for each taxonomy, combined into the taxonomies that seat each advocate.
+  attributes:
+    source: api
+    target: api.operation.get-panel
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: useSeatsByAdvocate
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
 ux.dataconfig.use-set-claim-verdict:
   id: 183168a0-6ebb-458c-9c11-1ea9bb5e596b
   path: ux.dataconfig.use-set-claim-verdict
@@ -2181,6 +2920,26 @@ ux.dataconfig.use-set-claim-verdict:
   metadata:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
+    version: 1
+ux.dataconfig.use-set-panel:
+  id: da1fa6d1-ccfc-4ed2-ab0d-c136014430fe
+  path: ux.dataconfig.use-set-panel
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useSetPanel
+  description: PUT /api/taxonomies/{taxonomy_id}/advocates.
+  attributes:
+    source: api
+    target: api.operation.set-panel
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: useSetPanel
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
     version: 1
 ux.dataconfig.use-set-property-relevance:
   id: 235ca319-9372-408f-ba7d-281289df3481
@@ -2322,6 +3081,26 @@ ux.dataconfig.use-sparql-query:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
     version: 1
+ux.dataconfig.use-start-from-scratch-review:
+  id: c3094e05-c845-49e8-a20a-75dfeb5f236d
+  path: ux.dataconfig.use-start-from-scratch-review
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useStartFromScratchReview
+  description: POST /api/sources/{source_id}/from-scratch.
+  attributes:
+    source: api
+    target: api.operation.start-from-scratch-review
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/sources/useStartFromScratchReview.ts
+        symbol: useStartFromScratchReview
+  metadata:
+    created_at: 2026-12-04T23:34:29.633Z
+    updated_at: 2026-12-04T23:34:29.633Z
+    version: 1
 ux.dataconfig.use-stats-trends:
   id: b378d141-de9f-469b-9810-399a25e65e28
   path: ux.dataconfig.use-stats-trends
@@ -2461,6 +3240,46 @@ ux.dataconfig.use-taxonomy-predicates:
   metadata:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
+    version: 1
+ux.dataconfig.use-update-advocate:
+  id: d0483061-0ffd-4957-8630-21f333f716cc
+  path: ux.dataconfig.use-update-advocate
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useUpdateAdvocate
+  description: PATCH /api/advocates/{advocate_id}.
+  attributes:
+    source: api
+    target: api.operation.update-advocate
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: useUpdateAdvocate
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
+ux.dataconfig.use-update-attribute-definition:
+  id: 49f3faca-17c9-4a7c-8a93-bed817e28a66
+  path: ux.dataconfig.use-update-attribute-definition
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useUpdateAttributeDefinition
+  description: PUT /api/attribute-definitions/{attribute_definition_id}, used to remove an allowed value (the remaining list). On success refreshes the class attribute lists and the edge attribute lists.
+  attributes:
+    source: api
+    target: api.operation.update-attribute-definition
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/ontology/useClasses.ts
+        symbol: useUpdateAttributeDefinition
+  metadata:
+    created_at: 2026-12-03T20:54:00.690Z
+    updated_at: 2026-12-03T20:54:00.690Z
     version: 1
 ux.dataconfig.use-update-class:
   id: 37517b3c-f414-48a4-b65c-55d57a653333
@@ -2621,823 +3440,4 @@ ux.dataconfig.use-update-taxonomy:
   metadata:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
-    version: 1
-ux.dataconfig.use-enqueue-batch-runs:
-  id: 039ed83e-0e53-4200-b872-c1528a4370df
-  path: ux.dataconfig.use-enqueue-batch-runs
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useEnqueueBatchRuns
-  description: "POST /api/pipelines/batches, then POST /api/pipelines/batches/{id}/runs: one run per spec in one batch."
-  attributes:
-    source: api
-    target: api.operation.enqueue-batch-runs
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/api/hooks/pipeline/usePipelineMutations.ts
-        symbol: useEnqueueBatchRuns
-  metadata:
-    created_at: 2026-11-24T13:56:46.248Z
-    updated_at: 2026-11-24T13:56:46.248Z
-    version: 1
-ux.dataconfig.use-inspector-model:
-  id: 71644fa2-805f-4aaa-83a6-70d5d04e7614
-  path: ux.dataconfig.use-inspector-model
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useInspectorModel
-  description: Derives the inspector's data for any operation of a proposal (pills, evidence, the change, why, decided record, verbs, applicable reason codes) from the proposal and the entities it names.
-  attributes:
-    source: state
-    target: api.response.change-proposal-response
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/review/useInspectorModel.ts
-        symbol: useInspectorModel
-  metadata:
-    created_at: 2026-11-19T17:00:51.604Z
-    updated_at: 2026-11-19T17:00:51.604Z
-    version: 1
-ux.dataconfig.use-propose-reversal:
-  id: b7aa8378-6f6f-4389-a828-fdb4e775f4c7
-  path: ux.dataconfig.use-propose-reversal
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useProposeReversal
-  description: POST /api/proposals/{proposal_id}/reversal.
-  attributes:
-    source: api
-    target: api.operation.propose-reversal
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
-        symbol: useProposeReversal
-  accepted_gaps:
-    - direction: outgoing
-      predicate: maps-to
-      other_spec_node_id: api.requestbody
-      reason: The mutation sends no body (POST /reversal takes only the path id).
-      decided_by: agent
-      decided_at: 2026-11-19T17:02:36.245Z
-      changeset: changeset-1795107225483-xwgktrnaj
-  metadata:
-    created_at: 2026-11-19T17:00:51.604Z
-    updated_at: 2026-11-19T17:00:51.604Z
-    version: 1
-ux.dataconfig.pane-rail-preference:
-  id: 99cabef0-ea7b-4aa5-99ab-58ffe9813012
-  path: ux.dataconfig.pane-rail-preference
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: Pane Rail Preference
-  description: Which left pane is folded, remembered per viewer in local storage.
-  attributes:
-    source: local-storage
-    target: ux.librarycomponent.pane-rail
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/review/paneFold.ts
-        symbol: usePaneFold
-  accepted_gaps:
-    - direction: outgoing
-      predicate: maps-to
-      other_spec_node_id: api.response
-      reason: A per-viewer UI preference kept in local storage; no API behind it.
-      decided_by: agent
-      decided_at: 2026-11-19T17:02:36.894Z
-      changeset: changeset-1795107225483-xwgktrnaj
-    - direction: incoming
-      predicate: binds-to
-      other_spec_node_id: ux.subview
-      reason: Bound by the proposal detail view and its two rail instances, which own the fold state; no subview reads it.
-      decided_by: agent
-      decided_at: 2026-11-19T17:02:37.569Z
-      changeset: changeset-1795107225483-xwgktrnaj
-  metadata:
-    created_at: 2026-11-19T17:00:51.604Z
-    updated_at: 2026-11-19T17:00:51.604Z
-    version: 1
-ux.dataconfig.use-mappings:
-  id: a44c9b3b-5f54-42c3-bbd0-315fac50736e
-  path: ux.dataconfig.use-mappings
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useMappings
-  description: GET /api/mappings (a taxonomy's mappings).
-  attributes:
-    source: api
-    target: GET /api/mappings
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/api/hooks/mappings/index.ts
-        symbol: useMappings
-  metadata:
-    created_at: 2026-12-01T21:35:52.068Z
-    updated_at: 2026-12-01T21:35:52.068Z
-    version: 1
-ux.dataconfig.use-mapping:
-  id: 9962b072-2c46-4a8f-a52a-cbe6b9a92859
-  path: ux.dataconfig.use-mapping
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useMapping
-  description: GET /api/mappings/{mapping_id}.
-  attributes:
-    source: api
-    target: GET /api/mappings/{mapping_id}
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/api/hooks/mappings/index.ts
-        symbol: useMapping
-  metadata:
-    created_at: 2026-12-01T21:35:52.068Z
-    updated_at: 2026-12-01T21:35:52.068Z
-    version: 1
-ux.dataconfig.use-mapping-check:
-  id: 92843190-e0ce-4443-97f5-712b499df31e
-  path: ux.dataconfig.use-mapping-check
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useMappingCheck
-  description: GET /api/mappings/{mapping_id}/check.
-  attributes:
-    source: api
-    target: GET /api/mappings/{mapping_id}/check
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/api/hooks/mappings/index.ts
-        symbol: useMappingCheck
-  metadata:
-    created_at: 2026-12-01T21:35:52.068Z
-    updated_at: 2026-12-01T21:35:52.068Z
-    version: 1
-ux.dataconfig.use-mapping-uses:
-  id: cc2cfb0c-a9ff-47cc-9412-d350bc6bfe11
-  path: ux.dataconfig.use-mapping-uses
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useMappingUses
-  description: GET /api/mappings/uses.
-  attributes:
-    source: api
-    target: api.operation.list-mapping-uses
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/api/hooks/mappings/index.ts
-        symbol: useMappingUses
-  metadata:
-    created_at: 2026-12-01T21:35:52.068Z
-    updated_at: 2026-12-01T21:35:52.068Z
-    version: 1
-ux.dataconfig.use-claim-categories:
-  id: 981bd983-ce99-449f-90a4-b5e7c3276e20
-  path: ux.dataconfig.use-claim-categories
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useClaimCategories
-  description: GET /api/claims/{claim_id}/categories.
-  attributes:
-    source: api
-    target: api.operation.get-claim-categories
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/claims/useClaims.ts
-        symbol: useClaimCategories
-  metadata:
-    created_at: 2026-12-03T15:49:42.225Z
-    updated_at: 2026-12-03T15:49:42.225Z
-    version: 1
-ux.dataconfig.use-mapping-choices:
-  id: bcb8ac2f-e7f6-4ea0-86d2-ba5376b5ae00
-  path: ux.dataconfig.use-mapping-choices
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useMappingChoices
-  description: GET /api/mappings/{mapping_id}/choices.
-  attributes:
-    source: api
-    target: GET /api/mappings/{mapping_id}/choices
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/mappings/index.ts
-        symbol: useMappingChoices
-  metadata:
-    created_at: 2026-12-03T16:30:19.147Z
-    updated_at: 2026-12-03T16:30:19.147Z
-    version: 1
-ux.dataconfig.use-amend-change-proposal:
-  id: db44fa59-34d3-49a5-a4a9-a81916eb14e2
-  path: ux.dataconfig.use-amend-change-proposal
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useAmendChangeProposal
-  description: POST /api/proposals/{proposal_id}/amend.
-  attributes:
-    source: api
-    target: POST /api/proposals/{proposal_id}/amend
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
-        symbol: useAmendChangeProposal
-  metadata:
-    created_at: 2026-12-03T16:30:19.147Z
-    updated_at: 2026-12-03T16:30:19.147Z
-    version: 1
-ux.dataconfig.use-create-change-proposal:
-  id: 7ab342ba-0053-466e-9bac-37a2ca0a3538
-  path: ux.dataconfig.use-create-change-proposal
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useCreateChangeProposal
-  description: POST /api/proposals.
-  attributes:
-    source: api
-    target: POST /api/proposals
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
-        symbol: useCreateChangeProposal
-  metadata:
-    created_at: 2026-12-03T16:30:19.147Z
-    updated_at: 2026-12-03T16:30:19.147Z
-    version: 1
-ux.dataconfig.use-mapping-rules-at-risk:
-  id: 20897079-636a-4d73-a548-e57d9e9cfd45
-  path: ux.dataconfig.use-mapping-rules-at-risk
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useMappingRulesAtRisk
-  description: GET /api/mappings/{mapping_id}/at-risk.
-  attributes:
-    source: api
-    target: /api/mappings/{mapping_id}/at-risk
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/mappings/index.ts
-        symbol: useMappingRulesAtRisk
-  metadata:
-    created_at: 2026-12-03T19:01:39.946Z
-    updated_at: 2026-12-03T19:01:39.946Z
-    version: 1
-ux.dataconfig.use-preview-change-proposal:
-  id: e41805de-650e-44b4-9bf6-937d9556a390
-  path: ux.dataconfig.use-preview-change-proposal
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: usePreviewChangeProposal
-  description: "POST /api/proposals?dry_run=true: the proposal as it would be stored (blockers, mapping_in_use with suggested fixes), nothing stored."
-  attributes:
-    source: api
-    target: api.operation.create-proposal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/proposals/useProposals.ts
-        symbol: usePreviewChangeProposal
-  metadata:
-    created_at: 2026-12-03T20:11:29.857Z
-    updated_at: 2026-12-03T20:11:29.857Z
-    version: 1
-ux.dataconfig.use-delete-attribute-definition:
-  id: 299a0c0a-8f1d-4875-a51d-f37f884a8766
-  path: ux.dataconfig.use-delete-attribute-definition
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useDeleteAttributeDefinition
-  description: DELETE /api/attribute-definitions/{attribute_definition_id}. On success refreshes the class attribute lists and the edge attribute lists.
-  attributes:
-    source: api
-    target: api.operation.delete-attribute-definition
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/ontology/useClasses.ts
-        symbol: useDeleteAttributeDefinition
-  metadata:
-    created_at: 2026-12-03T20:54:00.690Z
-    updated_at: 2026-12-03T20:54:00.690Z
-    version: 1
-ux.dataconfig.use-update-attribute-definition:
-  id: 49f3faca-17c9-4a7c-8a93-bed817e28a66
-  path: ux.dataconfig.use-update-attribute-definition
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useUpdateAttributeDefinition
-  description: PUT /api/attribute-definitions/{attribute_definition_id}, used to remove an allowed value (the remaining list). On success refreshes the class attribute lists and the edge attribute lists.
-  attributes:
-    source: api
-    target: api.operation.update-attribute-definition
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/ontology/useClasses.ts
-        symbol: useUpdateAttributeDefinition
-  metadata:
-    created_at: 2026-12-03T20:54:00.690Z
-    updated_at: 2026-12-03T20:54:00.690Z
-    version: 1
-ux.dataconfig.use-propose-rule-fixes:
-  id: fb1c2851-4e2c-4548-b59c-99703fa92430
-  path: ux.dataconfig.use-propose-rule-fixes
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: Use Propose Rule Fixes
-  description: "useProposeRuleFixes: the mutation behind Start a proposal on <taxonomy> (POST /api/proposals/rule-fixes); invalidates the proposal queries so the blocked change shows the proposal that must land first."
-  attributes:
-    source: api
-    target: /api/proposals/rule-fixes
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
-        symbol: useProposeRuleFixes
-  accepted_gaps:
-    - direction: incoming
-      predicate: binds-to
-      other_spec_node_id: ux.view
-      reason: Bound by the blocked-change-fixes subview, which three views embed (review page, apply failure, delete drawer); no single view binds it.
-      decided_by: agent
-      decided_at: 2026-12-03T21:30:22.609Z
-      changeset: changeset-1796332485812-7oj9q5wa7
-  metadata:
-    created_at: 2026-12-03T21:15:15.950Z
-    updated_at: 2026-12-03T21:15:15.950Z
-    version: 1
-ux.dataconfig.use-advocates:
-  id: aa602108-2604-4633-8e38-0e8fcfb17e56
-  path: ux.dataconfig.use-advocates
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useAdvocates
-  description: GET /api/advocates (include_retired when asked).
-  attributes:
-    source: api
-    target: api.operation.list-advocates
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/advocates/index.ts
-        symbol: useAdvocates
-  metadata:
-    created_at: 2026-12-03T22:51:02.318Z
-    updated_at: 2026-12-03T22:51:02.318Z
-    version: 1
-ux.dataconfig.use-panel:
-  id: 1392a2d3-a169-437c-965d-2dbd4d34e106
-  path: ux.dataconfig.use-panel
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: usePanel
-  description: GET /api/taxonomies/{taxonomy_id}/advocates.
-  attributes:
-    source: api
-    target: api.operation.get-panel
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/advocates/index.ts
-        symbol: usePanel
-  metadata:
-    created_at: 2026-12-03T22:51:02.318Z
-    updated_at: 2026-12-03T22:51:02.318Z
-    version: 1
-ux.dataconfig.use-seats-by-advocate:
-  id: 11e82a1b-31dc-4b84-92f0-4f011fad8285
-  path: ux.dataconfig.use-seats-by-advocate
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useSeatsByAdvocate
-  description: GET /api/taxonomies/{taxonomy_id}/advocates for each taxonomy, combined into the taxonomies that seat each advocate.
-  attributes:
-    source: api
-    target: api.operation.get-panel
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/advocates/index.ts
-        symbol: useSeatsByAdvocate
-  metadata:
-    created_at: 2026-12-03T22:51:02.318Z
-    updated_at: 2026-12-03T22:51:02.318Z
-    version: 1
-ux.dataconfig.use-create-advocate:
-  id: e1cd90f7-f7f9-4c5e-bd3d-1f5ce5f3c9a6
-  path: ux.dataconfig.use-create-advocate
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useCreateAdvocate
-  description: POST /api/advocates.
-  attributes:
-    source: api
-    target: api.operation.create-advocate
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/advocates/index.ts
-        symbol: useCreateAdvocate
-  metadata:
-    created_at: 2026-12-03T22:51:02.318Z
-    updated_at: 2026-12-03T22:51:02.318Z
-    version: 1
-ux.dataconfig.use-update-advocate:
-  id: d0483061-0ffd-4957-8630-21f333f716cc
-  path: ux.dataconfig.use-update-advocate
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useUpdateAdvocate
-  description: PATCH /api/advocates/{advocate_id}.
-  attributes:
-    source: api
-    target: api.operation.update-advocate
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/advocates/index.ts
-        symbol: useUpdateAdvocate
-  metadata:
-    created_at: 2026-12-03T22:51:02.318Z
-    updated_at: 2026-12-03T22:51:02.318Z
-    version: 1
-ux.dataconfig.use-retire-advocate:
-  id: 747ca3cf-10bb-4fd6-b4c1-b96080652020
-  path: ux.dataconfig.use-retire-advocate
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useRetireAdvocate
-  description: DELETE /api/advocates/{advocate_id}.
-  attributes:
-    source: api
-    target: api.operation.retire-advocate
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/advocates/index.ts
-        symbol: useRetireAdvocate
-  metadata:
-    created_at: 2026-12-03T22:51:02.318Z
-    updated_at: 2026-12-03T22:51:02.318Z
-    version: 1
-ux.dataconfig.use-set-panel:
-  id: da1fa6d1-ccfc-4ed2-ab0d-c136014430fe
-  path: ux.dataconfig.use-set-panel
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useSetPanel
-  description: PUT /api/taxonomies/{taxonomy_id}/advocates.
-  attributes:
-    source: api
-    target: api.operation.set-panel
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/advocates/index.ts
-        symbol: useSetPanel
-  metadata:
-    created_at: 2026-12-03T22:51:02.318Z
-    updated_at: 2026-12-03T22:51:02.318Z
-    version: 1
-ux.dataconfig.use-proposal-opinions:
-  id: 9ae973b3-c0be-4192-8ec5-e486563f91f5
-  path: ux.dataconfig.use-proposal-opinions
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useProposalOpinions
-  description: Reads a proposal's opinions, re-reading every two seconds while a run asks.
-  attributes:
-    source: api
-    target: api.operation.list-proposal-opinions
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/advocates/index.ts
-        symbol: useProposalOpinions
-  metadata:
-    created_at: 2026-12-04T15:00:41.177Z
-    updated_at: 2026-12-04T15:00:41.177Z
-    version: 1
-ux.dataconfig.use-ask-advocates:
-  id: b6690bcf-5eb0-41c9-bd11-7b42bb0adb55
-  path: ux.dataconfig.use-ask-advocates
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useAskAdvocates
-  description: Starts an advocate_review run on a proposal.
-  attributes:
-    source: api
-    target: api.operation.ask-advocates
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/advocates/index.ts
-        symbol: useAskAdvocates
-  metadata:
-    created_at: 2026-12-04T15:00:41.177Z
-    updated_at: 2026-12-04T15:00:41.177Z
-    version: 1
-ux.dataconfig.use-export-gold:
-  id: 3156ecae-63e2-439a-9d6f-201c67ff7e62
-  path: ux.dataconfig.use-export-gold
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useExportGold
-  description: "GET /api/taxonomies/{taxonomy_id}/gold/export: downloads the taxonomy's gold as JSONL."
-  attributes:
-    source: api
-    target: api.operation.export-gold
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/proposals/useExportGold.ts
-        symbol: useExportGold
-  metadata:
-    created_at: 2026-12-04T17:25:57.906Z
-    updated_at: 2026-12-04T17:25:57.906Z
-    version: 1
-ux.dataconfig.use-review-value:
-  id: b6fb8a63-5794-4f08-9897-77a635f32937
-  path: ux.dataconfig.use-review-value
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useReviewValue
-  description: GET /api/review-value.
-  attributes:
-    source: api
-    target: api.operation.get-review-value
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/proposals/useReviewValue.ts
-        symbol: useReviewValue
-  metadata:
-    created_at: 2026-12-04T21:40:57.736Z
-    updated_at: 2026-12-04T21:40:57.736Z
-    version: 1
-ux.dataconfig.use-start-from-scratch-review:
-  id: c3094e05-c845-49e8-a20a-75dfeb5f236d
-  path: ux.dataconfig.use-start-from-scratch-review
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useStartFromScratchReview
-  description: POST /api/sources/{source_id}/from-scratch.
-  attributes:
-    source: api
-    target: api.operation.start-from-scratch-review
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/sources/useStartFromScratchReview.ts
-        symbol: useStartFromScratchReview
-  metadata:
-    created_at: 2026-12-04T23:34:29.633Z
-    updated_at: 2026-12-04T23:34:29.633Z
-    version: 1
-ux.dataconfig.use-litmus-tests:
-  id: f5f35cae-bb92-4e11-abf0-a74789ffd54e
-  path: ux.dataconfig.use-litmus-tests
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useLitmusTests
-  description: GET /api/litmus-tests?entity_id= for each entity given.
-  attributes:
-    source: api
-    target: api.operation.list-litmus-tests
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/litmus/index.ts
-        symbol: useLitmusTests
-  metadata:
-    created_at: 2026-12-05T00:26:08.071Z
-    updated_at: 2026-12-05T00:26:08.071Z
-    version: 1
-ux.dataconfig.use-measure-litmus-test:
-  id: ea480afe-c1f9-4098-b40a-5a1f6d1287cf
-  path: ux.dataconfig.use-measure-litmus-test
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useMeasureLitmusTest
-  description: POST /api/litmus-tests/{test_id}/measure; refreshes the litmus test lists after.
-  attributes:
-    source: api
-    target: api.operation.measure-litmus-test
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/litmus/index.ts
-        symbol: useMeasureLitmusTest
-  metadata:
-    created_at: 2026-12-05T00:26:08.071Z
-    updated_at: 2026-12-05T00:26:08.071Z
-    version: 1
-ux.dataconfig.use-propose-review-why:
-  id: 9d80080f-380f-4ef7-a6a0-dcba4af4ee74
-  path: ux.dataconfig.use-propose-review-why
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useProposeReviewWhy
-  description: Mutation posting a reviewer's why to /api/proposals/{id}/why; caches the new proposal.
-  attributes:
-    source: api
-    target: api.operation.propose-review-why
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
-        symbol: useProposeReviewWhy
-  metadata:
-    created_at: 2026-12-05T01:07:56.325Z
-    updated_at: 2026-12-05T01:07:56.325Z
-    version: 1
-ux.dataconfig.use-litmus-tests-by-ids:
-  id: cded946b-e932-457b-9e03-134e54c2c9be
-  path: ux.dataconfig.use-litmus-tests-by-ids
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useLitmusTestsByIds
-  description: GET /api/litmus-tests/{test_id} for each test id given (the tests litmus operations name by id), for their question.
-  attributes:
-    source: api
-    target: /api/litmus-tests/{test_id}
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/litmus/index.ts
-        symbol: useLitmusTestsByIds
-  metadata:
-    created_at: 2026-12-05T01:45:34.466Z
-    updated_at: 2026-12-05T01:45:34.466Z
-    version: 1
-ux.dataconfig.use-agree-with-claim:
-  id: 65e796f8-ec71-4a15-987c-05a64a41217f
-  path: ux.dataconfig.use-agree-with-claim
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useAgreeWithClaim
-  description: POST /api/claims/{claim_id}/agree.
-  attributes:
-    source: api
-    target: claim
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/api/hooks/claims/useClaimMutations.ts
-        symbol: useAgreeWithClaim
-  accepted_gaps:
-    - direction: incoming
-      predicate: binds-to
-      other_spec_node_id: ux.view
-      reason: Agree is offered in the claim inspector (a subview) for the selected claim; the Claims view itself does not call it.
-      decided_by: agent
-      decided_at: 2026-12-05T13:13:10.434Z
-      changeset: changeset-1796476224930-761buatko
-  metadata:
-    created_at: 2026-12-05T13:11:08.313Z
-    updated_at: 2026-12-05T13:11:08.313Z
-    version: 1
-ux.dataconfig.use-advocate-hit-rates:
-  id: 5de7285a-2c5a-4488-8260-5f961ffe3bee
-  path: ux.dataconfig.use-advocate-hit-rates
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useAdvocateHitRates
-  description: "#2025: an advocate's hit rate over all versions and per persona version, read with the advocate (hit_rate, version_hit_rates) by useAdvocates."
-  attributes:
-    source: api
-    target: advocate.hit_rate, advocate.version_hit_rates
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/api/hooks/advocates.ts
-        symbol: useAdvocates
-  metadata:
-    created_at: 2026-12-05T13:11:08.313Z
-    updated_at: 2026-12-05T13:11:08.313Z
-    version: 1
-ux.dataconfig.use-flag-schema-change:
-  id: 3b007f2b-8e8e-4cf7-9dbe-47dd90ada6f6
-  path: ux.dataconfig.use-flag-schema-change
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useFlagSchemaChange
-  description: POST /api/proposals/{proposal_id}/operations/{operation_id}/schema-change; invalidates the proposal, its decisions and the taxonomy's claims.
-  attributes:
-    source: api
-    target: /api/proposals/{proposal_id}/operations/{operation_id}/schema-change
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
-        symbol: useFlagSchemaChange
-  metadata:
-    created_at: 2026-12-13T15:22:15.066Z
-    updated_at: 2026-12-13T15:22:15.066Z
-    version: 1
-ux.dataconfig.use-schema-graph-view:
-  id: b8d1ddf5-16d0-4bbb-bdd9-071105e7ac60
-  path: ux.dataconfig.use-schema-graph-view
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useSchemaGraphView
-  description: GET /api/graph/schema-view.
-  attributes:
-    source: api
-    target: api.operation.get-schema-graph-view
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/graph/index.ts
-        symbol: useSchemaGraphView
-  metadata:
-    created_at: 2026-12-13T19:17:43.323Z
-    updated_at: 2026-12-13T19:17:43.323Z
-    version: 1
-ux.dataconfig.use-entity-changes:
-  id: 8ddae2ba-3d75-4bc1-870d-a4334a68cb5c
-  path: ux.dataconfig.use-entity-changes
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useEntityChanges
-  description: GET /api/v1/versioning/changes/{entity_id}.
-  attributes:
-    source: api
-    target: api.operation.get-change-history-by-entity
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/versioning/index.ts
-        symbol: useEntityChanges
-  metadata:
-    created_at: 2026-12-13T20:11:42.410Z
-    updated_at: 2026-12-13T20:11:42.410Z
-    version: 1
-ux.dataconfig.use-attribute-definitions-of-classes:
-  id: fe5a2f72-1687-4fd5-8639-35eae2bfdc35
-  path: ux.dataconfig.use-attribute-definitions-of-classes
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useAttributeDefinitionsOfClasses
-  description: "GET /api/classes/{class_id}/attribute-definitions for several classes, one request each, under each class's key (so class mutations refresh it): the Review inspector reads an individual's class and its ancestors' attributes with it."
-  attributes:
-    source: api
-    target: api.operation.list-class-attribute-definitions
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/ontology/useClasses.ts
-        symbol: useAttributeDefinitionsOfClasses
-  metadata:
-    created_at: 2026-12-15T13:05:59.266Z
-    updated_at: 2026-12-15T13:05:59.266Z
     version: 1

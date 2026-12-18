@@ -1,3 +1,21 @@
+motivation.value.every-fact-is-traceable:
+  id: 15e2aef5-1738-4d95-bbdd-4dfa5740b6a6
+  path: motivation.value.every-fact-is-traceable
+  spec_node_id: motivation.value
+  type: value
+  layer_id: motivation
+  name: Every Fact Is Traceable
+  description: "'Where did this come from?' is answerable for any fact from its page: source, passage, proposal and decision."
+  attributes:
+    valueType: strategic
+  source_reference:
+    provenance: manual
+    locations:
+      - file: documentation/field-guide/index.html
+  metadata:
+    created_at: 2026-11-19T16:14:23.186Z
+    updated_at: 2026-11-19T16:14:23.186Z
+    version: 1
 motivation.value.knowledge-reusability:
   id: dca663b0-076d-4ddb-95cb-f81a0306093c
   path: motivation.value.knowledge-reusability
@@ -44,24 +62,6 @@ motivation.value.reviewer-time-goes-to-judgment-calls:
   description: Mechanical changes clear in bulk by threshold, so the reviewer's time goes to the rows that need judgment.
   attributes:
     valueType: operational
-  source_reference:
-    provenance: manual
-    locations:
-      - file: documentation/field-guide/index.html
-  metadata:
-    created_at: 2026-11-19T16:14:23.186Z
-    updated_at: 2026-11-19T16:14:23.186Z
-    version: 1
-motivation.value.every-fact-is-traceable:
-  id: 15e2aef5-1738-4d95-bbdd-4dfa5740b6a6
-  path: motivation.value.every-fact-is-traceable
-  spec_node_id: motivation.value
-  type: value
-  layer_id: motivation
-  name: Every Fact Is Traceable
-  description: "'Where did this come from?' is answerable for any fact from its page: source, passage, proposal and decision."
-  attributes:
-    valueType: strategic
   source_reference:
     provenance: manual
     locations:

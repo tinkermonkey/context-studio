@@ -16,41 +16,19 @@ business.businessevent.entity-changed-event:
     created_at: 2026-03-24T09:22:25.252Z
     updated_at: 2026-03-24T09:22:25.252Z
     version: 1
-business.businessevent.sync-completed-event:
-  id: 45314c9b-c3a2-42d3-913b-372d6f315ebe
-  path: business.businessevent.sync-completed-event
+business.businessevent.proposal-amended:
+  id: b0221a5f-4731-41d7-8b25-5949edfa8927
+  path: business.businessevent.proposal-amended
   spec_node_id: business.businessevent
   type: businessevent
   layer_id: business
-  name: Sync Completed Event
-  description: Business event signalling successful synchronisation of the local knowledge graph to remote S3 storage via the sync adapter
+  name: Proposal Amended
+  description: The proposer changed, added or removed pending operations of its open proposal, or restated its title and rationale.
   attributes:
     type: external
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/sync
   metadata:
-    created_at: 2026-03-24T09:22:25.566Z
-    updated_at: 2026-03-24T09:22:25.566Z
-    version: 1
-business.businessevent.proposal-submitted:
-  id: 0bf57085-dfd4-4373-9c42-0035977421a7
-  path: business.businessevent.proposal-submitted
-  spec_node_id: business.businessevent
-  type: businessevent
-  layer_id: business
-  name: Proposal Submitted
-  description: A proposal arrives from any source (MCP, chat, pipeline, bundle, user).
-  attributes:
-    type: message
-  source_reference:
-    provenance: manual
-    locations:
-      - file: documentation/field-guide/index.html
-  metadata:
-    created_at: 2026-11-19T16:16:28.348Z
-    updated_at: 2026-11-19T16:16:28.348Z
+    created_at: 2026-11-24T12:40:02.838Z
+    updated_at: 2026-11-24T12:40:02.838Z
     version: 1
 business.businessevent.proposal-applied:
   id: ea88e5b2-4e79-4c13-b2d9-a27891ba7d5c
@@ -88,6 +66,25 @@ business.businessevent.proposal-landed:
     created_at: 2026-11-19T16:16:28.348Z
     updated_at: 2026-11-19T16:16:28.348Z
     version: 1
+business.businessevent.proposal-reversed:
+  id: 9bc75ea2-4540-4051-b92f-fc5e81266460
+  path: business.businessevent.proposal-reversed
+  spec_node_id: business.businessevent
+  type: businessevent
+  layer_id: business
+  name: Proposal Reversed
+  description: A proposal's reversal takes effect (decided with a change applied for an unlanded original, landed for a landed one); the original is marked reversed with how many of its changes were reversed.
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService._reverse_originals
+  metadata:
+    created_at: 2026-11-19T16:59:05.121Z
+    updated_at: 2026-11-19T16:59:05.121Z
+    version: 1
 business.businessevent.proposal-reverted:
   id: 23a808d7-048a-4c5e-a69d-9e554591e58c
   path: business.businessevent.proposal-reverted
@@ -98,6 +95,24 @@ business.businessevent.proposal-reverted:
   description: "An applied proposal's reversal takes effect: it is marked reversed, its applied decisions superseded and its provenance dropped."
   attributes:
     type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: documentation/field-guide/index.html
+  metadata:
+    created_at: 2026-11-19T16:16:28.348Z
+    updated_at: 2026-11-19T16:16:28.348Z
+    version: 1
+business.businessevent.proposal-submitted:
+  id: 0bf57085-dfd4-4373-9c42-0035977421a7
+  path: business.businessevent.proposal-submitted
+  spec_node_id: business.businessevent
+  type: businessevent
+  layer_id: business
+  name: Proposal Submitted
+  description: A proposal arrives from any source (MCP, chat, pipeline, bundle, user).
+  attributes:
+    type: message
   source_reference:
     provenance: manual
     locations:
@@ -120,36 +135,21 @@ business.businessevent.proposal-withdrawn:
     created_at: 2026-11-24T12:40:02.838Z
     updated_at: 2026-11-24T12:40:02.838Z
     version: 1
-business.businessevent.proposal-amended:
-  id: b0221a5f-4731-41d7-8b25-5949edfa8927
-  path: business.businessevent.proposal-amended
+business.businessevent.sync-completed-event:
+  id: 45314c9b-c3a2-42d3-913b-372d6f315ebe
+  path: business.businessevent.sync-completed-event
   spec_node_id: business.businessevent
   type: businessevent
   layer_id: business
-  name: Proposal Amended
-  description: The proposer changed, added or removed pending operations of its open proposal, or restated its title and rationale.
+  name: Sync Completed Event
+  description: Business event signalling successful synchronisation of the local knowledge graph to remote S3 storage via the sync adapter
   attributes:
     type: external
-  metadata:
-    created_at: 2026-11-24T12:40:02.838Z
-    updated_at: 2026-11-24T12:40:02.838Z
-    version: 1
-business.businessevent.proposal-reversed:
-  id: 9bc75ea2-4540-4051-b92f-fc5e81266460
-  path: business.businessevent.proposal-reversed
-  spec_node_id: business.businessevent
-  type: businessevent
-  layer_id: business
-  name: Proposal Reversed
-  description: A proposal's reversal takes effect (decided with a change applied for an unlanded original, landed for a landed one); the original is marked reversed with how many of its changes were reversed.
-  attributes:
-    type: internal
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService._reverse_originals
+      - file: local-server/adapters/sync
   metadata:
-    created_at: 2026-11-19T16:59:05.121Z
-    updated_at: 2026-11-19T16:59:05.121Z
+    created_at: 2026-03-24T09:22:25.566Z
+    updated_at: 2026-03-24T09:22:25.566Z
     version: 1

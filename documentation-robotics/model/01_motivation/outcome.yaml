@@ -1,20 +1,20 @@
-motivation.outcome.curated-domain-ontology:
-  id: 2189b11a-a74f-4435-a3f0-71fa2e8ce3df
-  path: motivation.outcome.curated-domain-ontology
+motivation.outcome.agents-use-the-curated-vocabulary:
+  id: 99134672-67cd-4d08-a993-173a91b75499
+  path: motivation.outcome.agents-use-the-curated-vocabulary
   spec_node_id: motivation.outcome
   type: outcome
   layer_id: motivation
-  name: Curated Domain Ontology
-  description: Reviewed, versioned schemas and datasets for the client projects (the DR spec as the mirrored taxonomy dr_spec, House, CS's own DR model as dataset context-studio), every change traceable to a proposal, a decision and, for extracted facts, a source passage.
+  name: Agents Use the Curated Vocabulary
+  description: Agents answer with the model's class and relationship names and propose new ones instead of inventing them.
   attributes:
-    status: achieved
+    status: in-progress
   source_reference:
     provenance: manual
     locations:
-      - file: rearchitecture/ontology_workbench_proposal.md
+      - file: documentation/field-guide/index.html
   metadata:
-    created_at: 2026-03-24T09:21:01.655Z
-    updated_at: 2026-03-24T09:21:01.655Z
+    created_at: 2026-11-19T16:14:23.185Z
+    updated_at: 2026-11-19T16:14:23.185Z
     version: 1
 motivation.outcome.client-changes-land-without-hand-edited-specs:
   id: 29c74cd4-e164-4447-8be7-84ac866d757d
@@ -34,23 +34,37 @@ motivation.outcome.client-changes-land-without-hand-edited-specs:
     created_at: 2026-11-19T16:14:23.185Z
     updated_at: 2026-11-19T16:14:23.185Z
     version: 1
-motivation.outcome.agents-use-the-curated-vocabulary:
-  id: 99134672-67cd-4d08-a993-173a91b75499
-  path: motivation.outcome.agents-use-the-curated-vocabulary
+motivation.outcome.curated-domain-ontology:
+  id: 2189b11a-a74f-4435-a3f0-71fa2e8ce3df
+  path: motivation.outcome.curated-domain-ontology
   spec_node_id: motivation.outcome
   type: outcome
   layer_id: motivation
-  name: Agents Use the Curated Vocabulary
-  description: Agents answer with the model's class and relationship names and propose new ones instead of inventing them.
+  name: Curated Domain Ontology
+  description: Reviewed, versioned schemas and datasets for the client projects (the DR spec as the mirrored taxonomy dr_spec, House, CS's own DR model as dataset context-studio), every change traceable to a proposal, a decision and, for extracted facts, a source passage.
   attributes:
-    status: in-progress
+    status: achieved
   source_reference:
     provenance: manual
     locations:
-      - file: documentation/field-guide/index.html
+      - file: rearchitecture/ontology_workbench_proposal.md
   metadata:
-    created_at: 2026-11-19T16:14:23.185Z
-    updated_at: 2026-11-19T16:14:23.185Z
+    created_at: 2026-03-24T09:21:01.655Z
+    updated_at: 2026-03-24T09:21:01.655Z
+    version: 1
+motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured:
+  id: 81fcef7c-7f93-40b2-96c5-09aad0a0303f
+  path: motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
+  spec_node_id: motivation.outcome
+  type: outcome
+  layer_id: motivation
+  name: Every reason given in review is kept, judged and measured
+  description: The reasons people and agents give about a taxonomy (decision reasons, proposers' notes, advocates' concerns, what a subject-matter expert says in a conversation) become claims that are triaged, judged and closed by the proposal that fixes them, instead of ending with the proposal or conversation that prompted them.
+  attributes:
+    status: planned
+  metadata:
+    created_at: 2026-12-05T13:11:13.828Z
+    updated_at: 2026-12-05T13:11:13.828Z
     version: 1
 motivation.outcome.extraction-proposals-worth-a-reviewers-time:
   id: 004042aa-5154-4592-a0d0-b8802e47e7f6
@@ -69,18 +83,4 @@ motivation.outcome.extraction-proposals-worth-a-reviewers-time:
   metadata:
     created_at: 2026-11-19T16:14:23.185Z
     updated_at: 2026-11-19T16:14:23.185Z
-    version: 1
-motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured:
-  id: 81fcef7c-7f93-40b2-96c5-09aad0a0303f
-  path: motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
-  spec_node_id: motivation.outcome
-  type: outcome
-  layer_id: motivation
-  name: Every reason given in review is kept, judged and measured
-  description: The reasons people and agents give about a taxonomy (decision reasons, proposers' notes, advocates' concerns, what a subject-matter expert says in a conversation) become claims that are triaged, judged and closed by the proposal that fixes them, instead of ending with the proposal or conversation that prompted them.
-  attributes:
-    status: planned
-  metadata:
-    created_at: 2026-12-05T13:11:13.828Z
-    updated_at: 2026-12-05T13:11:13.828Z
     version: 1

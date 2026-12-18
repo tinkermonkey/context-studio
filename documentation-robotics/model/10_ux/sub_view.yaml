@@ -1,3 +1,132 @@
+ux.subview.add-source-panel:
+  id: 3e84bbcb-cfa6-4d2c-8714-0a134545c301
+  path: ux.subview.add-source-panel
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Add Source Panel
+  description: Add a file, web page or text as a source.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/sources/AddSourcePanel.tsx
+        symbol: AddSourcePanel
+      - file: ux/src/components/sources/AddSourcePanel.tsx
+        symbol: ux.src.components.sources.AddSourcePanel
+  metadata:
+    created_at: 2026-11-19T15:02:28.473Z
+    updated_at: 2026-11-19T15:02:28.473Z
+    version: 1
+ux.subview.advocate-inspector:
+  id: 0b40e104-8b48-4a5a-8d82-f228ea223949
+  path: ux.subview.advocate-inspector
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Advocate Inspector
+  description: "The selected advocate: who it speaks for, its perspective, its stated bar for oppose when it has one, its configuration, version and digest, its hit rate per persona version from judged claims (#2025), the panels it sits on, and edit and retire actions."
+  attributes:
+    title: Advocate
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/advocates/AdvocateInspector.tsx
+        symbol: AdvocateInspector
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
+ux.subview.advocate-panel:
+  id: ad6d24bc-2b57-485e-b4f8-bb465afaacaa
+  path: ux.subview.advocate-panel
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Advocate panel
+  description: "The panel above a proposal review: Ask the advocates, the run's progress, the tally of what the advocates think by stance, and their opinions on the whole proposal. Advice only: it never blocks or changes a decision."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
+        symbol: AdvocatePanel
+  metadata:
+    created_at: 2026-12-04T15:00:41.177Z
+    updated_at: 2026-12-04T15:00:41.177Z
+    version: 1
+ux.subview.attribute-removals:
+  id: 20a0d1cc-5427-4e84-a32d-01d9a7ea489b
+  path: ux.subview.attribute-removals
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Attribute Removals
+  description: "AttributeRemovals: the attributes of a class or relationship type, each with its type and allowed values, a Remove button and, when it allows two or more values, a remove × per value. Once the mapping-use lookup has answered (a toast until then), a removal of an attribute a mapping rule names opens the Propose delete drawer on it (an attribute delete, or an attribute update with the remaining allowed values); otherwise a confirm dialog, then DELETE or PUT directly."
+  attributes:
+    title: Attributes
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/ontology/AttributeRemovals.tsx
+        symbol: AttributeRemovals
+  metadata:
+    created_at: 2026-12-03T20:54:00.690Z
+    updated_at: 2026-12-03T20:54:00.690Z
+    version: 1
+ux.subview.blocked-change-fixes:
+  id: 3089e491-a6d6-471f-83c9-133fa4cff63b
+  path: ux.subview.blocked-change-fixes
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Blocked Change Fixes
+  description: "BlockedChangeFixes: in the review inspector's Decide block, under a mapping_in_use callout, each rule (or settings) that names what the operation removes with its suggested fixes as buttons: Remove rule, Edit rule, Point at <entity> (basis and what the rule would then match). A use already fixed shows the seq that fixes it; a rule on another taxonomy shows a plain note. Remove and Point at amend the proposal with the fix's operation at once; Edit rule opens the propose drawer on this proposal and seq. In draft mode (onDraft, from the Propose delete drawer, #1870) there is no proposal yet: a chosen fix is handed back to be held, the rule reads as fixed by a change the proposal will make first, and Undo fix takes it back."
+  attributes:
+    title: Fix the rules
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/review/BlockedChangeFixes.tsx
+        symbol: BlockedChangeFixes
+  metadata:
+    created_at: 2026-12-03T19:02:49.047Z
+    updated_at: 2026-12-03T19:02:49.047Z
+    version: 1
+ux.subview.capture-why:
+  id: f0360c95-313d-45f1-8e2a-e87200bc54ce
+  path: ux.subview.capture-why
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Capture Why
+  description: "In the inspector, next to Accept and Reject on an extracted element: 'Why?' opens a form to pick what it should have been (another class, through the class picker; a new entity; nothing), write one line, and propose it; then links the proposal it made."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/review/CaptureWhy.tsx
+        symbol: CaptureWhy
+  metadata:
+    created_at: 2026-12-05T01:07:56.325Z
+    updated_at: 2026-12-05T01:07:56.325Z
+    version: 1
+ux.subview.change-history-list:
+  id: 872c6ab1-6c83-4db5-ad93-02f0e3519c7e
+  path: ux.subview.change-history-list
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Change History List
+  description: Change event history, filterable by entity.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/versioning/ChangeHistoryList.tsx
+        symbol: ChangeHistoryList
+      - file: ux/src/components/versioning/ChangeHistoryList.tsx
+        symbol: ux.src.components.versioning.ChangeHistoryList
+  metadata:
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
+    version: 1
 ux.subview.chat-panel:
   id: 3587ee39-317c-4817-9f43-3b36a28ba96b
   path: ux.subview.chat-panel
@@ -36,268 +165,40 @@ ux.subview.claim-inspector:
     created_at: 2026-11-19T15:02:28.473Z
     updated_at: 2026-11-19T15:02:28.473Z
     version: 1
-ux.subview.add-source-panel:
-  id: 3e84bbcb-cfa6-4d2c-8714-0a134545c301
-  path: ux.subview.add-source-panel
+ux.subview.class-open-properties:
+  id: 6cfa42b2-cdf6-4ad7-924e-8d13c0ca922f
+  path: ux.subview.class-open-properties
   spec_node_id: ux.subview
   type: subview
   layer_id: ux
-  name: Add Source Panel
-  description: Add a file, web page or text as a source.
+  name: Class Open Properties
+  description: "In the schema graph's inspector: the property definitions the selected class is the domain of that have no range class, so the graph draws no edge for them."
+  attributes:
+    title: Properties with no range class
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/components/sources/AddSourcePanel.tsx
-        symbol: AddSourcePanel
-      - file: ux/src/components/sources/AddSourcePanel.tsx
-        symbol: ux.src.components.sources.AddSourcePanel
+      - file: ux/src/components/graph/ClassOpenProperties.tsx
+        symbol: ClassOpenProperties
   metadata:
-    created_at: 2026-11-19T15:02:28.473Z
-    updated_at: 2026-11-19T15:02:28.473Z
+    created_at: 2026-12-13T19:17:35.802Z
+    updated_at: 2026-12-13T19:17:35.802Z
     version: 1
-ux.subview.extract-run-panel:
-  id: eb58db68-1b59-4466-afc1-b27a4d8410ce
-  path: ux.subview.extract-run-panel
+ux.subview.connection-refinement-review:
+  id: 4f93cc57-9e4c-44cf-b22c-ab5ae410af5c
+  path: ux.subview.connection-refinement-review
   spec_node_id: ux.subview
   type: subview
   layer_id: ux
-  name: Extract Run Panel
-  description: Pick a pipeline and configuration and start the extraction of a source.
+  name: Connection Refinement Review
+  description: Review a connection-refinement run's candidates.
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/components/sources/ExtractRunPanel.tsx
-        symbol: ExtractRunPanel
-      - file: ux/src/components/sources/ExtractRunPanel.tsx
-        symbol: ux.src.components.sources.ExtractRunPanel
-  metadata:
-    created_at: 2026-11-19T15:02:28.473Z
-    updated_at: 2026-11-19T15:02:28.473Z
-    version: 1
-ux.subview.in-use-resolver:
-  id: 3883b32b-7467-44b2-b41f-64d403977e7b
-  path: ux.subview.in-use-resolver
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: In Use Resolver
-  description: Resolves in-use blockers before a delete or retype operation is applied.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/proposals/InUseResolver.tsx
-        symbol: InUseResolver
-      - file: ux/src/components/proposals/InUseResolver.tsx
-        symbol: ux.src.components.proposals.InUseResolver
-  metadata:
-    created_at: 2026-11-19T15:02:28.473Z
-    updated_at: 2026-11-19T15:02:28.473Z
-    version: 1
-ux.subview.review-inspector:
-  id: 25b893eb-3207-4db1-8dc7-69b518c028c3
-  path: ux.subview.review-inspector
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Review Inspector
-  description: "Inspector for one operation of any kind (the #1631 inspector, extended): pills and evidence (quotes with captions when sourceless), 'The change' as was/now rows with a word diff for long text, Why, the decided record, stale and failed verbs with callouts, relationship types of any taxonomy (class-ended triple, reflection quick picks, 'Or correct it' with the triple checked against the taxonomy's own classes and predicate catalog, #2112), replacement and in-use blocks, and reason-code buttons filtered by operation kind. 'Or split it' (#1679) is offered on an element awaiting its decision and, under 'Change the decision', on a decided one, saying the split replaces the decision (#2137). A field proposed as anchored edits (#1630) is marked as applied to the text as it is at accept, and a stale one says which anchor no longer matches. An individual operation is judged with its class in view (#2193): an update shows its class (the classes it sets, else its target individual's) under its title and what the class means; each attribute value row, of an update or a create, shows the attribute's definition and allowed values from the class's own and inherited attributes, or says the class has no such attribute; an individual create lists the values it sets. In a gold check it shows an operation's note when the note says more than the gold tier beside it (goldNoteOf): a spurious candidate's recorded runs, a near duplicate's reason (#2155). Replaces OperationInspector, OperationDecision, OperationDecided, DecisionBars, the ReflectionAnswers and DrTripleEditor UIs, and the source passage sections."
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/proposals/review/ReviewInspector.tsx
-        symbol: ReviewInspector
-      - file: ux/src/components/proposals/review/reviewModel.ts
-        symbol: carriedBySplit
-      - file: ux/src/components/proposals/review/goldModel.ts
-        symbol: goldNoteOf
-  metadata:
-    created_at: 2026-11-19T15:02:28.473Z
-    updated_at: 2026-11-19T15:02:28.473Z
-    version: 1
-ux.subview.graph-canvas:
-  id: 6e77afea-2105-4b91-8a2b-1ce9af537123
-  path: ux.subview.graph-canvas
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Graph Canvas
-  description: Interactive ontology graph (Heimdall GraphCanvas) with layers and layouts, shared by the data graph and the schema graph. Layered mode is Heimdall's layer-lanes layout; the schema graph styles its property and subclass-of links by category.
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/graph/GraphCanvas.tsx
-        symbol: GraphCanvasComponent
-  metadata:
-    created_at: 2026-11-19T15:02:28.473Z
-    updated_at: 2026-11-19T15:02:28.473Z
-    version: 1
-ux.subview.sparql-editor:
-  id: 2b033829-98cd-4375-a9f8-052daaa181d4
-  path: ux.subview.sparql-editor
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: SPARQL Editor
-  description: SPARQL query editor and results.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/graph/SparqlEditor.tsx
-        symbol: SparqlEditor
-      - file: ux/src/components/graph/SparqlEditor.tsx
-        symbol: ux.src.components.graph.SparqlEditor
-  metadata:
-    created_at: 2026-11-19T15:02:28.473Z
-    updated_at: 2026-11-19T15:02:28.473Z
-    version: 1
-ux.subview.path-finder:
-  id: 5a482e00-bff4-48c6-9051-14200432a96c
-  path: ux.subview.path-finder
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Path Finder
-  description: Shortest/all paths between two entities.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/graph/PathFinder.tsx
-        symbol: PathFinder
-      - file: ux/src/components/graph/PathFinder.tsx
-        symbol: ux.src.components.graph.PathFinder
-  metadata:
-    created_at: 2026-11-19T15:02:28.473Z
-    updated_at: 2026-11-19T15:02:28.473Z
-    version: 1
-ux.subview.metrics-panel:
-  id: e4903a13-355b-4a67-8e99-48a8a2af8275
-  path: ux.subview.metrics-panel
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Metrics Panel
-  description: Graph metrics, centrality and communities.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/graph/MetricsPanel.tsx
-        symbol: MetricsPanel
-      - file: ux/src/components/graph/MetricsPanel.tsx
-        symbol: ux.src.components.graph.MetricsPanel
-  metadata:
-    created_at: 2026-11-19T15:02:28.473Z
-    updated_at: 2026-11-19T15:02:28.473Z
-    version: 1
-ux.subview.graph-node-inspector:
-  id: 5947c5a2-f189-4d0a-83a7-a881a1f4430d
-  path: ux.subview.graph-node-inspector
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Graph Node Inspector
-  description: "Inspector for the selected graph node: its metadata and relationships, an Open page link to the node's class or individual, and, where the page offers focus mode (the data graph), a Focus neighborhood button. Shared by the data graph and the schema graph."
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/graph/GraphNodeInspector.tsx
-        symbol: GraphNodeInspector
-      - file: ux/src/components/graph/GraphNodeInspector.tsx
-        symbol: ux.src.components.graph.GraphNodeInspector
-  metadata:
-    created_at: 2026-11-19T15:02:28.473Z
-    updated_at: 2026-11-19T15:02:28.473Z
-    version: 1
-ux.subview.entity-navigator:
-  id: 9c9b2276-3b4d-4d72-9881-ec504e72eab7
-  path: ux.subview.entity-navigator
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Entity Navigator
-  description: Left-hand navigator over taxonomies, schemes, classes and individuals.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/entity/EntityNavigator.tsx
-        symbol: EntityNavigator
-      - file: ux/src/components/entity/EntityNavigator.tsx
-        symbol: ux.src.components.entity.EntityNavigator
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
-ux.subview.hierarchy-tree:
-  id: 52adcf2e-c737-49f1-957b-7e35f3da2bb2
-  path: ux.subview.hierarchy-tree
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Hierarchy Tree
-  description: Taxonomy hierarchy tree with demo dataset picker.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/ontology/HierarchyTree.tsx
-        symbol: HierarchyTree
-      - file: ux/src/components/ontology/HierarchyTree.tsx
-        symbol: ux.src.components.ontology.HierarchyTree
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
-ux.subview.individual-extraction-wizard:
-  id: 53dd4e7b-04e9-4ed1-b4ec-403ebda6b55a
-  path: ux.subview.individual-extraction-wizard
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Individual Extraction Wizard
-  description: Run wizard step set for individual extraction.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/pipeline/wizards/IndividualExtractionWizard.tsx
-        symbol: IndividualExtractionWizard
-      - file: ux/src/components/pipeline/wizards/IndividualExtractionWizard.tsx
-        symbol: ux.src.components.pipeline.wizards.IndividualExtractionWizard
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
-ux.subview.schema-extraction-wizard:
-  id: dcbac334-5827-48d4-a2d9-24ca2a6e68e3
-  path: ux.subview.schema-extraction-wizard
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Schema Extraction Wizard
-  description: Run wizard step set for schema extraction.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/pipeline/wizards/SchemaExtractionWizard.tsx
-        symbol: SchemaExtractionWizard
-      - file: ux/src/components/pipeline/wizards/SchemaExtractionWizard.tsx
-        symbol: ux.src.components.pipeline.wizards.SchemaExtractionWizard
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
-ux.subview.schema-grounding-wizard:
-  id: 85fa5d2f-5cba-44fe-ae51-b48cbd901dce
-  path: ux.subview.schema-grounding-wizard
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Schema Grounding Wizard
-  description: "Run wizard for schema-node grounding: pick classes (one or several) and knowledge sources; one grounding run per class, enqueued as one batch. Classes only: grounding's node_id resolves classes."
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/pipeline/wizards/SchemaGroundingWizard.tsx
-        symbol: SchemaGroundingWizard
-      - file: ux/src/components/pipeline/wizards/SchemaGroundingWizard.tsx
-        symbol: ux.src.components.pipeline.wizards.SchemaGroundingWizard
+      - file: ux/src/components/pipeline/review/ConnectionRefinementReview.tsx
+        symbol: ConnectionRefinementReview
+      - file: ux/src/components/pipeline/review/ConnectionRefinementReview.tsx
+        symbol: ux.src.components.pipeline.review.ConnectionRefinementReview
   metadata:
     created_at: 2026-11-19T15:02:28.474Z
     updated_at: 2026-11-19T15:02:28.474Z
@@ -321,96 +222,22 @@ ux.subview.connection-refinement-wizard:
     created_at: 2026-11-19T15:02:28.474Z
     updated_at: 2026-11-19T15:02:28.474Z
     version: 1
-ux.subview.definition-refinement-wizard:
-  id: 5425e391-6ff6-4778-8a55-593ae982590d
-  path: ux.subview.definition-refinement-wizard
+ux.subview.dashboard-empty-state:
+  id: 092ee211-a548-4d7f-962a-e38b45f6a1bc
+  path: ux.subview.dashboard-empty-state
   spec_node_id: ux.subview
   type: subview
   layer_id: ux
-  name: Definition Refinement Wizard
-  description: Run wizard step set for definition refinement.
+  name: Dashboard Empty State
+  description: "What an empty workspace's Dashboard shows: a welcome, the demo datasets for users, each with a Load button, a link to every demo dataset (the picker), and create-taxonomy and import-data actions."
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
-      - file: ux/src/components/pipeline/wizards/DefinitionRefinementWizard.tsx
-        symbol: DefinitionRefinementWizard
-      - file: ux/src/components/pipeline/wizards/DefinitionRefinementWizard.tsx
-        symbol: ux.src.components.pipeline.wizards.DefinitionRefinementWizard
+      - file: ux/src/routes/app/index.tsx
+        symbol: EmptyState
   metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
-ux.subview.mcp-connection-panel:
-  id: 83251493-2d96-402e-bdba-f011de0c9f81
-  path: ux.subview.mcp-connection-panel
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: MCP Connection Panel
-  description: Shows the MCP endpoint URL and bearer token for agent clients.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/settings/McpConnectionPanel.tsx
-        symbol: McpConnectionPanel
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
-ux.subview.change-history-list:
-  id: 872c6ab1-6c83-4db5-ad93-02f0e3519c7e
-  path: ux.subview.change-history-list
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Change History List
-  description: Change event history, filterable by entity.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/versioning/ChangeHistoryList.tsx
-        symbol: ChangeHistoryList
-      - file: ux/src/components/versioning/ChangeHistoryList.tsx
-        symbol: ux.src.components.versioning.ChangeHistoryList
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
-ux.subview.sync-status:
-  id: b1ce9b34-db6c-4871-b5e9-3c102b34ad1f
-  path: ux.subview.sync-status
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Sync Status
-  description: Sync status with push and pull.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/versioning/SyncStatus.tsx
-        symbol: SyncStatus
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
-ux.subview.grounding-review:
-  id: 97051140-03e4-4009-b8a0-3dafa119c589
-  path: ux.subview.grounding-review
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Grounding Review
-  description: Review a grounding run's candidates. Names each reference source that failed during the run, with its reason, above the candidates; when no candidates came back and some sources failed, the empty message says only the sources that answered had none.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/pipeline/review/GroundingReview.tsx
-        symbol: GroundingReview
-      - file: ux/src/components/pipeline/review/GroundingReview.tsx
-        symbol: ux.src.components.pipeline.review.GroundingReview
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
+    created_at: 2026-12-13T19:14:02.852Z
+    updated_at: 2026-12-13T19:14:02.852Z
     version: 1
 ux.subview.definition-refinement-review:
   id: 9c74786f-0916-428d-b855-3198dd6311fa
@@ -431,327 +258,60 @@ ux.subview.definition-refinement-review:
     created_at: 2026-11-19T15:02:28.474Z
     updated_at: 2026-11-19T15:02:28.474Z
     version: 1
-ux.subview.connection-refinement-review:
-  id: 4f93cc57-9e4c-44cf-b22c-ab5ae410af5c
-  path: ux.subview.connection-refinement-review
+ux.subview.definition-refinement-wizard:
+  id: 5425e391-6ff6-4778-8a55-593ae982590d
+  path: ux.subview.definition-refinement-wizard
   spec_node_id: ux.subview
   type: subview
   layer_id: ux
-  name: Connection Refinement Review
-  description: Review a connection-refinement run's candidates.
+  name: Definition Refinement Wizard
+  description: Run wizard step set for definition refinement.
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/components/pipeline/review/ConnectionRefinementReview.tsx
-        symbol: ConnectionRefinementReview
-      - file: ux/src/components/pipeline/review/ConnectionRefinementReview.tsx
-        symbol: ux.src.components.pipeline.review.ConnectionRefinementReview
+      - file: ux/src/components/pipeline/wizards/DefinitionRefinementWizard.tsx
+        symbol: DefinitionRefinementWizard
+      - file: ux/src/components/pipeline/wizards/DefinitionRefinementWizard.tsx
+        symbol: ux.src.components.pipeline.wizards.DefinitionRefinementWizard
   metadata:
     created_at: 2026-11-19T15:02:28.474Z
     updated_at: 2026-11-19T15:02:28.474Z
     version: 1
-ux.subview.status-bar-sync:
-  id: 00747120-7917-4fdd-b9ae-bc064a65dc94
-  path: ux.subview.status-bar-sync
+ux.subview.entity-history:
+  id: ebfbf322-49b2-44d2-9393-299be77da80a
+  path: ux.subview.entity-history
   spec_node_id: ux.subview
   type: subview
   layer_id: ux
-  name: Status Bar Sync
-  description: "Status bar item showing the real sync state from the sync status API: off, unsynced change count, last sync time, degraded or never synced. Absent while loading or on error."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/shell/StatusBarSync.tsx
-        symbol: StatusBarSync
-  metadata:
-    created_at: 2026-11-24T13:48:37.772Z
-    updated_at: 2026-11-24T13:48:37.772Z
-    version: 1
-ux.subview.review-elements-pane:
-  id: 827a11f3-63ad-4952-9003-bcd759a51ef3
-  path: ux.subview.review-elements-pane
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Review Elements Pane
-  description: "The one operation list of the review surface (ReviewElementsPane, rebuilt): groupings by change kind, layer or sequence, inline conflict cards, op and scope filters, inline update diffs, Select ▾ and the bulk bar (hidden on gold checks), J/K and ?selected= selection. Replaces OperationColumns, the Heimdall Table and TieredOperations on proposal detail."
-  attributes:
-    title: Operations
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/review/ReviewElementsPane.tsx
-        symbol: ReviewElementsPane
-      - file: ux/src/components/proposals/review/reviewList.ts
-        symbol: listSections
-  metadata:
-    created_at: 2026-11-19T17:00:51.603Z
-    updated_at: 2026-11-19T17:00:51.603Z
-    version: 1
-ux.subview.proposal-id-resolver:
-  id: 80f0aec9-fa19-47d7-b057-4d0c21ca3d70
-  path: ux.subview.proposal-id-resolver
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Proposal Id Resolver
-  description: "ProposalIdResolver: what /app/proposals/<id> renders when the id is not a whole proposal id. Looks the start up through the list's q (summary form), keeps the proposals whose id starts with it, and redirects to the one match (keeping ?selected and ?diff); with several it lists them with their short ids and titles, with none it says no proposal has an id starting with it."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/ProposalIdResolver.tsx
-        symbol: ProposalIdResolver
-  metadata:
-    created_at: 2026-12-01T14:41:08.714Z
-    updated_at: 2026-12-01T14:41:08.714Z
-    version: 1
-ux.subview.llm-key-banner:
-  id: e142016a-f234-4fc3-a5d7-50ab46273a4d
-  path: ux.subview.llm-key-banner
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: LLM Key Banner
-  description: Banner above every /app page while health reports no LLM provider; points to Settings to add a key. Absent while loading, on error, or when a provider is available.
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/shell/LlmKeyBanner.tsx
-        symbol: LlmKeyBanner
-  metadata:
-    created_at: 2026-12-01T17:46:34.527Z
-    updated_at: 2026-12-01T17:46:34.527Z
-    version: 1
-ux.subview.mapping-rules:
-  id: 94f336f1-4222-4952-b9b3-b90d25328a88
-  path: ux.subview.mapping-rules
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Mapping Rules
-  description: A mapping's rules grouped by kind and in order, each as source-to-target chips with the problems the check found marked, the check's suggested fixes, and Propose a change / Propose delete. A rule (or the settings) that an open proposal's pending or failed delete or allowed-value removal would orphan is flagged 'At risk', naming and linking the proposal and operation, with the fix offered into that proposal (#1868).
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/mappings/MappingRules.tsx
-        symbol: MappingRules
-  metadata:
-    created_at: 2026-12-01T21:35:52.068Z
-    updated_at: 2026-12-01T21:35:52.068Z
-    version: 1
-ux.subview.mapping-rule-line:
-  id: 76df078a-64f3-4a92-9f5b-c8f12d8b1005
-  path: ux.subview.mapping-rule-line
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Mapping Rule Line
-  description: One mapping rule as source chip, arrow, target chip and notes; shared by the mapping page and the review renderer.
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/mappings/RuleLine.tsx
-        symbol: RuleLine
-  metadata:
-    created_at: 2026-12-01T21:35:52.068Z
-    updated_at: 2026-12-01T21:35:52.068Z
-    version: 1
-ux.subview.mapping-used-by:
-  id: 369dbbe8-25cf-4600-a73b-202bce394dd6
-  path: ux.subview.mapping-used-by
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Mapping Used By
-  description: The mapping rules that name a class, attribute, predicate or relationship type, each linking to that rule on its mapping page (scrolled to and highlighted).
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/mappings/MappingUsedBy.tsx
-        symbol: MappingUsedBy
-  metadata:
-    created_at: 2026-12-01T21:35:52.068Z
-    updated_at: 2026-12-01T21:35:52.068Z
-    version: 1
-ux.subview.operation-rule:
-  id: 5e6e3ae6-9284-415a-8063-4adb338e4ba1
-  path: ux.subview.operation-rule
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Operation Rule
-  description: "A mapping_rule operation on the review page as chips: a create's rule, a delete struck through, an update as it is now and as it becomes; also a mapping operation's target taxonomy and settings."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/mappings/OperationRule.tsx
-        symbol: OperationRule
-  metadata:
-    created_at: 2026-12-01T21:35:52.069Z
-    updated_at: 2026-12-01T21:35:52.069Z
-    version: 1
-ux.subview.mapping-rule-editor:
-  id: a931f756-c4d3-43b3-b6e4-aa3b2af2ab96
-  path: ux.subview.mapping-rule-editor
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Mapping Rule Editor
-  description: "RuleEditor: one entry point that renders the editor for a rule kind's params (element, identity, containment, fold, relationship, derived) or the mapping's settings, each field an entity picker scoped to the side of the mapping the params name, a choice or text. Reused by the review page's 'Edit rule' (#1865)."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/mappings/editor/RuleEditor.tsx
-        symbol: RuleEditor
-      - file: ux/src/components/mappings/editor/ruleFields.ts
-        symbol: RULE_FIELDS
-  metadata:
-    created_at: 2026-12-03T16:30:02.963Z
-    updated_at: 2026-12-03T16:30:02.963Z
-    version: 1
-ux.subview.blocked-change-fixes:
-  id: 3089e491-a6d6-471f-83c9-133fa4cff63b
-  path: ux.subview.blocked-change-fixes
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Blocked Change Fixes
-  description: "BlockedChangeFixes: in the review inspector's Decide block, under a mapping_in_use callout, each rule (or settings) that names what the operation removes with its suggested fixes as buttons: Remove rule, Edit rule, Point at <entity> (basis and what the rule would then match). A use already fixed shows the seq that fixes it; a rule on another taxonomy shows a plain note. Remove and Point at amend the proposal with the fix's operation at once; Edit rule opens the propose drawer on this proposal and seq. In draft mode (onDraft, from the Propose delete drawer, #1870) there is no proposal yet: a chosen fix is handed back to be held, the rule reads as fixed by a change the proposal will make first, and Undo fix takes it back."
-  attributes:
-    title: Fix the rules
+  name: Entity History
+  description: "A History section on the class, taxonomy, scheme, individual and mapping pages (#2153): the entity's recorded changes as a VersionTimeline, newest first, the latest marked head; a status change shows as a transition."
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/components/proposals/review/BlockedChangeFixes.tsx
-        symbol: BlockedChangeFixes
+      - file: ux/src/components/entity/EntityHistory.tsx
+        symbol: EntityHistory
   metadata:
-    created_at: 2026-12-03T19:02:49.047Z
-    updated_at: 2026-12-03T19:02:49.047Z
+    created_at: 2026-12-13T20:11:42.410Z
+    updated_at: 2026-12-13T20:11:42.410Z
     version: 1
-ux.subview.mapping-apply-failure:
-  id: 2602f83c-1a26-413c-b33b-57417e24873e
-  path: ux.subview.mapping-apply-failure
+ux.subview.entity-navigator:
+  id: 9c9b2276-3b4d-4d72-9881-ec504e72eab7
+  path: ux.subview.entity-navigator
   spec_node_id: ux.subview
   type: subview
   layer_id: ux
-  name: Mapping Apply Failure
-  description: "MappingApplyFailure: the failure state of an operation whose apply failed with mapping_in_use, shared by the apply results table and the review inspector. Blocked: says mapping rules name what it removes and renders BlockedChangeFixes. Fixed in this proposal: names the fixing seqs and offers Retry with its fixes (the fixes and the change in one apply). Clear: says nothing names it any more and offers Retry."
+  name: Entity Navigator
+  description: Left-hand navigator over taxonomies, schemes, classes and individuals.
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/components/proposals/review/MappingApplyFailure.tsx
-        symbol: MappingApplyFailure
+      - file: ux/src/components/entity/EntityNavigator.tsx
+        symbol: EntityNavigator
+      - file: ux/src/components/entity/EntityNavigator.tsx
+        symbol: ux.src.components.entity.EntityNavigator
   metadata:
-    created_at: 2026-12-03T20:09:53.892Z
-    updated_at: 2026-12-03T20:09:53.892Z
-    version: 1
-ux.subview.attribute-removals:
-  id: 20a0d1cc-5427-4e84-a32d-01d9a7ea489b
-  path: ux.subview.attribute-removals
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Attribute Removals
-  description: "AttributeRemovals: the attributes of a class or relationship type, each with its type and allowed values, a Remove button and, when it allows two or more values, a remove × per value. Once the mapping-use lookup has answered (a toast until then), a removal of an attribute a mapping rule names opens the Propose delete drawer on it (an attribute delete, or an attribute update with the remaining allowed values); otherwise a confirm dialog, then DELETE or PUT directly."
-  attributes:
-    title: Attributes
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/ontology/AttributeRemovals.tsx
-        symbol: AttributeRemovals
-  metadata:
-    created_at: 2026-12-03T20:54:00.690Z
-    updated_at: 2026-12-03T20:54:00.690Z
-    version: 1
-ux.subview.advocate-inspector:
-  id: 0b40e104-8b48-4a5a-8d82-f228ea223949
-  path: ux.subview.advocate-inspector
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Advocate Inspector
-  description: "The selected advocate: who it speaks for, its perspective, its stated bar for oppose when it has one, its configuration, version and digest, its hit rate per persona version from judged claims (#2025), the panels it sits on, and edit and retire actions."
-  attributes:
-    title: Advocate
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/advocates/AdvocateInspector.tsx
-        symbol: AdvocateInspector
-  metadata:
-    created_at: 2026-12-03T22:51:02.318Z
-    updated_at: 2026-12-03T22:51:02.318Z
-    version: 1
-ux.subview.taxonomy-panel-editor:
-  id: 02454183-4e08-45c8-ab65-6d5e3f05f798
-  path: ux.subview.taxonomy-panel-editor
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Taxonomy Panel Editor
-  description: "The Advocates panel on a taxonomy's page: the advocates on its panel, each linking to the Advocates page, and a picker of the workspace's active advocates that saves the panel whole."
-  attributes:
-    title: Advocates
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/advocates/TaxonomyPanelEditor.tsx
-        symbol: TaxonomyPanelEditor
-  metadata:
-    created_at: 2026-12-03T22:51:02.318Z
-    updated_at: 2026-12-03T22:51:02.318Z
-    version: 1
-ux.subview.advocate-panel:
-  id: ad6d24bc-2b57-485e-b4f8-bb465afaacaa
-  path: ux.subview.advocate-panel
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Advocate panel
-  description: "The panel above a proposal review: Ask the advocates, the run's progress, the tally of what the advocates think by stance, and their opinions on the whole proposal. Advice only: it never blocks or changes a decision."
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
-        symbol: AdvocatePanel
-  metadata:
-    created_at: 2026-12-04T15:00:41.177Z
-    updated_at: 2026-12-04T15:00:41.177Z
-    version: 1
-ux.subview.opinion-chips:
-  id: 6e19f0a0-81b8-4173-8cbe-2bbf2c6ad7a7
-  path: ux.subview.opinion-chips
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Opinion chips
-  description: A stance chip per advocate on each review row (supports, opposes, concerned, no view), dimmed when the opinion is stale.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
-        symbol: OpinionChips
-  metadata:
-    created_at: 2026-12-04T15:00:41.177Z
-    updated_at: 2026-12-04T15:00:41.177Z
-    version: 1
-ux.subview.opinion-list:
-  id: 29ba601c-5a11-423b-ac3b-8dc465ea52d7
-  path: ux.subview.opinion-list
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Opinion list
-  description: "The inspector's block of the selected operation's opinions: rationale, citations, suggested change and the advocate's lookups; stale ones dimmed with why."
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
-        symbol: OpinionList
-  metadata:
-    created_at: 2026-12-04T15:00:41.177Z
-    updated_at: 2026-12-04T15:00:41.177Z
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
     version: 1
 ux.subview.export-gold-button:
   id: c658d257-b660-433e-a41f-430d4c369c5d
@@ -772,39 +332,161 @@ ux.subview.export-gold-button:
     created_at: 2026-12-04T17:25:57.907Z
     updated_at: 2026-12-04T17:25:57.907Z
     version: 1
-ux.subview.litmus-tests-panel:
-  id: 7ea2855a-cdc2-4226-8191-ab5c819d2cb2
-  path: ux.subview.litmus-tests-panel
+ux.subview.extract-run-panel:
+  id: eb58db68-1b59-4466-afc1-b27a4d8410ce
+  path: ux.subview.extract-run-panel
   spec_node_id: ux.subview
   type: subview
   layer_id: ux
-  name: Litmus Tests Panel
-  description: "The litmus tests on a class or an individual (and, on an individual, on its classes): each test's question, state, which way a yes pushes, and its measured agreement on N examples, with a Measure action that measures it with the default decision model and shows the result (and which examples disagreed). Renders nothing when no test sits there."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/litmus/LitmusTests.tsx
-        symbol: LitmusTests
-  metadata:
-    created_at: 2026-12-05T00:26:01.261Z
-    updated_at: 2026-12-05T00:26:01.261Z
-    version: 1
-ux.subview.capture-why:
-  id: f0360c95-313d-45f1-8e2a-e87200bc54ce
-  path: ux.subview.capture-why
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Capture Why
-  description: "In the inspector, next to Accept and Reject on an extracted element: 'Why?' opens a form to pick what it should have been (another class, through the class picker; a new entity; nothing), write one line, and propose it; then links the proposal it made."
+  name: Extract Run Panel
+  description: Pick a pipeline and configuration and start the extraction of a source.
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/components/proposals/review/CaptureWhy.tsx
-        symbol: CaptureWhy
+      - file: ux/src/components/sources/ExtractRunPanel.tsx
+        symbol: ExtractRunPanel
+      - file: ux/src/components/sources/ExtractRunPanel.tsx
+        symbol: ux.src.components.sources.ExtractRunPanel
   metadata:
-    created_at: 2026-12-05T01:07:56.325Z
-    updated_at: 2026-12-05T01:07:56.325Z
+    created_at: 2026-11-19T15:02:28.473Z
+    updated_at: 2026-11-19T15:02:28.473Z
+    version: 1
+ux.subview.graph-canvas:
+  id: 6e77afea-2105-4b91-8a2b-1ce9af537123
+  path: ux.subview.graph-canvas
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Graph Canvas
+  description: Interactive ontology graph (Heimdall GraphCanvas) with layers and layouts, shared by the data graph and the schema graph. Layered mode is Heimdall's layer-lanes layout; the schema graph styles its property and subclass-of links by category.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/graph/GraphCanvas.tsx
+        symbol: GraphCanvasComponent
+  metadata:
+    created_at: 2026-11-19T15:02:28.473Z
+    updated_at: 2026-11-19T15:02:28.473Z
+    version: 1
+ux.subview.graph-layer-toolbar:
+  id: 9b6d2970-725a-46fa-98c9-2771b8b23317
+  path: ux.subview.graph-layer-toolbar
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Graph Layer Toolbar
+  description: "Filter toolbar of the graph view: searchable Layers and Classes selectors (Heimdall FilterDropdown), node kind, layout, and the focus controls while a node is focused."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/graph/GraphLayerToolbar.tsx
+        symbol: GraphLayerToolbar
+  accepted_gaps:
+    - direction: outgoing
+      predicate: binds-to
+      other_spec_node_id: ux.dataconfig
+      reason: "Props-only subview: the toolbar takes the view and the filter as props and calls no hooks; the data comes from graph-view's use-graph-view binding."
+      decided_by: agent
+      decided_at: 2026-12-13T17:57:30.022Z
+      changeset: changeset-1797183907579-0n6aib9mj
+  metadata:
+    created_at: 2026-12-13T17:45:18.512Z
+    updated_at: 2026-12-13T17:45:18.512Z
+    version: 1
+ux.subview.graph-node-inspector:
+  id: 5947c5a2-f189-4d0a-83a7-a881a1f4430d
+  path: ux.subview.graph-node-inspector
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Graph Node Inspector
+  description: "Inspector for the selected graph node: its metadata and relationships, an Open page link to the node's class or individual, and, where the page offers focus mode (the data graph), a Focus neighborhood button. Shared by the data graph and the schema graph."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/graph/GraphNodeInspector.tsx
+        symbol: GraphNodeInspector
+      - file: ux/src/components/graph/GraphNodeInspector.tsx
+        symbol: ux.src.components.graph.GraphNodeInspector
+  metadata:
+    created_at: 2026-11-19T15:02:28.473Z
+    updated_at: 2026-11-19T15:02:28.473Z
+    version: 1
+ux.subview.grounding-review:
+  id: 97051140-03e4-4009-b8a0-3dafa119c589
+  path: ux.subview.grounding-review
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Grounding Review
+  description: Review a grounding run's candidates. Names each reference source that failed during the run, with its reason, above the candidates; when no candidates came back and some sources failed, the empty message says only the sources that answered had none.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/pipeline/review/GroundingReview.tsx
+        symbol: GroundingReview
+      - file: ux/src/components/pipeline/review/GroundingReview.tsx
+        symbol: ux.src.components.pipeline.review.GroundingReview
+  metadata:
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
+    version: 1
+ux.subview.hierarchy-tree:
+  id: 52adcf2e-c737-49f1-957b-7e35f3da2bb2
+  path: ux.subview.hierarchy-tree
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Hierarchy Tree
+  description: Taxonomy hierarchy tree with demo dataset picker.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/ontology/HierarchyTree.tsx
+        symbol: HierarchyTree
+      - file: ux/src/components/ontology/HierarchyTree.tsx
+        symbol: ux.src.components.ontology.HierarchyTree
+  metadata:
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
+    version: 1
+ux.subview.in-use-resolver:
+  id: 3883b32b-7467-44b2-b41f-64d403977e7b
+  path: ux.subview.in-use-resolver
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: In Use Resolver
+  description: Resolves in-use blockers before a delete or retype operation is applied.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/InUseResolver.tsx
+        symbol: InUseResolver
+      - file: ux/src/components/proposals/InUseResolver.tsx
+        symbol: ux.src.components.proposals.InUseResolver
+  metadata:
+    created_at: 2026-11-19T15:02:28.473Z
+    updated_at: 2026-11-19T15:02:28.473Z
+    version: 1
+ux.subview.individual-extraction-wizard:
+  id: 53dd4e7b-04e9-4ed1-b4ec-403ebda6b55a
+  path: ux.subview.individual-extraction-wizard
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Individual Extraction Wizard
+  description: Run wizard step set for individual extraction.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/pipeline/wizards/IndividualExtractionWizard.tsx
+        symbol: IndividualExtractionWizard
+      - file: ux/src/components/pipeline/wizards/IndividualExtractionWizard.tsx
+        symbol: ux.src.components.pipeline.wizards.IndividualExtractionWizard
+  metadata:
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
     version: 1
 ux.subview.litmus-advice:
   id: 5f8d1dee-c1d3-4518-aaac-e9f942c25bb8
@@ -842,22 +524,162 @@ ux.subview.litmus-operation:
     created_at: 2026-12-05T01:45:29.344Z
     updated_at: 2026-12-05T01:45:29.344Z
     version: 1
-ux.subview.schema-change-form:
-  id: 6d1ca416-496a-441a-b481-9907e12f52dd
-  path: ux.subview.schema-change-form
+ux.subview.litmus-tests-panel:
+  id: 7ea2855a-cdc2-4226-8191-ab5c819d2cb2
+  path: ux.subview.litmus-tests-panel
   spec_node_id: ux.subview
   type: subview
   layer_id: ux
-  name: Schema Change Form
-  description: 'SchemaChangeFlag.tsx (components/proposals/review/): what needs to change (required), the intended typing (a class name, which may not exist yet), the classes, predicates or attributes it names (comma separated ids or identifiers) and the change it suggests. The decided record shows a flagged decision''s finding with its intended class and a link to its claim on the Claims page, where a mistaken flag is closed by judging it "not a defect".'
+  name: Litmus Tests Panel
+  description: "The litmus tests on a class or an individual (and, on an individual, on its classes): each test's question, state, which way a yes pushes, and its measured agreement on N examples, with a Measure action that measures it with the default decision model and shows the result (and which examples disagreed). Renders nothing when no test sits there."
   source_reference:
     provenance: manual
     locations:
-      - file: ux/src/components/proposals/review/SchemaChangeFlag.tsx
-        symbol: SchemaChangeFlag
+      - file: ux/src/components/litmus/LitmusTests.tsx
+        symbol: LitmusTests
   metadata:
-    created_at: 2026-12-13T15:22:15.066Z
-    updated_at: 2026-12-13T15:22:15.066Z
+    created_at: 2026-12-05T00:26:01.261Z
+    updated_at: 2026-12-05T00:26:01.261Z
+    version: 1
+ux.subview.llm-key-banner:
+  id: e142016a-f234-4fc3-a5d7-50ab46273a4d
+  path: ux.subview.llm-key-banner
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: LLM Key Banner
+  description: Banner above every /app page while health reports no LLM provider; points to Settings to add a key. Absent while loading, on error, or when a provider is available.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/shell/LlmKeyBanner.tsx
+        symbol: LlmKeyBanner
+  metadata:
+    created_at: 2026-12-01T17:46:34.527Z
+    updated_at: 2026-12-01T17:46:34.527Z
+    version: 1
+ux.subview.mapping-apply-failure:
+  id: 2602f83c-1a26-413c-b33b-57417e24873e
+  path: ux.subview.mapping-apply-failure
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Mapping Apply Failure
+  description: "MappingApplyFailure: the failure state of an operation whose apply failed with mapping_in_use, shared by the apply results table and the review inspector. Blocked: says mapping rules name what it removes and renders BlockedChangeFixes. Fixed in this proposal: names the fixing seqs and offers Retry with its fixes (the fixes and the change in one apply). Clear: says nothing names it any more and offers Retry."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/review/MappingApplyFailure.tsx
+        symbol: MappingApplyFailure
+  metadata:
+    created_at: 2026-12-03T20:09:53.892Z
+    updated_at: 2026-12-03T20:09:53.892Z
+    version: 1
+ux.subview.mapping-rule-editor:
+  id: a931f756-c4d3-43b3-b6e4-aa3b2af2ab96
+  path: ux.subview.mapping-rule-editor
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Mapping Rule Editor
+  description: "RuleEditor: one entry point that renders the editor for a rule kind's params (element, identity, containment, fold, relationship, derived) or the mapping's settings, each field an entity picker scoped to the side of the mapping the params name, a choice or text. Reused by the review page's 'Edit rule' (#1865)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/editor/RuleEditor.tsx
+        symbol: RuleEditor
+      - file: ux/src/components/mappings/editor/ruleFields.ts
+        symbol: RULE_FIELDS
+  metadata:
+    created_at: 2026-12-03T16:30:02.963Z
+    updated_at: 2026-12-03T16:30:02.963Z
+    version: 1
+ux.subview.mapping-rule-line:
+  id: 76df078a-64f3-4a92-9f5b-c8f12d8b1005
+  path: ux.subview.mapping-rule-line
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Mapping Rule Line
+  description: One mapping rule as source chip, arrow, target chip and notes; shared by the mapping page and the review renderer.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/RuleLine.tsx
+        symbol: RuleLine
+  metadata:
+    created_at: 2026-12-01T21:35:52.068Z
+    updated_at: 2026-12-01T21:35:52.068Z
+    version: 1
+ux.subview.mapping-rules:
+  id: 94f336f1-4222-4952-b9b3-b90d25328a88
+  path: ux.subview.mapping-rules
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Mapping Rules
+  description: A mapping's rules grouped by kind and in order, each as source-to-target chips with the problems the check found marked, the check's suggested fixes, and Propose a change / Propose delete. A rule (or the settings) that an open proposal's pending or failed delete or allowed-value removal would orphan is flagged 'At risk', naming and linking the proposal and operation, with the fix offered into that proposal (#1868).
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/MappingRules.tsx
+        symbol: MappingRules
+  metadata:
+    created_at: 2026-12-01T21:35:52.068Z
+    updated_at: 2026-12-01T21:35:52.068Z
+    version: 1
+ux.subview.mapping-used-by:
+  id: 369dbbe8-25cf-4600-a73b-202bce394dd6
+  path: ux.subview.mapping-used-by
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Mapping Used By
+  description: The mapping rules that name a class, attribute, predicate or relationship type, each linking to that rule on its mapping page (scrolled to and highlighted).
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/MappingUsedBy.tsx
+        symbol: MappingUsedBy
+  metadata:
+    created_at: 2026-12-01T21:35:52.068Z
+    updated_at: 2026-12-01T21:35:52.068Z
+    version: 1
+ux.subview.mcp-connection-panel:
+  id: 83251493-2d96-402e-bdba-f011de0c9f81
+  path: ux.subview.mcp-connection-panel
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: MCP Connection Panel
+  description: Shows the MCP endpoint URL and bearer token for agent clients.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/settings/McpConnectionPanel.tsx
+        symbol: McpConnectionPanel
+  metadata:
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
+    version: 1
+ux.subview.metrics-panel:
+  id: e4903a13-355b-4a67-8e99-48a8a2af8275
+  path: ux.subview.metrics-panel
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Metrics Panel
+  description: Graph metrics, centrality and communities.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/graph/MetricsPanel.tsx
+        symbol: MetricsPanel
+      - file: ux/src/components/graph/MetricsPanel.tsx
+        symbol: ux.src.components.graph.MetricsPanel
+  metadata:
+    created_at: 2026-11-19T15:02:28.473Z
+    updated_at: 2026-11-19T15:02:28.473Z
     version: 1
 ux.subview.near-match-card:
   id: d40a315a-42ab-421d-addf-2eb3fd63d3d1
@@ -878,30 +700,170 @@ ux.subview.near-match-card:
     created_at: 2026-12-13T16:33:18.009Z
     updated_at: 2026-12-13T16:33:18.009Z
     version: 1
-ux.subview.graph-layer-toolbar:
-  id: 9b6d2970-725a-46fa-98c9-2771b8b23317
-  path: ux.subview.graph-layer-toolbar
+ux.subview.operation-rule:
+  id: 5e6e3ae6-9284-415a-8063-4adb338e4ba1
+  path: ux.subview.operation-rule
   spec_node_id: ux.subview
   type: subview
   layer_id: ux
-  name: Graph Layer Toolbar
-  description: "Filter toolbar of the graph view: searchable Layers and Classes selectors (Heimdall FilterDropdown), node kind, layout, and the focus controls while a node is focused."
+  name: Operation Rule
+  description: "A mapping_rule operation on the review page as chips: a create's rule, a delete struck through, an update as it is now and as it becomes; also a mapping operation's target taxonomy and settings."
   source_reference:
     provenance: manual
     locations:
-      - file: ux/src/components/graph/GraphLayerToolbar.tsx
-        symbol: GraphLayerToolbar
-  accepted_gaps:
-    - direction: outgoing
-      predicate: binds-to
-      other_spec_node_id: ux.dataconfig
-      reason: "Props-only subview: the toolbar takes the view and the filter as props and calls no hooks; the data comes from graph-view's use-graph-view binding."
-      decided_by: agent
-      decided_at: 2026-12-13T17:57:30.022Z
-      changeset: changeset-1797183907579-0n6aib9mj
+      - file: ux/src/components/mappings/OperationRule.tsx
+        symbol: OperationRule
   metadata:
-    created_at: 2026-12-13T17:45:18.512Z
-    updated_at: 2026-12-13T17:45:18.512Z
+    created_at: 2026-12-01T21:35:52.069Z
+    updated_at: 2026-12-01T21:35:52.069Z
+    version: 1
+ux.subview.opinion-chips:
+  id: 6e19f0a0-81b8-4173-8cbe-2bbf2c6ad7a7
+  path: ux.subview.opinion-chips
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Opinion chips
+  description: A stance chip per advocate on each review row (supports, opposes, concerned, no view), dimmed when the opinion is stale.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
+        symbol: OpinionChips
+  metadata:
+    created_at: 2026-12-04T15:00:41.177Z
+    updated_at: 2026-12-04T15:00:41.177Z
+    version: 1
+ux.subview.opinion-list:
+  id: 29ba601c-5a11-423b-ac3b-8dc465ea52d7
+  path: ux.subview.opinion-list
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Opinion list
+  description: "The inspector's block of the selected operation's opinions: rationale, citations, suggested change and the advocate's lookups; stale ones dimmed with why."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
+        symbol: OpinionList
+  metadata:
+    created_at: 2026-12-04T15:00:41.177Z
+    updated_at: 2026-12-04T15:00:41.177Z
+    version: 1
+ux.subview.path-finder:
+  id: 5a482e00-bff4-48c6-9051-14200432a96c
+  path: ux.subview.path-finder
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Path Finder
+  description: Shortest/all paths between two entities.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/graph/PathFinder.tsx
+        symbol: PathFinder
+      - file: ux/src/components/graph/PathFinder.tsx
+        symbol: ux.src.components.graph.PathFinder
+  metadata:
+    created_at: 2026-11-19T15:02:28.473Z
+    updated_at: 2026-11-19T15:02:28.473Z
+    version: 1
+ux.subview.proposal-id-resolver:
+  id: 80f0aec9-fa19-47d7-b057-4d0c21ca3d70
+  path: ux.subview.proposal-id-resolver
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Proposal Id Resolver
+  description: "ProposalIdResolver: what /app/proposals/<id> renders when the id is not a whole proposal id. Looks the start up through the list's q (summary form), keeps the proposals whose id starts with it, and redirects to the one match (keeping ?selected and ?diff); with several it lists them with their short ids and titles, with none it says no proposal has an id starting with it."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/ProposalIdResolver.tsx
+        symbol: ProposalIdResolver
+  metadata:
+    created_at: 2026-12-01T14:41:08.714Z
+    updated_at: 2026-12-01T14:41:08.714Z
+    version: 1
+ux.subview.review-elements-pane:
+  id: 827a11f3-63ad-4952-9003-bcd759a51ef3
+  path: ux.subview.review-elements-pane
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Review Elements Pane
+  description: "The one operation list of the review surface (ReviewElementsPane, rebuilt): groupings by change kind, layer or sequence, inline conflict cards, op and scope filters, inline update diffs, Select ▾ and the bulk bar (hidden on gold checks), J/K and ?selected= selection. Replaces OperationColumns, the Heimdall Table and TieredOperations on proposal detail."
+  attributes:
+    title: Operations
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/ReviewElementsPane.tsx
+        symbol: ReviewElementsPane
+      - file: ux/src/components/proposals/review/reviewList.ts
+        symbol: listSections
+  metadata:
+    created_at: 2026-11-19T17:00:51.603Z
+    updated_at: 2026-11-19T17:00:51.603Z
+    version: 1
+ux.subview.review-inspector:
+  id: 25b893eb-3207-4db1-8dc7-69b518c028c3
+  path: ux.subview.review-inspector
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Review Inspector
+  description: "Inspector for one operation of any kind (the #1631 inspector, extended): pills and evidence (quotes with captions when sourceless), 'The change' as was/now rows with a word diff for long text, Why, the decided record, stale and failed verbs with callouts, relationship types of any taxonomy (class-ended triple, reflection quick picks, 'Or correct it' with the triple checked against the taxonomy's own classes and predicate catalog, #2112), replacement and in-use blocks, and reason-code buttons filtered by operation kind. 'Or split it' (#1679) is offered on an element awaiting its decision and, under 'Change the decision', on a decided one, saying the split replaces the decision (#2137). A field proposed as anchored edits (#1630) is marked as applied to the text as it is at accept, and a stale one says which anchor no longer matches. An individual operation is judged with its class in view (#2193): an update shows its class (the classes it sets, else its target individual's) under its title and what the class means; each attribute value row, of an update or a create, shows the attribute's definition and allowed values from the class's own and inherited attributes, or says the class has no such attribute; an individual create lists the values it sets. In a gold check it shows an operation's note when the note says more than the gold tier beside it (goldNoteOf): a spurious candidate's recorded runs, a near duplicate's reason (#2155). Replaces OperationInspector, OperationDecision, OperationDecided, DecisionBars, the ReflectionAnswers and DrTripleEditor UIs, and the source passage sections."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/review/ReviewInspector.tsx
+        symbol: ReviewInspector
+      - file: ux/src/components/proposals/review/reviewModel.ts
+        symbol: carriedBySplit
+      - file: ux/src/components/proposals/review/goldModel.ts
+        symbol: goldNoteOf
+  metadata:
+    created_at: 2026-11-19T15:02:28.473Z
+    updated_at: 2026-11-19T15:02:28.473Z
+    version: 1
+ux.subview.schema-change-form:
+  id: 6d1ca416-496a-441a-b481-9907e12f52dd
+  path: ux.subview.schema-change-form
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Schema Change Form
+  description: 'SchemaChangeFlag.tsx (components/proposals/review/): what needs to change (required), the intended typing (a class name, which may not exist yet), the classes, predicates or attributes it names (comma separated ids or identifiers) and the change it suggests. The decided record shows a flagged decision''s finding with its intended class and a link to its claim on the Claims page, where a mistaken flag is closed by judging it "not a defect".'
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/SchemaChangeFlag.tsx
+        symbol: SchemaChangeFlag
+  metadata:
+    created_at: 2026-12-13T15:22:15.066Z
+    updated_at: 2026-12-13T15:22:15.066Z
+    version: 1
+ux.subview.schema-extraction-wizard:
+  id: dcbac334-5827-48d4-a2d9-24ca2a6e68e3
+  path: ux.subview.schema-extraction-wizard
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Schema Extraction Wizard
+  description: Run wizard step set for schema extraction.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/pipeline/wizards/SchemaExtractionWizard.tsx
+        symbol: SchemaExtractionWizard
+      - file: ux/src/components/pipeline/wizards/SchemaExtractionWizard.tsx
+        symbol: ux.src.components.pipeline.wizards.SchemaExtractionWizard
+  metadata:
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
     version: 1
 ux.subview.schema-graph-toolbar:
   id: f6f92924-f0b6-4d7e-be09-e78f83b93bdf
@@ -922,56 +884,94 @@ ux.subview.schema-graph-toolbar:
     created_at: 2026-12-13T19:17:35.802Z
     updated_at: 2026-12-13T19:17:35.802Z
     version: 1
-ux.subview.class-open-properties:
-  id: 6cfa42b2-cdf6-4ad7-924e-8d13c0ca922f
-  path: ux.subview.class-open-properties
+ux.subview.schema-grounding-wizard:
+  id: 85fa5d2f-5cba-44fe-ae51-b48cbd901dce
+  path: ux.subview.schema-grounding-wizard
   spec_node_id: ux.subview
   type: subview
   layer_id: ux
-  name: Class Open Properties
-  description: "In the schema graph's inspector: the property definitions the selected class is the domain of that have no range class, so the graph draws no edge for them."
-  attributes:
-    title: Properties with no range class
+  name: Schema Grounding Wizard
+  description: "Run wizard for schema-node grounding: pick classes (one or several) and knowledge sources; one grounding run per class, enqueued as one batch. Classes only: grounding's node_id resolves classes."
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/components/graph/ClassOpenProperties.tsx
-        symbol: ClassOpenProperties
+      - file: ux/src/components/pipeline/wizards/SchemaGroundingWizard.tsx
+        symbol: SchemaGroundingWizard
+      - file: ux/src/components/pipeline/wizards/SchemaGroundingWizard.tsx
+        symbol: ux.src.components.pipeline.wizards.SchemaGroundingWizard
   metadata:
-    created_at: 2026-12-13T19:17:35.802Z
-    updated_at: 2026-12-13T19:17:35.802Z
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
     version: 1
-ux.subview.dashboard-empty-state:
-  id: 092ee211-a548-4d7f-962a-e38b45f6a1bc
-  path: ux.subview.dashboard-empty-state
+ux.subview.sparql-editor:
+  id: 2b033829-98cd-4375-a9f8-052daaa181d4
+  path: ux.subview.sparql-editor
   spec_node_id: ux.subview
   type: subview
   layer_id: ux
-  name: Dashboard Empty State
-  description: "What an empty workspace's Dashboard shows: a welcome, the demo datasets for users, each with a Load button, a link to every demo dataset (the picker), and create-taxonomy and import-data actions."
+  name: SPARQL Editor
+  description: SPARQL query editor and results.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/graph/SparqlEditor.tsx
+        symbol: SparqlEditor
+      - file: ux/src/components/graph/SparqlEditor.tsx
+        symbol: ux.src.components.graph.SparqlEditor
+  metadata:
+    created_at: 2026-11-19T15:02:28.473Z
+    updated_at: 2026-11-19T15:02:28.473Z
+    version: 1
+ux.subview.status-bar-sync:
+  id: 00747120-7917-4fdd-b9ae-bc064a65dc94
+  path: ux.subview.status-bar-sync
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Status Bar Sync
+  description: "Status bar item showing the real sync state from the sync status API: off, unsynced change count, last sync time, degraded or never synced. Absent while loading or on error."
   source_reference:
     provenance: manual
     locations:
-      - file: ux/src/routes/app/index.tsx
-        symbol: EmptyState
+      - file: ux/src/components/shell/StatusBarSync.tsx
+        symbol: StatusBarSync
   metadata:
-    created_at: 2026-12-13T19:14:02.852Z
-    updated_at: 2026-12-13T19:14:02.852Z
+    created_at: 2026-11-24T13:48:37.772Z
+    updated_at: 2026-11-24T13:48:37.772Z
     version: 1
-ux.subview.entity-history:
-  id: ebfbf322-49b2-44d2-9393-299be77da80a
-  path: ux.subview.entity-history
+ux.subview.sync-status:
+  id: b1ce9b34-db6c-4871-b5e9-3c102b34ad1f
+  path: ux.subview.sync-status
   spec_node_id: ux.subview
   type: subview
   layer_id: ux
-  name: Entity History
-  description: "A History section on the class, taxonomy, scheme, individual and mapping pages (#2153): the entity's recorded changes as a VersionTimeline, newest first, the latest marked head; a status change shows as a transition."
+  name: Sync Status
+  description: Sync status with push and pull.
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/components/entity/EntityHistory.tsx
-        symbol: EntityHistory
+      - file: ux/src/components/versioning/SyncStatus.tsx
+        symbol: SyncStatus
   metadata:
-    created_at: 2026-12-13T20:11:42.410Z
-    updated_at: 2026-12-13T20:11:42.410Z
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
+    version: 1
+ux.subview.taxonomy-panel-editor:
+  id: 02454183-4e08-45c8-ab65-6d5e3f05f798
+  path: ux.subview.taxonomy-panel-editor
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Taxonomy Panel Editor
+  description: "The Advocates panel on a taxonomy's page: the advocates on its panel, each linking to the Advocates page, and a picker of the workspace's active advocates that saves the panel whole."
+  attributes:
+    title: Advocates
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/advocates/TaxonomyPanelEditor.tsx
+        symbol: TaxonomyPanelEditor
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
     version: 1

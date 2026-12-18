@@ -1,139 +1,44 @@
-ux.view.datasets-view:
-  id: bd47677a-849d-47bc-ab7e-27ac8f4612cf
-  path: ux.view.datasets-view
+ux.view.advocate-form-modal:
+  id: 4a2da941-e7fe-442c-88a5-191e9e861d11
+  path: ux.view.advocate-form-modal
   spec_node_id: ux.view
   type: view
   layer_id: ux
-  name: Datasets View
-  description: Page view for dataset workspace management — list, create, activate, and switch between SQLite dataset files
+  name: Advocate Form Modal
+  description: Define an advocate, or edit one's persona (name, who it speaks for, perspective, an optional stated bar for oppose, advocate_review configuration); an edit sends only what changed, and emptying the stated bar clears it.
+  attributes:
+    type: modal
+    title: New advocate / Edit advocate
+    routable: false
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/advocates/AdvocateFormModal.tsx
+        symbol: AdvocateFormModal
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
+ux.view.advocates-view:
+  id: 8d14b9ef-80f2-4ca2-94de-85f70f12993a
+  path: ux.view.advocates-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Advocates View
+  description: "The Advocates page: the workspace's advocates (active, or with retired ones) with who they speak for, the panels that seat them and their version, searchable, with an inspector beside the table."
   attributes:
     type: page
-    title: Datasets
+    title: Advocates
     routable: true
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/routes/app/data/datasets.tsx
-        symbol: DatasetsRoute
-      - file: ux/src/components/datasets/DatasetsPage.tsx
-        symbol: DatasetsPage
+      - file: ux/src/components/advocates/AdvocatesPage.tsx
+        symbol: AdvocatesPage
   metadata:
-    created_at: 2026-03-24T09:19:26.218Z
-    updated_at: 2026-03-24T09:19:26.218Z
-    version: 1
-ux.view.taxonomies-view:
-  id: 3740dde3-77d7-4bb3-a8c6-ea3ba159776e
-  path: ux.view.taxonomies-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Taxonomies View
-  description: Browse and manage taxonomy containers
-  attributes:
-    type: page
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/schema/taxonomies.tsx
-        symbol: TaxonomiesPage
-  metadata:
-    created_at: 2026-05-08T10:03:04.512Z
-    updated_at: 2026-05-08T10:03:04.513Z
-    version: 1
-ux.view.concept-schemes-view:
-  id: a74a6fde-10c9-46ff-aecc-01a8d4a0b6d6
-  path: ux.view.concept-schemes-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Concept Schemes View
-  description: Browse and manage concept schemes within taxonomies
-  attributes:
-    type: page
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/schema/schemes.tsx
-        symbol: SchemesLayout
-  metadata:
-    created_at: 2026-05-08T10:03:07.096Z
-    updated_at: 2026-05-08T10:03:07.096Z
-    version: 1
-ux.view.classes-view:
-  id: 3bfcca09-1eca-4178-8b90-e367e234b788
-  path: ux.view.classes-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Classes View
-  description: Browse and manage ontology classes
-  attributes:
-    type: page
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/schema/classes.tsx
-        symbol: ClassesPage
-  metadata:
-    created_at: 2026-05-08T10:03:12.091Z
-    updated_at: 2026-05-08T10:03:12.092Z
-    version: 1
-ux.view.individuals-view:
-  id: aba18214-9366-4cd3-b26c-87e5d9173729
-  path: ux.view.individuals-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Individuals View
-  description: Browse and manage individual instances of classes
-  attributes:
-    type: page
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/data/individuals.tsx
-        symbol: IndividualsPage
-  metadata:
-    created_at: 2026-05-08T10:03:12.399Z
-    updated_at: 2026-05-08T10:03:12.399Z
-    version: 1
-ux.view.properties-view:
-  id: 97270969-1281-460e-a8f6-9f3bb7f7a509
-  path: ux.view.properties-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Properties View
-  description: Browse and manage object property definitions
-  attributes:
-    type: page
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/schema/properties.tsx
-        symbol: PropertiesPage
-  metadata:
-    created_at: 2026-05-08T10:03:12.700Z
-    updated_at: 2026-05-08T10:03:12.700Z
-    version: 1
-ux.view.relationships-view:
-  id: 3047e4fe-f3a4-45f0-bcc7-2a427ddd9146
-  path: ux.view.relationships-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Relationships View
-  description: Browse and manage typed relationships between entities
-  attributes:
-    type: page
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/schema/relationships.tsx
-        symbol: RelationshipsPage
-  metadata:
-    created_at: 2026-05-08T10:03:13.003Z
-    updated_at: 2026-05-08T10:03:13.003Z
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
     version: 1
 ux.view.app-shell-view:
   id: 18067f4c-35d4-45c0-934f-c0fb45ce014b
@@ -155,150 +60,6 @@ ux.view.app-shell-view:
         symbol: APP_VERSION_LABEL
       - file: ux/src/routes/-app-navigation.ts
         symbol: ROUTE_TO_SIDEBAR_ID
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.claims-view:
-  id: 42b7743f-d101-415a-a34b-eb43ef5cf37e
-  path: ux.view.claims-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Claims View
-  description: "A taxonomy's claims with triage and verdicts, filtered by state (a radio dropdown: needs attention is the default and is left out of the URL; all and each of the six states are the others) and by proposal (?proposal), each row with its state (#2022, #2023, #2028)."
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/claims.tsx
-        symbol: ClaimsRoute
-      - file: ux/src/components/claims/ClaimsPage.tsx
-        symbol: ClaimsPage
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.contact-sheet-view:
-  id: adaa5f33-d92c-4fc2-9ef4-f0746f1ce9a8
-  path: ux.view.contact-sheet-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Contact Sheet View
-  description: Developer contact sheet of design-system components.
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/contact-sheet.tsx
-        symbol: ContactSheet
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.individual-detail-view:
-  id: 144cd083-6221-4947-a586-01ac6f16bf3f
-  path: ux.view.individual-detail-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Individual Detail View
-  description: One individual with its classes, attributes, relationships and sources.
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/data/individuals_.$id.tsx
-        symbol: IndividualRoute
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.sources-view:
-  id: 6340719f-f12b-4405-9436-8ac1f158bfb8
-  path: ux.view.sources-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Sources View
-  description: "A taxonomy's source documents: add, list, remove and start extraction."
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/data/sources.tsx
-        symbol: SourcesRoute
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.extract-source-view:
-  id: fbc3199b-621b-4956-af8d-6a02485cc527
-  path: ux.view.extract-source-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Extract Source View
-  description: Choose a pipeline and extract one source into proposals, or start a from-scratch review of it with no pipeline.
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/data/sources_.$sourceId.extract.tsx
-        symbol: ExtractRoute
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.graph-view:
-  id: bf0c9c52-8f9a-4606-85ae-fee560821db0
-  path: ux.view.graph-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Data Graph View
-  description: 'Data graph: the schema plus the chosen dataset''s individuals (Heimdall GraphCanvas), with searchable Layers and Classes selectors in its filter toolbar. Titled "Data graph"; the schema alone is the schema graph (ux.view.schema-graph-view).'
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/graph/index.tsx
-        symbol: GraphRoute
-      - file: ux/src/components/graph/graphLayers.ts
-        symbol: filterGraphView
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.dashboard-view:
-  id: d8ff000f-87f7-49ee-b74e-25c7796a9dea
-  path: ux.view.dashboard-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Dashboard View
-  description: "Workspace dashboard: stats, trends, recent activity and quick access; an empty workspace shows the empty state, which offers the demo datasets for users."
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/index.tsx
-        symbol: Dashboard
   metadata:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
@@ -343,168 +104,46 @@ ux.view.benchmark-gold-view:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
     version: 1
-ux.view.pipelines-view:
-  id: 99674c49-1cf2-4a7f-b12a-39f18248e055
-  path: ux.view.pipelines-view
+ux.view.cascade-delete-dialog:
+  id: 5cd54703-eb03-4e0b-8457-0175370c523d
+  path: ux.view.cascade-delete-dialog
   spec_node_id: ux.view
   type: view
   layer_id: ux
-  name: Pipelines View
-  description: Pipeline types, implementations and configurations; start runs.
+  name: Cascade Delete Dialog
+  description: Confirm a delete that cascades to dependent entities.
   attributes:
-    type: page
-    routable: true
+    type: dialog
+    routable: false
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/routes/app/pipelines/index.tsx
-        symbol: PipelinesRoute
+      - file: ux/src/components/crud/CascadeDeleteDialog.tsx
+        symbol: CascadeDeleteDialog
+      - file: ux/src/components/crud/CascadeDeleteDialog.tsx
+        symbol: ux.src.components.crud.CascadeDeleteDialog
   metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
     version: 1
-ux.view.pipeline-runs-view:
-  id: 6e559f76-4050-4240-831e-912de647125f
-  path: ux.view.pipeline-runs-view
+ux.view.claims-view:
+  id: 42b7743f-d101-415a-a34b-eb43ef5cf37e
+  path: ux.view.claims-view
   spec_node_id: ux.view
   type: view
   layer_id: ux
-  name: Pipeline Runs View
-  description: Pipeline runs with status, progress and the proposals they produced.
+  name: Claims View
+  description: "A taxonomy's claims with triage and verdicts, filtered by state (a radio dropdown: needs attention is the default and is left out of the URL; all and each of the six states are the others) and by proposal (?proposal), each row with its state (#2022, #2023, #2028)."
   attributes:
     type: page
     routable: true
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/routes/app/pipelines/runs.tsx
-        symbol: RunsPage
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.run-wizard-view:
-  id: e29cd496-8762-4d3e-8186-26be85aa7e9d
-  path: ux.view.run-wizard-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Run Wizard View
-  description: Configure and start a run of one pipeline type.
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/pipelines/types/$type/run.tsx
-        symbol: RunWizardPage
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.proposals-view:
-  id: 1b0c9187-8eaa-43fd-a227-c26de47376e1
-  path: ux.view.proposals-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Proposals View
-  description: "The review queue: proposals filtered by status and taxonomy and searched by a search box (words in the title or rationale, or the start of an id; searched once typing pauses, the text kept in the URL as ?q=), with each one's pending count and strictest scope worked out from the list's summary counts (no operations downloaded). Each row shows the proposal's short id, which copies."
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/proposals.tsx
-        symbol: ProposalsRoute
-      - file: ux/src/components/proposals/ProposalsListPage.tsx
-        symbol: ProposalsListPage
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.proposal-detail-view:
-  id: 9a118408-168a-47e0-8dd8-7035f15fe854
-  path: ux.view.proposal-detail-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Proposal Detail View
-  description: 'The one review surface for a proposal (ProposalDetailPage): header (its id chip the short id) and status strip (the copyable short id, apply, revert (which proposes the reversal), landed chip, the supersede/reversal lineage rail (Proposal Lineage Rail), review timer, export, compare, apply results), a source pane only when an operation cites a passage (highlights of each individual an operation creates or updates and of the open relationship, "Show in source" scrolling to them, pills, add from text), the operation list and the review inspector. Either left pane folds to a rail; long changes open in the wide diff overlay; gold checks open here in gold mode without bulk. Reached by a short id, the route resolves it first (Proposal Id Resolver).'
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/proposals_.$proposalId.tsx
-        symbol: ProposalRoute
-      - file: ux/src/components/proposals/review/useSourcePane.tsx
-        symbol: useSourcePane
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.proposal-compare-view:
-  id: 0dea9096-7244-4b54-9940-5fed4ddd9b22
-  path: ux.view.proposal-compare-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Proposal Compare View
-  description: Two pipelines' proposals for one source, decided once for both.
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/proposals_.$proposalId_.compare.$otherId.tsx
-        symbol: ProposalCompareRoute
-      - file: ux/src/components/proposals/compare/ComparePage.tsx
-        symbol: ComparePage
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.reference-sources-view:
-  id: 8d13e75a-3eb2-48d0-bb58-2d15356012f1
-  path: ux.view.reference-sources-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Reference Sources View
-  description: External reference sources and their status; search references.
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/reference/sources.tsx
-        symbol: SourcesPage
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.grounding-workflows-view:
-  id: c3680c42-9893-498e-b8da-13e7fb28f8db
-  path: ux.view.grounding-workflows-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Grounding Workflows View
-  description: Saved grounding workflows and their runs.
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/reference/workflows.tsx
-        symbol: WorkflowsPage
+      - file: ux/src/routes/app/claims.tsx
+        symbol: ClaimsRoute
+      - file: ux/src/components/claims/ClaimsPage.tsx
+        symbol: ClaimsPage
   metadata:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
@@ -525,126 +164,6 @@ ux.view.class-detail-view:
     locations:
       - file: ux/src/routes/app/schema/classes_.$id.tsx
         symbol: ClassRoute
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.concept-schemes-index-view:
-  id: 74d6a680-324a-4f2f-ac7b-f34a8514ffad
-  path: ux.view.concept-schemes-index-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Concept Schemes Index View
-  description: Index page under the concept-schemes layout.
-  attributes:
-    type: embedded
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/schema/schemes.index.tsx
-        symbol: SchemesIndexPage
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.concept-scheme-detail-view:
-  id: a7e5dff8-7402-473b-b25a-7d0797f4e76f
-  path: ux.view.concept-scheme-detail-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Concept Scheme Detail View
-  description: One concept scheme with its classes and counts.
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/schema/schemes_.$id.tsx
-        symbol: SchemeRoute
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.taxonomy-detail-view:
-  id: fe0de312-7dc6-4fcc-a8a9-b892fd4b13c5
-  path: ux.view.taxonomy-detail-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Taxonomy Detail View
-  description: One taxonomy with schemes, predicates, publish diff and approval policy.
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/schema/taxonomies_.$id.tsx
-        symbol: TaxonomyRoute
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.settings-view:
-  id: 1a5ffa9f-7c25-42c5-bb98-3d570eea5139
-  path: ux.view.settings-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Settings View
-  description: Configuration sections, LLM provider key fields (saved to the llm section; applied at restart) and MCP connection details.
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/settings.tsx
-        symbol: SettingsPage
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.versioning-view:
-  id: fb7c2039-50c5-4518-961e-9310f7d8eb29
-  path: ux.view.versioning-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Versioning View
-  description: Change history and sync status.
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/versioning.tsx
-        symbol: VersioningPage
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
-ux.view.welcome-view:
-  id: bda2dbe7-1578-4721-a4ba-bdb0459d99a3
-  path: ux.view.welcome-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Welcome View
-  description: First-run welcome page.
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/welcome.tsx
-        symbol: WelcomePage
   metadata:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
@@ -671,6 +190,359 @@ ux.view.class-drawer:
     created_at: 2026-11-19T15:02:28.474Z
     updated_at: 2026-11-19T15:02:28.474Z
     version: 1
+ux.view.classes-view:
+  id: 3bfcca09-1eca-4178-8b90-e367e234b788
+  path: ux.view.classes-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Classes View
+  description: Browse and manage ontology classes
+  attributes:
+    type: page
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/schema/classes.tsx
+        symbol: ClassesPage
+  metadata:
+    created_at: 2026-05-08T10:03:12.091Z
+    updated_at: 2026-05-08T10:03:12.092Z
+    version: 1
+ux.view.command-palette:
+  id: 5bc2cbb7-0e95-4eb7-9ab4-9263117fd6a6
+  path: ux.view.command-palette
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Command Palette
+  description: "Command palette: navigation and actions (global)."
+  attributes:
+    type: overlay
+    routable: false
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/shell/CommandPalette.tsx
+        symbol: CommandPalette
+      - file: ux/src/components/shell/CommandPalette.tsx
+        symbol: ux.src.components.shell.CommandPalette
+  metadata:
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
+    version: 1
+ux.view.concept-scheme-detail-view:
+  id: a7e5dff8-7402-473b-b25a-7d0797f4e76f
+  path: ux.view.concept-scheme-detail-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Concept Scheme Detail View
+  description: One concept scheme with its classes and counts.
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/schema/schemes_.$id.tsx
+        symbol: SchemeRoute
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+ux.view.concept-schemes-index-view:
+  id: 74d6a680-324a-4f2f-ac7b-f34a8514ffad
+  path: ux.view.concept-schemes-index-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Concept Schemes Index View
+  description: Index page under the concept-schemes layout.
+  attributes:
+    type: embedded
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/schema/schemes.index.tsx
+        symbol: SchemesIndexPage
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+ux.view.concept-schemes-view:
+  id: a74a6fde-10c9-46ff-aecc-01a8d4a0b6d6
+  path: ux.view.concept-schemes-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Concept Schemes View
+  description: Browse and manage concept schemes within taxonomies
+  attributes:
+    type: page
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/schema/schemes.tsx
+        symbol: SchemesLayout
+  metadata:
+    created_at: 2026-05-08T10:03:07.096Z
+    updated_at: 2026-05-08T10:03:07.096Z
+    version: 1
+ux.view.contact-sheet-view:
+  id: adaa5f33-d92c-4fc2-9ef4-f0746f1ce9a8
+  path: ux.view.contact-sheet-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Contact Sheet View
+  description: Developer contact sheet of design-system components.
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/contact-sheet.tsx
+        symbol: ContactSheet
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+ux.view.create-dataset-modal:
+  id: c433a045-1318-46cd-816a-d9d1dc61482e
+  path: ux.view.create-dataset-modal
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Create Dataset Modal
+  description: Create a dataset over a taxonomy (datasets page).
+  attributes:
+    type: modal
+    routable: false
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/datasets/CreateDatasetModal.tsx
+        symbol: CreateDatasetModal
+      - file: ux/src/components/datasets/CreateDatasetModal.tsx
+        symbol: ux.src.components.datasets.CreateDatasetModal
+  metadata:
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
+    version: 1
+ux.view.create-drawer:
+  id: b12f3949-3ff0-432f-be0c-d123a42973cd
+  path: ux.view.create-drawer
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Create Drawer
+  description: Generic create drawer used by entity surfaces.
+  attributes:
+    type: drawer
+    routable: false
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/crud/CreateDrawer.tsx
+        symbol: CreateDrawer
+      - file: ux/src/components/crud/CreateDrawer.tsx
+        symbol: ux.src.components.crud.CreateDrawer
+  metadata:
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
+    version: 1
+ux.view.dashboard-view:
+  id: d8ff000f-87f7-49ee-b74e-25c7796a9dea
+  path: ux.view.dashboard-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Dashboard View
+  description: "Workspace dashboard: stats, trends, recent activity and quick access; an empty workspace shows the empty state, which offers the demo datasets for users."
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/index.tsx
+        symbol: Dashboard
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+ux.view.datasets-view:
+  id: bd47677a-849d-47bc-ab7e-27ac8f4612cf
+  path: ux.view.datasets-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Datasets View
+  description: Page view for dataset workspace management — list, create, activate, and switch between SQLite dataset files
+  attributes:
+    type: page
+    title: Datasets
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/data/datasets.tsx
+        symbol: DatasetsRoute
+      - file: ux/src/components/datasets/DatasetsPage.tsx
+        symbol: DatasetsPage
+  metadata:
+    created_at: 2026-03-24T09:19:26.218Z
+    updated_at: 2026-03-24T09:19:26.218Z
+    version: 1
+ux.view.delete-dataset-dialog:
+  id: e36b2be2-673e-4acf-9179-948c9380cf76
+  path: ux.view.delete-dataset-dialog
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Delete Dataset Dialog
+  description: Confirm deleting a dataset with its individuals (datasets page).
+  attributes:
+    type: dialog
+    routable: false
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/datasets/DeleteDatasetDialog.tsx
+        symbol: DeleteDatasetDialog
+      - file: ux/src/components/datasets/DeleteDatasetDialog.tsx
+        symbol: ux.src.components.datasets.DeleteDatasetDialog
+  metadata:
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
+    version: 1
+ux.view.demo-dataset-picker:
+  id: 923a10d5-105e-4eaa-8bd8-d8f9c25a950d
+  path: ux.view.demo-dataset-picker
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Demo Dataset Picker
+  description: Drawer listing every demo dataset with its counts and a Load button; datasets for developers carry a 'For developers' chip. Opened from the Dashboard's empty state and from an empty hierarchy tree.
+  attributes:
+    type: drawer
+    routable: false
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/demo/DemoDatasetPicker.tsx
+        symbol: DemoDatasetPicker
+  metadata:
+    created_at: 2026-12-13T19:14:19.847Z
+    updated_at: 2026-12-13T19:14:19.847Z
+    version: 1
+ux.view.extract-source-view:
+  id: fbc3199b-621b-4956-af8d-6a02485cc527
+  path: ux.view.extract-source-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Extract Source View
+  description: Choose a pipeline and extract one source into proposals, or start a from-scratch review of it with no pipeline.
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/data/sources_.$sourceId.extract.tsx
+        symbol: ExtractRoute
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+ux.view.graph-view:
+  id: bf0c9c52-8f9a-4606-85ae-fee560821db0
+  path: ux.view.graph-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Data Graph View
+  description: 'Data graph: the schema plus the chosen dataset''s individuals (Heimdall GraphCanvas), with searchable Layers and Classes selectors in its filter toolbar. Titled "Data graph"; the schema alone is the schema graph (ux.view.schema-graph-view).'
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/graph/index.tsx
+        symbol: GraphRoute
+      - file: ux/src/components/graph/graphLayers.ts
+        symbol: filterGraphView
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+ux.view.grounding-workflow-drawer:
+  id: de5efb12-94ac-4151-a19b-65141487b23d
+  path: ux.view.grounding-workflow-drawer
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Grounding Workflow Drawer
+  description: Create/edit a grounding workflow and run it (workflows page).
+  attributes:
+    type: drawer
+    routable: false
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/reference/GroundingWorkflowDrawer.tsx
+        symbol: GroundingWorkflowDrawer
+      - file: ux/src/components/reference/GroundingWorkflowDrawer.tsx
+        symbol: ux.src.components.reference.GroundingWorkflowDrawer
+  metadata:
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
+    version: 1
+ux.view.grounding-workflows-view:
+  id: c3680c42-9893-498e-b8da-13e7fb28f8db
+  path: ux.view.grounding-workflows-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Grounding Workflows View
+  description: Saved grounding workflows and their runs.
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/reference/workflows.tsx
+        symbol: WorkflowsPage
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+ux.view.individual-detail-view:
+  id: 144cd083-6221-4947-a586-01ac6f16bf3f
+  path: ux.view.individual-detail-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Individual Detail View
+  description: One individual with its classes, attributes, relationships and sources.
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/data/individuals_.$id.tsx
+        symbol: IndividualRoute
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
 ux.view.individual-drawer:
   id: efcc9679-f648-44e6-8c30-b0eede27f9ac
   path: ux.view.individual-drawer
@@ -690,6 +562,104 @@ ux.view.individual-drawer:
   metadata:
     created_at: 2026-11-19T15:02:28.474Z
     updated_at: 2026-11-19T15:02:28.474Z
+    version: 1
+ux.view.individuals-view:
+  id: aba18214-9366-4cd3-b26c-87e5d9173729
+  path: ux.view.individuals-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Individuals View
+  description: Browse and manage individual instances of classes
+  attributes:
+    type: page
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/data/individuals.tsx
+        symbol: IndividualsPage
+  metadata:
+    created_at: 2026-05-08T10:03:12.399Z
+    updated_at: 2026-05-08T10:03:12.399Z
+    version: 1
+ux.view.mapping-detail-view:
+  id: a124b022-2b35-4a94-b294-7bd567379442
+  path: ux.view.mapping-detail-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Mapping Detail View
+  description: "One mapping between two taxonomies: settings, rules by kind and what the check found. Each rule and the settings offer Propose a change and Propose delete, a broken rule its suggested fixes, all opening the propose drawer; ?rule=<id> scrolls to and highlights a rule."
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/routes/app/schema/mappings_.$id.tsx
+        symbol: MappingRoute
+  metadata:
+    created_at: 2026-12-01T21:35:52.069Z
+    updated_at: 2026-12-01T21:35:52.069Z
+    version: 1
+ux.view.pipeline-runs-view:
+  id: 6e559f76-4050-4240-831e-912de647125f
+  path: ux.view.pipeline-runs-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Pipeline Runs View
+  description: Pipeline runs with status, progress and the proposals they produced.
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/pipelines/runs.tsx
+        symbol: RunsPage
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+ux.view.pipelines-view:
+  id: 99674c49-1cf2-4a7f-b12a-39f18248e055
+  path: ux.view.pipelines-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Pipelines View
+  description: Pipeline types, implementations and configurations; start runs.
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/pipelines/index.tsx
+        symbol: PipelinesRoute
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+ux.view.properties-view:
+  id: 97270969-1281-460e-a8f6-9f3bb7f7a509
+  path: ux.view.properties-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Properties View
+  description: Browse and manage object property definitions
+  attributes:
+    type: page
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/schema/properties.tsx
+        symbol: PropertiesPage
+  metadata:
+    created_at: 2026-05-08T10:03:12.700Z
+    updated_at: 2026-05-08T10:03:12.700Z
     version: 1
 ux.view.property-drawer:
   id: c466b605-4c5e-4907-b20d-91be44958ae8
@@ -713,6 +683,183 @@ ux.view.property-drawer:
     created_at: 2026-11-19T15:02:28.474Z
     updated_at: 2026-11-19T15:02:28.474Z
     version: 1
+ux.view.proposal-compare-view:
+  id: 0dea9096-7244-4b54-9940-5fed4ddd9b22
+  path: ux.view.proposal-compare-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Proposal Compare View
+  description: Two pipelines' proposals for one source, decided once for both.
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/proposals_.$proposalId_.compare.$otherId.tsx
+        symbol: ProposalCompareRoute
+      - file: ux/src/components/proposals/compare/ComparePage.tsx
+        symbol: ComparePage
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+ux.view.proposal-detail-view:
+  id: 9a118408-168a-47e0-8dd8-7035f15fe854
+  path: ux.view.proposal-detail-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Proposal Detail View
+  description: 'The one review surface for a proposal (ProposalDetailPage): header (its id chip the short id) and status strip (the copyable short id, apply, revert (which proposes the reversal), landed chip, the supersede/reversal lineage rail (Proposal Lineage Rail), review timer, export, compare, apply results), a source pane only when an operation cites a passage (highlights of each individual an operation creates or updates and of the open relationship, "Show in source" scrolling to them, pills, add from text), the operation list and the review inspector. Either left pane folds to a rail; long changes open in the wide diff overlay; gold checks open here in gold mode without bulk. Reached by a short id, the route resolves it first (Proposal Id Resolver).'
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/proposals_.$proposalId.tsx
+        symbol: ProposalRoute
+      - file: ux/src/components/proposals/review/useSourcePane.tsx
+        symbol: useSourcePane
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+ux.view.proposals-view:
+  id: 1b0c9187-8eaa-43fd-a227-c26de47376e1
+  path: ux.view.proposals-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Proposals View
+  description: "The review queue: proposals filtered by status and taxonomy and searched by a search box (words in the title or rationale, or the start of an id; searched once typing pauses, the text kept in the URL as ?q=), with each one's pending count and strictest scope worked out from the list's summary counts (no operations downloaded). Each row shows the proposal's short id, which copies."
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/proposals.tsx
+        symbol: ProposalsRoute
+      - file: ux/src/components/proposals/ProposalsListPage.tsx
+        symbol: ProposalsListPage
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+ux.view.propose-delete-drawer:
+  id: 9a213977-a2f1-47aa-9523-f837de455711
+  path: ux.view.propose-delete-drawer
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Propose Delete Drawer
+  description: "ProposeDeleteDrawer: opened from the class or property drawer when mapping rules name what Delete would remove (the entity or its attributes), and from Attribute Removals when they name an attribute being removed or losing an allowed value (#1949); those drawers only decide once the rule lookup has answered, and never fall back to the direct change while it is loading or failed. Says the change goes in as a proposal because rules name it, then lists the rules with BlockedChangeFixes in draft mode over a dry run of the proposal (the removal plus the fixes chosen so far), so a chosen fix shows its rule as fixed and can be taken back. The removal at seq 1 is a delete of the class, relationship type or attribute, or an attribute update with the remaining allowed values. One fix is held per rule; a summary line says how many rules are still open (or that none is broken, as when no rule tests the value removed), whether any belong to another taxonomy, and whether a chosen fix leaves its rule open, with Clear chosen fixes (also offered when the dry run refuses them). Propose creates the proposal with the removal at seq 1 and each chosen fix at the seq the dry run suggested (apply runs fixes first), then shows a link to the proposal for review. Escape while a rule's edit drawer is open closes only that drawer, keeping the held fixes."
+  attributes:
+    type: drawer
+    routable: false
+    title: Propose deleting <entity>
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/ontology/ProposeDeleteDrawer.tsx
+        symbol: ProposeDeleteDrawer
+  metadata:
+    created_at: 2026-12-03T20:11:29.857Z
+    updated_at: 2026-12-03T20:11:29.857Z
+    version: 1
+ux.view.propose-mapping-change-drawer:
+  id: 3bf34ae0-a161-401c-9a5d-fa30feb5b307
+  path: ux.view.propose-mapping-change-drawer
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Propose Mapping Change Drawer
+  description: "ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled), into a new proposal on the source taxonomy or one of the people's open proposals there, or one a rule at risk names (picked for the person). From review (#1865) it is given the proposal and the seq the fix takes, hides the proposal picker, and adds the operation there. From the Propose delete drawer (#1870) it is given an onDraft target instead: Use this fix hands the operation back at its seq for the delete's proposal, which does not exist yet. Before submitting, when the chosen proposal already holds an operation on the same rule (or the settings), it says so, shows that change, and offers to edit that operation instead (amend replace by seq) or pick another proposal (not from review); submit is held until they choose (#1934)."
+  attributes:
+    type: drawer
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/mappings/editor/ProposeMappingChangeDrawer.tsx
+        symbol: ProposeMappingChangeDrawer
+  metadata:
+    created_at: 2026-12-03T16:30:19.147Z
+    updated_at: 2026-12-03T16:30:19.147Z
+    version: 1
+ux.view.propose-reversal-dialog:
+  id: 3229ad9a-b320-4bcf-ac9b-f42c683d011d
+  path: ux.view.propose-reversal-dialog
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Propose Reversal Dialog
+  description: Explains what the reversal proposal will contain (and, for a landed proposal, why it lands like any other change), then creates it and opens it.
+  attributes:
+    type: dialog
+    routable: false
+    title: Propose the reversal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/ProposeReversalDialog.tsx
+        symbol: ProposeReversalDialog
+  accepted_gaps:
+    - direction: incoming
+      predicate: maps-to
+      other_spec_node_id: navigation.route
+      reason: A dialog opened from the Revert control on a landed proposal; not routable.
+      decided_by: agent
+      decided_at: 2026-11-19T17:02:52.566Z
+      changeset: changeset-1795107225483-xwgktrnaj
+  metadata:
+    created_at: 2026-11-19T17:00:51.603Z
+    updated_at: 2026-11-19T17:00:51.603Z
+    version: 1
+ux.view.reference-source-drawer:
+  id: ce3b4a8c-f741-4af3-a9fc-c8a01332af79
+  path: ux.view.reference-source-drawer
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Reference Source Drawer
+  description: One external reference source with status and search (reference sources page).
+  attributes:
+    type: drawer
+    routable: false
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/reference/ReferenceSourceDrawer.tsx
+        symbol: ReferenceSourceDrawer
+      - file: ux/src/components/reference/ReferenceSourceDrawer.tsx
+        symbol: ux.src.components.reference.ReferenceSourceDrawer
+  metadata:
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
+    version: 1
+ux.view.reference-sources-view:
+  id: 8d13e75a-3eb2-48d0-bb58-2d15356012f1
+  path: ux.view.reference-sources-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Reference Sources View
+  description: External reference sources and their status; search references.
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/reference/sources.tsx
+        symbol: SourcesPage
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
 ux.view.relationship-drawer:
   id: 27c1e23c-10ed-4ad6-a111-2604d0c6f2ac
   path: ux.view.relationship-drawer
@@ -735,6 +882,128 @@ ux.view.relationship-drawer:
     created_at: 2026-11-19T15:02:28.474Z
     updated_at: 2026-11-19T15:02:28.474Z
     version: 1
+ux.view.relationships-view:
+  id: 3047e4fe-f3a4-45f0-bcc7-2a427ddd9146
+  path: ux.view.relationships-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Relationships View
+  description: Browse and manage typed relationships between entities
+  attributes:
+    type: page
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/schema/relationships.tsx
+        symbol: RelationshipsPage
+  metadata:
+    created_at: 2026-05-08T10:03:13.003Z
+    updated_at: 2026-05-08T10:03:13.003Z
+    version: 1
+ux.view.retire-advocate-dialog:
+  id: 2166f74b-aa1c-4c0d-abe9-fa046278756d
+  path: ux.view.retire-advocate-dialog
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Retire Advocate Dialog
+  description: "Confirm retiring an advocate: it leaves every panel; its opinions are kept."
+  attributes:
+    type: dialog
+    title: Retire advocate?
+    routable: false
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/advocates/RetireAdvocateDialog.tsx
+        symbol: RetireAdvocateDialog
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
+ux.view.review-value-view:
+  id: fe00e76a-e413-4976-9d13-0d67ab6f859e
+  path: ux.view.review-value-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Review Value View
+  description: Stat tiles, the by-pipeline-and-version table with the from-scratch baseline row first, the rejection-reason bars, and a 30 days / all time switch.
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/value/ReviewValuePage.tsx
+        symbol: ReviewValuePage
+  metadata:
+    created_at: 2026-12-04T21:40:57.736Z
+    updated_at: 2026-12-04T21:40:57.736Z
+    version: 1
+ux.view.run-detail-drawer:
+  id: 87ad4958-57b1-453b-878f-61e32986a99b
+  path: ux.view.run-detail-drawer
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Run Detail Drawer
+  description: "One pipeline run: status, stages, candidates review, apply and revert (runs page)."
+  attributes:
+    type: drawer
+    routable: false
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/pipeline/RunDetailDrawer.tsx
+        symbol: RunDetailDrawer
+  metadata:
+    created_at: 2026-11-19T15:02:28.474Z
+    updated_at: 2026-11-19T15:02:28.474Z
+    version: 1
+ux.view.run-wizard-view:
+  id: e29cd496-8762-4d3e-8186-26be85aa7e9d
+  path: ux.view.run-wizard-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Run Wizard View
+  description: Configure and start a run of one pipeline type.
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/pipelines/types/$type/run.tsx
+        symbol: RunWizardPage
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+ux.view.schema-graph-view:
+  id: 3d4435f6-a5a0-4644-bce5-08a9f0370a71
+  path: ux.view.schema-graph-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Schema Graph View
+  description: "Schema graph: the chosen taxonomy's classes in concept-scheme lanes (Heimdall layer-lanes on the data graph's canvas), with property-definition and subclass-of edges, a taxonomy and scheme toolbar, and a node inspector."
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/routes/app/graph/schema.tsx
+        symbol: SchemaGraphPage
+      - file: ux/src/components/graph/schemaGraph.ts
+        symbol: schemaSlice
+  metadata:
+    created_at: 2026-12-13T19:17:35.802Z
+    updated_at: 2026-12-13T19:17:35.802Z
+    version: 1
 ux.view.scheme-drawer:
   id: a0290e81-cfc5-410d-aa08-bf4baa7938eb
   path: ux.view.scheme-drawer
@@ -756,6 +1025,85 @@ ux.view.scheme-drawer:
   metadata:
     created_at: 2026-11-19T15:02:28.474Z
     updated_at: 2026-11-19T15:02:28.474Z
+    version: 1
+ux.view.settings-view:
+  id: 1a5ffa9f-7c25-42c5-bb98-3d570eea5139
+  path: ux.view.settings-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Settings View
+  description: Configuration sections, LLM provider key fields (saved to the llm section; applied at restart) and MCP connection details.
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/settings.tsx
+        symbol: SettingsPage
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+ux.view.sources-view:
+  id: 6340719f-f12b-4405-9436-8ac1f158bfb8
+  path: ux.view.sources-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Sources View
+  description: "A taxonomy's source documents: add, list, remove and start extraction."
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/data/sources.tsx
+        symbol: SourcesRoute
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
+    version: 1
+ux.view.taxonomies-view:
+  id: 3740dde3-77d7-4bb3-a8c6-ea3ba159776e
+  path: ux.view.taxonomies-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Taxonomies View
+  description: Browse and manage taxonomy containers
+  attributes:
+    type: page
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/schema/taxonomies.tsx
+        symbol: TaxonomiesPage
+  metadata:
+    created_at: 2026-05-08T10:03:04.512Z
+    updated_at: 2026-05-08T10:03:04.513Z
+    version: 1
+ux.view.taxonomy-detail-view:
+  id: fe0de312-7dc6-4fcc-a8a9-b892fd4b13c5
+  path: ux.view.taxonomy-detail-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Taxonomy Detail View
+  description: One taxonomy with schemes, predicates, publish diff and approval policy.
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/routes/app/schema/taxonomies_.$id.tsx
+        symbol: TaxonomyRoute
+  metadata:
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
     version: 1
 ux.view.taxonomy-drawer:
   id: d932b09c-952b-4712-99e9-01448f6ca3ac
@@ -801,179 +1149,45 @@ ux.view.taxonomy-publish-dialog:
     created_at: 2026-11-19T15:02:28.474Z
     updated_at: 2026-11-19T15:02:28.474Z
     version: 1
-ux.view.run-detail-drawer:
-  id: 87ad4958-57b1-453b-878f-61e32986a99b
-  path: ux.view.run-detail-drawer
+ux.view.versioning-view:
+  id: fb7c2039-50c5-4518-961e-9310f7d8eb29
+  path: ux.view.versioning-view
   spec_node_id: ux.view
   type: view
   layer_id: ux
-  name: Run Detail Drawer
-  description: "One pipeline run: status, stages, candidates review, apply and revert (runs page)."
+  name: Versioning View
+  description: Change history and sync status.
   attributes:
-    type: drawer
-    routable: false
+    type: page
+    routable: true
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/components/pipeline/RunDetailDrawer.tsx
-        symbol: RunDetailDrawer
+      - file: ux/src/routes/app/versioning.tsx
+        symbol: VersioningPage
   metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
     version: 1
-ux.view.reference-source-drawer:
-  id: ce3b4a8c-f741-4af3-a9fc-c8a01332af79
-  path: ux.view.reference-source-drawer
+ux.view.welcome-view:
+  id: bda2dbe7-1578-4721-a4ba-bdb0459d99a3
+  path: ux.view.welcome-view
   spec_node_id: ux.view
   type: view
   layer_id: ux
-  name: Reference Source Drawer
-  description: One external reference source with status and search (reference sources page).
+  name: Welcome View
+  description: First-run welcome page.
   attributes:
-    type: drawer
-    routable: false
+    type: page
+    routable: true
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/components/reference/ReferenceSourceDrawer.tsx
-        symbol: ReferenceSourceDrawer
-      - file: ux/src/components/reference/ReferenceSourceDrawer.tsx
-        symbol: ux.src.components.reference.ReferenceSourceDrawer
+      - file: ux/src/routes/welcome.tsx
+        symbol: WelcomePage
   metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
-ux.view.grounding-workflow-drawer:
-  id: de5efb12-94ac-4151-a19b-65141487b23d
-  path: ux.view.grounding-workflow-drawer
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Grounding Workflow Drawer
-  description: Create/edit a grounding workflow and run it (workflows page).
-  attributes:
-    type: drawer
-    routable: false
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/reference/GroundingWorkflowDrawer.tsx
-        symbol: GroundingWorkflowDrawer
-      - file: ux/src/components/reference/GroundingWorkflowDrawer.tsx
-        symbol: ux.src.components.reference.GroundingWorkflowDrawer
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
-ux.view.create-dataset-modal:
-  id: c433a045-1318-46cd-816a-d9d1dc61482e
-  path: ux.view.create-dataset-modal
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Create Dataset Modal
-  description: Create a dataset over a taxonomy (datasets page).
-  attributes:
-    type: modal
-    routable: false
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/datasets/CreateDatasetModal.tsx
-        symbol: CreateDatasetModal
-      - file: ux/src/components/datasets/CreateDatasetModal.tsx
-        symbol: ux.src.components.datasets.CreateDatasetModal
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
-ux.view.delete-dataset-dialog:
-  id: e36b2be2-673e-4acf-9179-948c9380cf76
-  path: ux.view.delete-dataset-dialog
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Delete Dataset Dialog
-  description: Confirm deleting a dataset with its individuals (datasets page).
-  attributes:
-    type: dialog
-    routable: false
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/datasets/DeleteDatasetDialog.tsx
-        symbol: DeleteDatasetDialog
-      - file: ux/src/components/datasets/DeleteDatasetDialog.tsx
-        symbol: ux.src.components.datasets.DeleteDatasetDialog
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
-ux.view.cascade-delete-dialog:
-  id: 5cd54703-eb03-4e0b-8457-0175370c523d
-  path: ux.view.cascade-delete-dialog
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Cascade Delete Dialog
-  description: Confirm a delete that cascades to dependent entities.
-  attributes:
-    type: dialog
-    routable: false
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/crud/CascadeDeleteDialog.tsx
-        symbol: CascadeDeleteDialog
-      - file: ux/src/components/crud/CascadeDeleteDialog.tsx
-        symbol: ux.src.components.crud.CascadeDeleteDialog
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
-ux.view.create-drawer:
-  id: b12f3949-3ff0-432f-be0c-d123a42973cd
-  path: ux.view.create-drawer
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Create Drawer
-  description: Generic create drawer used by entity surfaces.
-  attributes:
-    type: drawer
-    routable: false
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/crud/CreateDrawer.tsx
-        symbol: CreateDrawer
-      - file: ux/src/components/crud/CreateDrawer.tsx
-        symbol: ux.src.components.crud.CreateDrawer
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
-ux.view.command-palette:
-  id: 5bc2cbb7-0e95-4eb7-9ab4-9263117fd6a6
-  path: ux.view.command-palette
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Command Palette
-  description: "Command palette: navigation and actions (global)."
-  attributes:
-    type: overlay
-    routable: false
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/shell/CommandPalette.tsx
-        symbol: CommandPalette
-      - file: ux/src/components/shell/CommandPalette.tsx
-        symbol: ux.src.components.shell.CommandPalette
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
+    created_at: 2026-11-19T14:59:11.248Z
+    updated_at: 2026-11-19T14:59:11.248Z
     version: 1
 ux.view.wide-diff-overlay:
   id: 61e659fc-bace-427b-8bfe-50e7ee2295a6
@@ -1010,218 +1224,4 @@ ux.view.wide-diff-overlay:
   metadata:
     created_at: 2026-11-19T17:00:51.603Z
     updated_at: 2026-11-19T17:00:51.603Z
-    version: 1
-ux.view.propose-reversal-dialog:
-  id: 3229ad9a-b320-4bcf-ac9b-f42c683d011d
-  path: ux.view.propose-reversal-dialog
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Propose Reversal Dialog
-  description: Explains what the reversal proposal will contain (and, for a landed proposal, why it lands like any other change), then creates it and opens it.
-  attributes:
-    type: dialog
-    routable: false
-    title: Propose the reversal
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/ProposeReversalDialog.tsx
-        symbol: ProposeReversalDialog
-  accepted_gaps:
-    - direction: incoming
-      predicate: maps-to
-      other_spec_node_id: navigation.route
-      reason: A dialog opened from the Revert control on a landed proposal; not routable.
-      decided_by: agent
-      decided_at: 2026-11-19T17:02:52.566Z
-      changeset: changeset-1795107225483-xwgktrnaj
-  metadata:
-    created_at: 2026-11-19T17:00:51.603Z
-    updated_at: 2026-11-19T17:00:51.603Z
-    version: 1
-ux.view.mapping-detail-view:
-  id: a124b022-2b35-4a94-b294-7bd567379442
-  path: ux.view.mapping-detail-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Mapping Detail View
-  description: "One mapping between two taxonomies: settings, rules by kind and what the check found. Each rule and the settings offer Propose a change and Propose delete, a broken rule its suggested fixes, all opening the propose drawer; ?rule=<id> scrolls to and highlights a rule."
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/routes/app/schema/mappings_.$id.tsx
-        symbol: MappingRoute
-  metadata:
-    created_at: 2026-12-01T21:35:52.069Z
-    updated_at: 2026-12-01T21:35:52.069Z
-    version: 1
-ux.view.propose-mapping-change-drawer:
-  id: 3bf34ae0-a161-401c-9a5d-fa30feb5b307
-  path: ux.view.propose-mapping-change-drawer
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Propose Mapping Change Drawer
-  description: "ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled), into a new proposal on the source taxonomy or one of the people's open proposals there, or one a rule at risk names (picked for the person). From review (#1865) it is given the proposal and the seq the fix takes, hides the proposal picker, and adds the operation there. From the Propose delete drawer (#1870) it is given an onDraft target instead: Use this fix hands the operation back at its seq for the delete's proposal, which does not exist yet. Before submitting, when the chosen proposal already holds an operation on the same rule (or the settings), it says so, shows that change, and offers to edit that operation instead (amend replace by seq) or pick another proposal (not from review); submit is held until they choose (#1934)."
-  attributes:
-    type: drawer
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/mappings/editor/ProposeMappingChangeDrawer.tsx
-        symbol: ProposeMappingChangeDrawer
-  metadata:
-    created_at: 2026-12-03T16:30:19.147Z
-    updated_at: 2026-12-03T16:30:19.147Z
-    version: 1
-ux.view.propose-delete-drawer:
-  id: 9a213977-a2f1-47aa-9523-f837de455711
-  path: ux.view.propose-delete-drawer
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Propose Delete Drawer
-  description: "ProposeDeleteDrawer: opened from the class or property drawer when mapping rules name what Delete would remove (the entity or its attributes), and from Attribute Removals when they name an attribute being removed or losing an allowed value (#1949); those drawers only decide once the rule lookup has answered, and never fall back to the direct change while it is loading or failed. Says the change goes in as a proposal because rules name it, then lists the rules with BlockedChangeFixes in draft mode over a dry run of the proposal (the removal plus the fixes chosen so far), so a chosen fix shows its rule as fixed and can be taken back. The removal at seq 1 is a delete of the class, relationship type or attribute, or an attribute update with the remaining allowed values. One fix is held per rule; a summary line says how many rules are still open (or that none is broken, as when no rule tests the value removed), whether any belong to another taxonomy, and whether a chosen fix leaves its rule open, with Clear chosen fixes (also offered when the dry run refuses them). Propose creates the proposal with the removal at seq 1 and each chosen fix at the seq the dry run suggested (apply runs fixes first), then shows a link to the proposal for review. Escape while a rule's edit drawer is open closes only that drawer, keeping the held fixes."
-  attributes:
-    type: drawer
-    routable: false
-    title: Propose deleting <entity>
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/ontology/ProposeDeleteDrawer.tsx
-        symbol: ProposeDeleteDrawer
-  metadata:
-    created_at: 2026-12-03T20:11:29.857Z
-    updated_at: 2026-12-03T20:11:29.857Z
-    version: 1
-ux.view.advocates-view:
-  id: 8d14b9ef-80f2-4ca2-94de-85f70f12993a
-  path: ux.view.advocates-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Advocates View
-  description: "The Advocates page: the workspace's advocates (active, or with retired ones) with who they speak for, the panels that seat them and their version, searchable, with an inspector beside the table."
-  attributes:
-    type: page
-    title: Advocates
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/advocates/AdvocatesPage.tsx
-        symbol: AdvocatesPage
-  metadata:
-    created_at: 2026-12-03T22:51:02.318Z
-    updated_at: 2026-12-03T22:51:02.318Z
-    version: 1
-ux.view.advocate-form-modal:
-  id: 4a2da941-e7fe-442c-88a5-191e9e861d11
-  path: ux.view.advocate-form-modal
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Advocate Form Modal
-  description: Define an advocate, or edit one's persona (name, who it speaks for, perspective, an optional stated bar for oppose, advocate_review configuration); an edit sends only what changed, and emptying the stated bar clears it.
-  attributes:
-    type: modal
-    title: New advocate / Edit advocate
-    routable: false
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/advocates/AdvocateFormModal.tsx
-        symbol: AdvocateFormModal
-  metadata:
-    created_at: 2026-12-03T22:51:02.318Z
-    updated_at: 2026-12-03T22:51:02.318Z
-    version: 1
-ux.view.retire-advocate-dialog:
-  id: 2166f74b-aa1c-4c0d-abe9-fa046278756d
-  path: ux.view.retire-advocate-dialog
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Retire Advocate Dialog
-  description: "Confirm retiring an advocate: it leaves every panel; its opinions are kept."
-  attributes:
-    type: dialog
-    title: Retire advocate?
-    routable: false
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/advocates/RetireAdvocateDialog.tsx
-        symbol: RetireAdvocateDialog
-  metadata:
-    created_at: 2026-12-03T22:51:02.318Z
-    updated_at: 2026-12-03T22:51:02.318Z
-    version: 1
-ux.view.review-value-view:
-  id: fe00e76a-e413-4976-9d13-0d67ab6f859e
-  path: ux.view.review-value-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Review Value View
-  description: Stat tiles, the by-pipeline-and-version table with the from-scratch baseline row first, the rejection-reason bars, and a 30 days / all time switch.
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/value/ReviewValuePage.tsx
-        symbol: ReviewValuePage
-  metadata:
-    created_at: 2026-12-04T21:40:57.736Z
-    updated_at: 2026-12-04T21:40:57.736Z
-    version: 1
-ux.view.schema-graph-view:
-  id: 3d4435f6-a5a0-4644-bce5-08a9f0370a71
-  path: ux.view.schema-graph-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Schema Graph View
-  description: "Schema graph: the chosen taxonomy's classes in concept-scheme lanes (Heimdall layer-lanes on the data graph's canvas), with property-definition and subclass-of edges, a taxonomy and scheme toolbar, and a node inspector."
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/routes/app/graph/schema.tsx
-        symbol: SchemaGraphPage
-      - file: ux/src/components/graph/schemaGraph.ts
-        symbol: schemaSlice
-  metadata:
-    created_at: 2026-12-13T19:17:35.802Z
-    updated_at: 2026-12-13T19:17:35.802Z
-    version: 1
-ux.view.demo-dataset-picker:
-  id: 923a10d5-105e-4eaa-8bd8-d8f9c25a950d
-  path: ux.view.demo-dataset-picker
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Demo Dataset Picker
-  description: Drawer listing every demo dataset with its counts and a Load button; datasets for developers carry a 'For developers' chip. Opened from the Dashboard's empty state and from an empty hierarchy tree.
-  attributes:
-    type: drawer
-    routable: false
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/demo/DemoDatasetPicker.tsx
-        symbol: DemoDatasetPicker
-  metadata:
-    created_at: 2026-12-13T19:14:19.847Z
-    updated_at: 2026-12-13T19:14:19.847Z
     version: 1
