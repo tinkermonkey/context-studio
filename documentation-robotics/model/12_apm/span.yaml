@@ -26,6 +26,60 @@ apm.span.api-request-span:
     created_at: 2026-03-24T09:18:18.812Z
     updated_at: 2026-03-24T09:18:18.813Z
     version: 1
+apm.span.browser-http-client-span:
+  id: d819062e-ced0-4561-9240-c5ad1d3e37d5
+  path: apm.span.browser-http-client-span
+  spec_node_id: apm.span
+  type: span
+  layer_id: apm
+  name: Browser HTTP Client Span
+  description: UX span per API request made through the axios client (HTTP <method> <url>).
+  attributes:
+    traceId: ""
+    spanId: ""
+    traceState: ""
+    parentSpanId: ""
+    spanKind: CLIENT
+    startTimeUnixNano: "0"
+    endTimeUnixNano: "0"
+    droppedAttributesCount: 0
+    droppedEventsCount: "0"
+    droppedLinksCount: "0"
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/client/interceptors.ts
+  metadata:
+    created_at: 2026-11-19T15:03:42.144Z
+    updated_at: 2026-11-19T15:03:42.144Z
+    version: 1
+apm.span.browser-navigation-span:
+  id: 443decbb-e3ec-46d9-9ff2-94ef53686c70
+  path: apm.span.browser-navigation-span
+  spec_node_id: apm.span
+  type: span
+  layer_id: apm
+  name: Browser Navigation Span
+  description: "UX span per router navigation (Navigation: <pathname>)."
+  attributes:
+    traceId: ""
+    spanId: ""
+    traceState: ""
+    parentSpanId: ""
+    spanKind: INTERNAL
+    startTimeUnixNano: "0"
+    endTimeUnixNano: "0"
+    droppedAttributesCount: 0
+    droppedEventsCount: "0"
+    droppedLinksCount: "0"
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/telemetry/router.ts
+  metadata:
+    created_at: 2026-11-19T15:03:42.144Z
+    updated_at: 2026-11-19T15:03:42.144Z
+    version: 1
 apm.span.database-query-span:
   id: 6955d258-7253-419d-8227-24bf9bf4bfd3
   path: apm.span.database-query-span
@@ -54,34 +108,6 @@ apm.span.database-query-span:
     created_at: 2026-03-24T09:18:23.146Z
     updated_at: 2026-03-24T09:18:23.146Z
     version: 1
-apm.span.llm-completion-span:
-  id: 6e1a34c0-d1fe-496d-bf45-90ae23af60c0
-  path: apm.span.llm-completion-span
-  spec_node_id: apm.span
-  type: span
-  layer_id: apm
-  name: LLM Completion Span
-  description: Span around each LLM completion call (llm.complete.anthropic) with model and token attributes.
-  attributes:
-    traceId: ""
-    spanId: ""
-    traceState: ""
-    parentSpanId: ""
-    spanKind: CLIENT
-    startTimeUnixNano: "0"
-    endTimeUnixNano: "0"
-    droppedAttributesCount: 0
-    droppedEventsCount: "0"
-    droppedLinksCount: "0"
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/llm/anthropic_provider.py
-        symbol: AnthropicProvider
-  metadata:
-    created_at: 2026-11-19T15:03:42.144Z
-    updated_at: 2026-11-19T15:03:42.144Z
-    version: 1
 apm.span.embedding-encode-span:
   id: 0176aaa6-8fd4-4e76-95cc-4c3db6035a1b
   path: apm.span.embedding-encode-span
@@ -106,6 +132,34 @@ apm.span.embedding-encode-span:
     locations:
       - file: local-server/adapters/embedding/onnx_embedding.py
         symbol: OnnxEmbedding
+  metadata:
+    created_at: 2026-11-19T15:03:42.144Z
+    updated_at: 2026-11-19T15:03:42.144Z
+    version: 1
+apm.span.llm-completion-span:
+  id: 6e1a34c0-d1fe-496d-bf45-90ae23af60c0
+  path: apm.span.llm-completion-span
+  spec_node_id: apm.span
+  type: span
+  layer_id: apm
+  name: LLM Completion Span
+  description: Span around each LLM completion call (llm.complete.anthropic) with model and token attributes.
+  attributes:
+    traceId: ""
+    spanId: ""
+    traceState: ""
+    parentSpanId: ""
+    spanKind: CLIENT
+    startTimeUnixNano: "0"
+    endTimeUnixNano: "0"
+    droppedAttributesCount: 0
+    droppedEventsCount: "0"
+    droppedLinksCount: "0"
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/llm/anthropic_provider.py
+        symbol: AnthropicProvider
   metadata:
     created_at: 2026-11-19T15:03:42.144Z
     updated_at: 2026-11-19T15:03:42.144Z
@@ -162,60 +216,6 @@ apm.span.sync-span:
     locations:
       - file: local-server/adapters/sync/duckdb_sync.py
         symbol: DuckDBSyncAdapter
-  metadata:
-    created_at: 2026-11-19T15:03:42.144Z
-    updated_at: 2026-11-19T15:03:42.144Z
-    version: 1
-apm.span.browser-navigation-span:
-  id: 443decbb-e3ec-46d9-9ff2-94ef53686c70
-  path: apm.span.browser-navigation-span
-  spec_node_id: apm.span
-  type: span
-  layer_id: apm
-  name: Browser Navigation Span
-  description: "UX span per router navigation (Navigation: <pathname>)."
-  attributes:
-    traceId: ""
-    spanId: ""
-    traceState: ""
-    parentSpanId: ""
-    spanKind: INTERNAL
-    startTimeUnixNano: "0"
-    endTimeUnixNano: "0"
-    droppedAttributesCount: 0
-    droppedEventsCount: "0"
-    droppedLinksCount: "0"
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/telemetry/router.ts
-  metadata:
-    created_at: 2026-11-19T15:03:42.144Z
-    updated_at: 2026-11-19T15:03:42.144Z
-    version: 1
-apm.span.browser-http-client-span:
-  id: d819062e-ced0-4561-9240-c5ad1d3e37d5
-  path: apm.span.browser-http-client-span
-  spec_node_id: apm.span
-  type: span
-  layer_id: apm
-  name: Browser HTTP Client Span
-  description: UX span per API request made through the axios client (HTTP <method> <url>).
-  attributes:
-    traceId: ""
-    spanId: ""
-    traceState: ""
-    parentSpanId: ""
-    spanKind: CLIENT
-    startTimeUnixNano: "0"
-    endTimeUnixNano: "0"
-    droppedAttributesCount: 0
-    droppedEventsCount: "0"
-    droppedLinksCount: "0"
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/client/interceptors.ts
   metadata:
     created_at: 2026-11-19T15:03:42.144Z
     updated_at: 2026-11-19T15:03:42.144Z

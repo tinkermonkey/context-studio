@@ -1,3 +1,14 @@
+api.responses.accept-rest-of-comparison-responses:
+  id: 8457fe5d-a4e5-4a67-ac0a-d30f7ab17354
+  path: api.responses.accept-rest-of-comparison-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: accept-rest-of-comparison-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
 api.responses.add-parent-class-to-individual-responses:
   id: b92b0ef1-620d-4bf1-8608-6e86ca577f40
   path: api.responses.add-parent-class-to-individual-responses
@@ -9,6 +20,51 @@ api.responses.add-parent-class-to-individual-responses:
   metadata:
     created_at: 2026-11-17T17:56:41.413Z
     updated_at: 2026-11-17T17:56:41.413Z
+    version: 1
+api.responses.add-proposal-operations-responses:
+  id: e2826e7f-02e4-4b00-9f5e-b7f253921082
+  path: api.responses.add-proposal-operations-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: add-proposal-operations-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.add-source-responses:
+  id: 59def67c-0011-44fe-996b-519a6f150a9c
+  path: api.responses.add-source-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: add-source-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.agree-with-claim-responses:
+  id: 17d84c2a-5490-4637-9e55-7c598a477b6c
+  path: api.responses.agree-with-claim-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: agree-with-claim-responses
+  metadata:
+    created_at: 2026-12-05T13:12:59.437Z
+    updated_at: 2026-12-05T13:12:59.437Z
+    version: 1
+api.responses.amend-proposal-responses:
+  id: af56d383-7f3a-4c63-8e7b-f0ae3bd8a941
+  path: api.responses.amend-proposal-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: Amend Proposal Responses
+  description: "200 the amended proposal (a dry run: validated only); 404 unknown proposal; 409 not open; 422 an invalid amendment (an unknown or decided seq, an invalid operation, a blank title), detail.errors by seq."
+  metadata:
+    created_at: 2026-11-24T12:40:18.623Z
+    updated_at: 2026-11-24T12:40:18.623Z
     version: 1
 api.responses.analyze-text-responses:
   id: 01291861-7132-45d9-8066-84be0ef7d6ef
@@ -22,6 +78,61 @@ api.responses.analyze-text-responses:
     created_at: 2026-11-17T17:56:50.214Z
     updated_at: 2026-11-17T17:56:50.214Z
     version: 1
+api.responses.apply-pipeline-run-responses:
+  id: bd57b1fb-aabc-4c56-9f94-d4ce883d993a
+  path: api.responses.apply-pipeline-run-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: apply-pipeline-run-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.apply-proposal-responses:
+  id: ab92030d-0763-4e97-b0ed-91335a89fa66
+  path: api.responses.apply-proposal-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: apply-proposal-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.build-graph-responses:
+  id: aa7a31e7-fa8e-48eb-992e-fbe69d1ba92c
+  path: api.responses.build-graph-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: build-graph-responses
+  metadata:
+    created_at: 2026-11-19T15:45:33.526Z
+    updated_at: 2026-11-19T15:45:33.526Z
+    version: 1
+api.responses.cancel-batch-runs-responses:
+  id: 381d3600-0c42-49b6-8028-a2539f497e77
+  path: api.responses.cancel-batch-runs-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: cancel-batch-runs-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.cancel-pipeline-run-responses:
+  id: c97273e2-f889-45be-8b76-d1ba341d01b1
+  path: api.responses.cancel-pipeline-run-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: cancel-pipeline-run-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
 api.responses.check-cycle-responses:
   id: e1943172-3437-4c37-94a7-4de5a9dbcab1
   path: api.responses.check-cycle-responses
@@ -33,6 +144,61 @@ api.responses.check-cycle-responses:
   metadata:
     created_at: 2026-11-17T17:56:51.513Z
     updated_at: 2026-11-17T17:56:51.513Z
+    version: 1
+api.responses.clear-claim-verdict-responses:
+  id: fa574979-0a70-4e93-a511-d03f9ec1e7c7
+  path: api.responses.clear-claim-verdict-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: clear-claim-verdict-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.clear-proposal-landed-responses:
+  id: b8da04d6-da1b-4ff2-b37a-903d37373e70
+  path: api.responses.clear-proposal-landed-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: clear-proposal-landed-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.compare-proposals-responses:
+  id: 50ea4e0c-4d4a-4d12-906e-3951b776ee3e
+  path: api.responses.compare-proposals-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: compare-proposals-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.create-attribute-definition-responses:
+  id: 607f50cf-253f-4f46-b51a-9237aa3bc9b4
+  path: api.responses.create-attribute-definition-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: create-attribute-definition-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.create-batch-responses:
+  id: e1081cfa-3009-4531-926e-9db3988b5b4c
+  path: api.responses.create-batch-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: create-batch-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
     version: 1
 api.responses.create-class-responses:
   id: 8c1a5465-c098-4d03-902c-ba1a64274feb
@@ -57,6 +223,39 @@ api.responses.create-concept-scheme-responses:
   metadata:
     created_at: 2026-11-17T17:56:52.366Z
     updated_at: 2026-11-17T17:56:52.366Z
+    version: 1
+api.responses.create-conversation-responses:
+  id: 88cca52a-ecaa-4135-b788-b09cbc5d7b65
+  path: api.responses.create-conversation-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: create-conversation-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.create-dataset-responses:
+  id: d9897a13-8ad5-46b0-a653-a9abdb56d3d1
+  path: api.responses.create-dataset-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: create-dataset-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.create-grounding-workflow-responses:
+  id: 2e044d3e-a7e2-4bed-b02c-05ad3d869d1b
+  path: api.responses.create-grounding-workflow-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: create-grounding-workflow-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
     version: 1
 api.responses.create-individual-responses:
   id: bc810cd7-500b-4cc9-9526-aa9d207dedb3
@@ -94,6 +293,17 @@ api.responses.create-property-definition-responses:
     created_at: 2026-11-17T17:56:53.232Z
     updated_at: 2026-11-17T17:56:53.232Z
     version: 1
+api.responses.create-proposal-responses:
+  id: 994b4927-8328-47af-89c1-0c15a48ddafa
+  path: api.responses.create-proposal-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: create-proposal-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
 api.responses.create-relationship-responses:
   id: a807bccc-0a66-47b9-b077-f42965b2d43d
   path: api.responses.create-relationship-responses
@@ -118,6 +328,17 @@ api.responses.create-taxonomy-responses:
     created_at: 2026-11-17T17:56:53.749Z
     updated_at: 2026-11-17T17:56:53.749Z
     version: 1
+api.responses.decide-comparison-pair-responses:
+  id: 1dc69cb7-2bbe-4425-8d75-3f64db4eef36
+  path: api.responses.decide-comparison-pair-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: decide-comparison-pair-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
 api.responses.delete-class-responses:
   id: ef922d97-c60e-4c7b-9947-60b6e2611f1f
   path: api.responses.delete-class-responses
@@ -141,6 +362,17 @@ api.responses.delete-concept-scheme-responses:
   metadata:
     created_at: 2026-11-17T17:56:54.309Z
     updated_at: 2026-11-17T17:56:54.309Z
+    version: 1
+api.responses.delete-dataset-responses:
+  id: 51398037-aac0-4d84-9e78-526837e89f59
+  path: api.responses.delete-dataset-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: delete-dataset-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
     version: 1
 api.responses.delete-individual-responses:
   id: 744a9361-77c7-47b7-b554-8c17fe8b5658
@@ -202,6 +434,17 @@ api.responses.delete-taxonomy-responses:
     created_at: 2026-11-17T17:56:55.914Z
     updated_at: 2026-11-17T17:56:55.914Z
     version: 1
+api.responses.enqueue-batch-runs-responses:
+  id: 019d8fb3-d102-4658-9f68-df9988198de4
+  path: api.responses.enqueue-batch-runs-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: enqueue-batch-runs-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
 api.responses.enrich-from-references-responses:
   id: 9cfb4228-81f3-417d-9912-b30c90e1f034
   path: api.responses.enrich-from-references-responses
@@ -262,6 +505,29 @@ api.responses.extract-entities-responses:
     created_at: 2026-11-17T17:56:57.513Z
     updated_at: 2026-11-17T17:56:57.513Z
     version: 1
+api.responses.extract-source-responses:
+  id: 495c4d55-815c-48f0-a10f-daed005cfefe
+  path: api.responses.extract-source-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: extract-source-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.179Z
+    updated_at: 2026-11-19T15:16:15.179Z
+    version: 1
+api.responses.flag-schema-change-responses:
+  id: baa94bec-59ec-406b-8bd4-4f57ec3ce0f8
+  path: api.responses.flag-schema-change-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: flag-schema-change-responses
+  description: "Responses map of the flag-schema-change operation: 200 GoldDecisionResponse, 404, 409, 422."
+  metadata:
+    created_at: 2026-12-13T15:22:15.064Z
+    updated_at: 2026-12-13T15:22:15.064Z
+    version: 1
 api.responses.get-all-paths-responses:
   id: a293754f-9afe-44a5-98a6-3462797165a7
   path: api.responses.get-all-paths-responses
@@ -274,6 +540,28 @@ api.responses.get-all-paths-responses:
     created_at: 2026-11-17T17:56:58.068Z
     updated_at: 2026-11-17T17:56:58.068Z
     version: 1
+api.responses.get-approval-policy-responses:
+  id: 29b88254-fa61-46ee-8852-7ca85b1b2bd2
+  path: api.responses.get-approval-policy-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-approval-policy-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.get-attribute-definition-responses:
+  id: 914b46b9-1a59-4d7d-b651-801fcf8af019
+  path: api.responses.get-attribute-definition-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-attribute-definition-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
 api.responses.get-background-task-responses:
   id: 7d1bf825-8f6f-4a7d-9f27-f58b621886b7
   path: api.responses.get-background-task-responses
@@ -285,6 +573,17 @@ api.responses.get-background-task-responses:
   metadata:
     created_at: 2026-11-17T17:56:58.337Z
     updated_at: 2026-11-17T17:56:58.337Z
+    version: 1
+api.responses.get-batch-responses:
+  id: d6bf8fb7-2564-47a7-8708-555f14488294
+  path: api.responses.get-batch-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-batch-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
     version: 1
 api.responses.get-centrality-responses:
   id: 6d7c05a2-3805-4f66-a5be-349880b2f380
@@ -322,6 +621,39 @@ api.responses.get-change-history-by-entity-responses:
     created_at: 2026-11-17T17:56:59.576Z
     updated_at: 2026-11-17T17:56:59.576Z
     version: 1
+api.responses.get-chat-status-responses:
+  id: 24a4052e-9155-4a30-9bfa-7f780f140d6b
+  path: api.responses.get-chat-status-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-chat-status-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.get-claim-categories-responses:
+  id: 005d7a08-68f8-47e7-81b8-a94def4537d4
+  path: api.responses.get-claim-categories-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-claim-categories-responses
+  metadata:
+    created_at: 2026-12-03T15:49:42.225Z
+    updated_at: 2026-12-03T15:49:42.225Z
+    version: 1
+api.responses.get-claim-responses:
+  id: 2cba191e-ddad-4424-8103-3c30b8a4e915
+  path: api.responses.get-claim-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-claim-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
 api.responses.get-class-responses:
   id: d2ebbdf9-1460-457a-acff-5407ea958b1f
   path: api.responses.get-class-responses
@@ -334,6 +666,16 @@ api.responses.get-class-responses:
     created_at: 2026-11-17T17:57:00.126Z
     updated_at: 2026-11-17T17:57:00.126Z
     version: 1
+api.responses.get-class-sources-responses:
+  id: eddec10a-767b-4c61-b507-211f311e50c7
+  path: api.responses.get-class-sources-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-class-sources-responses
+  metadata:
+    created_at: 2026-12-04T21:42:00.183Z
+    updated_at: 2026-12-04T21:42:00.183Z
 api.responses.get-communities-responses:
   id: 68e88620-de50-4de5-88d7-1af5e8843e4b
   path: api.responses.get-communities-responses
@@ -369,6 +711,17 @@ api.responses.get-configuration-responses:
   metadata:
     created_at: 2026-11-17T17:57:00.935Z
     updated_at: 2026-11-17T17:57:00.935Z
+    version: 1
+api.responses.get-conversation-responses:
+  id: dfd448bc-cb6c-464f-b3d0-1f5cac003f9d
+  path: api.responses.get-conversation-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-conversation-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
     version: 1
 api.responses.get-database-health-responses:
   id: 2a901f77-fb62-404e-a65b-a4e851dda186
@@ -418,6 +771,28 @@ api.responses.get-graph-metrics-responses:
     created_at: 2026-11-17T17:57:02.352Z
     updated_at: 2026-11-17T17:57:02.352Z
     version: 1
+api.responses.get-graph-view-responses:
+  id: 53363086-e9c9-45e9-aa94-0620423009b2
+  path: api.responses.get-graph-view-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-graph-view-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.get-grounding-workflow-responses:
+  id: e1703640-293d-4431-88f5-ad9cad2e58a4
+  path: api.responses.get-grounding-workflow-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-grounding-workflow-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
 api.responses.get-import-run-responses:
   id: 6308a22c-bc7b-4790-8e7d-e74d03445cf6
   path: api.responses.get-import-run-responses
@@ -429,6 +804,29 @@ api.responses.get-import-run-responses:
   metadata:
     created_at: 2026-11-17T17:57:02.645Z
     updated_at: 2026-11-17T17:57:02.645Z
+    version: 1
+api.responses.get-individual-extraction-candidates-responses:
+  id: daad1ce9-72b8-4bf4-8542-9a117e88c909
+  path: api.responses.get-individual-extraction-candidates-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-individual-extraction-candidates-responses
+  metadata:
+    created_at: 2026-11-19T15:45:33.526Z
+    updated_at: 2026-11-19T15:45:33.526Z
+    version: 1
+api.responses.get-individual-inherited-properties-responses:
+  id: 33a294e1-95bd-480c-a13e-c98c99108687
+  path: api.responses.get-individual-inherited-properties-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-individual-inherited-properties-responses
+  description: Responses map of the get-individual-inherited-properties operation.
+  metadata:
+    created_at: 2026-11-17T17:57:03.594Z
+    updated_at: 2026-11-17T17:57:03.594Z
     version: 1
 api.responses.get-individual-responses:
   id: 7e44517a-249b-42f0-b321-b81610daf07a
@@ -442,17 +840,44 @@ api.responses.get-individual-responses:
     created_at: 2026-11-17T17:57:03.122Z
     updated_at: 2026-11-17T17:57:03.122Z
     version: 1
-api.responses.get-individual-inherited-properties-responses:
-  id: 33a294e1-95bd-480c-a13e-c98c99108687
-  path: api.responses.get-individual-inherited-properties-responses
+api.responses.get-individual-sources-responses:
+  id: 271063b7-65f0-45e0-90fd-0f4b992d7b20
+  path: api.responses.get-individual-sources-responses
   spec_node_id: api.responses
   type: responses
   layer_id: api
-  name: get-individual-inherited-properties-responses
-  description: Responses map of the get-individual-inherited-properties operation.
+  name: get-individual-sources-responses
   metadata:
-    created_at: 2026-11-17T17:57:03.594Z
-    updated_at: 2026-11-17T17:57:03.594Z
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.get-mapping-responses:
+  id: 3e851e9a-adf5-4558-82a7-ae996e49eb25
+  path: api.responses.get-mapping-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-mapping-responses
+  description: "200: the mapping (MappingResponse); 404 no mapping with this id."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/mapping_routes.py
+        symbol: get_mapping
+  metadata:
+    created_at: 2026-12-03T14:55:08.150Z
+    updated_at: 2026-12-03T14:55:08.150Z
+    version: 1
+api.responses.get-mcp-connection-details-responses:
+  id: e9303666-8b20-4df0-b7e5-92eef09a12d9
+  path: api.responses.get-mcp-connection-details-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-mcp-connection-details-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
     version: 1
 api.responses.get-neighbors-responses:
   id: fe52b57d-9fbc-442d-872c-dac3fb937e42
@@ -478,6 +903,17 @@ api.responses.get-nlp-health-responses:
     created_at: 2026-11-17T17:57:04.369Z
     updated_at: 2026-11-17T17:57:04.369Z
     version: 1
+api.responses.get-pipeline-candidates-generic-responses:
+  id: 73022c29-7752-4697-9346-98dcf3c6c3c1
+  path: api.responses.get-pipeline-candidates-generic-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-pipeline-candidates-generic-responses
+  metadata:
+    created_at: 2026-11-19T15:45:33.526Z
+    updated_at: 2026-11-19T15:45:33.526Z
+    version: 1
 api.responses.get-pipeline-configuration-responses:
   id: ab1aa302-a8b9-422f-8cab-148b846ddbc4
   path: api.responses.get-pipeline-configuration-responses
@@ -502,6 +938,28 @@ api.responses.get-pipeline-executions-responses:
     created_at: 2026-11-17T17:57:04.944Z
     updated_at: 2026-11-17T17:57:04.944Z
     version: 1
+api.responses.get-pipeline-run-change-events-responses:
+  id: 7b822604-961b-4ef6-9a88-f58fbd02f222
+  path: api.responses.get-pipeline-run-change-events-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-pipeline-run-change-events-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.get-pipeline-run-responses:
+  id: 262a2e41-0b1c-4512-8322-ccfe5a2b1742
+  path: api.responses.get-pipeline-run-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-pipeline-run-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
 api.responses.get-property-definition-responses:
   id: 59a641bb-7e7d-49a3-960d-4ad3bf4559f2
   path: api.responses.get-property-definition-responses
@@ -513,6 +971,34 @@ api.responses.get-property-definition-responses:
   metadata:
     created_at: 2026-11-17T17:57:05.246Z
     updated_at: 2026-11-17T17:57:05.246Z
+    version: 1
+api.responses.get-proposal-document-responses:
+  id: ec5f9dbd-2462-4a38-b420-05f02cc09e3a
+  path: api.responses.get-proposal-document-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-proposal-document-responses
+  description: "200: the context-studio-proposal document; 404 unknown proposal; 409 the taxonomy is gone or has no identifier."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+        symbol: get_proposal_document
+  metadata:
+    created_at: 2026-12-03T14:50:28.968Z
+    updated_at: 2026-12-03T14:50:28.968Z
+    version: 1
+api.responses.get-proposal-responses:
+  id: 43c47b72-b7e1-4a2f-abd7-490fb6b71dea
+  path: api.responses.get-proposal-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-proposal-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
     version: 1
 api.responses.get-publish-diff-stats-responses:
   id: 9a647afd-d513-4b2a-bcfe-0bcba0e4edd6
@@ -586,6 +1072,33 @@ api.responses.get-relationship-responses:
     created_at: 2026-11-17T17:57:06.980Z
     updated_at: 2026-11-17T17:57:06.980Z
     version: 1
+api.responses.get-relationship-sources-responses:
+  id: 66484101-422b-4897-8134-7cfc57e1d053
+  path: api.responses.get-relationship-sources-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-relationship-sources-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.get-review-value-responses:
+  id: 9e3ce3f3-131d-4560-b0a9-5a6b32d8d0a4
+  path: api.responses.get-review-value-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-review-value-responses
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/review_value_routes.py
+        symbol: get_review_value
+  metadata:
+    created_at: 2026-12-04T21:40:57.735Z
+    updated_at: 2026-12-04T21:40:57.735Z
+    version: 1
 api.responses.get-run-change-events-responses:
   id: f3d41991-f403-4364-8030-819fade5fec1
   path: api.responses.get-run-change-events-responses
@@ -597,6 +1110,62 @@ api.responses.get-run-change-events-responses:
   metadata:
     created_at: 2026-11-17T17:57:07.357Z
     updated_at: 2026-11-17T17:57:07.357Z
+    version: 1
+api.responses.get-schema-extraction-candidates-responses:
+  id: b4ff0fac-e27f-4925-ab9e-7ac74a988424
+  path: api.responses.get-schema-extraction-candidates-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-schema-extraction-candidates-responses
+  metadata:
+    created_at: 2026-11-19T15:45:33.526Z
+    updated_at: 2026-11-19T15:45:33.526Z
+    version: 1
+api.responses.get-schema-graph-view-responses:
+  id: ea79bcc6-e9a3-46f0-9c70-b7cf3a85ed65
+  path: api.responses.get-schema-graph-view-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-schema-graph-view-responses
+  description: Responses map of the get-schema-graph-view operation.
+  metadata:
+    created_at: 2026-12-13T19:17:35.802Z
+    updated_at: 2026-12-13T19:17:35.802Z
+    version: 1
+api.responses.get-schema-grounding-candidates-responses:
+  id: fe4291e7-27b9-4b0a-bea2-c606fe2e250d
+  path: api.responses.get-schema-grounding-candidates-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-schema-grounding-candidates-responses
+  metadata:
+    created_at: 2026-11-19T15:45:33.526Z
+    updated_at: 2026-11-19T15:45:33.526Z
+    version: 1
+api.responses.get-schema-refinement-candidates-responses:
+  id: b881a094-ad12-4abc-a1ed-3fe4f3c0daf3
+  path: api.responses.get-schema-refinement-candidates-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-schema-refinement-candidates-responses
+  metadata:
+    created_at: 2026-11-19T15:45:33.526Z
+    updated_at: 2026-11-19T15:45:33.526Z
+    version: 1
+api.responses.get-scheme-class-counts-responses:
+  id: 23db4fdd-68c6-4a71-9c50-825ee8a96a14
+  path: api.responses.get-scheme-class-counts-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-scheme-class-counts-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
     version: 1
 api.responses.get-service-metrics-responses:
   id: 18b828fd-53e3-4656-8a2b-0f9966c7058a
@@ -622,17 +1191,38 @@ api.responses.get-shortest-path-responses:
     created_at: 2026-11-17T17:57:08.036Z
     updated_at: 2026-11-17T17:57:08.036Z
     version: 1
-api.responses.get-subgraph-responses:
-  id: afad80da-b03e-4cf4-9ce7-6f577e5a49f8
-  path: api.responses.get-subgraph-responses
+api.responses.get-source-responses:
+  id: 36adce5a-888a-4307-b4e3-7d551b627468
+  path: api.responses.get-source-responses
   spec_node_id: api.responses
   type: responses
   layer_id: api
-  name: get-subgraph-responses
-  description: Responses map of the get-subgraph operation.
+  name: get-source-responses
   metadata:
-    created_at: 2026-11-17T17:57:08.381Z
-    updated_at: 2026-11-17T17:57:08.381Z
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.get-source-text-responses:
+  id: 08edbbe7-4dcc-4b22-a969-fed4f06b288e
+  path: api.responses.get-source-text-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-source-text-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.179Z
+    updated_at: 2026-11-19T15:16:15.179Z
+    version: 1
+api.responses.get-stats-trends-responses:
+  id: 6a55d3b0-b71f-4ba5-a420-1eaf60791bd9
+  path: api.responses.get-stats-trends-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-stats-trends-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
     version: 1
 api.responses.get-subgraph-by-depth-responses:
   id: ad3accac-130d-48bf-a3dd-2cbcc0075f3e
@@ -645,6 +1235,18 @@ api.responses.get-subgraph-by-depth-responses:
   metadata:
     created_at: 2026-11-17T17:57:08.712Z
     updated_at: 2026-11-17T17:57:08.712Z
+    version: 1
+api.responses.get-subgraph-responses:
+  id: afad80da-b03e-4cf4-9ce7-6f577e5a49f8
+  path: api.responses.get-subgraph-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-subgraph-responses
+  description: Responses map of the get-subgraph operation.
+  metadata:
+    created_at: 2026-11-17T17:57:08.381Z
+    updated_at: 2026-11-17T17:57:08.381Z
     version: 1
 api.responses.get-sync-status-responses:
   id: fb3721eb-f89f-4846-abd8-f23e746a2c61
@@ -670,6 +1272,17 @@ api.responses.get-system-health-responses:
     created_at: 2026-11-17T17:57:09.792Z
     updated_at: 2026-11-17T17:57:09.792Z
     version: 1
+api.responses.get-tasks-health-responses:
+  id: 0669acb1-bc92-4fca-8df6-1f0d57ed6cca
+  path: api.responses.get-tasks-health-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-tasks-health-responses
+  metadata:
+    created_at: 2026-11-19T15:11:21.428Z
+    updated_at: 2026-11-19T15:11:21.428Z
+    version: 1
 api.responses.get-taxonomy-responses:
   id: f5504415-b315-477c-a1e2-bf39d18be231
   path: api.responses.get-taxonomy-responses
@@ -681,6 +1294,28 @@ api.responses.get-taxonomy-responses:
   metadata:
     created_at: 2026-11-17T17:57:10.178Z
     updated_at: 2026-11-17T17:57:10.178Z
+    version: 1
+api.responses.get-taxonomy-scheme-counts-responses:
+  id: 6cfe2148-7652-41d9-8117-40df6a7363b0
+  path: api.responses.get-taxonomy-scheme-counts-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-taxonomy-scheme-counts-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.import-bundle-responses:
+  id: 787e889f-0637-430e-8a30-dbaef47c52d2
+  path: api.responses.import-bundle-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: import-bundle-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.179Z
+    updated_at: 2026-11-19T15:16:15.179Z
     version: 1
 api.responses.import-ontology-responses:
   id: a42a8688-4240-4adb-8d34-4cba72c594d6
@@ -694,6 +1329,23 @@ api.responses.import-ontology-responses:
     created_at: 2026-11-17T17:57:10.661Z
     updated_at: 2026-11-17T17:57:10.661Z
     version: 1
+api.responses.import-proposal-document-responses:
+  id: ab30f164-1076-443a-a18a-adde8b5d6986
+  path: api.responses.import-proposal-document-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: import-proposal-document-responses
+  description: "201: ChangeProposalResponse; 200 on a dry run; 422: ChangeProposalValidationErrorResponse (invalid_document, invalid_source)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+        symbol: import_proposal_document
+  metadata:
+    created_at: 2026-12-03T14:50:28.968Z
+    updated_at: 2026-12-03T14:50:28.968Z
+    version: 1
 api.responses.list-background-tasks-responses:
   id: 7e6dabc1-e98d-49d4-8f6d-19c6a4bb5bb1
   path: api.responses.list-background-tasks-responses
@@ -705,6 +1357,28 @@ api.responses.list-background-tasks-responses:
   metadata:
     created_at: 2026-11-17T17:57:11.158Z
     updated_at: 2026-11-17T17:57:11.158Z
+    version: 1
+api.responses.list-claims-responses:
+  id: 9a053d8a-81cd-4b06-ad6b-f3ecc5096f48
+  path: api.responses.list-claims-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-claims-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.list-class-attribute-definitions-responses:
+  id: a148e671-3580-4027-b5a1-d6d5efe99510
+  path: api.responses.list-class-attribute-definitions-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-class-attribute-definitions-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
     version: 1
 api.responses.list-classes-responses:
   id: f6f5a959-7d69-4220-905c-5c4a5d4c0949
@@ -730,6 +1404,94 @@ api.responses.list-concept-schemes-responses:
     created_at: 2026-11-17T17:57:11.957Z
     updated_at: 2026-11-17T17:57:11.957Z
     version: 1
+api.responses.list-conversations-responses:
+  id: 66687693-e6d9-42d2-a312-18de54625d66
+  path: api.responses.list-conversations-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-conversations-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.list-datasets-responses:
+  id: 58ae310b-2dd7-45c6-a138-546d0e186a59
+  path: api.responses.list-datasets-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-datasets-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.list-decision-models-responses:
+  id: e755bdab-434f-474d-9d17-9c38099cd88c
+  path: api.responses.list-decision-models-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-decision-models-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.179Z
+    updated_at: 2026-11-19T15:16:15.179Z
+    version: 1
+api.responses.list-demo-datasets-responses:
+  id: 11bd769e-18b7-4ecb-ba90-b1e8770433d0
+  path: api.responses.list-demo-datasets-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-demo-datasets-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.list-edge-attributes-responses:
+  id: 542a0e19-84f0-4f18-9fa4-d2992026e2f4
+  path: api.responses.list-edge-attributes-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-edge-attributes-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.list-gold-responses:
+  id: 46d19a32-9784-46de-9dc3-9e551dca9ace
+  path: api.responses.list-gold-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-gold-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.list-grounding-workflows-responses:
+  id: 8e88059f-7394-4c36-bb00-3a969ffc14ca
+  path: api.responses.list-grounding-workflows-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-grounding-workflows-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.list-implementations-responses:
+  id: de0ec324-7921-4a91-9db7-c24870fd8af4
+  path: api.responses.list-implementations-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-implementations-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
 api.responses.list-import-runs-responses:
   id: bdbea5aa-187b-4fb8-8ba1-5fdc0f85057d
   path: api.responses.list-import-runs-responses
@@ -754,6 +1516,23 @@ api.responses.list-individuals-responses:
     created_at: 2026-11-17T17:57:12.948Z
     updated_at: 2026-11-17T17:57:12.948Z
     version: 1
+api.responses.list-mappings-responses:
+  id: cf0545d8-1f30-4e68-8360-d78de73d67b2
+  path: api.responses.list-mappings-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-mappings-responses
+  description: "200: the mappings (MappingListResponse)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/mapping_routes.py
+        symbol: list_mappings
+  metadata:
+    created_at: 2026-12-03T14:55:08.150Z
+    updated_at: 2026-12-03T14:55:08.150Z
+    version: 1
 api.responses.list-pipeline-configurations-responses:
   id: ff54377f-5c69-4904-9dea-80a9827cbd17
   path: api.responses.list-pipeline-configurations-responses
@@ -765,6 +1544,28 @@ api.responses.list-pipeline-configurations-responses:
   metadata:
     created_at: 2026-11-17T17:57:13.283Z
     updated_at: 2026-11-17T17:57:13.283Z
+    version: 1
+api.responses.list-pipeline-types-responses:
+  id: 9e2f62a3-0f67-475b-b9d7-9094a80df9a8
+  path: api.responses.list-pipeline-types-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-pipeline-types-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.list-predicates-by-ids-responses:
+  id: 8f2003bc-2a37-4353-b472-4d3425b92cbf
+  path: api.responses.list-predicates-by-ids-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-predicates-by-ids-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
     version: 1
 api.responses.list-property-definitions-responses:
   id: 12808e6c-ce59-4350-9d00-8ce02aa5b666
@@ -778,6 +1579,17 @@ api.responses.list-property-definitions-responses:
     created_at: 2026-11-17T17:57:13.617Z
     updated_at: 2026-11-17T17:57:13.617Z
     version: 1
+api.responses.list-proposals-responses:
+  id: 42e738c2-333b-4af1-abe5-208607481274
+  path: api.responses.list-proposals-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-proposals-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
 api.responses.list-relationships-responses:
   id: a8d20452-0fed-4d03-9ba0-32a4dbd74397
   path: api.responses.list-relationships-responses
@@ -789,6 +1601,17 @@ api.responses.list-relationships-responses:
   metadata:
     created_at: 2026-11-17T17:57:13.948Z
     updated_at: 2026-11-17T17:57:13.948Z
+    version: 1
+api.responses.list-sources-responses:
+  id: c192f146-f65c-4fb9-aab7-256e6048ecea
+  path: api.responses.list-sources-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-sources-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
     version: 1
 api.responses.list-taxonomies-responses:
   id: dd01de00-cdeb-4c34-a855-49ff126a9b91
@@ -802,6 +1625,61 @@ api.responses.list-taxonomies-responses:
     created_at: 2026-11-17T17:57:14.270Z
     updated_at: 2026-11-17T17:57:14.270Z
     version: 1
+api.responses.list-taxonomy-classes-responses:
+  id: 7a756655-b0be-41a1-904c-c1d5eb841f64
+  path: api.responses.list-taxonomy-classes-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-taxonomy-classes-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.list-taxonomy-predicates-responses:
+  id: 6906e8cc-5922-4b84-8a56-90ad62fa3454
+  path: api.responses.list-taxonomy-predicates-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-taxonomy-predicates-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.list-workflow-runs-responses:
+  id: d8a32beb-4ef0-467c-aaf8-efdbad27bcda
+  path: api.responses.list-workflow-runs-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-workflow-runs-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.load-demo-dataset-responses:
+  id: 70867c5c-13ca-48f1-ae5d-a90890bf402e
+  path: api.responses.load-demo-dataset-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: load-demo-dataset-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.mark-proposal-landed-responses:
+  id: 2a755909-f361-49a5-8b0a-a3914b1a5212
+  path: api.responses.mark-proposal-landed-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: mark-proposal-landed-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
 api.responses.move-class-responses:
   id: 375b53d8-2cb6-459d-a301-ffac613c9797
   path: api.responses.move-class-responses
@@ -813,6 +1691,35 @@ api.responses.move-class-responses:
   metadata:
     created_at: 2026-11-17T17:57:14.897Z
     updated_at: 2026-11-17T17:57:14.897Z
+    version: 1
+api.responses.propose-reversal-responses:
+  id: c545b855-afe6-414b-a977-b234de46887e
+  path: api.responses.propose-reversal-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: propose-reversal-responses
+  description: "201: the reversal proposal (ChangeProposalResponse, with reverses set)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+        symbol: propose_reversal
+  metadata:
+    created_at: 2026-11-19T16:59:46.682Z
+    updated_at: 2026-11-19T16:59:46.682Z
+    version: 1
+api.responses.propose-review-why-responses:
+  id: 14aa2162-7d10-42a1-a831-240aca562ee2
+  path: api.responses.propose-review-why-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: propose-review-why-responses
+  description: "201: the new proposal (ChangeProposalResponse); 404 no proposal; 422 the operation isn't an individual create with an existing class, the class is missing, the same or in another taxonomy, or the reason is blank."
+  metadata:
+    created_at: 2026-12-05T01:07:56.325Z
+    updated_at: 2026-12-05T01:07:56.325Z
     version: 1
 api.responses.publish-taxonomy-responses:
   id: 516b0c0d-74fa-4127-9b86-f0e141d6ea17
@@ -874,6 +1781,28 @@ api.responses.remove-parent-class-from-individual-responses:
     created_at: 2026-11-17T17:57:17.581Z
     updated_at: 2026-11-17T17:57:17.581Z
     version: 1
+api.responses.remove-source-responses:
+  id: 1b57d750-294a-4d8f-adc5-919b12928cce
+  path: api.responses.remove-source-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: remove-source-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.reopen-operations-responses:
+  id: 37151cf8-91f9-4711-877c-f50623932db4
+  path: api.responses.reopen-operations-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: reopen-operations-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
 api.responses.reorder-individual-classes-responses:
   id: cf8fb386-afb7-4a80-ad3e-72f4b4992833
   path: api.responses.reorder-individual-classes-responses
@@ -898,6 +1827,39 @@ api.responses.reset-configuration-responses:
     created_at: 2026-11-17T17:57:18.395Z
     updated_at: 2026-11-17T17:57:18.395Z
     version: 1
+api.responses.resume-batch-runs-responses:
+  id: 83ecd48f-8ef2-4ac3-a69e-5d74ccc746e7
+  path: api.responses.resume-batch-runs-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: resume-batch-runs-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.revert-pipeline-run-responses:
+  id: ec8ba9c8-6c2d-4e26-9a03-7e1e91d464f4
+  path: api.responses.revert-pipeline-run-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: revert-pipeline-run-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.run-grounding-workflow-responses:
+  id: 0b50ddac-cf17-4e31-a205-38921aca99f6
+  path: api.responses.run-grounding-workflow-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: run-grounding-workflow-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
 api.responses.search-references-responses:
   id: 72012e04-a34f-4823-9f45-724bec0686f1
   path: api.responses.search-references-responses
@@ -909,6 +1871,78 @@ api.responses.search-references-responses:
   metadata:
     created_at: 2026-11-17T17:57:19.368Z
     updated_at: 2026-11-17T17:57:19.368Z
+    version: 1
+api.responses.set-approval-policy-responses:
+  id: 362b2e39-b716-40ae-b72f-904837c29b92
+  path: api.responses.set-approval-policy-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: set-approval-policy-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.set-claim-verdict-responses:
+  id: eac9274b-7e5e-4df9-abe9-bb818df1b845
+  path: api.responses.set-claim-verdict-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: set-claim-verdict-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.split-individual-responses:
+  id: ca978c61-59d4-47fd-a344-414ef04cf556
+  path: api.responses.split-individual-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: split-individual-responses
+  description: "201: the proposal after the split (ChangeProposalResponse); 404 no proposal; 409 the proposal or operation can't be split, or reopening the decided element is refused (detail.blocking lists what uses it); nothing changed; 422 the parts or carry are invalid (ChangeProposalValidationErrorResponse)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+        symbol: split_individual
+  metadata:
+    created_at: 2026-12-03T14:55:08.150Z
+    updated_at: 2026-12-03T14:55:08.150Z
+    version: 1
+api.responses.start-from-scratch-review-responses:
+  id: b0b3bcd5-2ceb-4cf4-81e5-b12a7fa36405
+  path: api.responses.start-from-scratch-review-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: start-from-scratch-review-responses
+  metadata:
+    created_at: 2026-12-04T23:34:29.633Z
+    updated_at: 2026-12-04T23:34:29.633Z
+    version: 1
+api.responses.submit-claims-responses:
+  id: f00dcd0b-9dc0-49ed-b3d2-28347d0300c0
+  path: api.responses.submit-claims-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: submit-claims-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
+    version: 1
+api.responses.update-attribute-definition-responses:
+  id: 35d4a7b2-e2d8-4897-9e34-954d50deccbf
+  path: api.responses.update-attribute-definition-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: update-attribute-definition-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
     version: 1
 api.responses.update-class-responses:
   id: 5d556f80-ba1f-4397-8a69-61bac696c140
@@ -945,6 +1979,17 @@ api.responses.update-configuration-section-responses:
   metadata:
     created_at: 2026-11-17T17:57:21.263Z
     updated_at: 2026-11-17T17:57:21.263Z
+    version: 1
+api.responses.update-grounding-workflow-responses:
+  id: 539025ea-c5ed-4a89-bf83-0a1dc8fca533
+  path: api.responses.update-grounding-workflow-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: update-grounding-workflow-responses
+  metadata:
+    created_at: 2026-11-19T15:16:15.178Z
+    updated_at: 2026-11-19T15:16:15.178Z
     version: 1
 api.responses.update-individual-responses:
   id: bbca1d2c-4cf0-49b4-af28-0c0755d9d62b
@@ -994,854 +2039,6 @@ api.responses.update-taxonomy-responses:
     created_at: 2026-11-17T17:57:22.598Z
     updated_at: 2026-11-17T17:57:22.598Z
     version: 1
-api.responses.get-tasks-health-responses:
-  id: 0669acb1-bc92-4fca-8df6-1f0d57ed6cca
-  path: api.responses.get-tasks-health-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-tasks-health-responses
-  metadata:
-    created_at: 2026-11-19T15:11:21.428Z
-    updated_at: 2026-11-19T15:11:21.428Z
-    version: 1
-api.responses.list-taxonomy-predicates-responses:
-  id: 6906e8cc-5922-4b84-8a56-90ad62fa3454
-  path: api.responses.list-taxonomy-predicates-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-taxonomy-predicates-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.list-taxonomy-classes-responses:
-  id: 7a756655-b0be-41a1-904c-c1d5eb841f64
-  path: api.responses.list-taxonomy-classes-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-taxonomy-classes-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.list-predicates-by-ids-responses:
-  id: 8f2003bc-2a37-4353-b472-4d3425b92cbf
-  path: api.responses.list-predicates-by-ids-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-predicates-by-ids-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-taxonomy-scheme-counts-responses:
-  id: 6cfe2148-7652-41d9-8117-40df6a7363b0
-  path: api.responses.get-taxonomy-scheme-counts-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-taxonomy-scheme-counts-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-scheme-class-counts-responses:
-  id: 23db4fdd-68c6-4a71-9c50-825ee8a96a14
-  path: api.responses.get-scheme-class-counts-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-scheme-class-counts-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-relationship-sources-responses:
-  id: 66484101-422b-4897-8134-7cfc57e1d053
-  path: api.responses.get-relationship-sources-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-relationship-sources-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.list-edge-attributes-responses:
-  id: 542a0e19-84f0-4f18-9fa4-d2992026e2f4
-  path: api.responses.list-edge-attributes-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-edge-attributes-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.create-attribute-definition-responses:
-  id: 607f50cf-253f-4f46-b51a-9237aa3bc9b4
-  path: api.responses.create-attribute-definition-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: create-attribute-definition-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.list-class-attribute-definitions-responses:
-  id: a148e671-3580-4027-b5a1-d6d5efe99510
-  path: api.responses.list-class-attribute-definitions-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-class-attribute-definitions-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-attribute-definition-responses:
-  id: 914b46b9-1a59-4d7d-b651-801fcf8af019
-  path: api.responses.get-attribute-definition-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-attribute-definition-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.update-attribute-definition-responses:
-  id: 35d4a7b2-e2d8-4897-9e34-954d50deccbf
-  path: api.responses.update-attribute-definition-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: update-attribute-definition-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-individual-sources-responses:
-  id: 271063b7-65f0-45e0-90fd-0f4b992d7b20
-  path: api.responses.get-individual-sources-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-individual-sources-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.list-datasets-responses:
-  id: 58ae310b-2dd7-45c6-a138-546d0e186a59
-  path: api.responses.list-datasets-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-datasets-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.create-dataset-responses:
-  id: d9897a13-8ad5-46b0-a653-a9abdb56d3d1
-  path: api.responses.create-dataset-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: create-dataset-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.delete-dataset-responses:
-  id: 51398037-aac0-4d84-9e78-526837e89f59
-  path: api.responses.delete-dataset-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: delete-dataset-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-graph-view-responses:
-  id: 53363086-e9c9-45e9-aa94-0620423009b2
-  path: api.responses.get-graph-view-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-graph-view-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.list-pipeline-types-responses:
-  id: 9e2f62a3-0f67-475b-b9d7-9094a80df9a8
-  path: api.responses.list-pipeline-types-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-pipeline-types-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.list-implementations-responses:
-  id: de0ec324-7921-4a91-9db7-c24870fd8af4
-  path: api.responses.list-implementations-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-implementations-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-pipeline-run-responses:
-  id: 262a2e41-0b1c-4512-8322-ccfe5a2b1742
-  path: api.responses.get-pipeline-run-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-pipeline-run-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.cancel-pipeline-run-responses:
-  id: c97273e2-f889-45be-8b76-d1ba341d01b1
-  path: api.responses.cancel-pipeline-run-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: cancel-pipeline-run-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-pipeline-run-change-events-responses:
-  id: 7b822604-961b-4ef6-9a88-f58fbd02f222
-  path: api.responses.get-pipeline-run-change-events-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-pipeline-run-change-events-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.apply-pipeline-run-responses:
-  id: bd57b1fb-aabc-4c56-9f94-d4ce883d993a
-  path: api.responses.apply-pipeline-run-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: apply-pipeline-run-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.revert-pipeline-run-responses:
-  id: ec8ba9c8-6c2d-4e26-9a03-7e1e91d464f4
-  path: api.responses.revert-pipeline-run-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: revert-pipeline-run-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.create-batch-responses:
-  id: e1081cfa-3009-4531-926e-9db3988b5b4c
-  path: api.responses.create-batch-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: create-batch-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-batch-responses:
-  id: d6bf8fb7-2564-47a7-8708-555f14488294
-  path: api.responses.get-batch-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-batch-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.enqueue-batch-runs-responses:
-  id: 019d8fb3-d102-4658-9f68-df9988198de4
-  path: api.responses.enqueue-batch-runs-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: enqueue-batch-runs-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.cancel-batch-runs-responses:
-  id: 381d3600-0c42-49b6-8028-a2539f497e77
-  path: api.responses.cancel-batch-runs-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: cancel-batch-runs-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.resume-batch-runs-responses:
-  id: 83ecd48f-8ef2-4ac3-a69e-5d74ccc746e7
-  path: api.responses.resume-batch-runs-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: resume-batch-runs-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.list-grounding-workflows-responses:
-  id: 8e88059f-7394-4c36-bb00-3a969ffc14ca
-  path: api.responses.list-grounding-workflows-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-grounding-workflows-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.create-grounding-workflow-responses:
-  id: 2e044d3e-a7e2-4bed-b02c-05ad3d869d1b
-  path: api.responses.create-grounding-workflow-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: create-grounding-workflow-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-grounding-workflow-responses:
-  id: e1703640-293d-4431-88f5-ad9cad2e58a4
-  path: api.responses.get-grounding-workflow-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-grounding-workflow-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.update-grounding-workflow-responses:
-  id: 539025ea-c5ed-4a89-bf83-0a1dc8fca533
-  path: api.responses.update-grounding-workflow-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: update-grounding-workflow-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.run-grounding-workflow-responses:
-  id: 0b50ddac-cf17-4e31-a205-38921aca99f6
-  path: api.responses.run-grounding-workflow-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: run-grounding-workflow-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.list-workflow-runs-responses:
-  id: d8a32beb-4ef0-467c-aaf8-efdbad27bcda
-  path: api.responses.list-workflow-runs-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-workflow-runs-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-mcp-connection-details-responses:
-  id: e9303666-8b20-4df0-b7e5-92eef09a12d9
-  path: api.responses.get-mcp-connection-details-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-mcp-connection-details-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-stats-trends-responses:
-  id: 6a55d3b0-b71f-4ba5-a420-1eaf60791bd9
-  path: api.responses.get-stats-trends-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-stats-trends-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.list-demo-datasets-responses:
-  id: 11bd769e-18b7-4ecb-ba90-b1e8770433d0
-  path: api.responses.list-demo-datasets-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-demo-datasets-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.load-demo-dataset-responses:
-  id: 70867c5c-13ca-48f1-ae5d-a90890bf402e
-  path: api.responses.load-demo-dataset-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: load-demo-dataset-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-chat-status-responses:
-  id: 24a4052e-9155-4a30-9bfa-7f780f140d6b
-  path: api.responses.get-chat-status-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-chat-status-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.create-conversation-responses:
-  id: 88cca52a-ecaa-4135-b788-b09cbc5d7b65
-  path: api.responses.create-conversation-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: create-conversation-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.list-conversations-responses:
-  id: 66687693-e6d9-42d2-a312-18de54625d66
-  path: api.responses.list-conversations-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-conversations-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-conversation-responses:
-  id: dfd448bc-cb6c-464f-b3d0-1f5cac003f9d
-  path: api.responses.get-conversation-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-conversation-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.list-proposals-responses:
-  id: 42e738c2-333b-4af1-abe5-208607481274
-  path: api.responses.list-proposals-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-proposals-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.create-proposal-responses:
-  id: 994b4927-8328-47af-89c1-0c15a48ddafa
-  path: api.responses.create-proposal-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: create-proposal-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-proposal-responses:
-  id: 43c47b72-b7e1-4a2f-abd7-490fb6b71dea
-  path: api.responses.get-proposal-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-proposal-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.add-proposal-operations-responses:
-  id: e2826e7f-02e4-4b00-9f5e-b7f253921082
-  path: api.responses.add-proposal-operations-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: add-proposal-operations-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.apply-proposal-responses:
-  id: ab92030d-0763-4e97-b0ed-91335a89fa66
-  path: api.responses.apply-proposal-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: apply-proposal-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.reopen-operations-responses:
-  id: 37151cf8-91f9-4711-877c-f50623932db4
-  path: api.responses.reopen-operations-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: reopen-operations-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.mark-proposal-landed-responses:
-  id: 2a755909-f361-49a5-8b0a-a3914b1a5212
-  path: api.responses.mark-proposal-landed-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: mark-proposal-landed-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.clear-proposal-landed-responses:
-  id: b8da04d6-da1b-4ff2-b37a-903d37373e70
-  path: api.responses.clear-proposal-landed-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: clear-proposal-landed-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.list-gold-responses:
-  id: 46d19a32-9784-46de-9dc3-9e551dca9ace
-  path: api.responses.list-gold-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-gold-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-approval-policy-responses:
-  id: 29b88254-fa61-46ee-8852-7ca85b1b2bd2
-  path: api.responses.get-approval-policy-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-approval-policy-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.set-approval-policy-responses:
-  id: 362b2e39-b716-40ae-b72f-904837c29b92
-  path: api.responses.set-approval-policy-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: set-approval-policy-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.compare-proposals-responses:
-  id: 50ea4e0c-4d4a-4d12-906e-3951b776ee3e
-  path: api.responses.compare-proposals-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: compare-proposals-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.decide-comparison-pair-responses:
-  id: 1dc69cb7-2bbe-4425-8d75-3f64db4eef36
-  path: api.responses.decide-comparison-pair-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: decide-comparison-pair-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.accept-rest-of-comparison-responses:
-  id: 8457fe5d-a4e5-4a67-ac0a-d30f7ab17354
-  path: api.responses.accept-rest-of-comparison-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: accept-rest-of-comparison-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.list-claims-responses:
-  id: 9a053d8a-81cd-4b06-ad6b-f3ecc5096f48
-  path: api.responses.list-claims-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-claims-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.submit-claims-responses:
-  id: f00dcd0b-9dc0-49ed-b3d2-28347d0300c0
-  path: api.responses.submit-claims-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: submit-claims-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-claim-responses:
-  id: 2cba191e-ddad-4424-8103-3c30b8a4e915
-  path: api.responses.get-claim-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-claim-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.set-claim-verdict-responses:
-  id: eac9274b-7e5e-4df9-abe9-bb818df1b845
-  path: api.responses.set-claim-verdict-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: set-claim-verdict-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.clear-claim-verdict-responses:
-  id: fa574979-0a70-4e93-a511-d03f9ec1e7c7
-  path: api.responses.clear-claim-verdict-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: clear-claim-verdict-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.add-source-responses:
-  id: 59def67c-0011-44fe-996b-519a6f150a9c
-  path: api.responses.add-source-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: add-source-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.list-sources-responses:
-  id: c192f146-f65c-4fb9-aab7-256e6048ecea
-  path: api.responses.list-sources-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-sources-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-source-responses:
-  id: 36adce5a-888a-4307-b4e3-7d551b627468
-  path: api.responses.get-source-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-source-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.remove-source-responses:
-  id: 1b57d750-294a-4d8f-adc5-919b12928cce
-  path: api.responses.remove-source-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: remove-source-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.178Z
-    updated_at: 2026-11-19T15:16:15.178Z
-    version: 1
-api.responses.get-source-text-responses:
-  id: 08edbbe7-4dcc-4b22-a969-fed4f06b288e
-  path: api.responses.get-source-text-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-source-text-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.179Z
-    updated_at: 2026-11-19T15:16:15.179Z
-    version: 1
-api.responses.extract-source-responses:
-  id: 495c4d55-815c-48f0-a10f-daed005cfefe
-  path: api.responses.extract-source-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: extract-source-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.179Z
-    updated_at: 2026-11-19T15:16:15.179Z
-    version: 1
-api.responses.import-bundle-responses:
-  id: 787e889f-0637-430e-8a30-dbaef47c52d2
-  path: api.responses.import-bundle-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: import-bundle-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.179Z
-    updated_at: 2026-11-19T15:16:15.179Z
-    version: 1
-api.responses.list-decision-models-responses:
-  id: e755bdab-434f-474d-9d17-9c38099cd88c
-  path: api.responses.list-decision-models-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-decision-models-responses
-  metadata:
-    created_at: 2026-11-19T15:16:15.179Z
-    updated_at: 2026-11-19T15:16:15.179Z
-    version: 1
-api.responses.build-graph-responses:
-  id: aa7a31e7-fa8e-48eb-992e-fbe69d1ba92c
-  path: api.responses.build-graph-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: build-graph-responses
-  metadata:
-    created_at: 2026-11-19T15:45:33.526Z
-    updated_at: 2026-11-19T15:45:33.526Z
-    version: 1
-api.responses.get-pipeline-candidates-generic-responses:
-  id: 73022c29-7752-4697-9346-98dcf3c6c3c1
-  path: api.responses.get-pipeline-candidates-generic-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-pipeline-candidates-generic-responses
-  metadata:
-    created_at: 2026-11-19T15:45:33.526Z
-    updated_at: 2026-11-19T15:45:33.526Z
-    version: 1
-api.responses.get-schema-extraction-candidates-responses:
-  id: b4ff0fac-e27f-4925-ab9e-7ac74a988424
-  path: api.responses.get-schema-extraction-candidates-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-schema-extraction-candidates-responses
-  metadata:
-    created_at: 2026-11-19T15:45:33.526Z
-    updated_at: 2026-11-19T15:45:33.526Z
-    version: 1
-api.responses.get-individual-extraction-candidates-responses:
-  id: daad1ce9-72b8-4bf4-8542-9a117e88c909
-  path: api.responses.get-individual-extraction-candidates-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-individual-extraction-candidates-responses
-  metadata:
-    created_at: 2026-11-19T15:45:33.526Z
-    updated_at: 2026-11-19T15:45:33.526Z
-    version: 1
-api.responses.get-schema-grounding-candidates-responses:
-  id: fe4291e7-27b9-4b0a-bea2-c606fe2e250d
-  path: api.responses.get-schema-grounding-candidates-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-schema-grounding-candidates-responses
-  metadata:
-    created_at: 2026-11-19T15:45:33.526Z
-    updated_at: 2026-11-19T15:45:33.526Z
-    version: 1
-api.responses.get-schema-refinement-candidates-responses:
-  id: b881a094-ad12-4abc-a1ed-3fe4f3c0daf3
-  path: api.responses.get-schema-refinement-candidates-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-schema-refinement-candidates-responses
-  metadata:
-    created_at: 2026-11-19T15:45:33.526Z
-    updated_at: 2026-11-19T15:45:33.526Z
-    version: 1
-api.responses.amend-proposal-responses:
-  id: af56d383-7f3a-4c63-8e7b-f0ae3bd8a941
-  path: api.responses.amend-proposal-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: Amend Proposal Responses
-  description: "200 the amended proposal (a dry run: validated only); 404 unknown proposal; 409 not open; 422 an invalid amendment (an unknown or decided seq, an invalid operation, a blank title), detail.errors by seq."
-  metadata:
-    created_at: 2026-11-24T12:40:18.623Z
-    updated_at: 2026-11-24T12:40:18.623Z
-    version: 1
 api.responses.withdraw-proposal-responses:
   id: 1e00917f-6e3b-4d2b-a12b-820467ec3cdc
   path: api.responses.withdraw-proposal-responses
@@ -1853,201 +2050,4 @@ api.responses.withdraw-proposal-responses:
   metadata:
     created_at: 2026-11-24T12:40:18.625Z
     updated_at: 2026-11-24T12:40:18.625Z
-    version: 1
-api.responses.propose-reversal-responses:
-  id: c545b855-afe6-414b-a977-b234de46887e
-  path: api.responses.propose-reversal-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: propose-reversal-responses
-  description: "201: the reversal proposal (ChangeProposalResponse, with reverses set)."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/proposals_routes.py
-        symbol: propose_reversal
-  metadata:
-    created_at: 2026-11-19T16:59:46.682Z
-    updated_at: 2026-11-19T16:59:46.682Z
-    version: 1
-api.responses.import-proposal-document-responses:
-  id: ab30f164-1076-443a-a18a-adde8b5d6986
-  path: api.responses.import-proposal-document-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: import-proposal-document-responses
-  description: "201: ChangeProposalResponse; 200 on a dry run; 422: ChangeProposalValidationErrorResponse (invalid_document, invalid_source)."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/proposals_routes.py
-        symbol: import_proposal_document
-  metadata:
-    created_at: 2026-12-03T14:50:28.968Z
-    updated_at: 2026-12-03T14:50:28.968Z
-    version: 1
-api.responses.get-proposal-document-responses:
-  id: ec5f9dbd-2462-4a38-b420-05f02cc09e3a
-  path: api.responses.get-proposal-document-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-proposal-document-responses
-  description: "200: the context-studio-proposal document; 404 unknown proposal; 409 the taxonomy is gone or has no identifier."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/proposals_routes.py
-        symbol: get_proposal_document
-  metadata:
-    created_at: 2026-12-03T14:50:28.968Z
-    updated_at: 2026-12-03T14:50:28.968Z
-    version: 1
-api.responses.split-individual-responses:
-  id: ca978c61-59d4-47fd-a344-414ef04cf556
-  path: api.responses.split-individual-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: split-individual-responses
-  description: "201: the proposal after the split (ChangeProposalResponse); 404 no proposal; 409 the proposal or operation can't be split, or reopening the decided element is refused (detail.blocking lists what uses it); nothing changed; 422 the parts or carry are invalid (ChangeProposalValidationErrorResponse)."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/proposals_routes.py
-        symbol: split_individual
-  metadata:
-    created_at: 2026-12-03T14:55:08.150Z
-    updated_at: 2026-12-03T14:55:08.150Z
-    version: 1
-api.responses.list-mappings-responses:
-  id: cf0545d8-1f30-4e68-8360-d78de73d67b2
-  path: api.responses.list-mappings-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: list-mappings-responses
-  description: "200: the mappings (MappingListResponse)."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/mapping_routes.py
-        symbol: list_mappings
-  metadata:
-    created_at: 2026-12-03T14:55:08.150Z
-    updated_at: 2026-12-03T14:55:08.150Z
-    version: 1
-api.responses.get-mapping-responses:
-  id: 3e851e9a-adf5-4558-82a7-ae996e49eb25
-  path: api.responses.get-mapping-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-mapping-responses
-  description: "200: the mapping (MappingResponse); 404 no mapping with this id."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/mapping_routes.py
-        symbol: get_mapping
-  metadata:
-    created_at: 2026-12-03T14:55:08.150Z
-    updated_at: 2026-12-03T14:55:08.150Z
-    version: 1
-api.responses.get-claim-categories-responses:
-  id: 005d7a08-68f8-47e7-81b8-a94def4537d4
-  path: api.responses.get-claim-categories-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-claim-categories-responses
-  metadata:
-    created_at: 2026-12-03T15:49:42.225Z
-    updated_at: 2026-12-03T15:49:42.225Z
-    version: 1
-api.responses.get-class-sources-responses:
-  id: eddec10a-767b-4c61-b507-211f311e50c7
-  path: api.responses.get-class-sources-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-class-sources-responses
-  metadata:
-    created_at: 2026-12-04T21:42:00.183Z
-    updated_at: 2026-12-04T21:42:00.183Z
-api.responses.get-review-value-responses:
-  id: 9e3ce3f3-131d-4560-b0a9-5a6b32d8d0a4
-  path: api.responses.get-review-value-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-review-value-responses
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/review_value_routes.py
-        symbol: get_review_value
-  metadata:
-    created_at: 2026-12-04T21:40:57.735Z
-    updated_at: 2026-12-04T21:40:57.735Z
-    version: 1
-api.responses.start-from-scratch-review-responses:
-  id: b0b3bcd5-2ceb-4cf4-81e5-b12a7fa36405
-  path: api.responses.start-from-scratch-review-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: start-from-scratch-review-responses
-  metadata:
-    created_at: 2026-12-04T23:34:29.633Z
-    updated_at: 2026-12-04T23:34:29.633Z
-    version: 1
-api.responses.propose-review-why-responses:
-  id: 14aa2162-7d10-42a1-a831-240aca562ee2
-  path: api.responses.propose-review-why-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: propose-review-why-responses
-  description: "201: the new proposal (ChangeProposalResponse); 404 no proposal; 422 the operation isn't an individual create with an existing class, the class is missing, the same or in another taxonomy, or the reason is blank."
-  metadata:
-    created_at: 2026-12-05T01:07:56.325Z
-    updated_at: 2026-12-05T01:07:56.325Z
-    version: 1
-api.responses.agree-with-claim-responses:
-  id: 17d84c2a-5490-4637-9e55-7c598a477b6c
-  path: api.responses.agree-with-claim-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: agree-with-claim-responses
-  metadata:
-    created_at: 2026-12-05T13:12:59.437Z
-    updated_at: 2026-12-05T13:12:59.437Z
-    version: 1
-api.responses.flag-schema-change-responses:
-  id: baa94bec-59ec-406b-8bd4-4f57ec3ce0f8
-  path: api.responses.flag-schema-change-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: flag-schema-change-responses
-  description: "Responses map of the flag-schema-change operation: 200 GoldDecisionResponse, 404, 409, 422."
-  metadata:
-    created_at: 2026-12-13T15:22:15.064Z
-    updated_at: 2026-12-13T15:22:15.064Z
-    version: 1
-api.responses.get-schema-graph-view-responses:
-  id: ea79bcc6-e9a3-46f0-9c70-b7cf3a85ed65
-  path: api.responses.get-schema-graph-view-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: get-schema-graph-view-responses
-  description: Responses map of the get-schema-graph-view operation.
-  metadata:
-    created_at: 2026-12-13T19:17:35.802Z
-    updated_at: 2026-12-13T19:17:35.802Z
     version: 1

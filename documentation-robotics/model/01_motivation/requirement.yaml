@@ -1,3 +1,468 @@
+motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces:
+  id: 47698aa9-9c1b-4b70-a70d-4e70a1868ddf
+  path: motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A Bundle Import Supersedes Only What It Replaces
+  description: "#2088: a bundle import rejects an earlier open bundle proposal's undecided operation only when its plan has an operation on the same entity; the rest stay open for the reviewer. A bundle that matches the workspace rejects every undecided operation of the same source and dataset. The answer and the dry run name the proposals and operations superseded; a proposal left with nothing to decide ends withdrawn, linked to its replacement, not done."
+  attributes:
+    requirementType: functional
+    priority: medium
+  accepted_gaps:
+    - direction: incoming
+      predicate: satisfies
+      other_spec_node_id: business.businessservice
+      reason: The client-interchange capability and the bundle import and proposal services carry it; no business service is specific to supersession.
+      decided_by: agent
+      decided_at: 2026-12-10T01:50:11.781Z
+      changeset: changeset-1796867401426-w9hg8mu0f
+    - direction: incoming
+      predicate: satisfies
+      other_spec_node_id: data-store.collection
+      reason: Supersession uses the existing proposal status and link tables; no storage is added.
+      decided_by: agent
+      decided_at: 2026-12-10T01:50:13.319Z
+      changeset: changeset-1796867401426-w9hg8mu0f
+    - direction: incoming
+      predicate: satisfies
+      other_spec_node_id: product.feature
+      reason: Bundle import has no product feature of its own; it is the client-interchange capability, wired.
+      decided_by: agent
+      decided_at: 2026-12-10T01:50:14.729Z
+      changeset: changeset-1796867401426-w9hg8mu0f
+  metadata:
+    created_at: 2026-12-10T01:50:06.755Z
+    updated_at: 2026-12-10T01:50:06.755Z
+    version: 1
+motivation.requirement.a-claim-never-loses-a-judgment:
+  id: da20558e-e4c0-48ce-a2d8-3815deff068e
+  path: motivation.requirement.a-claim-never-loses-a-judgment
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A claim never loses a judgment
+  description: "#2028: a claim's verdicts are kept as a history (who, when, what) when a verdict is changed or cleared; a re-split of its note marks a claim it no longer produces superseded, pointing at the note's new split, instead of deleting it. Only a claim never triaged or judged may be deleted outright. Triage keeps only its latest answer, since it can be re-run."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:08.309Z
+    updated_at: 2026-12-05T13:11:08.309Z
+    version: 1
+motivation.requirement.a-decided-element-can-still-be-split:
+  id: 09b8fe3c-f7d3-4879-aa7f-76c6330fed86
+  path: motivation.requirement.a-decided-element-can-still-be-split
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A decided element can still be split
+  description: "#2137: a reviewer who accepted or rejected an individual and then sees that it names several things can split it, from 'Change the decision', as an awaiting one is split. The earlier decision is superseded and kept in the decision history, never erased; the split is one call, so a refusal changes nothing; in gold a split after a decision reads exactly as a split before one."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-13T16:21:34.715Z
+    updated_at: 2026-12-13T16:21:34.715Z
+    version: 1
+motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema:
+  id: 6c4e6970-f2f4-42ce-8eca-0e85c0c09a95
+  path: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A flagged element is still decided under today's schema
+  description: "Owner decision 2026-12-13 (#2131): flagging a schema change does not hold or defer the element. It is still applied as the best fit or rejected under the schema as it is, and the flag records the intended typing (a class by name, which may not exist yet), so gold stays scoreable now and is re-typed once the schema change lands. There is no held or deferred decision state."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-13T15:22:15.063Z
+    updated_at: 2026-12-13T15:22:15.063Z
+    version: 1
+motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable:
+  id: d584cec6-a86c-4f40-a502-db2ddf2a5188
+  path: motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A litmus test is kept only when measured reliable
+  description: "A test's state is draft, kept or retired. A proposal can make a test draft or retired but never kept: kept is set by measuring the test against its examples with the configured decision model (85% agreement on at least 10 examples to start, #1994). A new test starts as a draft with no measurement."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-04T23:01:48.296Z
+    updated_at: 2026-12-04T23:01:48.296Z
+    version: 1
+motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits:
+  id: db319609-d4b0-4b80-bc58-25ddd8df3732
+  path: motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A long text field is proposed as anchored edits
+  description: "#1630: a client changes part of a description, a taxonomy vision or a class's standard_reference (#1944) by edits anchored on the existing text (insert after an anchor, replace an anchor, delete an anchor), applied in order, instead of resending the whole value. The proposal is refused if an anchor is missing or appears more than once. Adding one bullet to a 7,000-character vision takes one short edit. The propose_changes tool description names the fields that take anchored edits."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-11-25T02:12:36.072Z
+    updated_at: 2026-11-25T02:12:36.072Z
+    version: 1
+motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-review-page:
+  id: 08080482-1e98-4422-8ab0-40e009517d90
+  path: motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-review-page
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A proposal create numbers its operations and links its review page
+  description: "#2062: an operation of POST /api/proposals may leave out seq (it is then its position in the list, counting from 1); an amend still names operations by seq. The answer to a stored create carries review_url, the proposal's review page (left out for a dry run or when server.ui_base_url is null)."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-08T21:22:22.390Z
+    updated_at: 2026-12-08T21:22:22.390Z
+    version: 1
+motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier:
+  id: 0bd9c6d0-71e6-441b-94bc-5963ecbc3e49
+  path: motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A proposal document names distinguish_from classes by identifier
+  description: A proposal document's distinguish_from entries name classes by identifier, both ways, including a class the same document creates; two new classes name each other by a create, a create, and an update of the first naming the second.
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T20:04:12.057Z
+    updated_at: 2026-12-04T20:04:12.057Z
+    version: 1
+motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id:
+  id: 67fd3713-6471-4200-bc0e-b823ebaf7a0f
+  path: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A proposal is found and opened by its short id
+  description: "#1800: a proposal is quoted by the first 8 characters of its id (its short id). The proposal list and the proposal header show it as a control that copies it; GET /api/proposals?q= finds a proposal by words in its title or rationale or by the start of its id (4 or more hex characters); /app/proposals/<short id> opens the one proposal whose id starts with it, lists them when several do, and says so when none does. #2003: GET /api/proposals/{id} and the MCP get_proposal resolve the start of an id the same way when exactly one proposal starts with it, and otherwise say to pass the full id (list_proposals has them)."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-01T14:41:08.706Z
+    updated_at: 2026-12-01T14:41:08.706Z
+    version: 1
+motivation.requirement.a-proposal-operation-never-drops-a-key-silently:
+  id: a8a53e88-8218-4c80-9b43-d6ff144e0c27
+  path: motivation.requirement.a-proposal-operation-never-drops-a-key-silently
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A proposal operation never drops a key silently
+  description: "#1962: propose_changes and amend_proposal refuse an operation with a key they don't take (such as a mapping rule's position sent beside fields instead of in it), naming the keys and saying entity fields go in fields. A mapping_rule create with fields.position lands at that position among its kind's rules (element rules are first match wins), so a guarded rule can be placed ahead of an unguarded one in one proposal."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-04T17:13:06.621Z
+    updated_at: 2026-12-04T17:13:06.621Z
+    version: 1
+motivation.requirement.a-proposer-amends-its-open-proposal-in-place:
+  id: ba4a58bf-dc45-49ab-a086-64b69bb1f698
+  path: motivation.requirement.a-proposer-amends-its-open-proposal-in-place
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A proposer amends its open proposal in place
+  description: "#1624: on a proposal that is still open, one call replaces a pending operation's fields (by seq), adds operations, or removes pending operations, with the same validation, scope check and dry_run as propose_changes. Applied and rejected operations never change. A one-sentence change to one of nine operations takes one call and leaves one proposal."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-11-24T12:39:53.756Z
+    updated_at: 2026-11-24T12:39:53.756Z
+    version: 1
+motivation.requirement.a-proposer-withdraws-its-open-proposal:
+  id: e61a5b1a-1fba-4134-a55b-9b32556c1d86
+  path: motivation.requirement.a-proposer-withdraws-its-open-proposal
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A proposer withdraws its open proposal
+  description: "#1624: a proposer withdraws an open proposal it no longer stands behind, optionally naming the proposal that supersedes it (a supersedes link). Withdrawing undoes it whole (owner, 2026-11-24): what it applied is rolled back as a revert does, its undecided operations become withdrawn (not a reviewer's decision, so not gold), and the proposal ends withdrawn, never half-applied. If the rollback conflicts with later changes, the withdraw is refused (409) naming what blocks it, as revert is. propose_changes can name the proposals a new one supersedes, which withdraws them in the same call."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-11-24T12:39:53.756Z
+    updated_at: 2026-11-24T12:39:53.756Z
+    version: 1
+motivation.requirement.a-required-attribute-on-a-new-class-is-additive:
+  id: 7f9f3da5-dfc7-4232-93c9-c4146861d2e6
+  path: motivation.requirement.a-required-attribute-on-a-new-class-is-additive
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A required attribute on a new class is additive
+  description: '#1944: an attribute create with is_required true is breaking because every existing element of its owner lacks the value; when its owner (class_id or property_id) is a "$ref" to a create in the same proposal, nothing of that owner exists yet, so the create is scored additive. A claimed scope can still make it stricter.'
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T17:06:05.284Z
+    updated_at: 2026-12-04T17:06:05.284Z
+    version: 1
+motivation.requirement.a-review-can-conclude-the-schema-needs-to-change:
+  id: 5194fd3e-50a7-4214-b5f9-5a30a1ee54c1
+  path: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A review can conclude the schema needs to change
+  description: '#2131: flagging a proposal operation in review as "Schema needs to change" is a first-class outcome. It records a claim on the taxonomy straight away (a reviewer claim when a person flags it, an agent claim naming the agent when an agent does), with no split run: key decision:<decision id>#schema, note ref decision:<decision id> (the note''s text is not written, so the decision''s reason stays the note), affected_ids the classes, predicates or attributes it names, text the reviewer''s words, proposed_change the change it suggests. The claim then follows the existing lifecycle: triage, verdict, resolved by an applied operation that names it in resolves_claim_ids. A re-split of the decision''s reason never retires it. Works for any taxonomy and dataset.'
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-13T15:22:15.062Z
+    updated_at: 2026-12-13T15:22:15.062Z
+    version: 1
+motivation.requirement.a-review-only-proposal-is-never-auto-applied:
+  id: f7d74602-9665-4fc4-aaee-168c46510836
+  path: motivation.requirement.a-review-only-proposal-is-never-auto-applied
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A review-only proposal is never auto-applied
+  description: "#1628: a proposal created with review_only is left whole for a person to decide, whatever the taxonomy's approval policy says. Benchmark gold checks set it."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-11-24T13:31:22.976Z
+    updated_at: 2026-11-24T13:31:22.976Z
+    version: 1
+motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once:
+  id: 6f02b3fd-8ebc-4214-a81a-8f3336c261ec
+  path: motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A reviewer's why is proposed, never applied at once
+  description: "A why captured in review becomes a proposal a person decides, whatever the taxonomy's approval policy allows, and it never retypes or decides the element it is about: in v1 litmus tests advise only."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-05T00:29:30.123Z
+    updated_at: 2026-12-05T00:29:30.123Z
+    version: 1
+motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment:
+  id: e8c50fd4-c776-41e4-aad4-72787a2d5170
+  path: motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A verdict on a claim is a person's judgment
+  description: "#2021, #2023: a verdict names the person who gave it (adjudicated_by required, by name). An agent records a verdict only as a person stated it in the conversation, never its own; its own observations are claims with note source agent. Claims split from Austin's own decision reasons are not judged automatically: they wait on the Claims page for a one-click agree (decided by Austin 2026-12-05)."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:08.310Z
+    updated_at: 2026-12-05T13:11:08.310Z
+    version: 1
+motivation.requirement.advocates-advise-and-people-decide:
+  id: 92442117-96e3-401e-bd0a-be660e14d2fa
+  path: motivation.requirement.advocates-advise-and-people-decide
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Advocates advise and people decide
+  description: "An advocate's opinion changes nothing: it is not a decision, the approval policy does not read it (decided 2026-11-29: not in v1), and only a person accepts or rejects an operation. Agents read opinions to amend their proposals. The panel runs only when asked."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-11-29T10:54:48.783Z
+    updated_at: 2026-11-29T10:54:48.783Z
+    version: 1
+motivation.requirement.agent-claims-stay-apart-from-peoples:
+  id: d2867277-c6b0-4e23-9d4e-25bd9f305f00
+  path: motivation.requirement.agent-claims-stay-apart-from-peoples
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Agent claims stay apart from people's
+  description: "#2024: a claim from an agent (an advocate and its persona version, or a client such as Claude Code) carries note source agent and names the agent, so agent concerns never mix with human ones in gold and measures, and any measure can include or exclude them."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-05T13:11:08.310Z
+    updated_at: 2026-12-05T13:11:08.310Z
+motivation.requirement.agent-file-sources-limited-to-allowed-roots:
+  id: 204bdf67-9121-4a9f-b195-8db7c41889fe
+  path: motivation.requirement.agent-file-sources-limited-to-allowed-roots
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Agent File Sources Limited to Allowed Roots
+  description: An agent may add a local file as a source only from under the configured absolute sources.allowed_roots (empty by default).
+  attributes:
+    requirementType: non-functional
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: README.md
+  metadata:
+    created_at: 2026-11-19T16:14:23.186Z
+    updated_at: 2026-11-19T16:14:23.186Z
+    version: 1
+motivation.requirement.amending-restates-a-proposals-title-and-rationale:
+  id: 1327674a-73c5-409c-9cb0-e351f75c6764
+  path: motivation.requirement.amending-restates-a-proposals-title-and-rationale
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Amending restates a proposal's title and rationale
+  description: "#2077 (from #2070): an amendment can restate the open proposal's title and its proposal-level rationale, alone or with operation changes, so a rebase leaves no stale instruction behind. Restating them sends no operation back for review; a blank title is refused and a blank rationale clears it."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-09T15:04:26.991Z
+    updated_at: 2026-12-09T15:04:26.991Z
+    version: 1
+motivation.requirement.an-advocate-can-state-its-bar-for-oppose:
+  id: 993d0b1c-4e28-4f39-ac05-2b0f917b7e2e
+  path: motivation.requirement.an-advocate-can-state-its-bar-for-oppose
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: An advocate can state its bar for oppose
+  description: "An advocate's persona may carry a stated bar: in its own words, when it should oppose an operation and when a doubt is only a concern. Optional; with no bar the advocate is briefed exactly as before. The starter advocates ship with no bar (decided 2026-12-04): bars are set from experience with real proposals, not by hypothesis. Measured need: documentation/extraction/experiments/2026-12-03-advocate-opinions.md (oppose precise but rare)."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T14:39:44.509Z
+    updated_at: 2026-12-04T14:39:44.509Z
+    version: 1
+motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition:
+  id: 6bfdd667-af19-4019-b685-4c87d4555410
+  path: motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: An agent finds a predicate by name or definition
+  description: list_predicates takes an optional query, matched case-insensitively against each predicate's identifier, title and description, so an agent checks whether a taxonomy has a relation verb without paging its whole predicate catalog (#1979).
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T18:10:10.570Z
+    updated_at: 2026-12-04T18:10:10.570Z
+    version: 1
+motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class:
+  id: d2fe8f25-5c6e-4973-9fb9-2f745a6cdf2e
+  path: motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: An agent reads a class's attribute ids without the whole class
+  description: "#1945: get_entity with attributes_only on a class returns only its id, title, attribute definitions (with their ids) and attribute count, so an agent updating or deleting an attribute doesn't pay for the whole class; any other kind is refused."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T17:21:20.506Z
+    updated_at: 2026-12-04T17:21:20.506Z
+    version: 1
+motivation.requirement.an-amended-operation-shows-what-it-replaced:
+  id: 51bfaa78-e5ad-4a1f-bd71-26bf0bb91cc3
+  path: motivation.requirement.an-amended-operation-shows-what-it-replaced
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: An amended operation shows what it replaced
+  description: "#1624: an operation amended after it was proposed says when (amended_at) and keeps each earlier version of its fields (amendments), so a reviewer who already read it knows to read it again and can see what changed. get_proposal and the review page show it."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-11-24T12:39:53.756Z
+    updated_at: 2026-11-24T12:39:53.756Z
+    version: 1
+motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale:
+  id: dff4108c-8b71-4253-ab99-9b18b2998787
+  path: motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: An anchored edit applies to the current text or goes stale
+  description: "#1630: at accept, an operation's edits are applied again to the field's text as it is then, so another change made since the proposal is kept. If an anchor no longer matches, the operation is stale (with the anchor named) instead of overwriting the text. No lost update."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-11-25T02:12:36.073Z
+    updated_at: 2026-11-25T02:12:36.073Z
+    version: 1
+motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare:
+  id: 1adf50e6-6e95-4ff1-b475-9d74d517d3ee
+  path: motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: An endpoint refuses a query parameter it does not declare
+  description: "#2027: an undeclared query parameter answers 422 on every endpoint, naming the unknown parameter and the ones the endpoint accepts, so a misspelt filter (proposal_status for status) is not silently dropped and the call answered unfiltered. The proposals list's handler parameter is named as it is queried (status)."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-08T21:22:22.390Z
+    updated_at: 2026-12-08T21:22:22.390Z
+    version: 1
+motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule:
+  id: 001cda13-9ecf-43a4-b971-5b6606268ee5
+  path: motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: An operation without a probability never meets the probability rule
+  description: "#1628: an operation that states no probability never satisfies a policy's min_probability (0 included), so it never auto-applies under a policy; a bundle import's operations stay exempt (the project's own released source)."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-11-24T13:31:22.976Z
+    updated_at: 2026-11-24T13:31:22.976Z
+    version: 1
+motivation.requirement.an-opinion-goes-stale-when-its-operation-changes:
+  id: 57067c83-7a9f-4a5f-99a0-e60a0bcebb90
+  path: motivation.requirement.an-opinion-goes-stale-when-its-operation-changes
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: An opinion goes stale when its operation changes
+  description: An opinion records the operation as it was when given (its amended_at; for an opinion on the whole proposal, a digest of its operations) and the advocate's version. Once the operation is amended or withdrawn, the proposal's operations change, or the advocate's persona is edited, the opinion shows as stale with the reason; it is kept, never deleted. Staleness is worked out on read, never stored.
+  attributes:
+    requirementType: functional
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/advocacy/opinions.py
+        symbol: _stale_reasons
+  metadata:
+    created_at: 2026-11-29T10:54:49.655Z
+    updated_at: 2026-11-29T10:54:49.655Z
+    version: 1
 motivation.requirement.breaking-changes-never-auto-apply:
   id: b9f351db-f277-47b3-99b5-659d7378234d
   path: motivation.requirement.breaking-changes-never-auto-apply
@@ -13,6 +478,181 @@ motivation.requirement.breaking-changes-never-auto-apply:
     provenance: manual
     locations:
       - file: local-server/domain/versioning/approval_policy.py
+  metadata:
+    created_at: 2026-11-19T16:14:23.186Z
+    updated_at: 2026-11-19T16:14:23.186Z
+    version: 1
+motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks:
+  id: ec541daf-6f11-4b44-99de-19612a59c326
+  path: motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Bulk Decisions on Every Proposal Except Gold Checks
+  description: Select ▾ (all ready · at threshold · all awaiting) and the bulk bar (Accept N ready, Reject all with one reason code) are available on every proposal, extractions included; gold checks hide them and mark checked rows correct one verdict each instead (see Gold Checks Mark Selected Rows One Verdict Each).
+  attributes:
+    requirementType: functional
+    priority: medium
+    documentation: Owner decision 3.
+  metadata:
+    created_at: 2026-11-19T16:59:05.121Z
+    updated_at: 2026-11-19T16:59:05.121Z
+    version: 1
+motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly:
+  id: 6d4c19e3-c679-4ec1-9e1e-4037ae2c6e09
+  path: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Bundle Import Can Ask For A Review-Only Proposal And Answer Compactly
+  description: "#2085: POST /api/v1/interchange/bundles takes review_only (default false), which keeps the approval policy off the import's proposal, dry runs included; it is refused with 422 together with apply=true. With summary=true the answer carries the proposal's id, status, review_only and one line per operation (type, kind, identifier), alongside the counts and deletes."
+  attributes:
+    requirementType: functional
+    priority: medium
+  accepted_gaps:
+    - direction: incoming
+      predicate: satisfies
+      other_spec_node_id: business.businessservice
+      reason: The client-interchange capability and bundle import service carry it; no business service is specific to a review-only option.
+      decided_by: agent
+      decided_at: 2026-12-09T21:22:27.561Z
+      changeset: changeset-1796851334352-qjzvu08po
+    - direction: incoming
+      predicate: satisfies
+      other_spec_node_id: data-store.collection
+      reason: review_only is stored by the existing proposals table column (#1628); this change adds no storage.
+      decided_by: agent
+      decided_at: 2026-12-09T21:22:29.098Z
+      changeset: changeset-1796851334352-qjzvu08po
+    - direction: incoming
+      predicate: satisfies
+      other_spec_node_id: product.feature
+      reason: Bundle import has no product feature of its own; it is the client-interchange capability, wired.
+      decided_by: agent
+      decided_at: 2026-12-09T21:22:30.317Z
+      changeset: changeset-1796851334352-qjzvu08po
+  metadata:
+    created_at: 2026-12-09T21:22:20.709Z
+    updated_at: 2026-12-09T21:22:20.709Z
+    version: 1
+motivation.requirement.bundle-import-records-its-source-revision:
+  id: 98a75bdf-4484-40dd-9a67-efa0b716060b
+  path: motivation.requirement.bundle-import-records-its-source-revision
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Bundle Import Records Its Source Revision
+  description: "#1893: a bundle may name the source revision it was made from (top-level revision: repo, commit, version); the import proposal, dry runs included, records it as its source revision. Exports carry none."
+  attributes:
+    requirementType: functional
+    priority: medium
+  accepted_gaps:
+    - direction: incoming
+      predicate: satisfies
+      other_spec_node_id: product.feature
+      reason: Bundle import has no product feature of its own (it is the client-interchange capability, wired); the export feature carries no revision.
+      decided_by: agent
+      decided_at: 2026-12-03T18:42:36.952Z
+      changeset: changeset-1796323316808-kt0zb1eem
+    - direction: incoming
+      predicate: satisfies
+      other_spec_node_id: application.applicationfunction
+      reason: Recording the revision is the bundle import and proposal services' job, both wired; no application function models it.
+      decided_by: agent
+      decided_at: 2026-12-03T18:42:42.346Z
+      changeset: changeset-1796323316808-kt0zb1eem
+  metadata:
+    created_at: 2026-12-03T18:42:07.142Z
+    updated_at: 2026-12-03T18:42:07.142Z
+    version: 1
+motivation.requirement.bundle-renames-re-import-as-updates:
+  id: 4c0c9ef8-a938-4a28-b9e1-454030ed2914
+  path: motivation.requirement.bundle-renames-re-import-as-updates
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Bundle Renames Re-import as Updates
+  description: "#1893: a bundle v3 class, attribute (class or edge), relationship type or predicate may list its previous_identifiers; planning matches on the current identifier first, then on a previous one in the same scope, and plans an update that sets the new identifier (and a move for a class in another scheme) instead of a delete and a create, so the entity keeps its individuals, attributes, relationships and stored values. A previous identifier that matches more than one entity, or is another entry's current identifier, refuses the bundle. Context Studio stores no previous identifiers, so exports list none."
+  attributes:
+    requirementType: functional
+    priority: medium
+  accepted_gaps:
+    - direction: incoming
+      predicate: satisfies
+      other_spec_node_id: application.applicationfunction
+      reason: Bundle planning, renames and revert are modelled as application services (bundle import, ontology, proposal, revert), all wired; no application function models them.
+      decided_by: agent
+      decided_at: 2026-12-03T18:42:42.029Z
+      changeset: changeset-1796323316808-kt0zb1eem
+  metadata:
+    created_at: 2026-12-03T18:42:07.142Z
+    updated_at: 2026-12-03T18:42:07.142Z
+    version: 1
+motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts:
+  id: f8d11f62-4047-47ae-aaeb-62dcec284c7a
+  path: motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Contexts depend on each other only through public contracts
+  description: A bounded context may depend on another context's ports, entities, value objects, exceptions, public functions and the public methods of its application service, which is injected at the composition root and never constructed. It never touches another context's adapters or private (_) members, and never shares state through ambient globals. scripts/check_domain_imports.py checks it (#1633).
+  attributes:
+    requirementType: non-functional
+    priority: high
+  metadata:
+    created_at: 2026-11-24T12:27:23.116Z
+    updated_at: 2026-11-24T12:27:23.116Z
+    version: 1
+motivation.requirement.desktop-app-bundles-its-own-runtime:
+  id: bf089010-8126-47a5-a2aa-a3ecf60ef90c
+  path: motivation.requirement.desktop-app-bundles-its-own-runtime
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Desktop App Bundles Its Own Runtime
+  description: The desktop app carries its own Python, server, UI and embedding model, so a user installs no Python, packages or model; the bundled server starts offline from them and a build of the payload is checked by running it (#1722).
+  attributes:
+    requirementType: non-functional
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: app/README.md
+  metadata:
+    created_at: 2026-12-01T21:45:29.056Z
+    updated_at: 2026-12-01T21:45:29.056Z
+    version: 1
+motivation.requirement.desktop-size-and-start-up-budget:
+  id: f175910c-edd8-4d31-a859-a595adbeb246
+  path: motivation.requirement.desktop-size-and-start-up-budget
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Desktop Size Practice and Start-up Time
+  description: "There is no size limit. On each release, watch the app size and the download (DMG) size, and look for unused dependencies and files that can be removed. The main known saving, dropping PyTorch (#1880), is done: embeddings run on onnxruntime, and the .app went from 1583 MiB to 879 MiB (DMG 560 to 371 MiB). The UI is usable within 10 s of a warm start (#1721). The first launch after install is allowed longer for Gatekeeper's first scan, migrations and the first reindex."
+  attributes:
+    requirementType: non-functional
+    priority: high
+  metadata:
+    created_at: 2026-11-24T13:56:24.128Z
+    updated_at: 2026-11-24T13:56:24.128Z
+    version: 1
+motivation.requirement.dev-server-not-reachable-from-the-lan:
+  id: 04d3b841-aff4-4cf2-986e-a37754cf48e5
+  path: motivation.requirement.dev-server-not-reachable-from-the-lan
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Dev Server Not Reachable from the LAN
+  description: The Vite dev server must not expose /api (including the endpoint that returns the MCP token) to other machines on the network. Met by binding to loopback (#1655).
+  attributes:
+    requirementType: non-functional
+    priority: high
+    documentation: "To fix: tinkermonkey/context-studio#1655 (LAN exposure via the Vite dev server)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: README.md
   metadata:
     created_at: 2026-11-19T16:14:23.186Z
     updated_at: 2026-11-19T16:14:23.186Z
@@ -55,43 +695,67 @@ motivation.requirement.extracted-facts-cite-their-source:
     created_at: 2026-11-19T16:14:23.186Z
     updated_at: 2026-11-19T16:14:23.186Z
     version: 1
-motivation.requirement.proposals-record-their-pipeline-and-version:
-  id: 6b70b601-80e8-48cc-9d70-3fd9333f4e87
-  path: motivation.requirement.proposals-record-their-pipeline-and-version
+motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states:
+  id: f843ef78-b3d7-47ee-bda0-c3935cf29fe3
+  path: motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Proposals Record Their Pipeline and Version
-  description: Every proposal records the pipeline implementation and version that produced it; supersession is per implementation.
+  name: Extraction Sets Only the Attribute Values the Text States
+  description: After typing, extraction reads a class's attributes (identifier, datatype, allowed values, description) against the individual's passage and sets only the values the text states, leaving the rest unset. A value that is not an attribute of the individual's classes, or does not fit the attribute's datatype or allowed values, is never proposed.
   attributes:
     requirementType: functional
     priority: high
-  source_reference:
-    provenance: manual
-    locations:
-      - file: documentation/extraction/README.md
   metadata:
-    created_at: 2026-11-19T16:14:23.186Z
-    updated_at: 2026-11-19T16:14:23.186Z
+    created_at: 2026-12-08T21:16:47.369Z
+    updated_at: 2026-12-08T21:16:47.369Z
     version: 1
-motivation.requirement.relationships-limited-to-allowed-types:
-  id: 64d5f63d-07d4-4ada-a718-997b80e28462
-  path: motivation.requirement.relationships-limited-to-allowed-types
+motivation.requirement.first-run-offers-user-demo-datasets:
+  id: b5a3c60a-7369-4419-b05b-cec1e16425ca
+  path: motivation.requirement.first-run-offers-user-demo-datasets
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Relationships Limited to Allowed Types
-  description: Extraction proposes only relationships whose (source class, predicate, target class) is an allowed relationship type; domain and range are enforced on write.
+  name: First Run Offers User Demo Datasets
+  description: "#1939: demo data ships from the repo under local-server/datafiles/ and loads through the admin demo datasets, so a fresh workspace reaches the demo state from those files alone, with no copied database. Each demo dataset has an audience: users or developers. The app's first run (the Dashboard's empty state) offers the users' datasets; developer datasets stay in the demo dataset picker. Owner, 2026-12-13: software-architecture is for users, dr-spec for developers."
   attributes:
     requirementType: functional
     priority: high
-  source_reference:
-    provenance: manual
-    locations:
-      - file: documentation/extraction/README.md
   metadata:
-    created_at: 2026-11-19T16:14:23.186Z
-    updated_at: 2026-11-19T16:14:23.186Z
+    created_at: 2026-12-13T19:14:02.852Z
+    updated_at: 2026-12-13T19:14:02.852Z
+    version: 1
+motivation.requirement.focus-by-folding-panes-to-rails:
+  id: a4555124-9cd3-4b86-b3ef-2f363bf816a8
+  path: motivation.requirement.focus-by-folding-panes-to-rails
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Focus by Folding Panes to Rails
+  description: Either left pane (source or list) folds to a 40 px rail showing a map of its items, the selection notch, its name and key; [ and ] fold and expand; J/K, A/X and Show in source keep working while folded; one rail at a time; the list never folds without source text; the choice is remembered per viewer.
+  attributes:
+    requirementType: functional
+    priority: medium
+    documentation: Owner decision 5 (board A2).
+  metadata:
+    created_at: 2026-11-19T16:59:05.121Z
+    updated_at: 2026-11-19T16:59:05.121Z
+    version: 1
+motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each:
+  id: 4e4ef495-b855-4fb7-8b82-732385f5a809
+  path: motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Gold Checks Mark Selected Rows One Verdict Each
+  description: On a gold check, rows can be checked and marked correct together; each is accepted on its own apply with its own review time and gold notes, the same record a click on each would write. Select ▾ and bulk reject stay off on gold checks.
+  attributes:
+    requirementType: functional
+    priority: medium
+    documentation: "#1978 (owner, 2026-12-04)"
+  metadata:
+    created_at: 2026-12-05T13:26:42.725Z
+    updated_at: 2026-12-05T13:26:42.725Z
     version: 1
 motivation.requirement.individuals-belong-to-one-dataset:
   id: 1a4a8dea-5c49-4cba-8b7c-47ea565f1d2b
@@ -112,80 +776,66 @@ motivation.requirement.individuals-belong-to-one-dataset:
     created_at: 2026-11-19T16:14:23.186Z
     updated_at: 2026-11-19T16:14:23.186Z
     version: 1
-motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client:
-  id: 6533a1aa-d47f-45de-a070-35a325c73d5b
-  path: motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client
+motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum:
+  id: 32391c42-fa21-44a3-a83a-55c53e72ea9e
+  path: motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Mirrored Taxonomies Accept Schema Changes Only from Their Client
-  description: A mirrored taxonomy (dr_spec) takes schema proposals and refinement runs only from its client (DR over MCP); landed proposals there cannot be reverted.
+  name: List tools honour limit up to their documented maximum
+  description: "#1945: an MCP list tool asked for up to its maximum (50) items of normal size returns them all; the size cap that cuts a list stays only as a safety net for unusually large items, and says so when it cuts."
   attributes:
     requirementType: functional
     priority: medium
-  source_reference:
-    provenance: manual
-    locations:
-      - file: documentation/field-guide/index.html
   metadata:
-    created_at: 2026-11-19T16:14:23.186Z
-    updated_at: 2026-11-19T16:14:23.186Z
+    created_at: 2026-12-04T17:21:20.506Z
+    updated_at: 2026-12-04T17:21:20.506Z
     version: 1
-motivation.requirement.one-way-to-select-a-pipeline:
-  id: 761c2a3c-1f5c-4adc-a7b4-d98b9b7320d6
-  path: motivation.requirement.one-way-to-select-a-pipeline
+motivation.requirement.litmus-tests-advise-extraction-and-never-retype:
+  id: b7b775c6-5237-4441-9372-90b40c34f4ea
+  path: motivation.requirement.litmus-tests-advise-extraction-and-never-retype
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: One Way to Select a Pipeline
-  description: Every entry point selects a pipeline by (type, implementation, configuration) through one resolver; the registry owns defaults; the configuration owns the model.
+  name: Litmus tests advise extraction and never retype
+  description: "When extraction types an individual, the kept litmus tests on its class and that class's siblings are asked against its passage, and their answers are shown to the reviewer with any class they point to. A test that contrasts two classes points somewhere only for an individual typed into one of them. The answers never change the class the extraction proposed: the reviewer (or an advocate) decides."
   attributes:
     requirementType: functional
-    priority: medium
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/pipelines/selection.py
+    priority: high
   metadata:
-    created_at: 2026-11-19T16:14:23.186Z
-    updated_at: 2026-11-19T16:14:23.186Z
+    created_at: 2026-12-05T01:10:03.354Z
+    updated_at: 2026-12-05T01:10:03.354Z
     version: 1
-motivation.requirement.dev-server-not-reachable-from-the-lan:
-  id: 04d3b841-aff4-4cf2-986e-a37754cf48e5
-  path: motivation.requirement.dev-server-not-reachable-from-the-lan
+motivation.requirement.litmus-tests-change-only-through-proposals:
+  id: 7d2f6af3-2575-476a-af9b-0041f484dbbd
+  path: motivation.requirement.litmus-tests-change-only-through-proposals
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Dev Server Not Reachable from the LAN
-  description: The Vite dev server must not expose /api (including the endpoint that returns the MCP token) to other machines on the network. Met by binding to loopback (#1655).
+  name: Litmus tests change only through proposals
+  description: Litmus tests, their attachments and examples are created, changed and deleted only by applying change proposal operations (kinds litmus_test, litmus_attachment, litmus_example) on the test's taxonomy, under its approval policy; each change is recorded under the proposal's run and reverts with it.
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-04T23:01:48.296Z
+    updated_at: 2026-12-04T23:01:48.296Z
+    version: 1
+motivation.requirement.local-api-refuses-foreign-origins:
+  id: aa8004d1-9099-44ad-8088-5a6bf783b7fc
+  path: motivation.requirement.local-api-refuses-foreign-origins
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Local API Refuses Foreign Origins
+  description: The unauthenticated REST API refuses requests with a foreign Origin and, on loopback, a non-loopback Host header (cross-site requests and DNS rebinding).
   attributes:
     requirementType: non-functional
     priority: high
-    documentation: "To fix: tinkermonkey/context-studio#1655 (LAN exposure via the Vite dev server)."
   source_reference:
     provenance: manual
     locations:
       - file: README.md
-  metadata:
-    created_at: 2026-11-19T16:14:23.186Z
-    updated_at: 2026-11-19T16:14:23.186Z
-    version: 1
-motivation.requirement.url-sources-refuse-private-network-addresses:
-  id: 76e3ac0a-91b3-442d-ac94-b97c93064e3a
-  path: motivation.requirement.url-sources-refuse-private-network-addresses
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: URL Sources Refuse Private Network Addresses
-  description: Adding a URL source must refuse private, loopback and link-local addresses, including after redirects, so the server cannot be used to reach internal services (SSRF). Met by the connect-time address check (#1656); sources.allow_private_urls is the explicit exception.
-  attributes:
-    requirementType: non-functional
-    priority: high
-    documentation: "To fix: tinkermonkey/context-studio#1656 (SSRF via URL sources)."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/extraction/sources.py
   metadata:
     created_at: 2026-11-19T16:14:23.186Z
     updated_at: 2026-11-19T16:14:23.186Z
@@ -209,62 +859,94 @@ motivation.requirement.mcp-requires-a-bearer-token-on-loopback:
     created_at: 2026-11-19T16:14:23.186Z
     updated_at: 2026-11-19T16:14:23.186Z
     version: 1
-motivation.requirement.local-api-refuses-foreign-origins:
-  id: aa8004d1-9099-44ad-8088-5a6bf783b7fc
-  path: motivation.requirement.local-api-refuses-foreign-origins
+motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client:
+  id: 6533a1aa-d47f-45de-a070-35a325c73d5b
+  path: motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Local API Refuses Foreign Origins
-  description: The unauthenticated REST API refuses requests with a foreign Origin and, on loopback, a non-loopback Host header (cross-site requests and DNS rebinding).
+  name: Mirrored Taxonomies Accept Schema Changes Only from Their Client
+  description: A mirrored taxonomy (dr_spec) takes schema proposals and refinement runs only from its client (DR over MCP); landed proposals there cannot be reverted.
   attributes:
-    requirementType: non-functional
-    priority: high
+    requirementType: functional
+    priority: medium
   source_reference:
     provenance: manual
     locations:
-      - file: README.md
+      - file: documentation/field-guide/index.html
   metadata:
     created_at: 2026-11-19T16:14:23.186Z
     updated_at: 2026-11-19T16:14:23.186Z
     version: 1
-motivation.requirement.agent-file-sources-limited-to-allowed-roots:
-  id: 204bdf67-9121-4a9f-b195-8db7c41889fe
-  path: motivation.requirement.agent-file-sources-limited-to-allowed-roots
+motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal:
+  id: 40b1f36e-f908-403a-80f8-0f0788663e94
+  path: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Agent File Sources Limited to Allowed Roots
-  description: An agent may add a local file as a source only from under the configured absolute sources.allowed_roots (empty by default).
+  name: New classes can distinguish from each other in one proposal
+  description: '#1944: a class''s distinguish_from may name, by "$ref", a class an earlier create in the same proposal makes, as parent_class_id can; the ref resolves to the class''s id when it applies, and the operation fails unresolved_ref if that create did not apply. Two sibling classes point at each other in one proposal: the second create names the first, and an update of the first (after the second) names the second.'
   attributes:
-    requirementType: non-functional
-    priority: high
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T17:06:05.284Z
+    updated_at: 2026-12-04T17:06:05.284Z
+    version: 1
+motivation.requirement.new-classes-can-name-each-other-in-one-proposal:
+  id: 43be9771-d9f9-427a-8326-c5b3b5215eb2
+  path: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: New classes can name each other in one proposal
+  description: '#1983: two classes created in one proposal can each list the other in distinguish_from. A class update may target, by "$ref", a class an earlier create in the proposal makes, setting only distinguish_from; it waits for that create and for the classes it names, and takes its base from the class when it applies.'
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T18:50:01.495Z
+    updated_at: 2026-12-04T18:50:01.495Z
+    version: 1
+motivation.requirement.one-way-to-select-a-pipeline:
+  id: 761c2a3c-1f5c-4adc-a7b4-d98b9b7320d6
+  path: motivation.requirement.one-way-to-select-a-pipeline
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: One Way to Select a Pipeline
+  description: Every entry point selects a pipeline by (type, implementation, configuration) through one resolver; the registry owns defaults; the configuration owns the model.
+  attributes:
+    requirementType: functional
+    priority: medium
   source_reference:
     provenance: manual
     locations:
-      - file: README.md
+      - file: local-server/domain/pipelines/selection.py
   metadata:
     created_at: 2026-11-19T16:14:23.186Z
     updated_at: 2026-11-19T16:14:23.186Z
     version: 1
-motivation.requirement.secrets-stay-in-the-configuration-file:
-  id: 2308da43-9ade-4c9d-9263-aa391d219481
-  path: motivation.requirement.secrets-stay-in-the-configuration-file
+motivation.requirement.only-the-content-pane-scrolls:
+  id: 5436cd7b-046b-4fd6-a330-ae0cfcaff0b4
+  path: motivation.requirement.only-the-content-pane-scrolls
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Secrets Stay in the Configuration File
-  description: API keys and tokens live only in the untracked config.json; keys read from the environment are never written back, and validation errors never echo secret values.
+  name: Only the Content Pane Scrolls
+  description: "The app shell never scrolls as a document: what the page positions stays inside the shell's canvas, which is the one scroller for page content."
   attributes:
     requirementType: non-functional
     priority: high
+    documentation: "#1978"
   source_reference:
     provenance: manual
     locations:
-      - file: README.md
+      - file: ux/src/design-system/app-overrides.css
+      - file: ux/src/components/proposals/review/review.css
   metadata:
-    created_at: 2026-11-19T16:14:23.186Z
-    updated_at: 2026-11-19T16:14:23.186Z
+    created_at: 2026-12-05T13:26:42.725Z
+    updated_at: 2026-12-05T13:26:42.725Z
     version: 1
 motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance:
   id: dac63203-d159-46aa-b5f3-952ec5cdfebc
@@ -281,80 +963,67 @@ motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance:
     created_at: 2026-11-22T14:48:01.260Z
     updated_at: 2026-11-22T14:48:01.260Z
     version: 1
-motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts:
-  id: f8d11f62-4047-47ae-aaeb-62dcec284c7a
-  path: motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts
+motivation.requirement.predicates-carry-inverse-and-owl-characteristics:
+  id: 33b09edd-81ee-462e-a97a-1eb4fca44ee0
+  path: motivation.requirement.predicates-carry-inverse-and-owl-characteristics
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Contexts depend on each other only through public contracts
-  description: A bounded context may depend on another context's ports, entities, value objects, exceptions, public functions and the public methods of its application service, which is injected at the composition root and never constructed. It never touches another context's adapters or private (_) members, and never shares state through ambient globals. scripts/check_domain_imports.py checks it (#1633).
-  attributes:
-    requirementType: non-functional
-    priority: high
-  metadata:
-    created_at: 2026-11-24T12:27:23.116Z
-    updated_at: 2026-11-24T12:27:23.116Z
-    version: 1
-motivation.requirement.unlanded-lists-only-proposals-with-something-to-land:
-  id: 3d3ac48e-88e2-4ae1-93c0-f14bbd470d7a
-  path: motivation.requirement.unlanded-lists-only-proposals-with-something-to-land
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Unlanded lists only proposals with something to land
-  description: "#1634: landed=false (REST and MCP alike) lists only proposals that have applied operations a client can land in its source: never one whose operations were all rejected or reverted, never a re-import (source bundle), never one about a dataset (dataset_id set)."
+  name: Predicates Carry Inverse and OWL Characteristics
+  description: "#1900: a predicate holds its inverse (the verb that reads the relation the other way, or none) and the OWL property characteristics transitive, symmetric, reflexive and functional as first-class fields: persisted, editable by proposal, listed by the predicate API, carried in bundle v3 and exported to OWL (owl:inverseOf, owl:TransitiveProperty and the like). A client's other predicate fields (DR's category and ArchiMate alignment) stay opaque external-reference metadata, round-tripped and never checked. v0 to v2 bundles still import."
   attributes:
     requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-11-24T12:34:33.367Z
-    updated_at: 2026-11-24T12:34:33.367Z
-    version: 1
-motivation.requirement.the-proposals-list-filters-in-the-query-and-has-a-summary-form:
-  id: 7fcdcfac-c175-486f-9a37-4f75dd6fa144
-  path: motivation.requirement.the-proposals-list-filters-in-the-query-and-has-a-summary-form
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: The proposals list filters in the query and has a summary form
-  description: "#1626: GET /api/proposals filters by dataset_id, source_id and pipeline_type in the query, with a correct total, and fields=summary returns operation counts (by op, kind, status and scope) instead of operations, so pages that show counts download no operations."
-  attributes:
-    requirementType: non-functional
     priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/ontology/entities.py
+        symbol: PREDICATE_CHARACTERISTICS
   metadata:
-    created_at: 2026-11-24T12:34:33.368Z
-    updated_at: 2026-11-24T12:34:33.368Z
+    created_at: 2026-12-03T14:55:42.540Z
+    updated_at: 2026-12-03T14:55:42.540Z
     version: 1
-motivation.requirement.a-review-only-proposal-is-never-auto-applied:
-  id: f7d74602-9665-4fc4-aaee-168c46510836
-  path: motivation.requirement.a-review-only-proposal-is-never-auto-applied
+motivation.requirement.proposal-authors-delete-or-move-by-filter:
+  id: ffd1d5d2-d694-4aa7-82c2-c317c272c7a2
+  path: motivation.requirement.proposal-authors-delete-or-move-by-filter
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: A review-only proposal is never auto-applied
-  description: "#1628: a proposal created with review_only is left whole for a person to decide, whatever the taxonomy's approval policy says. Benchmark gold checks set it."
+  name: Proposal authors delete or move by filter
+  description: '#1468 (owner, 2026-12-13): a proposal says "delete every individual of class X" or "move every individual of class X to Y" (optionally within a dataset) as one filter instead of one operation per individual. The filter matches X''s direct members only, expands into ordinary delete or class_ids update operations when the proposal is written (propose and amend) and is frozen then: anything changed or deleted afterwards fails as stale. Review shows the expanded list under one group header. The 500-operation cap counts the expanded operations; over it the error points to the bundle import. An explicit operation on a target the filter covers is refused as a conflict.'
   attributes:
     requirementType: functional
-    priority: high
+    priority: medium
+    obligation: must
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.propose
   metadata:
-    created_at: 2026-11-24T13:31:22.976Z
-    updated_at: 2026-11-24T13:31:22.976Z
+    created_at: 2026-12-13T16:46:35.770Z
+    updated_at: 2026-12-13T16:46:35.770Z
     version: 1
-motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule:
-  id: 001cda13-9ecf-43a4-b971-5b6606268ee5
-  path: motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule
+motivation.requirement.proposals-are-undone-by-a-reversal-proposal:
+  id: a6248112-e866-4df1-8ac8-ea76aa7fbc68
+  path: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: An operation without a probability never meets the probability rule
-  description: "#1628: an operation that states no probability never satisfies a policy's min_probability (0 included), so it never auto-applies under a policy; a bundle import's operations stay exempt (the project's own released source)."
+  name: Proposals Are Undone by a Reversal Proposal
+  description: "No proposal is reverted in place (#2078): the Revert control proposes the reversal, a new proposal planned from the run's change events against the state as it is now. An unlanded original is marked reversed when its reversal is decided with a change applied; a landed one when the reversal lands. Either way its applied decisions are superseded in gold and its provenance passages dropped."
   attributes:
     requirementType: functional
     priority: high
+    documentation: Owner decisions 2 and 4.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.propose_reversal
   metadata:
-    created_at: 2026-11-24T13:31:22.976Z
-    updated_at: 2026-11-24T13:31:22.976Z
+    created_at: 2026-11-19T16:59:05.121Z
+    updated_at: 2026-12-09T15:57:11.956Z
     version: 1
 motivation.requirement.proposals-link-to-each-other-through-one-link-model:
   id: e20b127f-0e57-46af-9365-01acaff67475
@@ -371,50 +1040,24 @@ motivation.requirement.proposals-link-to-each-other-through-one-link-model:
     created_at: 2026-11-24T12:39:53.756Z
     updated_at: 2026-11-24T12:39:53.756Z
     version: 1
-motivation.requirement.a-proposer-amends-its-open-proposal-in-place:
-  id: ba4a58bf-dc45-49ab-a086-64b69bb1f698
-  path: motivation.requirement.a-proposer-amends-its-open-proposal-in-place
+motivation.requirement.proposals-record-their-pipeline-and-version:
+  id: 6b70b601-80e8-48cc-9d70-3fd9333f4e87
+  path: motivation.requirement.proposals-record-their-pipeline-and-version
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: A proposer amends its open proposal in place
-  description: "#1624: on a proposal that is still open, one call replaces a pending operation's fields (by seq), adds operations, or removes pending operations, with the same validation, scope check and dry_run as propose_changes. Applied and rejected operations never change. A one-sentence change to one of nine operations takes one call and leaves one proposal."
+  name: Proposals Record Their Pipeline and Version
+  description: Every proposal records the pipeline implementation and version that produced it; supersession is per implementation.
   attributes:
     requirementType: functional
     priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: documentation/extraction/README.md
   metadata:
-    created_at: 2026-11-24T12:39:53.756Z
-    updated_at: 2026-11-24T12:39:53.756Z
-    version: 1
-motivation.requirement.an-amended-operation-shows-what-it-replaced:
-  id: 51bfaa78-e5ad-4a1f-bd71-26bf0bb91cc3
-  path: motivation.requirement.an-amended-operation-shows-what-it-replaced
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: An amended operation shows what it replaced
-  description: "#1624: an operation amended after it was proposed says when (amended_at) and keeps each earlier version of its fields (amendments), so a reviewer who already read it knows to read it again and can see what changed. get_proposal and the review page show it."
-  attributes:
-    requirementType: functional
-    priority: medium
-  metadata:
-    created_at: 2026-11-24T12:39:53.756Z
-    updated_at: 2026-11-24T12:39:53.756Z
-    version: 1
-motivation.requirement.a-proposer-withdraws-its-open-proposal:
-  id: e61a5b1a-1fba-4134-a55b-9b32556c1d86
-  path: motivation.requirement.a-proposer-withdraws-its-open-proposal
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: A proposer withdraws its open proposal
-  description: "#1624: a proposer withdraws an open proposal it no longer stands behind, optionally naming the proposal that supersedes it (a supersedes link). Withdrawing undoes it whole (owner, 2026-11-24): what it applied is rolled back as a revert does, its undecided operations become withdrawn (not a reviewer's decision, so not gold), and the proposal ends withdrawn, never half-applied. If the rollback conflicts with later changes, the withdraw is refused (409) naming what blocks it, as revert is. propose_changes can name the proposals a new one supersedes, which withdraws them in the same call."
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-11-24T12:39:53.756Z
-    updated_at: 2026-11-24T12:39:53.756Z
+    created_at: 2026-11-19T16:14:23.186Z
+    updated_at: 2026-11-19T16:14:23.186Z
     version: 1
 motivation.requirement.reason-codes-for-every-reject:
   id: e1ad5f83-d6c1-440c-9b9b-73821c9b5c89
@@ -445,26 +1088,24 @@ motivation.requirement.reason-codes-for-every-reject:
     created_at: 2026-11-19T16:59:05.121Z
     updated_at: 2026-11-19T16:59:05.121Z
     version: 1
-motivation.requirement.reversal-restores-deleted-entities-with-their-ids:
-  id: a30e98b3-1ad2-4296-b7c4-88dbcc170e40
-  path: motivation.requirement.reversal-restores-deleted-entities-with-their-ids
+motivation.requirement.relationships-limited-to-allowed-types:
+  id: 64d5f63d-07d4-4ada-a718-997b80e28462
+  path: motivation.requirement.relationships-limited-to-allowed-types
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Reversal Restores Deleted Entities with Their Ids
-  description: A reversal recreates an entity the original deleted with its old id, via a restore create that names the snapshot's id and checks it is free.
+  name: Relationships Limited to Allowed Types
+  description: Extraction proposes only relationships whose (source class, predicate, target class) is an allowed relationship type; domain and range are enforced on write.
   attributes:
     requirementType: functional
     priority: high
-    documentation: Owner decision 9.
   source_reference:
     provenance: manual
     locations:
-      - file: local-server/domain/versioning/revert_service.py
-        symbol: RevertService.restore
+      - file: documentation/extraction/README.md
   metadata:
-    created_at: 2026-11-19T16:59:05.121Z
-    updated_at: 2026-11-19T16:59:05.121Z
+    created_at: 2026-11-19T16:14:23.186Z
+    updated_at: 2026-11-19T16:14:23.186Z
     version: 1
 motivation.requirement.reversal-is-decided-like-any-proposal:
   id: 47ec680f-beba-417a-81d0-ef857ba3694f
@@ -483,6 +1124,27 @@ motivation.requirement.reversal-is-decided-like-any-proposal:
     locations:
       - file: local-server/domain/versioning/proposal_service.py
         symbol: ProposalService.propose_reversal
+  metadata:
+    created_at: 2026-11-19T16:59:05.121Z
+    updated_at: 2026-11-19T16:59:05.121Z
+    version: 1
+motivation.requirement.reversal-restores-deleted-entities-with-their-ids:
+  id: a30e98b3-1ad2-4296-b7c4-88dbcc170e40
+  path: motivation.requirement.reversal-restores-deleted-entities-with-their-ids
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Reversal Restores Deleted Entities with Their Ids
+  description: A reversal recreates an entity the original deleted with its old id, via a restore create that names the snapshot's id and checks it is free.
+  attributes:
+    requirementType: functional
+    priority: high
+    documentation: Owner decision 9.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/revert_service.py
+        symbol: RevertService.restore
   metadata:
     created_at: 2026-11-19T16:59:05.121Z
     updated_at: 2026-11-19T16:59:05.121Z
@@ -516,510 +1178,6 @@ motivation.requirement.reversed-proposal-status:
     created_at: 2026-11-19T16:59:05.121Z
     updated_at: 2026-11-19T16:59:05.121Z
     version: 1
-motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks:
-  id: ec541daf-6f11-4b44-99de-19612a59c326
-  path: motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Bulk Decisions on Every Proposal Except Gold Checks
-  description: Select ▾ (all ready · at threshold · all awaiting) and the bulk bar (Accept N ready, Reject all with one reason code) are available on every proposal, extractions included; gold checks hide them and mark checked rows correct one verdict each instead (see Gold Checks Mark Selected Rows One Verdict Each).
-  attributes:
-    requirementType: functional
-    priority: medium
-    documentation: Owner decision 3.
-  metadata:
-    created_at: 2026-11-19T16:59:05.121Z
-    updated_at: 2026-11-19T16:59:05.121Z
-    version: 1
-motivation.requirement.focus-by-folding-panes-to-rails:
-  id: a4555124-9cd3-4b86-b3ef-2f363bf816a8
-  path: motivation.requirement.focus-by-folding-panes-to-rails
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Focus by Folding Panes to Rails
-  description: Either left pane (source or list) folds to a 40 px rail showing a map of its items, the selection notch, its name and key; [ and ] fold and expand; J/K, A/X and Show in source keep working while folded; one rail at a time; the list never folds without source text; the choice is remembered per viewer.
-  attributes:
-    requirementType: functional
-    priority: medium
-    documentation: Owner decision 5 (board A2).
-  metadata:
-    created_at: 2026-11-19T16:59:05.121Z
-    updated_at: 2026-11-19T16:59:05.121Z
-    version: 1
-motivation.requirement.wide-side-by-side-diff:
-  id: 91b8c158-3eda-4581-9cb1-08f2638bb586
-  path: motivation.requirement.wide-side-by-side-diff
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Wide Side-by-Side Diff
-  description: "Any long-text change opens in a wide side-by-side overlay over the source and list panes (the inspector stays visible): changed fields as tabs, ↑↓/‹› between fields, J/K to the next long change, Esc/✕/Back return focus to the row; &diff=<field> in the URL."
-  attributes:
-    requirementType: functional
-    priority: medium
-    documentation: Owner decision 7 (board D5).
-  metadata:
-    created_at: 2026-11-19T16:59:05.121Z
-    updated_at: 2026-11-19T16:59:05.121Z
-    version: 1
-motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits:
-  id: db319609-d4b0-4b80-bc58-25ddd8df3732
-  path: motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: A long text field is proposed as anchored edits
-  description: "#1630: a client changes part of a description, a taxonomy vision or a class's standard_reference (#1944) by edits anchored on the existing text (insert after an anchor, replace an anchor, delete an anchor), applied in order, instead of resending the whole value. The proposal is refused if an anchor is missing or appears more than once. Adding one bullet to a 7,000-character vision takes one short edit. The propose_changes tool description names the fields that take anchored edits."
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-11-25T02:12:36.072Z
-    updated_at: 2026-11-25T02:12:36.072Z
-    version: 1
-motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale:
-  id: dff4108c-8b71-4253-ab99-9b18b2998787
-  path: motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: An anchored edit applies to the current text or goes stale
-  description: "#1630: at accept, an operation's edits are applied again to the field's text as it is then, so another change made since the proposal is kept. If an anchor no longer matches, the operation is stale (with the anchor named) instead of overwriting the text. No lost update."
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-11-25T02:12:36.073Z
-    updated_at: 2026-11-25T02:12:36.073Z
-    version: 1
-motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id:
-  id: 67fd3713-6471-4200-bc0e-b823ebaf7a0f
-  path: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: A proposal is found and opened by its short id
-  description: "#1800: a proposal is quoted by the first 8 characters of its id (its short id). The proposal list and the proposal header show it as a control that copies it; GET /api/proposals?q= finds a proposal by words in its title or rationale or by the start of its id (4 or more hex characters); /app/proposals/<short id> opens the one proposal whose id starts with it, lists them when several do, and says so when none does. #2003: GET /api/proposals/{id} and the MCP get_proposal resolve the start of an id the same way when exactly one proposal starts with it, and otherwise say to pass the full id (list_proposals has them)."
-  attributes:
-    requirementType: functional
-    priority: medium
-  metadata:
-    created_at: 2026-12-01T14:41:08.706Z
-    updated_at: 2026-12-01T14:41:08.706Z
-    version: 1
-motivation.requirement.desktop-app-bundles-its-own-runtime:
-  id: bf089010-8126-47a5-a2aa-a3ecf60ef90c
-  path: motivation.requirement.desktop-app-bundles-its-own-runtime
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Desktop App Bundles Its Own Runtime
-  description: The desktop app carries its own Python, server, UI and embedding model, so a user installs no Python, packages or model; the bundled server starts offline from them and a build of the payload is checked by running it (#1722).
-  attributes:
-    requirementType: non-functional
-    priority: high
-  source_reference:
-    provenance: manual
-    locations:
-      - file: app/README.md
-  metadata:
-    created_at: 2026-12-01T21:45:29.056Z
-    updated_at: 2026-12-01T21:45:29.056Z
-    version: 1
-motivation.requirement.desktop-size-and-start-up-budget:
-  id: f175910c-edd8-4d31-a859-a595adbeb246
-  path: motivation.requirement.desktop-size-and-start-up-budget
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Desktop Size Practice and Start-up Time
-  description: "There is no size limit. On each release, watch the app size and the download (DMG) size, and look for unused dependencies and files that can be removed. The main known saving, dropping PyTorch (#1880), is done: embeddings run on onnxruntime, and the .app went from 1583 MiB to 879 MiB (DMG 560 to 371 MiB). The UI is usable within 10 s of a warm start (#1721). The first launch after install is allowed longer for Gatekeeper's first scan, migrations and the first reindex."
-  attributes:
-    requirementType: non-functional
-    priority: high
-  metadata:
-    created_at: 2026-11-24T13:56:24.128Z
-    updated_at: 2026-11-24T13:56:24.128Z
-    version: 1
-motivation.requirement.predicates-carry-inverse-and-owl-characteristics:
-  id: 33b09edd-81ee-462e-a97a-1eb4fca44ee0
-  path: motivation.requirement.predicates-carry-inverse-and-owl-characteristics
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Predicates Carry Inverse and OWL Characteristics
-  description: "#1900: a predicate holds its inverse (the verb that reads the relation the other way, or none) and the OWL property characteristics transitive, symmetric, reflexive and functional as first-class fields: persisted, editable by proposal, listed by the predicate API, carried in bundle v3 and exported to OWL (owl:inverseOf, owl:TransitiveProperty and the like). A client's other predicate fields (DR's category and ArchiMate alignment) stay opaque external-reference metadata, round-tripped and never checked. v0 to v2 bundles still import."
-  attributes:
-    requirementType: functional
-    priority: medium
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/ontology/entities.py
-        symbol: PREDICATE_CHARACTERISTICS
-  metadata:
-    created_at: 2026-12-03T14:55:42.540Z
-    updated_at: 2026-12-03T14:55:42.540Z
-    version: 1
-motivation.requirement.bundle-renames-re-import-as-updates:
-  id: 4c0c9ef8-a938-4a28-b9e1-454030ed2914
-  path: motivation.requirement.bundle-renames-re-import-as-updates
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Bundle Renames Re-import as Updates
-  description: "#1893: a bundle v3 class, attribute (class or edge), relationship type or predicate may list its previous_identifiers; planning matches on the current identifier first, then on a previous one in the same scope, and plans an update that sets the new identifier (and a move for a class in another scheme) instead of a delete and a create, so the entity keeps its individuals, attributes, relationships and stored values. A previous identifier that matches more than one entity, or is another entry's current identifier, refuses the bundle. Context Studio stores no previous identifiers, so exports list none."
-  attributes:
-    requirementType: functional
-    priority: medium
-  accepted_gaps:
-    - direction: incoming
-      predicate: satisfies
-      other_spec_node_id: application.applicationfunction
-      reason: Bundle planning, renames and revert are modelled as application services (bundle import, ontology, proposal, revert), all wired; no application function models them.
-      decided_by: agent
-      decided_at: 2026-12-03T18:42:42.029Z
-      changeset: changeset-1796323316808-kt0zb1eem
-  metadata:
-    created_at: 2026-12-03T18:42:07.142Z
-    updated_at: 2026-12-03T18:42:07.142Z
-    version: 1
-motivation.requirement.bundle-import-records-its-source-revision:
-  id: 98a75bdf-4484-40dd-9a67-efa0b716060b
-  path: motivation.requirement.bundle-import-records-its-source-revision
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Bundle Import Records Its Source Revision
-  description: "#1893: a bundle may name the source revision it was made from (top-level revision: repo, commit, version); the import proposal, dry runs included, records it as its source revision. Exports carry none."
-  attributes:
-    requirementType: functional
-    priority: medium
-  accepted_gaps:
-    - direction: incoming
-      predicate: satisfies
-      other_spec_node_id: product.feature
-      reason: Bundle import has no product feature of its own (it is the client-interchange capability, wired); the export feature carries no revision.
-      decided_by: agent
-      decided_at: 2026-12-03T18:42:36.952Z
-      changeset: changeset-1796323316808-kt0zb1eem
-    - direction: incoming
-      predicate: satisfies
-      other_spec_node_id: application.applicationfunction
-      reason: Recording the revision is the bundle import and proposal services' job, both wired; no application function models it.
-      decided_by: agent
-      decided_at: 2026-12-03T18:42:42.346Z
-      changeset: changeset-1796323316808-kt0zb1eem
-  metadata:
-    created_at: 2026-12-03T18:42:07.142Z
-    updated_at: 2026-12-03T18:42:07.142Z
-    version: 1
-motivation.requirement.advocates-advise-and-people-decide:
-  id: 92442117-96e3-401e-bd0a-be660e14d2fa
-  path: motivation.requirement.advocates-advise-and-people-decide
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Advocates advise and people decide
-  description: "An advocate's opinion changes nothing: it is not a decision, the approval policy does not read it (decided 2026-11-29: not in v1), and only a person accepts or rejects an operation. Agents read opinions to amend their proposals. The panel runs only when asked."
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-11-29T10:54:48.783Z
-    updated_at: 2026-11-29T10:54:48.783Z
-    version: 1
-motivation.requirement.an-opinion-goes-stale-when-its-operation-changes:
-  id: 57067c83-7a9f-4a5f-99a0-e60a0bcebb90
-  path: motivation.requirement.an-opinion-goes-stale-when-its-operation-changes
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: An opinion goes stale when its operation changes
-  description: An opinion records the operation as it was when given (its amended_at; for an opinion on the whole proposal, a digest of its operations) and the advocate's version. Once the operation is amended or withdrawn, the proposal's operations change, or the advocate's persona is edited, the opinion shows as stale with the reason; it is kept, never deleted. Staleness is worked out on read, never stored.
-  attributes:
-    requirementType: functional
-    priority: high
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/advocacy/opinions.py
-        symbol: _stale_reasons
-  metadata:
-    created_at: 2026-11-29T10:54:49.655Z
-    updated_at: 2026-11-29T10:54:49.655Z
-    version: 1
-motivation.requirement.starter-advocates-ship-as-demo-data:
-  id: 6040a72c-198e-4a7c-8ef8-e01221a80ed7
-  path: motivation.requirement.starter-advocates-ship-as-demo-data
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Starter Advocates Ship as Demo Data
-  description: "#1786, #1938: the five starter advocates (Senior Ontologist, Software Architect, Product Manager, Software Engineer, Quality Assurance Engineer) and the DR spec taxonomy ship as demo datasets a person loads on request. Nothing is seeded on first start and Context Studio has no DR-specific code path. A dataset names the panel for each taxonomy it loads; the Senior Ontologist joins every one. Loading again changes nothing and never undoes a person's edits."
-  attributes:
-    requirementType: functional
-    priority: medium
-  metadata:
-    created_at: 2026-12-03T22:11:59.949Z
-    updated_at: 2026-12-03T22:11:59.949Z
-    version: 1
-motivation.requirement.an-advocate-can-state-its-bar-for-oppose:
-  id: 993d0b1c-4e28-4f39-ac05-2b0f917b7e2e
-  path: motivation.requirement.an-advocate-can-state-its-bar-for-oppose
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: An advocate can state its bar for oppose
-  description: "An advocate's persona may carry a stated bar: in its own words, when it should oppose an operation and when a doubt is only a concern. Optional; with no bar the advocate is briefed exactly as before. The starter advocates ship with no bar (decided 2026-12-04): bars are set from experience with real proposals, not by hypothesis. Measured need: documentation/extraction/experiments/2026-12-03-advocate-opinions.md (oppose precise but rare)."
-  attributes:
-    requirementType: functional
-    priority: medium
-  metadata:
-    created_at: 2026-12-04T14:39:44.509Z
-    updated_at: 2026-12-04T14:39:44.509Z
-    version: 1
-motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal:
-  id: 40b1f36e-f908-403a-80f8-0f0788663e94
-  path: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: New classes can distinguish from each other in one proposal
-  description: '#1944: a class''s distinguish_from may name, by "$ref", a class an earlier create in the same proposal makes, as parent_class_id can; the ref resolves to the class''s id when it applies, and the operation fails unresolved_ref if that create did not apply. Two sibling classes point at each other in one proposal: the second create names the first, and an update of the first (after the second) names the second.'
-  attributes:
-    requirementType: functional
-    priority: medium
-  metadata:
-    created_at: 2026-12-04T17:06:05.284Z
-    updated_at: 2026-12-04T17:06:05.284Z
-    version: 1
-motivation.requirement.a-required-attribute-on-a-new-class-is-additive:
-  id: 7f9f3da5-dfc7-4232-93c9-c4146861d2e6
-  path: motivation.requirement.a-required-attribute-on-a-new-class-is-additive
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: A required attribute on a new class is additive
-  description: '#1944: an attribute create with is_required true is breaking because every existing element of its owner lacks the value; when its owner (class_id or property_id) is a "$ref" to a create in the same proposal, nothing of that owner exists yet, so the create is scored additive. A claimed scope can still make it stricter.'
-  attributes:
-    requirementType: functional
-    priority: medium
-  metadata:
-    created_at: 2026-12-04T17:06:05.284Z
-    updated_at: 2026-12-04T17:06:05.284Z
-    version: 1
-motivation.requirement.a-proposal-operation-never-drops-a-key-silently:
-  id: a8a53e88-8218-4c80-9b43-d6ff144e0c27
-  path: motivation.requirement.a-proposal-operation-never-drops-a-key-silently
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: A proposal operation never drops a key silently
-  description: "#1962: propose_changes and amend_proposal refuse an operation with a key they don't take (such as a mapping rule's position sent beside fields instead of in it), naming the keys and saying entity fields go in fields. A mapping_rule create with fields.position lands at that position among its kind's rules (element rules are first match wins), so a guarded rule can be placed ahead of an unguarded one in one proposal."
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-12-04T17:13:06.621Z
-    updated_at: 2026-12-04T17:13:06.621Z
-    version: 1
-motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class:
-  id: d2fe8f25-5c6e-4973-9fb9-2f745a6cdf2e
-  path: motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: An agent reads a class's attribute ids without the whole class
-  description: "#1945: get_entity with attributes_only on a class returns only its id, title, attribute definitions (with their ids) and attribute count, so an agent updating or deleting an attribute doesn't pay for the whole class; any other kind is refused."
-  attributes:
-    requirementType: functional
-    priority: medium
-  metadata:
-    created_at: 2026-12-04T17:21:20.506Z
-    updated_at: 2026-12-04T17:21:20.506Z
-    version: 1
-motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum:
-  id: 32391c42-fa21-44a3-a83a-55c53e72ea9e
-  path: motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: List tools honour limit up to their documented maximum
-  description: "#1945: an MCP list tool asked for up to its maximum (50) items of normal size returns them all; the size cap that cuts a list stays only as a safety net for unusually large items, and says so when it cuts."
-  attributes:
-    requirementType: functional
-    priority: medium
-  metadata:
-    created_at: 2026-12-04T17:21:20.506Z
-    updated_at: 2026-12-04T17:21:20.506Z
-    version: 1
-motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition:
-  id: 6bfdd667-af19-4019-b685-4c87d4555410
-  path: motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: An agent finds a predicate by name or definition
-  description: list_predicates takes an optional query, matched case-insensitively against each predicate's identifier, title and description, so an agent checks whether a taxonomy has a relation verb without paging its whole predicate catalog (#1979).
-  attributes:
-    requirementType: functional
-    priority: medium
-  metadata:
-    created_at: 2026-12-04T18:10:10.570Z
-    updated_at: 2026-12-04T18:10:10.570Z
-    version: 1
-motivation.requirement.new-classes-can-name-each-other-in-one-proposal:
-  id: 43be9771-d9f9-427a-8326-c5b3b5215eb2
-  path: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: New classes can name each other in one proposal
-  description: '#1983: two classes created in one proposal can each list the other in distinguish_from. A class update may target, by "$ref", a class an earlier create in the proposal makes, setting only distinguish_from; it waits for that create and for the classes it names, and takes its base from the class when it applies.'
-  attributes:
-    requirementType: functional
-    priority: medium
-  metadata:
-    created_at: 2026-12-04T18:50:01.495Z
-    updated_at: 2026-12-04T18:50:01.495Z
-    version: 1
-motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier:
-  id: 0bd9c6d0-71e6-441b-94bc-5963ecbc3e49
-  path: motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: A proposal document names distinguish_from classes by identifier
-  description: A proposal document's distinguish_from entries name classes by identifier, both ways, including a class the same document creates; two new classes name each other by a create, a create, and an update of the first naming the second.
-  attributes:
-    requirementType: functional
-    priority: medium
-  metadata:
-    created_at: 2026-12-04T20:04:12.057Z
-    updated_at: 2026-12-04T20:04:12.057Z
-    version: 1
-motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support:
-  id: 293fb103-f205-41d9-8f82-85a2b570b8e9
-  path: motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: The boilerplate skip reports a language it doesn't support
-  description: "#1791: the boilerplate skip's patterns are English only. A source that isn't English (judged by its share of English stopwords, no new dependency) has none of its sections skipped, and the extraction says plainly that the skip doesn't support its language. It never passes silently."
-  attributes:
-    requirementType: functional
-    priority: medium
-  metadata:
-    created_at: 2026-12-04T21:39:34.246Z
-    updated_at: 2026-12-04T21:39:34.246Z
-    version: 1
-motivation.requirement.litmus-tests-change-only-through-proposals:
-  id: 7d2f6af3-2575-476a-af9b-0041f484dbbd
-  path: motivation.requirement.litmus-tests-change-only-through-proposals
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Litmus tests change only through proposals
-  description: Litmus tests, their attachments and examples are created, changed and deleted only by applying change proposal operations (kinds litmus_test, litmus_attachment, litmus_example) on the test's taxonomy, under its approval policy; each change is recorded under the proposal's run and reverts with it.
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-12-04T23:01:48.296Z
-    updated_at: 2026-12-04T23:01:48.296Z
-    version: 1
-motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable:
-  id: d584cec6-a86c-4f40-a502-db2ddf2a5188
-  path: motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: A litmus test is kept only when measured reliable
-  description: "A test's state is draft, kept or retired. A proposal can make a test draft or retired but never kept: kept is set by measuring the test against its examples with the configured decision model (85% agreement on at least 10 examples to start, #1994). A new test starts as a draft with no measurement."
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-12-04T23:01:48.296Z
-    updated_at: 2026-12-04T23:01:48.296Z
-    version: 1
-motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once:
-  id: 6f02b3fd-8ebc-4214-a81a-8f3336c261ec
-  path: motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: A reviewer's why is proposed, never applied at once
-  description: "A why captured in review becomes a proposal a person decides, whatever the taxonomy's approval policy allows, and it never retypes or decides the element it is about: in v1 litmus tests advise only."
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-12-05T00:29:30.123Z
-    updated_at: 2026-12-05T00:29:30.123Z
-    version: 1
-motivation.requirement.litmus-tests-advise-extraction-and-never-retype:
-  id: b7b775c6-5237-4441-9372-90b40c34f4ea
-  path: motivation.requirement.litmus-tests-advise-extraction-and-never-retype
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Litmus tests advise extraction and never retype
-  description: "When extraction types an individual, the kept litmus tests on its class and that class's siblings are asked against its passage, and their answers are shown to the reviewer with any class they point to. A test that contrasts two classes points somewhere only for an individual typed into one of them. The answers never change the class the extraction proposed: the reviewer (or an advocate) decides."
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-12-05T01:10:03.354Z
-    updated_at: 2026-12-05T01:10:03.354Z
-    version: 1
-motivation.requirement.a-claim-never-loses-a-judgment:
-  id: da20558e-e4c0-48ce-a2d8-3815deff068e
-  path: motivation.requirement.a-claim-never-loses-a-judgment
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: A claim never loses a judgment
-  description: "#2028: a claim's verdicts are kept as a history (who, when, what) when a verdict is changed or cleared; a re-split of its note marks a claim it no longer produces superseded, pointing at the note's new split, instead of deleting it. Only a claim never triaged or judged may be deleted outright. Triage keeps only its latest answer, since it can be re-run."
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-12-05T13:11:08.309Z
-    updated_at: 2026-12-05T13:11:08.309Z
-    version: 1
-motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment:
-  id: e8c50fd4-c776-41e4-aad4-72787a2d5170
-  path: motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: A verdict on a claim is a person's judgment
-  description: "#2021, #2023: a verdict names the person who gave it (adjudicated_by required, by name). An agent records a verdict only as a person stated it in the conversation, never its own; its own observations are claims with note source agent. Claims split from Austin's own decision reasons are not judged automatically: they wait on the Claims page for a one-click agree (decided by Austin 2026-12-05)."
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-12-05T13:11:08.310Z
-    updated_at: 2026-12-05T13:11:08.310Z
-    version: 1
-motivation.requirement.agent-claims-stay-apart-from-peoples:
-  id: d2867277-c6b0-4e23-9d4e-25bd9f305f00
-  path: motivation.requirement.agent-claims-stay-apart-from-peoples
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Agent claims stay apart from people's
-  description: "#2024: a claim from an agent (an advocate and its persona version, or a client such as Claude Code) carries note source agent and names the agent, so agent concerns never mix with human ones in gold and measures, and any measure can include or exclude them."
-  attributes:
-    requirementType: functional
-    priority: medium
-  metadata:
-    created_at: 2026-12-05T13:11:08.310Z
-    updated_at: 2026-12-05T13:11:08.310Z
 motivation.requirement.review-columns-go-full-screen-together:
   id: d9a8b180-384f-4a08-857d-b7a226a0ae36
   path: motivation.requirement.review-columns-go-full-screen-together
@@ -1036,197 +1194,69 @@ motivation.requirement.review-columns-go-full-screen-together:
     created_at: 2026-12-05T13:26:42.725Z
     updated_at: 2026-12-05T13:26:42.725Z
     version: 1
-motivation.requirement.only-the-content-pane-scrolls:
-  id: 5436cd7b-046b-4fd6-a330-ae0cfcaff0b4
-  path: motivation.requirement.only-the-content-pane-scrolls
+motivation.requirement.review-has-one-duplicate-workflow:
+  id: 1d321f11-3546-4e11-b75f-d284e68821eb
+  path: motivation.requirement.review-has-one-duplicate-workflow
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Only the Content Pane Scrolls
-  description: "The app shell never scrolls as a document: what the page positions stays inside the shell's canvas, which is the one scroller for page content."
+  name: Review has one duplicate workflow
+  description: "#2135: an individual create's possible duplicates, whether extraction found them or they landed since it was proposed, are offered in one place, the card's near-match choice, each with how it matched and where it came from; choosing one applies the create as that individual, a create that failed on a title clash offers the clashing individual there, bulk accept leaves any such create for the reviewer, and write-gold writes it as an alias of that individual's gold key."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-13T16:08:32.250Z
+    updated_at: 2026-12-13T16:08:32.250Z
+    version: 1
+motivation.requirement.secrets-stay-in-the-configuration-file:
+  id: 2308da43-9ade-4c9d-9263-aa391d219481
+  path: motivation.requirement.secrets-stay-in-the-configuration-file
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Secrets Stay in the Configuration File
+  description: API keys and tokens live only in the untracked config.json; keys read from the environment are never written back, and validation errors never echo secret values.
   attributes:
     requirementType: non-functional
     priority: high
-    documentation: "#1978"
   source_reference:
     provenance: manual
     locations:
-      - file: ux/src/design-system/app-overrides.css
-      - file: ux/src/components/proposals/review/review.css
+      - file: README.md
   metadata:
-    created_at: 2026-12-05T13:26:42.725Z
-    updated_at: 2026-12-05T13:26:42.725Z
+    created_at: 2026-11-19T16:14:23.186Z
+    updated_at: 2026-11-19T16:14:23.186Z
     version: 1
-motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each:
-  id: 4e4ef495-b855-4fb7-8b82-732385f5a809
-  path: motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+motivation.requirement.starter-advocates-ship-as-demo-data:
+  id: 6040a72c-198e-4a7c-8ef8-e01221a80ed7
+  path: motivation.requirement.starter-advocates-ship-as-demo-data
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Gold Checks Mark Selected Rows One Verdict Each
-  description: On a gold check, rows can be checked and marked correct together; each is accepted on its own apply with its own review time and gold notes, the same record a click on each would write. Select ▾ and bulk reject stay off on gold checks.
-  attributes:
-    requirementType: functional
-    priority: medium
-    documentation: "#1978 (owner, 2026-12-04)"
-  metadata:
-    created_at: 2026-12-05T13:26:42.725Z
-    updated_at: 2026-12-05T13:26:42.725Z
-    version: 1
-motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states:
-  id: f843ef78-b3d7-47ee-bda0-c3935cf29fe3
-  path: motivation.requirement.extraction-sets-only-the-attribute-values-the-text-states
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Extraction Sets Only the Attribute Values the Text States
-  description: After typing, extraction reads a class's attributes (identifier, datatype, allowed values, description) against the individual's passage and sets only the values the text states, leaving the rest unset. A value that is not an attribute of the individual's classes, or does not fit the attribute's datatype or allowed values, is never proposed.
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-12-08T21:16:47.369Z
-    updated_at: 2026-12-08T21:16:47.369Z
-    version: 1
-motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare:
-  id: 1adf50e6-6e95-4ff1-b475-9d74d517d3ee
-  path: motivation.requirement.an-endpoint-refuses-a-query-parameter-it-does-not-declare
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: An endpoint refuses a query parameter it does not declare
-  description: "#2027: an undeclared query parameter answers 422 on every endpoint, naming the unknown parameter and the ones the endpoint accepts, so a misspelt filter (proposal_status for status) is not silently dropped and the call answered unfiltered. The proposals list's handler parameter is named as it is queried (status)."
+  name: Starter Advocates Ship as Demo Data
+  description: "#1786, #1938: the five starter advocates (Senior Ontologist, Software Architect, Product Manager, Software Engineer, Quality Assurance Engineer) and the DR spec taxonomy ship as demo datasets a person loads on request. Nothing is seeded on first start and Context Studio has no DR-specific code path. A dataset names the panel for each taxonomy it loads; the Senior Ontologist joins every one. Loading again changes nothing and never undoes a person's edits."
   attributes:
     requirementType: functional
     priority: medium
   metadata:
-    created_at: 2026-12-08T21:22:22.390Z
-    updated_at: 2026-12-08T21:22:22.390Z
+    created_at: 2026-12-03T22:11:59.949Z
+    updated_at: 2026-12-03T22:11:59.949Z
     version: 1
-motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-review-page:
-  id: 08080482-1e98-4422-8ab0-40e009517d90
-  path: motivation.requirement.a-proposal-create-numbers-its-operations-and-links-its-review-page
+motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support:
+  id: 293fb103-f205-41d9-8f82-85a2b570b8e9
+  path: motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: A proposal create numbers its operations and links its review page
-  description: "#2062: an operation of POST /api/proposals may leave out seq (it is then its position in the list, counting from 1); an amend still names operations by seq. The answer to a stored create carries review_url, the proposal's review page (left out for a dry run or when server.ui_base_url is null)."
+  name: The boilerplate skip reports a language it doesn't support
+  description: "#1791: the boilerplate skip's patterns are English only. A source that isn't English (judged by its share of English stopwords, no new dependency) has none of its sections skipped, and the extraction says plainly that the skip doesn't support its language. It never passes silently."
   attributes:
     requirementType: functional
     priority: medium
   metadata:
-    created_at: 2026-12-08T21:22:22.390Z
-    updated_at: 2026-12-08T21:22:22.390Z
-    version: 1
-motivation.requirement.amending-restates-a-proposals-title-and-rationale:
-  id: 1327674a-73c5-409c-9cb0-e351f75c6764
-  path: motivation.requirement.amending-restates-a-proposals-title-and-rationale
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Amending restates a proposal's title and rationale
-  description: "#2077 (from #2070): an amendment can restate the open proposal's title and its proposal-level rationale, alone or with operation changes, so a rebase leaves no stale instruction behind. Restating them sends no operation back for review; a blank title is refused and a blank rationale clears it."
-  attributes:
-    requirementType: functional
-    priority: medium
-  metadata:
-    created_at: 2026-12-09T15:04:26.991Z
-    updated_at: 2026-12-09T15:04:26.991Z
-    version: 1
-motivation.requirement.proposals-are-undone-by-a-reversal-proposal:
-  id: a6248112-e866-4df1-8ac8-ea76aa7fbc68
-  path: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Proposals Are Undone by a Reversal Proposal
-  description: "No proposal is reverted in place (#2078): the Revert control proposes the reversal, a new proposal planned from the run's change events against the state as it is now. An unlanded original is marked reversed when its reversal is decided with a change applied; a landed one when the reversal lands. Either way its applied decisions are superseded in gold and its provenance passages dropped."
-  attributes:
-    requirementType: functional
-    priority: high
-    documentation: Owner decisions 2 and 4.
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService.propose_reversal
-  metadata:
-    created_at: 2026-11-19T16:59:05.121Z
-    updated_at: 2026-12-09T15:57:11.956Z
-    version: 1
-motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly:
-  id: 6d4c19e3-c679-4ec1-9e1e-4037ae2c6e09
-  path: motivation.requirement.bundle-import-can-ask-for-a-review-only-proposal-and-answer-compactly
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Bundle Import Can Ask For A Review-Only Proposal And Answer Compactly
-  description: "#2085: POST /api/v1/interchange/bundles takes review_only (default false), which keeps the approval policy off the import's proposal, dry runs included; it is refused with 422 together with apply=true. With summary=true the answer carries the proposal's id, status, review_only and one line per operation (type, kind, identifier), alongside the counts and deletes."
-  attributes:
-    requirementType: functional
-    priority: medium
-  accepted_gaps:
-    - direction: incoming
-      predicate: satisfies
-      other_spec_node_id: business.businessservice
-      reason: The client-interchange capability and bundle import service carry it; no business service is specific to a review-only option.
-      decided_by: agent
-      decided_at: 2026-12-09T21:22:27.561Z
-      changeset: changeset-1796851334352-qjzvu08po
-    - direction: incoming
-      predicate: satisfies
-      other_spec_node_id: data-store.collection
-      reason: review_only is stored by the existing proposals table column (#1628); this change adds no storage.
-      decided_by: agent
-      decided_at: 2026-12-09T21:22:29.098Z
-      changeset: changeset-1796851334352-qjzvu08po
-    - direction: incoming
-      predicate: satisfies
-      other_spec_node_id: product.feature
-      reason: Bundle import has no product feature of its own; it is the client-interchange capability, wired.
-      decided_by: agent
-      decided_at: 2026-12-09T21:22:30.317Z
-      changeset: changeset-1796851334352-qjzvu08po
-  metadata:
-    created_at: 2026-12-09T21:22:20.709Z
-    updated_at: 2026-12-09T21:22:20.709Z
-    version: 1
-motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces:
-  id: 47698aa9-9c1b-4b70-a70d-4e70a1868ddf
-  path: motivation.requirement.a-bundle-import-supersedes-only-what-it-replaces
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: A Bundle Import Supersedes Only What It Replaces
-  description: "#2088: a bundle import rejects an earlier open bundle proposal's undecided operation only when its plan has an operation on the same entity; the rest stay open for the reviewer. A bundle that matches the workspace rejects every undecided operation of the same source and dataset. The answer and the dry run name the proposals and operations superseded; a proposal left with nothing to decide ends withdrawn, linked to its replacement, not done."
-  attributes:
-    requirementType: functional
-    priority: medium
-  accepted_gaps:
-    - direction: incoming
-      predicate: satisfies
-      other_spec_node_id: business.businessservice
-      reason: The client-interchange capability and the bundle import and proposal services carry it; no business service is specific to supersession.
-      decided_by: agent
-      decided_at: 2026-12-10T01:50:11.781Z
-      changeset: changeset-1796867401426-w9hg8mu0f
-    - direction: incoming
-      predicate: satisfies
-      other_spec_node_id: data-store.collection
-      reason: Supersession uses the existing proposal status and link tables; no storage is added.
-      decided_by: agent
-      decided_at: 2026-12-10T01:50:13.319Z
-      changeset: changeset-1796867401426-w9hg8mu0f
-    - direction: incoming
-      predicate: satisfies
-      other_spec_node_id: product.feature
-      reason: Bundle import has no product feature of its own; it is the client-interchange capability, wired.
-      decided_by: agent
-      decided_at: 2026-12-10T01:50:14.729Z
-      changeset: changeset-1796867401426-w9hg8mu0f
-  metadata:
-    created_at: 2026-12-10T01:50:06.755Z
-    updated_at: 2026-12-10T01:50:06.755Z
+    created_at: 2026-12-04T21:39:34.246Z
+    updated_at: 2026-12-04T21:39:34.246Z
     version: 1
 motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible:
   id: 5827029d-e4e4-4d58-9fe6-48214ac66ab4
@@ -1265,99 +1295,69 @@ motivation.requirement.the-bundle-format-states-how-its-versions-stay-compatible
     created_at: 2026-12-10T02:32:23.476Z
     updated_at: 2026-12-10T02:32:23.476Z
     version: 1
-motivation.requirement.a-review-can-conclude-the-schema-needs-to-change:
-  id: 5194fd3e-50a7-4214-b5f9-5a30a1ee54c1
-  path: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
+motivation.requirement.the-proposals-list-filters-in-the-query-and-has-a-summary-form:
+  id: 7fcdcfac-c175-486f-9a37-4f75dd6fa144
+  path: motivation.requirement.the-proposals-list-filters-in-the-query-and-has-a-summary-form
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: A review can conclude the schema needs to change
-  description: '#2131: flagging a proposal operation in review as "Schema needs to change" is a first-class outcome. It records a claim on the taxonomy straight away (a reviewer claim when a person flags it, an agent claim naming the agent when an agent does), with no split run: key decision:<decision id>#schema, note ref decision:<decision id> (the note''s text is not written, so the decision''s reason stays the note), affected_ids the classes, predicates or attributes it names, text the reviewer''s words, proposed_change the change it suggests. The claim then follows the existing lifecycle: triage, verdict, resolved by an applied operation that names it in resolves_claim_ids. A re-split of the decision''s reason never retires it. Works for any taxonomy and dataset.'
+  name: The proposals list filters in the query and has a summary form
+  description: "#1626: GET /api/proposals filters by dataset_id, source_id and pipeline_type in the query, with a correct total, and fields=summary returns operation counts (by op, kind, status and scope) instead of operations, so pages that show counts download no operations."
   attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-12-13T15:22:15.062Z
-    updated_at: 2026-12-13T15:22:15.062Z
-    version: 1
-motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema:
-  id: 6c4e6970-f2f4-42ce-8eca-0e85c0c09a95
-  path: motivation.requirement.a-flagged-element-is-still-decided-under-todays-schema
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: A flagged element is still decided under today's schema
-  description: "Owner decision 2026-12-13 (#2131): flagging a schema change does not hold or defer the element. It is still applied as the best fit or rejected under the schema as it is, and the flag records the intended typing (a class by name, which may not exist yet), so gold stays scoreable now and is re-typed once the schema change lands. There is no held or deferred decision state."
-  attributes:
-    requirementType: functional
-    priority: high
-  metadata:
-    created_at: 2026-12-13T15:22:15.063Z
-    updated_at: 2026-12-13T15:22:15.063Z
-    version: 1
-motivation.requirement.review-has-one-duplicate-workflow:
-  id: 1d321f11-3546-4e11-b75f-d284e68821eb
-  path: motivation.requirement.review-has-one-duplicate-workflow
-  spec_node_id: motivation.requirement
-  type: requirement
-  layer_id: motivation
-  name: Review has one duplicate workflow
-  description: "#2135: an individual create's possible duplicates, whether extraction found them or they landed since it was proposed, are offered in one place, the card's near-match choice, each with how it matched and where it came from; choosing one applies the create as that individual, a create that failed on a title clash offers the clashing individual there, bulk accept leaves any such create for the reviewer, and write-gold writes it as an alias of that individual's gold key."
-  attributes:
-    requirementType: functional
+    requirementType: non-functional
     priority: medium
   metadata:
-    created_at: 2026-12-13T16:08:32.250Z
-    updated_at: 2026-12-13T16:08:32.250Z
+    created_at: 2026-11-24T12:34:33.368Z
+    updated_at: 2026-11-24T12:34:33.368Z
     version: 1
-motivation.requirement.a-decided-element-can-still-be-split:
-  id: 09b8fe3c-f7d3-4879-aa7f-76c6330fed86
-  path: motivation.requirement.a-decided-element-can-still-be-split
+motivation.requirement.unlanded-lists-only-proposals-with-something-to-land:
+  id: 3d3ac48e-88e2-4ae1-93c0-f14bbd470d7a
+  path: motivation.requirement.unlanded-lists-only-proposals-with-something-to-land
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: A decided element can still be split
-  description: "#2137: a reviewer who accepted or rejected an individual and then sees that it names several things can split it, from 'Change the decision', as an awaiting one is split. The earlier decision is superseded and kept in the decision history, never erased; the split is one call, so a refusal changes nothing; in gold a split after a decision reads exactly as a split before one."
+  name: Unlanded lists only proposals with something to land
+  description: "#1634: landed=false (REST and MCP alike) lists only proposals that have applied operations a client can land in its source: never one whose operations were all rejected or reverted, never a re-import (source bundle), never one about a dataset (dataset_id set)."
   attributes:
     requirementType: functional
     priority: high
   metadata:
-    created_at: 2026-12-13T16:21:34.715Z
-    updated_at: 2026-12-13T16:21:34.715Z
+    created_at: 2026-11-24T12:34:33.367Z
+    updated_at: 2026-11-24T12:34:33.367Z
     version: 1
-motivation.requirement.proposal-authors-delete-or-move-by-filter:
-  id: ffd1d5d2-d694-4aa7-82c2-c317c272c7a2
-  path: motivation.requirement.proposal-authors-delete-or-move-by-filter
+motivation.requirement.url-sources-refuse-private-network-addresses:
+  id: 76e3ac0a-91b3-442d-ac94-b97c93064e3a
+  path: motivation.requirement.url-sources-refuse-private-network-addresses
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: Proposal authors delete or move by filter
-  description: '#1468 (owner, 2026-12-13): a proposal says "delete every individual of class X" or "move every individual of class X to Y" (optionally within a dataset) as one filter instead of one operation per individual. The filter matches X''s direct members only, expands into ordinary delete or class_ids update operations when the proposal is written (propose and amend) and is frozen then: anything changed or deleted afterwards fails as stale. Review shows the expanded list under one group header. The 500-operation cap counts the expanded operations; over it the error points to the bundle import. An explicit operation on a target the filter covers is refused as a conflict.'
+  name: URL Sources Refuse Private Network Addresses
+  description: Adding a URL source must refuse private, loopback and link-local addresses, including after redirects, so the server cannot be used to reach internal services (SSRF). Met by the connect-time address check (#1656); sources.allow_private_urls is the explicit exception.
   attributes:
-    requirementType: functional
-    priority: medium
-    obligation: must
+    requirementType: non-functional
+    priority: high
+    documentation: "To fix: tinkermonkey/context-studio#1656 (SSRF via URL sources)."
   source_reference:
     provenance: manual
     locations:
-      - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService.propose
+      - file: local-server/domain/extraction/sources.py
   metadata:
-    created_at: 2026-12-13T16:46:35.770Z
-    updated_at: 2026-12-13T16:46:35.770Z
+    created_at: 2026-11-19T16:14:23.186Z
+    updated_at: 2026-11-19T16:14:23.186Z
     version: 1
-motivation.requirement.first-run-offers-user-demo-datasets:
-  id: b5a3c60a-7369-4419-b05b-cec1e16425ca
-  path: motivation.requirement.first-run-offers-user-demo-datasets
+motivation.requirement.wide-side-by-side-diff:
+  id: 91b8c158-3eda-4581-9cb1-08f2638bb586
+  path: motivation.requirement.wide-side-by-side-diff
   spec_node_id: motivation.requirement
   type: requirement
   layer_id: motivation
-  name: First Run Offers User Demo Datasets
-  description: "#1939: demo data ships from the repo under local-server/datafiles/ and loads through the admin demo datasets, so a fresh workspace reaches the demo state from those files alone, with no copied database. Each demo dataset has an audience: users or developers. The app's first run (the Dashboard's empty state) offers the users' datasets; developer datasets stay in the demo dataset picker. Owner, 2026-12-13: software-architecture is for users, dr-spec for developers."
+  name: Wide Side-by-Side Diff
+  description: "Any long-text change opens in a wide side-by-side overlay over the source and list panes (the inspector stays visible): changed fields as tabs, ↑↓/‹› between fields, J/K to the next long change, Esc/✕/Back return focus to the row; &diff=<field> in the URL."
   attributes:
     requirementType: functional
-    priority: high
+    priority: medium
+    documentation: Owner decision 7 (board D5).
   metadata:
-    created_at: 2026-12-13T19:14:02.852Z
-    updated_at: 2026-12-13T19:14:02.852Z
+    created_at: 2026-11-19T16:59:05.121Z
+    updated_at: 2026-11-19T16:59:05.121Z
     version: 1

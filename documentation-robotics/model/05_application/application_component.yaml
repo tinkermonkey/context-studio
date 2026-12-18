@@ -1,496 +1,21 @@
-application.applicationcomponent.network-x-graph-engine-adapter:
-  id: 26cde2dc-6d76-4649-b5ab-959492b92d83
-  path: application.applicationcomponent.network-x-graph-engine-adapter
+application.applicationcomponent.advocate-chat-tools:
+  id: 7cc24c20-e800-419e-9b93-6c3f73dcbd76
+  path: application.applicationcomponent.advocate-chat-tools
   spec_node_id: application.applicationcomponent
   type: applicationcomponent
   layer_id: application
-  name: NetworkX Graph Engine Adapter
-  description: Infrastructure adapter implementing the GraphEngine port using NetworkX DiGraph — supports directed graph construction, shortest/all paths, centrality algorithms (betweenness, pagerank, closeness, degree), community detection, and subgraph extraction
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/graph/networkx_engine.py
-        symbol: NetworkXGraphEngine
-  metadata:
-    created_at: 2026-05-07T22:15:27.074Z
-    updated_at: 2026-05-07T22:15:27.074Z
-    version: 1
-application.applicationcomponent.system-metrics-collector-adapter:
-  id: 1886180d-07df-4683-9144-bd31e646e773
-  path: application.applicationcomponent.system-metrics-collector-adapter
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: System Metrics Collector Adapter
-  description: Infrastructure adapter implementing the MetricsCollector port — aggregates health status from LLM providers, NLP pipeline, embedding model, and SQLite database connectivity; tracks service uptime
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/metrics/system_collector.py
-        symbol: SystemMetricsCollector
-  metadata:
-    created_at: 2026-05-07T22:15:29.257Z
-    updated_at: 2026-05-07T22:15:29.257Z
-    version: 1
-application.applicationcomponent.llm-provider-router:
-  id: fb040a66-cac1-4907-8612-c8468399e183
-  path: application.applicationcomponent.llm-provider-router
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: LLM Provider Router
-  description: "Infrastructure adapter in front of the one LLM provider, Anthropic: completions go to the Anthropic provider and chat turns to the Anthropic chat model, and the SDK's failures become the domain's errors. A rejected key, an unknown model, the rate limit or a failed answer raises a clear error; nothing falls back to another provider. With no key configured it is built with no provider: the app starts, and every completion or chat turn refuses with a message naming llm.anthropic_api_key."
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/llm/provider_router.py
-        symbol: LLMProviderRouter
-  metadata:
-    created_at: 2026-05-07T22:15:35.396Z
-    updated_at: 2026-05-07T22:15:35.396Z
-    version: 1
-application.applicationcomponent.skos-interchange-adapter:
-  id: 5c685481-0f3a-4b1e-a57f-0e46d8d30a0c
-  path: application.applicationcomponent.skos-interchange-adapter
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: SKOS Interchange Adapter
-  description: Infrastructure adapter implementing SKOS (Simple Knowledge Organization System) serialization and deserialization for ontology round-trip import/export in Turtle/RDF format
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/skos.py
-        symbol: SKOSSerializer
-  metadata:
-    created_at: 2026-05-08T09:46:51.799Z
-    updated_at: 2026-05-08T09:46:51.799Z
-    version: 1
-application.applicationcomponent.owl-interchange-adapter:
-  id: ccb85d25-a44c-43ad-8b57-6d379cc92a74
-  path: application.applicationcomponent.owl-interchange-adapter
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: OWL Interchange Adapter
-  description: Infrastructure adapter implementing OWL (Web Ontology Language) serialization and deserialization for ontology round-trip import/export. A relationship type's owl:ObjectProperty is typed owl:TransitiveProperty, SymmetricProperty, ReflexiveProperty or FunctionalProperty from its predicate, and is owl:inverseOf an undeclared `<type>/inverse` node labelled with the predicate's inverse verb; import reads neither back. A taxonomy-scope export includes the taxonomy's relationship types.
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/owl.py
-        symbol: OWLSerializer
-  metadata:
-    created_at: 2026-05-08T09:46:52.253Z
-    updated_at: 2026-05-08T09:46:52.253Z
-    version: 1
-application.applicationcomponent.graph-ml-interchange-adapter:
-  id: 5e565d07-f56c-4fd9-86a3-cf53ac980625
-  path: application.applicationcomponent.graph-ml-interchange-adapter
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: GraphML Interchange Adapter
-  description: Infrastructure adapter implementing GraphML serialization and deserialization for graph-structured ontology import/export
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/interchange/graphml.py
-        symbol: GraphMLSerializer
-  metadata:
-    created_at: 2026-05-08T09:46:52.730Z
-    updated_at: 2026-05-08T09:46:52.730Z
-    version: 1
-application.applicationcomponent.spa-cy-nlp-processor:
-  id: 9d3243d3-0ff2-4e8f-868c-7a8e74c3fdc7
-  path: application.applicationcomponent.spa-cy-nlp-processor
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: SpaCy NLP Processor
-  description: Infrastructure adapter implementing NLP text processing using spaCy — performs named entity recognition, dependency parsing, and concept extraction
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/nlp/spacy_processor.py
-        symbol: SpacyNLPProcessor
-  metadata:
-    created_at: 2026-05-08T09:46:53.188Z
-    updated_at: 2026-05-08T09:46:53.188Z
-    version: 1
-application.applicationcomponent.s3-sync-adapter:
-  id: 2930ae7c-25c6-4c3f-bfdb-526a36a1c158
-  path: application.applicationcomponent.s3-sync-adapter
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: S3 Sync Adapter
-  description: Infrastructure adapter implementing remote sync via AWS S3 — pushes and pulls Parquet snapshots for cross-device ontology synchronization
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/sync/s3_sync.py
-        symbol: S3SyncAdapter
-  metadata:
-    created_at: 2026-05-08T09:46:53.654Z
-    updated_at: 2026-05-08T09:46:53.654Z
-    version: 1
-application.applicationcomponent.duck-db-sync-adapter:
-  id: a8bc63e7-1933-4178-8335-7dfb4ee377ef
-  path: application.applicationcomponent.duck-db-sync-adapter
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DuckDB Sync Adapter
-  description: Infrastructure adapter implementing remote sync via DuckDB and Parquet files — provides efficient columnar snapshot-based synchronization
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/sync/duckdb_sync.py
-        symbol: DuckDBSyncAdapter
-  metadata:
-    created_at: 2026-05-08T09:47:00.967Z
-    updated_at: 2026-05-08T09:47:00.967Z
-    version: 1
-application.applicationcomponent.concept-net-reference-source:
-  id: 4eb0e9ea-dccc-413d-81cb-cddb545b1268
-  path: application.applicationcomponent.concept-net-reference-source
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: ConceptNet Reference Source
-  description: Infrastructure adapter fetching semantic relation data from the ConceptNet knowledge graph API (default upstream https://api.conceptnet.io) for ontology enrichment. An upstream failure (timeout, connection error, HTTP error, unreadable body) raises the typed ReferenceSource*Error with a plain reason; it is never returned as an empty result.
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/reference/conceptnet.py
-        symbol: ConceptNetSource
-  metadata:
-    created_at: 2026-05-08T09:47:01.453Z
-    updated_at: 2026-05-08T09:47:01.453Z
-    version: 1
-application.applicationcomponent.dbpedia-reference-source:
-  id: 56d18422-d443-4d10-8c0d-6bc15dbaf043
-  path: application.applicationcomponent.dbpedia-reference-source
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: DBpedia Reference Source
-  description: Infrastructure adapter fetching entity data from the DBpedia Lookup API for ontology enrichment. An upstream failure (timeout, connection error, HTTP error, unreadable body) raises the typed ReferenceSource*Error with a plain reason; it is never returned as an empty result.
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/reference/dbpedia.py
-        symbol: DBpediaSource
-  metadata:
-    created_at: 2026-05-08T09:47:01.943Z
-    updated_at: 2026-05-08T09:47:01.943Z
-    version: 1
-application.applicationcomponent.wikidata-reference-source:
-  id: 63d9609e-d1fc-4599-8e22-e5f398dc4606
-  path: application.applicationcomponent.wikidata-reference-source
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Wikidata Reference Source
-  description: Infrastructure adapter fetching entity data from the Wikidata API for ontology enrichment. An upstream failure (timeout, connection error, HTTP error, unreadable body) raises the typed ReferenceSource*Error with a plain reason; it is never returned as an empty result.
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/reference/wikidata.py
-        symbol: WikidataSource
-  metadata:
-    created_at: 2026-05-08T09:47:02.431Z
-    updated_at: 2026-05-08T09:47:02.431Z
-    version: 1
-application.applicationcomponent.schema-org-reference-source:
-  id: c2c35ac2-67d9-40d7-9242-38c1c96ca268
-  path: application.applicationcomponent.schema-org-reference-source
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Schema Org Reference Source
-  description: Infrastructure adapter fetching type and property definitions from schema.org vocabulary for ontology enrichment
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/reference/schema_org.py
-        symbol: SchemaOrgSource
-  metadata:
-    created_at: 2026-05-08T09:47:02.922Z
-    updated_at: 2026-05-08T09:47:02.922Z
-    version: 1
-application.applicationcomponent.json-file-config-store:
-  id: 87bdb82e-f331-4288-8ef7-fb0f038cedbf
-  path: application.applicationcomponent.json-file-config-store
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: JSON File Config Store
-  description: Wraps ConfigurationManager to implement the ConfigurationStore port — converts Pydantic Settings objects to plain dicts for the domain entity, maintaining separation between infrastructure and domain logic
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/config/json_store.py
-        symbol: JSONFileConfigStore
-  metadata:
-    created_at: 2026-05-08T12:19:20.298Z
-    updated_at: 2026-05-08T12:19:20.298Z
-    version: 1
-application.applicationcomponent.change-event-recorder:
-  id: eef2ca34-b430-48b8-bbe4-3f57f0cd71b2
-  path: application.applicationcomponent.change-event-recorder
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Change Event Recorder
-  description: Records domain events to the change audit trail — subscribes to domain events and persists them as change records using a change record port, registered with the event publisher during application startup
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/events/change_recorder.py
-        symbol: ChangeEventRecorder
-  metadata:
-    created_at: 2026-05-08T12:19:22.129Z
-    updated_at: 2026-05-08T12:19:22.129Z
-    version: 1
-application.applicationcomponent.in-process-event-publisher:
-  id: 858b99ca-ddff-45e1-a95b-f8066dcd8348
-  path: application.applicationcomponent.in-process-event-publisher
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: In-Process Event Publisher
-  description: In-process event publisher using the observer pattern — handlers execute synchronously within the same transaction boundary, implementing the EventPublisher port for local single-process deployments with isolated exception handling to prevent cascade failures
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/events/in_process.py
-        symbol: InProcessEventPublisher
-  metadata:
-    created_at: 2026-05-08T12:19:27.045Z
-    updated_at: 2026-05-08T12:19:27.045Z
-    version: 1
-application.applicationcomponent.rdflib-query-engine-adapter:
-  id: 76b70381-245d-4604-b90d-10bbcb27ab96
-  path: application.applicationcomponent.rdflib-query-engine-adapter
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: RDFLib Query Engine Adapter
-  description: Semantic query engine implementation using RDFLib for RDF/SPARQL operations — provides the SemanticQueryEngine protocol interface via an RDFLib in-memory graph supporting SPARQL queries with validation
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/graph/rdflib_engine.py
-        symbol: RDFLibQueryEngine
-  metadata:
-    created_at: 2026-05-08T12:19:28.512Z
-    updated_at: 2026-05-08T12:19:28.512Z
-    version: 1
-application.applicationcomponent.anthropic-llm-provider:
-  id: 6e3418fe-e9f1-4a38-a0a3-3f9fe14a2a39
-  path: application.applicationcomponent.anthropic-llm-provider
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Anthropic LLM Provider
-  description: LLM provider for Anthropic Claude models (Opus, Sonnet, Haiku) — implements the LLMProvider protocol to provide access to Anthropic's API for knowledge extraction and pipeline tasks
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/llm/anthropic_provider.py
-        symbol: AnthropicProvider
-  metadata:
-    created_at: 2026-05-08T12:19:32.101Z
-    updated_at: 2026-05-08T12:19:32.101Z
-    version: 1
-application.applicationcomponent.sqlite-ontology-repository:
-  id: 9f9cf90a-869f-4daa-b77e-f9bd606e4b72
-  path: application.applicationcomponent.sqlite-ontology-repository
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: SQLite Ontology Repository
-  description: SQLAlchemy-based implementation of the OntologyRepository port — manages persistence of all ontology entities using a unified single-table inheritance pattern with node_type discriminator, enforcing invariants and maintaining referential integrity
+  name: Advocate Chat Tools
+  description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel, each with its persona, its stated bar when it has one, and (#2025) its hit rate per persona version from judged claims with the number judged), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; claims split or triage (#2024) ends the run with the opinions as claims; allowed on a mirrored taxonomy, since it changes nothing, though a claims step on one needs the client's own MCP call) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app."
   attributes:
     type: internal
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
-      - file: local-server/adapters/persistence/sqlite/ontology_repo.py
-        symbol: SQLiteOntologyRepository
+      - file: local-server/adapters/chat/advocate_tools.py
+        symbol: build_advocate_read_tools
   metadata:
-    created_at: 2026-05-08T12:19:37.498Z
-    updated_at: 2026-05-08T12:19:37.498Z
-    version: 1
-application.applicationcomponent.sqlite-change-repository:
-  id: 0f058b73-e96f-416f-9ff2-a090b740a7a0
-  path: application.applicationcomponent.sqlite-change-repository
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: SQLite Change Repository
-  description: SQLAlchemy-based repository for persisting versioning domain entities — implements the ChangeRepository protocol handling persistence of change events, entity versions, changesets, and proposals to SQLite
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/persistence/sqlite/change_repo.py
-        symbol: SQLiteChangeRepository
-  metadata:
-    created_at: 2026-05-08T12:19:39.024Z
-    updated_at: 2026-05-08T12:19:39.024Z
-    version: 1
-application.applicationcomponent.sqlite-extraction-repository:
-  id: 1bfd1b27-4994-4c19-9e98-a64f527f28b5
-  path: application.applicationcomponent.sqlite-extraction-repository
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: SQLite Extraction Repository
-  description: SQLAlchemy-based implementation of the ExtractionRepository port — manages persistence of extraction results using SQLAlchemy ORM with full entity and layer execution metadata
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/persistence/sqlite/extraction_repo.py
-        symbol: SQLiteExtractionRepository
-  metadata:
-    created_at: 2026-05-08T12:19:42.929Z
-    updated_at: 2026-05-08T12:19:42.929Z
-    version: 1
-application.applicationcomponent.sqlite-interchange-repository:
-  id: a7f15c63-8bbe-4a12-b281-cca450fe7241
-  path: application.applicationcomponent.sqlite-interchange-repository
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: SQLite Interchange Repository
-  description: SQLAlchemy-based repository for interchange domain persistence — implements the ImportRunRepository port handling persistence of ImportRun entities and their change event correlations using SQLite
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/persistence/sqlite/interchange_repo.py
-        symbol: SQLiteInterchangeRepository
-  metadata:
-    created_at: 2026-05-08T12:19:44.442Z
-    updated_at: 2026-05-08T12:19:44.442Z
-    version: 1
-application.applicationcomponent.sqlite-pipeline-repository:
-  id: 07532edd-1c3d-4fe3-bf94-d97b6047be63
-  path: application.applicationcomponent.sqlite-pipeline-repository
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: SQLite Pipeline Repository
-  description: "PipelineRunRepository over local.db: pipeline runs (one table per pipeline type over batch_runs), their status, candidates and LLM metadata."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/persistence/sqlite/pipeline_run_repo.py
-        symbol: PipelineRepository
-  metadata:
-    created_at: 2026-05-08T12:19:49.956Z
-    updated_at: 2026-05-08T12:19:49.956Z
-    version: 1
-application.applicationcomponent.local-reference-repository:
-  id: 5fdb0736-3d9c-4bb6-b20a-98c99134b701
-  path: application.applicationcomponent.local-reference-repository
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Local Reference Repository
-  description: Repository for offline reference data lookups — reads the reference.db that scripts/import_reference_data.py fills with ConceptNet, DBpedia and schema.org data; no server code uses it, so the server never opens reference.db
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/persistence/sqlite/reference_repo.py
-        symbol: LocalReferenceRepository
-  metadata:
-    created_at: 2026-05-08T12:19:51.138Z
-    updated_at: 2026-05-08T12:19:51.138Z
-    version: 1
-application.applicationcomponent.cached-reference-source:
-  id: 0cd5b507-1e3d-449c-b734-4ae383985b02
-  path: application.applicationcomponent.cached-reference-source
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Cached Reference Source
-  description: In-process caching HTTP proxy in front of the external reference sources (ConceptNet, DBpedia, Wikidata, schema.org); caches successful upstream responses only (the library does not cache errors) with the cache cap set in the proxy config.
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/reference/proxy.py
-        symbol: ReferenceProxy
-  metadata:
-    created_at: 2026-05-08T12:19:55.023Z
-    updated_at: 2026-05-08T12:19:55.023Z
-    version: 1
-application.applicationcomponent.no-op-sync-adapter:
-  id: 0a5b0cc0-416c-4e99-88da-08c6c4b61875
-  path: application.applicationcomponent.no-op-sync-adapter
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: No-Op Sync Adapter
-  description: No-op implementation of the SyncTarget port — used when remote synchronization is not configured, all operations succeed without side effects allowing the versioning system to function normally in single-workspace scenarios
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/sync/noop_sync.py
-        symbol: NoOpSyncTarget
-  metadata:
-    created_at: 2026-05-08T12:19:56.922Z
-    updated_at: 2026-05-08T12:19:56.922Z
+    created_at: 2026-11-29T10:54:52.585Z
+    updated_at: 2026-11-29T10:54:52.585Z
     version: 1
 application.applicationcomponent.anthropic-chat-model:
   id: 3a8c665d-dc49-42a3-9de1-0fafdec7cc6e
@@ -511,59 +36,78 @@ application.applicationcomponent.anthropic-chat-model:
     created_at: 2026-11-19T14:51:26.963Z
     updated_at: 2026-11-19T14:51:26.963Z
     version: 1
-application.applicationcomponent.decision-model-registry:
-  id: baf0171a-101b-497f-89a6-80263749a38c
-  path: application.applicationcomponent.decision-model-registry
+application.applicationcomponent.anthropic-llm-provider:
+  id: 6e3418fe-e9f1-4a38-a0a3-3f9fe14a2a39
+  path: application.applicationcomponent.anthropic-llm-provider
   spec_node_id: application.applicationcomponent
   type: applicationcomponent
   layer_id: application
-  name: Decision Model Registry
-  description: The configured decision-model instances by name (implements the DecisionModels port), with fallbacks.
+  name: Anthropic LLM Provider
+  description: LLM provider for Anthropic Claude models (Opus, Sonnet, Haiku) — implements the LLMProvider protocol to provide access to Anthropic's API for knowledge extraction and pipeline tasks
   attributes:
     type: service-component
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/adapters/decision/registry.py
-        symbol: DecisionModelRegistry
+      - file: local-server/adapters/llm/anthropic_provider.py
+        symbol: AnthropicProvider
   metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
+    created_at: 2026-05-08T12:19:32.101Z
+    updated_at: 2026-05-08T12:19:32.101Z
     version: 1
-application.applicationcomponent.llm-decision-model:
-  id: d6f1d1d1-9b31-43f4-b478-ed3019d30c63
-  path: application.applicationcomponent.llm-decision-model
+application.applicationcomponent.background-run-executor:
+  id: fb1a45f7-58f8-4e0d-82f8-9318016c6589
+  path: application.applicationcomponent.background-run-executor
   spec_node_id: application.applicationcomponent
   type: applicationcomponent
   layer_id: application
-  name: LLM Decision Model
-  description: DecisionModel adapter over the LLM provider router, answering yes/no, choice and score questions as JSON.
+  name: Background Run Executor
+  description: Runs pending pipeline runs on background worker threads and records their outcome.
   attributes:
     type: service-component
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/adapters/decision/llm.py
-        symbol: LLMDecisionModel
+      - file: local-server/adapters/pipelines/run_executor.py
+        symbol: BackgroundRunExecutor
   metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
+    created_at: 2026-11-19T14:51:53.022Z
+    updated_at: 2026-11-19T14:51:53.022Z
     version: 1
-application.applicationcomponent.workers-ai-decision-model:
-  id: 6e53cff1-a33c-4876-9fe9-c7769ada3b5a
-  path: application.applicationcomponent.workers-ai-decision-model
+application.applicationcomponent.cached-reference-source:
+  id: 0cd5b507-1e3d-449c-b734-4ae383985b02
+  path: application.applicationcomponent.cached-reference-source
   spec_node_id: application.applicationcomponent
   type: applicationcomponent
   layer_id: application
-  name: Workers AI Decision Model
-  description: DecisionModel adapter for the Workers AI state-plus-questions API (the Clef decision model).
+  name: Cached Reference Source
+  description: In-process caching HTTP proxy in front of the external reference sources (ConceptNet, DBpedia, Wikidata, schema.org); caches successful upstream responses only (the library does not cache errors) with the cache cap set in the proxy config.
   attributes:
-    type: external
+    type: service-component
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/adapters/decision/workers_ai.py
-        symbol: WorkersAIDecisionModel
+      - file: local-server/adapters/reference/proxy.py
+        symbol: ReferenceProxy
+  metadata:
+    created_at: 2026-05-08T12:19:55.023Z
+    updated_at: 2026-05-08T12:19:55.023Z
+    version: 1
+application.applicationcomponent.caching-embedding-service:
+  id: d25d7305-ee26-447c-9b11-5b173095ff24
+  path: application.applicationcomponent.caching-embedding-service
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Caching Embedding Service
+  description: EmbeddingService decorator that memoizes single-text embed calls.
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/embedding/caching_embedding_service.py
+        symbol: CachingEmbeddingService
   metadata:
     created_at: 2026-11-19T14:51:26.963Z
     updated_at: 2026-11-19T14:51:26.963Z
@@ -587,25 +131,6 @@ application.applicationcomponent.canon-demo-dataset-loader:
     created_at: 2026-11-19T14:51:26.963Z
     updated_at: 2026-11-19T14:51:26.963Z
     version: 1
-application.applicationcomponent.caching-embedding-service:
-  id: d25d7305-ee26-447c-9b11-5b173095ff24
-  path: application.applicationcomponent.caching-embedding-service
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Caching Embedding Service
-  description: EmbeddingService decorator that memoizes single-text embed calls.
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/embedding/caching_embedding_service.py
-        symbol: CachingEmbeddingService
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
 application.applicationcomponent.cascade-individual-recognizer:
   id: 2e944ebd-711b-4627-a064-f45a18ee4b94
   path: application.applicationcomponent.cascade-individual-recognizer
@@ -625,119 +150,24 @@ application.applicationcomponent.cascade-individual-recognizer:
     created_at: 2026-11-19T14:51:26.963Z
     updated_at: 2026-11-19T14:51:26.963Z
     version: 1
-application.applicationcomponent.pipeline-orchestrator-factory:
-  id: 01866252-1a10-458f-9221-03f1337e12a0
-  path: application.applicationcomponent.pipeline-orchestrator-factory
+application.applicationcomponent.change-event-recorder:
+  id: eef2ca34-b430-48b8-bbe4-3f57f0cd71b2
+  path: application.applicationcomponent.change-event-recorder
   spec_node_id: application.applicationcomponent
   type: applicationcomponent
   layer_id: application
-  name: Pipeline Orchestrator Factory
-  description: Builds pipeline orchestrators, their state and run records from the registry's selected implementation and configuration.
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/factories/orchestrator_factory.py
-        symbol: create_orchestrator
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
-application.applicationcomponent.mcp-server:
-  id: cb96a9df-a7e4-4740-91ed-7db9bc83bfa4
-  path: application.applicationcomponent.mcp-server
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: MCP Server
-  description: "ASGI MCP endpoint at /mcp exposing the chat tools to agent clients with a bearer token. Its instructions say when to record claims (#2021): a person states a problem or intent about a taxonomy -> submit_claims (source reviewer, ref conversation:<client>:<date>, their words); the person judges a claim -> judge_claim with their name; list_claims on the entity first; the agent's own observations as source agent, never as a person's verdict. After a proposal is decided, split its reasons and triage them (#2023)."
+  name: Change Event Recorder
+  description: Records domain events to the change audit trail — subscribes to domain events and persists them as change records using a change record port, registered with the event publisher during application startup
   attributes:
     type: service-component
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/adapters/mcp/server.py
-        symbol: McpEndpoint
+      - file: local-server/adapters/events/change_recorder.py
+        symbol: ChangeEventRecorder
   metadata:
-    created_at: 2026-11-19T14:51:26.964Z
-    updated_at: 2026-11-19T14:51:26.964Z
-    version: 1
-application.applicationcomponent.ontology-chat-tools:
-  id: 92d447fe-ad7e-4f00-ad3b-97951cce8f4b
-  path: application.applicationcomponent.ontology-chat-tools
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Ontology Chat Tools
-  description: "Read tools over the ontology for chat and MCP: taxonomies, datasets, search, entities, neighbors, paths, predicates."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/chat/tools.py
-        symbol: build_chat_tools
-  metadata:
-    created_at: 2026-11-19T14:51:26.964Z
-    updated_at: 2026-11-19T14:51:26.964Z
-    version: 1
-application.applicationcomponent.proposal-chat-tools:
-  id: db915397-5caa-4acd-8175-31922c94b6e9
-  path: application.applicationcomponent.proposal-chat-tools
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Proposal Chat Tools
-  description: "Chat/MCP tools to list, read, propose, land proposals and report DR spec drift. Every tool that names one proposal takes it as proposal_id (get_proposal, amend_proposal, withdraw_proposal, mark_proposal_landed, flag_schema_change; #2161). propose_changes and amend take, per operation, the claims it resolves (#2022). The proposal tools' descriptions say to split a decided proposal's reasons into claims and triage them (#2023). flag_schema_change (#2131) flags that the schema needs to change on a decided operation (proposal, operation by id or seq, text, affected entities by identifier, proposed change, intended class by name), recording the agent's claim (note_source agent, note_agent the agent it names, else mcp) and the decision's link to it; an undecided operation is refused with a message to decide it first."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/chat/proposal_tools.py
-        symbol: build_proposal_tools
-  metadata:
-    created_at: 2026-11-19T14:51:26.964Z
-    updated_at: 2026-11-19T14:51:26.964Z
-    version: 1
-application.applicationcomponent.source-chat-tools:
-  id: 7c4e4ecd-491c-4147-852f-426b99bc6c7a
-  path: application.applicationcomponent.source-chat-tools
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Source Chat Tools
-  description: Chat/MCP tools to add, list, read and extract sources.
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/chat/source_tools.py
-        symbol: build_source_tools
-  metadata:
-    created_at: 2026-11-19T14:51:26.964Z
-    updated_at: 2026-11-19T14:51:26.964Z
-    version: 1
-application.applicationcomponent.run-chat-tools:
-  id: 17d09b3f-1d60-4525-8143-f53204a1cf78
-  path: application.applicationcomponent.run-chat-tools
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Run Chat Tools
-  description: Chat/MCP tools to start refinement runs and read run status.
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/chat/run_tools.py
-        symbol: build_run_tools
-  metadata:
-    created_at: 2026-11-19T14:51:26.964Z
-    updated_at: 2026-11-19T14:51:26.964Z
+    created_at: 2026-05-08T12:19:22.129Z
+    updated_at: 2026-05-08T12:19:22.129Z
     version: 1
 application.applicationcomponent.claim-chat-tools:
   id: 6418bace-3431-45a2-b437-1afe4815c0e3
@@ -758,6 +188,239 @@ application.applicationcomponent.claim-chat-tools:
     created_at: 2026-11-19T14:51:26.964Z
     updated_at: 2026-11-19T14:51:26.964Z
     version: 1
+application.applicationcomponent.claims-file-importer:
+  id: 06c9d94a-e7cd-4a4c-8c2a-e5be1abfe836
+  path: application.applicationcomponent.claims-file-importer
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Claims File Importer
+  description: "domain/interchange/claims_file.py: read_claims_file checks a context-studio-claims file's parsed lines (header first, required fields stripped); import_claims_file stores its claims on the taxonomy the header names through ClaimService (by key, so a re-import replaces), resolving names with EntityRefResolver and keeping unresolved ones as unresolved refs. A line's verdict is recorded unless another adjudicator's verdict is already on the claim, and a verdict already recorded as stated is left alone. scripts/import_claims.py runs it from the command line and names the line of a JSON error."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/interchange/claims_file.py
+        symbol: import_claims_file
+      - file: local-server/domain/interchange/claims_file.py
+        symbol: read_claims_file
+      - file: local-server/scripts/import_claims.py
+        symbol: main
+  metadata:
+    created_at: 2026-12-03T14:33:07.339Z
+    updated_at: 2026-12-03T14:33:07.339Z
+    version: 1
+application.applicationcomponent.concept-net-reference-source:
+  id: 4eb0e9ea-dccc-413d-81cb-cddb545b1268
+  path: application.applicationcomponent.concept-net-reference-source
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: ConceptNet Reference Source
+  description: Infrastructure adapter fetching semantic relation data from the ConceptNet knowledge graph API (default upstream https://api.conceptnet.io) for ontology enrichment. An upstream failure (timeout, connection error, HTTP error, unreadable body) raises the typed ReferenceSource*Error with a plain reason; it is never returned as an empty result.
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/reference/conceptnet.py
+        symbol: ConceptNetSource
+  metadata:
+    created_at: 2026-05-08T09:47:01.453Z
+    updated_at: 2026-05-08T09:47:01.453Z
+    version: 1
+application.applicationcomponent.database-manager:
+  id: e0578b69-4343-4d61-8f29-c3a7ac2176cc
+  path: application.applicationcomponent.database-manager
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Database Manager
+  description: Creates and manages the local.db and operations.db engines and sessions (WAL, busy_timeout, QueuePool).
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/persistence/sqlite/connection.py
+        symbol: DatabaseManager
+  metadata:
+    created_at: 2026-11-19T14:51:53.022Z
+    updated_at: 2026-11-19T14:51:53.022Z
+    version: 1
+application.applicationcomponent.dbpedia-reference-source:
+  id: 56d18422-d443-4d10-8c0d-6bc15dbaf043
+  path: application.applicationcomponent.dbpedia-reference-source
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: DBpedia Reference Source
+  description: Infrastructure adapter fetching entity data from the DBpedia Lookup API for ontology enrichment. An upstream failure (timeout, connection error, HTTP error, unreadable body) raises the typed ReferenceSource*Error with a plain reason; it is never returned as an empty result.
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/reference/dbpedia.py
+        symbol: DBpediaSource
+  metadata:
+    created_at: 2026-05-08T09:47:01.943Z
+    updated_at: 2026-05-08T09:47:01.943Z
+    version: 1
+application.applicationcomponent.decision-model-registry:
+  id: baf0171a-101b-497f-89a6-80263749a38c
+  path: application.applicationcomponent.decision-model-registry
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Decision Model Registry
+  description: The configured decision-model instances by name (implements the DecisionModels port), with fallbacks.
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/decision/registry.py
+        symbol: DecisionModelRegistry
+  metadata:
+    created_at: 2026-11-19T14:51:26.963Z
+    updated_at: 2026-11-19T14:51:26.963Z
+    version: 1
+application.applicationcomponent.desktop-shell:
+  id: 189930e9-e596-4b9a-bc73-8aa02c740595
+  path: application.applicationcomponent.desktop-shell
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Desktop Shell
+  description: The Tauri v2 desktop shell (app/src-tauri, bundle id com.tinkermonkey.contextstudio; a debug build has its own, com.tinkermonkey.contextstudio.dev, so its app-data, log and cache folders and single-instance lock are separate, checked by identity.rs). It finds its payload (the bundle's payload/ folder; in a debug build the checkout), starts the local server with stdin piped, shows a bundled splash page, and navigates its window to http://127.0.0.1:<port>/ once the server is healthy, so the UI and API are the same origin. When the server will not start or stops, it shows the splash page again with the reason, the log folder and a Restart button; it never restarts the server by itself. Quitting closes the server's stdin and kills it after 10 s. tauri-plugin-single-instance focuses the running window on a second launch.
+  attributes:
+    type: internal
+    documentation: "Modules: payload (where the interpreter, server, UI and model are), ready (the CS_READY line), health (poll /api/v1/admin/health, 120 s), server (spawn, stop, leftover server.pid), lib (Tauri wiring, timings in startup-timings.log). Seam for the payload build (#1722): app/payload/{python/bin/python3, server/desktop_entry.py, ui/, model/}."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: app/src-tauri/src/lib.rs
+        symbol: run
+  metadata:
+    created_at: 2026-12-01T21:20:45.229Z
+    updated_at: 2026-12-01T21:20:45.229Z
+    version: 1
+application.applicationcomponent.duck-db-sync-adapter:
+  id: a8bc63e7-1933-4178-8335-7dfb4ee377ef
+  path: application.applicationcomponent.duck-db-sync-adapter
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: DuckDB Sync Adapter
+  description: Infrastructure adapter implementing remote sync via DuckDB and Parquet files — provides efficient columnar snapshot-based synchronization
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/sync/duckdb_sync.py
+        symbol: DuckDBSyncAdapter
+  metadata:
+    created_at: 2026-05-08T09:47:00.967Z
+    updated_at: 2026-05-08T09:47:00.967Z
+    version: 1
+application.applicationcomponent.graph-ml-interchange-adapter:
+  id: 5e565d07-f56c-4fd9-86a3-cf53ac980625
+  path: application.applicationcomponent.graph-ml-interchange-adapter
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: GraphML Interchange Adapter
+  description: Infrastructure adapter implementing GraphML serialization and deserialization for graph-structured ontology import/export
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/interchange/graphml.py
+        symbol: GraphMLSerializer
+  metadata:
+    created_at: 2026-05-08T09:46:52.730Z
+    updated_at: 2026-05-08T09:46:52.730Z
+    version: 1
+application.applicationcomponent.grounding-adapter:
+  id: 5031f226-fb33-4a57-a5c4-bda2aade1664
+  path: application.applicationcomponent.grounding-adapter
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Grounding Adapter
+  description: Queries external reference sources for grounding candidates (GroundingAdapterPort). Returns the candidates together with each source that failed and its reason; raises PipelineExternalServiceError only when every queried source fails.
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/reference/grounding/adapter.py
+        symbol: GroundingAdapter
+  metadata:
+    created_at: 2026-11-19T14:51:53.022Z
+    updated_at: 2026-11-19T14:51:53.022Z
+    version: 1
+application.applicationcomponent.html-reader:
+  id: 47a32117-b5e8-485c-abc9-8d2128766e69
+  path: application.applicationcomponent.html-reader
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: HTML Reader
+  description: "SourceReader for HTML: the page's main text without navigation, footers and comments."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/sources/readers.py
+        symbol: HtmlReader
+  metadata:
+    created_at: 2026-11-19T14:51:53.023Z
+    updated_at: 2026-11-19T14:51:53.023Z
+    version: 1
+application.applicationcomponent.http-page-fetcher:
+  id: 9558e9a7-6580-4d98-821c-dd41756c61db
+  path: application.applicationcomponent.http-page-fetcher
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: HTTP Page Fetcher
+  description: "PageFetcher port: fetches one web page for a URL source, following redirects hop by hop, with a size limit. Every hop connects only to a public address (the reference proxy's loopback origin excepted), ignores proxy environment variables, and reports failures without the target's details."
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/sources/fetcher.py
+        symbol: HttpPageFetcher
+  metadata:
+    created_at: 2026-11-19T14:51:53.022Z
+    updated_at: 2026-11-19T14:51:53.022Z
+    version: 1
+application.applicationcomponent.in-process-event-publisher:
+  id: 858b99ca-ddff-45e1-a95b-f8066dcd8348
+  path: application.applicationcomponent.in-process-event-publisher
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: In-Process Event Publisher
+  description: In-process event publisher using the observer pattern — handlers execute synchronously within the same transaction boundary, implementing the EventPublisher port for local single-process deployments with isolated exception handling to prevent cascade failures
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/events/in_process.py
+        symbol: InProcessEventPublisher
+  metadata:
+    created_at: 2026-05-08T12:19:27.045Z
+    updated_at: 2026-05-08T12:19:27.045Z
+    version: 1
 application.applicationcomponent.interchange-chat-tools:
   id: 3d52bad2-ab5d-472b-9caf-f39cdd0451d6
   path: application.applicationcomponent.interchange-chat-tools
@@ -773,6 +436,252 @@ application.applicationcomponent.interchange-chat-tools:
     locations:
       - file: local-server/adapters/chat/interchange_tools.py
         symbol: build_interchange_tools
+  metadata:
+    created_at: 2026-11-19T14:51:26.964Z
+    updated_at: 2026-11-19T14:51:26.964Z
+    version: 1
+application.applicationcomponent.json-file-config-store:
+  id: 87bdb82e-f331-4288-8ef7-fb0f038cedbf
+  path: application.applicationcomponent.json-file-config-store
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: JSON File Config Store
+  description: Wraps ConfigurationManager to implement the ConfigurationStore port — converts Pydantic Settings objects to plain dicts for the domain entity, maintaining separation between infrastructure and domain logic
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/config/json_store.py
+        symbol: JSONFileConfigStore
+  metadata:
+    created_at: 2026-05-08T12:19:20.298Z
+    updated_at: 2026-05-08T12:19:20.298Z
+    version: 1
+application.applicationcomponent.litmus-chat-tools:
+  id: 41d28110-d115-445b-a1a6-a5357eb855e5
+  path: application.applicationcomponent.litmus-chat-tools
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Litmus Chat Tools
+  description: "adapters/chat/litmus_tools.py, served in the chat and over MCP: list_litmus_tests (a taxonomy's tests, or those attached to one entity) and get_litmus_test (one test with its attachments, each entity named, and its examples). They return what the REST reads return; tests change through propose_changes."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/chat/litmus_tools.py
+        symbol: build_litmus_tools
+  metadata:
+    created_at: 2026-12-04T23:01:48.297Z
+    updated_at: 2026-12-04T23:01:48.297Z
+    version: 1
+application.applicationcomponent.llm-decision-model:
+  id: d6f1d1d1-9b31-43f4-b478-ed3019d30c63
+  path: application.applicationcomponent.llm-decision-model
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: LLM Decision Model
+  description: DecisionModel adapter over the LLM provider router, answering yes/no, choice and score questions as JSON.
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/decision/llm.py
+        symbol: LLMDecisionModel
+  metadata:
+    created_at: 2026-11-19T14:51:26.963Z
+    updated_at: 2026-11-19T14:51:26.963Z
+    version: 1
+application.applicationcomponent.llm-provider-router:
+  id: fb040a66-cac1-4907-8612-c8468399e183
+  path: application.applicationcomponent.llm-provider-router
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: LLM Provider Router
+  description: "Infrastructure adapter in front of the one LLM provider, Anthropic: completions go to the Anthropic provider and chat turns to the Anthropic chat model, and the SDK's failures become the domain's errors. A rejected key, an unknown model, the rate limit or a failed answer raises a clear error; nothing falls back to another provider. With no key configured it is built with no provider: the app starts, and every completion or chat turn refuses with a message naming llm.anthropic_api_key."
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/llm/provider_router.py
+        symbol: LLMProviderRouter
+  metadata:
+    created_at: 2026-05-07T22:15:35.396Z
+    updated_at: 2026-05-07T22:15:35.396Z
+    version: 1
+application.applicationcomponent.local-reference-repository:
+  id: 5fdb0736-3d9c-4bb6-b20a-98c99134b701
+  path: application.applicationcomponent.local-reference-repository
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Local Reference Repository
+  description: Repository for offline reference data lookups — reads the reference.db that scripts/import_reference_data.py fills with ConceptNet, DBpedia and schema.org data; no server code uses it, so the server never opens reference.db
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/persistence/sqlite/reference_repo.py
+        symbol: LocalReferenceRepository
+  metadata:
+    created_at: 2026-05-08T12:19:51.138Z
+    updated_at: 2026-05-08T12:19:51.138Z
+    version: 1
+application.applicationcomponent.local-server:
+  id: 00c57654-ed0c-49e8-9904-3dc86ce862c5
+  path: application.applicationcomponent.local-server
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Local Server
+  description: "The FastAPI application as a whole (app.py, the composition root): REST API, MCP endpoint and, in the desktop app, the built UI, all at one origin."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/app.py
+  metadata:
+    created_at: 2026-11-24T13:56:24.128Z
+    updated_at: 2026-11-24T13:56:24.128Z
+    version: 1
+application.applicationcomponent.local-source-file-store:
+  id: 1f1b2994-f574-4337-9e76-19cd068b1202
+  path: application.applicationcomponent.local-source-file-store
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Local Source File Store
+  description: "SourceFileStore port: keeps each source's original file beside the workspace database."
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/sources/file_store.py
+        symbol: LocalSourceFileStore
+  metadata:
+    created_at: 2026-11-19T14:51:53.023Z
+    updated_at: 2026-11-19T14:51:53.023Z
+    version: 1
+application.applicationcomponent.markdown-reader:
+  id: 5fcfb6ce-6ee4-4ef1-9f5d-18bf5b6c20c4
+  path: application.applicationcomponent.markdown-reader
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Markdown Reader
+  description: SourceReader for Markdown, with ATX headings.
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/sources/readers.py
+        symbol: MarkdownReader
+  metadata:
+    created_at: 2026-11-19T14:51:53.023Z
+    updated_at: 2026-11-19T14:51:53.023Z
+    version: 1
+application.applicationcomponent.mcp-server:
+  id: cb96a9df-a7e4-4740-91ed-7db9bc83bfa4
+  path: application.applicationcomponent.mcp-server
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: MCP Server
+  description: "ASGI MCP endpoint at /mcp exposing the chat tools to agent clients with a bearer token. Its instructions say when to record claims (#2021): a person states a problem or intent about a taxonomy -> submit_claims (source reviewer, ref conversation:<client>:<date>, their words); the person judges a claim -> judge_claim with their name; list_claims on the entity first; the agent's own observations as source agent, never as a person's verdict. After a proposal is decided, split its reasons and triage them (#2023)."
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/mcp/server.py
+        symbol: McpEndpoint
+  metadata:
+    created_at: 2026-11-19T14:51:26.964Z
+    updated_at: 2026-11-19T14:51:26.964Z
+    version: 1
+application.applicationcomponent.network-x-graph-engine-adapter:
+  id: 26cde2dc-6d76-4649-b5ab-959492b92d83
+  path: application.applicationcomponent.network-x-graph-engine-adapter
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: NetworkX Graph Engine Adapter
+  description: Infrastructure adapter implementing the GraphEngine port using NetworkX DiGraph — supports directed graph construction, shortest/all paths, centrality algorithms (betweenness, pagerank, closeness, degree), community detection, and subgraph extraction
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/graph/networkx_engine.py
+        symbol: NetworkXGraphEngine
+  metadata:
+    created_at: 2026-05-07T22:15:27.074Z
+    updated_at: 2026-05-07T22:15:27.074Z
+    version: 1
+application.applicationcomponent.no-op-sync-adapter:
+  id: 0a5b0cc0-416c-4e99-88da-08c6c4b61875
+  path: application.applicationcomponent.no-op-sync-adapter
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: No-Op Sync Adapter
+  description: No-op implementation of the SyncTarget port — used when remote synchronization is not configured, all operations succeed without side effects allowing the versioning system to function normally in single-workspace scenarios
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/sync/noop_sync.py
+        symbol: NoOpSyncTarget
+  metadata:
+    created_at: 2026-05-08T12:19:56.922Z
+    updated_at: 2026-05-08T12:19:56.922Z
+    version: 1
+application.applicationcomponent.onnx-embedding-adapter:
+  id: 3015a6de-d59b-4496-99c5-d42dfffe16f9
+  path: application.applicationcomponent.onnx-embedding-adapter
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: ONNX Embedding Adapter
+  description: "Infrastructure adapter that runs all-MiniLM-L12-v2 from the model's ONNX export with onnxruntime and tokenizers (no PyTorch): tokenizes, mean-pools with the attention mask and L2-normalises, as the model's modules.json says, and refuses a model folder whose modules pool another way or skip the normalise step. Lazy-loaded, with sync and async interfaces for single and batch text encoding; warm_up loads it in the background at start, and a request made meanwhile waits for that load instead of starting another. With embedding.model_path set (the desktop app's bundled model) it loads from that folder; otherwise it fetches the model's files (MODEL_FILES, the same list build_payload.sh downloads) from the Hugging Face hub once."
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/embedding/onnx_embedding.py
+        symbol: OnnxEmbedding
+  metadata:
+    created_at: 2026-05-07T22:15:24.991Z
+    updated_at: 2026-12-13T16:45:45.766Z
+    version: 1
+application.applicationcomponent.ontology-chat-tools:
+  id: 92d447fe-ad7e-4f00-ad3b-97951cce8f4b
+  path: application.applicationcomponent.ontology-chat-tools
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Ontology Chat Tools
+  description: "Read tools over the ontology for chat and MCP: taxonomies, datasets, search, entities, neighbors, paths, predicates."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/chat/tools.py
+        symbol: build_chat_tools
   metadata:
     created_at: 2026-11-19T14:51:26.964Z
     updated_at: 2026-11-19T14:51:26.964Z
@@ -795,6 +704,314 @@ application.applicationcomponent.ontology-workspace-context:
   metadata:
     created_at: 2026-11-19T14:51:26.964Z
     updated_at: 2026-11-19T14:51:26.964Z
+    version: 1
+application.applicationcomponent.owl-interchange-adapter:
+  id: ccb85d25-a44c-43ad-8b57-6d379cc92a74
+  path: application.applicationcomponent.owl-interchange-adapter
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: OWL Interchange Adapter
+  description: Infrastructure adapter implementing OWL (Web Ontology Language) serialization and deserialization for ontology round-trip import/export. A relationship type's owl:ObjectProperty is typed owl:TransitiveProperty, SymmetricProperty, ReflexiveProperty or FunctionalProperty from its predicate, and is owl:inverseOf an undeclared `<type>/inverse` node labelled with the predicate's inverse verb; import reads neither back. A taxonomy-scope export includes the taxonomy's relationship types.
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/interchange/owl.py
+        symbol: OWLSerializer
+  metadata:
+    created_at: 2026-05-08T09:46:52.253Z
+    updated_at: 2026-05-08T09:46:52.253Z
+    version: 1
+application.applicationcomponent.pdf-text-reader:
+  id: 76ba710f-bbcd-4bd6-aeb6-796c124d42db
+  path: application.applicationcomponent.pdf-text-reader
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: PDF Text Reader
+  description: "SourceReader for PDFs: text layer page by page, headings from the outline."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/sources/readers.py
+        symbol: PdfTextReader
+  metadata:
+    created_at: 2026-11-19T14:51:53.023Z
+    updated_at: 2026-11-19T14:51:53.023Z
+    version: 1
+application.applicationcomponent.pipeline-orchestrator-factory:
+  id: 01866252-1a10-458f-9221-03f1337e12a0
+  path: application.applicationcomponent.pipeline-orchestrator-factory
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Pipeline Orchestrator Factory
+  description: Builds pipeline orchestrators, their state and run records from the registry's selected implementation and configuration.
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/factories/orchestrator_factory.py
+        symbol: create_orchestrator
+  metadata:
+    created_at: 2026-11-19T14:51:26.963Z
+    updated_at: 2026-11-19T14:51:26.963Z
+    version: 1
+application.applicationcomponent.plain-text-reader:
+  id: 5c538d75-ecd8-41d2-a348-ac37ea4f7174
+  path: application.applicationcomponent.plain-text-reader
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Plain Text Reader
+  description: "SourceReader for plain text: one page, no headings."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/sources/readers.py
+        symbol: PlainTextReader
+  metadata:
+    created_at: 2026-11-19T14:51:53.023Z
+    updated_at: 2026-11-19T14:51:53.023Z
+    version: 1
+application.applicationcomponent.proposal-chat-tools:
+  id: db915397-5caa-4acd-8175-31922c94b6e9
+  path: application.applicationcomponent.proposal-chat-tools
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Proposal Chat Tools
+  description: "Chat/MCP tools to list, read, propose, land proposals and report DR spec drift. Every tool that names one proposal takes it as proposal_id (get_proposal, amend_proposal, withdraw_proposal, mark_proposal_landed, flag_schema_change; #2161). propose_changes and amend take, per operation, the claims it resolves (#2022). The proposal tools' descriptions say to split a decided proposal's reasons into claims and triage them (#2023). flag_schema_change (#2131) flags that the schema needs to change on a decided operation (proposal, operation by id or seq, text, affected entities by identifier, proposed change, intended class by name), recording the agent's claim (note_source agent, note_agent the agent it names, else mcp) and the decision's link to it; an undecided operation is refused with a message to decide it first."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/chat/proposal_tools.py
+        symbol: build_proposal_tools
+  metadata:
+    created_at: 2026-11-19T14:51:26.964Z
+    updated_at: 2026-11-19T14:51:26.964Z
+    version: 1
+application.applicationcomponent.proposal-document-scripts:
+  id: ddb4dda8-e2c4-4063-b508-80771de04ca7
+  path: application.applicationcomponent.proposal-document-scripts
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Proposal Document Scripts
+  description: "scripts/import_proposal_document.py and scripts/export_proposal_document.py: submit a proposal document from a file, and write any proposal as one, against a workspace."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/import_proposal_document.py
+        symbol: main
+      - file: local-server/scripts/export_proposal_document.py
+        symbol: main
+  metadata:
+    created_at: 2026-12-03T14:50:50.908Z
+    updated_at: 2026-12-03T14:50:50.908Z
+    version: 1
+application.applicationcomponent.query-parameter-guard:
+  id: 59183466-dec2-4b5b-983e-12aec9897aa4
+  path: application.applicationcomponent.query-parameter-guard
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Query Parameter Guard
+  description: "App-level FastAPI dependency (refuse_unknown_query_params): compares a request's query keys with those the matched route declares, directly or through its dependencies, and answers 422 naming the unknown and the accepted ones."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/query_params.py
+        symbol: refuse_unknown_query_params
+  metadata:
+    created_at: 2026-12-08T21:22:22.391Z
+    updated_at: 2026-12-08T21:22:22.391Z
+    version: 1
+application.applicationcomponent.rdflib-query-engine-adapter:
+  id: 76b70381-245d-4604-b90d-10bbcb27ab96
+  path: application.applicationcomponent.rdflib-query-engine-adapter
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: RDFLib Query Engine Adapter
+  description: Semantic query engine implementation using RDFLib for RDF/SPARQL operations — provides the SemanticQueryEngine protocol interface via an RDFLib in-memory graph supporting SPARQL queries with validation
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/graph/rdflib_engine.py
+        symbol: RDFLibQueryEngine
+  metadata:
+    created_at: 2026-05-08T12:19:28.512Z
+    updated_at: 2026-05-08T12:19:28.512Z
+    version: 1
+application.applicationcomponent.request-guard:
+  id: 2294f8b2-f479-4608-a254-301489c6bacd
+  path: application.applicationcomponent.request-guard
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Request Guard
+  description: ASGI middleware refusing disallowed Origin and, when loopback-only, Host headers.
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/request_guard.py
+        symbol: RequestGuard
+  metadata:
+    created_at: 2026-11-19T14:51:53.023Z
+    updated_at: 2026-11-19T14:51:53.023Z
+    version: 1
+application.applicationcomponent.run-chat-tools:
+  id: 17d09b3f-1d60-4525-8143-f53204a1cf78
+  path: application.applicationcomponent.run-chat-tools
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Run Chat Tools
+  description: Chat/MCP tools to start refinement runs and read run status.
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/chat/run_tools.py
+        symbol: build_run_tools
+  metadata:
+    created_at: 2026-11-19T14:51:26.964Z
+    updated_at: 2026-11-19T14:51:26.964Z
+    version: 1
+application.applicationcomponent.s3-sync-adapter:
+  id: 2930ae7c-25c6-4c3f-bfdb-526a36a1c158
+  path: application.applicationcomponent.s3-sync-adapter
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: S3 Sync Adapter
+  description: Infrastructure adapter implementing remote sync via AWS S3 — pushes and pulls Parquet snapshots for cross-device ontology synchronization
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/sync/s3_sync.py
+        symbol: S3SyncAdapter
+  metadata:
+    created_at: 2026-05-08T09:46:53.654Z
+    updated_at: 2026-05-08T09:46:53.654Z
+    version: 1
+application.applicationcomponent.schema-org-reference-source:
+  id: c2c35ac2-67d9-40d7-9242-38c1c96ca268
+  path: application.applicationcomponent.schema-org-reference-source
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Schema Org Reference Source
+  description: Infrastructure adapter fetching type and property definitions from schema.org vocabulary for ontology enrichment
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/reference/schema_org.py
+        symbol: SchemaOrgSource
+  metadata:
+    created_at: 2026-05-08T09:47:02.922Z
+    updated_at: 2026-05-08T09:47:02.922Z
+    version: 1
+application.applicationcomponent.skos-interchange-adapter:
+  id: 5c685481-0f3a-4b1e-a57f-0e46d8d30a0c
+  path: application.applicationcomponent.skos-interchange-adapter
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: SKOS Interchange Adapter
+  description: Infrastructure adapter implementing SKOS (Simple Knowledge Organization System) serialization and deserialization for ontology round-trip import/export in Turtle/RDF format
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/interchange/skos.py
+        symbol: SKOSSerializer
+  metadata:
+    created_at: 2026-05-08T09:46:51.799Z
+    updated_at: 2026-05-08T09:46:51.799Z
+    version: 1
+application.applicationcomponent.source-chat-tools:
+  id: 7c4e4ecd-491c-4147-852f-426b99bc6c7a
+  path: application.applicationcomponent.source-chat-tools
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Source Chat Tools
+  description: Chat/MCP tools to add, list, read and extract sources.
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/chat/source_tools.py
+        symbol: build_source_tools
+  metadata:
+    created_at: 2026-11-19T14:51:26.964Z
+    updated_at: 2026-11-19T14:51:26.964Z
+    version: 1
+application.applicationcomponent.spa-cy-nlp-processor:
+  id: 9d3243d3-0ff2-4e8f-868c-7a8e74c3fdc7
+  path: application.applicationcomponent.spa-cy-nlp-processor
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: SpaCy NLP Processor
+  description: Infrastructure adapter implementing NLP text processing using spaCy — performs named entity recognition, dependency parsing, and concept extraction
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/nlp/spacy_processor.py
+        symbol: SpacyNLPProcessor
+  metadata:
+    created_at: 2026-05-08T09:46:53.188Z
+    updated_at: 2026-05-08T09:46:53.188Z
+    version: 1
+application.applicationcomponent.sqlite-advocate-repository:
+  id: ebaf0e31-73fc-4e1a-98a5-a62158a7eb53
+  path: application.applicationcomponent.sqlite-advocate-repository
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: SQLite Advocate Repository
+  description: "Stores advocates, their kept persona versions, taxonomy panels and opinions in local.db (adapters/persistence/sqlite/advocate_repo.py: SQLiteAdvocateRepository, SQLiteAdvocateOpinionRepository)."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/persistence/sqlite/advocate_repo.py
+        symbol: SQLiteAdvocateRepository
+      - file: local-server/adapters/persistence/sqlite/advocate_repo.py
+        symbol: SQLiteAdvocateOpinionRepository
+  metadata:
+    created_at: 2026-11-29T10:55:13.234Z
+    updated_at: 2026-11-29T10:55:13.234Z
     version: 1
 application.applicationcomponent.sqlite-approval-policy-repository:
   id: cb660fac-410e-47cb-b09b-bc63b5ba73d1
@@ -834,24 +1051,43 @@ application.applicationcomponent.sqlite-batch-repository:
     created_at: 2026-11-19T14:51:53.022Z
     updated_at: 2026-11-19T14:51:53.022Z
     version: 1
-application.applicationcomponent.sqlite-conversation-repository:
-  id: 26489fe0-9f39-439d-8c9d-93fefb149876
-  path: application.applicationcomponent.sqlite-conversation-repository
+application.applicationcomponent.sqlite-change-proposal-repository:
+  id: 3780caa2-7388-4370-b459-4b292d7a29fd
+  path: application.applicationcomponent.sqlite-change-proposal-repository
   spec_node_id: application.applicationcomponent
   type: applicationcomponent
   layer_id: application
-  name: SQLite Conversation Repository
-  description: "ConversationRepository: chat conversations and messages in operations.db."
+  name: SQLite Change Proposal Repository
+  description: "ChangeProposalRepository over local.db: proposals, their operations and decisions. Its list and count queries apply ProposalFilter in SQL, the search text as case-insensitive LIKE on title and rationale per word (wildcards escaped) or a prefix match on the lower-cased id. set_decision_annotations (#2131) writes proposal_decisions.annotations (JSON, no migration)."
   attributes:
     type: service-component
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/adapters/persistence/sqlite/chat_repo.py
-        symbol: SqliteConversationRepository
+      - file: local-server/adapters/persistence/sqlite/proposal_repo.py
+        symbol: SQLiteChangeProposalRepository
   metadata:
     created_at: 2026-11-19T14:51:53.022Z
     updated_at: 2026-11-19T14:51:53.022Z
+    version: 1
+application.applicationcomponent.sqlite-change-repository:
+  id: 0f058b73-e96f-416f-9ff2-a090b740a7a0
+  path: application.applicationcomponent.sqlite-change-repository
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: SQLite Change Repository
+  description: SQLAlchemy-based repository for persisting versioning domain entities — implements the ChangeRepository protocol handling persistence of change events, entity versions, changesets, and proposals to SQLite
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/persistence/sqlite/change_repo.py
+        symbol: SQLiteChangeRepository
+  metadata:
+    created_at: 2026-05-08T12:19:39.024Z
+    updated_at: 2026-05-08T12:19:39.024Z
     version: 1
 application.applicationcomponent.sqlite-claim-repository:
   id: e0b9d6d0-35d4-4aff-8454-572049445ead
@@ -868,6 +1104,25 @@ application.applicationcomponent.sqlite-claim-repository:
     locations:
       - file: local-server/adapters/persistence/sqlite/claim_repo.py
         symbol: SQLiteClaimRepository
+  metadata:
+    created_at: 2026-11-19T14:51:53.022Z
+    updated_at: 2026-11-19T14:51:53.022Z
+    version: 1
+application.applicationcomponent.sqlite-conversation-repository:
+  id: 26489fe0-9f39-439d-8c9d-93fefb149876
+  path: application.applicationcomponent.sqlite-conversation-repository
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: SQLite Conversation Repository
+  description: "ConversationRepository: chat conversations and messages in operations.db."
+  attributes:
+    type: service-component
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/persistence/sqlite/chat_repo.py
+        symbol: SqliteConversationRepository
   metadata:
     created_at: 2026-11-19T14:51:53.022Z
     updated_at: 2026-11-19T14:51:53.022Z
@@ -890,6 +1145,25 @@ application.applicationcomponent.sqlite-entity-source-repository:
   metadata:
     created_at: 2026-11-19T14:51:53.022Z
     updated_at: 2026-11-19T14:51:53.022Z
+    version: 1
+application.applicationcomponent.sqlite-extraction-repository:
+  id: 1bfd1b27-4994-4c19-9e98-a64f527f28b5
+  path: application.applicationcomponent.sqlite-extraction-repository
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: SQLite Extraction Repository
+  description: SQLAlchemy-based implementation of the ExtractionRepository port — manages persistence of extraction results using SQLAlchemy ORM with full entity and layer execution metadata
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/persistence/sqlite/extraction_repo.py
+        symbol: SQLiteExtractionRepository
+  metadata:
+    created_at: 2026-05-08T12:19:42.929Z
+    updated_at: 2026-05-08T12:19:42.929Z
     version: 1
 application.applicationcomponent.sqlite-extraction-run-repository:
   id: 5ad907fc-53e4-4ea2-94c4-e9b0133a1de6
@@ -929,6 +1203,63 @@ application.applicationcomponent.sqlite-individual-vector-index:
     created_at: 2026-11-19T14:51:53.022Z
     updated_at: 2026-11-19T14:51:53.022Z
     version: 1
+application.applicationcomponent.sqlite-interchange-repository:
+  id: a7f15c63-8bbe-4a12-b281-cca450fe7241
+  path: application.applicationcomponent.sqlite-interchange-repository
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: SQLite Interchange Repository
+  description: SQLAlchemy-based repository for interchange domain persistence — implements the ImportRunRepository port handling persistence of ImportRun entities and their change event correlations using SQLite
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/persistence/sqlite/interchange_repo.py
+        symbol: SQLiteInterchangeRepository
+  metadata:
+    created_at: 2026-05-08T12:19:44.442Z
+    updated_at: 2026-05-08T12:19:44.442Z
+    version: 1
+application.applicationcomponent.sqlite-litmus-repository:
+  id: 15a29151-d7e6-4cdc-82ff-cb37b9bd3c69
+  path: application.applicationcomponent.sqlite-litmus-repository
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: SQLite Litmus Repository
+  description: Stores litmus tests, attachments and examples in local.db (adapters/persistence/sqlite/litmus_repo.py), sharing the ontology's sessions so a proposal apply or a revert changes them in the same transaction.
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/persistence/sqlite/litmus_repo.py
+        symbol: SQLiteLitmusRepository
+  metadata:
+    created_at: 2026-12-04T23:01:48.297Z
+    updated_at: 2026-12-04T23:01:48.297Z
+    version: 1
+application.applicationcomponent.sqlite-ontology-repository:
+  id: 9f9cf90a-869f-4daa-b77e-f9bd606e4b72
+  path: application.applicationcomponent.sqlite-ontology-repository
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: SQLite Ontology Repository
+  description: SQLAlchemy-based implementation of the OntologyRepository port — manages persistence of all ontology entities using a unified single-table inheritance pattern with node_type discriminator, enforcing invariants and maintaining referential integrity
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/persistence/sqlite/ontology_repo.py
+        symbol: SQLiteOntologyRepository
+  metadata:
+    created_at: 2026-05-08T12:19:37.498Z
+    updated_at: 2026-05-08T12:19:37.498Z
+    version: 1
 application.applicationcomponent.sqlite-pipeline-configuration-repository:
   id: 251b482d-f96f-4ee3-8598-1910e693116f
   path: application.applicationcomponent.sqlite-pipeline-configuration-repository
@@ -948,24 +1279,24 @@ application.applicationcomponent.sqlite-pipeline-configuration-repository:
     created_at: 2026-11-19T14:51:53.022Z
     updated_at: 2026-11-19T14:51:53.022Z
     version: 1
-application.applicationcomponent.sqlite-change-proposal-repository:
-  id: 3780caa2-7388-4370-b459-4b292d7a29fd
-  path: application.applicationcomponent.sqlite-change-proposal-repository
+application.applicationcomponent.sqlite-pipeline-repository:
+  id: 07532edd-1c3d-4fe3-bf94-d97b6047be63
+  path: application.applicationcomponent.sqlite-pipeline-repository
   spec_node_id: application.applicationcomponent
   type: applicationcomponent
   layer_id: application
-  name: SQLite Change Proposal Repository
-  description: "ChangeProposalRepository over local.db: proposals, their operations and decisions. Its list and count queries apply ProposalFilter in SQL, the search text as case-insensitive LIKE on title and rationale per word (wildcards escaped) or a prefix match on the lower-cased id. set_decision_annotations (#2131) writes proposal_decisions.annotations (JSON, no migration)."
+  name: SQLite Pipeline Repository
+  description: "PipelineRunRepository over local.db: pipeline runs (one table per pipeline type over batch_runs), their status, candidates and LLM metadata."
   attributes:
-    type: service-component
+    type: internal
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/adapters/persistence/sqlite/proposal_repo.py
-        symbol: SQLiteChangeProposalRepository
+      - file: local-server/adapters/persistence/sqlite/pipeline_run_repo.py
+        symbol: PipelineRepository
   metadata:
-    created_at: 2026-11-19T14:51:53.022Z
-    updated_at: 2026-11-19T14:51:53.022Z
+    created_at: 2026-05-08T12:19:49.956Z
+    updated_at: 2026-05-08T12:19:49.956Z
     version: 1
 application.applicationcomponent.sqlite-schema-vector-index:
   id: 0f96b42c-e774-4417-9785-67b651d880cc
@@ -1024,195 +1355,24 @@ application.applicationcomponent.sqlite-transaction-scope:
     created_at: 2026-11-19T14:51:53.022Z
     updated_at: 2026-11-19T14:51:53.022Z
     version: 1
-application.applicationcomponent.database-manager:
-  id: e0578b69-4343-4d61-8f29-c3a7ac2176cc
-  path: application.applicationcomponent.database-manager
+application.applicationcomponent.system-metrics-collector-adapter:
+  id: 1886180d-07df-4683-9144-bd31e646e773
+  path: application.applicationcomponent.system-metrics-collector-adapter
   spec_node_id: application.applicationcomponent
   type: applicationcomponent
   layer_id: application
-  name: Database Manager
-  description: Creates and manages the local.db and operations.db engines and sessions (WAL, busy_timeout, QueuePool).
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/persistence/sqlite/connection.py
-        symbol: DatabaseManager
-  metadata:
-    created_at: 2026-11-19T14:51:53.022Z
-    updated_at: 2026-11-19T14:51:53.022Z
-    version: 1
-application.applicationcomponent.background-run-executor:
-  id: fb1a45f7-58f8-4e0d-82f8-9318016c6589
-  path: application.applicationcomponent.background-run-executor
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Background Run Executor
-  description: Runs pending pipeline runs on background worker threads and records their outcome.
+  name: System Metrics Collector Adapter
+  description: Infrastructure adapter implementing the MetricsCollector port — aggregates health status from LLM providers, NLP pipeline, embedding model, and SQLite database connectivity; tracks service uptime
   attributes:
     type: service-component
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/adapters/pipelines/run_executor.py
-        symbol: BackgroundRunExecutor
+      - file: local-server/adapters/metrics/system_collector.py
+        symbol: SystemMetricsCollector
   metadata:
-    created_at: 2026-11-19T14:51:53.022Z
-    updated_at: 2026-11-19T14:51:53.022Z
-    version: 1
-application.applicationcomponent.grounding-adapter:
-  id: 5031f226-fb33-4a57-a5c4-bda2aade1664
-  path: application.applicationcomponent.grounding-adapter
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Grounding Adapter
-  description: Queries external reference sources for grounding candidates (GroundingAdapterPort). Returns the candidates together with each source that failed and its reason; raises PipelineExternalServiceError only when every queried source fails.
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/reference/grounding/adapter.py
-        symbol: GroundingAdapter
-  metadata:
-    created_at: 2026-11-19T14:51:53.022Z
-    updated_at: 2026-11-19T14:51:53.022Z
-    version: 1
-application.applicationcomponent.http-page-fetcher:
-  id: 9558e9a7-6580-4d98-821c-dd41756c61db
-  path: application.applicationcomponent.http-page-fetcher
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: HTTP Page Fetcher
-  description: "PageFetcher port: fetches one web page for a URL source, following redirects hop by hop, with a size limit. Every hop connects only to a public address (the reference proxy's loopback origin excepted), ignores proxy environment variables, and reports failures without the target's details."
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/sources/fetcher.py
-        symbol: HttpPageFetcher
-  metadata:
-    created_at: 2026-11-19T14:51:53.022Z
-    updated_at: 2026-11-19T14:51:53.022Z
-    version: 1
-application.applicationcomponent.local-source-file-store:
-  id: 1f1b2994-f574-4337-9e76-19cd068b1202
-  path: application.applicationcomponent.local-source-file-store
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Local Source File Store
-  description: "SourceFileStore port: keeps each source's original file beside the workspace database."
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/sources/file_store.py
-        symbol: LocalSourceFileStore
-  metadata:
-    created_at: 2026-11-19T14:51:53.023Z
-    updated_at: 2026-11-19T14:51:53.023Z
-    version: 1
-application.applicationcomponent.pdf-text-reader:
-  id: 76ba710f-bbcd-4bd6-aeb6-796c124d42db
-  path: application.applicationcomponent.pdf-text-reader
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: PDF Text Reader
-  description: "SourceReader for PDFs: text layer page by page, headings from the outline."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/sources/readers.py
-        symbol: PdfTextReader
-  metadata:
-    created_at: 2026-11-19T14:51:53.023Z
-    updated_at: 2026-11-19T14:51:53.023Z
-    version: 1
-application.applicationcomponent.html-reader:
-  id: 47a32117-b5e8-485c-abc9-8d2128766e69
-  path: application.applicationcomponent.html-reader
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: HTML Reader
-  description: "SourceReader for HTML: the page's main text without navigation, footers and comments."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/sources/readers.py
-        symbol: HtmlReader
-  metadata:
-    created_at: 2026-11-19T14:51:53.023Z
-    updated_at: 2026-11-19T14:51:53.023Z
-    version: 1
-application.applicationcomponent.markdown-reader:
-  id: 5fcfb6ce-6ee4-4ef1-9f5d-18bf5b6c20c4
-  path: application.applicationcomponent.markdown-reader
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Markdown Reader
-  description: SourceReader for Markdown, with ATX headings.
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/sources/readers.py
-        symbol: MarkdownReader
-  metadata:
-    created_at: 2026-11-19T14:51:53.023Z
-    updated_at: 2026-11-19T14:51:53.023Z
-    version: 1
-application.applicationcomponent.plain-text-reader:
-  id: 5c538d75-ecd8-41d2-a348-ac37ea4f7174
-  path: application.applicationcomponent.plain-text-reader
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Plain Text Reader
-  description: "SourceReader for plain text: one page, no headings."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/sources/readers.py
-        symbol: PlainTextReader
-  metadata:
-    created_at: 2026-11-19T14:51:53.023Z
-    updated_at: 2026-11-19T14:51:53.023Z
-    version: 1
-application.applicationcomponent.request-guard:
-  id: 2294f8b2-f479-4608-a254-301489c6bacd
-  path: application.applicationcomponent.request-guard
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Request Guard
-  description: ASGI middleware refusing disallowed Origin and, when loopback-only, Host headers.
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/request_guard.py
-        symbol: RequestGuard
-  metadata:
-    created_at: 2026-11-19T14:51:53.023Z
-    updated_at: 2026-11-19T14:51:53.023Z
+    created_at: 2026-05-07T22:15:29.257Z
+    updated_at: 2026-05-07T22:15:29.257Z
     version: 1
 application.applicationcomponent.telemetry-lifecycle:
   id: 21d6ab74-dceb-4a94-b888-791d47a96c16
@@ -1252,201 +1412,41 @@ application.applicationcomponent.ui-static-route:
     created_at: 2026-12-01T18:42:29.523Z
     updated_at: 2026-12-01T18:42:29.523Z
     version: 1
-application.applicationcomponent.desktop-shell:
-  id: 189930e9-e596-4b9a-bc73-8aa02c740595
-  path: application.applicationcomponent.desktop-shell
+application.applicationcomponent.wikidata-reference-source:
+  id: 63d9609e-d1fc-4599-8e22-e5f398dc4606
+  path: application.applicationcomponent.wikidata-reference-source
   spec_node_id: application.applicationcomponent
   type: applicationcomponent
   layer_id: application
-  name: Desktop Shell
-  description: The Tauri v2 desktop shell (app/src-tauri, bundle id com.tinkermonkey.contextstudio; a debug build has its own, com.tinkermonkey.contextstudio.dev, so its app-data, log and cache folders and single-instance lock are separate, checked by identity.rs). It finds its payload (the bundle's payload/ folder; in a debug build the checkout), starts the local server with stdin piped, shows a bundled splash page, and navigates its window to http://127.0.0.1:<port>/ once the server is healthy, so the UI and API are the same origin. When the server will not start or stops, it shows the splash page again with the reason, the log folder and a Restart button; it never restarts the server by itself. Quitting closes the server's stdin and kills it after 10 s. tauri-plugin-single-instance focuses the running window on a second launch.
-  attributes:
-    type: internal
-    documentation: "Modules: payload (where the interpreter, server, UI and model are), ready (the CS_READY line), health (poll /api/v1/admin/health, 120 s), server (spawn, stop, leftover server.pid), lib (Tauri wiring, timings in startup-timings.log). Seam for the payload build (#1722): app/payload/{python/bin/python3, server/desktop_entry.py, ui/, model/}."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: app/src-tauri/src/lib.rs
-        symbol: run
-  metadata:
-    created_at: 2026-12-01T21:20:45.229Z
-    updated_at: 2026-12-01T21:20:45.229Z
-    version: 1
-application.applicationcomponent.local-server:
-  id: 00c57654-ed0c-49e8-9904-3dc86ce862c5
-  path: application.applicationcomponent.local-server
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Local Server
-  description: "The FastAPI application as a whole (app.py, the composition root): REST API, MCP endpoint and, in the desktop app, the built UI, all at one origin."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/app.py
-  metadata:
-    created_at: 2026-11-24T13:56:24.128Z
-    updated_at: 2026-11-24T13:56:24.128Z
-    version: 1
-application.applicationcomponent.proposal-document-scripts:
-  id: ddb4dda8-e2c4-4063-b508-80771de04ca7
-  path: application.applicationcomponent.proposal-document-scripts
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Proposal Document Scripts
-  description: "scripts/import_proposal_document.py and scripts/export_proposal_document.py: submit a proposal document from a file, and write any proposal as one, against a workspace."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/scripts/import_proposal_document.py
-        symbol: main
-      - file: local-server/scripts/export_proposal_document.py
-        symbol: main
-  metadata:
-    created_at: 2026-12-03T14:50:50.908Z
-    updated_at: 2026-12-03T14:50:50.908Z
-    version: 1
-application.applicationcomponent.claims-file-importer:
-  id: 06c9d94a-e7cd-4a4c-8c2a-e5be1abfe836
-  path: application.applicationcomponent.claims-file-importer
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Claims File Importer
-  description: "domain/interchange/claims_file.py: read_claims_file checks a context-studio-claims file's parsed lines (header first, required fields stripped); import_claims_file stores its claims on the taxonomy the header names through ClaimService (by key, so a re-import replaces), resolving names with EntityRefResolver and keeping unresolved ones as unresolved refs. A line's verdict is recorded unless another adjudicator's verdict is already on the claim, and a verdict already recorded as stated is left alone. scripts/import_claims.py runs it from the command line and names the line of a JSON error."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/interchange/claims_file.py
-        symbol: import_claims_file
-      - file: local-server/domain/interchange/claims_file.py
-        symbol: read_claims_file
-      - file: local-server/scripts/import_claims.py
-        symbol: main
-  metadata:
-    created_at: 2026-12-03T14:33:07.339Z
-    updated_at: 2026-12-03T14:33:07.339Z
-    version: 1
-application.applicationcomponent.advocate-chat-tools:
-  id: 7cc24c20-e800-419e-9b93-6c3f73dcbd76
-  path: application.applicationcomponent.advocate-chat-tools
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Advocate Chat Tools
-  description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel, each with its persona, its stated bar when it has one, and (#2025) its hit rate per persona version from judged claims with the number judged), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; claims split or triage (#2024) ends the run with the opinions as claims; allowed on a mirrored taxonomy, since it changes nothing, though a claims step on one needs the client's own MCP call) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/chat/advocate_tools.py
-        symbol: build_advocate_read_tools
-  metadata:
-    created_at: 2026-11-29T10:54:52.585Z
-    updated_at: 2026-11-29T10:54:52.585Z
-    version: 1
-application.applicationcomponent.sqlite-advocate-repository:
-  id: ebaf0e31-73fc-4e1a-98a5-a62158a7eb53
-  path: application.applicationcomponent.sqlite-advocate-repository
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: SQLite Advocate Repository
-  description: "Stores advocates, their kept persona versions, taxonomy panels and opinions in local.db (adapters/persistence/sqlite/advocate_repo.py: SQLiteAdvocateRepository, SQLiteAdvocateOpinionRepository)."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/persistence/sqlite/advocate_repo.py
-        symbol: SQLiteAdvocateRepository
-      - file: local-server/adapters/persistence/sqlite/advocate_repo.py
-        symbol: SQLiteAdvocateOpinionRepository
-  metadata:
-    created_at: 2026-11-29T10:55:13.234Z
-    updated_at: 2026-11-29T10:55:13.234Z
-    version: 1
-application.applicationcomponent.sqlite-litmus-repository:
-  id: 15a29151-d7e6-4cdc-82ff-cb37b9bd3c69
-  path: application.applicationcomponent.sqlite-litmus-repository
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: SQLite Litmus Repository
-  description: Stores litmus tests, attachments and examples in local.db (adapters/persistence/sqlite/litmus_repo.py), sharing the ontology's sessions so a proposal apply or a revert changes them in the same transaction.
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/persistence/sqlite/litmus_repo.py
-        symbol: SQLiteLitmusRepository
-  metadata:
-    created_at: 2026-12-04T23:01:48.297Z
-    updated_at: 2026-12-04T23:01:48.297Z
-    version: 1
-application.applicationcomponent.litmus-chat-tools:
-  id: 41d28110-d115-445b-a1a6-a5357eb855e5
-  path: application.applicationcomponent.litmus-chat-tools
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Litmus Chat Tools
-  description: "adapters/chat/litmus_tools.py, served in the chat and over MCP: list_litmus_tests (a taxonomy's tests, or those attached to one entity) and get_litmus_test (one test with its attachments, each entity named, and its examples). They return what the REST reads return; tests change through propose_changes."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/chat/litmus_tools.py
-        symbol: build_litmus_tools
-  metadata:
-    created_at: 2026-12-04T23:01:48.297Z
-    updated_at: 2026-12-04T23:01:48.297Z
-    version: 1
-application.applicationcomponent.query-parameter-guard:
-  id: 59183466-dec2-4b5b-983e-12aec9897aa4
-  path: application.applicationcomponent.query-parameter-guard
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: Query Parameter Guard
-  description: "App-level FastAPI dependency (refuse_unknown_query_params): compares a request's query keys with those the matched route declares, directly or through its dependencies, and answers 422 naming the unknown and the accepted ones."
-  attributes:
-    type: internal
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/query_params.py
-        symbol: refuse_unknown_query_params
-  metadata:
-    created_at: 2026-12-08T21:22:22.391Z
-    updated_at: 2026-12-08T21:22:22.391Z
-    version: 1
-application.applicationcomponent.onnx-embedding-adapter:
-  id: 3015a6de-d59b-4496-99c5-d42dfffe16f9
-  path: application.applicationcomponent.onnx-embedding-adapter
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: ONNX Embedding Adapter
-  description: "Infrastructure adapter that runs all-MiniLM-L12-v2 from the model's ONNX export with onnxruntime and tokenizers (no PyTorch): tokenizes, mean-pools with the attention mask and L2-normalises, as the model's modules.json says, and refuses a model folder whose modules pool another way or skip the normalise step. Lazy-loaded, with sync and async interfaces for single and batch text encoding; warm_up loads it in the background at start, and a request made meanwhile waits for that load instead of starting another. With embedding.model_path set (the desktop app's bundled model) it loads from that folder; otherwise it fetches the model's files (MODEL_FILES, the same list build_payload.sh downloads) from the Hugging Face hub once."
+  name: Wikidata Reference Source
+  description: Infrastructure adapter fetching entity data from the Wikidata API for ontology enrichment. An upstream failure (timeout, connection error, HTTP error, unreadable body) raises the typed ReferenceSource*Error with a plain reason; it is never returned as an empty result.
   attributes:
     type: service-component
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: local-server/adapters/embedding/onnx_embedding.py
-        symbol: OnnxEmbedding
+      - file: local-server/adapters/reference/wikidata.py
+        symbol: WikidataSource
   metadata:
-    created_at: 2026-05-07T22:15:24.991Z
-    updated_at: 2026-12-13T16:45:45.766Z
+    created_at: 2026-05-08T09:47:02.431Z
+    updated_at: 2026-05-08T09:47:02.431Z
+    version: 1
+application.applicationcomponent.workers-ai-decision-model:
+  id: 6e53cff1-a33c-4876-9fe9-c7769ada3b5a
+  path: application.applicationcomponent.workers-ai-decision-model
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Workers AI Decision Model
+  description: DecisionModel adapter for the Workers AI state-plus-questions API (the Clef decision model).
+  attributes:
+    type: external
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/decision/workers_ai.py
+        symbol: WorkersAIDecisionModel
+  metadata:
+    created_at: 2026-11-19T14:51:26.963Z
+    updated_at: 2026-11-19T14:51:26.963Z
     version: 1

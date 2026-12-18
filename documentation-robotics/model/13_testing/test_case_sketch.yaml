@@ -1,432 +1,81 @@
-testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits:
-  id: 52e12c37-806a-4776-b6d3-da525f31ab23
-  path: testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits
+testing.testcasesketch.a-bulk-filter-expands-into-individual-operations:
+  id: 5586fe06-eff3-4f66-8b4c-0dc44d8089ca
+  path: testing.testcasesketch.a-bulk-filter-expands-into-individual-operations
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: Split witness fires on Gate D's four splits
-  description: "Unit: the split witness marks 'Torx T20, T25', 'Copper water supply kits WX8X2, WX8X3, WX8X4', 'Straight and Phillips blade screwdriver' and 'Compression nut and ferrule', and its fire rate on single_call's recorded benchmark titles is reported."
-  attributes:
-    status: draft
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/unit/domain/extraction/test_pre_review.py
-        symbol: test_the_witness_marks_every_split_from_gate_d
-  metadata:
-    created_at: 2026-11-22T14:48:32.970Z
-    updated_at: 2026-11-22T14:48:32.970Z
-    version: 1
-testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly:
-  id: defda2fe-9dfd-45a2-b302-2c49c44f9acf
-  path: testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Pre-review verdicts reach the proposal visibly
-  description: "Unit, fake extraction service (TestPreReview in test_single_call_orchestrator.py): with no or a disabled pre_review setting nothing is reviewed; with one, a retype changes the individual's class and a split replaces it by its parts before relating, unsure changes nothing, the counts and tokens reach the run's metadata; a failed review keeps the individuals and the run."
-  attributes:
-    status: draft
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/unit/domain/pipelines/test_single_call_orchestrator.py
-        symbol: TestPreReview
-  metadata:
-    created_at: 2026-11-22T14:48:32.973Z
-    updated_at: 2026-11-22T14:48:32.973Z
-    version: 1
-testing.testcasesketch.seeded-errors-are-built-and-scored-offline:
-  id: 2438511c-4928-4bf4-aa56-c785252873f7
-  path: testing.testcasesketch.seeded-errors-are-built-and-scored-offline
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Seeded errors are built and scored offline
-  description: "Unit, fake stage: the seeded-error builder merges gold pairs and retypes gold elements by stratum, and the scorer counts recovered, changed wrongly and missed seeds and false changes on the untouched controls, with Wilson intervals. No model call."
-  attributes:
-    status: draft
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/unit/test_harness_pre_review_seeded.py
-  metadata:
-    created_at: 2026-11-22T14:48:32.973Z
-    updated_at: 2026-11-22T14:48:32.973Z
-    version: 1
-testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s:
-  id: 7dd1e7df-7403-4106-969d-46ebd1a51451
-  path: testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: vite.config > does not open the dev server or preview to the network (mode %s)
-  description: vite.config.ts resolves with no server.host or preview.host (so Vite's localhost default applies) in the development, e2e and production modes.
+  name: A bulk filter expands into individual operations
+  description: A delete filter becomes one delete per direct individual of the class and a move swaps the class in each individual's class_ids (one already in the destination just leaves the class); the expanded operations are in title order, numbered after the explicit ones, stored with their filter and frozen when the proposal is written; a dataset narrows the filter, and several datasets need one named; a dry run stores nothing (#1468).
   attributes:
     status: automated
     implementationFormat: automated
   source_reference:
     provenance: manual
     locations:
-      - file: ux/vite.config.test.ts
+      - file: local-server/tests/unit/domain/versioning/test_proposal_bulk.py
+        symbol: TestExpansion
   metadata:
-    created_at: 2026-11-24T12:28:29.186Z
-    updated_at: 2026-11-24T12:28:29.186Z
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
     version: 1
-testing.testcasesketch.not-an-element-opens-the-reason-step:
-  id: 3772c2a1-cd31-42d8-a7ac-61bf6e24ed5a
-  path: testing.testcasesketch.not-an-element-opens-the-reason-step
+testing.testcasesketch.a-bulk-filter-is-refused-when-it-matches-nothing-or-overlaps:
+  id: 37a44886-dab6-4db2-848c-a189b2f75b86
+  path: testing.testcasesketch.a-bulk-filter-is-refused-when-it-matches-nothing-or-overlaps
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: Not An Element Opens The Reason Step
-  description: Pressing Not an element (or X) on an awaiting element highlights the reasons with a prompt and focuses the first reason; in gold mode with an empty note it focuses the note and shows the Write why message. Nothing is sent until a reason is picked.
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
-        symbol: "the review page > opens the reason step on Not an element: prompt, highlight, focus, nothing sent"
-  metadata:
-    created_at: 2026-11-24T12:33:48.269Z
-    updated_at: 2026-11-24T12:33:48.269Z
-    version: 1
-testing.testcasesketch.url-sources-refuse-private-addresses:
-  id: 59dd08ad-ad1a-4055-9fb9-eb1f830d2030
-  path: testing.testcasesketch.url-sources-refuse-private-addresses
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: URL sources refuse private addresses
-  description: A direct private URL, a hostname resolving to 127.0.0.1, a redirect to a private address and a rebinding name are all refused without a connection; the reference proxy's origin and allow_private_urls are the only exceptions.
+  name: A bulk filter is refused when it matches nothing or overlaps
+  description: A filter that matches nothing, a malformed one, a class of another taxonomy or an unknown class is refused; an explicit operation on an individual a filter covers is a conflict, as are two filters matching the same individual; the limit counts what a filter expands into (#1468).
   attributes:
     status: automated
     implementationFormat: automated
   source_reference:
     provenance: manual
     locations:
-      - file: local-server/tests/integration/sources/test_fetcher_private_addresses.py
+      - file: local-server/tests/unit/domain/versioning/test_proposal_bulk.py
+        symbol: TestOverlap
   metadata:
-    created_at: 2026-11-24T12:30:16.543Z
-    updated_at: 2026-11-24T12:30:16.543Z
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
     version: 1
-testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends:
-  id: 9d429c32-6437-4008-ab7f-3856b8c08dbf
-  path: testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends
+testing.testcasesketch.a-decided-element-is-reopened-then-split:
+  id: 118c6335-56f1-4a2a-9420-c76e44eecc3c
+  path: testing.testcasesketch.a-decided-element-is-reopened-then-split
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: End Search Finds A Pending Element And Reverse Swaps The Ends
-  description: On a fresh extraction (nothing applied, an empty dataset), a relationship's source search lists this proposal's awaiting elements, the pick waits for that element to apply, and Reverse swaps the ends, offering the predicates the reversed direction allows.
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
-        symbol: a relationship's ends on a fresh extraction (#1673) > finds this proposal's pending elements, and won't accept until the one picked applies
-  metadata:
-    created_at: 2026-11-24T13:18:56.353Z
-    updated_at: 2026-11-24T13:18:56.353Z
-    version: 1
-testing.testcasesketch.an-edited-end-names-an-element-by-its-ref:
-  id: 1abadfe8-4c59-4282-be82-3440ab61b955
-  path: testing.testcasesketch.an-edited-end-names-an-element-by-its-ref
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: An Edited End Names An Element By Its Ref
-  description: "A relationship create accepted with an end changed to another element of the proposal, named by its $ref: it fails unresolved_ref until that element applies, then applies with the end resolved and records the ref in applied_fields."
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/unit/domain/versioning/test_review_redecide.py
-        symbol: TestEditedRelationshipCreate.test_an_end_can_name_an_element_of_the_proposal_by_its_ref
-  metadata:
-    created_at: 2026-11-24T13:18:56.353Z
-    updated_at: 2026-11-24T13:18:56.353Z
-    version: 1
-testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id:
-  id: 3bc62883-e88e-4e98-8902-c7116ecf7ad1
-  path: testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Reversal Restores a Deleted Entity with Its Id
-  description: Land a proposal that deletes a class; propose and apply its reversal; the class exists again with its old id and its snapshot's fields.
-  attributes:
-    status: draft
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/routes/test_proposal_reversal_routes.py
-        symbol: test_it_applies_like_any_proposal_and_restores_the_old_id
-  metadata:
-    created_at: 2026-11-19T17:01:49.996Z
-    updated_at: 2026-11-19T17:01:49.996Z
-    version: 1
-testing.testcasesketch.a-second-open-reversal-is-refused:
-  id: 44ef5428-bca2-4d71-a9e4-9daf68a86fcc
-  path: testing.testcasesketch.a-second-open-reversal-is-refused
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: A Second Open Reversal Is Refused
-  description: With a reversal of a landed proposal still open, POST /reversal again returns 409 and creates nothing.
-  attributes:
-    status: draft
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/routes/test_proposal_reversal_routes.py
-        symbol: test_a_second_open_reversal_is_refused_and_creates_nothing
-  metadata:
-    created_at: 2026-11-19T17:01:49.996Z
-    updated_at: 2026-11-19T17:01:49.996Z
-    version: 1
-testing.testcasesketch.partial-reversal-marks-the-original-reversed:
-  id: 000ef249-9986-46e3-bda7-d629617da94a
-  path: testing.testcasesketch.partial-reversal-marks-the-original-reversed
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Partial Reversal Marks the Original Reversed
-  description: Accept 38 of a 41-operation reversal and land it; the original's status is reversed and its response reports 38 of 41 changes reversed.
-  attributes:
-    status: draft
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/routes/test_proposal_reversal_routes.py
-        symbol: test_a_partial_reversal_marks_it_reversed_and_counts_what_was_undone
-  metadata:
-    created_at: 2026-11-19T17:01:49.996Z
-    updated_at: 2026-11-19T17:01:49.996Z
-    version: 1
-testing.testcasesketch.keep-current-rejects-an-update:
-  id: be5406ef-ab30-4d29-89fa-8e310bcef9b9
-  path: testing.testcasesketch.keep-current-rejects-an-update
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Keep Current Rejects an Update
-  description: Reject an update operation with reason keep_current; the operation and its decision record the code; the request is refused for an unknown code.
-  attributes:
-    status: draft
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/routes/test_proposals_routes.py
-        symbol: test_an_update_is_rejected_with_the_new_reason_codes
-  metadata:
-    created_at: 2026-11-19T17:01:49.996Z
-    updated_at: 2026-11-19T17:01:49.996Z
-    version: 1
-testing.testcasesketch.bulk-is-hidden-on-gold-checks:
-  id: a5edc942-9e3f-4d92-bd82-a74f729dbb4c
-  path: testing.testcasesketch.bulk-is-hidden-on-gold-checks
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Bulk Is Hidden on Gold Checks
-  description: Select and the extraction bulk bar render on an extraction proposal; on a gold-check proposal Select ▾ and Reject selected are absent and the bar offers Mark N correct instead.
-  attributes:
-    status: draft
-    implementationFormat: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/proposals/__tests__/ProposalReviewList.test.tsx
-        symbol: bulk decisions > on a gold check mark the checked rows correct, one apply each with its own time (#1978)
-  metadata:
-    created_at: 2026-11-19T17:01:49.996Z
-    updated_at: 2026-11-19T17:01:49.996Z
-    version: 1
-testing.testcasesketch.review-route-redirects-to-proposal-detail:
-  id: 4bb3a83b-60b3-4e95-a672-af9aed37462f
-  path: testing.testcasesketch.review-route-redirects-to-proposal-detail
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Review Route Redirects to Proposal Detail
-  description: /app/proposals/$id/review?selected=x and /app/proposals/$id?op=x land on /app/proposals/$id?selected=x.
-  attributes:
-    status: draft
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/routes/app/__tests__/-proposal-route.test.ts
-        symbol: lands on the proposal's page with the same selection, in place
-  metadata:
-    created_at: 2026-11-19T17:01:49.996Z
-    updated_at: 2026-11-19T17:01:49.996Z
-    version: 1
-testing.testcasesketch.folded-list-keeps-jk-and-ax-working:
-  id: 812db6ab-aa73-4ad3-8ac1-7f7e8680516d
-  path: testing.testcasesketch.folded-list-keeps-jk-and-ax-working
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Folded List Keeps J/K and A/X Working
-  description: With the list folded to a rail, J/K move the selection (the notch follows) and A/X decide the selected operation.
-  attributes:
-    status: draft
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/__tests__/ProposalPaneRails.test.tsx
-        symbol: keeps J / K and A / X working while the list is folded
-  metadata:
-    created_at: 2026-11-19T17:01:49.996Z
-    updated_at: 2026-11-19T17:01:49.996Z
-    version: 1
-testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus:
-  id: 5675168d-ee18-42e5-b4c3-17679b9b0942
-  path: testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Esc Closes the Wide Diff and Returns Focus
-  description: "Open the wide diff with W, step fields with the arrows, press Esc: the overlay closes, &diff= leaves the URL and focus returns to the row it was opened from."
-  attributes:
-    status: draft
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/__tests__/ProposalWideDiff.test.tsx
-        symbol: opens on W at the first long change, and Esc closes it, focus back on the row
-  metadata:
-    created_at: 2026-11-19T17:01:49.996Z
-    updated_at: 2026-11-19T17:01:49.996Z
-    version: 1
-testing.testcasesketch.landed-proposal-offers-the-reversal:
-  id: 502ec2f3-f463-415e-8ad5-154156a69e95
-  path: testing.testcasesketch.landed-proposal-offers-the-reversal
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Landed Proposal Offers the Reversal
-  description: On a landed proposal the Revert control reads 'Propose the reversal…'; confirming creates the reversal and both headers link each other.
-  attributes:
-    status: draft
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/__tests__/ProposalReversal.test.tsx
-        symbol: proposes the reversal of a landed proposal and opens it
-  metadata:
-    created_at: 2026-11-19T17:01:49.996Z
-    updated_at: 2026-11-19T17:01:49.996Z
-    version: 1
-testing.testcasesketch.short-id-route-opens-the-one-matching-proposal:
-  id: 8103bc0d-f189-4894-9338-63437dca8eb3
-  path: testing.testcasesketch.short-id-route-opens-the-one-matching-proposal
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Short id route opens the one matching proposal
-  description: "ProposalIdResolver.test.tsx: /app/proposals/<short id> redirects to the one proposal whose id starts with it, keeping the selection; several matches are listed; none says the proposal was not found."
+  name: A decided element is reopened then split
+  description: "An accepted or rejected individual create splits in one call: its decision is superseded and kept, its applied relationships reopen and are carried, a class corrected in the accept goes to the parts, and a refusal after the reopen changes nothing (#2137)."
   attributes:
     status: automated
   source_reference:
     provenance: manual
     locations:
-      - file: ux/src/components/proposals/__tests__/ProposalIdResolver.test.tsx
+      - file: local-server/tests/unit/domain/versioning/test_split.py
+        symbol: TestSplitDecided
   metadata:
-    created_at: 2026-12-01T14:41:08.714Z
-    updated_at: 2026-12-01T14:41:08.714Z
+    created_at: 2026-12-13T16:59:53.530Z
+    updated_at: 2026-12-13T16:59:53.530Z
     version: 1
-testing.testcasesketch.proposal-list-searches-and-copies-short-ids:
-  id: 1a7c2a39-6e7c-4d54-96df-3ae6b367ec18
-  path: testing.testcasesketch.proposal-list-searches-and-copies-short-ids
+testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims:
+  id: b2cfc911-01d0-4aab-a06d-8f8fbe3f1ad0
+  path: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: Proposal list searches and copies short ids
-  description: "ProposalsListPage.test.tsx: typing in the search box searches the list with q once typing pauses, and each row shows a short id that copies."
+  name: A decided proposal's reasons become triaged claims
+  description: "#2023 over MCP with a decided proposal: notes_to_claims with scope proposal_id then claim_triage stores triaged claims from its op notes and decision reasons; a claim from the reviewer's own reason has no verdict until agree is called."
   attributes:
-    status: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/__tests__/ProposalsListPage.test.tsx
-  metadata:
-    created_at: 2026-12-01T14:41:08.714Z
-    updated_at: 2026-12-01T14:41:08.714Z
-    version: 1
-testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions:
-  id: f2848286-5d31-4246-92d7-30e5ba4ce21b
-  path: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: A submitted proposal document comes back with its decisions
-  description: "tests/integration/interchange/test_proposal_document.py: a document submitted, decided and exported comes back with every operation's decision, edits and replacement; malformed documents and unresolved names are refused with every problem, nothing stored."
-  attributes:
-    status: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/interchange/test_proposal_document.py
-  metadata:
-    created_at: 2026-12-03T14:50:50.909Z
-    updated_at: 2026-12-03T14:50:50.909Z
-    version: 1
-testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through:
-  id: 5c47c8c9-1ae7-4098-a6c4-2264e57b4ca6
-  path: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Suggested fix lets an orphaning change through
-  description: "Over REST: a proposal deletes a class a mapping rule names, with a replacement; the proposal read lists a retarget fix; adding it as is through /amend lets the delete apply and the rule ends up naming the new class. Also: a suggested fix lets an allowed-value removal through; another taxonomy's fixes are proposed there first; get_proposal returns the same fixes."
-  attributes:
-    status: automated
+    status: implemented
     implementationFormat: automated
   source_reference:
     provenance: manual
     locations:
-      - file: local-server/tests/integration/routes/test_mapping_check_routes.py
-        symbol: test_a_suggested_retarget_added_as_is_lets_the_delete_through
+      - file: local-server/tests/integration/mcp/test_mcp_review_claims.py
+        symbol: test_a_decided_proposals_reasons_become_triaged_claims
   metadata:
-    created_at: 2026-12-03T14:59:35.908Z
-    updated_at: 2026-12-03T14:59:35.908Z
-    version: 1
-testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule:
-  id: be09e3f3-42a1-42b3-bb14-1261f3d29814
-  path: testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Merge rename and split surface a replacement for each rule
-  description: "Domain: a class delete naming a successor, with a parent and a same-named class on the taxonomy, gives three retarget fixes with bases successor, parent and same_name, each with its effect (the individuals the rule would match); a delete naming nothing still offers parent and same_name; duplicate candidates are offered once. Route/MCP: the proposal read carries basis and effect on each fix."
-  attributes:
-    status: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/unit/domain/versioning/test_proposal_rule_replacements.py
-      - file: local-server/tests/unit/domain/mapping/test_fixes.py
-        symbol: TestReplacementCandidates
-      - file: local-server/tests/integration/routes/test_mapping_check_routes.py
-        symbol: test_a_merge_offers_each_candidate_with_its_effect_over_rest_and_mcp
-  metadata:
-    created_at: 2026-12-03T16:29:55.716Z
-    updated_at: 2026-12-03T16:29:55.716Z
+    created_at: 2026-12-05T13:11:08.313Z
+    updated_at: 2026-12-05T13:11:08.313Z
     version: 1
 testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone:
   id: ccb98d87-f5a1-4254-a990-f1083a6c82ec
@@ -450,547 +99,6 @@ testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone:
     created_at: 2026-12-03T14:51:47.614Z
     updated_at: 2026-12-03T14:51:47.614Z
     version: 1
-testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette:
-  id: 8c167245-3c29-4d7b-a248-fac07ef9f0fb
-  path: testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Ctrl+K opens and closes the command palette
-  description: "E2E Test Case 12 and a useKeyboardShortcut unit test: a meta shortcut also fires on Ctrl, the modifier on Linux and Windows, so Ctrl+K opens the palette with its input focused and Ctrl+K again closes it."
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/e2e/tests/shell/command-palette.spec.ts
-        symbol: "Command Palette > Test Case 12: Open and Close the Palette via Ctrl+K (Linux and Windows)"
-      - file: ux/src/hooks/__tests__/useKeyboardShortcut.test.tsx
-        symbol: useKeyboardShortcut > calls a meta shortcut's handler on Ctrl too, the modifier on Linux and Windows
-  metadata:
-    created_at: 2026-12-03T14:51:47.614Z
-    updated_at: 2026-12-03T14:51:47.614Z
-    version: 1
-testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding:
-  id: 3f582ded-31a3-495c-beb9-b6f5c5b3b05c
-  path: testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Benchmark replay runs offline with the fake embedding
-  description: "The benchmark ontology built with embedding_model=None embeds with the hash-based fake, so the replay tests (find-then-type, single call, stale cassette) run with no model and no network. The benchmark ontology builds no schema vector index: nothing that extracts reads one since the two-pass implementation was removed (#2182)."
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/pipelines/test_extraction_benchmark_replay.py
-        symbol: test_the_offline_ontology_embeds_without_the_model
-      - file: local-server/scripts/benchmark_replay.py
-        symbol: benchmark_ontology
-  metadata:
-    created_at: 2026-12-03T14:51:47.615Z
-    updated_at: 2026-12-03T14:51:47.615Z
-    version: 1
-testing.testcasesketch.check-problems-carry-suggested-fixes:
-  id: a4b03ced-300c-47b4-9fac-83960fe578a1
-  path: testing.testcasesketch.check-problems-carry-suggested-fixes
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Check problems carry suggested fixes
-  description: "Over REST: a rule naming a deleted class gets suggested_fixes on GET /check (drop parts or delete); a guard value no longer allowed gets a narrow_guard fix; GET /choices lists both sides' classes, predicates, relationship types and attributes."
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/routes/test_mapping_check_routes.py
-        symbol: test_check_problems_carry_the_fixes_to_propose
-  metadata:
-    created_at: 2026-12-03T16:30:02.963Z
-    updated_at: 2026-12-03T16:30:02.963Z
-    version: 1
-testing.testcasesketch.rule-editor-builds-each-kinds-params:
-  id: b743c3b2-7914-4626-abc4-b7dc5fc40813
-  path: testing.testcasesketch.rule-editor-builds-each-kinds-params
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Rule editor builds each kind's params
-  description: "Vitest: the rule editor renders each rule kind's fields with pickers scoped to the right side and returns params the server's check_params accepts; the drawer adds the operation to an open proposal (amend) or starts one."
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/mappings/editor/__tests__/ProposeMappingChangeDrawer.test.tsx
-        symbol: RuleEditor
-  metadata:
-    created_at: 2026-12-03T16:30:02.963Z
-    updated_at: 2026-12-03T16:30:02.963Z
-    version: 1
-testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page:
-  id: 26c225e0-8c07-4d02-9a90-460e88a3ebe8
-  path: testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Propose a rule fix from the mapping page
-  description: "E2E: open a mapping with a broken rule, apply a suggested fix into a new proposal, and land on its review with the mapping_rule operation; a 'Used by mapping rules' link scrolls to the rule."
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
-        symbol: Propose a mapping rule change
-  metadata:
-    created_at: 2026-12-03T16:30:02.963Z
-    updated_at: 2026-12-03T16:30:02.963Z
-    version: 1
-testing.testcasesketch.rules-at-risk-read:
-  id: 279286a0-3c5d-4252-af97-0a8fb5527ad1
-  path: testing.testcasesketch.rules-at-risk-read
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Rules at risk read
-  description: "pytest: a pending class delete and an allowed-value removal in open proposals flag the rules that name them, on this mapping only; a decided operation, a closed proposal and another mapping's rules are left out; a proposal that already fixes the rule marks fixed_by_seq; 404 for an unknown mapping."
-  attributes:
-    status: implemented
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/routes/test_mapping_at_risk_routes.py
-      - file: local-server/tests/unit/domain/test_proposal_filter_query.py
-  metadata:
-    created_at: 2026-12-03T19:01:39.946Z
-    updated_at: 2026-12-03T19:01:39.946Z
-    version: 1
-testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page:
-  id: 9bca6588-47e1-4108-928b-7eee71794c03
-  path: testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Flag a rule at risk on the mapping page
-  description: "E2E: a pending delete of a class a rule names flags that rule on its mapping page, links to the proposal, and Propose a change opens the drawer with that proposal picked."
-  attributes:
-    status: implemented
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
-      - file: ux/src/routes/app/schema/__tests__/-mappings.test.tsx
-  metadata:
-    created_at: 2026-12-03T19:01:39.946Z
-    updated_at: 2026-12-03T19:01:39.946Z
-    version: 1
-testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule:
-  id: 7c4eb587-9f98-4ec3-a8f2-cebc406a538f
-  path: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Warn when the proposal already changes the rule
-  description: "Vitest for the check (existingRuleChange) and E2E: picking an open proposal that already changes the rule shows the warning with that change; Edit that change instead replaces its operation; Submit is held until the person chooses."
-  attributes:
-    status: implemented
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/mappings/editor/__tests__/existingChange.test.ts
-      - file: ux/src/components/mappings/editor/__tests__/ProposeMappingChangeDrawer.test.tsx
-      - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
-  metadata:
-    created_at: 2026-12-03T19:01:39.946Z
-    updated_at: 2026-12-03T19:01:39.946Z
-    version: 1
-testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks:
-  id: ad8da969-2056-4135-82f2-f827770b2ad4
-  path: testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Staged fix applies ahead of the change it unblocks
-  description: "pytest: a delete with two blocking rules, one fix staged below it and one above (no free seq): applying all three goes through; a fix not chosen leaves the delete refused; a late fix runs ahead of its change, not after the change that follows it; a fix naming a later create runs after that create, the change after the fix."
-  attributes:
-    status: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/versioning/test_mapping_in_use.py
-        symbol: TestDeletingAMappedClassOnTheMappingsOwnTaxonomy
-  metadata:
-    created_at: 2026-12-03T19:02:58.608Z
-    updated_at: 2026-12-03T19:02:58.608Z
-    version: 1
-testing.testcasesketch.blocked-change-offers-rule-fixes-in-review:
-  id: c5b35162-637c-4d80-8d1f-593c8df24874
-  path: testing.testcasesketch.blocked-change-offers-rule-fixes-in-review
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Blocked change offers rule fixes in review
-  description: "Vitest: BlockedChangeFixes renders Remove rule, Edit rule and one Point at per retarget with basis and effect, none pre-selected; Remove amends the proposal with the fix at its seq; a fixed use shows its seq; another taxonomy's rule shows only a note."
-  attributes:
-    status: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/review/__tests__/BlockedChangeFixes.test.tsx
-        symbol: BlockedChangeFixes
-  metadata:
-    created_at: 2026-12-03T19:02:58.608Z
-    updated_at: 2026-12-03T19:02:58.608Z
-    version: 1
-testing.testcasesketch.unblock-a-delete-from-review:
-  id: beced7b7-21eb-47c7-9c49-21a89457cea2
-  path: testing.testcasesketch.unblock-a-delete-from-review
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Unblock a delete from review
-  description: "E2E: a proposal deletes a class a mapping rule names; on review the reviewer picks Remove rule, the use shows fixed by its seq, and applying the proposal applies the fix and the delete."
-  attributes:
-    status: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/e2e/tests/proposals/review-blocked-rule-fixes.spec.ts
-        symbol: Unblock a delete from review
-  metadata:
-    created_at: 2026-12-03T19:02:58.608Z
-    updated_at: 2026-12-03T19:02:58.608Z
-    version: 1
-testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break:
-  id: da72a7f0-45e9-482b-a7fc-18fd153ac18c
-  path: testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Delete drawer lists the rules a delete would break
-  description: "Vitest: the class and property drawers open the Propose delete drawer when mapping rules name the entity (direct delete otherwise); the drawer shows each rule with its fixes from the dry run, a chosen fix shows the rule fixed and can be undone, and Propose delete creates the proposal with the delete and the chosen fixes at their suggested seqs."
-  attributes:
-    status: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/ontology/__tests__/ProposeDeleteDrawer.test.tsx
-        symbol: ProposeDeleteDrawer
-      - file: ux/src/components/ontology/__tests__/ClassDrawer.delete.test.tsx
-        symbol: ClassDrawer delete
-      - file: ux/e2e/tests/proposals/propose-delete-with-rule-fixes.spec.ts
-        symbol: Propose a delete with its rule fixes
-  metadata:
-    created_at: 2026-12-03T20:11:29.857Z
-    updated_at: 2026-12-03T20:11:29.857Z
-    version: 1
-testing.testcasesketch.fix-a-rule-before-proposing-a-delete:
-  id: 606b6edd-2895-4fd9-a3fe-495dc92d42ba
-  path: testing.testcasesketch.fix-a-rule-before-proposing-a-delete
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Fix a rule before proposing a delete
-  description: "E2E: deleting a class a mapping rule names, from its drawer, opens the Propose delete drawer; picking Remove rule and proposing creates a proposal whose review shows the rule fixed, and applying it applies the fix and the delete."
-  attributes:
-    status: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/ontology/__tests__/ProposeDeleteDrawer.test.tsx
-        symbol: ProposeDeleteDrawer
-      - file: ux/e2e/tests/proposals/propose-delete-with-rule-fixes.spec.ts
-        symbol: Propose a delete with its rule fixes
-  metadata:
-    created_at: 2026-12-03T20:11:29.857Z
-    updated_at: 2026-12-03T20:11:29.857Z
-    version: 1
-testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry:
-  id: 37d5c6d6-8cdf-4522-b4f3-288fe2741373
-  path: testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Mapping apply failure offers its fix and retry
-  description: "Vitest: MappingApplyFailure shows the rule fixes while a rule still names the entity, Retry with its fixes (fix ids and the change) when staged operations fix every rule, and Retry once nothing names it; a rule of another taxonomy links to that taxonomy and the mapping."
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/review/__tests__/MappingApplyFailure.test.tsx
-        symbol: MappingApplyFailure
-  metadata:
-    created_at: 2026-12-03T20:10:05.109Z
-    updated_at: 2026-12-03T20:10:05.109Z
-    version: 1
-testing.testcasesketch.retry-a-mapping-in-use-failure-once-its-rule-is-fixed:
-  id: 7058aad6-f3a7-42bd-a927-0c9f28c0471b
-  path: testing.testcasesketch.retry-a-mapping-in-use-failure-once-its-rule-is-fixed
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Retry a mapping in use failure once its rule is fixed
-  description: "pytest: a delete refused with mapping_in_use carries no mapping_in_use once the rule is fixed outside the proposal, and applying it again succeeds; a fix staged at a later seq applied together with the failed change runs first."
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/versioning/test_mapping_in_use.py
-        symbol: TestAFailedApplyPointsToItsFixAndClears
-  metadata:
-    created_at: 2026-12-03T20:10:05.109Z
-    updated_at: 2026-12-03T20:10:05.109Z
-    version: 1
-testing.testcasesketch.fix-a-failed-apply-from-the-results:
-  id: b04462fb-1bed-429d-9a3b-153ac4703a64
-  path: testing.testcasesketch.fix-a-failed-apply-from-the-results
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Fix a failed apply from the results
-  description: "Playwright: apply a delete a mapping rule names, see it fail in the apply results with the rule and its fixes, remove the rule from there, retry with its fix, and see both applied."
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/e2e/tests/proposals/apply-failure-points-to-fix.spec.ts
-        symbol: An apply failure points to the fix
-  metadata:
-    created_at: 2026-12-03T20:10:05.109Z
-    updated_at: 2026-12-03T20:10:05.109Z
-    version: 1
-testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break:
-  id: 36360662-748b-49c3-85de-12e5bb311f0a
-  path: testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Attribute removal lists the rules it would break
-  description: "Vitest: removing an attribute or an allowed value a mapping rule names opens the Propose delete drawer with the dry run of an attribute delete or update at seq 1 and its rule fixes; a chosen fix goes into the proposal; an attribute no rule names is removed directly after a confirm."
-  attributes:
-    status: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/ontology/__tests__/AttributeRemovals.test.tsx
-        symbol: proposes deleting an attribute a rule names, with the rules it would break
-      - file: ux/src/components/ontology/__tests__/ClassDrawer.delete.test.tsx
-        symbol: lists its attributes, and removing one a rule names proposes it (#1949)
-  metadata:
-    created_at: 2026-12-03T20:54:07.188Z
-    updated_at: 2026-12-03T20:54:07.188Z
-    version: 1
-testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value:
-  id: 857d25ec-d7a7-4c9a-9b1b-beab93755cf6
-  path: testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Fix a rule before removing an allowed value
-  description: "E2E: removing an allowed value a mapping rule's guard tests, from the class drawer, opens the Propose delete drawer; picking a fix and proposing creates one proposal with the value removal and the fix."
-  attributes:
-    status: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/ontology/__tests__/AttributeRemovals.test.tsx
-        symbol: proposes removing a value a rule tests, with its fix, in one proposal
-      - file: ux/e2e/tests/proposals/propose-attribute-removal-with-rule-fixes.spec.ts
-  metadata:
-    created_at: 2026-12-03T20:54:07.188Z
-    updated_at: 2026-12-03T20:54:07.188Z
-    version: 1
-testing.testcasesketch.owning-taxonomy-fix-proposal-is-linked-to-the-blocked-change:
-  id: 943aca6e-6d7b-41b5-9ace-cc305ea65ab4
-  path: testing.testcasesketch.owning-taxonomy-fix-proposal-is-linked-to-the-blocked-change
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Owning taxonomy fix proposal is linked to the blocked change
-  description: "pytest: a delete blocked by a rule of another taxonomy shows fixed_elsewhere once an open proposal there fixes the rule (and no suggested fixes); propose_rule_fixes creates a proposal naming the blocked one, or adds to the open one; once it is applied the use is gone and the delete applies."
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/versioning/test_mapping_in_use.py
-        symbol: TestFixOnTheOwningTaxonomy
-      - file: local-server/tests/integration/routes/test_mapping_check_routes.py
-        symbol: test_rule_fixes_start_a_proposal_on_the_owner_and_the_blocked_delete_names_it
-  metadata:
-    created_at: 2026-12-03T21:15:15.950Z
-    updated_at: 2026-12-03T21:15:15.950Z
-    version: 1
-testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there:
-  id: 94b7670b-ba20-42af-957a-2d6dfac84dc9
-  path: testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Rule of another taxonomy offers a proposal there
-  description: "Vitest: BlockedChangeFixes offers a rule of another taxonomy's fixes as Start a proposal on <taxonomy>; names the one open proposal there the fix joins; with several open asks which one (or a new proposal) before any fix is enabled; calls propose rule fixes with the blocked proposal and the choice; and shows the proposal that must land first with its state when fixed_elsewhere is set."
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/review/__tests__/BlockedChangeFixes.test.tsx
-  metadata:
-    created_at: 2026-12-03T21:15:15.950Z
-    updated_at: 2026-12-03T21:15:15.950Z
-    version: 1
-testing.testcasesketch.start-the-fix-on-the-owning-taxonomy:
-  id: 48f8737b-e6b5-49a3-9ca2-910773f96507
-  path: testing.testcasesketch.start-the-fix-on-the-owning-taxonomy
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Start the fix on the owning taxonomy
-  description: "Playwright: a delete blocked by a rule of another taxonomy, start a proposal there from the review, see the blocked delete name it as must land first, apply it, and see the delete apply."
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/e2e/tests/proposals/start-fix-on-owning-taxonomy.spec.ts
-  metadata:
-    created_at: 2026-12-03T21:15:15.950Z
-    updated_at: 2026-12-03T21:15:15.950Z
-    version: 1
-testing.testcasesketch.a-non-english-source-is-reported-not-skipped:
-  id: b4c58b5e-aa33-40c9-b66b-6828d2f0d31f
-  path: testing.testcasesketch.a-non-english-source-is-reported-not-skipped
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: A non-English source is reported, not skipped
-  description: "Regression case for #1791: a French, Spanish, German, Italian or Japanese source skips no sections and gets the unsupported-language warning; the English benchmark documents and a trilingual install sheet are still judged English and skipped as before."
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/tests/unit/domain/extraction/test_section_filter.py
-        symbol: TestEnglishCheck
-  metadata:
-    created_at: 2026-12-04T21:39:43.447Z
-    updated_at: 2026-12-04T21:39:43.447Z
-    version: 1
-testing.testcasesketch.a-why-lands-as-a-proposal-for-review:
-  id: 72802d82-02bb-405e-8af7-3acc5fbc1250
-  path: testing.testcasesketch.a-why-lands-as-a-proposal-for-review
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: A why lands as a proposal for review
-  description: "Route and service tests: another class gives an example to each test between the two classes with the answer its polarities call for; with none, a draft test with toward and away attachments and a yes example; none or new entity says no to the proposed class's tests; never auto-applied; refusals are 422."
-  attributes:
-    status: draft
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/routes/test_review_why_routes.py
-        symbol: test_a_why_lands_as_a_proposal_for_review
-      - file: local-server/tests/integration/versioning/test_review_why.py
-  metadata:
-    created_at: 2026-12-05T00:29:30.123Z
-    updated_at: 2026-12-05T00:29:30.123Z
-    version: 1
-testing.testcasesketch.why-proposes-from-the-inspector:
-  id: 7fbd1ccd-8792-4a0b-b877-b41545584d24
-  path: testing.testcasesketch.why-proposes-from-the-inspector
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Why? proposes from the inspector
-  description: "Component test: Why? opens the form, needs a class for 'Another class' and a line, sends the request and shows the proposal it made, with errors clearing as the reviewer types."
-  attributes:
-    status: draft
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
-        symbol: capturing the why (#1995)
-      - file: ux/src/components/proposals/review/__tests__/CaptureWhy.test.tsx
-  metadata:
-    created_at: 2026-12-05T00:29:30.123Z
-    updated_at: 2026-12-05T00:29:30.123Z
-    version: 1
-testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet:
-  id: 324d9a21-5dbe-4e79-b873-69adf3d03993
-  path: testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Litmus operations read by question, direction and snippet
-  description: A why proposal's draft test, its two attachments and its example render on the review page as the question, 'toward X' / 'away from Y' and the snippet with yes/no and reason, never as raw kinds or ids; an attachment to an existing test reads by the test's looked-up question.
-  attributes:
-    status: implemented
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/__tests__/LitmusOperations.test.tsx
-  metadata:
-    created_at: 2026-12-05T01:45:34.466Z
-    updated_at: 2026-12-05T01:45:34.466Z
-    version: 1
-testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim:
-  id: 4c9991d1-23c7-472a-b777-e2dec7ad51a2
-  path: testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: SME judgment over MCP lands on the existing claim
-  description: "#2021 over MCP: submit_claims records an SME's stated problem (source reviewer, ref conversation:claude-code:<date>); list_claims finds it; judge_claim records their verdict with their name on that claim; judge_claim without adjudicated_by is refused."
-  attributes:
-    status: implemented
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/mcp/test_mcp_claim_tools.py
-        symbol: test_an_smes_stated_problem_becomes_a_claim_and_their_judgment_a_verdict
-  metadata:
-    created_at: 2026-12-05T13:11:08.313Z
-    updated_at: 2026-12-05T13:11:08.313Z
-    version: 1
-testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names:
-  id: 7e8cca0a-5463-477b-9ea0-a0d16c369196
-  path: testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Applying an operation resolves the claims it names
-  description: "#2022: a proposal whose operation names two claims; applying it marks both resolved with the operation named; rejecting or withdrawing another leaves its claims open; list_claims filters by state resolved."
-  attributes:
-    status: draft
-    implementationFormat: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/tests/integration/versioning/test_proposals_resolve_claims.py
-      - file: local-server/tests/integration/mcp/test_mcp_claim_tools.py
-  metadata:
-    created_at: 2026-12-05T13:11:08.313Z
-    updated_at: 2026-12-05T13:11:08.313Z
-    version: 1
 testing.testcasesketch.a-forced-re-split-supersedes-judged-claims:
   id: 560f48de-0cd9-46f6-b811-4b308a7e1ed1
   path: testing.testcasesketch.a-forced-re-split-supersedes-judged-claims
@@ -1011,224 +119,25 @@ testing.testcasesketch.a-forced-re-split-supersedes-judged-claims:
     created_at: 2026-12-05T13:11:08.313Z
     updated_at: 2026-12-05T13:11:08.313Z
     version: 1
-testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims:
-  id: b2cfc911-01d0-4aab-a06d-8f8fbe3f1ad0
-  path: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims
+testing.testcasesketch.a-non-english-source-is-reported-not-skipped:
+  id: b4c58b5e-aa33-40c9-b66b-6828d2f0d31f
+  path: testing.testcasesketch.a-non-english-source-is-reported-not-skipped
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: A decided proposal's reasons become triaged claims
-  description: "#2023 over MCP with a decided proposal: notes_to_claims with scope proposal_id then claim_triage stores triaged claims from its op notes and decision reasons; a claim from the reviewer's own reason has no verdict until agree is called."
-  attributes:
-    status: implemented
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/mcp/test_mcp_review_claims.py
-        symbol: test_a_decided_proposals_reasons_become_triaged_claims
-  metadata:
-    created_at: 2026-12-05T13:11:08.313Z
-    updated_at: 2026-12-05T13:11:08.313Z
-    version: 1
-testing.testcasesketch.advocate-concerns-split-into-agent-claims:
-  id: 887a36ee-744d-4bf4-865b-2f0cf1e95b40
-  path: testing.testcasesketch.advocate-concerns-split-into-agent-claims
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Advocate concerns split into agent claims
-  description: "#2024: an advocate review with oppose, concern and support opinions; the split makes claims only from oppose and concern, with source agent naming the advocate and version, affected ids the cited ids plus the target when the splitter names none; the triage runs after it; amending the operation leaves the claims in place. Built in tests/integration/pipelines/test_advocate_concerns_become_claims.py, tests/unit/domain/pipelines/test_notes_to_claims.py (TestAdvocateConcerns) and tests/integration/mcp/test_mcp_claim_tools.py."
+  name: A non-English source is reported, not skipped
+  description: "Regression case for #1791: a French, Spanish, German, Italian or Japanese source skips no sections and gets the unsupported-language warning; the English benchmark documents and a trilingual install sheet are still judged English and skipped as before."
   attributes:
     status: automated
     implementationFormat: automated
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/tests/integration/pipelines/test_advocate_concerns_become_claims.py
-        symbol: test_oppose_and_concern_opinions_become_triaged_claims_naming_their_advocate
+      - file: local-server/tests/unit/domain/extraction/test_section_filter.py
+        symbol: TestEnglishCheck
   metadata:
-    created_at: 2026-12-05T13:11:08.314Z
-    updated_at: 2026-12-05T13:11:08.314Z
-    version: 1
-testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims:
-  id: 6b4a6844-3686-4cea-9b80-5833c2a60d38
-  path: testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Hit rate counts an advocate version's judged claims
-  description: "#2025: an advocate's agent claims judged under two persona versions: counts by validity and the judged number per version and overall; a re-judged claim counts once, a cleared verdict and unjudged claims don't count."
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/pipelines/test_advocate_concerns_become_claims.py
-        symbol: test_hit_rate_counts_an_advocate_versions_judged_claims_by_current_verdict
-  metadata:
-    created_at: 2026-12-05T13:11:08.314Z
-    updated_at: 2026-12-05T13:11:08.314Z
-testing.testcasesketch.gold-notes-show-for-a-spurious-candidate:
-  id: b2075e18-ea2d-4d3a-bb3b-f403d491c9e7
-  path: testing.testcasesketch.gold-notes-show-for-a-spurious-candidate
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Gold Notes Show for a Spurious Candidate
-  description: In gold mode the inspector shows an operation's note (its run count) for an element not in gold, a spurious candidate, and hides a gold element's note when it only gives its tier.
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
-        symbol: gold mode > shows the note of an element not in gold (a spurious candidate), not a gold element's tier note
-  metadata:
-    created_at: 2026-12-05T12:27:40.890Z
-    updated_at: 2026-12-05T12:27:40.890Z
-    version: 1
-testing.testcasesketch.gold-page-labels-the-spurious-candidates-check:
-  id: 284f8ab8-ad65-43ff-ac48-5bd84b4ad15d
-  path: testing.testcasesketch.gold-page-labels-the-spurious-candidates-check
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Gold Page Labels the Spurious Candidates Check
-  description: The Gold page tells a check of the spurious candidates from the gold check of the same document with a 'spurious candidates' chip.
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/proposals/gold/__tests__/BenchmarkGoldPage.test.tsx
-        symbol: BenchmarkGoldPage > tells a check of the spurious candidates from the gold check of the same document
-  metadata:
-    created_at: 2026-12-05T12:27:40.891Z
-    updated_at: 2026-12-05T12:27:40.891Z
-    version: 1
-testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates:
-  id: e46a759a-8af2-4733-81bc-63f3bc785aca
-  path: testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Spurious Candidates Check Is Told by Its Candidates
-  description: goldCheckOf marks a gold check as a check of the spurious candidates when its metadata holds candidates.
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/proposals/review/__tests__/goldModel.test.ts
-        symbol: a check of the spurious candidates > is told from a gold check by its candidates
-  metadata:
-    created_at: 2026-12-05T12:27:40.891Z
-    updated_at: 2026-12-05T12:27:40.891Z
-    version: 1
-testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves:
-  id: 72a4df56-2bc3-412e-b9f3-42520eaec5c3
-  path: testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Focus Mode Covers the Window and Escape Leaves
-  description: The Focus toggle (and F) puts the review in focus mode (class, aria-pressed); Escape leaves it; a confirmation or the add form keeps Escape for itself.
-  attributes:
-    status: draft
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/__tests__/ProposalReviewList.test.tsx
-        symbol: focus mode (#1978)
-      - file: ux/e2e/tests/proposals/proposal-review-page.spec.ts
-  metadata:
-    created_at: 2026-12-05T13:26:42.725Z
-    updated_at: 2026-12-05T13:26:42.725Z
-    version: 1
-testing.testcasesketch.gold-marking-writes-one-apply-per-row:
-  id: abb8a215-35b5-4eb4-bdc8-0f0fc4f6e831
-  path: testing.testcasesketch.gold-marking-writes-one-apply-per-row
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Gold Marking Writes One Apply per Row
-  description: Checking rows on a gold check and pressing Mark N correct sends one apply per row, each with that row's operation id and review time; Select ▾ and Reject selected are absent.
-  attributes:
-    status: draft
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/__tests__/ProposalReviewList.test.tsx
-        symbol: bulk decisions > on a gold check mark the checked rows correct, one apply each with its own time (#1978)
-      - file: ux/e2e/tests/proposals/proposal-review-page.spec.ts
-  metadata:
-    created_at: 2026-12-05T13:26:42.726Z
-    updated_at: 2026-12-05T13:26:42.726Z
-    version: 1
-testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values:
-  id: 3065088b-3863-438f-9f9a-9de021542f15
-  path: testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Extraction proposes only the stated attribute values
-  description: "Unit (test_attribute_values.py, TestAttributeValues in test_single_call_orchestrator.py, test_source_proposals.py): the call lists each class's attributes and each individual's passage; a value that does not fit or is not an attribute is left out and counted; a failed batch leaves its individuals without values; a stage that raises never fails the run; the configuration may name the model or turn the stage off; the proposal's create carries data_properties."
-  attributes:
-    status: implemented
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/tests/unit/domain/extraction/test_attribute_values.py
-        symbol: TestReadingTheAnswer
-  metadata:
-    created_at: 2026-12-08T21:16:52.416Z
-    updated_at: 2026-12-08T21:16:52.416Z
-    version: 1
-testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle:
-  id: 294b232f-f454-417b-979c-bca61b7c8afc
-  path: testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Benchmarks and tests build the DR ontology from a bundle
-  description: The DR taxonomy the benchmark replay (which also records its cassettes), the recognition episodes, the evidence-pack golden test and the notes-to-claims golden test run against is read from the committed schema-only bundle of its spec version (tests/integration/fixtures/dr_spec/dr_spec_<version>.bundle.json.xz) and imported through the standard bundle import. The bundles were exported from what the (removed) DR spec loader built, in the order it built it, with the bundle's own source reference dropped after import, so every prompt hashes as before and the recorded cassettes replay unchanged.
-  attributes:
-    status: automated
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/integration/pipelines/_harness/dr_spec.py
-        symbol: import_dr_spec_bundle
-  metadata:
-    created_at: 2026-12-12T11:27:59.625Z
-    updated_at: 2026-12-12T11:27:59.625Z
-    version: 1
-testing.testcasesketch.flagging-a-schema-change-records-a-claim-linked-from-the-decision:
-  id: d29a33e0-14a1-4ed9-968f-b03b01a32c54
-  path: testing.testcasesketch.flagging-a-schema-change-records-a-claim-linked-from-the-decision
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Flagging a schema change records a claim linked from the decision
-  description: "Unit (tests/unit/domain/versioning/test_schema_change_flag.py) and integration (tests/integration/versioning/test_schema_change_flag.py): apply and reject with annotations {schema_change} record the decision, a claim keyed decision:<id>#schema (reviewer when a person decided or flagged it; an agent decision or flag makes an agent claim naming the agent) with note ref decision:<id> and the decision's reason as its note, the affected ids (unknown ones in unresolved_refs) and proposed_change, and annotations.schema_change with the claim id and intended class; the element is still applied or rejected; flagging a decided operation later links it, keeping the tier; flagging again replaces the text on the same claim; an undecided operation is 409, an unknown one 422, an unknown proposal 404. Carried forward: decided again after a reopen, the new decision keeps the flag; a new flag given with the new decision wins."
-  attributes:
-    status: draft
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/unit/domain/versioning/test_schema_change_flag.py
-        symbol: TestFlagWithTheDecision
-      - file: local-server/tests/integration/versioning/test_schema_change_flag.py
-        symbol: TestRoute
-  metadata:
-    created_at: 2026-12-13T15:22:15.067Z
-    updated_at: 2026-12-13T15:22:15.067Z
+    created_at: 2026-12-04T21:39:43.447Z
+    updated_at: 2026-12-04T21:39:43.447Z
     version: 1
 testing.testcasesketch.a-re-split-of-a-decisions-reason-keeps-its-schema-change-claim:
   id: 7cfaa678-6b38-461b-a4c8-01b59e920473
@@ -1252,126 +161,25 @@ testing.testcasesketch.a-re-split-of-a-decisions-reason-keeps-its-schema-change-
     created_at: 2026-12-13T15:22:15.067Z
     updated_at: 2026-12-13T15:22:15.067Z
     version: 1
-testing.testcasesketch.flag-schema-change-over-mcp-flags-a-decided-operation:
-  id: 70958fb2-cfcb-4cd8-ba02-1dccf0c7b42a
-  path: testing.testcasesketch.flag-schema-change-over-mcp-flags-a-decided-operation
+testing.testcasesketch.a-second-open-reversal-is-refused:
+  id: 44ef5428-bca2-4d71-a9e4-9daf68a86fcc
+  path: testing.testcasesketch.a-second-open-reversal-is-refused
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: flag_schema_change over MCP flags a decided operation
-  description: "Integration: FlagSchemaChangeTool with proposal id, seq, text, affected names and intended class records an agent claim naming the agent it is given, else mcp (unknown names unresolved) and returns the link; an undecided operation is an error outcome saying it is not decided; an unknown seq is an argument error."
+  name: A Second Open Reversal Is Refused
+  description: With a reversal of a landed proposal still open, POST /reversal again returns 409 and creates nothing.
   attributes:
     status: draft
     implementationFormat: automated
   source_reference:
     provenance: manual
     locations:
-      - file: local-server/tests/integration/versioning/test_schema_change_flag.py
-        symbol: TestTool
+      - file: local-server/tests/integration/routes/test_proposal_reversal_routes.py
+        symbol: test_a_second_open_reversal_is_refused_and_creates_nothing
   metadata:
-    created_at: 2026-12-13T15:22:15.067Z
-    updated_at: 2026-12-13T15:22:15.067Z
-    version: 1
-testing.testcasesketch.write-gold-carries-schema-changes-and-scoring-counts-them-apart:
-  id: 65e4d535-9890-4ba6-936e-e39f4cad513f
-  path: testing.testcasesketch.write-gold-carries-schema-changes-and-scoring-counts-them-apart
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Write-gold carries schema changes and scoring counts them apart
-  description: "tests/unit/scripts/test_extraction_benchmark_gold_check.py: rewrite_gold writes schema_change {text, claim_key, intended_class} on an applied individual, an applied relationship and a rejected individual's excluded entry, and keeps an earlier one a later review doesn't repeat; validate_gold refuses one without text; score() counts schema_dependent, schema_dependent_found and schema_dependent_typed without changing the main scores."
-  attributes:
-    status: draft
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/unit/scripts/test_extraction_benchmark_gold_check.py
-        symbol: TestSchemaChange
-  metadata:
-    created_at: 2026-12-13T15:22:15.067Z
-    updated_at: 2026-12-13T15:22:15.067Z
-    version: 1
-testing.testcasesketch.schema-needs-to-change-from-the-review-inspector:
-  id: d6432c75-f7a1-436a-bdcf-8319788088e4
-  path: testing.testcasesketch.schema-needs-to-change-from-the-review-inspector
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Schema needs to change from the Review inspector
-  description: "Vitest (SchemaChangeFlag.test.tsx): the action on an unflagged decision; a flagged one shows its text, intended class and a link to its claim on the Claims page with how to close a mistaken flag; the form needs the text and the error clears as it is typed; it posts flag-schema-change with the names split and closes; the server's refusal is shown."
-  attributes:
-    status: draft
-    implementationFormat: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/review/__tests__/SchemaChangeFlag.test.tsx
-        symbol: SchemaChangeFlag
-  metadata:
-    created_at: 2026-12-13T15:22:15.067Z
-    updated_at: 2026-12-13T15:22:15.067Z
-    version: 1
-testing.testcasesketch.late-matches-join-the-near-match-choice:
-  id: a5e1b42a-6a6c-4d95-b916-5bfebf778d9f
-  path: testing.testcasesketch.late-matches-join-the-near-match-choice
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Late Matches Join The Near Match Choice
-  description: A create with possible_duplicates not already offered lists them in the near-match choice with how they matched and where they came from, counts as a near match (bulk accept holds it), and choosing one applies it as that individual; a failed title clash offers the clashing individual.
-  attributes:
-    status: draft
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/__tests__/ProposalSourcePassages.test.tsx
-        symbol: "a near match found since it was proposed (#2135: one duplicate workflow)"
-      - file: ux/src/components/proposals/__tests__/sourceModel.test.ts
-        symbol: near matches found since a create was proposed (#2135)
-  metadata:
-    created_at: 2026-12-13T16:08:32.252Z
-    updated_at: 2026-12-13T16:08:32.252Z
-    version: 1
-testing.testcasesketch.write-gold-aliases-every-match:
-  id: 2be4dc51-ab1d-49aa-acec-575acd47e5bc
-  path: testing.testcasesketch.write-gold-aliases-every-match
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Write Gold Aliases Every Match
-  description: write-gold writes a candidate applied as a gold individual it wasn't offered (one landed earlier in the review, or created new by another candidate, in any operation order) as an alias of that individual's gold key, not a new gold individual; a gold element applied as another gold individual merges into it.
-  attributes:
-    status: draft
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/unit/scripts/test_extraction_benchmark_gold_check.py
-        symbol: TestAcceptedAsAnotherGoldIndividual
-      - file: local-server/tests/unit/scripts/test_extraction_benchmark_spurious.py
-        symbol: TestWriteGoldCandidates
-  metadata:
-    created_at: 2026-12-13T16:08:32.252Z
-    updated_at: 2026-12-13T16:08:32.252Z
-    version: 1
-testing.testcasesketch.a-decided-element-is-reopened-then-split:
-  id: 118c6335-56f1-4a2a-9420-c76e44eecc3c
-  path: testing.testcasesketch.a-decided-element-is-reopened-then-split
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: A decided element is reopened then split
-  description: "An accepted or rejected individual create splits in one call: its decision is superseded and kept, its applied relationships reopen and are carried, a class corrected in the accept goes to the parts, and a refusal after the reopen changes nothing (#2137)."
-  attributes:
-    status: automated
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/tests/unit/domain/versioning/test_split.py
-        symbol: TestSplitDecided
-  metadata:
-    created_at: 2026-12-13T16:59:53.530Z
-    updated_at: 2026-12-13T16:59:53.530Z
+    created_at: 2026-11-19T17:01:49.996Z
+    updated_at: 2026-11-19T17:01:49.996Z
     version: 1
 testing.testcasesketch.a-split-after-a-decision-writes-the-same-gold:
   id: cdd6cd9e-43c1-4196-ab70-999a72a3a8f6
@@ -1411,60 +219,366 @@ testing.testcasesketch.a-split-part-keeping-the-title-stays-in-gold-as-the-eleme
     created_at: 2026-12-13T17:08:03.952Z
     updated_at: 2026-12-13T17:08:03.952Z
     version: 1
-testing.testcasesketch.test-dr-spec-dataset-is-listed-with-its-bundles:
-  id: 5b027d96-db27-4728-bdf5-f7fd83a0344a
-  path: testing.testcasesketch.test-dr-spec-dataset-is-listed-with-its-bundles
+testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions:
+  id: f2848286-5d31-4246-92d7-30e5ba4ce21b
+  path: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: test_dr_spec_dataset_is_listed_with_its_bundles
+  name: A submitted proposal document comes back with its decisions
+  description: "tests/integration/interchange/test_proposal_document.py: a document submitted, decided and exported comes back with every operation's decision, edits and replacement; malformed documents and unresolved names are refused with every problem, nothing stored."
   attributes:
     status: automated
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
-      - file: local-server/tests/integration/admin/test_demo_dataset_advocates.py
-        symbol: test_dr_spec_dataset_is_listed_with_its_bundles
+      - file: local-server/tests/integration/interchange/test_proposal_document.py
   metadata:
-    created_at: 2026-12-13T19:32:49.225Z
-    updated_at: 2026-12-13T19:32:49.225Z
+    created_at: 2026-12-03T14:50:50.909Z
+    updated_at: 2026-12-03T14:50:50.909Z
     version: 1
-testing.testcasesketch.test-list-demo-datasets-test-each-dataset-says-who-it-is-for:
-  id: dc931c2c-52a6-4f96-8503-33000c8e6c07
-  path: testing.testcasesketch.test-list-demo-datasets-test-each-dataset-says-who-it-is-for
+testing.testcasesketch.a-why-lands-as-a-proposal-for-review:
+  id: 72802d82-02bb-405e-8af7-3acc5fbc1250
+  path: testing.testcasesketch.a-why-lands-as-a-proposal-for-review
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: TestListDemoDatasets.test_each_dataset_says_who_it_is_for
-  description: The first run offers the datasets for users; dr-spec is for developers (#1939).
+  name: A why lands as a proposal for review
+  description: "Route and service tests: another class gives an example to each test between the two classes with the answer its polarities call for; with none, a draft test with toward and away attachments and a yes example; none or new entity says no to the proposed class's tests; never auto-applied; refusals are 422."
   attributes:
-    status: automated
+    status: draft
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
-      - file: local-server/tests/integration/admin/test_demo_dataset_load.py
-        symbol: TestListDemoDatasets.test_each_dataset_says_who_it_is_for
+      - file: local-server/tests/integration/routes/test_review_why_routes.py
+        symbol: test_a_why_lands_as_a_proposal_for_review
+      - file: local-server/tests/integration/versioning/test_review_why.py
   metadata:
-    created_at: 2026-12-13T19:32:49.225Z
-    updated_at: 2026-12-13T19:32:49.225Z
+    created_at: 2026-12-05T00:29:30.123Z
+    updated_at: 2026-12-05T00:29:30.123Z
     version: 1
-testing.testcasesketch.demo-dataset-picker-lists-every-demo-dataset-and-marks-the-ones-for-developers-1939:
-  id: a0d0cf19-edf5-43fc-929d-ff31ec9843ef
-  path: testing.testcasesketch.demo-dataset-picker-lists-every-demo-dataset-and-marks-the-ones-for-developers-1939
+testing.testcasesketch.advocate-concerns-split-into-agent-claims:
+  id: 887a36ee-744d-4bf4-865b-2f0cf1e95b40
+  path: testing.testcasesketch.advocate-concerns-split-into-agent-claims
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: DemoDatasetPicker > lists every demo dataset and marks the ones for developers (#1939)
+  name: Advocate concerns split into agent claims
+  description: "#2024: an advocate review with oppose, concern and support opinions; the split makes claims only from oppose and concern, with source agent naming the advocate and version, affected ids the cited ids plus the target when the splitter names none; the triage runs after it; amending the operation leaves the claims in place. Built in tests/integration/pipelines/test_advocate_concerns_become_claims.py, tests/unit/domain/pipelines/test_notes_to_claims.py (TestAdvocateConcerns) and tests/integration/mcp/test_mcp_claim_tools.py."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/integration/pipelines/test_advocate_concerns_become_claims.py
+        symbol: test_oppose_and_concern_opinions_become_triaged_claims_naming_their_advocate
+  metadata:
+    created_at: 2026-12-05T13:11:08.314Z
+    updated_at: 2026-12-05T13:11:08.314Z
+    version: 1
+testing.testcasesketch.an-amendment-adds-a-bulk-filter:
+  id: 35cb860f-0d46-4500-b44b-4b0a6711621e
+  path: testing.testcasesketch.an-amendment-adds-a-bulk-filter
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: An amendment adds a bulk filter
+  description: add_bulk numbers its operations after every seq the proposal has, an amendment may be nothing but a filter, a replaced operation leaves its group and a removed one stays in it withdrawn, and an added or kept operation on a covered individual is a conflict (#1468).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/versioning/test_proposal_bulk.py
+        symbol: TestAmend
+  metadata:
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
+    version: 1
+testing.testcasesketch.an-edited-end-names-an-element-by-its-ref:
+  id: 1abadfe8-4c59-4282-be82-3440ab61b955
+  path: testing.testcasesketch.an-edited-end-names-an-element-by-its-ref
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: An Edited End Names An Element By Its Ref
+  description: "A relationship create accepted with an end changed to another element of the proposal, named by its $ref: it fails unresolved_ref until that element applies, then applies with the end resolved and records the ref in applied_fields."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/versioning/test_review_redecide.py
+        symbol: TestEditedRelationshipCreate.test_an_end_can_name_an_element_of_the_proposal_by_its_ref
+  metadata:
+    created_at: 2026-11-24T13:18:56.353Z
+    updated_at: 2026-11-24T13:18:56.353Z
+    version: 1
+testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names:
+  id: 7e8cca0a-5463-477b-9ea0-a0d16c369196
+  path: testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Applying an operation resolves the claims it names
+  description: "#2022: a proposal whose operation names two claims; applying it marks both resolved with the operation named; rejecting or withdrawing another leaves its claims open; list_claims filters by state resolved."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/integration/versioning/test_proposals_resolve_claims.py
+      - file: local-server/tests/integration/mcp/test_mcp_claim_tools.py
+  metadata:
+    created_at: 2026-12-05T13:11:08.313Z
+    updated_at: 2026-12-05T13:11:08.313Z
+    version: 1
+testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break:
+  id: 36360662-748b-49c3-85de-12e5bb311f0a
+  path: testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Attribute removal lists the rules it would break
+  description: "Vitest: removing an attribute or an allowed value a mapping rule names opens the Propose delete drawer with the dry run of an attribute delete or update at seq 1 and its rule fixes; a chosen fix goes into the proposal; an attribute no rule names is removed directly after a confirm."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/ontology/__tests__/AttributeRemovals.test.tsx
+        symbol: proposes deleting an attribute a rule names, with the rules it would break
+      - file: ux/src/components/ontology/__tests__/ClassDrawer.delete.test.tsx
+        symbol: lists its attributes, and removing one a rule names proposes it (#1949)
+  metadata:
+    created_at: 2026-12-03T20:54:07.188Z
+    updated_at: 2026-12-03T20:54:07.188Z
+    version: 1
+testing.testcasesketch.attribute-values-are-scored-on-found-individuals:
+  id: d9b528a7-33d6-48ba-a3e2-8b69d77cedbf
+  path: testing.testcasesketch.attribute-values-are-scored-on-found-individuals
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Attribute values are scored on found individuals
+  description: "tests/unit/test_harness_benchmark.py TestAttributeScoring: values compare on found individuals with a missing one against recall, recall_all is over every gold value, a value gold lacks is wrong, values on spurious predictions are only counted, objects, lists and prose are not scored, a split pools the value counts so a document with none adds no zero, and a boolean never equals a number. TestGoldFiles checks data_evidence quotes sit at their offsets."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/test_harness_benchmark.py
+        symbol: TestAttributeScoring
+  metadata:
+    created_at: 2026-12-15T12:51:10.534Z
+    updated_at: 2026-12-15T12:51:10.534Z
+    version: 1
+testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding:
+  id: 3f582ded-31a3-495c-beb9-b6f5c5b3b05c
+  path: testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Benchmark replay runs offline with the fake embedding
+  description: "The benchmark ontology built with embedding_model=None embeds with the hash-based fake, so the replay tests (find-then-type, single call, stale cassette) run with no model and no network. The benchmark ontology builds no schema vector index: nothing that extracts reads one since the two-pass implementation was removed (#2182)."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/pipelines/test_extraction_benchmark_replay.py
+        symbol: test_the_offline_ontology_embeds_without_the_model
+      - file: local-server/scripts/benchmark_replay.py
+        symbol: benchmark_ontology
+  metadata:
+    created_at: 2026-12-03T14:51:47.615Z
+    updated_at: 2026-12-03T14:51:47.615Z
+    version: 1
+testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle:
+  id: 294b232f-f454-417b-979c-bca61b7c8afc
+  path: testing.testcasesketch.benchmarks-and-tests-build-the-dr-ontology-from-a-bundle
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Benchmarks and tests build the DR ontology from a bundle
+  description: The DR taxonomy the benchmark replay (which also records its cassettes), the recognition episodes, the evidence-pack golden test and the notes-to-claims golden test run against is read from the committed schema-only bundle of its spec version (tests/integration/fixtures/dr_spec/dr_spec_<version>.bundle.json.xz) and imported through the standard bundle import. The bundles were exported from what the (removed) DR spec loader built, in the order it built it, with the bundle's own source reference dropped after import, so every prompt hashes as before and the recorded cassettes replay unchanged.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/pipelines/_harness/dr_spec.py
+        symbol: import_dr_spec_bundle
+  metadata:
+    created_at: 2026-12-12T11:27:59.625Z
+    updated_at: 2026-12-12T11:27:59.625Z
+    version: 1
+testing.testcasesketch.blocked-change-offers-rule-fixes-in-review:
+  id: c5b35162-637c-4d80-8d1f-593c8df24874
+  path: testing.testcasesketch.blocked-change-offers-rule-fixes-in-review
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Blocked change offers rule fixes in review
+  description: "Vitest: BlockedChangeFixes renders Remove rule, Edit rule and one Point at per retarget with basis and effect, none pre-selected; Remove amends the proposal with the fix at its seq; a fixed use shows its seq; another taxonomy's rule shows only a note."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/__tests__/BlockedChangeFixes.test.tsx
+        symbol: BlockedChangeFixes
+  metadata:
+    created_at: 2026-12-03T19:02:58.608Z
+    updated_at: 2026-12-03T19:02:58.608Z
+    version: 1
+testing.testcasesketch.bulk-filters-through-the-proposal-api:
+  id: 16f0896d-05b8-401b-b1e0-b87bd8fb9621
+  path: testing.testcasesketch.bulk-filters-through-the-proposal-api
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Bulk filters through the proposal API
+  description: POST /api/proposals stores a delete or move filter and reads it back with its group and class titles, shares one proposal with explicit operations, answers 422 for an overlap, a filter that matches nothing or a request with neither, and a dry run stores nothing; applying the expanded operations deletes the individuals (#1468).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_proposal_bulk_routes.py
+        symbol: TestCreate
+  metadata:
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
+    version: 1
+testing.testcasesketch.bulk-is-hidden-on-gold-checks:
+  id: a5edc942-9e3f-4d92-bd82-a74f729dbb4c
+  path: testing.testcasesketch.bulk-is-hidden-on-gold-checks
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Bulk Is Hidden on Gold Checks
+  description: Select and the extraction bulk bar render on an extraction proposal; on a gold-check proposal Select ▾ and Reject selected are absent and the bar offers Mark N correct instead.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalReviewList.test.tsx
+        symbol: bulk decisions > on a gold check mark the checked rows correct, one apply each with its own time (#1978)
+  metadata:
+    created_at: 2026-11-19T17:01:49.996Z
+    updated_at: 2026-11-19T17:01:49.996Z
+    version: 1
+testing.testcasesketch.carried-individuals-reach-later-chunks-relate-calls:
+  id: 5f52f31f-d3de-4da6-b2d2-35f3226e51ef
+  path: testing.testcasesketch.carried-individuals-reach-later-chunks-relate-calls
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Carried individuals reach later chunks' relate calls
+  description: "Unit, fake extraction service (TestCarryingIndividualsIntoLaterChunks in test_find_then_type_orchestrator.py; TestCarryingIndividuals in test_single_call_orchestrator.py): off by default and for anything but a positive whole number; with carry_individuals N each later chunk's relate call lists its own individuals, then up to N of the nearest earlier chunk's that it does not name, without their passages; a chunk with no individual of its own carries none and gets no relate call; a relationship with a carried individual merges once and does not place it in the carrying chunk; the run's metadata records the setting."
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/pipelines/test_find_then_type_orchestrator.py
+        symbol: TestCarryingIndividualsIntoLaterChunks
+      - file: local-server/tests/unit/domain/pipelines/test_single_call_orchestrator.py
+        symbol: TestCarryingIndividuals
+  metadata:
+    created_at: 2026-12-14T20:23:35.840Z
+    updated_at: 2026-12-14T20:23:35.840Z
+    version: 1
+testing.testcasesketch.check-duplicates-proposes-the-sets-with-the-kept-individual:
+  id: e6015791-cb39-43cf-b4a5-a663befccd5c
+  path: testing.testcasesketch.check-duplicates-proposes-the-sets-with-the-kept-individual
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Check Duplicates Proposes the Sets with the Kept Individual
+  description: check --duplicates refuses sets naming what gold lacks or a class the workspace lacks, makes the gold-check dataset when there is none, puts the kept individuals in first, offers each one to fold in the kept individual as its near match, and stops on an open gold check.
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
-      - file: ux/src/components/demo/__tests__/DemoDatasetPicker.test.tsx
-        symbol: DemoDatasetPicker > lists every demo dataset and marks the ones for developers (#1939)
+      - file: local-server/tests/unit/scripts/test_extraction_benchmark_duplicates.py
+        symbol: TestCheckDuplicates
   metadata:
-    created_at: 2026-12-13T19:32:49.225Z
-    updated_at: 2026-12-13T19:32:49.225Z
+    created_at: 2026-12-14T20:51:42.459Z
+    updated_at: 2026-12-14T20:51:42.459Z
+    version: 1
+testing.testcasesketch.check-problems-carry-suggested-fixes:
+  id: a4b03ced-300c-47b4-9fac-83960fe578a1
+  path: testing.testcasesketch.check-problems-carry-suggested-fixes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Check problems carry suggested fixes
+  description: "Over REST: a rule naming a deleted class gets suggested_fixes on GET /check (drop parts or delete); a guard value no longer allowed gets a narrow_guard fix; GET /choices lists both sides' classes, predicates, relationship types and attributes."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_mapping_check_routes.py
+        symbol: test_check_problems_carry_the_fixes_to_propose
+  metadata:
+    created_at: 2026-12-03T16:30:02.963Z
+    updated_at: 2026-12-03T16:30:02.963Z
+    version: 1
+testing.testcasesketch.class-open-properties-lists-properties-with-no-range-class:
+  id: fed99dae-1dd2-4f21-b248-becedb2e2a02
+  path: testing.testcasesketch.class-open-properties-lists-properties-with-no-range-class
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Class open properties lists properties with no range class
+  description: Asks for the class's properties by domain and lists only those with no range class, says so when every property is drawn as an edge, and reports a failed lookup as an alert (#1319).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/graph/__tests__/ClassOpenProperties.test.tsx
+        symbol: ClassOpenProperties
+  metadata:
+    created_at: 2026-12-14T12:33:12.983Z
+    updated_at: 2026-12-14T12:33:12.983Z
+    version: 1
+testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette:
+  id: 8c167245-3c29-4d7b-a248-fac07ef9f0fb
+  path: testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Ctrl+K opens and closes the command palette
+  description: "E2E Test Case 12 and a useKeyboardShortcut unit test: a meta shortcut also fires on Ctrl, the modifier on Linux and Windows, so Ctrl+K opens the palette with its input focused and Ctrl+K again closes it."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/e2e/tests/shell/command-palette.spec.ts
+        symbol: "Command Palette > Test Case 12: Open and Close the Palette via Ctrl+K (Linux and Windows)"
+      - file: ux/src/hooks/__tests__/useKeyboardShortcut.test.tsx
+        symbol: useKeyboardShortcut > calls a meta shortcut's handler on Ctrl too, the modifier on Linux and Windows
+  metadata:
+    created_at: 2026-12-03T14:51:47.614Z
+    updated_at: 2026-12-03T14:51:47.614Z
     version: 1
 testing.testcasesketch.dashboard-empty-state-keeps-the-welcome-without-an-offer-when-no-dataset-is-for-users:
   id: 8033e0c7-6b83-416a-a6a0-65599aa2f738
@@ -1520,125 +634,546 @@ testing.testcasesketch.dashboard-empty-state-offers-the-demo-datasets-for-users-
     created_at: 2026-12-13T19:32:49.225Z
     updated_at: 2026-12-13T19:32:49.225Z
     version: 1
-testing.testcasesketch.a-bulk-filter-expands-into-individual-operations:
-  id: 5586fe06-eff3-4f66-8b4c-0dc44d8089ca
-  path: testing.testcasesketch.a-bulk-filter-expands-into-individual-operations
+testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break:
+  id: da72a7f0-45e9-482b-a7fc-18fd153ac18c
+  path: testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: A bulk filter expands into individual operations
-  description: A delete filter becomes one delete per direct individual of the class and a move swaps the class in each individual's class_ids (one already in the destination just leaves the class); the expanded operations are in title order, numbered after the explicit ones, stored with their filter and frozen when the proposal is written; a dataset narrows the filter, and several datasets need one named; a dry run stores nothing (#1468).
+  name: Delete drawer lists the rules a delete would break
+  description: "Vitest: the class and property drawers open the Propose delete drawer when mapping rules name the entity (direct delete otherwise); the drawer shows each rule with its fixes from the dry run, a chosen fix shows the rule fixed and can be undone, and Propose delete creates the proposal with the delete and the chosen fixes at their suggested seqs."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/ontology/__tests__/ProposeDeleteDrawer.test.tsx
+        symbol: ProposeDeleteDrawer
+      - file: ux/src/components/ontology/__tests__/ClassDrawer.delete.test.tsx
+        symbol: ClassDrawer delete
+      - file: ux/e2e/tests/proposals/propose-delete-with-rule-fixes.spec.ts
+        symbol: Propose a delete with its rule fixes
+  metadata:
+    created_at: 2026-12-03T20:11:29.857Z
+    updated_at: 2026-12-03T20:11:29.857Z
+    version: 1
+testing.testcasesketch.demo-dataset-picker-lists-every-demo-dataset-and-marks-the-ones-for-developers-1939:
+  id: a0d0cf19-edf5-43fc-929d-ff31ec9843ef
+  path: testing.testcasesketch.demo-dataset-picker-lists-every-demo-dataset-and-marks-the-ones-for-developers-1939
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: DemoDatasetPicker > lists every demo dataset and marks the ones for developers (#1939)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/demo/__tests__/DemoDatasetPicker.test.tsx
+        symbol: DemoDatasetPicker > lists every demo dataset and marks the ones for developers (#1939)
+  metadata:
+    created_at: 2026-12-13T19:32:49.225Z
+    updated_at: 2026-12-13T19:32:49.225Z
+    version: 1
+testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends:
+  id: 9d429c32-6437-4008-ab7f-3856b8c08dbf
+  path: testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: End Search Finds A Pending Element And Reverse Swaps The Ends
+  description: On a fresh extraction (nothing applied, an empty dataset), a relationship's source search lists this proposal's awaiting elements, the pick waits for that element to apply, and Reverse swaps the ends, offering the predicates the reversed direction allows.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
+        symbol: a relationship's ends on a fresh extraction (#1673) > finds this proposal's pending elements, and won't accept until the one picked applies
+  metadata:
+    created_at: 2026-11-24T13:18:56.353Z
+    updated_at: 2026-11-24T13:18:56.353Z
+    version: 1
+testing.testcasesketch.entity-history-lists-changes-newest-first:
+  id: 8f9ee5ff-93b0-4056-a54c-b7f98de6bf37
+  path: testing.testcasesketch.entity-history-lists-changes-newest-first
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Entity history lists changes newest first
+  description: The entity's changes newest first with the latest as head and a status change shown as a transition; says when the list is only the latest of more, when nothing was recorded, and when it could not load, with a retry (#2153).
   attributes:
     status: automated
     implementationFormat: automated
   source_reference:
     provenance: manual
     locations:
-      - file: local-server/tests/unit/domain/versioning/test_proposal_bulk.py
-        symbol: TestExpansion
+      - file: ux/src/components/entity/__tests__/EntityHistory.test.tsx
+        symbol: EntityHistory
+  metadata:
+    created_at: 2026-12-14T12:33:12.983Z
+    updated_at: 2026-12-14T12:33:12.983Z
+    version: 1
+testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus:
+  id: 5675168d-ee18-42e5-b4c3-17679b9b0942
+  path: testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Esc Closes the Wide Diff and Returns Focus
+  description: "Open the wide diff with W, step fields with the arrows, press Esc: the overlay closes, &diff= leaves the URL and focus returns to the row it was opened from."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalWideDiff.test.tsx
+        symbol: opens on W at the first long change, and Esc closes it, focus back on the row
+  metadata:
+    created_at: 2026-11-19T17:01:49.996Z
+    updated_at: 2026-11-19T17:01:49.996Z
+    version: 1
+testing.testcasesketch.every-version-file-states-the-same-version:
+  id: 75214fc2-4fde-40c2-ae7c-658177c475b4
+  path: testing.testcasesketch.every-version-file-states-the-same-version
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Every version file states the same version
+  description: pyproject.toml, Cargo.toml, tauri.conf.json and both package.json files state one x.y.z version, and the API reports it (#2127).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/test_app_version.py
+        symbol: test_every_version_file_agrees_with_pyproject
   metadata:
     created_at: 2026-12-14T12:33:12.982Z
     updated_at: 2026-12-14T12:33:12.982Z
     version: 1
-testing.testcasesketch.a-bulk-filter-is-refused-when-it-matches-nothing-or-overlaps:
-  id: 37a44886-dab6-4db2-848c-a189b2f75b86
-  path: testing.testcasesketch.a-bulk-filter-is-refused-when-it-matches-nothing-or-overlaps
+testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values:
+  id: 3065088b-3863-438f-9f9a-9de021542f15
+  path: testing.testcasesketch.extraction-proposes-only-the-stated-attribute-values
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: A bulk filter is refused when it matches nothing or overlaps
-  description: A filter that matches nothing, a malformed one, a class of another taxonomy or an unknown class is refused; an explicit operation on an individual a filter covers is a conflict, as are two filters matching the same individual; the limit counts what a filter expands into (#1468).
+  name: Extraction proposes only the stated attribute values
+  description: "Unit (test_attribute_values.py, TestAttributeValues in test_single_call_orchestrator.py, test_source_proposals.py): the call lists each class's attributes and each individual's passage; a value that does not fit or is not an attribute is left out and counted; a failed batch leaves its individuals without values; a stage that raises never fails the run; the configuration may name the model or turn the stage off; the proposal's create carries data_properties."
   attributes:
-    status: automated
-    implementationFormat: automated
+    status: implemented
   source_reference:
-    provenance: manual
+    provenance: extracted
     locations:
-      - file: local-server/tests/unit/domain/versioning/test_proposal_bulk.py
-        symbol: TestOverlap
+      - file: local-server/tests/unit/domain/extraction/test_attribute_values.py
+        symbol: TestReadingTheAnswer
   metadata:
-    created_at: 2026-12-14T12:33:12.982Z
-    updated_at: 2026-12-14T12:33:12.982Z
+    created_at: 2026-12-08T21:16:52.416Z
+    updated_at: 2026-12-08T21:16:52.416Z
     version: 1
-testing.testcasesketch.an-amendment-adds-a-bulk-filter:
-  id: 35cb860f-0d46-4500-b44b-4b0a6711621e
-  path: testing.testcasesketch.an-amendment-adds-a-bulk-filter
+testing.testcasesketch.fix-a-failed-apply-from-the-results:
+  id: b04462fb-1bed-429d-9a3b-153ac4703a64
+  path: testing.testcasesketch.fix-a-failed-apply-from-the-results
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: An amendment adds a bulk filter
-  description: add_bulk numbers its operations after every seq the proposal has, an amendment may be nothing but a filter, a replaced operation leaves its group and a removed one stays in it withdrawn, and an added or kept operation on a covered individual is a conflict (#1468).
+  name: Fix a failed apply from the results
+  description: "Playwright: apply a delete a mapping rule names, see it fail in the apply results with the rule and its fixes, remove the rule from there, retry with its fix, and see both applied."
   attributes:
     status: automated
     implementationFormat: automated
   source_reference:
     provenance: manual
     locations:
-      - file: local-server/tests/unit/domain/versioning/test_proposal_bulk.py
-        symbol: TestAmend
+      - file: ux/e2e/tests/proposals/apply-failure-points-to-fix.spec.ts
+        symbol: An apply failure points to the fix
   metadata:
-    created_at: 2026-12-14T12:33:12.982Z
-    updated_at: 2026-12-14T12:33:12.982Z
+    created_at: 2026-12-03T20:10:05.109Z
+    updated_at: 2026-12-03T20:10:05.109Z
     version: 1
-testing.testcasesketch.bulk-filters-through-the-proposal-api:
-  id: 16f0896d-05b8-401b-b1e0-b87bd8fb9621
-  path: testing.testcasesketch.bulk-filters-through-the-proposal-api
+testing.testcasesketch.fix-a-rule-before-proposing-a-delete:
+  id: 606b6edd-2895-4fd9-a3fe-495dc92d42ba
+  path: testing.testcasesketch.fix-a-rule-before-proposing-a-delete
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: Bulk filters through the proposal API
-  description: POST /api/proposals stores a delete or move filter and reads it back with its group and class titles, shares one proposal with explicit operations, answers 422 for an overlap, a filter that matches nothing or a request with neither, and a dry run stores nothing; applying the expanded operations deletes the individuals (#1468).
+  name: Fix a rule before proposing a delete
+  description: "E2E: deleting a class a mapping rule names, from its drawer, opens the Propose delete drawer; picking Remove rule and proposing creates a proposal whose review shows the rule fixed, and applying it applies the fix and the delete."
   attributes:
     status: automated
-    implementationFormat: automated
   source_reference:
     provenance: manual
     locations:
-      - file: local-server/tests/integration/routes/test_proposal_bulk_routes.py
-        symbol: TestCreate
+      - file: ux/src/components/ontology/__tests__/ProposeDeleteDrawer.test.tsx
+        symbol: ProposeDeleteDrawer
+      - file: ux/e2e/tests/proposals/propose-delete-with-rule-fixes.spec.ts
+        symbol: Propose a delete with its rule fixes
   metadata:
-    created_at: 2026-12-14T12:33:12.982Z
-    updated_at: 2026-12-14T12:33:12.982Z
+    created_at: 2026-12-03T20:11:29.857Z
+    updated_at: 2026-12-03T20:11:29.857Z
     version: 1
-testing.testcasesketch.propose-and-amend-tools-take-a-bulk-filter:
-  id: 04929452-f124-4cbd-81f5-ec585208a2be
-  path: testing.testcasesketch.propose-and-amend-tools-take-a-bulk-filter
+testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value:
+  id: 857d25ec-d7a7-4c9a-9b1b-beab93755cf6
+  path: testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: Propose and amend tools take a bulk filter
-  description: propose_changes takes a filter, and amend_proposal takes one and says why it is refused (#1468).
+  name: Fix a rule before removing an allowed value
+  description: "E2E: removing an allowed value a mapping rule's guard tests, from the class drawer, opens the Propose delete drawer; picking a fix and proposing creates one proposal with the value removal and the fix."
   attributes:
     status: automated
-    implementationFormat: automated
   source_reference:
     provenance: manual
     locations:
-      - file: local-server/tests/integration/routes/test_proposal_bulk_routes.py
-        symbol: TestTools
+      - file: ux/src/components/ontology/__tests__/AttributeRemovals.test.tsx
+        symbol: proposes removing a value a rule tests, with its fix, in one proposal
+      - file: ux/e2e/tests/proposals/propose-attribute-removal-with-rule-fixes.spec.ts
   metadata:
-    created_at: 2026-12-14T12:33:12.982Z
-    updated_at: 2026-12-14T12:33:12.982Z
+    created_at: 2026-12-03T20:54:07.188Z
+    updated_at: 2026-12-03T20:54:07.188Z
     version: 1
-testing.testcasesketch.onnx-embeddings-match-sentence-transformers:
-  id: b41a3bef-e543-411c-93c7-578ba4fd5a30
-  path: testing.testcasesketch.onnx-embeddings-match-sentence-transformers
+testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page:
+  id: 9bca6588-47e1-4108-928b-7eee71794c03
+  path: testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: ONNX embeddings match sentence-transformers
-  description: Batches and single texts embed to the reference vectors recorded from sentence-transformers (tests/fixtures/embedding/all_minilm_l12_v2_reference.json), including a text longer than the model's limit; vectors have 384 dimensions and unit length, keep their order and don't change with their batch-mates (#1880).
+  name: Flag a rule at risk on the mapping page
+  description: "E2E: a pending delete of a class a rule names flags that rule on its mapping page, links to the proposal, and Propose a change opens the drawer with that proposal picked."
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
+      - file: ux/src/routes/app/schema/__tests__/-mappings.test.tsx
+  metadata:
+    created_at: 2026-12-03T19:01:39.946Z
+    updated_at: 2026-12-03T19:01:39.946Z
+    version: 1
+testing.testcasesketch.flag-schema-change-over-mcp-flags-a-decided-operation:
+  id: 70958fb2-cfcb-4cd8-ba02-1dccf0c7b42a
+  path: testing.testcasesketch.flag-schema-change-over-mcp-flags-a-decided-operation
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: flag_schema_change over MCP flags a decided operation
+  description: "Integration: FlagSchemaChangeTool with proposal id, seq, text, affected names and intended class records an agent claim naming the agent it is given, else mcp (unknown names unresolved) and returns the link; an undecided operation is an error outcome saying it is not decided; an unknown seq is an argument error."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/versioning/test_schema_change_flag.py
+        symbol: TestTool
+  metadata:
+    created_at: 2026-12-13T15:22:15.067Z
+    updated_at: 2026-12-13T15:22:15.067Z
+    version: 1
+testing.testcasesketch.flagging-a-schema-change-records-a-claim-linked-from-the-decision:
+  id: d29a33e0-14a1-4ed9-968f-b03b01a32c54
+  path: testing.testcasesketch.flagging-a-schema-change-records-a-claim-linked-from-the-decision
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Flagging a schema change records a claim linked from the decision
+  description: "Unit (tests/unit/domain/versioning/test_schema_change_flag.py) and integration (tests/integration/versioning/test_schema_change_flag.py): apply and reject with annotations {schema_change} record the decision, a claim keyed decision:<id>#schema (reviewer when a person decided or flagged it; an agent decision or flag makes an agent claim naming the agent) with note ref decision:<id> and the decision's reason as its note, the affected ids (unknown ones in unresolved_refs) and proposed_change, and annotations.schema_change with the claim id and intended class; the element is still applied or rejected; flagging a decided operation later links it, keeping the tier; flagging again replaces the text on the same claim; an undecided operation is 409, an unknown one 422, an unknown proposal 404. Carried forward: decided again after a reopen, the new decision keeps the flag; a new flag given with the new decision wins."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/versioning/test_schema_change_flag.py
+        symbol: TestFlagWithTheDecision
+      - file: local-server/tests/integration/versioning/test_schema_change_flag.py
+        symbol: TestRoute
+  metadata:
+    created_at: 2026-12-13T15:22:15.067Z
+    updated_at: 2026-12-13T15:22:15.067Z
+    version: 1
+testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves:
+  id: 72a4df56-2bc3-412e-b9f3-42520eaec5c3
+  path: testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Focus Mode Covers the Window and Escape Leaves
+  description: The Focus toggle (and F) puts the review in focus mode (class, aria-pressed); Escape leaves it; a confirmation or the add form keeps Escape for itself.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalReviewList.test.tsx
+        symbol: focus mode (#1978)
+      - file: ux/e2e/tests/proposals/proposal-review-page.spec.ts
+  metadata:
+    created_at: 2026-12-05T13:26:42.725Z
+    updated_at: 2026-12-05T13:26:42.725Z
+    version: 1
+testing.testcasesketch.folded-list-keeps-jk-and-ax-working:
+  id: 812db6ab-aa73-4ad3-8ac1-7f7e8680516d
+  path: testing.testcasesketch.folded-list-keeps-jk-and-ax-working
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Folded List Keeps J/K and A/X Working
+  description: With the list folded to a rail, J/K move the selection (the notch follows) and A/X decide the selected operation.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalPaneRails.test.tsx
+        symbol: keeps J / K and A / X working while the list is folded
+  metadata:
+    created_at: 2026-11-19T17:01:49.996Z
+    updated_at: 2026-11-19T17:01:49.996Z
+    version: 1
+testing.testcasesketch.gold-marking-writes-one-apply-per-row:
+  id: abb8a215-35b5-4eb4-bdc8-0f0fc4f6e831
+  path: testing.testcasesketch.gold-marking-writes-one-apply-per-row
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Gold Marking Writes One Apply per Row
+  description: Checking rows on a gold check and pressing Mark N correct sends one apply per row, each with that row's operation id and review time; Select ▾ and Reject selected are absent.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalReviewList.test.tsx
+        symbol: bulk decisions > on a gold check mark the checked rows correct, one apply each with its own time (#1978)
+      - file: ux/e2e/tests/proposals/proposal-review-page.spec.ts
+  metadata:
+    created_at: 2026-12-05T13:26:42.726Z
+    updated_at: 2026-12-05T13:26:42.726Z
+    version: 1
+testing.testcasesketch.gold-notes-show-a-near-duplicates-reason:
+  id: 0511eff4-0843-4a23-ab20-d648555f7be6
+  path: testing.testcasesketch.gold-notes-show-a-near-duplicates-reason
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Gold Notes Show a Near Duplicate's Reason
+  description: In gold mode the inspector shows a gold element's note when it says more than its tier, as a near-duplicate set's reason does.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
+        symbol: gold mode > shows the note of a gold element that says more than its tier (a near duplicate)
+  metadata:
+    created_at: 2026-12-14T20:51:42.459Z
+    updated_at: 2026-12-14T20:51:42.459Z
+    version: 1
+testing.testcasesketch.gold-notes-show-for-a-spurious-candidate:
+  id: b2075e18-ea2d-4d3a-bb3b-f403d491c9e7
+  path: testing.testcasesketch.gold-notes-show-for-a-spurious-candidate
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Gold Notes Show for a Spurious Candidate
+  description: In gold mode the inspector shows an operation's note (its run count) for an element not in gold, a spurious candidate, and hides a gold element's note when it only gives its tier.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
+        symbol: gold mode > shows the note of an element not in gold (a spurious candidate), not a gold element's tier note
+  metadata:
+    created_at: 2026-12-05T12:27:40.890Z
+    updated_at: 2026-12-05T12:27:40.890Z
+    version: 1
+testing.testcasesketch.gold-page-labels-the-spurious-candidates-check:
+  id: 284f8ab8-ad65-43ff-ac48-5bd84b4ad15d
+  path: testing.testcasesketch.gold-page-labels-the-spurious-candidates-check
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Gold Page Labels the Spurious Candidates Check
+  description: The Gold page tells a check of the spurious candidates from the gold check of the same document with a 'spurious candidates' chip.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/gold/__tests__/BenchmarkGoldPage.test.tsx
+        symbol: BenchmarkGoldPage > tells a check of the spurious candidates from the gold check of the same document
+  metadata:
+    created_at: 2026-12-05T12:27:40.891Z
+    updated_at: 2026-12-05T12:27:40.891Z
+    version: 1
+testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims:
+  id: 6b4a6844-3686-4cea-9b80-5833c2a60d38
+  path: testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Hit rate counts an advocate version's judged claims
+  description: "#2025: an advocate's agent claims judged under two persona versions: counts by validity and the judged number per version and overall; a re-judged claim counts once, a cleared verdict and unjudged claims don't count."
   attributes:
     status: automated
     implementationFormat: automated
   source_reference:
     provenance: manual
     locations:
-      - file: local-server/tests/unit/adapters/test_onnx_embedding.py
-        symbol: TestMatchesSentenceTransformers
+      - file: local-server/tests/integration/pipelines/test_advocate_concerns_become_claims.py
+        symbol: test_hit_rate_counts_an_advocate_versions_judged_claims_by_current_verdict
   metadata:
-    created_at: 2026-12-14T12:33:12.982Z
-    updated_at: 2026-12-14T12:33:12.982Z
+    created_at: 2026-12-05T13:11:08.314Z
+    updated_at: 2026-12-05T13:11:08.314Z
+testing.testcasesketch.keep-current-rejects-an-update:
+  id: be5406ef-ab30-4d29-89fa-8e310bcef9b9
+  path: testing.testcasesketch.keep-current-rejects-an-update
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Keep Current Rejects an Update
+  description: Reject an update operation with reason keep_current; the operation and its decision record the code; the request is refused for an unknown code.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_proposals_routes.py
+        symbol: test_an_update_is_rejected_with_the_new_reason_codes
+  metadata:
+    created_at: 2026-11-19T17:01:49.996Z
+    updated_at: 2026-11-19T17:01:49.996Z
+    version: 1
+testing.testcasesketch.landed-proposal-offers-the-reversal:
+  id: 502ec2f3-f463-415e-8ad5-154156a69e95
+  path: testing.testcasesketch.landed-proposal-offers-the-reversal
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Landed Proposal Offers the Reversal
+  description: On a landed proposal the Revert control reads 'Propose the reversal…'; confirming creates the reversal and both headers link each other.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalReversal.test.tsx
+        symbol: proposes the reversal of a landed proposal and opens it
+  metadata:
+    created_at: 2026-11-19T17:01:49.996Z
+    updated_at: 2026-11-19T17:01:49.996Z
+    version: 1
+testing.testcasesketch.late-matches-join-the-near-match-choice:
+  id: a5e1b42a-6a6c-4d95-b916-5bfebf778d9f
+  path: testing.testcasesketch.late-matches-join-the-near-match-choice
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Late Matches Join The Near Match Choice
+  description: A create with possible_duplicates not already offered lists them in the near-match choice with how they matched and where they came from, counts as a near match (bulk accept holds it), and choosing one applies it as that individual; a failed title clash offers the clashing individual.
+  attributes:
+    status: draft
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalSourcePassages.test.tsx
+        symbol: "a near match found since it was proposed (#2135: one duplicate workflow)"
+      - file: ux/src/components/proposals/__tests__/sourceModel.test.ts
+        symbol: near matches found since a create was proposed (#2135)
+  metadata:
+    created_at: 2026-12-13T16:08:32.252Z
+    updated_at: 2026-12-13T16:08:32.252Z
+    version: 1
+testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet:
+  id: 324d9a21-5dbe-4e79-b873-69adf3d03993
+  path: testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Litmus operations read by question, direction and snippet
+  description: A why proposal's draft test, its two attachments and its example render on the review page as the question, 'toward X' / 'away from Y' and the snippet with yes/no and reason, never as raw kinds or ids; an attachment to an existing test reads by the test's looked-up question.
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/LitmusOperations.test.tsx
+  metadata:
+    created_at: 2026-12-05T01:45:34.466Z
+    updated_at: 2026-12-05T01:45:34.466Z
+    version: 1
+testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry:
+  id: 37d5c6d6-8cdf-4522-b4f3-288fe2741373
+  path: testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Mapping apply failure offers its fix and retry
+  description: "Vitest: MappingApplyFailure shows the rule fixes while a rule still names the entity, Retry with its fixes (fix ids and the change) when staged operations fix every rule, and Retry once nothing names it; a rule of another taxonomy links to that taxonomy and the mapping."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/__tests__/MappingApplyFailure.test.tsx
+        symbol: MappingApplyFailure
+  metadata:
+    created_at: 2026-12-03T20:10:05.109Z
+    updated_at: 2026-12-03T20:10:05.109Z
+    version: 1
+testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule:
+  id: be09e3f3-42a1-42b3-bb14-1261f3d29814
+  path: testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Merge rename and split surface a replacement for each rule
+  description: "Domain: a class delete naming a successor, with a parent and a same-named class on the taxonomy, gives three retarget fixes with bases successor, parent and same_name, each with its effect (the individuals the rule would match); a delete naming nothing still offers parent and same_name; duplicate candidates are offered once. Route/MCP: the proposal read carries basis and effect on each fix."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/versioning/test_proposal_rule_replacements.py
+      - file: local-server/tests/unit/domain/mapping/test_fixes.py
+        symbol: TestReplacementCandidates
+      - file: local-server/tests/integration/routes/test_mapping_check_routes.py
+        symbol: test_a_merge_offers_each_candidate_with_its_effect_over_rest_and_mcp
+  metadata:
+    created_at: 2026-12-03T16:29:55.716Z
+    updated_at: 2026-12-03T16:29:55.716Z
+    version: 1
+testing.testcasesketch.not-an-element-opens-the-reason-step:
+  id: 3772c2a1-cd31-42d8-a7ac-61bf6e24ed5a
+  path: testing.testcasesketch.not-an-element-opens-the-reason-step
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Not An Element Opens The Reason Step
+  description: Pressing Not an element (or X) on an awaiting element highlights the reasons with a prompt and focuses the first reason; in gold mode with an empty note it focuses the note and shows the Write why message. Nothing is sent until a reason is picked.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
+        symbol: "the review page > opens the reason step on Not an element: prompt, highlight, focus, nothing sent"
+  metadata:
+    created_at: 2026-11-24T12:33:48.269Z
+    updated_at: 2026-11-24T12:33:48.269Z
     version: 1
 testing.testcasesketch.onnx-embedding-refuses-a-model-it-does-not-pool:
   id: f6aee3bd-ced8-4bcd-889e-4f68122657e4
@@ -1680,6 +1215,68 @@ testing.testcasesketch.onnx-embedding-warms-up-once:
     created_at: 2026-12-14T12:33:12.982Z
     updated_at: 2026-12-14T12:33:12.982Z
     version: 1
+testing.testcasesketch.onnx-embeddings-match-sentence-transformers:
+  id: b41a3bef-e543-411c-93c7-578ba4fd5a30
+  path: testing.testcasesketch.onnx-embeddings-match-sentence-transformers
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ONNX embeddings match sentence-transformers
+  description: Batches and single texts embed to the reference vectors recorded from sentence-transformers (tests/fixtures/embedding/all_minilm_l12_v2_reference.json), including a text longer than the model's limit; vectors have 384 dimensions and unit length, keep their order and don't change with their batch-mates (#1880).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/adapters/test_onnx_embedding.py
+        symbol: TestMatchesSentenceTransformers
+  metadata:
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
+    version: 1
+testing.testcasesketch.owning-taxonomy-fix-proposal-is-linked-to-the-blocked-change:
+  id: 943aca6e-6d7b-41b5-9ace-cc305ea65ab4
+  path: testing.testcasesketch.owning-taxonomy-fix-proposal-is-linked-to-the-blocked-change
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Owning taxonomy fix proposal is linked to the blocked change
+  description: "pytest: a delete blocked by a rule of another taxonomy shows fixed_elsewhere once an open proposal there fixes the rule (and no suggested fixes); propose_rule_fixes creates a proposal naming the blocked one, or adds to the open one; once it is applied the use is gone and the delete applies."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/versioning/test_mapping_in_use.py
+        symbol: TestFixOnTheOwningTaxonomy
+      - file: local-server/tests/integration/routes/test_mapping_check_routes.py
+        symbol: test_rule_fixes_start_a_proposal_on_the_owner_and_the_blocked_delete_names_it
+  metadata:
+    created_at: 2026-12-03T21:15:15.950Z
+    updated_at: 2026-12-03T21:15:15.950Z
+    version: 1
+testing.testcasesketch.partial-reversal-marks-the-original-reversed:
+  id: 000ef249-9986-46e3-bda7-d629617da94a
+  path: testing.testcasesketch.partial-reversal-marks-the-original-reversed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Partial Reversal Marks the Original Reversed
+  description: Accept 38 of a 41-operation reversal and land it; the original's status is reversed and its response reports 38 of 41 changes reversed.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_proposal_reversal_routes.py
+        symbol: test_a_partial_reversal_marks_it_reversed_and_counts_what_was_undone
+  metadata:
+    created_at: 2026-11-19T17:01:49.996Z
+    updated_at: 2026-11-19T17:01:49.996Z
+    version: 1
 testing.testcasesketch.payload-bundles-the-files-the-embedding-adapter-loads:
   id: 798ac1bb-77b6-4f8e-bbed-af2700faf548
   path: testing.testcasesketch.payload-bundles-the-files-the-embedding-adapter-loads
@@ -1700,45 +1297,250 @@ testing.testcasesketch.payload-bundles-the-files-the-embedding-adapter-loads:
     created_at: 2026-12-14T12:33:12.982Z
     updated_at: 2026-12-14T12:33:12.982Z
     version: 1
-testing.testcasesketch.every-version-file-states-the-same-version:
-  id: 75214fc2-4fde-40c2-ae7c-658177c475b4
-  path: testing.testcasesketch.every-version-file-states-the-same-version
+testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly:
+  id: defda2fe-9dfd-45a2-b302-2c49c44f9acf
+  path: testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: Every version file states the same version
-  description: pyproject.toml, Cargo.toml, tauri.conf.json and both package.json files state one x.y.z version, and the API reports it (#2127).
+  name: Pre-review verdicts reach the proposal visibly
+  description: "Unit, fake extraction service (TestPreReview in test_single_call_orchestrator.py): with no or a disabled pre_review setting nothing is reviewed; with one, a retype changes the individual's class and a split replaces it by its parts before relating, unsure changes nothing, the counts and tokens reach the run's metadata; a failed review keeps the individuals and the run."
+  attributes:
+    status: draft
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/pipelines/test_single_call_orchestrator.py
+        symbol: TestPreReview
+  metadata:
+    created_at: 2026-11-22T14:48:32.973Z
+    updated_at: 2026-11-22T14:48:32.973Z
+    version: 1
+testing.testcasesketch.proposal-lineage-steps-run-newest-first:
+  id: b0599eee-4f50-412a-965c-852c87974937
+  path: testing.testcasesketch.proposal-lineage-steps-run-newest-first
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Proposal lineage steps run newest first
+  description: lineageSteps is empty without a supersede or reversal link, runs newest first (what replaced it, this proposal, what it replaced), words a reversal by its state and counts what a landed one undid, and falls back to the short id with long titles cut (#2153).
   attributes:
     status: automated
     implementationFormat: automated
   source_reference:
     provenance: manual
     locations:
-      - file: local-server/tests/unit/test_app_version.py
-        symbol: test_every_version_file_agrees_with_pyproject
+      - file: ux/src/components/proposals/__tests__/lineageModel.test.ts
+        symbol: lineageSteps
+  metadata:
+    created_at: 2026-12-14T12:33:12.983Z
+    updated_at: 2026-12-14T12:33:12.983Z
+    version: 1
+testing.testcasesketch.proposal-list-searches-and-copies-short-ids:
+  id: 1a7c2a39-6e7c-4d54-96df-3ae6b367ec18
+  path: testing.testcasesketch.proposal-list-searches-and-copies-short-ids
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Proposal list searches and copies short ids
+  description: "ProposalsListPage.test.tsx: typing in the search box searches the list with q once typing pauses, and each row shows a short id that copies."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalsListPage.test.tsx
+  metadata:
+    created_at: 2026-12-01T14:41:08.714Z
+    updated_at: 2026-12-01T14:41:08.714Z
+    version: 1
+testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page:
+  id: 26c225e0-8c07-4d02-9a90-460e88a3ebe8
+  path: testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Propose a rule fix from the mapping page
+  description: "E2E: open a mapping with a broken rule, apply a suggested fix into a new proposal, and land on its review with the mapping_rule operation; a 'Used by mapping rules' link scrolls to the rule."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
+        symbol: Propose a mapping rule change
+  metadata:
+    created_at: 2026-12-03T16:30:02.963Z
+    updated_at: 2026-12-03T16:30:02.963Z
+    version: 1
+testing.testcasesketch.propose-and-amend-tools-take-a-bulk-filter:
+  id: 04929452-f124-4cbd-81f5-ec585208a2be
+  path: testing.testcasesketch.propose-and-amend-tools-take-a-bulk-filter
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Propose and amend tools take a bulk filter
+  description: propose_changes takes a filter, and amend_proposal takes one and says why it is refused (#1468).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_proposal_bulk_routes.py
+        symbol: TestTools
   metadata:
     created_at: 2026-12-14T12:33:12.982Z
     updated_at: 2026-12-14T12:33:12.982Z
     version: 1
-testing.testcasesketch.the-header-shows-the-package-version:
-  id: 7975b68a-3203-48fc-9b7c-1934712ceb6f
-  path: testing.testcasesketch.the-header-shows-the-package-version
+testing.testcasesketch.retry-a-mapping-in-use-failure-once-its-rule-is-fixed:
+  id: 7058aad6-f3a7-42bd-a927-0c9f28c0471b
+  path: testing.testcasesketch.retry-a-mapping-in-use-failure-once-its-rule-is-fixed
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: The header shows the package version
-  description: APP_VERSION is ux/package.json's version and APP_VERSION_LABEL is the header's 'v<version> · LOCAL' (#2127).
+  name: Retry a mapping in use failure once its rule is fixed
+  description: "pytest: a delete refused with mapping_in_use carries no mapping_in_use once the rule is fixed outside the proposal, and applying it again succeeds; a fix staged at a later seq applied together with the failed change runs first."
   attributes:
     status: automated
     implementationFormat: automated
   source_reference:
     provenance: manual
     locations:
-      - file: ux/src/__tests__/appVersion.test.ts
-        symbol: app version
+      - file: local-server/tests/integration/versioning/test_mapping_in_use.py
+        symbol: TestAFailedApplyPointsToItsFixAndClears
   metadata:
-    created_at: 2026-12-14T12:33:12.982Z
-    updated_at: 2026-12-14T12:33:12.982Z
+    created_at: 2026-12-03T20:10:05.109Z
+    updated_at: 2026-12-03T20:10:05.109Z
+    version: 1
+testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id:
+  id: 3bc62883-e88e-4e98-8902-c7116ecf7ad1
+  path: testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Reversal Restores a Deleted Entity with Its Id
+  description: Land a proposal that deletes a class; propose and apply its reversal; the class exists again with its old id and its snapshot's fields.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_proposal_reversal_routes.py
+        symbol: test_it_applies_like_any_proposal_and_restores_the_old_id
+  metadata:
+    created_at: 2026-11-19T17:01:49.996Z
+    updated_at: 2026-11-19T17:01:49.996Z
+    version: 1
+testing.testcasesketch.review-inspector-shows-an-individuals-class-and-attributes:
+  id: e18ebec3-2820-42de-8e6d-05e7e7c1d47a
+  path: testing.testcasesketch.review-inspector-shows-an-individuals-class-and-attributes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Review inspector shows an individual's class and attributes
+  description: "Vitest (ProposalReviewIndividualAttributes.test.tsx): an individual update of data_properties shows the target individual's class and what it means; each value row shows its attribute's definition and allowed values, an inherited attribute included, and a value for an attribute the class lacks says so; an update that also renames the individual still reads its values; a failed attribute request claims nothing missing; an individual create lists the values it sets with their definitions."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalReviewIndividualAttributes.test.tsx
+        symbol: an individual update's values in the review inspector
+      - file: ux/src/components/proposals/__tests__/ProposalReviewIndividualAttributes.test.tsx
+        symbol: an individual create's values in the review inspector
+  accepted_gaps:
+    - direction: outgoing
+      predicate: tests
+      other_spec_node_id: ux.actioncomponent
+      reason: "The change adds no action: the test reads what the inspector shows."
+      decided_by: agent
+      decided_at: 2026-12-15T13:31:31.221Z
+      changeset: changeset-1797339944226-iriyjh3wd
+  metadata:
+    created_at: 2026-12-15T13:05:51.628Z
+    updated_at: 2026-12-15T13:05:51.628Z
+    version: 1
+testing.testcasesketch.review-route-redirects-to-proposal-detail:
+  id: 4bb3a83b-60b3-4e95-a672-af9aed37462f
+  path: testing.testcasesketch.review-route-redirects-to-proposal-detail
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Review Route Redirects to Proposal Detail
+  description: /app/proposals/$id/review?selected=x and /app/proposals/$id?op=x land on /app/proposals/$id?selected=x.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/routes/app/__tests__/-proposal-route.test.ts
+        symbol: lands on the proposal's page with the same selection, in place
+  metadata:
+    created_at: 2026-11-19T17:01:49.996Z
+    updated_at: 2026-11-19T17:01:49.996Z
+    version: 1
+testing.testcasesketch.rule-editor-builds-each-kinds-params:
+  id: b743c3b2-7914-4626-abc4-b7dc5fc40813
+  path: testing.testcasesketch.rule-editor-builds-each-kinds-params
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Rule editor builds each kind's params
+  description: "Vitest: the rule editor renders each rule kind's fields with pickers scoped to the right side and returns params the server's check_params accepts; the drawer adds the operation to an open proposal (amend) or starts one."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/editor/__tests__/ProposeMappingChangeDrawer.test.tsx
+        symbol: RuleEditor
+  metadata:
+    created_at: 2026-12-03T16:30:02.963Z
+    updated_at: 2026-12-03T16:30:02.963Z
+    version: 1
+testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there:
+  id: 94b7670b-ba20-42af-957a-2d6dfac84dc9
+  path: testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Rule of another taxonomy offers a proposal there
+  description: "Vitest: BlockedChangeFixes offers a rule of another taxonomy's fixes as Start a proposal on <taxonomy>; names the one open proposal there the fix joins; with several open asks which one (or a new proposal) before any fix is enabled; calls propose rule fixes with the blocked proposal and the choice; and shows the proposal that must land first with its state when fixed_elsewhere is set."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/__tests__/BlockedChangeFixes.test.tsx
+  metadata:
+    created_at: 2026-12-03T21:15:15.950Z
+    updated_at: 2026-12-03T21:15:15.950Z
+    version: 1
+testing.testcasesketch.rules-at-risk-read:
+  id: 279286a0-3c5d-4252-af97-0a8fb5527ad1
+  path: testing.testcasesketch.rules-at-risk-read
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Rules at risk read
+  description: "pytest: a pending class delete and an allowed-value removal in open proposals flag the rules that name them, on this mapping only; a decided operation, a closed proposal and another mapping's rules are left out; a proposal that already fixes the rule marks fixed_by_seq; 404 for an unknown mapping."
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_mapping_at_risk_routes.py
+      - file: local-server/tests/unit/domain/test_proposal_filter_query.py
+  metadata:
+    created_at: 2026-12-03T19:01:39.946Z
+    updated_at: 2026-12-03T19:01:39.946Z
     version: 1
 testing.testcasesketch.schema-graph-opens-on-the-taxonomy-with-the-most-schemes:
   id: 8a7d5f0b-97d2-4595-b281-e405e426abc5
@@ -1800,22 +1602,22 @@ testing.testcasesketch.schema-graph-toolbar-picks-a-taxonomy-and-its-schemes:
     created_at: 2026-12-14T12:33:12.983Z
     updated_at: 2026-12-14T12:33:12.983Z
     version: 1
-testing.testcasesketch.class-open-properties-lists-properties-with-no-range-class:
-  id: fed99dae-1dd2-4f21-b248-becedb2e2a02
-  path: testing.testcasesketch.class-open-properties-lists-properties-with-no-range-class
+testing.testcasesketch.schema-graph-view-end-to-end:
+  id: 48c84e81-41ee-4cf0-ac4d-c7acc54eb07b
+  path: testing.testcasesketch.schema-graph-view-end-to-end
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: Class open properties lists properties with no range class
-  description: Asks for the class's properties by domain and lists only those with no range class, says so when every property is drawn as an edge, and reports a failed lookup as an alert (#1319).
+  name: Schema graph view end to end
+  description: "Against the running stack: opens on the taxonomy with the most schemes in layered lanes with counts; switching taxonomy resets schemes and selection; narrowing schemes hides their classes and edges and inspector navigation restores them; a selected class shows its properties with no range class; header links and the sidebar move between the data and schema graphs (#1319)."
   attributes:
     status: automated
     implementationFormat: automated
   source_reference:
     provenance: manual
     locations:
-      - file: ux/src/components/graph/__tests__/ClassOpenProperties.test.tsx
-        symbol: ClassOpenProperties
+      - file: ux/e2e/tests/graph/schema-graph-view.spec.ts
+        symbol: Schema Graph View
   metadata:
     created_at: 2026-12-14T12:33:12.983Z
     updated_at: 2026-12-14T12:33:12.983Z
@@ -1840,192 +1642,213 @@ testing.testcasesketch.schema-graph-view-refetches-on-every-mount:
     created_at: 2026-12-14T12:33:12.983Z
     updated_at: 2026-12-14T12:33:12.983Z
     version: 1
-testing.testcasesketch.schema-graph-view-end-to-end:
-  id: 48c84e81-41ee-4cf0-ac4d-c7acc54eb07b
-  path: testing.testcasesketch.schema-graph-view-end-to-end
+testing.testcasesketch.schema-needs-to-change-from-the-review-inspector:
+  id: d6432c75-f7a1-436a-bdcf-8319788088e4
+  path: testing.testcasesketch.schema-needs-to-change-from-the-review-inspector
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: Schema graph view end to end
-  description: "Against the running stack: opens on the taxonomy with the most schemes in layered lanes with counts; switching taxonomy resets schemes and selection; narrowing schemes hides their classes and edges and inspector navigation restores them; a selected class shows its properties with no range class; header links and the sidebar move between the data and schema graphs (#1319)."
+  name: Schema needs to change from the Review inspector
+  description: "Vitest (SchemaChangeFlag.test.tsx): the action on an unflagged decision; a flagged one shows its text, intended class and a link to its claim on the Claims page with how to close a mistaken flag; the form needs the text and the error clears as it is typed; it posts flag-schema-change with the names split and closes; the server's refusal is shown."
   attributes:
-    status: automated
+    status: draft
     implementationFormat: automated
   source_reference:
     provenance: manual
     locations:
-      - file: ux/e2e/tests/graph/schema-graph-view.spec.ts
-        symbol: Schema Graph View
+      - file: ux/src/components/proposals/review/__tests__/SchemaChangeFlag.test.tsx
+        symbol: SchemaChangeFlag
   metadata:
-    created_at: 2026-12-14T12:33:12.983Z
-    updated_at: 2026-12-14T12:33:12.983Z
+    created_at: 2026-12-13T15:22:15.067Z
+    updated_at: 2026-12-13T15:22:15.067Z
     version: 1
-testing.testcasesketch.entity-history-lists-changes-newest-first:
-  id: 8f9ee5ff-93b0-4056-a54c-b7f98de6bf37
-  path: testing.testcasesketch.entity-history-lists-changes-newest-first
+testing.testcasesketch.seeded-errors-are-built-and-scored-offline:
+  id: 2438511c-4928-4bf4-aa56-c785252873f7
+  path: testing.testcasesketch.seeded-errors-are-built-and-scored-offline
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: Entity history lists changes newest first
-  description: The entity's changes newest first with the latest as head and a status change shown as a transition; says when the list is only the latest of more, when nothing was recorded, and when it could not load, with a retry (#2153).
+  name: Seeded errors are built and scored offline
+  description: "Unit, fake stage: the seeded-error builder merges gold pairs and retypes gold elements by stratum, and the scorer counts recovered, changed wrongly and missed seeds and false changes on the untouched controls, with Wilson intervals. No model call."
   attributes:
-    status: automated
-    implementationFormat: automated
+    status: draft
   source_reference:
     provenance: manual
     locations:
-      - file: ux/src/components/entity/__tests__/EntityHistory.test.tsx
-        symbol: EntityHistory
+      - file: local-server/tests/unit/test_harness_pre_review_seeded.py
   metadata:
-    created_at: 2026-12-14T12:33:12.983Z
-    updated_at: 2026-12-14T12:33:12.983Z
+    created_at: 2026-11-22T14:48:32.973Z
+    updated_at: 2026-11-22T14:48:32.973Z
     version: 1
-testing.testcasesketch.proposal-lineage-steps-run-newest-first:
-  id: b0599eee-4f50-412a-965c-852c87974937
-  path: testing.testcasesketch.proposal-lineage-steps-run-newest-first
+testing.testcasesketch.short-id-route-opens-the-one-matching-proposal:
+  id: 8103bc0d-f189-4894-9338-63437dca8eb3
+  path: testing.testcasesketch.short-id-route-opens-the-one-matching-proposal
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: Proposal lineage steps run newest first
-  description: lineageSteps is empty without a supersede or reversal link, runs newest first (what replaced it, this proposal, what it replaced), words a reversal by its state and counts what a landed one undid, and falls back to the short id with long titles cut (#2153).
+  name: Short id route opens the one matching proposal
+  description: "ProposalIdResolver.test.tsx: /app/proposals/<short id> redirects to the one proposal whose id starts with it, keeping the selection; several matches are listed; none says the proposal was not found."
   attributes:
     status: automated
-    implementationFormat: automated
   source_reference:
     provenance: manual
     locations:
-      - file: ux/src/components/proposals/__tests__/lineageModel.test.ts
-        symbol: lineageSteps
+      - file: ux/src/components/proposals/__tests__/ProposalIdResolver.test.tsx
   metadata:
-    created_at: 2026-12-14T12:33:12.983Z
-    updated_at: 2026-12-14T12:33:12.983Z
+    created_at: 2026-12-01T14:41:08.714Z
+    updated_at: 2026-12-01T14:41:08.714Z
     version: 1
-testing.testcasesketch.gold-notes-show-a-near-duplicates-reason:
-  id: 0511eff4-0843-4a23-ab20-d648555f7be6
-  path: testing.testcasesketch.gold-notes-show-a-near-duplicates-reason
+testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim:
+  id: 4c9991d1-23c7-472a-b777-e2dec7ad51a2
+  path: testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: Gold Notes Show a Near Duplicate's Reason
-  description: In gold mode the inspector shows a gold element's note when it says more than its tier, as a near-duplicate set's reason does.
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
-        symbol: gold mode > shows the note of a gold element that says more than its tier (a near duplicate)
-  metadata:
-    created_at: 2026-12-14T20:51:42.459Z
-    updated_at: 2026-12-14T20:51:42.459Z
-    version: 1
-testing.testcasesketch.write-gold-folds-a-near-duplicate-into-the-kept-individual:
-  id: f26993c9-2195-4c6f-9cfe-ae5c88181f78
-  path: testing.testcasesketch.write-gold-folds-a-near-duplicate-into-the-kept-individual
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Write-Gold Folds a Near Duplicate into the Kept Individual
-  description: Used as existing, a near duplicate's names become the kept individual's aliases and its relationships move; a class noted also defensible joins acceptable_classes; an excluded label (or one " / " name of it) folded in is no longer excluded; accepted as new it stays apart; undecided sets change nothing.
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/tests/unit/scripts/test_extraction_benchmark_duplicates.py
-        symbol: TestWriteGoldDuplicates
-  metadata:
-    created_at: 2026-12-14T20:51:42.459Z
-    updated_at: 2026-12-14T20:51:42.459Z
-    version: 1
-testing.testcasesketch.check-duplicates-proposes-the-sets-with-the-kept-individual:
-  id: e6015791-cb39-43cf-b4a5-a663befccd5c
-  path: testing.testcasesketch.check-duplicates-proposes-the-sets-with-the-kept-individual
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Check Duplicates Proposes the Sets with the Kept Individual
-  description: check --duplicates refuses sets naming what gold lacks or a class the workspace lacks, makes the gold-check dataset when there is none, puts the kept individuals in first, offers each one to fold in the kept individual as its near match, and stops on an open gold check.
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/tests/unit/scripts/test_extraction_benchmark_duplicates.py
-        symbol: TestCheckDuplicates
-  metadata:
-    created_at: 2026-12-14T20:51:42.459Z
-    updated_at: 2026-12-14T20:51:42.459Z
-    version: 1
-testing.testcasesketch.carried-individuals-reach-later-chunks-relate-calls:
-  id: 5f52f31f-d3de-4da6-b2d2-35f3226e51ef
-  path: testing.testcasesketch.carried-individuals-reach-later-chunks-relate-calls
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: Carried individuals reach later chunks' relate calls
-  description: "Unit, fake extraction service (TestCarryingIndividualsIntoLaterChunks in test_find_then_type_orchestrator.py; TestCarryingIndividuals in test_single_call_orchestrator.py): off by default and for anything but a positive whole number; with carry_individuals N each later chunk's relate call lists its own individuals, then up to N of the nearest earlier chunk's that it does not name, without their passages; a chunk with no individual of its own carries none and gets no relate call; a relationship with a carried individual merges once and does not place it in the carrying chunk; the run's metadata records the setting."
+  name: SME judgment over MCP lands on the existing claim
+  description: "#2021 over MCP: submit_claims records an SME's stated problem (source reviewer, ref conversation:claude-code:<date>); list_claims finds it; judge_claim records their verdict with their name on that claim; judge_claim without adjudicated_by is refused."
   attributes:
     status: implemented
   source_reference:
     provenance: manual
     locations:
-      - file: local-server/tests/unit/domain/pipelines/test_find_then_type_orchestrator.py
-        symbol: TestCarryingIndividualsIntoLaterChunks
-      - file: local-server/tests/unit/domain/pipelines/test_single_call_orchestrator.py
-        symbol: TestCarryingIndividuals
+      - file: local-server/tests/integration/mcp/test_mcp_claim_tools.py
+        symbol: test_an_smes_stated_problem_becomes_a_claim_and_their_judgment_a_verdict
   metadata:
-    created_at: 2026-12-14T20:23:35.840Z
-    updated_at: 2026-12-14T20:23:35.840Z
+    created_at: 2026-12-05T13:11:08.313Z
+    updated_at: 2026-12-05T13:11:08.313Z
     version: 1
-testing.testcasesketch.review-inspector-shows-an-individuals-class-and-attributes:
-  id: e18ebec3-2820-42de-8e6d-05e7e7c1d47a
-  path: testing.testcasesketch.review-inspector-shows-an-individuals-class-and-attributes
+testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits:
+  id: 52e12c37-806a-4776-b6d3-da525f31ab23
+  path: testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: Review inspector shows an individual's class and attributes
-  description: "Vitest (ProposalReviewIndividualAttributes.test.tsx): an individual update of data_properties shows the target individual's class and what it means; each value row shows its attribute's definition and allowed values, an inherited attribute included, and a value for an attribute the class lacks says so; an update that also renames the individual still reads its values; a failed attribute request claims nothing missing; an individual create lists the values it sets with their definitions."
+  name: Split witness fires on Gate D's four splits
+  description: "Unit: the split witness marks 'Torx T20, T25', 'Copper water supply kits WX8X2, WX8X3, WX8X4', 'Straight and Phillips blade screwdriver' and 'Compression nut and ferrule', and its fire rate on single_call's recorded benchmark titles is reported."
+  attributes:
+    status: draft
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/extraction/test_pre_review.py
+        symbol: test_the_witness_marks_every_split_from_gate_d
+  metadata:
+    created_at: 2026-11-22T14:48:32.970Z
+    updated_at: 2026-11-22T14:48:32.970Z
+    version: 1
+testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates:
+  id: e46a759a-8af2-4733-81bc-63f3bc785aca
+  path: testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Spurious Candidates Check Is Told by Its Candidates
+  description: goldCheckOf marks a gold check as a check of the spurious candidates when its metadata holds candidates.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/review/__tests__/goldModel.test.ts
+        symbol: a check of the spurious candidates > is told from a gold check by its candidates
+  metadata:
+    created_at: 2026-12-05T12:27:40.891Z
+    updated_at: 2026-12-05T12:27:40.891Z
+    version: 1
+testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks:
+  id: ad8da969-2056-4135-82f2-f827770b2ad4
+  path: testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Staged fix applies ahead of the change it unblocks
+  description: "pytest: a delete with two blocking rules, one fix staged below it and one above (no free seq): applying all three goes through; a fix not chosen leaves the delete refused; a late fix runs ahead of its change, not after the change that follows it; a fix naming a later create runs after that create, the change after the fix."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/versioning/test_mapping_in_use.py
+        symbol: TestDeletingAMappedClassOnTheMappingsOwnTaxonomy
+  metadata:
+    created_at: 2026-12-03T19:02:58.608Z
+    updated_at: 2026-12-03T19:02:58.608Z
+    version: 1
+testing.testcasesketch.start-the-fix-on-the-owning-taxonomy:
+  id: 48f8737b-e6b5-49a3-9ca2-910773f96507
+  path: testing.testcasesketch.start-the-fix-on-the-owning-taxonomy
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Start the fix on the owning taxonomy
+  description: "Playwright: a delete blocked by a rule of another taxonomy, start a proposal there from the review, see the blocked delete name it as must land first, apply it, and see the delete apply."
   attributes:
     status: automated
     implementationFormat: automated
   source_reference:
     provenance: manual
     locations:
-      - file: ux/src/components/proposals/__tests__/ProposalReviewIndividualAttributes.test.tsx
-        symbol: an individual update's values in the review inspector
-      - file: ux/src/components/proposals/__tests__/ProposalReviewIndividualAttributes.test.tsx
-        symbol: an individual create's values in the review inspector
-  accepted_gaps:
-    - direction: outgoing
-      predicate: tests
-      other_spec_node_id: ux.actioncomponent
-      reason: "The change adds no action: the test reads what the inspector shows."
-      decided_by: agent
-      decided_at: 2026-12-15T13:31:31.221Z
-      changeset: changeset-1797339944226-iriyjh3wd
+      - file: ux/e2e/tests/proposals/start-fix-on-owning-taxonomy.spec.ts
   metadata:
-    created_at: 2026-12-15T13:05:51.628Z
-    updated_at: 2026-12-15T13:05:51.628Z
+    created_at: 2026-12-03T21:15:15.950Z
+    updated_at: 2026-12-03T21:15:15.950Z
     version: 1
-testing.testcasesketch.attribute-values-are-scored-on-found-individuals:
-  id: d9b528a7-33d6-48ba-a3e2-8b69d77cedbf
-  path: testing.testcasesketch.attribute-values-are-scored-on-found-individuals
+testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through:
+  id: 5c47c8c9-1ae7-4098-a6c4-2264e57b4ca6
+  path: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: Attribute values are scored on found individuals
-  description: "tests/unit/test_harness_benchmark.py TestAttributeScoring: values compare on found individuals with a missing one against recall, recall_all is over every gold value, a value gold lacks is wrong, values on spurious predictions are only counted, objects, lists and prose are not scored, a split pools the value counts so a document with none adds no zero, and a boolean never equals a number. TestGoldFiles checks data_evidence quotes sit at their offsets."
+  name: Suggested fix lets an orphaning change through
+  description: "Over REST: a proposal deletes a class a mapping rule names, with a replacement; the proposal read lists a retarget fix; adding it as is through /amend lets the delete apply and the rule ends up naming the new class. Also: a suggested fix lets an allowed-value removal through; another taxonomy's fixes are proposed there first; get_proposal returns the same fixes."
   attributes:
     status: automated
+    implementationFormat: automated
   source_reference:
     provenance: manual
     locations:
-      - file: local-server/tests/unit/test_harness_benchmark.py
-        symbol: TestAttributeScoring
+      - file: local-server/tests/integration/routes/test_mapping_check_routes.py
+        symbol: test_a_suggested_retarget_added_as_is_lets_the_delete_through
   metadata:
-    created_at: 2026-12-15T12:51:10.534Z
-    updated_at: 2026-12-15T12:51:10.534Z
+    created_at: 2026-12-03T14:59:35.908Z
+    updated_at: 2026-12-03T14:59:35.908Z
+    version: 1
+testing.testcasesketch.test-dr-spec-dataset-is-listed-with-its-bundles:
+  id: 5b027d96-db27-4728-bdf5-f7fd83a0344a
+  path: testing.testcasesketch.test-dr-spec-dataset-is-listed-with-its-bundles
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: test_dr_spec_dataset_is_listed_with_its_bundles
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/integration/admin/test_demo_dataset_advocates.py
+        symbol: test_dr_spec_dataset_is_listed_with_its_bundles
+  metadata:
+    created_at: 2026-12-13T19:32:49.225Z
+    updated_at: 2026-12-13T19:32:49.225Z
+    version: 1
+testing.testcasesketch.test-list-demo-datasets-test-each-dataset-says-who-it-is-for:
+  id: dc931c2c-52a6-4f96-8503-33000c8e6c07
+  path: testing.testcasesketch.test-list-demo-datasets-test-each-dataset-says-who-it-is-for
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: TestListDemoDatasets.test_each_dataset_says_who_it_is_for
+  description: The first run offers the datasets for users; dr-spec is for developers (#1939).
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/integration/admin/test_demo_dataset_load.py
+        symbol: TestListDemoDatasets.test_each_dataset_says_who_it_is_for
+  metadata:
+    created_at: 2026-12-13T19:32:49.225Z
+    updated_at: 2026-12-13T19:32:49.225Z
     version: 1
 testing.testcasesketch.the-attribute-check-proposes-values-and-writes-the-verdicts-back:
   id: 69c5ff9e-bcca-430d-a6e3-8496bcc4b85d
@@ -2045,4 +1868,181 @@ testing.testcasesketch.the-attribute-check-proposes-values-and-writes-the-verdic
   metadata:
     created_at: 2026-12-15T12:51:10.534Z
     updated_at: 2026-12-15T12:51:10.534Z
+    version: 1
+testing.testcasesketch.the-header-shows-the-package-version:
+  id: 7975b68a-3203-48fc-9b7c-1934712ceb6f
+  path: testing.testcasesketch.the-header-shows-the-package-version
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: The header shows the package version
+  description: APP_VERSION is ux/package.json's version and APP_VERSION_LABEL is the header's 'v<version> · LOCAL' (#2127).
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/__tests__/appVersion.test.ts
+        symbol: app version
+  metadata:
+    created_at: 2026-12-14T12:33:12.982Z
+    updated_at: 2026-12-14T12:33:12.982Z
+    version: 1
+testing.testcasesketch.unblock-a-delete-from-review:
+  id: beced7b7-21eb-47c7-9c49-21a89457cea2
+  path: testing.testcasesketch.unblock-a-delete-from-review
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Unblock a delete from review
+  description: "E2E: a proposal deletes a class a mapping rule names; on review the reviewer picks Remove rule, the use shows fixed by its seq, and applying the proposal applies the fix and the delete."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/e2e/tests/proposals/review-blocked-rule-fixes.spec.ts
+        symbol: Unblock a delete from review
+  metadata:
+    created_at: 2026-12-03T19:02:58.608Z
+    updated_at: 2026-12-03T19:02:58.608Z
+    version: 1
+testing.testcasesketch.url-sources-refuse-private-addresses:
+  id: 59dd08ad-ad1a-4055-9fb9-eb1f830d2030
+  path: testing.testcasesketch.url-sources-refuse-private-addresses
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: URL sources refuse private addresses
+  description: A direct private URL, a hostname resolving to 127.0.0.1, a redirect to a private address and a rebinding name are all refused without a connection; the reference proxy's origin and allow_private_urls are the only exceptions.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/sources/test_fetcher_private_addresses.py
+  metadata:
+    created_at: 2026-11-24T12:30:16.543Z
+    updated_at: 2026-11-24T12:30:16.543Z
+    version: 1
+testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s:
+  id: 7dd1e7df-7403-4106-969d-46ebd1a51451
+  path: testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: vite.config > does not open the dev server or preview to the network (mode %s)
+  description: vite.config.ts resolves with no server.host or preview.host (so Vite's localhost default applies) in the development, e2e and production modes.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/vite.config.test.ts
+  metadata:
+    created_at: 2026-11-24T12:28:29.186Z
+    updated_at: 2026-11-24T12:28:29.186Z
+    version: 1
+testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule:
+  id: 7c4eb587-9f98-4ec3-a8f2-cebc406a538f
+  path: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Warn when the proposal already changes the rule
+  description: "Vitest for the check (existingRuleChange) and E2E: picking an open proposal that already changes the rule shows the warning with that change; Edit that change instead replaces its operation; Submit is held until the person chooses."
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/editor/__tests__/existingChange.test.ts
+      - file: ux/src/components/mappings/editor/__tests__/ProposeMappingChangeDrawer.test.tsx
+      - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
+  metadata:
+    created_at: 2026-12-03T19:01:39.946Z
+    updated_at: 2026-12-03T19:01:39.946Z
+    version: 1
+testing.testcasesketch.why-proposes-from-the-inspector:
+  id: 7fbd1ccd-8792-4a0b-b877-b41545584d24
+  path: testing.testcasesketch.why-proposes-from-the-inspector
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Why? proposes from the inspector
+  description: "Component test: Why? opens the form, needs a class for 'Another class' and a line, sends the request and shows the proposal it made, with errors clearing as the reviewer types."
+  attributes:
+    status: draft
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
+        symbol: capturing the why (#1995)
+      - file: ux/src/components/proposals/review/__tests__/CaptureWhy.test.tsx
+  metadata:
+    created_at: 2026-12-05T00:29:30.123Z
+    updated_at: 2026-12-05T00:29:30.123Z
+    version: 1
+testing.testcasesketch.write-gold-aliases-every-match:
+  id: 2be4dc51-ab1d-49aa-acec-575acd47e5bc
+  path: testing.testcasesketch.write-gold-aliases-every-match
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Write Gold Aliases Every Match
+  description: write-gold writes a candidate applied as a gold individual it wasn't offered (one landed earlier in the review, or created new by another candidate, in any operation order) as an alias of that individual's gold key, not a new gold individual; a gold element applied as another gold individual merges into it.
+  attributes:
+    status: draft
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/scripts/test_extraction_benchmark_gold_check.py
+        symbol: TestAcceptedAsAnotherGoldIndividual
+      - file: local-server/tests/unit/scripts/test_extraction_benchmark_spurious.py
+        symbol: TestWriteGoldCandidates
+  metadata:
+    created_at: 2026-12-13T16:08:32.252Z
+    updated_at: 2026-12-13T16:08:32.252Z
+    version: 1
+testing.testcasesketch.write-gold-carries-schema-changes-and-scoring-counts-them-apart:
+  id: 65e4d535-9890-4ba6-936e-e39f4cad513f
+  path: testing.testcasesketch.write-gold-carries-schema-changes-and-scoring-counts-them-apart
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Write-gold carries schema changes and scoring counts them apart
+  description: "tests/unit/scripts/test_extraction_benchmark_gold_check.py: rewrite_gold writes schema_change {text, claim_key, intended_class} on an applied individual, an applied relationship and a rejected individual's excluded entry, and keeps an earlier one a later review doesn't repeat; validate_gold refuses one without text; score() counts schema_dependent, schema_dependent_found and schema_dependent_typed without changing the main scores."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/scripts/test_extraction_benchmark_gold_check.py
+        symbol: TestSchemaChange
+  metadata:
+    created_at: 2026-12-13T15:22:15.067Z
+    updated_at: 2026-12-13T15:22:15.067Z
+    version: 1
+testing.testcasesketch.write-gold-folds-a-near-duplicate-into-the-kept-individual:
+  id: f26993c9-2195-4c6f-9cfe-ae5c88181f78
+  path: testing.testcasesketch.write-gold-folds-a-near-duplicate-into-the-kept-individual
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Write-Gold Folds a Near Duplicate into the Kept Individual
+  description: Used as existing, a near duplicate's names become the kept individual's aliases and its relationships move; a class noted also defensible joins acceptable_classes; an excluded label (or one " / " name of it) folded in is no longer excluded; accepted as new it stays apart; undecided sets change nothing.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/scripts/test_extraction_benchmark_duplicates.py
+        symbol: TestWriteGoldDuplicates
+  metadata:
+    created_at: 2026-12-14T20:51:42.459Z
+    updated_at: 2026-12-14T20:51:42.459Z
     version: 1

@@ -1,705 +1,20 @@
-api.response.taxonomy-response:
-  id: 1332a8a9-ba24-45b2-8b52-f71e13328d50
-  path: api.response.taxonomy-response
+api.response.accept-rest-response:
+  id: 9d66c083-cfc1-47cc-bb9c-10b691f956b6
+  path: api.response.accept-rest-response
   spec_node_id: api.response
   type: response
   layer_id: api
-  name: TaxonomyResponse
-  description: Response containing a taxonomy's ID, title, description, and associated concept schemes
+  name: AcceptRestResponse
   attributes:
-    description: API response schema for taxonomy  response
+    description: AcceptRestResponse
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: TaxonomyResponse
+      - file: local-server/adapters/web/schemas/proposal_comparison.py
+        symbol: AcceptRestResponse
   metadata:
-    created_at: 2026-05-08T11:45:49.981Z
-    updated_at: 2026-05-08T11:45:49.981Z
-    version: 1
-api.response.concept-scheme-response:
-  id: 7dc7cf9f-4414-478c-b7e3-f3c00148924e
-  path: api.response.concept-scheme-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ConceptSchemeResponse
-  description: Response containing a concept scheme's ID, title, description, and root concept count
-  attributes:
-    description: API response schema for concept  scheme  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: ConceptSchemeResponse
-  metadata:
-    created_at: 2026-05-08T11:45:50.373Z
-    updated_at: 2026-05-08T11:45:50.373Z
-    version: 1
-api.response.data-property-value-response:
-  id: 9488de98-4e34-41b3-8923-020e42468949
-  path: api.response.data-property-value-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: DataPropertyValueResponse
-  description: Response containing a data property value with property ID, typed value, and unit
-  attributes:
-    description: API response schema for data  property  value  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: DataPropertyValueResponse
-  metadata:
-    created_at: 2026-05-08T11:45:51.535Z
-    updated_at: 2026-05-08T11:45:51.535Z
-    version: 1
-api.response.class-response:
-  id: 249ea622-b2d9-42c4-bb45-ff856ae6eb39
-  path: api.response.class-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ClassResponse
-  description: Response containing an ontology class with ID, label, definition, parent hierarchy, and child count
-  attributes:
-    description: API response schema for class  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: ClassResponse
-  metadata:
-    created_at: 2026-05-08T11:45:57.229Z
-    updated_at: 2026-05-08T11:45:57.229Z
-    version: 1
-api.response.relationship-response:
-  id: 71e9d78d-e6ae-42b2-8637-f5d383d0c91e
-  path: api.response.relationship-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: RelationshipResponse
-  description: Response containing a typed directed relationship between two ontology entities with property definition details
-  attributes:
-    description: API response schema for relationship  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: RelationshipResponse
-  metadata:
-    created_at: 2026-05-08T11:45:57.602Z
-    updated_at: 2026-05-08T11:45:57.602Z
-    version: 1
-api.response.property-definition-response:
-  id: d3244979-e4db-4728-9ab8-e0ca8573270c
-  path: api.response.property-definition-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: PropertyDefinitionResponse
-  description: Response containing a property definition with ID, label, domain/range constraints, and symmetry metadata
-  attributes:
-    description: API response schema for property  definition  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: PropertyDefinitionResponse
-  metadata:
-    created_at: 2026-05-08T11:45:57.988Z
-    updated_at: 2026-05-08T11:45:57.988Z
-    version: 1
-api.response.individual-response:
-  id: db77feb0-bfad-4082-8787-3f3f8fa57101
-  path: api.response.individual-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: IndividualResponse
-  description: Response containing a named ontology individual with class memberships, lexical senses, and property values
-  attributes:
-    description: API response schema for individual  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: IndividualResponse
-  metadata:
-    created_at: 2026-05-08T11:45:58.372Z
-    updated_at: 2026-05-08T11:45:58.372Z
-    version: 1
-api.response.versioning-change-event-response:
-  id: 7e0b00aa-4c5f-4acb-b543-8f0bd834cd2f
-  path: api.response.versioning-change-event-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: VersioningChangeEventResponse
-  description: Response containing a versioning change event with operation type, entity reference, before/after state, and author
-  attributes:
-    description: API response schema for versioning  change  event  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/versioning.py
-        symbol: VersioningChangeEventResponse
-  metadata:
-    created_at: 2026-05-08T11:46:11.684Z
-    updated_at: 2026-05-08T11:46:11.684Z
-    version: 1
-api.response.change-history-response:
-  id: 99516707-3be6-4d2b-8b77-fa205039c22f
-  path: api.response.change-history-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ChangeHistoryResponse
-  description: Response containing paginated change history for an entity with ordered change events
-  attributes:
-    description: API response schema for change  history  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/versioning.py
-        symbol: ChangeHistoryResponse
-  metadata:
-    created_at: 2026-05-08T11:46:12.448Z
-    updated_at: 2026-05-08T11:46:12.448Z
-    version: 1
-api.response.sync-status-response:
-  id: c8d39b3c-9294-4af7-b681-a14ddaa0fe29
-  path: api.response.sync-status-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: SyncStatusResponse
-  description: Response containing current sync status with remote, including last sync time and pending change count
-  attributes:
-    description: API response schema for sync  status  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/versioning.py
-        symbol: SyncStatusResponse
-  metadata:
-    created_at: 2026-05-08T11:46:20.235Z
-    updated_at: 2026-05-08T11:46:20.235Z
-    version: 1
-api.response.sync-result-response:
-  id: 60f5104a-18d8-4cd1-82df-79afadc3866a
-  path: api.response.sync-result-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: SyncResultResponse
-  description: Response containing the result of a sync operation with pushed/pulled entity counts and conflict summary
-  attributes:
-    description: API response schema for sync  result  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/versioning.py
-        symbol: SyncResultResponse
-  metadata:
-    created_at: 2026-05-08T11:46:20.677Z
-    updated_at: 2026-05-08T11:46:20.677Z
-    version: 1
-api.response.knowledge-graph-response:
-  id: e51cd8cd-b110-4dd0-8739-811776d1feec
-  path: api.response.knowledge-graph-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: KnowledgeGraphResponse
-  description: Response containing the full in-memory knowledge graph with nodes, edges, and metadata
-  attributes:
-    description: API response schema for knowledge  graph  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/graph.py
-        symbol: KnowledgeGraphResponse
-  metadata:
-    created_at: 2026-05-08T11:46:33.709Z
-    updated_at: 2026-05-08T11:46:33.709Z
-    version: 1
-api.response.graph-metrics-response:
-  id: 0734a89c-8044-4840-823e-76f2fca2ec24
-  path: api.response.graph-metrics-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: GraphMetricsResponse
-  description: Response containing computed graph metrics including node count, edge count, density, diameter, and clustering coefficient
-  attributes:
-    description: API response schema for graph  metrics  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/graph.py
-        symbol: GraphMetricsResponse
-  metadata:
-    created_at: 2026-05-08T11:46:34.153Z
-    updated_at: 2026-05-08T11:46:34.153Z
-    version: 1
-api.response.path-result-response:
-  id: f0dd7bae-ecac-49c0-8249-8c663b029ed3
-  path: api.response.path-result-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: PathResultResponse
-  description: Response containing shortest path results between two nodes with node sequence and path length
-  attributes:
-    description: API response schema for path  result  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/graph.py
-        symbol: PathResultResponse
-  metadata:
-    created_at: 2026-05-08T11:46:34.797Z
-    updated_at: 2026-05-08T11:46:34.797Z
-    version: 1
-api.response.centrality-response:
-  id: 32d26798-275d-4571-a6d0-e707a753446f
-  path: api.response.centrality-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: CentralityResponse
-  description: Response containing node centrality scores (degree, betweenness, pagerank) for knowledge graph nodes
-  attributes:
-    description: API response schema for centrality  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/graph.py
-        symbol: CentralityResponse
-  metadata:
-    created_at: 2026-05-08T11:46:40.982Z
-    updated_at: 2026-05-08T11:46:40.982Z
-    version: 1
-api.response.communities-response:
-  id: 6b9edade-0f08-49e5-892b-cef4b3013cb3
-  path: api.response.communities-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: CommunitiesResponse
-  description: Response containing detected graph communities with member node IDs and community metadata
-  attributes:
-    description: API response schema for communities  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/graph.py
-        symbol: CommunitiesResponse
-  metadata:
-    created_at: 2026-05-08T11:46:41.387Z
-    updated_at: 2026-05-08T11:46:41.387Z
-    version: 1
-api.response.neighbors-response:
-  id: 687142da-34ad-4761-9fe2-a2d049a5a730
-  path: api.response.neighbors-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: NeighborsResponse
-  description: Response containing direct neighbors of a node with relationship type and direction
-  attributes:
-    description: API response schema for neighbors  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/graph.py
-        symbol: NeighborsResponse
-  metadata:
-    created_at: 2026-05-08T11:46:41.788Z
-    updated_at: 2026-05-08T11:46:41.788Z
-    version: 1
-api.response.cycle-check-response:
-  id: e4db7993-00d0-4f12-996c-36b28d8c7b38
-  path: api.response.cycle-check-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: CycleCheckResponse
-  description: Response indicating whether directed cycles exist from a starting node with cycle path details
-  attributes:
-    description: API response schema for cycle  check  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/graph.py
-        symbol: CycleCheckResponse
-  metadata:
-    created_at: 2026-05-08T11:46:42.193Z
-    updated_at: 2026-05-08T11:46:42.193Z
-    version: 1
-api.response.sparqlresponse:
-  id: 9b32d425-1670-4d5e-86e5-1ec20d5c5455
-  path: api.response.sparqlresponse
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: SPARQLResponse
-  description: Response containing SPARQL query results as variable bindings with row count
-  attributes:
-    description: API response schema for sparqlresponse
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/graph.py
-        symbol: SPARQLResponse
-  metadata:
-    created_at: 2026-05-08T11:46:42.637Z
-    updated_at: 2026-05-08T11:46:42.637Z
-    version: 1
-api.response.triples-response:
-  id: ce676f09-b109-494e-83f8-2e6fc57e98e5
-  path: api.response.triples-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: TriplesResponse
-  description: Response containing a collection of RDF triples extracted from the knowledge graph
-  attributes:
-    description: API response schema for triples  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/graph.py
-        symbol: TriplesResponse
-  metadata:
-    created_at: 2026-05-08T11:46:49.639Z
-    updated_at: 2026-05-08T11:46:49.639Z
-    version: 1
-api.response.triple-count-response:
-  id: d8276447-b2c0-43c0-9b90-f90a7947f39c
-  path: api.response.triple-count-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: TripleCountResponse
-  description: Response containing the total count of RDF triples in the knowledge graph
-  attributes:
-    description: API response schema for triple  count  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/graph.py
-        symbol: TripleCountResponse
-  metadata:
-    created_at: 2026-05-08T11:46:50.389Z
-    updated_at: 2026-05-08T11:46:50.389Z
-    version: 1
-api.response.degree-distribution-response:
-  id: eac51686-e3d6-40e7-8d2b-fb9e05e0c48c
-  path: api.response.degree-distribution-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: DegreeDistributionResponse
-  description: Response containing the degree distribution histogram of the knowledge graph
-  attributes:
-    description: API response schema for degree  distribution  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/graph.py
-        symbol: DegreeDistributionResponse
-  metadata:
-    created_at: 2026-05-08T11:46:50.995Z
-    updated_at: 2026-05-08T11:46:50.995Z
-    version: 1
-api.response.subgraph-data-response:
-  id: c2cb88c5-a0be-49f9-890b-19b6957a8419
-  path: api.response.subgraph-data-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: SubgraphDataResponse
-  description: Response containing subgraph node and edge data for a given node set and depth
-  attributes:
-    description: API response schema for subgraph  data  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/graph.py
-        symbol: SubgraphDataResponse
-  metadata:
-    created_at: 2026-05-08T11:46:51.436Z
-    updated_at: 2026-05-08T11:46:51.436Z
-    version: 1
-api.response.subgraph-result-response:
-  id: bc57a579-b712-40d4-9d32-5d1b9a0988fd
-  path: api.response.subgraph-result-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: SubgraphResultResponse
-  description: Response containing the result of a subgraph extraction with node/edge counts and data
-  attributes:
-    description: API response schema for subgraph  result  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/graph.py
-        symbol: SubgraphResultResponse
-  metadata:
-    created_at: 2026-05-08T11:46:51.861Z
-    updated_at: 2026-05-08T11:46:51.861Z
-    version: 1
-api.response.resolution-record-response:
-  id: c4badd9f-ac13-4aac-b73a-60e6a45ec19a
-  path: api.response.resolution-record-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ResolutionRecordResponse
-  description: Response recording the resolution applied to an import conflict with resolution strategy
-  attributes:
-    description: API response schema for resolution  record  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/interchange.py
-        symbol: ResolutionRecordResponse
-  metadata:
-    created_at: 2026-05-08T11:47:01.625Z
-    updated_at: 2026-05-08T11:47:01.625Z
-    version: 1
-api.response.import-plan-response:
-  id: 6c7ca586-b08e-4431-9fb8-daf304028acf
-  path: api.response.import-plan-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ImportPlanResponse
-  description: Response containing a preview import plan with entity counts, conflicts, and resolution recommendations
-  attributes:
-    description: API response schema for import  plan  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/interchange.py
-        symbol: ImportPlanResponse
-  metadata:
-    created_at: 2026-05-08T11:47:06.232Z
-    updated_at: 2026-05-08T11:47:06.232Z
-    version: 1
-api.response.import-run-response:
-  id: 851105ee-f5c2-4e04-ae60-2363f01e97c1
-  path: api.response.import-run-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ImportRunResponse
-  description: Response containing the result of an executed import with imported, skipped, and conflicted entity counts
-  attributes:
-    description: API response schema for import  run  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/interchange.py
-        symbol: ImportRunResponse
-  metadata:
-    created_at: 2026-05-08T11:47:06.719Z
-    updated_at: 2026-05-08T11:47:06.719Z
-    version: 1
-api.response.interchange-change-event-response:
-  id: 56d2d4a4-3c1b-4787-8d73-d9a4099ebfe2
-  path: api.response.interchange-change-event-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: InterchangeChangeEventResponse
-  description: Response containing a change event generated during an interchange import or export operation
-  attributes:
-    description: API response schema for interchange  change  event  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/interchange.py
-        symbol: InterchangeChangeEventResponse
-  metadata:
-    created_at: 2026-05-08T11:47:07.214Z
-    updated_at: 2026-05-08T11:47:07.214Z
-    version: 1
-api.response.reference-search-response-schema:
-  id: f70ef0d4-67dd-402d-a9fe-8df88ec94f51
-  path: api.response.reference-search-response-schema
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ReferenceSearchResponseSchema
-  description: Response containing external reference search results with total count; sources_failed lists each source that failed or timed out with the reason, and the other sources' results still come back.
-  attributes:
-    description: API response schema for reference  search  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/reference.py
-        symbol: ReferenceSearchResponseSchema
-  metadata:
-    created_at: 2026-05-08T11:47:16.118Z
-    updated_at: 2026-05-08T11:47:16.118Z
-    version: 1
-api.response.reference-relations-response-schema:
-  id: fe83b92b-a4ec-44bf-ab52-45d0f9ae65ec
-  path: api.response.reference-relations-response-schema
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ReferenceRelationsResponseSchema
-  description: Response containing typed relations for a concept from external knowledge sources; sources_failed lists each source that failed or timed out with the reason, and the other sources' relations still come back.
-  attributes:
-    description: API response schema for reference  relations  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/reference.py
-        symbol: ReferenceRelationsResponseSchema
-  metadata:
-    created_at: 2026-05-08T11:47:20.783Z
-    updated_at: 2026-05-08T11:47:20.783Z
-    version: 1
-api.response.reference-status-response-schema:
-  id: 5cc09393-8536-45d6-88c4-b8b1f4591847
-  path: api.response.reference-status-response-schema
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ReferenceStatusResponseSchema
-  description: Response containing the status of all configured external reference sources
-  attributes:
-    description: API response schema for reference  status  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/reference.py
-        symbol: ReferenceStatusResponseSchema
-  metadata:
-    created_at: 2026-05-08T11:47:21.725Z
-    updated_at: 2026-05-08T11:47:21.725Z
-    version: 1
-api.response.extraction-result-schema:
-  id: 0aa0dc56-d469-4b2c-affd-079097fc3812
-  path: api.response.extraction-result-schema
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ExtractionResultSchema
-  description: Response containing extraction results organized by layer with extracted entities and confidence scores
-  attributes:
-    description: API response schema for extraction  result
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/extraction.py
-        symbol: ExtractionResultSchema
-  metadata:
-    created_at: 2026-05-08T11:47:30.299Z
-    updated_at: 2026-05-08T11:47:30.299Z
-    version: 1
-api.response.system-health-response:
-  id: 543de7d0-1547-4788-ab37-6fa8a2e79910
-  path: api.response.system-health-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: SystemHealthResponse
-  description: Response containing overall system health status with per-service health checks and uptime
-  attributes:
-    description: API response schema for system  health  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/admin.py
-        symbol: SystemHealthResponse
-  metadata:
-    created_at: 2026-05-08T11:47:37.845Z
-    updated_at: 2026-05-08T11:47:37.845Z
-    version: 1
-api.response.database-health-response:
-  id: 4d776d34-0f3e-4104-af2d-4a26c0cfc3a6
-  path: api.response.database-health-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: DatabaseHealthResponse
-  description: Response containing database health details including connection status, size, and migration version
-  attributes:
-    description: API response schema for database  health  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/admin.py
-        symbol: DatabaseHealthResponse
-  metadata:
-    created_at: 2026-05-08T11:47:38.388Z
-    updated_at: 2026-05-08T11:47:38.388Z
-    version: 1
-api.response.service-metrics-response:
-  id: d2c1f430-41b2-485d-bc45-54d4527e6669
-  path: api.response.service-metrics-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ServiceMetricsResponse
-  description: Response containing service-level metrics including request counts, error rates, and latency percentiles
-  attributes:
-    description: API response schema for service  metrics  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/admin.py
-        symbol: ServiceMetricsResponse
-  metadata:
-    created_at: 2026-05-08T11:47:38.870Z
-    updated_at: 2026-05-08T11:47:38.870Z
-    version: 1
-api.response.component-status-response:
-  id: fae1bcf8-68be-44ca-8914-eaee5b73ecd1
-  path: api.response.component-status-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ComponentStatusResponse
-  description: Response containing the operational status of a named system component with details
-  attributes:
-    description: API response schema for component  status  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/admin.py
-        symbol: ComponentStatusResponse
-  metadata:
-    created_at: 2026-05-08T11:47:39.356Z
-    updated_at: 2026-05-08T11:47:39.356Z
-    version: 1
-api.response.background-task-summary-response:
-  id: 2d4159e0-f885-41c4-8687-b2d1afb028bd
-  path: api.response.background-task-summary-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: BackgroundTaskSummaryResponse
-  description: Response containing a summary of background task statuses with counts by state
-  attributes:
-    description: API response schema for background  task  summary  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/admin.py
-        symbol: BackgroundTaskSummaryResponse
-  metadata:
-    created_at: 2026-05-08T11:47:44.527Z
-    updated_at: 2026-05-08T11:47:44.527Z
+    created_at: 2026-11-19T15:15:02.501Z
+    updated_at: 2026-11-19T15:15:02.501Z
     version: 1
 api.response.app-configuration-response:
   id: 03db0c6d-af8c-4a97-b75f-406bbb9b4ad0
@@ -719,81 +34,6 @@ api.response.app-configuration-response:
   metadata:
     created_at: 2026-05-08T11:47:44.997Z
     updated_at: 2026-05-08T11:47:44.997Z
-    version: 1
-api.response.background-task-response:
-  id: a82c9e82-a1a4-417e-97a1-cee7f9022c42
-  path: api.response.background-task-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: BackgroundTaskResponse
-  description: Response containing a background task's ID, status, progress percentage, and result or error details
-  attributes:
-    description: API response schema for background  task  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/admin.py
-        symbol: BackgroundTaskResponse
-  metadata:
-    created_at: 2026-05-08T11:47:45.465Z
-    updated_at: 2026-05-08T11:47:45.465Z
-    version: 1
-api.response.pipeline-configuration-response:
-  id: e8cfe0d0-87d1-4e11-9cc4-638c2077dfef
-  path: api.response.pipeline-configuration-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: PipelineConfigurationResponse
-  description: Response containing a pipeline configuration with ID, name, provider, model, and parameter settings
-  attributes:
-    description: API response schema for pipeline  configuration  response
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/pipelines.py
-        symbol: PipelineConfigurationResponse
-  metadata:
-    created_at: 2026-05-08T11:47:52.839Z
-    updated_at: 2026-05-08T11:47:52.839Z
-    version: 1
-api.response.publish-diff-stats:
-  id: 4da5b8b1-0dd8-4e7a-9a3b-88b618c7d54a
-  path: api.response.publish-diff-stats
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: PublishDiffStats
-  description: "Statistics about differences between draft and published taxonomy state: added, modified, removed class counts"
-  attributes:
-    description: Publish diff statistics with added, modified, removed counts
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/ontology.py
-        symbol: PublishDiffStats
-  metadata:
-    created_at: 2026-05-11T12:03:00.105Z
-    updated_at: 2026-05-11T12:03:00.105Z
-    version: 1
-api.response.accept-rest-response:
-  id: 9d66c083-cfc1-47cc-bb9c-10b691f956b6
-  path: api.response.accept-rest-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: AcceptRestResponse
-  attributes:
-    description: AcceptRestResponse
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/proposal_comparison.py
-        symbol: AcceptRestResponse
-  metadata:
-    created_at: 2026-11-19T15:15:02.501Z
-    updated_at: 2026-11-19T15:15:02.501Z
     version: 1
 api.response.apply-run-response:
   id: d8af6f67-25c6-44ae-8d6c-b950b62a4f61
@@ -849,6 +89,44 @@ api.response.attribute-definition-response:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
+api.response.background-task-response:
+  id: a82c9e82-a1a4-417e-97a1-cee7f9022c42
+  path: api.response.background-task-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: BackgroundTaskResponse
+  description: Response containing a background task's ID, status, progress percentage, and result or error details
+  attributes:
+    description: API response schema for background  task  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/admin.py
+        symbol: BackgroundTaskResponse
+  metadata:
+    created_at: 2026-05-08T11:47:45.465Z
+    updated_at: 2026-05-08T11:47:45.465Z
+    version: 1
+api.response.background-task-summary-response:
+  id: 2d4159e0-f885-41c4-8687-b2d1afb028bd
+  path: api.response.background-task-summary-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: BackgroundTaskSummaryResponse
+  description: Response containing a summary of background task statuses with counts by state
+  attributes:
+    description: API response schema for background  task  summary  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/admin.py
+        symbol: BackgroundTaskSummaryResponse
+  metadata:
+    created_at: 2026-05-08T11:47:44.527Z
+    updated_at: 2026-05-08T11:47:44.527Z
+    version: 1
 api.response.batch-response:
   id: f5af0e9a-c963-4fac-8f5f-b93a7537ae69
   path: api.response.batch-response
@@ -866,6 +144,25 @@ api.response.batch-response:
   metadata:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
+    version: 1
+api.response.bulk-filter-response:
+  id: f8f8ab29-3c14-401e-a3ad-4f18c9a396ea
+  path: api.response.bulk-filter-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: BulkFilterResponse
+  description: "The bulk filter an individual operation was expanded from, on ProposedOperationResponse.bulk: op, class_id and its title, to_class_id and its title, dataset_id. Null for any other operation."
+  attributes:
+    description: The bulk filter an operation came from, or null.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/schemas/proposals.py
+        symbol: BulkFilterResponse
+  metadata:
+    created_at: 2026-12-13T17:47:18.219Z
+    updated_at: 2026-12-13T17:47:18.219Z
     version: 1
 api.response.bundle-import-response:
   id: 2ecb3a14-5e2c-45b9-8a68-479f6d652044
@@ -902,6 +199,63 @@ api.response.cancel-batch-response:
   metadata:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
+    version: 1
+api.response.candidate-item:
+  id: 1644bf64-8126-4770-8b4c-d08a4d81e969
+  path: api.response.candidate-item
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: CandidateItem
+  description: "A pipeline run's candidate, discriminated by candidate_type: schema class, property, attribute or connection, triple, grounding or refinement candidate."
+  attributes:
+    description: List of a run's candidates (discriminated union on candidate_type)
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/pipelines.py
+        symbol: CandidateItem
+  metadata:
+    created_at: 2026-11-19T15:45:33.526Z
+    updated_at: 2026-11-19T15:45:33.526Z
+    version: 1
+api.response.centrality-response:
+  id: 32d26798-275d-4571-a6d0-e707a753446f
+  path: api.response.centrality-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: CentralityResponse
+  description: Response containing node centrality scores (degree, betweenness, pagerank) for knowledge graph nodes
+  attributes:
+    description: API response schema for centrality  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/graph.py
+        symbol: CentralityResponse
+  metadata:
+    created_at: 2026-05-08T11:46:40.982Z
+    updated_at: 2026-05-08T11:46:40.982Z
+    version: 1
+api.response.change-history-response:
+  id: 99516707-3be6-4d2b-8b77-fa205039c22f
+  path: api.response.change-history-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ChangeHistoryResponse
+  description: Response containing paginated change history for an entity with ordered change events
+  attributes:
+    description: API response schema for change  history  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/versioning.py
+        symbol: ChangeHistoryResponse
+  metadata:
+    created_at: 2026-05-08T11:46:12.448Z
+    updated_at: 2026-05-08T11:46:12.448Z
     version: 1
 api.response.change-proposal-response:
   id: 2f4dc526-a1c7-40c9-8173-5cc609b51427
@@ -940,6 +294,24 @@ api.response.chat-status-response:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
+api.response.claim-categories-response:
+  id: 51dcc2d6-c11c-41c3-93e7-2510ed0b6895
+  path: api.response.claim-categories-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ClaimCategoriesResponse
+  attributes:
+    description: "categories: category -> when it applies, in the configuration's order"
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/schemas/claims.py
+        symbol: ClaimCategoriesResponse
+  metadata:
+    created_at: 2026-12-03T15:49:42.225Z
+    updated_at: 2026-12-03T15:49:42.225Z
+    version: 1
 api.response.claim-response:
   id: 04bcd33f-d774-4ac1-8d2c-7618c050ee09
   path: api.response.claim-response
@@ -976,6 +348,82 @@ api.response.class-counts-response:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
+api.response.class-response:
+  id: 249ea622-b2d9-42c4-bb45-ff856ae6eb39
+  path: api.response.class-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ClassResponse
+  description: Response containing an ontology class with ID, label, definition, parent hierarchy, and child count
+  attributes:
+    description: API response schema for class  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: ClassResponse
+  metadata:
+    created_at: 2026-05-08T11:45:57.229Z
+    updated_at: 2026-05-08T11:45:57.229Z
+    version: 1
+api.response.communities-response:
+  id: 6b9edade-0f08-49e5-892b-cef4b3013cb3
+  path: api.response.communities-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: CommunitiesResponse
+  description: Response containing detected graph communities with member node IDs and community metadata
+  attributes:
+    description: API response schema for communities  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/graph.py
+        symbol: CommunitiesResponse
+  metadata:
+    created_at: 2026-05-08T11:46:41.387Z
+    updated_at: 2026-05-08T11:46:41.387Z
+    version: 1
+api.response.component-status-response:
+  id: fae1bcf8-68be-44ca-8914-eaee5b73ecd1
+  path: api.response.component-status-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ComponentStatusResponse
+  description: Response containing the operational status of a named system component with details
+  attributes:
+    description: API response schema for component  status  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/admin.py
+        symbol: ComponentStatusResponse
+  metadata:
+    created_at: 2026-05-08T11:47:39.356Z
+    updated_at: 2026-05-08T11:47:39.356Z
+    version: 1
+api.response.concept-scheme-response:
+  id: 7dc7cf9f-4414-478c-b7e3-f3c00148924e
+  path: api.response.concept-scheme-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ConceptSchemeResponse
+  description: Response containing a concept scheme's ID, title, description, and root concept count
+  attributes:
+    description: API response schema for concept  scheme  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: ConceptSchemeResponse
+  metadata:
+    created_at: 2026-05-08T11:45:50.373Z
+    updated_at: 2026-05-08T11:45:50.373Z
+    version: 1
 api.response.conversation-detail-response:
   id: fe32f1ff-a243-4ed7-bb58-dd2e0eac7ee1
   path: api.response.conversation-detail-response
@@ -1011,6 +459,63 @@ api.response.conversation-response:
   metadata:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
+    version: 1
+api.response.cycle-check-response:
+  id: e4db7993-00d0-4f12-996c-36b28d8c7b38
+  path: api.response.cycle-check-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: CycleCheckResponse
+  description: Response indicating whether directed cycles exist from a starting node with cycle path details
+  attributes:
+    description: API response schema for cycle  check  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/graph.py
+        symbol: CycleCheckResponse
+  metadata:
+    created_at: 2026-05-08T11:46:42.193Z
+    updated_at: 2026-05-08T11:46:42.193Z
+    version: 1
+api.response.data-property-value-response:
+  id: 9488de98-4e34-41b3-8923-020e42468949
+  path: api.response.data-property-value-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: DataPropertyValueResponse
+  description: Response containing a data property value with property ID, typed value, and unit
+  attributes:
+    description: API response schema for data  property  value  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: DataPropertyValueResponse
+  metadata:
+    created_at: 2026-05-08T11:45:51.535Z
+    updated_at: 2026-05-08T11:45:51.535Z
+    version: 1
+api.response.database-health-response:
+  id: 4d776d34-0f3e-4104-af2d-4a26c0cfc3a6
+  path: api.response.database-health-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: DatabaseHealthResponse
+  description: Response containing database health details including connection status, size, and migration version
+  attributes:
+    description: API response schema for database  health  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/admin.py
+        symbol: DatabaseHealthResponse
+  metadata:
+    created_at: 2026-05-08T11:47:38.388Z
+    updated_at: 2026-05-08T11:47:38.388Z
     version: 1
 api.response.dataset-deletion-response:
   id: 3dcf17f3-33f2-4bbc-af67-531ff8384dc8
@@ -1065,6 +570,25 @@ api.response.decision-model-list-response:
   metadata:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
+    version: 1
+api.response.degree-distribution-response:
+  id: eac51686-e3d6-40e7-8d2b-fb9e05e0c48c
+  path: api.response.degree-distribution-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: DegreeDistributionResponse
+  description: Response containing the degree distribution histogram of the knowledge graph
+  attributes:
+    description: API response schema for degree  distribution  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/graph.py
+        symbol: DegreeDistributionResponse
+  metadata:
+    created_at: 2026-05-08T11:46:50.995Z
+    updated_at: 2026-05-08T11:46:50.995Z
     version: 1
 api.response.demo-dataset-descriptor-response:
   id: 3f9ac492-100e-47da-9e3c-d67cdc3e8e93
@@ -1139,6 +663,63 @@ api.response.entity-source-response:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
+api.response.extraction-result-schema:
+  id: 0aa0dc56-d469-4b2c-affd-079097fc3812
+  path: api.response.extraction-result-schema
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ExtractionResultSchema
+  description: Response containing extraction results organized by layer with extracted entities and confidence scores
+  attributes:
+    description: API response schema for extraction  result
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/extraction.py
+        symbol: ExtractionResultSchema
+  metadata:
+    created_at: 2026-05-08T11:47:30.299Z
+    updated_at: 2026-05-08T11:47:30.299Z
+    version: 1
+api.response.gold-decision-response:
+  id: 0f1e23c6-0895-43ea-83fd-e4636e345fe3
+  path: api.response.gold-decision-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: GoldDecisionResponse
+  description: One reviewer or policy decision on a proposal operation (gold), returned in a paged list and the JSONL export; carries the origin (pipeline, version, model) of the proposal it decides, and its annotations, with schema_change {claim_id, claim_key, text, intended_class} when the review flagged one (#2131).
+  attributes:
+    description: One reviewer or policy decision on a proposal operation (gold)
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/proposals.py
+        symbol: GoldDecisionResponse
+  metadata:
+    created_at: 2026-11-19T15:45:33.526Z
+    updated_at: 2026-11-19T15:45:33.526Z
+    version: 1
+api.response.graph-metrics-response:
+  id: 0734a89c-8044-4840-823e-76f2fca2ec24
+  path: api.response.graph-metrics-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: GraphMetricsResponse
+  description: Response containing computed graph metrics including node count, edge count, density, diameter, and clustering coefficient
+  attributes:
+    description: API response schema for graph  metrics  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/graph.py
+        symbol: GraphMetricsResponse
+  metadata:
+    created_at: 2026-05-08T11:46:34.153Z
+    updated_at: 2026-05-08T11:46:34.153Z
+    version: 1
 api.response.graph-view-response:
   id: 93be7c32-2310-4967-a3ea-c9547045a2ef
   path: api.response.graph-view-response
@@ -1193,6 +774,101 @@ api.response.implementation-response:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
+api.response.import-plan-response:
+  id: 6c7ca586-b08e-4431-9fb8-daf304028acf
+  path: api.response.import-plan-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ImportPlanResponse
+  description: Response containing a preview import plan with entity counts, conflicts, and resolution recommendations
+  attributes:
+    description: API response schema for import  plan  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/interchange.py
+        symbol: ImportPlanResponse
+  metadata:
+    created_at: 2026-05-08T11:47:06.232Z
+    updated_at: 2026-05-08T11:47:06.232Z
+    version: 1
+api.response.import-run-response:
+  id: 851105ee-f5c2-4e04-ae60-2363f01e97c1
+  path: api.response.import-run-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ImportRunResponse
+  description: Response containing the result of an executed import with imported, skipped, and conflicted entity counts
+  attributes:
+    description: API response schema for import  run  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/interchange.py
+        symbol: ImportRunResponse
+  metadata:
+    created_at: 2026-05-08T11:47:06.719Z
+    updated_at: 2026-05-08T11:47:06.719Z
+    version: 1
+api.response.individual-response:
+  id: db77feb0-bfad-4082-8787-3f3f8fa57101
+  path: api.response.individual-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: IndividualResponse
+  description: Response containing a named ontology individual with class memberships, lexical senses, and property values
+  attributes:
+    description: API response schema for individual  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: IndividualResponse
+  metadata:
+    created_at: 2026-05-08T11:45:58.372Z
+    updated_at: 2026-05-08T11:45:58.372Z
+    version: 1
+api.response.interchange-change-event-response:
+  id: 56d2d4a4-3c1b-4787-8d73-d9a4099ebfe2
+  path: api.response.interchange-change-event-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: InterchangeChangeEventResponse
+  description: Response containing a change event generated during an interchange import or export operation
+  attributes:
+    description: API response schema for interchange  change  event  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/interchange.py
+        symbol: InterchangeChangeEventResponse
+  metadata:
+    created_at: 2026-05-08T11:47:07.214Z
+    updated_at: 2026-05-08T11:47:07.214Z
+    version: 1
+api.response.knowledge-graph-response:
+  id: e51cd8cd-b110-4dd0-8739-811776d1feec
+  path: api.response.knowledge-graph-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: KnowledgeGraphResponse
+  description: Response containing the full in-memory knowledge graph with nodes, edges, and metadata
+  attributes:
+    description: API response schema for knowledge  graph  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/graph.py
+        symbol: KnowledgeGraphResponse
+  metadata:
+    created_at: 2026-05-08T11:46:33.709Z
+    updated_at: 2026-05-08T11:46:33.709Z
+    version: 1
 api.response.mcp-connection-response:
   id: 6effcfd9-b081-47f8-9bee-fe0d81ceb2a3
   path: api.response.mcp-connection-response
@@ -1211,6 +887,63 @@ api.response.mcp-connection-response:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
+api.response.model-price-view:
+  id: 586574cc-4618-4b7f-bd3b-2ce4bb4fc6e9
+  path: api.response.model-price-view
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ModelPriceView
+  description: The price a configuration's model has, per million tokens, shown on a pipeline configuration.
+  attributes:
+    description: "USD per million tokens: input, cache_read and output."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/schemas/pipelines.py
+        symbol: ModelPriceView
+  metadata:
+    created_at: 2026-12-04T17:39:20.020Z
+    updated_at: 2026-12-04T17:39:20.020Z
+    version: 1
+api.response.neighbors-response:
+  id: 687142da-34ad-4761-9fe2-a2d049a5a730
+  path: api.response.neighbors-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: NeighborsResponse
+  description: Response containing direct neighbors of a node with relationship type and direction
+  attributes:
+    description: API response schema for neighbors  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/graph.py
+        symbol: NeighborsResponse
+  metadata:
+    created_at: 2026-05-08T11:46:41.788Z
+    updated_at: 2026-05-08T11:46:41.788Z
+    version: 1
+api.response.operation-count-response:
+  id: 20d94c65-2473-47c0-ac59-4c8321d910e7
+  path: api.response.operation-count-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: Operation Count Response
+  description: One OperationCount in ChangeProposalResponse.counts.
+  attributes:
+    description: How many of the proposal's operations share this op, kind, status and scope.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/schemas/proposals.py
+        symbol: OperationCountResponse
+  metadata:
+    created_at: 2026-11-24T12:34:43.018Z
+    updated_at: 2026-11-24T12:34:43.018Z
+    version: 1
 api.response.pair-decision-response:
   id: c79d9120-cdea-48a1-9f57-6e37a681d04e
   path: api.response.pair-decision-response
@@ -1228,6 +961,44 @@ api.response.pair-decision-response:
   metadata:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
+    version: 1
+api.response.path-result-response:
+  id: f0dd7bae-ecac-49c0-8249-8c663b029ed3
+  path: api.response.path-result-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: PathResultResponse
+  description: Response containing shortest path results between two nodes with node sequence and path length
+  attributes:
+    description: API response schema for path  result  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/graph.py
+        symbol: PathResultResponse
+  metadata:
+    created_at: 2026-05-08T11:46:34.797Z
+    updated_at: 2026-05-08T11:46:34.797Z
+    version: 1
+api.response.pipeline-configuration-response:
+  id: e8cfe0d0-87d1-4e11-9cc4-638c2077dfef
+  path: api.response.pipeline-configuration-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: PipelineConfigurationResponse
+  description: Response containing a pipeline configuration with ID, name, provider, model, and parameter settings
+  attributes:
+    description: API response schema for pipeline  configuration  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/pipelines.py
+        symbol: PipelineConfigurationResponse
+  metadata:
+    created_at: 2026-05-08T11:47:52.839Z
+    updated_at: 2026-05-08T11:47:52.839Z
     version: 1
 api.response.pipeline-run-response:
   id: 02ffb4ab-8f0b-4dd9-82b1-7e338e75db85
@@ -1284,6 +1055,25 @@ api.response.predicate-response:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
+api.response.property-definition-response:
+  id: d3244979-e4db-4728-9ab8-e0ca8573270c
+  path: api.response.property-definition-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: PropertyDefinitionResponse
+  description: Response containing a property definition with ID, label, domain/range constraints, and symmetry metadata
+  attributes:
+    description: API response schema for property  definition  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: PropertyDefinitionResponse
+  metadata:
+    created_at: 2026-05-08T11:45:57.988Z
+    updated_at: 2026-05-08T11:45:57.988Z
+    version: 1
 api.response.proposal-comparison-response:
   id: 8cd81db0-fb66-40cd-8944-939b300bc4ca
   path: api.response.proposal-comparison-response
@@ -1301,6 +1091,139 @@ api.response.proposal-comparison-response:
   metadata:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
+    version: 1
+api.response.proposal-link-response:
+  id: f4c90361-b256-4ebc-bb3f-98b3949be90e
+  path: api.response.proposal-link-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: Proposal Link Response
+  description: "One link on ChangeProposalResponse.links, seen from the proposal: kind supersedes | superseded_by | reverses | reversed_by, the other proposal's id, title and status, created_at."
+  attributes:
+    description: A link between this proposal and another.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/schemas/proposals.py
+        symbol: ProposalLinkResponse
+  metadata:
+    created_at: 2026-11-24T12:39:53.770Z
+    updated_at: 2026-11-24T12:39:53.770Z
+    version: 1
+api.response.publish-diff-stats:
+  id: 4da5b8b1-0dd8-4e7a-9a3b-88b618c7d54a
+  path: api.response.publish-diff-stats
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: PublishDiffStats
+  description: "Statistics about differences between draft and published taxonomy state: added, modified, removed class counts"
+  attributes:
+    description: Publish diff statistics with added, modified, removed counts
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: PublishDiffStats
+  metadata:
+    created_at: 2026-05-11T12:03:00.105Z
+    updated_at: 2026-05-11T12:03:00.105Z
+    version: 1
+api.response.reference-relations-response-schema:
+  id: fe83b92b-a4ec-44bf-ab52-45d0f9ae65ec
+  path: api.response.reference-relations-response-schema
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ReferenceRelationsResponseSchema
+  description: Response containing typed relations for a concept from external knowledge sources; sources_failed lists each source that failed or timed out with the reason, and the other sources' relations still come back.
+  attributes:
+    description: API response schema for reference  relations  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/reference.py
+        symbol: ReferenceRelationsResponseSchema
+  metadata:
+    created_at: 2026-05-08T11:47:20.783Z
+    updated_at: 2026-05-08T11:47:20.783Z
+    version: 1
+api.response.reference-search-response-schema:
+  id: f70ef0d4-67dd-402d-a9fe-8df88ec94f51
+  path: api.response.reference-search-response-schema
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ReferenceSearchResponseSchema
+  description: Response containing external reference search results with total count; sources_failed lists each source that failed or timed out with the reason, and the other sources' results still come back.
+  attributes:
+    description: API response schema for reference  search  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/reference.py
+        symbol: ReferenceSearchResponseSchema
+  metadata:
+    created_at: 2026-05-08T11:47:16.118Z
+    updated_at: 2026-05-08T11:47:16.118Z
+    version: 1
+api.response.reference-status-response-schema:
+  id: 5cc09393-8536-45d6-88c4-b8b1f4591847
+  path: api.response.reference-status-response-schema
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ReferenceStatusResponseSchema
+  description: Response containing the status of all configured external reference sources
+  attributes:
+    description: API response schema for reference  status  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/reference.py
+        symbol: ReferenceStatusResponseSchema
+  metadata:
+    created_at: 2026-05-08T11:47:21.725Z
+    updated_at: 2026-05-08T11:47:21.725Z
+    version: 1
+api.response.relationship-response:
+  id: 71e9d78d-e6ae-42b2-8637-f5d383d0c91e
+  path: api.response.relationship-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: RelationshipResponse
+  description: Response containing a typed directed relationship between two ontology entities with property definition details
+  attributes:
+    description: API response schema for relationship  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: RelationshipResponse
+  metadata:
+    created_at: 2026-05-08T11:45:57.602Z
+    updated_at: 2026-05-08T11:45:57.602Z
+    version: 1
+api.response.resolution-record-response:
+  id: c4badd9f-ac13-4aac-b73a-60e6a45ec19a
+  path: api.response.resolution-record-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ResolutionRecordResponse
+  description: Response recording the resolution applied to an import conflict with resolution strategy
+  attributes:
+    description: API response schema for resolution  record  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/interchange.py
+        symbol: ResolutionRecordResponse
+  metadata:
+    created_at: 2026-05-08T11:47:01.625Z
+    updated_at: 2026-05-08T11:47:01.625Z
     version: 1
 api.response.resume-batch-response:
   id: a86f4a1a-27ac-44f8-b9ac-e39c41a9044e
@@ -1338,6 +1261,25 @@ api.response.revert-run-response:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
+api.response.review-value-response:
+  id: 1945732f-d4de-47a3-bdaf-ed225225e79e
+  path: api.response.review-value-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ReviewValueResponse
+  description: Totals over every reviewed extraction, a row per pipeline origin, and the rejection reasons with counts.
+  attributes:
+    description: Totals over every reviewed extraction, a row per pipeline origin, and the rejection reasons with counts.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/review_value.py
+        symbol: ReviewValueResponse
+  metadata:
+    created_at: 2026-12-04T21:41:06.739Z
+    updated_at: 2026-12-04T21:41:06.739Z
+    version: 1
 api.response.scheme-counts-response:
   id: 05ca2c32-8468-4c4d-90b4-2067f6216055
   path: api.response.scheme-counts-response
@@ -1355,6 +1297,25 @@ api.response.scheme-counts-response:
   metadata:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
+    version: 1
+api.response.service-metrics-response:
+  id: d2c1f430-41b2-485d-bc45-54d4527e6669
+  path: api.response.service-metrics-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ServiceMetricsResponse
+  description: Response containing service-level metrics including request counts, error rates, and latency percentiles
+  attributes:
+    description: API response schema for service  metrics  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/admin.py
+        symbol: ServiceMetricsResponse
+  metadata:
+    created_at: 2026-05-08T11:47:38.870Z
+    updated_at: 2026-05-08T11:47:38.870Z
     version: 1
 api.response.source-extract-response:
   id: 6959dff5-e419-4130-9f40-2b19989e403a
@@ -1410,6 +1371,25 @@ api.response.source-text-response:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
+api.response.sparqlresponse:
+  id: 9b32d425-1670-4d5e-86e5-1ec20d5c5455
+  path: api.response.sparqlresponse
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: SPARQLResponse
+  description: Response containing SPARQL query results as variable bindings with row count
+  attributes:
+    description: API response schema for sparqlresponse
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/graph.py
+        symbol: SPARQLResponse
+  metadata:
+    created_at: 2026-05-08T11:46:42.637Z
+    updated_at: 2026-05-08T11:46:42.637Z
+    version: 1
 api.response.stats-trends-response:
   id: 9df7a59b-8d21-4d65-b810-45ef5a8dd9e7
   path: api.response.stats-trends-response
@@ -1428,6 +1408,177 @@ api.response.stats-trends-response:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
+api.response.subgraph-data-response:
+  id: c2cb88c5-a0be-49f9-890b-19b6957a8419
+  path: api.response.subgraph-data-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: SubgraphDataResponse
+  description: Response containing subgraph node and edge data for a given node set and depth
+  attributes:
+    description: API response schema for subgraph  data  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/graph.py
+        symbol: SubgraphDataResponse
+  metadata:
+    created_at: 2026-05-08T11:46:51.436Z
+    updated_at: 2026-05-08T11:46:51.436Z
+    version: 1
+api.response.subgraph-result-response:
+  id: bc57a579-b712-40d4-9d32-5d1b9a0988fd
+  path: api.response.subgraph-result-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: SubgraphResultResponse
+  description: Response containing the result of a subgraph extraction with node/edge counts and data
+  attributes:
+    description: API response schema for subgraph  result  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/graph.py
+        symbol: SubgraphResultResponse
+  metadata:
+    created_at: 2026-05-08T11:46:51.861Z
+    updated_at: 2026-05-08T11:46:51.861Z
+    version: 1
+api.response.sync-result-response:
+  id: 60f5104a-18d8-4cd1-82df-79afadc3866a
+  path: api.response.sync-result-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: SyncResultResponse
+  description: Response containing the result of a sync operation with pushed/pulled entity counts and conflict summary
+  attributes:
+    description: API response schema for sync  result  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/versioning.py
+        symbol: SyncResultResponse
+  metadata:
+    created_at: 2026-05-08T11:46:20.677Z
+    updated_at: 2026-05-08T11:46:20.677Z
+    version: 1
+api.response.sync-status-response:
+  id: c8d39b3c-9294-4af7-b681-a14ddaa0fe29
+  path: api.response.sync-status-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: SyncStatusResponse
+  description: Response containing current sync status with remote, including last sync time and pending change count
+  attributes:
+    description: API response schema for sync  status  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/versioning.py
+        symbol: SyncStatusResponse
+  metadata:
+    created_at: 2026-05-08T11:46:20.235Z
+    updated_at: 2026-05-08T11:46:20.235Z
+    version: 1
+api.response.system-health-response:
+  id: 543de7d0-1547-4788-ab37-6fa8a2e79910
+  path: api.response.system-health-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: SystemHealthResponse
+  description: Response containing overall system health status with per-service health checks and uptime
+  attributes:
+    description: API response schema for system  health  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/admin.py
+        symbol: SystemHealthResponse
+  metadata:
+    created_at: 2026-05-08T11:47:37.845Z
+    updated_at: 2026-05-08T11:47:37.845Z
+    version: 1
+api.response.taxonomy-response:
+  id: 1332a8a9-ba24-45b2-8b52-f71e13328d50
+  path: api.response.taxonomy-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: TaxonomyResponse
+  description: Response containing a taxonomy's ID, title, description, and associated concept schemes
+  attributes:
+    description: API response schema for taxonomy  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/ontology.py
+        symbol: TaxonomyResponse
+  metadata:
+    created_at: 2026-05-08T11:45:49.981Z
+    updated_at: 2026-05-08T11:45:49.981Z
+    version: 1
+api.response.triple-count-response:
+  id: d8276447-b2c0-43c0-9b90-f90a7947f39c
+  path: api.response.triple-count-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: TripleCountResponse
+  description: Response containing the total count of RDF triples in the knowledge graph
+  attributes:
+    description: API response schema for triple  count  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/graph.py
+        symbol: TripleCountResponse
+  metadata:
+    created_at: 2026-05-08T11:46:50.389Z
+    updated_at: 2026-05-08T11:46:50.389Z
+    version: 1
+api.response.triples-response:
+  id: ce676f09-b109-494e-83f8-2e6fc57e98e5
+  path: api.response.triples-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: TriplesResponse
+  description: Response containing a collection of RDF triples extracted from the knowledge graph
+  attributes:
+    description: API response schema for triples  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/graph.py
+        symbol: TriplesResponse
+  metadata:
+    created_at: 2026-05-08T11:46:49.639Z
+    updated_at: 2026-05-08T11:46:49.639Z
+    version: 1
+api.response.versioning-change-event-response:
+  id: 7e0b00aa-4c5f-4acb-b543-8f0bd834cd2f
+  path: api.response.versioning-change-event-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: VersioningChangeEventResponse
+  description: Response containing a versioning change event with operation type, entity reference, before/after state, and author
+  attributes:
+    description: API response schema for versioning  change  event  response
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/versioning.py
+        symbol: VersioningChangeEventResponse
+  metadata:
+    created_at: 2026-05-08T11:46:11.684Z
+    updated_at: 2026-05-08T11:46:11.684Z
+    version: 1
 api.response.workflow-run-response:
   id: 7e3d1151-6acd-49e7-b705-6aabbca24fea
   path: api.response.workflow-run-response
@@ -1445,155 +1596,4 @@ api.response.workflow-run-response:
   metadata:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
-    version: 1
-api.response.gold-decision-response:
-  id: 0f1e23c6-0895-43ea-83fd-e4636e345fe3
-  path: api.response.gold-decision-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: GoldDecisionResponse
-  description: One reviewer or policy decision on a proposal operation (gold), returned in a paged list and the JSONL export; carries the origin (pipeline, version, model) of the proposal it decides, and its annotations, with schema_change {claim_id, claim_key, text, intended_class} when the review flagged one (#2131).
-  attributes:
-    description: One reviewer or policy decision on a proposal operation (gold)
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/proposals.py
-        symbol: GoldDecisionResponse
-  metadata:
-    created_at: 2026-11-19T15:45:33.526Z
-    updated_at: 2026-11-19T15:45:33.526Z
-    version: 1
-api.response.candidate-item:
-  id: 1644bf64-8126-4770-8b4c-d08a4d81e969
-  path: api.response.candidate-item
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: CandidateItem
-  description: "A pipeline run's candidate, discriminated by candidate_type: schema class, property, attribute or connection, triple, grounding or refinement candidate."
-  attributes:
-    description: List of a run's candidates (discriminated union on candidate_type)
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/pipelines.py
-        symbol: CandidateItem
-  metadata:
-    created_at: 2026-11-19T15:45:33.526Z
-    updated_at: 2026-11-19T15:45:33.526Z
-    version: 1
-api.response.operation-count-response:
-  id: 20d94c65-2473-47c0-ac59-4c8321d910e7
-  path: api.response.operation-count-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: Operation Count Response
-  description: One OperationCount in ChangeProposalResponse.counts.
-  attributes:
-    description: How many of the proposal's operations share this op, kind, status and scope.
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/schemas/proposals.py
-        symbol: OperationCountResponse
-  metadata:
-    created_at: 2026-11-24T12:34:43.018Z
-    updated_at: 2026-11-24T12:34:43.018Z
-    version: 1
-api.response.proposal-link-response:
-  id: f4c90361-b256-4ebc-bb3f-98b3949be90e
-  path: api.response.proposal-link-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: Proposal Link Response
-  description: "One link on ChangeProposalResponse.links, seen from the proposal: kind supersedes | superseded_by | reverses | reversed_by, the other proposal's id, title and status, created_at."
-  attributes:
-    description: A link between this proposal and another.
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/schemas/proposals.py
-        symbol: ProposalLinkResponse
-  metadata:
-    created_at: 2026-11-24T12:39:53.770Z
-    updated_at: 2026-11-24T12:39:53.770Z
-    version: 1
-api.response.claim-categories-response:
-  id: 51dcc2d6-c11c-41c3-93e7-2510ed0b6895
-  path: api.response.claim-categories-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ClaimCategoriesResponse
-  attributes:
-    description: "categories: category -> when it applies, in the configuration's order"
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/schemas/claims.py
-        symbol: ClaimCategoriesResponse
-  metadata:
-    created_at: 2026-12-03T15:49:42.225Z
-    updated_at: 2026-12-03T15:49:42.225Z
-    version: 1
-api.response.model-price-view:
-  id: 586574cc-4618-4b7f-bd3b-2ce4bb4fc6e9
-  path: api.response.model-price-view
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ModelPriceView
-  description: The price a configuration's model has, per million tokens, shown on a pipeline configuration.
-  attributes:
-    description: "USD per million tokens: input, cache_read and output."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/schemas/pipelines.py
-        symbol: ModelPriceView
-  metadata:
-    created_at: 2026-12-04T17:39:20.020Z
-    updated_at: 2026-12-04T17:39:20.020Z
-    version: 1
-api.response.review-value-response:
-  id: 1945732f-d4de-47a3-bdaf-ed225225e79e
-  path: api.response.review-value-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ReviewValueResponse
-  description: Totals over every reviewed extraction, a row per pipeline origin, and the rejection reasons with counts.
-  attributes:
-    description: Totals over every reviewed extraction, a row per pipeline origin, and the rejection reasons with counts.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/review_value.py
-        symbol: ReviewValueResponse
-  metadata:
-    created_at: 2026-12-04T21:41:06.739Z
-    updated_at: 2026-12-04T21:41:06.739Z
-    version: 1
-api.response.bulk-filter-response:
-  id: f8f8ab29-3c14-401e-a3ad-4f18c9a396ea
-  path: api.response.bulk-filter-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: BulkFilterResponse
-  description: "The bulk filter an individual operation was expanded from, on ProposedOperationResponse.bulk: op, class_id and its title, to_class_id and its title, dataset_id. Null for any other operation."
-  attributes:
-    description: The bulk filter an operation came from, or null.
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/adapters/web/schemas/proposals.py
-        symbol: BulkFilterResponse
-  metadata:
-    created_at: 2026-12-13T17:47:18.219Z
-    updated_at: 2026-12-13T17:47:18.219Z
     version: 1

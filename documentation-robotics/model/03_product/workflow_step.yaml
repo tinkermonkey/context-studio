@@ -1,17 +1,89 @@
-product.workflowstep.open-the-proposal-from-the-queue:
-  id: 2cd1679d-1570-4243-a6d1-24075e2f3d1c
-  path: product.workflowstep.open-the-proposal-from-the-queue
+product.workflowstep.add-a-source:
+  id: 688cf7fc-7bc5-4257-8e50-fd0a994cc677
+  path: product.workflowstep.add-a-source
   spec_node_id: product.workflowstep
   type: workflowstep
   layer_id: product
-  name: Open the Proposal from the Queue
+  name: Add a Source
   attributes:
     sequence: 1
-    action: Open a proposal that needs a decision from the proposal list
-    outcome: The proposal's operations, tiers and source are shown
+    action: Upload a file, paste text or give a URL on the Sources page
+    outcome: The source is stored and readable
   metadata:
-    created_at: 2026-11-19T16:21:41.308Z
-    updated_at: 2026-11-19T16:21:41.308Z
+    created_at: 2026-11-19T16:21:41.309Z
+    updated_at: 2026-11-19T16:21:41.309Z
+    version: 1
+product.workflowstep.apply-the-decisions:
+  id: 9ab3656a-bb69-4b4e-9075-6820fa9a22d4
+  path: product.workflowstep.apply-the-decisions
+  spec_node_id: product.workflowstep
+  type: workflowstep
+  layer_id: product
+  name: Apply the Decisions
+  attributes:
+    sequence: 4
+    action: Apply the accepted operations
+    outcome: Change events and gold are written
+  metadata:
+    created_at: 2026-11-19T16:21:41.309Z
+    updated_at: 2026-11-19T16:21:41.309Z
+    version: 1
+product.workflowstep.ask-the-agent-about-the-model:
+  id: faa82e66-fdf0-4f34-a7a3-52159cf11627
+  path: product.workflowstep.ask-the-agent-about-the-model
+  spec_node_id: product.workflowstep
+  type: workflowstep
+  layer_id: product
+  name: Ask the Agent About the Model
+  attributes:
+    sequence: 2
+    action: Ask the connected agent about classes and relationships
+    outcome: The agent answers in the model's vocabulary
+  metadata:
+    created_at: 2026-11-19T16:21:41.309Z
+    updated_at: 2026-11-19T16:21:41.309Z
+    version: 1
+product.workflowstep.check-the-attribute-values:
+  id: 378c7238-57fd-447a-8eba-c3f5069de0b3
+  path: product.workflowstep.check-the-attribute-values
+  spec_node_id: product.workflowstep
+  type: workflowstep
+  layer_id: product
+  name: Check the Attribute Values
+  description: extraction_benchmark.py check --attributes (#2084) loads a document's gold individuals, without values, into a dataset of its own (gold-attributes-<document>), then proposes one update per individual setting its unchecked values, with the passage for each; the reviewer accepts an update whose passages state its values or rejects it with the right value noted, and write-gold marks each accepted value checked and removes a rejected update's values, printing the note.
+  attributes:
+    sequence: 6
+    action: Propose gold's attribute values with their passages, judge each individual's values and write them back
+    outcome: Each attribute value in gold is one a person confirmed the document states
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/extraction_benchmark.py
+        symbol: check_attributes
+  metadata:
+    created_at: 2026-12-15T12:51:10.534Z
+    updated_at: 2026-12-15T12:51:10.534Z
+    version: 1
+product.workflowstep.check-the-spurious-candidates:
+  id: 2a399c0d-230a-47dd-8afe-03397ec9c0fe
+  path: product.workflowstep.check-the-spurious-candidates
+  spec_node_id: product.workflowstep
+  type: workflowstep
+  layer_id: product
+  name: Check the Spurious Candidates
+  description: extraction_benchmark.py check --spurious proposes, in the document's gold-check dataset, what 2+ recorded runs (--min-runs) extract that matches nothing in gold, each with its earliest passage, run count and near-match gold elements; the reviewer accepts it (a new gold element), accepts it as a near match (its title becomes an alias) or rejects it (excluded), and write-gold writes the verdicts back.
+  attributes:
+    action: Propose the recorded runs' spurious items in the gold check, judge them and write them back
+    outcome: Gold holds what the runs found and it missed, the names it lacked as aliases, and the rest as excluded
+    sequence: 4
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/extraction_benchmark.py
+        symbol: check_candidates
+  metadata:
+    created_at: 2026-12-05T12:20:44.812Z
+    updated_at: 2026-12-05T12:20:44.812Z
     version: 1
 product.workflowstep.clear-mechanical-operations-by-threshold:
   id: 56089954-41ec-4e17-a7fd-4ef63131f836
@@ -24,6 +96,87 @@ product.workflowstep.clear-mechanical-operations-by-threshold:
     sequence: 2
     action: Accept the mechanical tier in bulk above the probability threshold
     outcome: Only judgment rows remain
+  metadata:
+    created_at: 2026-11-19T16:21:41.309Z
+    updated_at: 2026-11-19T16:21:41.309Z
+    version: 1
+product.workflowstep.client-lands-the-decisions:
+  id: ac1591d7-560e-4a3c-a257-0bae2ee47a7a
+  path: product.workflowstep.client-lands-the-decisions
+  spec_node_id: product.workflowstep
+  type: workflowstep
+  layer_id: product
+  name: Client Lands the Decisions
+  attributes:
+    sequence: 4
+    action: The client reads the decisions, lands them and marks the proposal landed
+    outcome: The proposal shows where it landed
+  metadata:
+    created_at: 2026-11-19T16:21:41.309Z
+    updated_at: 2026-11-19T16:21:41.309Z
+    version: 1
+product.workflowstep.copy-the-mcp-command:
+  id: 1f77bfc1-4273-40e3-8c90-0463140e1196
+  path: product.workflowstep.copy-the-mcp-command
+  spec_node_id: product.workflowstep
+  type: workflowstep
+  layer_id: product
+  name: Copy the MCP Command
+  attributes:
+    sequence: 1
+    action: Copy the token and the claude mcp add command from Settings, Integrations
+    outcome: The agent can be registered
+  metadata:
+    created_at: 2026-11-19T16:21:41.309Z
+    updated_at: 2026-11-19T16:21:41.309Z
+    version: 1
+product.workflowstep.extract-into-a-dataset:
+  id: acc9d000-f5a0-41eb-a7b7-840e17518850
+  path: product.workflowstep.extract-into-a-dataset
+  spec_node_id: product.workflowstep
+  type: workflowstep
+  layer_id: product
+  name: Extract into a Dataset
+  attributes:
+    sequence: 2
+    action: Pick a dataset and configuration and start extraction
+    outcome: One proposal of cited candidates
+  metadata:
+    created_at: 2026-11-19T16:21:41.309Z
+    updated_at: 2026-11-19T16:21:41.309Z
+    version: 1
+product.workflowstep.fold-the-near-duplicate-gold-individuals:
+  id: 2800aeb9-445b-476b-bb7f-4de4ff3259c2
+  path: product.workflowstep.fold-the-near-duplicate-gold-individuals
+  spec_node_id: product.workflowstep
+  type: workflowstep
+  layer_id: product
+  name: Fold the Near-Duplicate Gold Individuals
+  description: extraction_benchmark.py check --duplicates <sets.json> (#2155) puts each set's kept gold individual in the document's gold-check dataset, then proposes the others (and excluded labels, each " / " name on its own) with the kept individual as their one near match and the reason in the note; the reviewer uses existing to fold one in (its names become aliases, its relationships move), accepts it as new to keep it apart, or rejects it, and write-gold writes the verdicts back. It refuses while a gold check there is open or not written back.
+  attributes:
+    action: Propose near-duplicate gold sets in the gold check, judge them and write them back
+    outcome: Near duplicates fold into one gold individual, their other titles as aliases
+    sequence: 5
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/extraction_benchmark.py
+        symbol: check_duplicates
+  metadata:
+    created_at: 2026-12-14T20:51:42.459Z
+    updated_at: 2026-12-14T20:51:42.459Z
+    version: 1
+product.workflowstep.judge-the-gold-candidates:
+  id: 7cfce739-cd98-4285-ad63-085e70925766
+  path: product.workflowstep.judge-the-gold-candidates
+  spec_node_id: product.workflowstep
+  type: workflowstep
+  layer_id: product
+  name: Judge the Gold Candidates
+  attributes:
+    sequence: 2
+    action: Accept, fix or reject each gold candidate on the Review page
+    outcome: The gold is human-checked
   metadata:
     created_at: 2026-11-19T16:21:41.309Z
     updated_at: 2026-11-19T16:21:41.309Z
@@ -43,17 +196,47 @@ product.workflowstep.judge-the-remaining-operations:
     created_at: 2026-11-19T16:21:41.309Z
     updated_at: 2026-11-19T16:21:41.309Z
     version: 1
-product.workflowstep.apply-the-decisions:
-  id: 9ab3656a-bb69-4b4e-9075-6820fa9a22d4
-  path: product.workflowstep.apply-the-decisions
+product.workflowstep.open-the-gold-check:
+  id: 173125fb-c9e6-43e3-98e3-d23238744b4a
+  path: product.workflowstep.open-the-gold-check
   spec_node_id: product.workflowstep
   type: workflowstep
   layer_id: product
-  name: Apply the Decisions
+  name: Open the Gold Check
   attributes:
-    sequence: 4
-    action: Apply the accepted operations
-    outcome: Change events and gold are written
+    sequence: 1
+    action: Open a benchmark document's gold-check proposal in gold mode
+    outcome: Gold candidates are shown beside the document
+  metadata:
+    created_at: 2026-11-19T16:21:41.309Z
+    updated_at: 2026-11-19T16:21:41.309Z
+    version: 1
+product.workflowstep.open-the-proposal-from-the-queue:
+  id: 2cd1679d-1570-4243-a6d1-24075e2f3d1c
+  path: product.workflowstep.open-the-proposal-from-the-queue
+  spec_node_id: product.workflowstep
+  type: workflowstep
+  layer_id: product
+  name: Open the Proposal from the Queue
+  attributes:
+    sequence: 1
+    action: Open a proposal that needs a decision from the proposal list
+    outcome: The proposal's operations, tiers and source are shown
+  metadata:
+    created_at: 2026-11-19T16:21:41.308Z
+    updated_at: 2026-11-19T16:21:41.308Z
+    version: 1
+product.workflowstep.receive-the-client-plan:
+  id: 18f7a2d1-681a-466b-a832-44bc9148324e
+  path: product.workflowstep.receive-the-client-plan
+  spec_node_id: product.workflowstep
+  type: workflowstep
+  layer_id: product
+  name: Receive the Client Plan
+  attributes:
+    sequence: 1
+    action: The client's agent submits a reflection plan or bundle over MCP
+    outcome: The plan is a proposal in the queue
   metadata:
     created_at: 2026-11-19T16:21:41.309Z
     updated_at: 2026-11-19T16:21:41.309Z
@@ -74,32 +257,17 @@ product.workflowstep.revert-an-applied-proposal:
     created_at: 2026-11-19T16:21:41.309Z
     updated_at: 2026-11-19T16:21:41.309Z
     version: 1
-product.workflowstep.add-a-source:
-  id: 688cf7fc-7bc5-4257-8e50-fd0a994cc677
-  path: product.workflowstep.add-a-source
+product.workflowstep.review-the-client-plan:
+  id: 0d5faa76-2afd-41ba-ac10-3faac2cafe4e
+  path: product.workflowstep.review-the-client-plan
   spec_node_id: product.workflowstep
   type: workflowstep
   layer_id: product
-  name: Add a Source
-  attributes:
-    sequence: 1
-    action: Upload a file, paste text or give a URL on the Sources page
-    outcome: The source is stored and readable
-  metadata:
-    created_at: 2026-11-19T16:21:41.309Z
-    updated_at: 2026-11-19T16:21:41.309Z
-    version: 1
-product.workflowstep.extract-into-a-dataset:
-  id: acc9d000-f5a0-41eb-a7b7-840e17518850
-  path: product.workflowstep.extract-into-a-dataset
-  spec_node_id: product.workflowstep
-  type: workflowstep
-  layer_id: product
-  name: Extract into a Dataset
+  name: Review the Client Plan
   attributes:
     sequence: 2
-    action: Pick a dataset and configuration and start extraction
-    outcome: One proposal of cited candidates
+    action: Review and decide the plan's operations
+    outcome: Decisions are recorded and applied
   metadata:
     created_at: 2026-11-19T16:21:41.309Z
     updated_at: 2026-11-19T16:21:41.309Z
@@ -135,81 +303,6 @@ product.workflowstep.see-the-citations:
     created_at: 2026-11-19T16:21:41.309Z
     updated_at: 2026-11-19T16:21:41.309Z
     version: 1
-product.workflowstep.receive-the-client-plan:
-  id: 18f7a2d1-681a-466b-a832-44bc9148324e
-  path: product.workflowstep.receive-the-client-plan
-  spec_node_id: product.workflowstep
-  type: workflowstep
-  layer_id: product
-  name: Receive the Client Plan
-  attributes:
-    sequence: 1
-    action: The client's agent submits a reflection plan or bundle over MCP
-    outcome: The plan is a proposal in the queue
-  metadata:
-    created_at: 2026-11-19T16:21:41.309Z
-    updated_at: 2026-11-19T16:21:41.309Z
-    version: 1
-product.workflowstep.review-the-client-plan:
-  id: 0d5faa76-2afd-41ba-ac10-3faac2cafe4e
-  path: product.workflowstep.review-the-client-plan
-  spec_node_id: product.workflowstep
-  type: workflowstep
-  layer_id: product
-  name: Review the Client Plan
-  attributes:
-    sequence: 2
-    action: Review and decide the plan's operations
-    outcome: Decisions are recorded and applied
-  metadata:
-    created_at: 2026-11-19T16:21:41.309Z
-    updated_at: 2026-11-19T16:21:41.309Z
-    version: 1
-product.workflowstep.client-lands-the-decisions:
-  id: ac1591d7-560e-4a3c-a257-0bae2ee47a7a
-  path: product.workflowstep.client-lands-the-decisions
-  spec_node_id: product.workflowstep
-  type: workflowstep
-  layer_id: product
-  name: Client Lands the Decisions
-  attributes:
-    sequence: 4
-    action: The client reads the decisions, lands them and marks the proposal landed
-    outcome: The proposal shows where it landed
-  metadata:
-    created_at: 2026-11-19T16:21:41.309Z
-    updated_at: 2026-11-19T16:21:41.309Z
-    version: 1
-product.workflowstep.open-the-gold-check:
-  id: 173125fb-c9e6-43e3-98e3-d23238744b4a
-  path: product.workflowstep.open-the-gold-check
-  spec_node_id: product.workflowstep
-  type: workflowstep
-  layer_id: product
-  name: Open the Gold Check
-  attributes:
-    sequence: 1
-    action: Open a benchmark document's gold-check proposal in gold mode
-    outcome: Gold candidates are shown beside the document
-  metadata:
-    created_at: 2026-11-19T16:21:41.309Z
-    updated_at: 2026-11-19T16:21:41.309Z
-    version: 1
-product.workflowstep.judge-the-gold-candidates:
-  id: 7cfce739-cd98-4285-ad63-085e70925766
-  path: product.workflowstep.judge-the-gold-candidates
-  spec_node_id: product.workflowstep
-  type: workflowstep
-  layer_id: product
-  name: Judge the Gold Candidates
-  attributes:
-    sequence: 2
-    action: Accept, fix or reject each gold candidate on the Review page
-    outcome: The gold is human-checked
-  metadata:
-    created_at: 2026-11-19T16:21:41.309Z
-    updated_at: 2026-11-19T16:21:41.309Z
-    version: 1
 product.workflowstep.write-the-gold-back:
   id: 8f9d6ba9-cd45-4910-90a4-44d1845055ab
   path: product.workflowstep.write-the-gold-back
@@ -230,97 +323,4 @@ product.workflowstep.write-the-gold-back:
   metadata:
     created_at: 2026-11-19T16:21:41.309Z
     updated_at: 2026-11-19T16:21:41.309Z
-    version: 1
-product.workflowstep.copy-the-mcp-command:
-  id: 1f77bfc1-4273-40e3-8c90-0463140e1196
-  path: product.workflowstep.copy-the-mcp-command
-  spec_node_id: product.workflowstep
-  type: workflowstep
-  layer_id: product
-  name: Copy the MCP Command
-  attributes:
-    sequence: 1
-    action: Copy the token and the claude mcp add command from Settings, Integrations
-    outcome: The agent can be registered
-  metadata:
-    created_at: 2026-11-19T16:21:41.309Z
-    updated_at: 2026-11-19T16:21:41.309Z
-    version: 1
-product.workflowstep.ask-the-agent-about-the-model:
-  id: faa82e66-fdf0-4f34-a7a3-52159cf11627
-  path: product.workflowstep.ask-the-agent-about-the-model
-  spec_node_id: product.workflowstep
-  type: workflowstep
-  layer_id: product
-  name: Ask the Agent About the Model
-  attributes:
-    sequence: 2
-    action: Ask the connected agent about classes and relationships
-    outcome: The agent answers in the model's vocabulary
-  metadata:
-    created_at: 2026-11-19T16:21:41.309Z
-    updated_at: 2026-11-19T16:21:41.309Z
-    version: 1
-product.workflowstep.check-the-spurious-candidates:
-  id: 2a399c0d-230a-47dd-8afe-03397ec9c0fe
-  path: product.workflowstep.check-the-spurious-candidates
-  spec_node_id: product.workflowstep
-  type: workflowstep
-  layer_id: product
-  name: Check the Spurious Candidates
-  description: extraction_benchmark.py check --spurious proposes, in the document's gold-check dataset, what 2+ recorded runs (--min-runs) extract that matches nothing in gold, each with its earliest passage, run count and near-match gold elements; the reviewer accepts it (a new gold element), accepts it as a near match (its title becomes an alias) or rejects it (excluded), and write-gold writes the verdicts back.
-  attributes:
-    action: Propose the recorded runs' spurious items in the gold check, judge them and write them back
-    outcome: Gold holds what the runs found and it missed, the names it lacked as aliases, and the rest as excluded
-    sequence: 4
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/scripts/extraction_benchmark.py
-        symbol: check_candidates
-  metadata:
-    created_at: 2026-12-05T12:20:44.812Z
-    updated_at: 2026-12-05T12:20:44.812Z
-    version: 1
-product.workflowstep.fold-the-near-duplicate-gold-individuals:
-  id: 2800aeb9-445b-476b-bb7f-4de4ff3259c2
-  path: product.workflowstep.fold-the-near-duplicate-gold-individuals
-  spec_node_id: product.workflowstep
-  type: workflowstep
-  layer_id: product
-  name: Fold the Near-Duplicate Gold Individuals
-  description: extraction_benchmark.py check --duplicates <sets.json> (#2155) puts each set's kept gold individual in the document's gold-check dataset, then proposes the others (and excluded labels, each " / " name on its own) with the kept individual as their one near match and the reason in the note; the reviewer uses existing to fold one in (its names become aliases, its relationships move), accepts it as new to keep it apart, or rejects it, and write-gold writes the verdicts back. It refuses while a gold check there is open or not written back.
-  attributes:
-    action: Propose near-duplicate gold sets in the gold check, judge them and write them back
-    outcome: Near duplicates fold into one gold individual, their other titles as aliases
-    sequence: 5
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/scripts/extraction_benchmark.py
-        symbol: check_duplicates
-  metadata:
-    created_at: 2026-12-14T20:51:42.459Z
-    updated_at: 2026-12-14T20:51:42.459Z
-    version: 1
-product.workflowstep.check-the-attribute-values:
-  id: 378c7238-57fd-447a-8eba-c3f5069de0b3
-  path: product.workflowstep.check-the-attribute-values
-  spec_node_id: product.workflowstep
-  type: workflowstep
-  layer_id: product
-  name: Check the Attribute Values
-  description: extraction_benchmark.py check --attributes (#2084) loads a document's gold individuals, without values, into a dataset of its own (gold-attributes-<document>), then proposes one update per individual setting its unchecked values, with the passage for each; the reviewer accepts an update whose passages state its values or rejects it with the right value noted, and write-gold marks each accepted value checked and removes a rejected update's values, printing the note.
-  attributes:
-    sequence: 6
-    action: Propose gold's attribute values with their passages, judge each individual's values and write them back
-    outcome: Each attribute value in gold is one a person confirmed the document states
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/scripts/extraction_benchmark.py
-        symbol: check_attributes
-  metadata:
-    created_at: 2026-12-15T12:51:10.534Z
-    updated_at: 2026-12-15T12:51:10.534Z
     version: 1

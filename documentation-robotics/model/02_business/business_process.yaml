@@ -14,6 +14,34 @@ business.businessprocess.adjudicate-a-proposal:
     created_at: 2026-11-19T16:16:28.347Z
     updated_at: 2026-11-19T16:16:28.347Z
     version: 1
+business.businessprocess.ask-the-advocates:
+  id: a1f0bfca-2a06-4713-a1c9-1305f55b17eb
+  path: business.businessprocess.ask-the-advocates
+  spec_node_id: business.businessprocess
+  type: businessprocess
+  layer_id: business
+  name: Ask the advocates
+  description: A person in the review surface, or an agent over MCP, asks a taxonomy's panel (or chosen advocates) about a proposal; each advocate reads a briefing on every operation and gives its opinion; people and agents read the opinions to refine the proposal before it is decided.
+  metadata:
+    created_at: 2026-11-29T10:54:14.918Z
+    updated_at: 2026-11-29T10:54:14.918Z
+    version: 1
+business.businessprocess.check-benchmark-gold:
+  id: 4f6c053b-9947-4a1e-a944-ea19d6ddb327
+  path: business.businessprocess.check-benchmark-gold
+  spec_node_id: business.businessprocess
+  type: businessprocess
+  layer_id: business
+  name: Check Benchmark Gold
+  description: Open a gold-check proposal for a benchmark document, review it in the Review page's gold mode, write the gold back and replay to re-score. Then propose the document's spurious items (what the recorded runs extract that matches nothing in gold) into the same gold-check dataset, judge them the same way (new element, another name of a gold element, or not an element) and write them back.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: documentation/extraction/README.md
+  metadata:
+    created_at: 2026-11-19T16:16:28.348Z
+    updated_at: 2026-11-19T16:16:28.348Z
+    version: 1
 business.businessprocess.client-round-trip:
   id: 7f24c54d-17bd-4f67-b197-159744c89843
   path: business.businessprocess.client-round-trip
@@ -46,38 +74,6 @@ business.businessprocess.extract-a-source-into-a-dataset:
     created_at: 2026-11-19T16:16:28.348Z
     updated_at: 2026-11-19T16:16:28.348Z
     version: 1
-business.businessprocess.check-benchmark-gold:
-  id: 4f6c053b-9947-4a1e-a944-ea19d6ddb327
-  path: business.businessprocess.check-benchmark-gold
-  spec_node_id: business.businessprocess
-  type: businessprocess
-  layer_id: business
-  name: Check Benchmark Gold
-  description: Open a gold-check proposal for a benchmark document, review it in the Review page's gold mode, write the gold back and replay to re-score. Then propose the document's spurious items (what the recorded runs extract that matches nothing in gold) into the same gold-check dataset, judge them the same way (new element, another name of a gold element, or not an element) and write them back.
-  source_reference:
-    provenance: manual
-    locations:
-      - file: documentation/extraction/README.md
-  metadata:
-    created_at: 2026-11-19T16:16:28.348Z
-    updated_at: 2026-11-19T16:16:28.348Z
-    version: 1
-business.businessprocess.triage-claims:
-  id: db848fb2-9d7f-4d32-91bd-6df4cc3e90aa
-  path: business.businessprocess.triage-claims
-  spec_node_id: business.businessprocess
-  type: businessprocess
-  layer_id: business
-  name: Triage Claims
-  description: "Notes become atomic claims, a decision model triages them, a person gives a verdict, and fixes go back as proposals that resolve them. It runs after a proposal is decided (its notes, decision reasons and advocates' concerns, #2023, #2024) and as an SME talks a taxonomy through with an agent (#2021)."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: documentation/field-guide/index.html
-  metadata:
-    created_at: 2026-11-19T16:16:28.348Z
-    updated_at: 2026-11-19T16:16:28.348Z
-    version: 1
 business.businessprocess.sync-workspace-changes:
   id: 649a957c-ce8f-4967-b0a7-24b6f02bbaa7
   path: business.businessprocess.sync-workspace-changes
@@ -94,15 +90,19 @@ business.businessprocess.sync-workspace-changes:
     created_at: 2026-11-19T16:31:12.093Z
     updated_at: 2026-11-19T16:31:12.093Z
     version: 1
-business.businessprocess.ask-the-advocates:
-  id: a1f0bfca-2a06-4713-a1c9-1305f55b17eb
-  path: business.businessprocess.ask-the-advocates
+business.businessprocess.triage-claims:
+  id: db848fb2-9d7f-4d32-91bd-6df4cc3e90aa
+  path: business.businessprocess.triage-claims
   spec_node_id: business.businessprocess
   type: businessprocess
   layer_id: business
-  name: Ask the advocates
-  description: A person in the review surface, or an agent over MCP, asks a taxonomy's panel (or chosen advocates) about a proposal; each advocate reads a briefing on every operation and gives its opinion; people and agents read the opinions to refine the proposal before it is decided.
+  name: Triage Claims
+  description: "Notes become atomic claims, a decision model triages them, a person gives a verdict, and fixes go back as proposals that resolve them. It runs after a proposal is decided (its notes, decision reasons and advocates' concerns, #2023, #2024) and as an SME talks a taxonomy through with an agent (#2021)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: documentation/field-guide/index.html
   metadata:
-    created_at: 2026-11-29T10:54:14.918Z
-    updated_at: 2026-11-29T10:54:14.918Z
+    created_at: 2026-11-19T16:16:28.348Z
+    updated_at: 2026-11-19T16:16:28.348Z
     version: 1

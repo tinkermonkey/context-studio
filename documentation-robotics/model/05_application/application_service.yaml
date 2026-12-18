@@ -1,79 +1,3 @@
-application.applicationservice.ontology-service:
-  id: c5c3c2a2-2ed9-41df-bda5-01ab2ca3edd4
-  path: application.applicationservice.ontology-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Ontology Service
-  description: Core domain service managing the full ontology lifecycle — create/read/update/delete for taxonomies, concept schemes, classes, individuals, property definitions and predicates (a predicate's inverse and OWL characteristics included); a class's, attribute's or predicate's identifier changes by update with the same checks as a create (an attribute's stored values on individuals or relationships follow the rename); generates embeddings and publishes domain events
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/ontology/services.py
-        symbol: OntologyService
-  metadata:
-    created_at: 2026-05-07T22:15:02.981Z
-    updated_at: 2026-05-07T22:15:02.981Z
-    version: 1
-application.applicationservice.graph-analysis-service:
-  id: e01adb8a-936b-45d9-ab8a-f54ead50b1d5
-  path: application.applicationservice.graph-analysis-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Graph Analysis Service
-  description: "Read-only domain service for knowledge graph analytics — builds in-memory NetworkX and RDFLib graphs with lazy stale-flag invalidation; supports shortest and all paths, centrality, communities, SPARQL, and the labelled graph views for visualization: the data graph (get_graph_view) and the schema alone (get_schema_view)."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/graph/services.py
-        symbol: GraphAnalysisService
-  metadata:
-    created_at: 2026-05-07T22:15:05.143Z
-    updated_at: 2026-05-07T22:15:05.143Z
-    version: 1
-application.applicationservice.extraction-service:
-  id: ac538f94-e5e0-4722-897d-af6cfbe93924
-  path: application.applicationservice.extraction-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Extraction Service
-  description: "Domain service with two parts that share the LLM port. The four-layer entity extraction behind the extraction routes (KG context, LLM, NLP, reference enrichment): it coordinates the layers, recovers from failures, deduplicates entities by label similarity and persists results. And the individual-extraction calls the pipelines context reaches through ExtractionPort (find_mentions, typing_prompt, type_mention, find_individuals, review_individuals, fill_attributes, relate, recognize): the relate stage stamps each relationship with the property definition its predicate names and keeps only relationships between two typed individuals."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/extraction/services.py
-        symbol: ExtractionService
-  metadata:
-    created_at: 2026-05-07T22:15:07.512Z
-    updated_at: 2026-05-07T22:15:07.512Z
-    version: 1
-application.applicationservice.versioning-service:
-  id: a33a6665-2147-479c-9d14-fcfd07cc52be
-  path: application.applicationservice.versioning-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Versioning Service
-  description: Unified domain service for change history, changeset lifecycle (WORKING→STAGED→PROPOSED→APPROVED→MERGED), conflict detection and resolution, proposal workflow, and remote sync push/pull
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/versioning/services.py
-        symbol: VersioningService
-  metadata:
-    created_at: 2026-05-07T22:15:13.572Z
-    updated_at: 2026-05-07T22:15:13.573Z
-    version: 1
 application.applicationservice.admin-service:
   id: 36073c72-855d-46db-8d7c-a25bc3d2393c
   path: application.applicationservice.admin-service
@@ -93,24 +17,216 @@ application.applicationservice.admin-service:
     created_at: 2026-05-07T22:15:15.387Z
     updated_at: 2026-05-07T22:15:15.387Z
     version: 1
-application.applicationservice.import-run-service:
-  id: 19cdad5a-54a8-4359-bf8a-0ce209cfddc5
-  path: application.applicationservice.import-run-service
+application.applicationservice.advocate-service:
+  id: cfa6a01d-206a-4558-beb7-bfb3f15d277c
+  path: application.applicationservice.advocate-service
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Import Run Service
-  description: Domain service managing import run lifecycle for SKOS/OWL/GraphML interchange — creates runs in PENDING state and transitions them to COMMITTED/FAILED/ROLLED_BACK. The batch-run correlation context it owns is set with set_batch_run_context (the backward-compatible set_import_run_context is gone).
+  name: Advocate Service
+  description: "domain/advocacy/: AdvocateService creates, updates and retires advocates (each edit bumps its version and digest, and each version of the persona is kept), sets a taxonomy's panel, and says which advocates a review asks (advocates_to_ask: those named, or the panel; refused when there is nobody to ask, shared by the REST route and the advocate_review pipeline); OpinionService (opinions.py) records opinions and reads a proposal's or an operation's opinions, each with why it is stale against the proposal's operations and the advocate's current version."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/advocacy/services.py
+        symbol: AdvocateService
+      - file: local-server/domain/advocacy/opinions.py
+        symbol: OpinionService
+  metadata:
+    created_at: 2026-11-29T10:54:51.859Z
+    updated_at: 2026-11-29T10:54:51.859Z
+    version: 1
+application.applicationservice.approval-policy-repository:
+  id: 5822018d-170d-450a-a726-2a04ccffc75e
+  path: application.applicationservice.approval-policy-repository
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: ApprovalPolicyRepository
+  description: "Hexagonal port: each taxonomy's approval policy (at most one per taxonomy)."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/interchange/services.py
-        symbol: ImportRunService
+      - file: local-server/domain/versioning/ports.py
+        symbol: ApprovalPolicyRepository
   metadata:
-    created_at: 2026-05-07T22:15:19.737Z
-    updated_at: 2026-05-07T22:15:19.737Z
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.approval-policy-service:
+  id: ed7a2c00-6f35-425c-9abd-56f327ac8d6d
+  path: application.applicationservice.approval-policy-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Approval Policy Service
+  description: "Reads and sets a taxonomy's approval policy: which proposal operations auto-apply."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/versioning/approval_policy.py
+        symbol: ApprovalPolicyService
+  metadata:
+    created_at: 2026-11-19T14:52:22.373Z
+    updated_at: 2026-11-19T14:52:22.373Z
+    version: 1
+application.applicationservice.batch-repository:
+  id: a4256c8a-613b-4893-8c20-c46ec5c4a318
+  path: application.applicationservice.batch-repository
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: BatchRepository
+  description: "Hexagonal port: persists and retrieves pipeline batch entities."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/ports.py
+        symbol: BatchRepository
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.batch-run-repository:
+  id: 419a0989-fc40-4e75-b19e-c3ad776ff873
+  path: application.applicationservice.batch-run-repository
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: BatchRunRepository
+  description: "Hexagonal port: persists and queries batch runs (import and extraction)."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/interchange/ports.py
+        symbol: BatchRunRepository
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.bundle-export-service:
+  id: c63cd2f9-a502-4fb5-9624-cf05ba254dca
+  path: application.applicationservice.bundle-export-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Bundle Export Service
+  description: Exports one taxonomy as a Context Studio bundle (v3), with the mappings it owns; each predicate entry lists its inverse and its four OWL characteristics. Exports list no previous identifiers and no revision.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/interchange/bundle.py
+        symbol: BundleExporter
+  metadata:
+    created_at: 2026-11-19T14:52:22.373Z
+    updated_at: 2026-11-19T14:52:22.373Z
+    version: 1
+application.applicationservice.bundle-import-service:
+  id: d2b3f921-1b9e-45f8-89ad-64aa6f72fd81
+  path: application.applicationservice.bundle-import-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Bundle Import Service
+  description: Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A class entry's standard_reference, evidence_signals and distinguish_from (classes named by identifier, a class the bundle creates included) and an attribute entry's schema (kept as metadata in the source's reference) are set exactly when the entry carries the key and left alone when it does not (#2030). A class, attribute, relationship type or predicate is matched on its identifier, then on its previous_identifiers, so a rename plans an update (and a move) rather than a delete and a create. The bundle's revision is recorded on the proposal. A dry run validates the whole import, a new taxonomy included, and writes nothing. With apply it applies every non-breaking operation; with apply_breaking too, the breaking ones (a demo dataset loading a taxonomy it creates, where a required attribute created with its class can break nothing).
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/versioning/bundle_import.py
+        symbol: BundleImportService
+  metadata:
+    created_at: 2026-11-19T14:52:22.373Z
+    updated_at: 2026-11-19T14:52:22.373Z
+    version: 1
+application.applicationservice.change-proposal-repository:
+  id: 10bf0185-955e-44b4-9c51-9d9b4e2c336a
+  path: application.applicationservice.change-proposal-repository
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: ChangeProposalRepository
+  description: "Port for storing and querying change proposals. The list and count queries share one filter, ProposalFilter (taxonomy, status, source, landed with nothing-to-land left out, implementation, dataset, source, pipeline type, and the search text: words in the title or rationale or the start of the id); operation_tallies counts operations by op, kind, status and scope without loading them. set_decision_annotations (#2131) replaces one standing decision's annotations, the only change a decision takes after it is recorded (a schema-change flag on a decided operation)."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/versioning/ports.py
+        symbol: ChangeProposalRepository
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.change-record-port:
+  id: e620e70a-b8d5-4af8-9d74-9f07e4ada460
+  path: application.applicationservice.change-record-port
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: ChangeRecordPort
+  description: "Hexagonal port: records change events to the audit trail."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/ports.py
+        symbol: ChangeRecordPort
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.change-repository:
+  id: 0e1d4f7b-45ae-4865-b431-8e482c62f24f
+  path: application.applicationservice.change-repository
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: ChangeRepository
+  description: "Hexagonal port: persists and queries change events."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/versioning/ports.py
+        symbol: ChangeRepository
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.chat-model:
+  id: a73c2fb1-dcd4-4c22-8970-8c8f3b12272b
+  path: application.applicationservice.chat-model
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: ChatModel
+  description: "Hexagonal port: a streaming, tool-calling chat model."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/chat/ports.py
+        symbol: ChatModel
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
     version: 1
 application.applicationservice.chat-service:
   id: 7c070da5-d29a-4321-879d-13ce45b857fb
@@ -131,66 +247,62 @@ application.applicationservice.chat-service:
     created_at: 2026-11-19T14:52:22.372Z
     updated_at: 2026-11-19T14:52:22.372Z
     version: 1
-application.applicationservice.source-service:
-  id: 5e3d5442-f985-4bc4-a58e-e4bedf31d75d
-  path: application.applicationservice.source-service
+application.applicationservice.chat-settings:
+  id: f3e12997-e748-4475-8278-d4673bc2e178
+  path: application.applicationservice.chat-settings
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Source Service
-  description: Adds, reads, lists and removes sources (files, web pages, text) of a taxonomy's dataset, with their text and headings.
+  name: ChatSettings
+  description: "Hexagonal port: chat configuration, read on every turn so changes apply at once."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/extraction/sources.py
-        symbol: SourceService
+      - file: local-server/domain/chat/ports.py
+        symbol: ChatSettings
   metadata:
-    created_at: 2026-11-19T14:52:22.372Z
-    updated_at: 2026-11-19T14:52:22.372Z
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
     version: 1
-application.applicationservice.proposal-service:
-  id: 862e690a-a83b-423f-a827-6de22368dd4d
-  path: application.applicationservice.proposal-service
+application.applicationservice.chat-tool:
+  id: 5819cd5f-7584-45f3-9014-de60c0232dc6
+  path: application.applicationservice.chat-tool
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Proposal Service
-  description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, split, land and read operations; applies them under a run with approval rules. Split (#1679) takes an individual create awaiting its decision or already decided: a decided one is reopened first under the same lock and in one transaction (#2137), so its earlier decision is superseded, never deleted, and its parts take the classes it was accepted with. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Update operations may set the identifier of a class, attribute, relationship type or predicate (a predicate rename is checked against the taxonomy's catalog). A proposal records the source revision it was proposed from. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed. An operation may name the claims it resolves (checked to be claims of the proposal's taxonomy); when it applies, those claims read resolved (#2022). A review can conclude that the schema needs to change (#2131): an apply or reject annotation may carry schema_change, and flag_schema_change adds one to an operation already decided; either records a claim through the claim service (reviewer-sourced when a person decided or flagged it, agent-sourced naming the agent otherwise) and links it from the decision's annotations, while the element is still decided under today's schema."
+  name: ChatTool
+  description: "Hexagonal port: a tool the assistant or an MCP agent can call; it reads the workspace or proposes changes a person reviews. The one tool registry behind chat and MCP."
   attributes:
-    serviceType: synchronous
+    serviceType: asynchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService
-      - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService._check_resolves_claims
-      - file: local-server/domain/versioning/proposal_service.py
-        symbol: ProposalService.split
+      - file: local-server/domain/chat/ports.py
+        symbol: ChatTool
   metadata:
-    created_at: 2026-11-19T14:52:22.372Z
-    updated_at: 2026-11-19T14:52:22.372Z
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
     version: 1
-application.applicationservice.revert-service:
-  id: f0238fe8-7946-40d6-b8d2-71ff8fa399d9
-  path: application.applicationservice.revert-service
+application.applicationservice.claim-repository:
+  id: b3608a07-49e1-49bb-8276-f30509f812ff
+  path: application.applicationservice.claim-repository
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Revert Service
-  description: Undoes everything a run applied, from its change events, in one transaction (used by withdraw, reopen and the pipeline-run revert), and restores a deleted entity with its id for a reversal, refusing when its identifier or slot is taken.
+  name: ClaimRepository
+  description: "Hexagonal port: a taxonomy's claims."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/versioning/revert_service.py
-        symbol: RevertService
+      - file: local-server/domain/versioning/ports.py
+        symbol: ClaimRepository
   metadata:
-    created_at: 2026-11-19T14:52:22.372Z
-    updated_at: 2026-11-19T14:52:22.372Z
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
     version: 1
 application.applicationservice.claim-service:
   id: fca425d5-8b9d-4c65-8cbe-8070d8fa79d6
@@ -215,404 +327,24 @@ application.applicationservice.claim-service:
     created_at: 2026-11-19T14:52:22.372Z
     updated_at: 2026-11-19T14:52:22.372Z
     version: 1
-application.applicationservice.approval-policy-service:
-  id: ed7a2c00-6f35-425c-9abd-56f327ac8d6d
-  path: application.applicationservice.approval-policy-service
+application.applicationservice.claim-triage-categories:
+  id: 467917f4-b8b1-4aa9-8a03-f86072dd18d1
+  path: application.applicationservice.claim-triage-categories
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Approval Policy Service
-  description: "Reads and sets a taxonomy's approval policy: which proposal operations auto-apply."
+  name: Claim Triage Categories
+  description: "The categories a claim's verdict may take, as its triage was configured: the categories of the configuration version its triage run was pinned to; for an untriaged claim, or one triaged without a run (imported), those of the run behind the taxonomy's most recently triaged claim; else the default triage configuration's. A configuration that lists none takes the default set, as the orchestrator does."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/versioning/approval_policy.py
-        symbol: ApprovalPolicyService
+      - file: local-server/domain/pipelines/claim_triage/categories.py
+        symbol: ClaimTriageCategories
   metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
-application.applicationservice.bundle-import-service:
-  id: d2b3f921-1b9e-45f8-89ad-64aa6f72fd81
-  path: application.applicationservice.bundle-import-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Bundle Import Service
-  description: Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A class entry's standard_reference, evidence_signals and distinguish_from (classes named by identifier, a class the bundle creates included) and an attribute entry's schema (kept as metadata in the source's reference) are set exactly when the entry carries the key and left alone when it does not (#2030). A class, attribute, relationship type or predicate is matched on its identifier, then on its previous_identifiers, so a rename plans an update (and a move) rather than a delete and a create. The bundle's revision is recorded on the proposal. A dry run validates the whole import, a new taxonomy included, and writes nothing. With apply it applies every non-breaking operation; with apply_breaking too, the breaking ones (a demo dataset loading a taxonomy it creates, where a required attribute created with its class can break nothing).
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/versioning/bundle_import.py
-        symbol: BundleImportService
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
-application.applicationservice.bundle-export-service:
-  id: c63cd2f9-a502-4fb5-9624-cf05ba254dca
-  path: application.applicationservice.bundle-export-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Bundle Export Service
-  description: Exports one taxonomy as a Context Studio bundle (v3), with the mappings it owns; each predicate entry lists its inverse and its four OWL characteristics. Exports list no previous identifiers and no revision.
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/interchange/bundle.py
-        symbol: BundleExporter
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
-application.applicationservice.proposal-comparison-service:
-  id: 804cc610-32ff-4306-b60e-ad0f80a3eae1
-  path: application.applicationservice.proposal-comparison-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Proposal Comparison Service
-  description: "Compares two pipelines' proposals for one source: pairs their individual creates and decides each pair once for both."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/proposal_comparison.py
-        symbol: ProposalComparisonService
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
-application.applicationservice.source-extraction-service:
-  id: d7183ab2-59bd-491d-bb97-987fd936715f
-  path: application.applicationservice.source-extraction-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Source Extraction Service
-  description: Extracts a ready source into proposals in the background, and reports each source's last extraction.
-  attributes:
-    serviceType: asynchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/source_extraction.py
-        symbol: SourceExtractionService
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
-application.applicationservice.pipeline-registry:
-  id: 4659b4bb-de69-4096-ae39-44722643c27b
-  path: application.applicationservice.pipeline-registry
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Pipeline Registry
-  description: Registered pipeline types, their implementations and configuration versions; owns the defaults.
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/registry.py
-        symbol: PipelineTypeRegistry
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
-application.applicationservice.pipeline-selection-service:
-  id: 41d1c2f8-29f0-424e-a27f-2838524ae92f
-  path: application.applicationservice.pipeline-selection-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Pipeline Selection Service
-  description: Resolves a requested pipeline (type, implementation, configuration) to what runs, the one way to select a pipeline.
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/selection.py
-        symbol: PipelineResolver
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
-application.applicationservice.demo-dataset-service:
-  id: 5126549b-abb3-42b7-8e5c-0665c41f4e82
-  path: application.applicationservice.demo-dataset-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Demo Dataset Service
-  description: Lists and loads demo datasets through the DemoDatasetLoader port.
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/admin/demo_dataset_service.py
-        symbol: LoadDemoDataset
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
-application.applicationservice.change-record-port:
-  id: e620e70a-b8d5-4af8-9d74-9f07e4ada460
-  path: application.applicationservice.change-record-port
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: ChangeRecordPort
-  description: "Hexagonal port: records change events to the audit trail."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/ports.py
-        symbol: ChangeRecordPort
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.transaction-scope:
-  id: 4dae613a-a889-4361-8fe2-2f1c3646c544
-  path: application.applicationservice.transaction-scope
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: TransactionScope
-  description: "Hexagonal port: runs several repository writes as one unit, all kept or none."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/ports.py
-        symbol: TransactionScope
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.chat-model:
-  id: a73c2fb1-dcd4-4c22-8970-8c8f3b12272b
-  path: application.applicationservice.chat-model
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: ChatModel
-  description: "Hexagonal port: a streaming, tool-calling chat model."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/chat/ports.py
-        symbol: ChatModel
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.chat-tool:
-  id: 5819cd5f-7584-45f3-9014-de60c0232dc6
-  path: application.applicationservice.chat-tool
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: ChatTool
-  description: "Hexagonal port: a tool the assistant or an MCP agent can call; it reads the workspace or proposes changes a person reviews. The one tool registry behind chat and MCP."
-  attributes:
-    serviceType: asynchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/chat/ports.py
-        symbol: ChatTool
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.conversation-repository:
-  id: f6e28016-9cba-4906-af44-b8a85e3f9fd8
-  path: application.applicationservice.conversation-repository
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: ConversationRepository
-  description: "Hexagonal port: stores chat conversations and their messages."
-  attributes:
-    serviceType: asynchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/chat/ports.py
-        symbol: ConversationRepository
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.chat-settings:
-  id: f3e12997-e748-4475-8278-d4673bc2e178
-  path: application.applicationservice.chat-settings
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: ChatSettings
-  description: "Hexagonal port: chat configuration, read on every turn so changes apply at once."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/chat/ports.py
-        symbol: ChatSettings
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.workspace-context:
-  id: 7090f3b3-bd42-47a4-a252-e5256c464610
-  path: application.applicationservice.workspace-context
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: WorkspaceContext
-  description: "Hexagonal port: describes the workspace and the viewed page to the chat model."
-  attributes:
-    serviceType: asynchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/chat/ports.py
-        symbol: WorkspaceContext
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.graph-engine:
-  id: 5a177eb8-5745-4871-9962-2cc0b3385e6e
-  path: application.applicationservice.graph-engine
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: GraphEngine
-  description: "Hexagonal port: in-memory graph operations (shortest path, centrality, community detection)."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/graph/ports.py
-        symbol: GraphEngine
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.semantic-query-engine:
-  id: bf84cb39-c9f2-4a92-8453-f1d523e0d3f3
-  path: application.applicationservice.semantic-query-engine
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: SemanticQueryEngine
-  description: "Hexagonal port: RDF/SPARQL operations on ontology knowledge."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/graph/ports.py
-        symbol: SemanticQueryEngine
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.metrics-collector:
-  id: d84707fd-e926-488a-8b28-9d306469cc1a
-  path: application.applicationservice.metrics-collector
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: MetricsCollector
-  description: "Hexagonal port: collects system health metrics."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/admin/ports.py
-        symbol: MetricsCollector
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.health-checkable-nlp:
-  id: b645dd77-6d67-4b46-9545-60082b6cf512
-  path: application.applicationservice.health-checkable-nlp
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: HealthCheckableNLP
-  description: "Hexagonal port: narrow health check for NLP components."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/admin/ports.py
-        symbol: HealthCheckableNLP
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.health-checkable-embedding:
-  id: da930e43-ab76-44cf-adef-d8bf6311a483
-  path: application.applicationservice.health-checkable-embedding
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: HealthCheckableEmbedding
-  description: "Hexagonal port: narrow health check for embedding components."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/admin/ports.py
-        symbol: HealthCheckableEmbedding
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.health-checkable-llm:
-  id: 5c0fca0e-48d4-4f20-8cad-36517f1e1d04
-  path: application.applicationservice.health-checkable-llm
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: HealthCheckableLLM
-  description: "Hexagonal port: narrow health check for LLM components."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/admin/ports.py
-        symbol: HealthCheckableLLM
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
+    created_at: 2026-12-03T15:50:05.704Z
+    updated_at: 2026-12-03T15:50:05.704Z
     version: 1
 application.applicationservice.configuration-store:
   id: 040e6fc2-cacb-4ca1-9518-7cd9fdd667b4
@@ -633,306 +365,21 @@ application.applicationservice.configuration-store:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z
     version: 1
-application.applicationservice.demo-dataset-loader:
-  id: 76f95efe-8955-4a72-a4e5-91ee8f6c96ec
-  path: application.applicationservice.demo-dataset-loader
+application.applicationservice.conversation-repository:
+  id: f6e28016-9cba-4906-af44-b8a85e3f9fd8
+  path: application.applicationservice.conversation-repository
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: DemoDatasetLoader
-  description: "Hexagonal port: discovers and loads pre-curated demo datasets. A dataset's descriptor carries its audience (users or developers)."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/admin/ports.py
-        symbol: DemoDatasetLoader
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.ontology-serializer:
-  id: 76f3a154-eff9-4927-ab6e-aaabe283dd40
-  path: application.applicationservice.ontology-serializer
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: OntologySerializer
-  description: "Hexagonal port: exports ontology data in a format (OWL, SKOS, GraphML)."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/interchange/ports.py
-        symbol: OntologySerializer
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.ontology-deserializer:
-  id: 6b30a7bc-7df4-4d01-896a-d0cdc8f81e45
-  path: application.applicationservice.ontology-deserializer
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: OntologyDeserializer
-  description: "Hexagonal port: imports ontology data from a format (OWL, SKOS, GraphML)."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/interchange/ports.py
-        symbol: OntologyDeserializer
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.batch-run-repository:
-  id: 419a0989-fc40-4e75-b19e-c3ad776ff873
-  path: application.applicationservice.batch-run-repository
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: BatchRunRepository
-  description: "Hexagonal port: persists and queries batch runs (import and extraction)."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/interchange/ports.py
-        symbol: BatchRunRepository
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.llmprovider:
-  id: 9bd2ba65-60a9-4683-93fd-a7d11fd95452
-  path: application.applicationservice.llmprovider
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: LLMProvider
-  description: "Hexagonal port: LLM completion and model introspection."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/ports.py
-        symbol: LLMProvider
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.extraction-port:
-  id: ea931fbe-7054-427e-843e-5bbf513cb31e
-  path: application.applicationservice.extraction-port
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: ExtractionPort
-  description: "Hexagonal port: what the pipelines context needs from the extraction context (find_mentions, typing_prompt, type_mention, find_individuals, review_individuals, fill_attributes, relate, recognize); decouples the individual-extraction implementations from ExtractionService, which satisfies it structurally."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/ports.py
-        symbol: ExtractionPort
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.pipeline-run-repository:
-  id: 47403729-f4ba-4826-a097-b891fa9d6244
-  path: application.applicationservice.pipeline-run-repository
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: PipelineRunRepository
-  description: "Hexagonal port: persists and retrieves pipeline run entities."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/ports.py
-        symbol: PipelineRunRepository
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.batch-repository:
-  id: a4256c8a-613b-4893-8c20-c46ec5c4a318
-  path: application.applicationservice.batch-repository
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: BatchRepository
-  description: "Hexagonal port: persists and retrieves pipeline batch entities."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/ports.py
-        symbol: BatchRepository
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.pipeline-run-status-writer:
-  id: 326cb064-583e-4878-8d0e-5a5ac7dfaecb
-  path: application.applicationservice.pipeline-run-status-writer
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: PipelineRunStatusWriter
-  description: "Hexagonal port: writes pipeline run status; the narrow interface orchestrators use."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/ports.py
-        symbol: PipelineRunStatusWriter
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.pipeline-run-submitter:
-  id: e780c646-210b-42bf-bd79-555458c2c195
-  path: application.applicationservice.pipeline-run-submitter
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: PipelineRunSubmitter
-  description: "Hexagonal port: queues a pipeline run to execute in the background."
+  name: ConversationRepository
+  description: "Hexagonal port: stores chat conversations and their messages."
   attributes:
     serviceType: asynchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/pipelines/ports.py
-        symbol: PipelineRunSubmitter
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.source-run-reader:
-  id: 04f4f142-6e20-4e4f-a28f-73f326388504
-  path: application.applicationservice.source-run-reader
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: SourceRunReader
-  description: "Hexagonal port: finds the extraction runs on sources."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/ports.py
-        symbol: SourceRunReader
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.grounding-adapter-port:
-  id: 0efa7499-f74b-45e5-a3db-c512cd982dc1
-  path: application.applicationservice.grounding-adapter-port
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: GroundingAdapterPort
-  description: "Hexagonal port: external knowledge-source adapter used by the grounding orchestrator. query_sources answers the candidates and the sources that failed with their reasons (GroundingQueryResult)."
-  attributes:
-    serviceType: asynchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/schema_node_grounding/ports.py
-        symbol: GroundingAdapterPort
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.ontology-repository:
-  id: 0c59773e-cd92-4fed-9e91-94cc24aba63e
-  path: application.applicationservice.ontology-repository
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: OntologyRepository
-  description: "Hexagonal port: persists and retrieves ontology entities (taxonomies, schemes, classes, relationship types, datasets, individuals)."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/ontology/ports.py
-        symbol: OntologyRepository
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.embedding-service:
-  id: 2cddd803-2182-4292-b9ee-cb1ea8ec860b
-  path: application.applicationservice.embedding-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: EmbeddingService
-  description: "Hexagonal port: embeds text into vector space."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/ontology/ports.py
-        symbol: EmbeddingService
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.schema-vector-index:
-  id: e0391588-39c1-4937-ba30-b0f6d3b3599c
-  path: application.applicationservice.schema-vector-index
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: SchemaVectorIndex
-  description: "Hexagonal port: semantic vector search over existing schema entities."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/ontology/ports.py
-        symbol: SchemaVectorIndex
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.individual-vector-index:
-  id: f6fd3158-160a-4601-9b42-390ea335511d
-  path: application.applicationservice.individual-vector-index
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: IndividualVectorIndex
-  description: "Hexagonal port: semantic vector search over existing graph individuals."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/ontology/ports.py
-        symbol: IndividualVectorIndex
+      - file: local-server/domain/chat/ports.py
+        symbol: ConversationRepository
   metadata:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z
@@ -975,59 +422,59 @@ application.applicationservice.decision-models:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z
     version: 1
-application.applicationservice.change-repository:
-  id: 0e1d4f7b-45ae-4865-b431-8e482c62f24f
-  path: application.applicationservice.change-repository
+application.applicationservice.demo-dataset-loader:
+  id: 76f95efe-8955-4a72-a4e5-91ee8f6c96ec
+  path: application.applicationservice.demo-dataset-loader
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: ChangeRepository
-  description: "Hexagonal port: persists and queries change events."
+  name: DemoDatasetLoader
+  description: "Hexagonal port: discovers and loads pre-curated demo datasets. A dataset's descriptor carries its audience (users or developers)."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/versioning/ports.py
-        symbol: ChangeRepository
+      - file: local-server/domain/admin/ports.py
+        symbol: DemoDatasetLoader
   metadata:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z
     version: 1
-application.applicationservice.sync-target:
-  id: b7055423-df0b-4e47-bc47-6a57aa55c09f
-  path: application.applicationservice.sync-target
+application.applicationservice.demo-dataset-service:
+  id: 5126549b-abb3-42b7-8e5c-0665c41f4e82
+  path: application.applicationservice.demo-dataset-service
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: SyncTarget
-  description: "Hexagonal port: remote synchronization of change events."
+  name: Demo Dataset Service
+  description: Lists and loads demo datasets through the DemoDatasetLoader port.
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/versioning/ports.py
-        symbol: SyncTarget
+      - file: local-server/domain/admin/demo_dataset_service.py
+        symbol: LoadDemoDataset
   metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
+    created_at: 2026-11-19T14:52:22.373Z
+    updated_at: 2026-11-19T14:52:22.373Z
     version: 1
-application.applicationservice.change-proposal-repository:
-  id: 10bf0185-955e-44b4-9c51-9d9b4e2c336a
-  path: application.applicationservice.change-proposal-repository
+application.applicationservice.embedding-service:
+  id: 2cddd803-2182-4292-b9ee-cb1ea8ec860b
+  path: application.applicationservice.embedding-service
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: ChangeProposalRepository
-  description: "Port for storing and querying change proposals. The list and count queries share one filter, ProposalFilter (taxonomy, status, source, landed with nothing-to-land left out, implementation, dataset, source, pipeline type, and the search text: words in the title or rationale or the start of the id); operation_tallies counts operations by op, kind, status and scope without loading them. set_decision_annotations (#2131) replaces one standing decision's annotations, the only change a decision takes after it is recorded (a schema-change flag on a decided operation)."
+  name: EmbeddingService
+  description: "Hexagonal port: embeds text into vector space."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/versioning/ports.py
-        symbol: ChangeProposalRepository
+      - file: local-server/domain/ontology/ports.py
+        symbol: EmbeddingService
   metadata:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z
@@ -1051,97 +498,21 @@ application.applicationservice.entity-source-repository:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z
     version: 1
-application.applicationservice.claim-repository:
-  id: b3608a07-49e1-49bb-8276-f30509f812ff
-  path: application.applicationservice.claim-repository
+application.applicationservice.extraction-port:
+  id: ea931fbe-7054-427e-843e-5bbf513cb31e
+  path: application.applicationservice.extraction-port
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: ClaimRepository
-  description: "Hexagonal port: a taxonomy's claims."
+  name: ExtractionPort
+  description: "Hexagonal port: what the pipelines context needs from the extraction context (find_mentions, typing_prompt, type_mention, find_individuals, review_individuals, fill_attributes, relate, recognize); decouples the individual-extraction implementations from ExtractionService, which satisfies it structurally."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/versioning/ports.py
-        symbol: ClaimRepository
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.approval-policy-repository:
-  id: 5822018d-170d-450a-a726-2a04ccffc75e
-  path: application.applicationservice.approval-policy-repository
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: ApprovalPolicyRepository
-  description: "Hexagonal port: each taxonomy's approval policy (at most one per taxonomy)."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/versioning/ports.py
-        symbol: ApprovalPolicyRepository
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.nlpprocessor:
-  id: 67dd5268-3629-4c3d-8350-b8a5367ee4d6
-  path: application.applicationservice.nlpprocessor
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: NLPProcessor
-  description: "Hexagonal port: natural language processing (entities, tokens, noun chunks)."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/extraction/ports.py
-        symbol: NLPProcessor
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.reference-source:
-  id: e74d06b6-62e1-4a11-bb55-5f6a0ee64763
-  path: application.applicationservice.reference-source
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: ReferenceSource
-  description: "Hexagonal port: an external reference knowledge source (search, relations, availability). An empty result means the source answered with no match; a source that cannot be queried raises, so callers can tell the two apart."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/extraction/ports.py
-        symbol: ReferenceSource
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
-application.applicationservice.individual-recognizer:
-  id: cfcf1beb-2d9d-445c-a020-4432415647ef
-  path: application.applicationservice.individual-recognizer
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: IndividualRecognizer
-  description: "Hexagonal port: resolves an extracted individual mention to an existing graph node."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/extraction/ports.py
-        symbol: IndividualRecognizer
+      - file: local-server/domain/pipelines/ports.py
+        symbol: ExtractionPort
   metadata:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z
@@ -1184,21 +555,749 @@ application.applicationservice.extraction-run-repository:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z
     version: 1
-application.applicationservice.source-repository:
-  id: f822d4cc-8356-48b1-b31c-916d40112b15
-  path: application.applicationservice.source-repository
+application.applicationservice.extraction-service:
+  id: ac538f94-e5e0-4722-897d-af6cfbe93924
+  path: application.applicationservice.extraction-service
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: SourceRepository
-  description: "Hexagonal port: stores sources (files, web pages and text) that extraction reads."
+  name: Extraction Service
+  description: "Domain service with two parts that share the LLM port. The four-layer entity extraction behind the extraction routes (KG context, LLM, NLP, reference enrichment): it coordinates the layers, recovers from failures, deduplicates entities by label similarity and persists results. And the individual-extraction calls the pipelines context reaches through ExtractionPort (find_mentions, typing_prompt, type_mention, find_individuals, review_individuals, fill_attributes, relate, recognize): the relate stage stamps each relationship with the property definition its predicate names and keeps only relationships between two typed individuals."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/extraction/services.py
+        symbol: ExtractionService
+  metadata:
+    created_at: 2026-05-07T22:15:07.512Z
+    updated_at: 2026-05-07T22:15:07.512Z
+    version: 1
+application.applicationservice.extraction-usage-repository:
+  id: ddc4cfc4-2f59-4fc2-9606-6c16cb01ef43
+  path: application.applicationservice.extraction-usage-repository
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: ExtractionUsageRepository
+  description: "Hexagonal port: extraction usage examples for an entity. No adapter implements it today; the traversal treats it as optional."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/refinement/neighborhood.py
+        symbol: ExtractionUsageRepository
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.from-scratch-review-service:
+  id: 63a36960-6b53-4eaf-8f65-0d77e551c1eb
+  path: application.applicationservice.from-scratch-review-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: From Scratch Review Service
+  description: "Starts a from-scratch review of a ready source in a dataset: an individual-extraction proposal of the source with no operations, origin implementation from_scratch, a person deciding all of it; resumes the open one of the same source and dataset instead of starting another."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/from_scratch.py
+        symbol: FromScratchReviewService
+  metadata:
+    created_at: 2026-12-04T23:34:39.819Z
+    updated_at: 2026-12-04T23:34:39.819Z
+    version: 1
+application.applicationservice.graph-analysis-service:
+  id: e01adb8a-936b-45d9-ab8a-f54ead50b1d5
+  path: application.applicationservice.graph-analysis-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Graph Analysis Service
+  description: "Read-only domain service for knowledge graph analytics — builds in-memory NetworkX and RDFLib graphs with lazy stale-flag invalidation; supports shortest and all paths, centrality, communities, SPARQL, and the labelled graph views for visualization: the data graph (get_graph_view) and the schema alone (get_schema_view)."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/graph/services.py
+        symbol: GraphAnalysisService
+  metadata:
+    created_at: 2026-05-07T22:15:05.143Z
+    updated_at: 2026-05-07T22:15:05.143Z
+    version: 1
+application.applicationservice.graph-engine:
+  id: 5a177eb8-5745-4871-9962-2cc0b3385e6e
+  path: application.applicationservice.graph-engine
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: GraphEngine
+  description: "Hexagonal port: in-memory graph operations (shortest path, centrality, community detection)."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/graph/ports.py
+        symbol: GraphEngine
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.grounding-adapter-port:
+  id: 0efa7499-f74b-45e5-a3db-c512cd982dc1
+  path: application.applicationservice.grounding-adapter-port
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: GroundingAdapterPort
+  description: "Hexagonal port: external knowledge-source adapter used by the grounding orchestrator. query_sources answers the candidates and the sources that failed with their reasons (GroundingQueryResult)."
+  attributes:
+    serviceType: asynchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/schema_node_grounding/ports.py
+        symbol: GroundingAdapterPort
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.health-checkable-embedding:
+  id: da930e43-ab76-44cf-adef-d8bf6311a483
+  path: application.applicationservice.health-checkable-embedding
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: HealthCheckableEmbedding
+  description: "Hexagonal port: narrow health check for embedding components."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/admin/ports.py
+        symbol: HealthCheckableEmbedding
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.health-checkable-llm:
+  id: 5c0fca0e-48d4-4f20-8cad-36517f1e1d04
+  path: application.applicationservice.health-checkable-llm
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: HealthCheckableLLM
+  description: "Hexagonal port: narrow health check for LLM components."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/admin/ports.py
+        symbol: HealthCheckableLLM
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.health-checkable-nlp:
+  id: b645dd77-6d67-4b46-9545-60082b6cf512
+  path: application.applicationservice.health-checkable-nlp
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: HealthCheckableNLP
+  description: "Hexagonal port: narrow health check for NLP components."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/admin/ports.py
+        symbol: HealthCheckableNLP
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.import-run-service:
+  id: 19cdad5a-54a8-4359-bf8a-0ce209cfddc5
+  path: application.applicationservice.import-run-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Import Run Service
+  description: Domain service managing import run lifecycle for SKOS/OWL/GraphML interchange — creates runs in PENDING state and transitions them to COMMITTED/FAILED/ROLLED_BACK. The batch-run correlation context it owns is set with set_batch_run_context (the backward-compatible set_import_run_context is gone).
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/interchange/services.py
+        symbol: ImportRunService
+  metadata:
+    created_at: 2026-05-07T22:15:19.737Z
+    updated_at: 2026-05-07T22:15:19.737Z
+    version: 1
+application.applicationservice.individual-recognizer:
+  id: cfcf1beb-2d9d-445c-a020-4432415647ef
+  path: application.applicationservice.individual-recognizer
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: IndividualRecognizer
+  description: "Hexagonal port: resolves an extracted individual mention to an existing graph node."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
       - file: local-server/domain/extraction/ports.py
-        symbol: SourceRepository
+        symbol: IndividualRecognizer
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.individual-vector-index:
+  id: f6fd3158-160a-4601-9b42-390ea335511d
+  path: application.applicationservice.individual-vector-index
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: IndividualVectorIndex
+  description: "Hexagonal port: semantic vector search over existing graph individuals."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/ontology/ports.py
+        symbol: IndividualVectorIndex
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.litmus-advice:
+  id: 75413948-86f5-4a23-817f-1d7652575812
+  path: application.applicationservice.litmus-advice
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Litmus Advice
+  description: 'domain/litmus/advice.py: LitmusAdvisor asks, for each typed individual, the kept litmus tests attached to its class or a sibling class (same parent, or both top-level in one concept scheme) in one decision-model call (litmus.decision_model), its passage as the state. Each answer (p_yes of 0.5 or more is a yes) points toward or away from the classes the test is attached to. Only answers that speak to the individual count toward the suggestion: a test attached both ways ("X rather than Y") counts only for an individual typed into one of its classes (#2033); a test attached one way also counts for a sibling''s individual. Every answer is still shown. The class the counted answers point to most, when it is not the typed class and scores above it, is the suggestion. A failed call leaves that individual without advice and never fails the run.'
+  attributes:
+    serviceType: asynchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/litmus/advice.py
+        symbol: LitmusAdvisor
+      - file: local-server/domain/pipelines/individual_extraction/single_call.py
+        symbol: SingleCallOrchestrator._ask_litmus
+  metadata:
+    created_at: 2026-12-05T01:10:08.876Z
+    updated_at: 2026-12-05T01:10:08.876Z
+    version: 1
+application.applicationservice.litmus-measurement:
+  id: f0fa7297-3359-4bfd-892a-aacbd8613555
+  path: application.applicationservice.litmus-measurement
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Litmus Measurement
+  description: "domain/litmus/measurement.py: LitmusMeasurement answers a litmus test against each of its examples with a decision model (the snippet is the state, the question a yes/no question; yes is p_yes ≥ 0.5), in parallel, and records the agreement and example count on the test through LitmusService. The keep rule (litmus.keep_agreement, default 0.85, on at least litmus.keep_min_examples, default 10, from config.json) makes it kept, else draft; a retired test stays retired. Refuses a test with no examples. Advisory: it retypes nothing."
+  attributes:
+    serviceType: asynchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/litmus/measurement.py
+        symbol: LitmusMeasurement
+  metadata:
+    created_at: 2026-12-05T00:26:01.261Z
+    updated_at: 2026-12-05T00:26:01.261Z
+    version: 1
+application.applicationservice.litmus-service:
+  id: eef447ca-76e9-4117-950a-b01be02a7293
+  path: application.applicationservice.litmus-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Litmus Service
+  description: "domain/litmus/: LitmusService creates, updates and deletes litmus tests, their attachments and examples (a test's delete takes its attachments and examples first, each recorded), checks that a test's taxonomy exists and an attachment's entity is of its kind and in that taxonomy (a class or predicate of it, an individual or relationship of its data), and publishes an event per write for the change recorder. Proposals apply litmus operations through it; reads list a taxonomy's tests or those attached to an entity."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/litmus/services.py
+        symbol: LitmusService
+  metadata:
+    created_at: 2026-12-04T23:01:48.297Z
+    updated_at: 2026-12-04T23:01:48.297Z
+    version: 1
+application.applicationservice.llmprovider:
+  id: 9bd2ba65-60a9-4683-93fd-a7d11fd95452
+  path: application.applicationservice.llmprovider
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: LLMProvider
+  description: "Hexagonal port: LLM completion and model introspection."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/ports.py
+        symbol: LLMProvider
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.metrics-collector:
+  id: d84707fd-e926-488a-8b28-9d306469cc1a
+  path: application.applicationservice.metrics-collector
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: MetricsCollector
+  description: "Hexagonal port: collects system health metrics."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/admin/ports.py
+        symbol: MetricsCollector
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.nlpprocessor:
+  id: 67dd5268-3629-4c3d-8350-b8a5367ee4d6
+  path: application.applicationservice.nlpprocessor
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: NLPProcessor
+  description: "Hexagonal port: natural language processing (entities, tokens, noun chunks)."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/extraction/ports.py
+        symbol: NLPProcessor
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.ontology-deserializer:
+  id: 6b30a7bc-7df4-4d01-896a-d0cdc8f81e45
+  path: application.applicationservice.ontology-deserializer
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: OntologyDeserializer
+  description: "Hexagonal port: imports ontology data from a format (OWL, SKOS, GraphML)."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/interchange/ports.py
+        symbol: OntologyDeserializer
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.ontology-repository:
+  id: 0c59773e-cd92-4fed-9e91-94cc24aba63e
+  path: application.applicationservice.ontology-repository
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: OntologyRepository
+  description: "Hexagonal port: persists and retrieves ontology entities (taxonomies, schemes, classes, relationship types, datasets, individuals)."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/ontology/ports.py
+        symbol: OntologyRepository
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.ontology-serializer:
+  id: 76f3a154-eff9-4927-ab6e-aaabe283dd40
+  path: application.applicationservice.ontology-serializer
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: OntologySerializer
+  description: "Hexagonal port: exports ontology data in a format (OWL, SKOS, GraphML)."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/interchange/ports.py
+        symbol: OntologySerializer
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.ontology-service:
+  id: c5c3c2a2-2ed9-41df-bda5-01ab2ca3edd4
+  path: application.applicationservice.ontology-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Ontology Service
+  description: Core domain service managing the full ontology lifecycle — create/read/update/delete for taxonomies, concept schemes, classes, individuals, property definitions and predicates (a predicate's inverse and OWL characteristics included); a class's, attribute's or predicate's identifier changes by update with the same checks as a create (an attribute's stored values on individuals or relationships follow the rename); generates embeddings and publishes domain events
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/ontology/services.py
+        symbol: OntologyService
+  metadata:
+    created_at: 2026-05-07T22:15:02.981Z
+    updated_at: 2026-05-07T22:15:02.981Z
+    version: 1
+application.applicationservice.opinion-service:
+  id: d6b1a9dd-8f0b-40e3-a413-659042d7aa1e
+  path: application.applicationservice.opinion-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Opinion Service
+  description: Records advocates' opinions on proposals and reads them back, marking each stale when its operation was amended or withdrawn, the proposal changed, or its advocate was edited since.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/advocacy/opinions.py
+        symbol: OpinionService
+  metadata:
+    created_at: 2026-12-04T15:03:17.924Z
+    updated_at: 2026-12-04T15:03:17.924Z
+    version: 1
+application.applicationservice.page-fetcher:
+  id: ccda8a40-0ead-4fa6-a8d7-a2e0e02595db
+  path: application.applicationservice.page-fetcher
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: PageFetcher
+  description: "Hexagonal port: fetches one web page (http or https; no links followed)."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/extraction/ports.py
+        symbol: PageFetcher
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.pipeline-registry:
+  id: 4659b4bb-de69-4096-ae39-44722643c27b
+  path: application.applicationservice.pipeline-registry
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Pipeline Registry
+  description: Registered pipeline types, their implementations and configuration versions; owns the defaults.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/registry.py
+        symbol: PipelineTypeRegistry
+  metadata:
+    created_at: 2026-11-19T14:52:22.373Z
+    updated_at: 2026-11-19T14:52:22.373Z
+    version: 1
+application.applicationservice.pipeline-run-repository:
+  id: 47403729-f4ba-4826-a097-b891fa9d6244
+  path: application.applicationservice.pipeline-run-repository
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: PipelineRunRepository
+  description: "Hexagonal port: persists and retrieves pipeline run entities."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/ports.py
+        symbol: PipelineRunRepository
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.pipeline-run-status-writer:
+  id: 326cb064-583e-4878-8d0e-5a5ac7dfaecb
+  path: application.applicationservice.pipeline-run-status-writer
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: PipelineRunStatusWriter
+  description: "Hexagonal port: writes pipeline run status; the narrow interface orchestrators use."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/ports.py
+        symbol: PipelineRunStatusWriter
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.pipeline-run-submitter:
+  id: e780c646-210b-42bf-bd79-555458c2c195
+  path: application.applicationservice.pipeline-run-submitter
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: PipelineRunSubmitter
+  description: "Hexagonal port: queues a pipeline run to execute in the background."
+  attributes:
+    serviceType: asynchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/ports.py
+        symbol: PipelineRunSubmitter
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.pipeline-selection-service:
+  id: 41d1c2f8-29f0-424e-a27f-2838524ae92f
+  path: application.applicationservice.pipeline-selection-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Pipeline Selection Service
+  description: Resolves a requested pipeline (type, implementation, configuration) to what runs, the one way to select a pipeline.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/selection.py
+        symbol: PipelineResolver
+  metadata:
+    created_at: 2026-11-19T14:52:22.373Z
+    updated_at: 2026-11-19T14:52:22.373Z
+    version: 1
+application.applicationservice.proposal-comparison-service:
+  id: 804cc610-32ff-4306-b60e-ad0f80a3eae1
+  path: application.applicationservice.proposal-comparison-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Proposal Comparison Service
+  description: "Compares two pipelines' proposals for one source: pairs their individual creates and decides each pair once for both."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/proposal_comparison.py
+        symbol: ProposalComparisonService
+  metadata:
+    created_at: 2026-11-19T14:52:22.373Z
+    updated_at: 2026-11-19T14:52:22.373Z
+    version: 1
+application.applicationservice.proposal-service:
+  id: 862e690a-a83b-423f-a827-6de22368dd4d
+  path: application.applicationservice.proposal-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Proposal Service
+  description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, split, land and read operations; applies them under a run with approval rules. Split (#1679) takes an individual create awaiting its decision or already decided: a decided one is reopened first under the same lock and in one transaction (#2137), so its earlier decision is superseded, never deleted, and its parts take the classes it was accepted with. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Update operations may set the identifier of a class, attribute, relationship type or predicate (a predicate rename is checked against the taxonomy's catalog). A proposal records the source revision it was proposed from. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed. An operation may name the claims it resolves (checked to be claims of the proposal's taxonomy); when it applies, those claims read resolved (#2022). A review can conclude that the schema needs to change (#2131): an apply or reject annotation may carry schema_change, and flag_schema_change adds one to an operation already decided; either records a claim through the claim service (reviewer-sourced when a person decided or flagged it, agent-sourced naming the agent otherwise) and links it from the decision's annotations, while the element is still decided under today's schema."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService._check_resolves_claims
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.split
+  metadata:
+    created_at: 2026-11-19T14:52:22.372Z
+    updated_at: 2026-11-19T14:52:22.372Z
+    version: 1
+application.applicationservice.reference-source:
+  id: e74d06b6-62e1-4a11-bb55-5f6a0ee64763
+  path: application.applicationservice.reference-source
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: ReferenceSource
+  description: "Hexagonal port: an external reference knowledge source (search, relations, availability). An empty result means the source answered with no match; a source that cannot be queried raises, so callers can tell the two apart."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/extraction/ports.py
+        symbol: ReferenceSource
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.revert-service:
+  id: f0238fe8-7946-40d6-b8d2-71ff8fa399d9
+  path: application.applicationservice.revert-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Revert Service
+  description: Undoes everything a run applied, from its change events, in one transaction (used by withdraw, reopen and the pipeline-run revert), and restores a deleted entity with its id for a reversal, refusing when its identifier or slot is taken.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/versioning/revert_service.py
+        symbol: RevertService
+  metadata:
+    created_at: 2026-11-19T14:52:22.372Z
+    updated_at: 2026-11-19T14:52:22.372Z
+    version: 1
+application.applicationservice.review-value-service:
+  id: 9ef0c04e-2c79-4a6c-a3ea-f9da567b293b
+  path: application.applicationservice.review-value-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Review Value Service
+  description: "Aggregates people's decisions on individual extraction proposals by origin (implementation, configuration, version, model): reviews, kept, class changed, rejected, added, review time per kept element, run cost per document, rejection reasons. The from-scratch origin is the baseline: its row is flagged and kept out of the pipeline totals. Totals only."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/review_value.py
+        symbol: ReviewValueService
+  metadata:
+    created_at: 2026-12-04T21:41:06.739Z
+    updated_at: 2026-12-04T21:41:06.739Z
+    version: 1
+application.applicationservice.review-why-service:
+  id: 328b9b55-00bd-4db4-83d3-f55502a8ba2a
+  path: application.applicationservice.review-why-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Review Why Service
+  description: "domain/versioning/review_why.py: ReviewWhyService.propose_why reads an individual create's proposed class, picks the litmus tests between it and the class it should have been (with none or a new entity, the tests on the proposed class; retired tests and tests whose polarities disagree left out), reads each one's expected answer from its polarities, and proposes the examples (the individual's evidence quotes, else its title) or a draft test with its attachments and example, review_only, on the class's taxonomy. A drafted test is named from the class titles (risk_not_assessment, is_assessment) with a number when taken; a second why on the same classes joins the open why proposal that drafts that test (amend) instead of drafting another."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/versioning/review_why.py
+        symbol: ReviewWhyService
+  metadata:
+    created_at: 2026-12-05T01:07:56.325Z
+    updated_at: 2026-12-05T01:07:56.325Z
+    version: 1
+application.applicationservice.schema-vector-index:
+  id: e0391588-39c1-4937-ba30-b0f6d3b3599c
+  path: application.applicationservice.schema-vector-index
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: SchemaVectorIndex
+  description: "Hexagonal port: semantic vector search over existing schema entities."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/ontology/ports.py
+        symbol: SchemaVectorIndex
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.semantic-query-engine:
+  id: bf84cb39-c9f2-4a92-8453-f1d523e0d3f3
+  path: application.applicationservice.semantic-query-engine
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: SemanticQueryEngine
+  description: "Hexagonal port: RDF/SPARQL operations on ontology knowledge."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/graph/ports.py
+        symbol: SemanticQueryEngine
+  metadata:
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
+    version: 1
+application.applicationservice.source-extraction-service:
+  id: d7183ab2-59bd-491d-bb97-987fd936715f
+  path: application.applicationservice.source-extraction-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Source Extraction Service
+  description: Extracts a ready source into proposals in the background, and reports each source's last extraction.
+  attributes:
+    serviceType: asynchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/source_extraction.py
+        symbol: SourceExtractionService
+  metadata:
+    created_at: 2026-11-19T14:52:22.373Z
+    updated_at: 2026-11-19T14:52:22.373Z
+    version: 1
+application.applicationservice.source-file-store:
+  id: e38e0e4a-f357-4964-aa59-ec254c1fd432
+  path: application.applicationservice.source-file-store
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: SourceFileStore
+  description: "Hexagonal port: keeps a source's original file beside the workspace databases."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/extraction/ports.py
+        symbol: SourceFileStore
   metadata:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z
@@ -1222,62 +1321,62 @@ application.applicationservice.source-reader:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z
     version: 1
-application.applicationservice.page-fetcher:
-  id: ccda8a40-0ead-4fa6-a8d7-a2e0e02595db
-  path: application.applicationservice.page-fetcher
+application.applicationservice.source-repository:
+  id: f822d4cc-8356-48b1-b31c-916d40112b15
+  path: application.applicationservice.source-repository
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: PageFetcher
-  description: "Hexagonal port: fetches one web page (http or https; no links followed)."
+  name: SourceRepository
+  description: "Hexagonal port: stores sources (files, web pages and text) that extraction reads."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
       - file: local-server/domain/extraction/ports.py
-        symbol: PageFetcher
+        symbol: SourceRepository
   metadata:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z
     version: 1
-application.applicationservice.source-file-store:
-  id: e38e0e4a-f357-4964-aa59-ec254c1fd432
-  path: application.applicationservice.source-file-store
+application.applicationservice.source-run-reader:
+  id: 04f4f142-6e20-4e4f-a28f-73f326388504
+  path: application.applicationservice.source-run-reader
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: SourceFileStore
-  description: "Hexagonal port: keeps a source's original file beside the workspace databases."
+  name: SourceRunReader
+  description: "Hexagonal port: finds the extraction runs on sources."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/extraction/ports.py
-        symbol: SourceFileStore
+      - file: local-server/domain/pipelines/ports.py
+        symbol: SourceRunReader
   metadata:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z
     version: 1
-application.applicationservice.extraction-usage-repository:
-  id: ddc4cfc4-2f59-4fc2-9606-6c16cb01ef43
-  path: application.applicationservice.extraction-usage-repository
+application.applicationservice.source-service:
+  id: 5e3d5442-f985-4bc4-a58e-e4bedf31d75d
+  path: application.applicationservice.source-service
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: ExtractionUsageRepository
-  description: "Hexagonal port: extraction usage examples for an entity. No adapter implements it today; the traversal treats it as optional."
+  name: Source Service
+  description: Adds, reads, lists and removes sources (files, web pages, text) of a taxonomy's dataset, with their text and headings.
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/pipelines/refinement/neighborhood.py
-        symbol: ExtractionUsageRepository
+      - file: local-server/domain/extraction/sources.py
+        symbol: SourceService
   metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
+    created_at: 2026-11-19T14:52:22.372Z
+    updated_at: 2026-11-19T14:52:22.372Z
     version: 1
 application.applicationservice.sssom-export-service:
   id: f5a64b7d-067f-4202-972e-b3603aa548da
@@ -1298,178 +1397,79 @@ application.applicationservice.sssom-export-service:
     created_at: 2026-12-01T17:52:31.679Z
     updated_at: 2026-12-01T17:52:31.679Z
     version: 1
-application.applicationservice.claim-triage-categories:
-  id: 467917f4-b8b1-4aa9-8a03-f86072dd18d1
-  path: application.applicationservice.claim-triage-categories
+application.applicationservice.sync-target:
+  id: b7055423-df0b-4e47-bc47-6a57aa55c09f
+  path: application.applicationservice.sync-target
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Claim Triage Categories
-  description: "The categories a claim's verdict may take, as its triage was configured: the categories of the configuration version its triage run was pinned to; for an untriaged claim, or one triaged without a run (imported), those of the run behind the taxonomy's most recently triaged claim; else the default triage configuration's. A configuration that lists none takes the default set, as the orchestrator does."
+  name: SyncTarget
+  description: "Hexagonal port: remote synchronization of change events."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/pipelines/claim_triage/categories.py
-        symbol: ClaimTriageCategories
+      - file: local-server/domain/versioning/ports.py
+        symbol: SyncTarget
   metadata:
-    created_at: 2026-12-03T15:50:05.704Z
-    updated_at: 2026-12-03T15:50:05.704Z
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
     version: 1
-application.applicationservice.advocate-service:
-  id: cfa6a01d-206a-4558-beb7-bfb3f15d277c
-  path: application.applicationservice.advocate-service
+application.applicationservice.transaction-scope:
+  id: 4dae613a-a889-4361-8fe2-2f1c3646c544
+  path: application.applicationservice.transaction-scope
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Advocate Service
-  description: "domain/advocacy/: AdvocateService creates, updates and retires advocates (each edit bumps its version and digest, and each version of the persona is kept), sets a taxonomy's panel, and says which advocates a review asks (advocates_to_ask: those named, or the panel; refused when there is nobody to ask, shared by the REST route and the advocate_review pipeline); OpinionService (opinions.py) records opinions and reads a proposal's or an operation's opinions, each with why it is stale against the proposal's operations and the advocate's current version."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/advocacy/services.py
-        symbol: AdvocateService
-      - file: local-server/domain/advocacy/opinions.py
-        symbol: OpinionService
-  metadata:
-    created_at: 2026-11-29T10:54:51.859Z
-    updated_at: 2026-11-29T10:54:51.859Z
-    version: 1
-application.applicationservice.opinion-service:
-  id: d6b1a9dd-8f0b-40e3-a413-659042d7aa1e
-  path: application.applicationservice.opinion-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Opinion Service
-  description: Records advocates' opinions on proposals and reads them back, marking each stale when its operation was amended or withdrawn, the proposal changed, or its advocate was edited since.
+  name: TransactionScope
+  description: "Hexagonal port: runs several repository writes as one unit, all kept or none."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/advocacy/opinions.py
-        symbol: OpinionService
+      - file: local-server/domain/ports.py
+        symbol: TransactionScope
   metadata:
-    created_at: 2026-12-04T15:03:17.924Z
-    updated_at: 2026-12-04T15:03:17.924Z
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
     version: 1
-application.applicationservice.review-value-service:
-  id: 9ef0c04e-2c79-4a6c-a3ea-f9da567b293b
-  path: application.applicationservice.review-value-service
+application.applicationservice.versioning-service:
+  id: a33a6665-2147-479c-9d14-fcfd07cc52be
+  path: application.applicationservice.versioning-service
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Review Value Service
-  description: "Aggregates people's decisions on individual extraction proposals by origin (implementation, configuration, version, model): reviews, kept, class changed, rejected, added, review time per kept element, run cost per document, rejection reasons. The from-scratch origin is the baseline: its row is flagged and kept out of the pipeline totals. Totals only."
+  name: Versioning Service
+  description: Unified domain service for change history, changeset lifecycle (WORKING→STAGED→PROPOSED→APPROVED→MERGED), conflict detection and resolution, proposal workflow, and remote sync push/pull
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/pipelines/review_value.py
-        symbol: ReviewValueService
+      - file: local-server/domain/versioning/services.py
+        symbol: VersioningService
   metadata:
-    created_at: 2026-12-04T21:41:06.739Z
-    updated_at: 2026-12-04T21:41:06.739Z
+    created_at: 2026-05-07T22:15:13.572Z
+    updated_at: 2026-05-07T22:15:13.573Z
     version: 1
-application.applicationservice.litmus-service:
-  id: eef447ca-76e9-4117-950a-b01be02a7293
-  path: application.applicationservice.litmus-service
+application.applicationservice.workspace-context:
+  id: 7090f3b3-bd42-47a4-a252-e5256c464610
+  path: application.applicationservice.workspace-context
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Litmus Service
-  description: "domain/litmus/: LitmusService creates, updates and deletes litmus tests, their attachments and examples (a test's delete takes its attachments and examples first, each recorded), checks that a test's taxonomy exists and an attachment's entity is of its kind and in that taxonomy (a class or predicate of it, an individual or relationship of its data), and publishes an event per write for the change recorder. Proposals apply litmus operations through it; reads list a taxonomy's tests or those attached to an entity."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/litmus/services.py
-        symbol: LitmusService
-  metadata:
-    created_at: 2026-12-04T23:01:48.297Z
-    updated_at: 2026-12-04T23:01:48.297Z
-    version: 1
-application.applicationservice.from-scratch-review-service:
-  id: 63a36960-6b53-4eaf-8f65-0d77e551c1eb
-  path: application.applicationservice.from-scratch-review-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: From Scratch Review Service
-  description: "Starts a from-scratch review of a ready source in a dataset: an individual-extraction proposal of the source with no operations, origin implementation from_scratch, a person deciding all of it; resumes the open one of the same source and dataset instead of starting another."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/from_scratch.py
-        symbol: FromScratchReviewService
-  metadata:
-    created_at: 2026-12-04T23:34:39.819Z
-    updated_at: 2026-12-04T23:34:39.819Z
-    version: 1
-application.applicationservice.litmus-measurement:
-  id: f0fa7297-3359-4bfd-892a-aacbd8613555
-  path: application.applicationservice.litmus-measurement
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Litmus Measurement
-  description: "domain/litmus/measurement.py: LitmusMeasurement answers a litmus test against each of its examples with a decision model (the snippet is the state, the question a yes/no question; yes is p_yes ≥ 0.5), in parallel, and records the agreement and example count on the test through LitmusService. The keep rule (litmus.keep_agreement, default 0.85, on at least litmus.keep_min_examples, default 10, from config.json) makes it kept, else draft; a retired test stays retired. Refuses a test with no examples. Advisory: it retypes nothing."
+  name: WorkspaceContext
+  description: "Hexagonal port: describes the workspace and the viewed page to the chat model."
   attributes:
     serviceType: asynchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/litmus/measurement.py
-        symbol: LitmusMeasurement
+      - file: local-server/domain/chat/ports.py
+        symbol: WorkspaceContext
   metadata:
-    created_at: 2026-12-05T00:26:01.261Z
-    updated_at: 2026-12-05T00:26:01.261Z
-    version: 1
-application.applicationservice.review-why-service:
-  id: 328b9b55-00bd-4db4-83d3-f55502a8ba2a
-  path: application.applicationservice.review-why-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Review Why Service
-  description: "domain/versioning/review_why.py: ReviewWhyService.propose_why reads an individual create's proposed class, picks the litmus tests between it and the class it should have been (with none or a new entity, the tests on the proposed class; retired tests and tests whose polarities disagree left out), reads each one's expected answer from its polarities, and proposes the examples (the individual's evidence quotes, else its title) or a draft test with its attachments and example, review_only, on the class's taxonomy. A drafted test is named from the class titles (risk_not_assessment, is_assessment) with a number when taken; a second why on the same classes joins the open why proposal that drafts that test (amend) instead of drafting another."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/versioning/review_why.py
-        symbol: ReviewWhyService
-  metadata:
-    created_at: 2026-12-05T01:07:56.325Z
-    updated_at: 2026-12-05T01:07:56.325Z
-    version: 1
-application.applicationservice.litmus-advice:
-  id: 75413948-86f5-4a23-817f-1d7652575812
-  path: application.applicationservice.litmus-advice
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Litmus Advice
-  description: 'domain/litmus/advice.py: LitmusAdvisor asks, for each typed individual, the kept litmus tests attached to its class or a sibling class (same parent, or both top-level in one concept scheme) in one decision-model call (litmus.decision_model), its passage as the state. Each answer (p_yes of 0.5 or more is a yes) points toward or away from the classes the test is attached to. Only answers that speak to the individual count toward the suggestion: a test attached both ways ("X rather than Y") counts only for an individual typed into one of its classes (#2033); a test attached one way also counts for a sibling''s individual. Every answer is still shown. The class the counted answers point to most, when it is not the typed class and scores above it, is the suggestion. A failed call leaves that individual without advice and never fails the run.'
-  attributes:
-    serviceType: asynchronous
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/litmus/advice.py
-        symbol: LitmusAdvisor
-      - file: local-server/domain/pipelines/individual_extraction/single_call.py
-        symbol: SingleCallOrchestrator._ask_litmus
-  metadata:
-    created_at: 2026-12-05T01:10:08.876Z
-    updated_at: 2026-12-05T01:10:08.876Z
+    created_at: 2026-11-19T16:26:38.991Z
+    updated_at: 2026-11-19T16:26:38.991Z
     version: 1

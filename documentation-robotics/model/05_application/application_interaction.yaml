@@ -17,25 +17,6 @@ application.applicationinteraction.domain-event-publication:
     created_at: 2026-05-11T12:03:41.334Z
     updated_at: 2026-05-11T12:03:41.334Z
     version: 1
-application.applicationinteraction.llm-provider-request:
-  id: 498e559f-a922-42db-8e08-98ffedbfd842
-  path: application.applicationinteraction.llm-provider-request
-  spec_node_id: application.applicationinteraction
-  type: applicationinteraction
-  layer_id: application
-  name: LLM Provider Request
-  description: Request-reply interaction pattern between the Pipeline Service and Anthropic, the only LLM provider, through the LLM Provider Router
-  attributes:
-    pattern: request-reply
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/llm/
-        symbol: LLMProvider
-  metadata:
-    created_at: 2026-05-11T12:03:41.839Z
-    updated_at: 2026-05-11T12:03:41.839Z
-    version: 1
 application.applicationinteraction.external-reference-enrichment:
   id: 70efb895-d2c1-4183-baac-14d77b47bb95
   path: application.applicationinteraction.external-reference-enrichment
@@ -54,4 +35,23 @@ application.applicationinteraction.external-reference-enrichment:
   metadata:
     created_at: 2026-05-11T12:03:42.349Z
     updated_at: 2026-05-11T12:03:42.349Z
+    version: 1
+application.applicationinteraction.llm-provider-request:
+  id: 498e559f-a922-42db-8e08-98ffedbfd842
+  path: application.applicationinteraction.llm-provider-request
+  spec_node_id: application.applicationinteraction
+  type: applicationinteraction
+  layer_id: application
+  name: LLM Provider Request
+  description: Request-reply interaction pattern between the Pipeline Service and Anthropic, the only LLM provider, through the LLM Provider Router
+  attributes:
+    pattern: request-reply
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/llm/
+        symbol: LLMProvider
+  metadata:
+    created_at: 2026-05-11T12:03:41.839Z
+    updated_at: 2026-05-11T12:03:41.839Z
     version: 1

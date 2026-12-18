@@ -1,19 +1,19 @@
-application.applicationprocess.background-task-executor:
-  id: f466f48b-f153-430b-bf72-dd01046ab4ea
-  path: application.applicationprocess.background-task-executor
+application.applicationprocess.advocate-review-pipeline:
+  id: ad589605-f150-4fbb-9883-c504c5530406
+  path: application.applicationprocess.advocate-review-pipeline
   spec_node_id: application.applicationprocess
   type: applicationprocess
   layer_id: application
-  name: Background Task Executor
-  description: Asynchronous background task executor that processes long-running operations (graph builds, extraction runs, sync operations) off the request thread
+  name: Advocate Review Pipeline
+  description: "The advocate_review pipeline type (domain/pipelines/advocate_review/): input {proposal_id, advocate_ids?, seqs?, taxonomy_id?, claims?}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Its persona is the system prompt (system_prompt(): name, constituent, perspective, and its stated bar for oppose and concern only when it has one, so a persona with no bar is prompted exactly as before) and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata. When asked (#2024: claims split, or triage) it ends by taking the opinions into claims through the ClaimStep port (the orchestrator factory runs notes_to_claims on the proposal, then for triage claim_triage on its untriaged claims, each with its pipeline's default configuration under the run's id, as steps of the run): a step that fails is a warning and the recorded opinions stand; each step's result is in the run's output under claims; without the port, or for another value, the run is refused."
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/admin/services.py
-        symbol: AdminService
+      - file: local-server/domain/pipelines/advocate_review/orchestrator.py
+        symbol: AdvocateReviewOrchestrator
   metadata:
-    created_at: 2026-05-11T12:03:33.560Z
-    updated_at: 2026-05-11T12:03:33.560Z
+    created_at: 2026-11-29T10:54:17.694Z
+    updated_at: 2026-11-29T10:54:17.694Z
     version: 1
 application.applicationprocess.alembic-migration-runner:
   id: 3ca6cc17-8220-470b-b5e2-f5aeecc93a10
@@ -34,36 +34,68 @@ application.applicationprocess.alembic-migration-runner:
     created_at: 2026-05-11T12:03:34.066Z
     updated_at: 2026-05-11T12:03:34.066Z
     version: 1
-application.applicationprocess.reference-data-import-process:
-  id: 4ae705e8-8dd4-4f96-97a7-33afa4606d47
-  path: application.applicationprocess.reference-data-import-process
+application.applicationprocess.background-task-executor:
+  id: f466f48b-f153-430b-bf72-dd01046ab4ea
+  path: application.applicationprocess.background-task-executor
   spec_node_id: application.applicationprocess
   type: applicationprocess
   layer_id: application
-  name: Reference Data Import Process
-  description: Batch import process for loading external reference data from ConceptNet, DBpedia, schema.org into reference.db
+  name: Background Task Executor
+  description: Asynchronous background task executor that processes long-running operations (graph builds, extraction runs, sync operations) off the request thread
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/adapters/reference/
-        symbol: reference_import
+      - file: local-server/domain/admin/services.py
+        symbol: AdminService
   metadata:
-    created_at: 2026-05-11T12:03:34.585Z
-    updated_at: 2026-05-11T12:03:34.585Z
+    created_at: 2026-05-11T12:03:33.560Z
+    updated_at: 2026-05-11T12:03:33.560Z
     version: 1
-application.applicationprocess.individual-extraction-pipeline:
-  id: 7756d8ae-9dcf-4773-8afb-25afc5d5552e
-  path: application.applicationprocess.individual-extraction-pipeline
+application.applicationprocess.benchmark-gold-write-back:
+  id: b689fa98-c3b2-452d-9000-7b08be5836bb
+  path: application.applicationprocess.benchmark-gold-write-back
   spec_node_id: application.applicationprocess
   type: applicationprocess
   layer_id: application
-  name: Individual Extraction Pipeline
-  description: "The shared base of the individual-extraction implementations (single_call, the default, and find_then_type), not registered itself: it validates a run's input, chunks a source (skipping boilerplate sections), reports progress per chunk, merges the chunks' triples, proposes them as one change proposal and reports failed chunks. Each implementation supplies how a text or chunk is extracted."
+  name: Benchmark Gold Write-Back
+  description: 'scripts/extraction_benchmark.py write-gold: reads a gold-check proposal''s decisions and rewrites the document''s gold.json (rewrite_gold), then validates it (validate_gold in tests/integration/pipelines/_harness/benchmark.py) and restores the file if it is invalid; score compares a proposal''s predictions with the gold. #2131: a decision with annotations.schema_change writes schema_change {claim_key, text, intended_class} on its gold item, and score reports schema-dependent items as their own count. #2139: a split element whose part keeps its title (else an alias; followed through a part split again) stays in individuals as that part, taking the part''s verdict and dropping aliases other parts take as titles, while the other parts are added and nothing is excluded; its relationships take the verdict on their copy carried to that part, and one carried only to other parts is removed (noted). With no such part it is excluded as split; a split spurious candidate whose part keeps its title is not excluded. #2155: a name folded into a gold individual (an alias or a merged gold element) brings the classes noted also defensible into its acceptable_classes and stops being excluded, only that part of an excluded label whose " / " separates names. #2084: an attribute check''s proposal is written by rewrite_attributes instead: each accepted value is marked checked in data_evidence (an edited one takes the edit), a rejected update''s values are removed and its note printed.'
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/extraction_benchmark.py
+        symbol: cmd_write_gold
+  accepted_gaps:
+    - direction: outgoing
+      predicate: realizes
+      other_spec_node_id: application.applicationservice
+      reason: A developer script (scripts/extraction_benchmark.py) run from the command line against the REST API; it offers no service of its own.
+      decided_by: agent
+      decided_at: 2026-12-13T15:23:24.816Z
+      changeset: changeset-1797175284212-ywm1n66d1
+    - direction: incoming
+      predicate: serves
+      other_spec_node_id: application.applicationservice
+      reason: The script calls the running server over HTTP (proposals and gold endpoints), not an in-process application service.
+      decided_by: agent
+      decided_at: 2026-12-13T15:23:27.085Z
+      changeset: changeset-1797175284212-ywm1n66d1
+  metadata:
+    created_at: 2026-12-13T15:23:01.570Z
+    updated_at: 2026-12-13T15:23:01.570Z
+    version: 1
+application.applicationprocess.claim-triage-pipeline:
+  id: 43d8b20d-9c0d-4ef4-b230-794ab2378dc5
+  path: application.applicationprocess.claim-triage-pipeline
+  spec_node_id: application.applicationprocess
+  type: applicationprocess
+  layer_id: application
+  name: Claim Triage Pipeline
+  description: "Triages a taxonomy's claims with decision-model questions and saves each claim's answers. The categories it triages into come from the run's configuration; the default configuration carries a neutral category set (DEFAULT_CATEGORIES). scripts/bench_triage.py requires --taxonomy and takes --categories (default: the neutral set); the committed bench gold's categories are in tests/integration/fixtures/dr_triage/categories.json."
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/pipelines/individual_extraction/orchestrator.py
-        symbol: IndividualExtractionOrchestrator
+      - file: local-server/domain/pipelines/claim_triage/orchestrator.py
+        symbol: ClaimTriageOrchestrator
   metadata:
     created_at: 2026-11-19T14:52:22.373Z
     updated_at: 2026-11-19T14:52:22.373Z
@@ -85,19 +117,159 @@ application.applicationprocess.find-then-type-individual-extraction:
     created_at: 2026-11-19T14:52:22.373Z
     updated_at: 2026-11-19T14:52:22.373Z
     version: 1
-application.applicationprocess.single-call-individual-extraction:
-  id: 7b421a66-d698-4248-9862-36f2ab759ac9
-  path: application.applicationprocess.single-call-individual-extraction
+application.applicationprocess.individual-extraction-pipeline:
+  id: 7756d8ae-9dcf-4773-8afb-25afc5d5552e
+  path: application.applicationprocess.individual-extraction-pipeline
   spec_node_id: application.applicationprocess
   type: applicationprocess
   layer_id: application
-  name: Single-Call Individual Extraction
-  description: "Individual extraction in one LLM call over the source and catalog (the default implementation), then find_then_type's per-chunk relate step with the predicates each subject class allows, on the configuration's model (Opus 5.5). Its configuration (extraction-single-call) sets carry_individuals to 50 (#2192, 2026-12-15): each chunk's relate call also lists up to 50 individuals typed in earlier chunks, which raised relationship recall by 0.045 dev and 0.097 holdout on the benchmark for about $0.04 more a document (#2183). The relate step was kept over one call for individuals and relationships together (R1) on 2026-12-04 (#1970). Confirmed as the default on the ten checked documents over three takes (2026-12-14, #1969): typed F1 0.598 dev and 0.608 holdout, ahead of find_then_type by 0.250 and 0.360 every take."
+  name: Individual Extraction Pipeline
+  description: "The shared base of the individual-extraction implementations (single_call, the default, and find_then_type), not registered itself: it validates a run's input, chunks a source (skipping boilerplate sections), reports progress per chunk, merges the chunks' triples, proposes them as one change proposal and reports failed chunks. Each implementation supplies how a text or chunk is extracted."
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/pipelines/individual_extraction/single_call.py
-        symbol: SingleCallOrchestrator
+      - file: local-server/domain/pipelines/individual_extraction/orchestrator.py
+        symbol: IndividualExtractionOrchestrator
+  metadata:
+    created_at: 2026-11-19T14:52:22.373Z
+    updated_at: 2026-11-19T14:52:22.373Z
+    version: 1
+application.applicationprocess.litmus-drafting-pipeline:
+  id: 83b3bcee-923d-4239-acda-2fef32737c99
+  path: application.applicationprocess.litmus-drafting-pipeline
+  spec_node_id: application.applicationprocess
+  type: applicationprocess
+  layer_id: application
+  name: Litmus Drafting Pipeline
+  description: "The litmus_drafting pipeline type (domain/pipelines/litmus_drafting/): input {taxonomy_id, max_pairs?, exclude_dataset_ids?}. Finds confusable class pairs in the taxonomy: first those the reviewed gold says were mixed up (a person applied an extracted individual with another class than proposed, ranked by how often), then sibling classes (same concept scheme and parent) whose embeddings are close, ranked by cosine. A pair a non-retired test already sits on both classes of is skipped, and so is one with too few gold passages on either side. For each pair (one item each) an LLM drafts one yes/no question from both classes' definitions, distinguish-from notes, evidence signals and a few gold passages of each, saying which class a yes means. The draft is measured against held-out gold passages of both classes with the litmus decision model and keep rule (LitmusMeasurement.measure_draft, nothing recorded). The drafts the keep rule would keep are proposed as one review-only proposal on the taxonomy: per test its create, two attachments (toward the class a yes means, away from the other) and its measured gold examples (origin gold), with the agreement in the rationale. Tests advise only; the proposed tests start as drafts. The run's result lists every pair with its source, draft, agreement and outcome, and the LLM and decision-model cost."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/pipelines/litmus_drafting/orchestrator.py
+        symbol: LitmusDraftingOrchestrator
+  metadata:
+    created_at: 2026-12-05T01:11:35.083Z
+    updated_at: 2026-12-05T01:11:35.083Z
+    version: 1
+application.applicationprocess.local-server-lifecycle:
+  id: eb7d15e0-f3df-473c-b986-7b6bff37ac1f
+  path: application.applicationprocess.local-server-lifecycle
+  spec_node_id: application.applicationprocess
+  type: applicationprocess
+  layer_id: application
+  name: Local Server Lifecycle
+  description: "What the desktop shell does with the server process, in order: stop a leftover server named in server.pid (only if its command line has desktop_entry.py); spawn python -I -B desktop_entry.py with --data-dir, --log-dir, --ui-dir, optional --model-dir and --exit-on-stdin-eof, stdin and stdout piped, stderr to server-stderr.log; read the CS_READY line; poll /api/v1/admin/health for up to 120 s; navigate the window to http://127.0.0.1:<port>/. A server that exits or never gets healthy leads to the error page; Restart repeats the sequence. On quit the shell closes stdin, waits up to 10 s, then kills. kill -9 of the shell closes stdin, so the server stops by itself."
+  attributes:
+    documentation: "Trigger: the app launches or the user presses Restart. Result: the window shows the UI, or the error page with the log folder. Timings per phase are appended to startup-timings.log."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: app/src-tauri/src/lib.rs
+        symbol: start_server
+  metadata:
+    created_at: 2026-12-01T21:20:45.229Z
+    updated_at: 2026-12-01T21:20:45.229Z
+    version: 1
+application.applicationprocess.local-server-start-up:
+  id: 0b08db42-2db8-4cb4-8b57-4ca0019666a0
+  path: application.applicationprocess.local-server-start-up
+  spec_node_id: application.applicationprocess
+  type: applicationprocess
+  layer_id: application
+  name: Local Server Start-Up
+  description: "Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_entry.py --data-dir D --log-dir L --model-dir M --ui-dir U [--exit-on-stdin-eof]): sets SSL_CERT_FILE to certifi's bundle unless set, makes the data and log folders (0700), writes config.json with every database in the data folder on first run (0600) and points embedding.model_path at the bundled model and server.ui_dir at the bundled UI each run, sets the log folder, upgrades local.db and operations.db to head (backing an existing one up first), then imports the app and serves it. serve() binds 127.0.0.1 and ::1 itself (server.port, else 8765; a free port when taken), passes the sockets to uvicorn, writes runtime.json and prints CS_READY once listening, and stops when stdin closes if asked."
+  attributes:
+    documentation: "Steps: configure_tls; make_folders; chdir to the data folder and set CONFIG_PATH; prepare_config; set_log_dir; upgrade_databases; import app; serve. Result: the server listening with nothing written inside its own folder."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/desktop_entry.py
+        symbol: main
+  metadata:
+    created_at: 2026-12-01T17:50:17.566Z
+    updated_at: 2026-12-01T17:50:17.566Z
+    version: 1
+application.applicationprocess.no-op-pipeline:
+  id: 8e4b53f4-b7c1-4cb4-8aba-9facc3669517
+  path: application.applicationprocess.no-op-pipeline
+  spec_node_id: application.applicationprocess
+  type: applicationprocess
+  layer_id: application
+  name: No-Op Pipeline
+  description: A pipeline that does nothing, registered for exercising the run lifecycle.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/orchestration/noop.py
+        symbol: NoOpPipelineOrchestrator
+  metadata:
+    created_at: 2026-11-19T14:52:22.373Z
+    updated_at: 2026-11-19T14:52:22.373Z
+    version: 1
+application.applicationprocess.notes-to-claims-pipeline:
+  id: 79efbaf9-5554-49b4-8aa5-6fd74aec19f2
+  path: application.applicationprocess.notes-to-claims-pipeline
+  spec_node_id: application.applicationprocess
+  type: applicationprocess
+  layer_id: application
+  name: Notes To Claims Pipeline
+  description: 'Splits notes into claims against the taxonomy and stores them. Entity names resolve through claim ref resolution; category hints come from the run''s configuration, whose default is the neutral category set. Scope proposal_id reads a proposal''s op:<operation id> notes, decision:<decision id> reasons and (#2024) its advocates'' oppose and concern opinions as opinion:<opinion id> notes (support and no view are skipped; stale ones stay, so amending an operation leaves its claims in place): source agent, naming "<advocate name> v<persona version>"; the note text the rationale, its subject the operation''s target (the taxonomy for an opinion on the whole proposal); the splitter is shown the entities cited and the operation''s target, and the suggested change, and a claim it names no entity for is about the cited ones. A client''s note (scope notes) may be an agent''s too, with the agent named. Each note is stored once (#2028). A re-split supersedes the claims it no longer produces instead of deleting them (#2028). A decision''s schema-change claim (key decision:<id>#schema, #2131) is not split from the reason and a re-split of the reason leaves it alone.'
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/notes_to_claims/orchestrator.py
+        symbol: NotesToClaimsOrchestrator
+  metadata:
+    created_at: 2026-11-19T14:52:22.373Z
+    updated_at: 2026-11-19T14:52:22.373Z
+    version: 1
+application.applicationprocess.reference-data-import-process:
+  id: 4ae705e8-8dd4-4f96-97a7-33afa4606d47
+  path: application.applicationprocess.reference-data-import-process
+  spec_node_id: application.applicationprocess
+  type: applicationprocess
+  layer_id: application
+  name: Reference Data Import Process
+  description: Batch import process for loading external reference data from ConceptNet, DBpedia, schema.org into reference.db
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/reference/
+        symbol: reference_import
+  metadata:
+    created_at: 2026-05-11T12:03:34.585Z
+    updated_at: 2026-05-11T12:03:34.585Z
+    version: 1
+application.applicationprocess.schema-connection-refinement-pipeline:
+  id: b976cd80-8ad0-42c5-8220-12e5e0ed0e09
+  path: application.applicationprocess.schema-connection-refinement-pipeline
+  spec_node_id: application.applicationprocess
+  type: applicationprocess
+  layer_id: application
+  name: Schema Connection Refinement Pipeline
+  description: Proposes missing or better connections between schema nodes.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/schema_node_connection_refinement/orchestrator.py
+        symbol: ConnectionRefinementOrchestrator
+  metadata:
+    created_at: 2026-11-19T14:52:22.373Z
+    updated_at: 2026-11-19T14:52:22.373Z
+    version: 1
+application.applicationprocess.schema-definition-refinement-pipeline:
+  id: 484141fc-9b20-46c8-82e0-498a21a4579a
+  path: application.applicationprocess.schema-definition-refinement-pipeline
+  spec_node_id: application.applicationprocess
+  type: applicationprocess
+  layer_id: application
+  name: Schema Definition Refinement Pipeline
+  description: Proposes improved definitions for schema nodes from their neighborhood and enrichment.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/schema_node_definition_refinement/orchestrator.py
+        symbol: DefinitionRefinementOrchestrator
   metadata:
     created_at: 2026-11-19T14:52:22.373Z
     updated_at: 2026-11-19T14:52:22.373Z
@@ -136,40 +308,6 @@ application.applicationprocess.schema-node-grounding-pipeline:
     created_at: 2026-11-19T14:52:22.373Z
     updated_at: 2026-11-19T14:52:22.373Z
     version: 1
-application.applicationprocess.schema-definition-refinement-pipeline:
-  id: 484141fc-9b20-46c8-82e0-498a21a4579a
-  path: application.applicationprocess.schema-definition-refinement-pipeline
-  spec_node_id: application.applicationprocess
-  type: applicationprocess
-  layer_id: application
-  name: Schema Definition Refinement Pipeline
-  description: Proposes improved definitions for schema nodes from their neighborhood and enrichment.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/schema_node_definition_refinement/orchestrator.py
-        symbol: DefinitionRefinementOrchestrator
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
-application.applicationprocess.schema-connection-refinement-pipeline:
-  id: b976cd80-8ad0-42c5-8220-12e5e0ed0e09
-  path: application.applicationprocess.schema-connection-refinement-pipeline
-  spec_node_id: application.applicationprocess
-  type: applicationprocess
-  layer_id: application
-  name: Schema Connection Refinement Pipeline
-  description: Proposes missing or better connections between schema nodes.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/schema_node_connection_refinement/orchestrator.py
-        symbol: ConnectionRefinementOrchestrator
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
 application.applicationprocess.schema-relationship-reflection-pipeline:
   id: b9b93a95-ee5f-4a63-96f5-44b66e245928
   path: application.applicationprocess.schema-relationship-reflection-pipeline
@@ -187,158 +325,20 @@ application.applicationprocess.schema-relationship-reflection-pipeline:
     created_at: 2026-11-19T14:52:22.373Z
     updated_at: 2026-11-19T14:52:22.373Z
     version: 1
-application.applicationprocess.claim-triage-pipeline:
-  id: 43d8b20d-9c0d-4ef4-b230-794ab2378dc5
-  path: application.applicationprocess.claim-triage-pipeline
+application.applicationprocess.single-call-individual-extraction:
+  id: 7b421a66-d698-4248-9862-36f2ab759ac9
+  path: application.applicationprocess.single-call-individual-extraction
   spec_node_id: application.applicationprocess
   type: applicationprocess
   layer_id: application
-  name: Claim Triage Pipeline
-  description: "Triages a taxonomy's claims with decision-model questions and saves each claim's answers. The categories it triages into come from the run's configuration; the default configuration carries a neutral category set (DEFAULT_CATEGORIES). scripts/bench_triage.py requires --taxonomy and takes --categories (default: the neutral set); the committed bench gold's categories are in tests/integration/fixtures/dr_triage/categories.json."
+  name: Single-Call Individual Extraction
+  description: "Individual extraction in one LLM call over the source and catalog (the default implementation), then find_then_type's per-chunk relate step with the predicates each subject class allows, on the configuration's model (Opus 5.5). Its configuration (extraction-single-call) sets carry_individuals to 50 (#2192, 2026-12-15): each chunk's relate call also lists up to 50 individuals typed in earlier chunks, which raised relationship recall by 0.045 dev and 0.097 holdout on the benchmark for about $0.04 more a document (#2183). The relate step was kept over one call for individuals and relationships together (R1) on 2026-12-04 (#1970). Confirmed as the default on the ten checked documents over three takes (2026-12-14, #1969): typed F1 0.598 dev and 0.608 holdout, ahead of find_then_type by 0.250 and 0.360 every take."
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/pipelines/claim_triage/orchestrator.py
-        symbol: ClaimTriageOrchestrator
+      - file: local-server/domain/pipelines/individual_extraction/single_call.py
+        symbol: SingleCallOrchestrator
   metadata:
     created_at: 2026-11-19T14:52:22.373Z
     updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
-application.applicationprocess.notes-to-claims-pipeline:
-  id: 79efbaf9-5554-49b4-8aa5-6fd74aec19f2
-  path: application.applicationprocess.notes-to-claims-pipeline
-  spec_node_id: application.applicationprocess
-  type: applicationprocess
-  layer_id: application
-  name: Notes To Claims Pipeline
-  description: 'Splits notes into claims against the taxonomy and stores them. Entity names resolve through claim ref resolution; category hints come from the run''s configuration, whose default is the neutral category set. Scope proposal_id reads a proposal''s op:<operation id> notes, decision:<decision id> reasons and (#2024) its advocates'' oppose and concern opinions as opinion:<opinion id> notes (support and no view are skipped; stale ones stay, so amending an operation leaves its claims in place): source agent, naming "<advocate name> v<persona version>"; the note text the rationale, its subject the operation''s target (the taxonomy for an opinion on the whole proposal); the splitter is shown the entities cited and the operation''s target, and the suggested change, and a claim it names no entity for is about the cited ones. A client''s note (scope notes) may be an agent''s too, with the agent named. Each note is stored once (#2028). A re-split supersedes the claims it no longer produces instead of deleting them (#2028). A decision''s schema-change claim (key decision:<id>#schema, #2131) is not split from the reason and a re-split of the reason leaves it alone.'
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/notes_to_claims/orchestrator.py
-        symbol: NotesToClaimsOrchestrator
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
-application.applicationprocess.no-op-pipeline:
-  id: 8e4b53f4-b7c1-4cb4-8aba-9facc3669517
-  path: application.applicationprocess.no-op-pipeline
-  spec_node_id: application.applicationprocess
-  type: applicationprocess
-  layer_id: application
-  name: No-Op Pipeline
-  description: A pipeline that does nothing, registered for exercising the run lifecycle.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/orchestration/noop.py
-        symbol: NoOpPipelineOrchestrator
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
-application.applicationprocess.local-server-start-up:
-  id: 0b08db42-2db8-4cb4-8b57-4ca0019666a0
-  path: application.applicationprocess.local-server-start-up
-  spec_node_id: application.applicationprocess
-  type: applicationprocess
-  layer_id: application
-  name: Local Server Start-Up
-  description: "Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_entry.py --data-dir D --log-dir L --model-dir M --ui-dir U [--exit-on-stdin-eof]): sets SSL_CERT_FILE to certifi's bundle unless set, makes the data and log folders (0700), writes config.json with every database in the data folder on first run (0600) and points embedding.model_path at the bundled model and server.ui_dir at the bundled UI each run, sets the log folder, upgrades local.db and operations.db to head (backing an existing one up first), then imports the app and serves it. serve() binds 127.0.0.1 and ::1 itself (server.port, else 8765; a free port when taken), passes the sockets to uvicorn, writes runtime.json and prints CS_READY once listening, and stops when stdin closes if asked."
-  attributes:
-    documentation: "Steps: configure_tls; make_folders; chdir to the data folder and set CONFIG_PATH; prepare_config; set_log_dir; upgrade_databases; import app; serve. Result: the server listening with nothing written inside its own folder."
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/desktop_entry.py
-        symbol: main
-  metadata:
-    created_at: 2026-12-01T17:50:17.566Z
-    updated_at: 2026-12-01T17:50:17.566Z
-    version: 1
-application.applicationprocess.local-server-lifecycle:
-  id: eb7d15e0-f3df-473c-b986-7b6bff37ac1f
-  path: application.applicationprocess.local-server-lifecycle
-  spec_node_id: application.applicationprocess
-  type: applicationprocess
-  layer_id: application
-  name: Local Server Lifecycle
-  description: "What the desktop shell does with the server process, in order: stop a leftover server named in server.pid (only if its command line has desktop_entry.py); spawn python -I -B desktop_entry.py with --data-dir, --log-dir, --ui-dir, optional --model-dir and --exit-on-stdin-eof, stdin and stdout piped, stderr to server-stderr.log; read the CS_READY line; poll /api/v1/admin/health for up to 120 s; navigate the window to http://127.0.0.1:<port>/. A server that exits or never gets healthy leads to the error page; Restart repeats the sequence. On quit the shell closes stdin, waits up to 10 s, then kills. kill -9 of the shell closes stdin, so the server stops by itself."
-  attributes:
-    documentation: "Trigger: the app launches or the user presses Restart. Result: the window shows the UI, or the error page with the log folder. Timings per phase are appended to startup-timings.log."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: app/src-tauri/src/lib.rs
-        symbol: start_server
-  metadata:
-    created_at: 2026-12-01T21:20:45.229Z
-    updated_at: 2026-12-01T21:20:45.229Z
-    version: 1
-application.applicationprocess.advocate-review-pipeline:
-  id: ad589605-f150-4fbb-9883-c504c5530406
-  path: application.applicationprocess.advocate-review-pipeline
-  spec_node_id: application.applicationprocess
-  type: applicationprocess
-  layer_id: application
-  name: Advocate Review Pipeline
-  description: "The advocate_review pipeline type (domain/pipelines/advocate_review/): input {proposal_id, advocate_ids?, seqs?, taxonomy_id?, claims?}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Its persona is the system prompt (system_prompt(): name, constituent, perspective, and its stated bar for oppose and concern only when it has one, so a persona with no bar is prompted exactly as before) and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata. When asked (#2024: claims split, or triage) it ends by taking the opinions into claims through the ClaimStep port (the orchestrator factory runs notes_to_claims on the proposal, then for triage claim_triage on its untriaged claims, each with its pipeline's default configuration under the run's id, as steps of the run): a step that fails is a warning and the recorded opinions stand; each step's result is in the run's output under claims; without the port, or for another value, the run is refused."
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/advocate_review/orchestrator.py
-        symbol: AdvocateReviewOrchestrator
-  metadata:
-    created_at: 2026-11-29T10:54:17.694Z
-    updated_at: 2026-11-29T10:54:17.694Z
-    version: 1
-application.applicationprocess.litmus-drafting-pipeline:
-  id: 83b3bcee-923d-4239-acda-2fef32737c99
-  path: application.applicationprocess.litmus-drafting-pipeline
-  spec_node_id: application.applicationprocess
-  type: applicationprocess
-  layer_id: application
-  name: Litmus Drafting Pipeline
-  description: "The litmus_drafting pipeline type (domain/pipelines/litmus_drafting/): input {taxonomy_id, max_pairs?, exclude_dataset_ids?}. Finds confusable class pairs in the taxonomy: first those the reviewed gold says were mixed up (a person applied an extracted individual with another class than proposed, ranked by how often), then sibling classes (same concept scheme and parent) whose embeddings are close, ranked by cosine. A pair a non-retired test already sits on both classes of is skipped, and so is one with too few gold passages on either side. For each pair (one item each) an LLM drafts one yes/no question from both classes' definitions, distinguish-from notes, evidence signals and a few gold passages of each, saying which class a yes means. The draft is measured against held-out gold passages of both classes with the litmus decision model and keep rule (LitmusMeasurement.measure_draft, nothing recorded). The drafts the keep rule would keep are proposed as one review-only proposal on the taxonomy: per test its create, two attachments (toward the class a yes means, away from the other) and its measured gold examples (origin gold), with the agreement in the rationale. Tests advise only; the proposed tests start as drafts. The run's result lists every pair with its source, draft, agreement and outcome, and the LLM and decision-model cost."
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/domain/pipelines/litmus_drafting/orchestrator.py
-        symbol: LitmusDraftingOrchestrator
-  metadata:
-    created_at: 2026-12-05T01:11:35.083Z
-    updated_at: 2026-12-05T01:11:35.083Z
-    version: 1
-application.applicationprocess.benchmark-gold-write-back:
-  id: b689fa98-c3b2-452d-9000-7b08be5836bb
-  path: application.applicationprocess.benchmark-gold-write-back
-  spec_node_id: application.applicationprocess
-  type: applicationprocess
-  layer_id: application
-  name: Benchmark Gold Write-Back
-  description: 'scripts/extraction_benchmark.py write-gold: reads a gold-check proposal''s decisions and rewrites the document''s gold.json (rewrite_gold), then validates it (validate_gold in tests/integration/pipelines/_harness/benchmark.py) and restores the file if it is invalid; score compares a proposal''s predictions with the gold. #2131: a decision with annotations.schema_change writes schema_change {claim_key, text, intended_class} on its gold item, and score reports schema-dependent items as their own count. #2139: a split element whose part keeps its title (else an alias; followed through a part split again) stays in individuals as that part, taking the part''s verdict and dropping aliases other parts take as titles, while the other parts are added and nothing is excluded; its relationships take the verdict on their copy carried to that part, and one carried only to other parts is removed (noted). With no such part it is excluded as split; a split spurious candidate whose part keeps its title is not excluded. #2155: a name folded into a gold individual (an alias or a merged gold element) brings the classes noted also defensible into its acceptable_classes and stops being excluded, only that part of an excluded label whose " / " separates names. #2084: an attribute check''s proposal is written by rewrite_attributes instead: each accepted value is marked checked in data_evidence (an edited one takes the edit), a rejected update''s values are removed and its note printed.'
-  source_reference:
-    provenance: manual
-    locations:
-      - file: local-server/scripts/extraction_benchmark.py
-        symbol: cmd_write_gold
-  accepted_gaps:
-    - direction: outgoing
-      predicate: realizes
-      other_spec_node_id: application.applicationservice
-      reason: A developer script (scripts/extraction_benchmark.py) run from the command line against the REST API; it offers no service of its own.
-      decided_by: agent
-      decided_at: 2026-12-13T15:23:24.816Z
-      changeset: changeset-1797175284212-ywm1n66d1
-    - direction: incoming
-      predicate: serves
-      other_spec_node_id: application.applicationservice
-      reason: The script calls the running server over HTTP (proposals and gold endpoints), not an in-process application service.
-      decided_by: agent
-      decided_at: 2026-12-13T15:23:27.085Z
-      changeset: changeset-1797175284212-ywm1n66d1
-  metadata:
-    created_at: 2026-12-13T15:23:01.570Z
-    updated_at: 2026-12-13T15:23:01.570Z
     version: 1
