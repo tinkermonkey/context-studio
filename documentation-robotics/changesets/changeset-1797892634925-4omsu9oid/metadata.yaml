@@ -1,0 +1,18 @@
+id: changeset-1797892634925-4omsu9oid
+name: 2248-2249-mcp-slash-and-fixed-port
+description: |-
+  Plan for #2248 and #2249 (workstream "Context Studio runs as a server", milestone "Shared Context Studio on the latest release").
+
+  1. The MCP endpoint answers at `/mcp`, `/mcp/` and `/mcp/<rest>` with no redirect: the phone-home connectors gateway always forwards to `<origin>/mcp/` and follows no redirect. `adapters/mcp/server.py` names the paths (`MCP_PATHS`) and `app.py` routes each to the same `McpEndpoint`; `ui_static`'s `API_PREFIXES` already covers `/mcp/`, so the SPA fallback keeps it away from the UI.
+  2. `desktop_entry.py` takes `--port N`: the server holds exactly that port (over `server.port` in config.json) and exits 1 with a message naming the port when it cannot be bound, instead of taking a free one. Without it nothing changes (the desktop shell passes none). Binding stays loopback-only.
+
+  **In scope:** `api.operation.mcp-endpoint`, `application.applicationinterface.mcp-interface`, `application.applicationprocess.local-server-start-up`, `technology.technologyinterface.local-server-loopback-port` (descriptions), and 13 test case sketches for the new tests.
+
+  **Done when:** `/mcp/` and `/mcp/<rest>` serve the endpoint without a redirect and `/mcp` still works, `--port` is tested (parse, taken port, unchanged fallback), and the extraction of the build matches the plan. Revised after the build: the two sketches planned up front were replaced by the 13 the tests became.
+created: 2026-12-21T22:37:14.937Z
+modified: 2026-12-21T22:47:18.190Z
+status: committed
+baseSnapshot: v2:sha256:930aac0dc675ea28c5d4889d9a62fda142efa86c89b342732f7645636a00d3e3
+origin:
+  kind: plan
+purpose: plan

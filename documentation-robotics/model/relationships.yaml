@@ -17676,6 +17676,12 @@
   layer: testing
   targetLayer: product
   category: structural
+- source: testing.testcasesketch.test-a-path-that-only-starts-with-mcp-is-not-the-endpoint
+  target: api.operation.mcp-endpoint
+  predicate: tests
+  layer: testing
+  targetLayer: api
+  category: structural
 - source: testing.testcasesketch.test-api-origin-problem-test-names-both-origins-and-the-fix-for-a-build-made-for-another-port
   target: application.applicationcomponent.ui-static-route
   predicate: tests
@@ -17688,8 +17694,80 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.test-endpoint-answers-at-every-mcp-path-without-a-redirect
+  target: api.operation.mcp-endpoint
+  predicate: tests
+  layer: testing
+  targetLayer: api
+  category: structural
+- source: testing.testcasesketch.test-endpoint-at-mcp-slash-still-needs-the-token
+  target: api.operation.mcp-endpoint
+  predicate: tests
+  layer: testing
+  targetLayer: api
+  category: structural
+- source: testing.testcasesketch.test-every-mcp-path-reaches-the-endpoint-not-a-redirect
+  target: api.operation.mcp-endpoint
+  predicate: tests
+  layer: testing
+  targetLayer: api
+  category: structural
+- source: testing.testcasesketch.test-fixed-port-failure-test-a-taken-port-says-so-and-what-to-do
+  target: application.applicationprocess.local-server-start-up
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.test-fixed-port-failure-test-another-failure-keeps-the-systems-reason
+  target: application.applicationprocess.local-server-start-up
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.test-fixed-port-failure-test-serve-exits-with-the-message-and-starts-nothing
+  target: application.applicationprocess.local-server-start-up
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.test-fixed-port-failure-test-without-the-flag-serve-asks-for-a-fallback-and-lets-other-errors-3ce02ee5
+  target: application.applicationprocess.local-server-start-up
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.test-fixed-port-test-a-taken-port-is-an-error-naming-the-port-and-nothing-is-served
+  target: application.applicationprocess.local-server-start-up
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.test-fixed-port-test-holds-the-port-it-is-given-over-the-one-in-config-json
+  target: application.applicationprocess.local-server-start-up
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.test-list-demo-datasets-test-each-dataset-says-who-it-is-for
   target: application.applicationcomponent.canon-demo-dataset-loader
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.test-port-option-test-none-unless-asked-for
+  target: application.applicationprocess.local-server-start-up
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.test-port-option-test-reads-the-port
+  target: application.applicationprocess.local-server-start-up
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.test-port-option-test-refuses-what-is-not-a-port
+  target: application.applicationprocess.local-server-start-up
   predicate: tests
   layer: testing
   targetLayer: application
@@ -18142,6 +18220,16 @@
   category: structural
 - source: testing.testcoveragetarget.chat-and-mcp-integration-tests
   target: testing.testcasesketch.propose-and-amend-tools-take-a-bulk-filter
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.chat-and-mcp-integration-tests
+  target: testing.testcasesketch.test-endpoint-answers-at-every-mcp-path-without-a-redirect
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.chat-and-mcp-integration-tests
+  target: testing.testcasesketch.test-endpoint-at-mcp-slash-still-needs-the-token
   predicate: composes
   layer: testing
   category: structural
