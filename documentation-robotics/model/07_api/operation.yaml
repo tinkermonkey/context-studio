@@ -134,29 +134,6 @@ api.operation.amend-proposal:
     created_at: 2026-11-24T12:39:53.767Z
     updated_at: 2026-11-24T12:39:53.767Z
     version: 1
-api.operation.analyze-text:
-  id: fc25b9c0-0c78-42b2-821c-5b2e94da3850
-  path: api.operation.analyze-text
-  spec_node_id: api.operation
-  type: operation
-  layer_id: api
-  name: Analyze Text
-  description: POST /api/analyze_text — analyze text for entities, concepts, and relationships without persisting
-  attributes:
-    operationId: analyze_text_api_analyze_text_post
-    summary: Analyze Text
-    tags: extraction
-    http_method: POST
-    http_path: /api/analyze_text
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/extraction_routes.py
-        symbol: analyze_text
-  metadata:
-    created_at: 2026-05-08T09:45:33.438Z
-    updated_at: 2026-05-08T09:45:33.438Z
-    version: 1
 api.operation.apply-pipeline-run:
   id: 1ec26000-5e40-4f78-b900-7fa95ef129a2
   path: api.operation.apply-pipeline-run
@@ -1027,29 +1004,6 @@ api.operation.enqueue-batch-runs:
     created_at: 2026-11-19T14:45:28.698Z
     updated_at: 2026-11-19T14:45:28.698Z
     version: 1
-api.operation.enrich-from-references:
-  id: 58e5c09b-6bb8-4f4e-8387-966f55d1d475
-  path: api.operation.enrich-from-references
-  spec_node_id: api.operation
-  type: operation
-  layer_id: api
-  name: Enrich From References
-  description: POST /api/enrich_from_references — enrich existing ontology entities with data from external reference sources
-  attributes:
-    operationId: enrich_from_references_api_enrich_from_references_post
-    summary: Enrich From References
-    tags: extraction
-    http_method: POST
-    http_path: /api/enrich_from_references
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/extraction_routes.py
-        symbol: enrich_from_references
-  metadata:
-    created_at: 2026-05-08T09:45:33.815Z
-    updated_at: 2026-05-08T09:45:33.815Z
-    version: 1
 api.operation.execute-pipeline:
   id: bc42b14c-7145-48d9-b21a-042bdc1c4712
   path: api.operation.execute-pipeline
@@ -1210,29 +1164,6 @@ api.operation.export-ontology:
   metadata:
     created_at: 2026-05-08T09:46:03.208Z
     updated_at: 2026-05-08T09:46:03.208Z
-    version: 1
-api.operation.extract-entities:
-  id: 25678ade-9314-40aa-ac25-926308c41113
-  path: api.operation.extract-entities
-  spec_node_id: api.operation
-  type: operation
-  layer_id: api
-  name: Extract Entities
-  description: POST /api/extract — extract ontology entities from a text corpus using NLP and LLM pipelines
-  attributes:
-    operationId: extract_entities_api_extract_post
-    summary: Extract Entities
-    tags: extraction
-    http_method: POST
-    http_path: /api/extract
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/extraction_routes.py
-        symbol: extract_entities
-  metadata:
-    created_at: 2026-05-08T09:45:33.069Z
-    updated_at: 2026-05-08T09:45:33.069Z
     version: 1
 api.operation.extract-source:
   id: 247a54b2-7665-4942-9a9d-9b0ec8712f52

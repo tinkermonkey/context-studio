@@ -66,18 +66,6 @@ api.responses.amend-proposal-responses:
     created_at: 2026-11-24T12:40:18.623Z
     updated_at: 2026-11-24T12:40:18.623Z
     version: 1
-api.responses.analyze-text-responses:
-  id: 01291861-7132-45d9-8066-84be0ef7d6ef
-  path: api.responses.analyze-text-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: analyze-text-responses
-  description: Responses map of the analyze-text operation.
-  metadata:
-    created_at: 2026-11-17T17:56:50.214Z
-    updated_at: 2026-11-17T17:56:50.214Z
-    version: 1
 api.responses.apply-pipeline-run-responses:
   id: bd57b1fb-aabc-4c56-9f94-d4ce883d993a
   path: api.responses.apply-pipeline-run-responses
@@ -445,18 +433,6 @@ api.responses.enqueue-batch-runs-responses:
     created_at: 2026-11-19T15:16:15.178Z
     updated_at: 2026-11-19T15:16:15.178Z
     version: 1
-api.responses.enrich-from-references-responses:
-  id: 9cfb4228-81f3-417d-9912-b30c90e1f034
-  path: api.responses.enrich-from-references-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: enrich-from-references-responses
-  description: Responses map of the enrich-from-references operation.
-  metadata:
-    created_at: 2026-11-17T17:56:56.459Z
-    updated_at: 2026-11-17T17:56:56.459Z
-    version: 1
 api.responses.execute-pipeline-responses:
   id: 4490ec30-fb87-4da6-9518-de47cd11e4fa
   path: api.responses.execute-pipeline-responses
@@ -492,18 +468,6 @@ api.responses.export-ontology-responses:
   metadata:
     created_at: 2026-11-17T17:56:57.245Z
     updated_at: 2026-11-17T17:56:57.245Z
-    version: 1
-api.responses.extract-entities-responses:
-  id: d3dbd16b-d989-4d81-97cb-df09fcc12236
-  path: api.responses.extract-entities-responses
-  spec_node_id: api.responses
-  type: responses
-  layer_id: api
-  name: extract-entities-responses
-  description: Responses map of the extract-entities operation.
-  metadata:
-    created_at: 2026-11-17T17:56:57.513Z
-    updated_at: 2026-11-17T17:56:57.513Z
     version: 1
 api.responses.extract-source-responses:
   id: 495c4d55-815c-48f0-a10f-daed005cfefe

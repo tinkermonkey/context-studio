@@ -988,25 +988,6 @@ data-model.objectschema.predicate-entity:
     created_at: 2026-11-19T14:54:15.821Z
     updated_at: 2026-11-19T14:54:15.821Z
     version: 1
-data-model.objectschema.processing-metrics:
-  id: 5e716be8-cd35-4503-a185-58475d33026d
-  path: data-model.objectschema.processing-metrics
-  spec_node_id: data-model.objectschema
-  type: objectschema
-  layer_id: data-model
-  name: Processing Metrics
-  description: "Frozen dataclass capturing metrics for a single extraction layer run: layer_name, duration_ms, tokens_processed, entities_found, relationships_found, error_count, and skipped_count"
-  attributes:
-    type: object
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/extraction/entities.py
-        symbol: ProcessingMetrics
-  metadata:
-    created_at: 2026-05-09T10:24:02.262Z
-    updated_at: 2026-05-09T10:24:02.263Z
-    version: 1
 data-model.objectschema.property-definition:
   id: 28a5e618-1868-4f0c-aec2-d800f13dad2a
   path: data-model.objectschema.property-definition

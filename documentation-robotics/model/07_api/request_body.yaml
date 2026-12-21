@@ -44,23 +44,6 @@ api.requestbody.add-source-request:
     created_at: 2026-11-19T15:45:33.526Z
     updated_at: 2026-11-19T15:45:33.526Z
     version: 1
-api.requestbody.analyze-text-request:
-  id: f46aaaff-f977-41f7-9c2b-83faf0dae3e3
-  path: api.requestbody.analyze-text-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: AnalyzeTextRequest
-  description: Request body containing text for NLP analysis including entity recognition and relationship detection
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/extraction.py
-        symbol: AnalyzeTextRequest
-  metadata:
-    created_at: 2026-05-08T11:47:29.366Z
-    updated_at: 2026-05-08T11:47:29.366Z
-    version: 1
 api.requestbody.apply-run-request:
   id: 154e9615-4c61-46b3-a29c-035449db8aeb
   path: api.requestbody.apply-run-request
@@ -426,23 +409,6 @@ api.requestbody.enqueue-batch-runs-request:
     created_at: 2026-11-19T15:15:02.502Z
     updated_at: 2026-11-19T15:15:02.502Z
     version: 1
-api.requestbody.enrich-from-references-request:
-  id: 6f9f8c11-ef26-470b-9af3-3fc0c40ddf08
-  path: api.requestbody.enrich-from-references-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: EnrichFromReferencesRequest
-  description: Request body specifying entity IDs and reference sources for enriching ontology entities from external knowledge
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/extraction.py
-        symbol: EnrichFromReferencesRequest
-  metadata:
-    created_at: 2026-05-08T11:47:29.834Z
-    updated_at: 2026-05-08T11:47:29.834Z
-    version: 1
 api.requestbody.export-request:
   id: cc5cb7d3-f452-4c17-915c-c5f9e2f5801e
   path: api.requestbody.export-request
@@ -459,23 +425,6 @@ api.requestbody.export-request:
   metadata:
     created_at: 2026-05-08T11:47:00.280Z
     updated_at: 2026-05-08T11:47:00.280Z
-    version: 1
-api.requestbody.extract-request:
-  id: a41ff927-303a-4d6b-83ab-c96488630c19
-  path: api.requestbody.extract-request
-  spec_node_id: api.requestbody
-  type: requestbody
-  layer_id: api
-  name: ExtractRequest
-  description: Request body specifying text and optional configuration for entity extraction from unstructured text
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/extraction.py
-        symbol: ExtractRequest
-  metadata:
-    created_at: 2026-05-08T11:47:28.885Z
-    updated_at: 2026-05-08T11:47:28.885Z
     version: 1
 api.requestbody.grounding-workflow-create:
   id: 32bd3b6a-2768-4a55-84e4-8ad551a76c20

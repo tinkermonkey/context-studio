@@ -663,25 +663,6 @@ api.response.entity-source-response:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
-api.response.extraction-result-schema:
-  id: 0aa0dc56-d469-4b2c-affd-079097fc3812
-  path: api.response.extraction-result-schema
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ExtractionResultSchema
-  description: Response containing extraction results organized by layer with extracted entities and confidence scores
-  attributes:
-    description: API response schema for extraction  result
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/extraction.py
-        symbol: ExtractionResultSchema
-  metadata:
-    created_at: 2026-05-08T11:47:30.299Z
-    updated_at: 2026-05-08T11:47:30.299Z
-    version: 1
 api.response.gold-decision-response:
   id: 0f1e23c6-0895-43ea-83fd-e4636e345fe3
   path: api.response.gold-decision-response
