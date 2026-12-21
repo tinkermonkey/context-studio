@@ -7,7 +7,7 @@ ux.uxlibrary.heimdall-ui-library:
   name: Heimdall UI Library
   description: "@tinkermonkey/heimdall-ui design system: shell, navigation, inputs, overlays, data display, charts, graph, chat and observability components used by every view."
   attributes:
-    version: 0.24.1
+    version: 0.25.0
     description: Heimdall design system (React)
   source_reference:
     provenance: extracted
@@ -16,5 +16,5 @@ ux.uxlibrary.heimdall-ui-library:
         symbol: "@tinkermonkey/heimdall-ui"
   metadata:
     created_at: 2026-11-19T15:02:45.110Z
-    updated_at: 2026-11-19T15:02:45.110Z
-    version: 1
+    updated_at: 2026-12-21T19:41:24.952Z
+    version: 2

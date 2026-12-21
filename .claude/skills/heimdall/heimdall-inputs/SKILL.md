@@ -44,6 +44,7 @@ import { TextInput } from '@tinkermonkey/heimdall-ui'
 - `error` is visual only. Set `aria-invalid` yourself; it is not added automatically.
 - Forwards `ref` to the `<input>`.
 - Wrap in `<Field>` for a label, hint and error message.
+- On touch screens (`pointer: coarse`) the text is 16px, mono included, so iOS Safari doesn't zoom in on focus; with a mouse it is 14px (12px mono).
 
 ---
 
@@ -83,6 +84,7 @@ import { TextArea } from '@tinkermonkey/heimdall-ui'
 
 - `error` is visual only; set `aria-invalid` yourself.
 - Forwards `ref` to the `<textarea>`.
+- 16px on touch screens (`pointer: coarse`), as TextInput.
 
 ---
 
@@ -123,6 +125,7 @@ import { NumberInput } from '@tinkermonkey/heimdall-ui'
 
 - `onChange` receives a native change event; the value is a string (`e.target.value`). Use `e.target.valueAsNumber` for a number (it is `NaN` when the field is empty).
 - `min` / `max` only constrain the spinner and native validation; typed values are not clamped.
+- 16px on touch screens (`pointer: coarse`), as TextInput.
 - `error` is visual only; set `aria-invalid` yourself.
 
 ---
