@@ -148,13 +148,20 @@ class Ledger:
             self.reserved -= reserved
 
 
+NO_KEY_MESSAGE = (
+    "No Anthropic API key is configured (llm.anthropic_api_key in config.json)."
+    " To use another config, such as the main checkout's from a worktree, point"
+    " CONFIG_PATH at it for this command"
+)
+
+
 def anthropic_key() -> str:
     """The Anthropic key from config (CONFIG_PATH / .env); never printed."""
     from config import get_config_manager
 
     key = get_config_manager().get_settings().llm.anthropic_api_key
     if not key:
-        raise SystemExit("No Anthropic API key is configured")
+        raise SystemExit(NO_KEY_MESSAGE)
     return key
 
 

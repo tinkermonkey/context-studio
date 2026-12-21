@@ -7,6 +7,7 @@ need no network and no managed Python. One test uses the real uv.
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -51,6 +52,8 @@ def make_repos(tmp_path: Path, pinned: str) -> tuple[Path, Path]:
     (main / "local-server" / ".python-version").write_text(f"{pinned}\n")
     (main / "ux" / "package-lock.json").write_text(json.dumps(LOCKFILE))
     shutil.copy(DEV_SH, main / "dev.sh")
+    # The real repo's .gitignore line: a worktree's config.json is never tracked
+    (main / ".gitignore").write_text("local-server/config.json\n")
     run("git", "init", "-q", "-b", "main", cwd=main)
     run("git", "add", ".", cwd=main)
     run("git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "init", cwd=main)
@@ -548,3 +551,160 @@ def test_teardown_names_each_thing_it_removes_once_after_a_reinstall(repos, tool
     result = run("./dev.sh", "--worktree", "--teardown", cwd=worktree, env=tools.env)
     assert result.returncode == 0, result.stderr
     assert result.stdout.count("removed ux/node_modules") == 1
+
+
+# --- the main checkout's Anthropic key (#2237) ---------------------------------------------
+
+KEY = "sk-ant-test-0123456789"
+
+
+def write_config(folder: Path, config: dict) -> Path:
+    path = folder / "local-server" / "config.json"
+    path.write_text(json.dumps(config))
+    return path
+
+
+def test_setup_creates_the_worktrees_config_with_the_main_checkouts_key(repos, tools):
+    main, worktree = repos
+    write_config(main, {"llm": {"anthropic_api_key": KEY}, "server": {"port": 9999}})
+    result = setup(worktree, tools, "--backend-only")
+    assert result.returncode == 0, result.stderr
+    config = json.loads((worktree / "local-server" / "config.json").read_text())
+    assert config == {"llm": {"anthropic_api_key": KEY}}, "only the key is carried over"
+    assert (worktree / "local-server" / "config.json").stat().st_mode & 0o077 == 0
+    assert "created with the main checkout's Anthropic key" in result.stdout
+    assert KEY not in result.stdout + result.stderr
+
+
+def test_the_carried_key_is_not_something_git_tracks(repos, tools):
+    main, worktree = repos
+    write_config(main, {"llm": {"anthropic_api_key": KEY}})
+    assert setup(worktree, tools, "--backend-only").returncode == 0
+    ignored = run("git", "check-ignore", "-q", "local-server/config.json", cwd=worktree)
+    assert ignored.returncode == 0
+    untracked = run("git", "status", "--porcelain", "--untracked-files=all", cwd=worktree)
+    assert "config.json" not in untracked.stdout
+
+
+def test_the_real_repo_ignores_config_json_in_a_worktree():
+    result = run("git", "check-ignore", "-q", "local-server/config.json", cwd=DEV_SH.parent)
+    assert result.returncode == 0
+
+
+def test_setup_fills_a_blank_key_and_keeps_the_rest_of_the_worktrees_config(repos, tools):
+    main, worktree = repos
+    write_config(main, {"llm": {"anthropic_api_key": KEY}})
+    write_config(worktree, {"llm": {"anthropic_api_key": ""}, "server": {"port": 8123}})
+    result = setup(worktree, tools, "--backend-only")
+    assert result.returncode == 0, result.stderr
+    config = json.loads((worktree / "local-server" / "config.json").read_text())
+    assert config == {"llm": {"anthropic_api_key": KEY}, "server": {"port": 8123}}
+    assert "blank Anthropic key filled" in result.stdout
+
+
+def test_setup_keeps_a_key_the_worktree_already_has(repos, tools):
+    main, worktree = repos
+    write_config(main, {"llm": {"anthropic_api_key": KEY}})
+    path = write_config(worktree, {"llm": {"anthropic_api_key": "sk-ant-own"}})
+    result = setup(worktree, tools, "--backend-only")
+    assert result.returncode == 0, result.stderr
+    assert json.loads(path.read_text()) == {"llm": {"anthropic_api_key": "sk-ant-own"}}
+    assert "already has an Anthropic key, kept" in result.stdout
+
+
+@pytest.mark.parametrize(
+    "main_config",
+    [None, {}, {"llm": {"anthropic_api_key": ""}}, {"llm": {"anthropic_api_key": None}}],
+)
+def test_setup_says_so_and_carries_on_when_the_main_checkout_has_no_key(repos, tools, main_config):
+    main, worktree = repos
+    if main_config is not None:
+        write_config(main, main_config)
+    result = setup(worktree, tools, "--backend-only")
+    assert result.returncode == 0, result.stderr
+    assert not (worktree / "local-server" / "config.json").exists()
+    assert "no Anthropic key to copy" in result.stdout or "has no Anthropic key" in result.stdout
+    assert "CONFIG_PATH" in result.stdout
+
+
+def test_setup_leaves_a_worktree_config_that_is_not_json_alone(repos, tools):
+    main, worktree = repos
+    write_config(main, {"llm": {"anthropic_api_key": KEY}})
+    path = worktree / "local-server" / "config.json"
+    path.write_text("{not json")
+    result = setup(worktree, tools, "--backend-only")
+    assert result.returncode == 0, result.stderr
+    assert path.read_text() == "{not json"
+    assert "not valid JSON" in result.stdout
+
+
+def test_setup_copies_no_key_into_a_file_git_does_not_ignore(repos, tools):
+    main, worktree = repos
+    write_config(main, {"llm": {"anthropic_api_key": KEY}})
+    (worktree / ".gitignore").write_text("")  # this worktree's checkout no longer ignores it
+    result = setup(worktree, tools, "--backend-only")
+    assert result.returncode == 0, result.stderr
+    assert not (worktree / "local-server" / "config.json").exists()
+    assert "git does not ignore it" in result.stdout
+
+
+def test_teardown_removes_the_config_setup_created_but_not_one_it_found(repos, tools):
+    main, worktree = repos
+    write_config(main, {"llm": {"anthropic_api_key": KEY}})
+    assert setup(worktree, tools, "--backend-only").returncode == 0
+    teardown = run("./dev.sh", "--worktree", "--teardown", cwd=worktree, env=tools.env)
+    assert teardown.returncode == 0, teardown.stderr
+    assert not (worktree / "local-server" / "config.json").exists()
+    assert "removed local-server/config.json" in teardown.stdout
+
+    own = write_config(worktree, {"llm": {"anthropic_api_key": ""}})
+    assert setup(worktree, tools, "--backend-only").returncode == 0
+    assert run("./dev.sh", "--worktree", "--teardown", cwd=worktree, env=tools.env).returncode == 0
+    assert own.exists(), "a config the developer made is not setup's to remove"
+
+
+def qa_config(worktree: Path, main: Path) -> "subprocess.CompletedProcess[str]":
+    """Run dev.sh's write_config on its own, as a QA instance's start does after setup."""
+    state_dir = worktree / ".qa-instance"
+    script = worktree / "write-config.sh"
+    functions = [
+        line
+        for name in ("is_recorded", "write_config")
+        for line in re.findall(
+            rf"^{name}\(\) \{{.*?^\}}$|^{name}\(\) \{{.*\}}$", DEV_SH.read_text(), re.M | re.S
+        )
+    ]
+    script.write_text(
+        "\n".join(
+            [
+                f"MAIN={main}; SERVER_DIR={worktree}/local-server; STATE_DIR={state_dir}",
+                f"LINKS_FILE={state_dir}/links; from_workspace=false",
+                *functions,
+                "write_config 8010 3110",
+            ]
+        )
+    )
+    return run("bash", str(script), cwd=worktree)
+
+
+def test_a_qa_instance_runs_on_the_main_checkouts_config_not_the_key_only_one(repos, tools):
+    main, worktree = repos
+    write_config(main, {"llm": {"anthropic_api_key": KEY}, "decision_models": {"x": 1}})
+    assert setup(worktree, tools, "--backend-only").returncode == 0
+    result = qa_config(worktree, main)
+    assert result.returncode == 0, result.stderr
+    config = json.loads((worktree / ".qa-instance" / "config.json").read_text())
+    assert config["decision_models"] == {"x": 1} and config["llm"]["anthropic_api_key"] == KEY
+    assert "differs and was not used" not in result.stdout
+
+
+def test_a_qa_instance_still_runs_on_a_worktree_config_the_developer_made(repos, tools):
+    main, worktree = repos
+    write_config(main, {"llm": {"anthropic_api_key": KEY}, "decision_models": {"x": 1}})
+    write_config(
+        worktree, {"llm": {"anthropic_api_key": "sk-ant-own"}, "decision_models": {"y": 2}}
+    )
+    assert setup(worktree, tools, "--backend-only").returncode == 0
+    assert qa_config(worktree, main).returncode == 0
+    config = json.loads((worktree / ".qa-instance" / "config.json").read_text())
+    assert config["decision_models"] == {"y": 2}

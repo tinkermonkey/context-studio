@@ -84,6 +84,7 @@ from domain.pipelines.registry import (
 )
 from domain.pipelines.selection import PipelineResolver, PipelineSelection
 from domain.versioning.proposals import OperationKind
+from scripts.benchmark_external import NO_KEY_MESSAGE
 from tests.fakes.fake_nlp_processor import FakeNLPProcessor
 from tests.fakes.fake_reference_source import FakeReferenceSource
 from tests.integration.pipelines._harness.benchmark import (
@@ -613,10 +614,7 @@ async def record_document(document_id: str, target: BenchmarkTarget) -> Document
 
     llm = get_config_manager().get_settings().llm
     if not llm.anthropic_api_key:
-        raise SystemExit(
-            "No Anthropic API key is configured (llm.anthropic_api_key in config.json);"
-            " nothing to record with"
-        )
+        raise SystemExit(f"{NO_KEY_MESSAGE}; nothing to record with")
     router = LLMProviderRouter(anthropic_api_key=llm.anthropic_api_key)
     path = cassette_path(document_id, target)
     path.parent.mkdir(parents=True, exist_ok=True)
