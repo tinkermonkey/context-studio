@@ -1,0 +1,10 @@
+id: changeset-1797876457620-hy4mp60az
+name: placement-rule-kind-links
+description: "Close model gaps found reviewing PR #2233: link the placement feature to the drawer that proposes it and the editor test that covers it, as its sibling feature is linked."
+created: 2026-12-21T18:07:37.632Z
+modified: 2026-12-21T18:08:52.353Z
+status: committed
+baseSnapshot: v2:sha256:edf4b1a533b61dedd333d634a40d4722803f89b0607a7f0d577703f373918541
+origin:
+  kind: plan
+purpose: plan

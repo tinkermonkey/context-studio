@@ -17780,6 +17780,12 @@
   targetLayer: navigation
   category: structural
 - source: testing.testcasesketch.rule-editor-builds-each-kinds-params
+  target: product.feature.placement-rules-in-mappings
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: testing.testcasesketch.rule-editor-builds-each-kinds-params
   target: product.feature.propose-mapping-rule-changes
   predicate: tests
   layer: testing
@@ -23280,6 +23286,12 @@
   category: structural
 - source: ux.view.propose-mapping-change-drawer
   target: product.feature.fix-blocked-rules-from-review
+  predicate: realizes
+  layer: ux
+  targetLayer: product
+  category: structural
+- source: ux.view.propose-mapping-change-drawer
+  target: product.feature.placement-rules-in-mappings
   predicate: realizes
   layer: ux
   targetLayer: product
