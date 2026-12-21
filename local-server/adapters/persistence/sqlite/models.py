@@ -2645,7 +2645,8 @@ class MappingRuleRecord(Base):
     __table_args__ = (
         UniqueConstraint("mapping_id", "identifier", name="uk_mapping_rule_identifier"),
         CheckConstraint(
-            "kind IN ('element', 'identity', 'containment', 'fold', 'relationship', 'derived')",
+            "kind IN ('element', 'identity', 'containment', 'placement', 'fold', 'relationship',"
+            " 'derived')",
             name="check_mapping_rule_kind",
         ),
         CheckConstraint("position >= 0", name="check_mapping_rule_position"),

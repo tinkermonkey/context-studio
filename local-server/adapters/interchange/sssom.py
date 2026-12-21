@@ -4,7 +4,7 @@ SSSOM export of a mapping's term-level rules (#1757).
 SSSOM (Simple Standard for Sharing Ontology Mappings) is a TSV file of
 subject-predicate-object rows under a YAML metadata block. It holds term
 correspondences only, so a mapping's other rules (guarded element rules,
-containment, folds, relationships, derived relations) are not in it; they travel
+containment, placements, folds, relationships, derived relations) are not in it; they travel
 in the taxonomy's bundle (`domain.interchange.mapping_export`).
 
 Rows, in the order the rules apply:

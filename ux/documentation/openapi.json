@@ -20521,7 +20521,7 @@
           "kind": {
             "type": "string",
             "title": "Kind",
-            "description": "element, identity, containment, fold, relationship or derived"
+            "description": "element, identity, containment, placement, fold, relationship or derived"
           },
           "position": {
             "type": "integer",
@@ -25822,12 +25822,13 @@
           "element",
           "identity",
           "containment",
+          "placement",
           "fold",
           "relationship",
           "derived"
         ],
         "title": "RuleKind",
-        "description": "The six kinds of mapping rule.\n\n- element: a source class (with an optional guard on one of its attributes)\n  becomes a target class; first match wins within a mapping\n- identity: two source elements joined by a predicate are one target element\n- containment: a source relationship type means parent and child in the target\n- fold: a source element with no target class attaches to the element at the\n  other end of a predicate\n- relationship: a source predicate becomes a target relation, kept or flipped\n- derived: a target relation stands for a two-link path through a source element"
+        "description": "The seven kinds of mapping rule.\n\n- element: a source class (with an optional guard on one of its attributes)\n  becomes a target class; first match wins within a mapping\n- identity: two source elements joined by a predicate are one target element\n- containment: a source relationship type means parent and child in the target\n- placement: a source relationship type puts one element on each host, so\n  one element on three hosts is three instances, each of that element with\n  its host as parent\n- fold: a source element with no target class attaches to the element at the\n  other end of a predicate\n- relationship: a source predicate becomes a target relation, kept or flipped\n- derived: a target relation stands for a two-link path through a source element"
       },
       "RuleReferenceResponse": {
         "properties": {

@@ -55,6 +55,21 @@ describe("missingFields", () => {
     ]);
   });
 
+  it("asks a placement rule for all three of its fields", () => {
+    expect(missingFields(RULE_FIELDS.placement, {})).toEqual([
+      "Source relationship type",
+      "Host is the",
+      "Instance class",
+    ]);
+    expect(
+      missingFields(RULE_FIELDS.placement, {
+        relationship_type: "r-1",
+        host: "target",
+        target_class: "c-1",
+      }),
+    ).toEqual([]);
+  });
+
   it("names a leg's own missing fields", () => {
     expect(
       missingFields(RULE_FIELDS.derived, {

@@ -8,7 +8,7 @@ it applies to, which is all a reviewer needs to compare two candidates:
 - an element rule: the individuals of its source class that pass its guard;
 - a derived rule: the individuals of its via classes (the elements its path
   goes through);
-- a containment rule: the relationships of its relationship type;
+- a containment or placement rule: the relationships of its relationship type;
 - an identity, fold or relationship rule: the relationships whose type uses
   its predicate.
 
@@ -127,7 +127,7 @@ def rule_scope(kind: RuleKind | str, params: Mapping[str, Any]) -> RuleScope:
         return RuleScope(
             MatchKind.INDIVIDUALS, class_ids=tuple(str(c) for c in params["via_classes"])
         )
-    if kind is RuleKind.CONTAINMENT:
+    if kind in (RuleKind.CONTAINMENT, RuleKind.PLACEMENT):
         return RuleScope(MatchKind.RELATIONSHIPS, property_ids=(str(params["relationship_type"]),))
     return RuleScope(MatchKind.RELATIONSHIPS, predicate_ids=(str(params["predicate"]),))
 

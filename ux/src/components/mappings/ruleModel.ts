@@ -12,6 +12,7 @@ export const RULE_KINDS = [
   "element",
   "identity",
   "containment",
+  "placement",
   "fold",
   "relationship",
   "derived",
@@ -22,6 +23,7 @@ export const RULE_KIND_TITLES: Record<RuleKind, string> = {
   element: "Element rules",
   identity: "Identity rules",
   containment: "Containment rules",
+  placement: "Placement rules",
   fold: "Fold rules",
   relationship: "Relationship rules",
   derived: "Derived rules",
@@ -32,6 +34,8 @@ export const RULE_KIND_HINTS: Record<RuleKind, string> = {
     "A source class, optionally guarded by an attribute value, becomes a target class. The first match wins.",
   identity: "Two source elements joined by this relationship are one target element.",
   containment: "A source relationship type means parent and child in the target.",
+  placement:
+    "A source relationship type puts one instance element in the target on each host: an element on three hosts is three instances, each with its host as parent.",
   fold: "A source element with no target class attaches to the element at the other end.",
   relationship: "A source relationship becomes a target relation.",
   derived: "A target relation stands for a two-link path through an intermediate element.",
@@ -82,7 +86,8 @@ function entities(entityRole: EntityRole, value: unknown, role: string): Segment
 export function inferRuleKind(params: unknown): RuleKind | undefined {
   const p = obj(params);
   if ("via_classes" in p) return "derived";
-  if ("relationship_type" in p) return "containment";
+  if ("relationship_type" in p) return "host" in p ? "placement" : "containment";
+  if ("host" in p) return "placement";
   if ("folded" in p) return "fold";
   if ("target_relation" in p) return "relationship";
   if ("source_class" in p) return "element";
@@ -160,6 +165,15 @@ export function ruleLine(kind: RuleKind | undefined, params: unknown): RuleLine 
         target: [
           text(`parent is the ${str(p.parent) ?? "?"} end`),
           text(`(${str(p.mode) ?? "?"})`),
+        ],
+        notes: [],
+      };
+    case "placement":
+      return {
+        source: entity("property", p.relationship_type, "relationship_type"),
+        target: [
+          ...entity("class", p.target_class, "target_class"),
+          text(`one per host (the ${str(p.host) ?? "?"} end hosts)`),
         ],
         notes: [],
       };

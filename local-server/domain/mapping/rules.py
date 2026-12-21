@@ -14,6 +14,8 @@ Params by kind (S = an id in the source taxonomy, T = in the target):
     identity      predicate: S predicate, target_class: T class
     containment   relationship_type: S relationship type, parent: source | target,
                   mode: strict | shared
+    placement     relationship_type: S relationship type, host: source | target,
+                  target_class: T class
     fold          predicate: S predicate, folded: source | target,
                   classes?: [S class], set?: [setter]
     relationship  predicate: S predicate, target_relation: T predicate,
@@ -248,6 +250,13 @@ def _containment(r: _Reader) -> None:
     r.choice("mode", ("strict", "shared"))
 
 
+def _placement(r: _Reader) -> None:
+    r.allow_only("relationship_type", "host", "target_class")
+    r.id("relationship_type", Side.SOURCE, EntityKind.PROPERTY)
+    r.choice("host", _ENDS)
+    r.id("target_class", Side.TARGET, EntityKind.CLASS)
+
+
 def _fold(r: _Reader) -> None:
     r.allow_only("predicate", "folded", "classes", "set")
     r.id("predicate", Side.SOURCE, EntityKind.PREDICATE)
@@ -277,6 +286,7 @@ _READERS: dict[RuleKind, Callable[[_Reader], None]] = {
     RuleKind.ELEMENT: _element,
     RuleKind.IDENTITY: _identity,
     RuleKind.CONTAINMENT: _containment,
+    RuleKind.PLACEMENT: _placement,
     RuleKind.FOLD: _fold,
     RuleKind.RELATIONSHIP: _relationship,
     RuleKind.DERIVED: _derived,
