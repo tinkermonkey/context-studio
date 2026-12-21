@@ -282,6 +282,19 @@ describe("correcting an individual's values before accepting (#2228)", () => {
     expect(screen.getByTestId("review-attribute-component_status-changed")).toBeInTheDocument();
   });
 
+  it("forgets a refusal once the operation is accepted", async () => {
+    refusal = "seq 2: data_properties 'component_status' allows only ['open'], not ['done']";
+    const user = await correctStatus("op-create", "done");
+    await user.click(screen.getByTestId("review-correct"));
+    await screen.findByTestId("review-attribute-component_status-error");
+    refusal = undefined;
+    await user.click(screen.getByTestId("review-correct"));
+    await waitFor(() => expect(applied).toHaveLength(2));
+    await user.click(await screen.findByTestId("review-change-decision"));
+    expect(screen.queryByText(/allows only \['open'\]/)).not.toBeInTheDocument();
+    expect(screen.queryByTestId("review-values-refused")).not.toBeInTheDocument();
+  });
+
   it("accepts as proposed, with no values edit, once a correction is undone", async () => {
     const user = await correctStatus("op-create", "done");
     await user.click(screen.getByTestId("review-attribute-component_status-undo"));

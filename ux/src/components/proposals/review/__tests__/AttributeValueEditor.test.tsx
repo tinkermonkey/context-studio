@@ -148,4 +148,29 @@ describe("AttributeValueEditor", () => {
     expect(screen.getByText("the value as it stands")).toBeInTheDocument();
     expect(screen.queryByTestId("review-attribute-x-edit")).not.toBeInTheDocument();
   });
+
+  it("keeps a decimal as it is typed, though it parses to a whole number", async () => {
+    const { onEdit, onUndo } = renderEditor("number", null, { proposed: 3 });
+    await open();
+    const input = screen.getByTestId("review-attribute-x-input");
+    fireEvent.change(input, { target: { value: "3.0" } });
+    expect(onUndo).toHaveBeenCalled();
+    expect(input).toHaveValue(3);
+    expect((input as HTMLInputElement).value).toBe("3.0");
+    fireEvent.change(input, { target: { value: "3.05" } });
+    expect(onEdit).toHaveBeenCalledWith(3.05);
+    expect((input as HTMLInputElement).value).toBe("3.05");
+  });
+
+  it("puts focus in the editor as it opens and back on Edit as it closes", async () => {
+    renderEditor("string", null, { proposed: "Rome" });
+    const user = await open();
+    expect(screen.getByTestId("review-attribute-x-input")).toHaveFocus();
+    await user.click(screen.getByTestId("review-attribute-x-done"));
+    expect(screen.getByTestId("review-attribute-x-edit")).toHaveFocus();
+    await user.click(screen.getByTestId("review-attribute-x-edit"));
+    await user.keyboard("{Escape}");
+    expect(screen.queryByTestId("review-attribute-x-editor")).not.toBeInTheDocument();
+    expect(screen.getByTestId("review-attribute-x-edit")).toHaveFocus();
+  });
 });

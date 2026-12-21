@@ -510,8 +510,12 @@ export function useInspectorModel(
       ),
     });
     const after = appliedOutcome(operation, outcome);
-    if (values) {
-      // A refusal is kept to show on the attribute's row; applied, the edits are done with.
+    if (after) {
+      // Applied, however it was accepted: the edits and any earlier refusal are done with.
+      setValueEdits(({ [decided.id]: _, ...others }) => others);
+      setValueRefusals(({ [decided.id]: _, ...others }) => others);
+    } else if (values) {
+      // A refusal is kept to show on the attribute's row.
       const failed = outcome.proposal?.operations.find((o) => o.id === operation.id);
       const refusal = outcome.error
         ? applyErrorMessage(outcome.error)
@@ -519,7 +523,6 @@ export function useInspectorModel(
           ? (failed.reason ?? undefined)
           : undefined;
       if (refusal) setValueRefusals((all) => ({ ...all, [decided.id]: refusal }));
-      if (after) setValueEdits(({ [decided.id]: _, ...others }) => others);
     }
     if (!after) return;
     if (decision.kind === "class" || decision.kind === "title") {
@@ -548,7 +551,8 @@ export function useInspectorModel(
     for (const [index, opId] of ordered.entries()) {
       const operation = current.find((o) => o.id === opId);
       if (!operation || !isAwaiting(operation)) continue;
-      if (acceptBlocked(operation, current)) {
+      // One with corrected values waits for its own accept: marking it as proposed would drop them.
+      if (acceptBlocked(operation, current) || valueEdits[opId]) {
         result.skipped += 1;
         onProgress?.(result.accepted + result.skipped);
         continue;

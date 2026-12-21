@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button, NumberInput, Select, TextInput } from "@tinkermonkey/heimdall-ui";
 import type { AttributeDefinition } from "./individualAttributes";
 import { editorKind, editorText, isUnparsed, parseValue } from "./attributeEdit";
@@ -40,16 +40,38 @@ export function AttributeValueEditor({
   children,
 }: AttributeValueEditorProps) {
   const [open, setOpen] = useState(false);
+  // What was typed, while the editor is open: "4.0" parses to 4, and showing the
+  // parsed value back would take the "." or "0" the reviewer is typing.
+  const [draft, setDraft] = useState<string>();
+  const groupRef = useRef<HTMLDivElement>(null);
+  const editRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    // Focus goes into the editor as it opens and back to Edit as it closes, never
+    // to the page, where a keystroke would be a review shortcut.
+    if (open) groupRef.current?.querySelector<HTMLElement>("input, button")?.focus();
+    else if (wasOpen.current) editRef.current?.focus();
+    wasOpen.current = open;
+  }, [open]);
   const kind = editorKind(attribute);
   if (!kind && !editing.readOnly) return <>{children}</>;
   const { proposed, edited, refusal, disabled, readOnly, onEdit, onUndo } = editing;
   const isEdited = edited !== undefined;
-  const text = editorText(isEdited ? edited : proposed);
+  const text = draft ?? editorText(isEdited ? edited : proposed);
+  const close = () => {
+    setOpen(false);
+    setDraft(undefined);
+  };
+  const undo = () => {
+    setDraft(undefined);
+    onUndo();
+  };
   const problem = isUnparsed(edited) ? edited.problem : refusal;
   const label = `Value of ${attribute.title || identifier}`;
   const inputId = `review-attribute-${identifier}-input`;
   const errorId = `review-attribute-${identifier}-error`;
   const change = (next: string) => {
+    setDraft(next);
     const value = parseValue(attribute, next);
     if (!isUnparsed(value) && editorText(value) === editorText(proposed)) onUndo();
     else onEdit(value);
@@ -118,11 +140,13 @@ export function AttributeValueEditor({
           className="review-value__editor"
           role="group"
           aria-label={`Edit ${attribute.title || identifier}`}
+          ref={groupRef}
           onKeyDown={(event) => {
-            if (event.key === "Escape") {
+            // An Escape from the Select's list (a portal outside this group) closes the list only.
+            if (event.key === "Escape" && event.currentTarget.contains(event.target as Node)) {
               event.preventDefault();
               event.stopPropagation();
-              setOpen(false);
+              close();
             }
           }}
           data-testid={`review-attribute-${identifier}-editor`}
@@ -131,7 +155,7 @@ export function AttributeValueEditor({
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => setOpen(false)}
+            onClick={close}
             data-testid={`review-attribute-${identifier}-done`}
           >
             Done
@@ -157,6 +181,7 @@ export function AttributeValueEditor({
         {!open && !readOnly && (
           <button
             type="button"
+            ref={editRef}
             className="review-link review-link--accent"
             disabled={disabled}
             aria-expanded={false}
@@ -171,7 +196,7 @@ export function AttributeValueEditor({
             type="button"
             className="review-link"
             disabled={disabled}
-            onClick={onUndo}
+            onClick={undo}
             data-testid={`review-attribute-${identifier}-undo`}
           >
             Undo
