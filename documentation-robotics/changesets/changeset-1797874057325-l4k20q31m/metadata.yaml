@@ -1,0 +1,10 @@
+id: changeset-1797874057325-l4k20q31m
+name: placement-rule-kind
+description: "#2018: a generic placement rule kind in a mapping's rules (an instance element per host of a hosting link): validated like containment, carried through bundle import/export, shown in proposal review and the rule editor."
+created: 2026-12-21T17:27:37.342Z
+modified: 2026-12-21T18:01:28.033Z
+status: committed
+baseSnapshot: v2:sha256:45ec00b4f5a77a5b9f28051ce2e0a8b69777d497030a044d70becbd60813294f
+origin:
+  kind: plan
+purpose: plan
