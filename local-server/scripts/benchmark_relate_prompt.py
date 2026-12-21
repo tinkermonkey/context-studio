@@ -43,7 +43,7 @@ import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, Literal, cast
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -164,6 +164,13 @@ def arm_target(implementation: str, before: bool) -> RelateTarget:
 
 
 def after_path(implementation: str, document_id: str, take: int) -> Path:
+    """
+    The new prompt's take. Once the new prompt is kept, take 1 is the committed
+    recording (the old one is in `before_take1/`).
+    """
+    kept = RELATE_DIR / implementation / "before_take1"
+    if take == 1 and kept.is_dir():
+        return cassette_path(document_id, resolve_target(implementation))
     return RELATE_DIR / implementation / f"take{take}" / f"{document_id}.json"
 
 
@@ -188,9 +195,28 @@ class RelateTally(CassetteLLMProvider):
         self.relate: list[tuple[str, LLMResponse]] = []
 
     def complete(
-        self, system_prompt: str, user_prompt: str, model: str, **kwargs: Any
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        model: str,
+        temperature: float = 0.0,
+        max_tokens: int = 2000,
+        response_format: Literal["json", "text"] | None = None,
+        timeout: float | None = None,
+        seed: int | None = None,
+        effort: str | None = None,
     ) -> LLMResponse:
-        response = super().complete(system_prompt, user_prompt, model, **kwargs)
+        response = super().complete(
+            system_prompt,
+            user_prompt,
+            model,
+            temperature,
+            max_tokens,
+            response_format,
+            timeout,
+            seed,
+            effort,
+        )
         if RELATE_MARK in system_prompt:
             self.relate.append((user_prompt, response))
         return response
@@ -418,7 +444,7 @@ def score_takes() -> dict[str, Any]:
     for implementation in IMPLEMENTATIONS:
         pairs: dict[int, Any] = {}
         for take in TAKES[implementation]:
-            if not (RELATE_DIR / implementation / f"take{take}").is_dir():
+            if not any(after_path(implementation, d, take).exists() for d in benchmark_documents()):
                 continue
             pairs[take] = {
                 "before": _replay_arm(implementation, True, take),

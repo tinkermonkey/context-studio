@@ -1,0 +1,1311 @@
+{
+  "569b255e60e1695f80a3bd6f60b50dcbdf2aefae744c754f9e4ea1b9b965653d": {
+    "content": "{\"mentions\": [\n{\"name\": \"Software architecture\", \"kind\": \"thing\", \"quote\": \"**Software architecture** is the set of structures needed to reason about a software system\"},\n{\"name\": \"Software system\", \"kind\": \"thing\", \"quote\": \"the set of structures needed to reason about a software system and the discipline of creating such structures and systems\"},\n{\"name\": \"Software elements\", \"kind\": \"thing\", \"quote\": \"Each structure comprises software elements, relations among them, and properties of both elements and relations.\"},\n{\"name\": \"Architecture blueprints\", \"kind\": \"thing\", \"quote\": \"It functions as the blueprints for the system and the development project\"},\n{\"name\": \"Project management\", \"kind\": \"thing\", \"quote\": \"which project management can later use to extrapolate the tasks necessary to be executed by the teams and people involved\"},\n{\"name\": \"Architectural Kata\", \"kind\": \"thing\", \"quote\": \"\\\"Architectural Kata\\\" is a teamwork which can be used to produce an architectural solution that fits the needs.\"},\n{\"name\": \"Architectural characteristics\", \"kind\": \"thing\", \"quote\": \"Each team extracts and prioritizes architectural characteristics (aka non functional requirements)\"},\n{\"name\": \"Components\", \"kind\": \"thing\", \"quote\": \"then models the components accordingly\"},\n{\"name\": \"C4 Model\", \"kind\": \"thing\", \"quote\": \"The team can use C4 Model which is a flexible method to model the architecture just enough.\"},\n{\"name\": \"Synchronous communication\", \"kind\": \"thing\", \"quote\": \"Note that synchronous communication between architectural components entangles them\"},\n{\"name\": \"Stakeholders\", \"kind\": \"thing\", \"quote\": \"Documenting software architecture facilitates communication between stakeholders\"},\n{\"name\": \"Application design\", \"kind\": \"thing\", \"quote\": \"Software architecture design is commonly juxtaposed with software application design.\"},\n{\"name\": \"Non-functional requirements\", \"kind\": \"thing\", \"quote\": \"such that the functionality is provided in a way which meets the system's non-functional requirements\"},\n{\"name\": \"Monolith architecture\", \"kind\": \"thing\", \"quote\": \"Software architectures can be categorized into two main types: monolith and distributed architecture\"},\n{\"name\": \"Distributed architecture\", \"kind\": \"thing\", \"quote\": \"Software architectures can be categorized into two main types: monolith and distributed architecture\"},\n{\"name\": \"Fitness functions\", \"kind\": \"thing\", \"quote\": \"Software architects should use \\\"fitness functions\\\" to continuously keep the architecture in check.\"},\n{\"name\": \"Macroscopic system structure\", \"kind\": \"thing\", \"quote\": \"**Macroscopic system structure**: this refers to architecture as a higher-level abstraction of a software system\"},\n{\"name\": \"Connectors\", \"kind\": \"thing\", \"quote\": \"together with *connectors* that describe the interaction between these components.\"},\n{\"name\": \"Architectural design decisions\", \"kind\": \"thing\", \"quote\": \"A set of architectural design decisions: software architecture should not be considered merely a set of models or structures\"},\n{\"name\": \"Software architecture knowledge management\", \"kind\": \"thing\", \"quote\": \"This insight has led to substantial research into software architecture knowledge management.\"},\n{\"name\": \"Chain of intentionality\", \"kind\": \"thing\", \"quote\": \"They are all part of a \\\"chain of intentionality\\\" from high-level intentions to low-level details.\"},\n{\"name\": \"Software architecture pattern\", \"kind\": \"thing\", \"quote\": \"**Software architecture pattern** is a reusable, proven solution to a recurring problem at the system level\"},\n{\"name\": \"Software design patterns\", \"kind\": \"thing\", \"quote\": \"Software architecture patterns operate at a higher level of abstraction than software design patterns\"},\n{\"name\": \"Circuit Breaker\", \"kind\": \"thing\", \"quote\": \"Examples include Circuit Breaker.\"},\n{\"name\": \"Software architecture style\", \"kind\": \"thing\", \"quote\": \"**Software architecture style** is a high-level structural organization that defines the overall system organization\"},\n{\"name\": \"Layered Architecture\", \"kind\": \"thing\", \"quote\": \"Examples include Layered Architecture, Microservices, Event-Driven Architecture and hexagonal architecture.\"},\n{\"name\": \"Microservices\", \"kind\": \"thing\", \"quote\": \"Examples include Layered Architecture, Microservices, Event-Driven Architecture and hexagonal architecture.\"},\n{\"name\": \"Event-Driven Architecture\", \"kind\": \"thing\", \"quote\": \"Examples include Layered Architecture, Microservices, Event-Driven Architecture and hexagonal architecture.\"},\n{\"name\": \"Hexagonal architecture\", \"kind\": \"thing\", \"quote\": \"Examples include Layered Architecture, Microservices, Event-Driven Architecture and hexagonal architecture.\"},\n{\"name\": \"Architectural anti-patterns\", \"kind\": \"thing\", \"quote\": \"The following architectural anti-patterns can arise when architects make decisions.\"},\n{\"name\": \"Architecture Decision Record\", \"kind\": \"thing\", \"quote\": \"in a single record of the architectural decision (usually an Architecture Decision Record)\"},\n{\"name\": \"Wiki repository\", \"kind\": \"thing\", \"quote\": \"This record can be maintained in an accessible repository, such as a wiki.\"},\n{\"name\": \"Email\", \"kind\": \"thing\", \"quote\": \"This often occurs when email is used to communicate architectural decisions.\"},\n{\"name\": \"Architectural choices are costly to change\", \"kind\": \"statement\", \"quote\": \"Software architecture is about making fundamental structural choices that are costly to change once implemented.\"},\n{\"name\": \"Everything is a trade-off\", \"kind\": \"statement\", \"quote\": \"1. Everything is a trade-off\"},\n{\"name\": \"Why is more important than how\", \"kind\": \"statement\", \"quote\": \"2. \\\"Why is more important than how\\\"\"},\n{\"name\": \"Synchronous communication entangles components sharing characteristics\", \"kind\": \"statement\", \"quote\": \"Note that synchronous communication between architectural components entangles them and they must share the same architectural characteristics.\"},\n{\"name\": \"Documentation facilitates communication and reuse\", \"kind\": \"statement\", \"quote\": \"Documenting software architecture facilitates communication between stakeholders, captures early decisions about the high-level design, and allows the reuse of design components between projects.\"},\n{\"name\": \"Architecture tends to grow more complex\", \"kind\": \"statement\", \"quote\": \"Software architecture tends to become more complex over time.\"},\n{\"name\": \"Decisions made at last responsible moment\", \"kind\": \"statement\", \"quote\": \"decisions are typically made at the \\\"last responsible moment,\\\" ensuring there is enough information to justify and validate the decision\"},\n{\"name\": \"Architectural issues may become non-architectural\", \"kind\": \"statement\", \"quote\": \"architectural design issues may become non-architectural once their irreversibility can be overcome.\"},\n{\"name\": \"Architectural decisions need technical and business justifications\", \"kind\": \"statement\", \"quote\": \"architects typically provide both technical and business justifications (often related to cost, user satisfaction, and time to market)\"},\n{\"name\": \"Email communication limited to relevant stakeholders with link to central record\", \"kind\": \"statement\", \"quote\": \"Communication via email focuses on the nature and context of the change and is directed only to relevant stakeholders, with a link to the centralized record.\"},\n{\"name\": \"Decisions without business value should be reconsidered\", \"kind\": \"statement\", \"quote\": \"if an architectural decision does not offer tangible business value, or if the business value is misaligned with business stakeholders, it may need to be reconsidered.\"}\n]}",
+    "tokens_in": 2670,
+    "tokens_out": 2927,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "252741af1cec6e49d929f6566b51f159322e623b0b65ad46c14cf2976531a17a": {
+    "content": "```json\n{\"mentions\": [\n{\"name\": \"Multitude of stakeholders\", \"kind\": \"statement\", \"quote\": \"software systems have to cater to a variety of stakeholders such as business managers, owners, users, and operators.\"},\n{\"name\": \"Separation of concerns\", \"kind\": \"statement\", \"quote\": \"the established way for architects to reduce complexity is to separate the concerns that drive the design.\"},\n{\"name\": \"Quality-driven architecture\", \"kind\": \"statement\", \"quote\": \"the architecture of a software system is more closely related to its quality attributes such as fault-tolerance, backward compatibility, extensibility, reliability, maintainability, availability, security, usability\"},\n{\"name\": \"Recurring styles\", \"kind\": \"statement\", \"quote\": \"the software architecture discipline has developed standard ways to address recurring concerns.\"},\n{\"name\": \"Conceptual integrity\", \"kind\": \"statement\", \"quote\": \"the idea that the architecture of a software system represents an overall vision of what it should do and how it should do it.\"},\n{\"name\": \"Cognitive constraints (Conway's Law)\", \"kind\": \"statement\", \"quote\": \"organizations which design systems are constrained to produce designs which are copies of the communication structures of these organizations.\"},\n{\"name\": \"Architectural views\", \"kind\": \"thing\", \"quote\": \"These separate descriptions are called architectural views (see for example the 4+1 architectural view model).\"},\n{\"name\": \"4+1 architectural view model\", \"kind\": \"thing\", \"quote\": \"see for example the 4+1 architectural view model\"},\n{\"name\": \"Stakeholder concerns\", \"kind\": \"thing\", \"quote\": \"These stakeholders all have their own concerns with respect to the system.\"},\n{\"name\": \"Quality attribute requirements\", \"kind\": \"thing\", \"quote\": \"Stakeholder concerns often translate into requirements on these quality attributes, which are variously called non-functional requirements, extra-functional requirements, behavioral requirements, or quality attribute requirements.\"},\n{\"name\": \"Architectural style\", \"kind\": \"thing\", \"quote\": \"Common terms for recurring solutions are architectural style, tactic, reference architecture and architectural pattern.\"},\n{\"name\": \"Tactic\", \"kind\": \"thing\", \"quote\": \"Common terms for recurring solutions are architectural style, tactic, reference architecture and architectural pattern.\"},\n{\"name\": \"Reference architecture\", \"kind\": \"thing\", \"quote\": \"Common terms for recurring solutions are architectural style, tactic, reference architecture and architectural pattern.\"},\n{\"name\": \"Architectural pattern\", \"kind\": \"thing\", \"quote\": \"Common terms for recurring solutions are architectural style, tactic, reference architecture and architectural pattern.\"},\n{\"name\": \"Keeper of the vision\", \"kind\": \"thing\", \"quote\": \"The architect assumes the role of \\\"keeper of the vision\\\", making sure that additions to the system are in line with the architecture\"},\n{\"name\": \"Classic software design approaches (Jackson Structured Programming)\", \"kind\": \"thing\", \"quote\": \"classic software design approaches (e.g. Jackson Structured Programming) were driven by required functionality and the flow of data through the system\"},\n{\"name\": \"The Mythical Man-Month\", \"kind\": \"thing\", \"quote\": \"a term introduced by Fred Brooks in his 1975 book *The Mythical Man-Month*\"},\n{\"name\": \"Architectural abstraction of complex system\", \"kind\": \"statement\", \"quote\": \"Software architecture is an \\\"intellectually graspable\\\" abstraction of a complex system.\"},\n{\"name\": \"Analysis before the system is built\", \"kind\": \"statement\", \"quote\": \"It gives a basis for analysis of software systems' behavior before the system has been built.\"},\n{\"name\": \"Re-use of elements and decisions\", \"kind\": \"statement\", \"quote\": \"It provides a basis for re-use of elements and decisions.\"},\n{\"name\": \"Early design decisions\", \"kind\": \"statement\", \"quote\": \"It supports early design decisions that impact a system's development, deployment, and maintenance life.\"},\n{\"name\": \"Communication with stakeholders\", \"kind\": \"statement\", \"quote\": \"It facilitates communication with stakeholders, contributing to a system that better fulfills their needs.\"},\n{\"name\": \"Risk management and cost reduction\", \"kind\": \"statement\", \"quote\": \"Software architecture is a means to manage risk and costs in complex IT projects.\"},\n{\"name\": \"ATAM\", \"kind\": \"thing\", \"quote\": \"A number of techniques have been developed to perform such analyses, such as ATAM or by creating a visual representation of the software system.\"},\n{\"name\": \"Structure of software systems matters\", \"kind\": \"statement\", \"quote\": \"These scientists emphasized that the structure of a software system matters and getting the structure right is critical.\"},\n{\"name\": \"Edsger Dijkstra's research\", \"kind\": \"thing\", \"quote\": \"Software architecture as a concept has its origins in the research of Edsger Dijkstra in 1968 and David Parnas in the early 1970s.\"},\n{\"name\": \"David Parnas's research\", \"kind\": \"thing\", \"quote\": \"Software architecture as a concept has its origins in the research of Edsger Dijkstra in 1968 and David Parnas in the early 1970s.\"},\n{\"name\": \"Software Architecture: Perspectives on an Emerging Discipline\", \"kind\": \"thing\", \"quote\": \"Mary Shaw and David Garlan of Carnegie Mellon wrote a book titled *Software Architecture: Perspectives on an Emerging Discipline* in 1996\"},\n{\"name\": \"Components and connectors\", \"kind\": \"thing\", \"quote\": \"which promoted software architecture concepts such as components, connectors, and styles.\"},\n{\"name\": \"Architecture description languages\", \"kind\": \"thing\", \"quote\": \"research work concentrating on architectural styles (patterns), architecture description languages, architecture documentation, and formal methods.\"},\n{\"name\": \"IEEE 1471-2000\", \"kind\": \"thing\", \"quote\": \"IEEE 1471-2000, \\\"Recommended Practice for Architecture Description of Software-Intensive Systems\\\", was the first formal standard in the area of software architecture.\"},\n{\"name\": \"ISO/IEC 42010:2007\", \"kind\": \"thing\", \"quote\": \"It was adopted in 2007 by ISO as ISO/IEC 42010:2007.\"},\n{\"name\": \"ISO/IEC/IEEE 42010:2011\", \"kind\": \"thing\", \"quote\": \"In November 2011, IEEE 1471\u20132000 was superseded by ISO/IEC/IEEE 42010:2011, \\\"Systems and software engineering \u2013 Architecture description\\\"\"},\n{\"name\": \"ISO/IEC 15288\", \"kind\": \"thing\", \"quote\": \"the 2011 edition goes a step further by including the ISO/IEC 15288 and ISO/IEC 12207 definitions of a system\"},\n{\"name\": \"ISO/IEC 12207\", \"kind\": \"thing\", \"quote\": \"the 2011 edition goes a step further by including the ISO/IEC 15288 and ISO/IEC 12207 definitions of a system\"},\n{\"name\": \"Software-intensive system\", \"kind\": \"thing\", \"quote\": \"software architecture was about the architecture of \\\"software-intensive systems\\\", defined as \\\"any system where software contributes essential influences\"},\n{\"name\": \"Enterprise and solution architecture relationship\", \"kind\": \"statement\", \"quote\": \"This reflects the relationship between software architecture, enterprise architecture and solution architecture.\"}\n]}\n```",
+    "tokens_in": 3075,
+    "tokens_out": 2870,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ce63dca09c027688757ac0c1f9bfa54a09107b4fb11a079a161f0e18b48a057c": {
+    "content": "```json\n{\"mentions\": [\n{\"name\": \"Architectural decision making\", \"kind\": \"statement\", \"quote\": \"Making architectural decisions involves collecting sufficient relevant information, providing justification for the decision, documenting the decision and its rationale, and communicating it effectively to the appropriate stakeholders.\"},\n{\"name\": \"Architect matches characteristics to business requirements\", \"kind\": \"statement\", \"quote\": \"It's software architect's responsibility to match architectural characteristics (aka non-functional requirements) with business requirements.\"},\n{\"name\": \"Architectural characteristics\", \"kind\": \"thing\", \"quote\": \"match architectural characteristics (aka non-functional requirements) with business requirements\"},\n{\"name\": \"Business requirements\", \"kind\": \"thing\", \"quote\": \"business requirements and environmental contexts of a system that may change over time\"},\n{\"name\": \"High customer satisfaction requires quality attributes\", \"kind\": \"statement\", \"quote\": \"Having a high customer satisfactions requires availability, fault tolerance, security, testability, recoverability, agility and performance in the system.\"},\n{\"name\": \"M&A requires extensibility and interoperability\", \"kind\": \"statement\", \"quote\": \"Doing mergers and acquisitions (M&A) requires extensibility, scalability, adaptability, and interoperability\"},\n{\"name\": \"Constrained budget requires feasibility and simplicity\", \"kind\": \"statement\", \"quote\": \"Constrained budget and time requires feasibility and simplicity\"},\n{\"name\": \"Faster time-to-market requires maintainability and deployability\", \"kind\": \"statement\", \"quote\": \"Faster time-to-market requires maintainability, testability and deployability.\"},\n{\"name\": \"Four core architecture activities\", \"kind\": \"statement\", \"quote\": \"There are four core activities in software architecture design. These core architecture activities are performed iteratively and at different stages\"},\n{\"name\": \"Architectural analysis\", \"kind\": \"thing\", \"quote\": \"**Architectural analysis** is the process of understanding the environment in which a proposed system will operate and determining the requirements for the system.\"},\n{\"name\": \"Functional requirements\", \"kind\": \"thing\", \"quote\": \"what the system will do when operational (the functional requirements)\"},\n{\"name\": \"Runtime non-functional requirements\", \"kind\": \"thing\", \"quote\": \"how well the system will perform runtime non-functional requirements such as reliability, operability, performance efficiency, security, compatibility defined in ISO/IEC 25010:2011 standard\"},\n{\"name\": \"Development-time non-functional requirements\", \"kind\": \"thing\", \"quote\": \"development-time of non-functional requirements such as maintainability and transferability defined in ISO 25010:2011 standard\"},\n{\"name\": \"ISO/IEC 25010:2011\", \"kind\": \"thing\", \"quote\": \"defined in ISO/IEC 25010:2011 standard\"},\n{\"name\": \"Architecturally significant requirements\", \"kind\": \"thing\", \"quote\": \"those requirements that have a measurable impact on a software system's architecture, called architecturally significant requirements.\"},\n{\"name\": \"Architectural synthesis\", \"kind\": \"thing\", \"quote\": \"**Architectural synthesis** or design is the process of creating an architecture.\"},\n{\"name\": \"Architecture evaluation\", \"kind\": \"thing\", \"quote\": \"**Architecture evaluation** is the process of determining how well the current design or a portion of it satisfies the requirements derived during analysis.\"},\n{\"name\": \"Architecture Tradeoff Analysis Method (ATAM)\", \"kind\": \"thing\", \"quote\": \"Some of the available software architecture evaluation techniques include Architecture Tradeoff Analysis Method (ATAM) and TARA.\"},\n{\"name\": \"TARA\", \"kind\": \"thing\", \"quote\": \"Some of the available software architecture evaluation techniques include Architecture Tradeoff Analysis Method (ATAM) and TARA.\"},\n{\"name\": \"Architecture evolution\", \"kind\": \"thing\", \"quote\": \"**Architecture evolution** is the process of maintaining and adapting an existing software architecture to meet changes in requirements and environment.\"},\n{\"name\": \"Architecture evolution impacts fundamental structure\", \"kind\": \"statement\", \"quote\": \"its evolution and maintenance would necessarily impact its fundamental structure.\"},\n{\"name\": \"Supporting activities span the core process\", \"kind\": \"statement\", \"quote\": \"These supporting activities take place throughout the core software architecture process.\"},\n{\"name\": \"Knowledge management and communication\", \"kind\": \"thing\", \"quote\": \"**Knowledge management and communication** is the act of exploring and managing knowledge that is essential to designing a software architecture.\"},\n{\"name\": \"Knowledge gap leads to incorrect design\", \"kind\": \"statement\", \"quote\": \"a knowledge gap in design reasoning can lead to incorrect software architecture design.\"},\n{\"name\": \"Design reasoning and decision making\", \"kind\": \"thing\", \"quote\": \"**Design reasoning and decision making** is the activity of evaluating design decisions.\"},\n{\"name\": \"Documentation\", \"kind\": \"thing\", \"quote\": \"**Documentation** is the act of recording the design generated during the software architecture process.\"},\n{\"name\": \"Static view\", \"kind\": \"thing\", \"quote\": \"a static view showing the code structure of the system\"},\n{\"name\": \"Dynamic view\", \"kind\": \"thing\", \"quote\": \"a dynamic view showing the actions of the system during execution\"},\n{\"name\": \"Deployment view\", \"kind\": \"thing\", \"quote\": \"a deployment view showing how a system is placed on hardware for execution\"},\n{\"name\": \"Kruchten's 4+1 view\", \"kind\": \"thing\", \"quote\": \"Kruchten's 4+1 view suggests a description of commonly used views for documenting software architecture\"},\n{\"name\": \"Documenting Software Architectures: Views and Beyond\", \"kind\": \"thing\", \"quote\": \"*Documenting Software Architectures: Views and Beyond* has descriptions of the kinds of notations that could be used within the view description.\"},\n{\"name\": \"SARA Report\", \"kind\": \"thing\", \"quote\": \"Frameworks for comparing the techniques are discussed in frameworks such as *SARA Report* and *Architecture Reviews: Practice and Experience*.\"},\n{\"name\": \"Architecture Reviews: Practice and Experience\", \"kind\": \"thing\", \"quote\": \"*Architecture Reviews: Practice and Experience*.\"}\n]}\n```",
+    "tokens_in": 2700,
+    "tokens_out": 2584,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2034d999d894f13092e73048f9bcd2b31a4268a416064518fa8f25575aba0fe6": {
+    "content": "{\"mentions\": [\n{\"name\": \"Software architecture\", \"kind\": \"thing\", \"quote\": \"Software architecture inherently deals with uncertainties, and the size of architectural components can significantly influence a system's outcomes\"},\n{\"name\": \"Iterative right-sizing approach (Ford and Richards)\", \"kind\": \"thing\", \"quote\": \"Neal Ford and Mark Richards propose an iterative approach to address the challenge of identifying and right-sizing components.\"},\n{\"name\": \"High-level partitioning strategy\", \"kind\": \"thing\", \"quote\": \"A high-level partitioning strategy is established, often categorized as technical or domain-based.\"},\n{\"name\": \"Quanta\", \"kind\": \"thing\", \"quote\": \"Guidelines for the smallest meaningful deployable unit, referred to as \\\"quanta,\\\" are defined.\"},\n{\"name\": \"Components\", \"kind\": \"thing\", \"quote\": \"Initial components are identified based on the established strategy.\"},\n{\"name\": \"Requirements assigned to components\", \"kind\": \"thing\", \"quote\": \"Requirements are assigned to the identified components.\"},\n{\"name\": \"Roles and responsibilities of components\", \"kind\": \"thing\", \"quote\": \"The roles and responsibilities of each component are analyzed to ensure clarity and minimize overlap.\"},\n{\"name\": \"Architectural characteristics\", \"kind\": \"thing\", \"quote\": \"Architectural characteristics, such as scalability, fault tolerance, and maintainability, are evaluated.\"},\n{\"name\": \"Development team feedback\", \"kind\": \"thing\", \"quote\": \"Components may be restructured based on feedback from development teams.\"},\n{\"name\": \"DSDM agile method\", \"kind\": \"thing\", \"quote\": \"the agile method DSDM which mandates a \\\"Foundations\\\" phase during which \\\"just enough\\\" architectural foundations are laid.\"},\n{\"name\": \"Foundations phase\", \"kind\": \"thing\", \"quote\": \"mandates a \\\"Foundations\\\" phase during which \\\"just enough\\\" architectural foundations are laid\"},\n{\"name\": \"Software architecture erosion\", \"kind\": \"thing\", \"quote\": \"Software architecture erosion refers to a gradual gap between the intended and implemented architecture of a software system over time.\"},\n{\"name\": \"Architectural violations\", \"kind\": \"thing\", \"quote\": \"such as *architectural violations*, *the accumulation of technical debt*, and *knowledge vaporization*.\"},\n{\"name\": \"Technical debt\", \"kind\": \"thing\", \"quote\": \"*the accumulation of technical debt*\"},\n{\"name\": \"Knowledge vaporization\", \"kind\": \"thing\", \"quote\": \"*knowledge vaporization*\"},\n{\"name\": \"Mozilla Web browser\", \"kind\": \"thing\", \"quote\": \"A famous case of architecture erosion is the failure of Mozilla Web browser.\"},\n{\"name\": \"Netscape\", \"kind\": \"thing\", \"quote\": \"Mozilla is an application created by Netscape with a complex codebase that became harder to maintain due to continuous changes.\"},\n{\"name\": \"Erosion detection approaches\", \"kind\": \"thing\", \"quote\": \"Various approaches and tools have been proposed to detect architecture erosion.\"},\n{\"name\": \"Consistency-based, evolution-based, defect-based, decision-based approaches\", \"kind\": \"thing\", \"quote\": \"consistency-based, evolution-based, defect-based, and decision-based approaches.\"},\n{\"name\": \"Automated architecture conformance checks\", \"kind\": \"thing\", \"quote\": \"automated architecture conformance checks, static code analysis tools, and refactoring techniques help identify and mitigate erosion early.\"},\n{\"name\": \"Preventative measures\", \"kind\": \"thing\", \"quote\": \"Preventative measures include enforcing architectural rules, regular code reviews, and automated testing\"},\n{\"name\": \"Remedial measures\", \"kind\": \"thing\", \"quote\": \"remedial measures involve refactoring, redesign, and documentation updates.\"},\n{\"name\": \"Software architecture recovery\", \"kind\": \"thing\", \"quote\": \"Software architecture recovery (or reconstruction, or reverse engineering) includes the methods, techniques, and processes to uncover a software system's architecture\"},\n{\"name\": \"Static program analysis\", \"kind\": \"thing\", \"quote\": \"Practices exist to recover software architecture as static program analysis.\"},\n{\"name\": \"Architectural design\", \"kind\": \"thing\", \"quote\": \"the architect is the one who draws the line between software architecture (architectural design) and detailed design (non-architectural design).\"},\n{\"name\": \"Detailed design\", \"kind\": \"thing\", \"quote\": \"the architect is the one who draws the line between software architecture (architectural design) and detailed design (non-architectural design).\"},\n{\"name\": \"Intension/Locality Hypothesis\", \"kind\": \"thing\", \"quote\": \"According to the *Intension/Locality Hypothesis*, the distinction between architectural and detailed design is defined by the *Locality Criterion*\"},\n{\"name\": \"Locality Criterion\", \"kind\": \"thing\", \"quote\": \"a statement about software design is non-local (architectural) if and only if a program that satisfies it can be expanded into a program that does not.\"},\n{\"name\": \"Client\u2013server style\", \"kind\": \"thing\", \"quote\": \"the client\u2013server style is architectural (strategic) because a program that is built on this principle can be expanded into a program that is not client\u2013server\"},\n{\"name\": \"Peer-to-peer nodes\", \"kind\": \"thing\", \"quote\": \"by adding peer-to-peer nodes.\"},\n{\"name\": \"Requirements engineering\", \"kind\": \"thing\", \"quote\": \"Requirements engineering entails the elicitation, negotiation, specification, validation, documentation, and management of requirements.\"},\n{\"name\": \"Solution space and problem space\", \"kind\": \"thing\", \"quote\": \"software architecture targets the 'solution space' or the 'how', requirements engineering addresses the 'problem space' or the 'what'.\"},\n{\"name\": \"Twin Peaks model\", \"kind\": \"thing\", \"quote\": \"Approaches such as the Twin Peaks model aim to exploit the synergistic relation between requirements and architecture.\"},\n{\"name\": \"Industrial software architecture methods study\", \"kind\": \"thing\", \"quote\": \"a study into five industrial software architecture methods that concludes that\"},\n{\"name\": \"Stakeholder concerns\", \"kind\": \"thing\", \"quote\": \"Both requirements engineering and software architecture revolve around stakeholder concerns, needs, and wishes.\"},\n{\"name\": \"Iterative refinement\", \"kind\": \"statement\", \"quote\": \"This method emphasizes continuous refinement as teams develop a more nuanced understanding of system behavior and requirements.\"},\n{\"name\": \"Foundational decisions may be revisited\", \"kind\": \"statement\", \"quote\": \"While these foundational decisions are made early, they may be revisited later in the cycle if necessary.\"},\n{\"name\": \"Cycle is a general adaptable framework\", \"kind\": \"statement\", \"quote\": \"This cycle serves as a general framework and can be adapted to different domains.\"},\n{\"name\": \"Balancing up-front design and agility\", \"kind\": \"statement\", \"quote\": \"A number of methods have been developed to balance the trade-offs of up-front design and agility\"},\n{\"name\": \"Erosion arises in each development stage\", \"kind\": \"statement\", \"quote\": \"Software architecture erosion may occur in each stage of the software development life cycle and has varying impacts on the development speed and the cost of maintenance.\"},\n{\"name\": \"Erosion caused by poor design and growing erosion\", \"kind\": \"statement\", \"quote\": \"Due to initial poor design and growing architecture erosion, Netscape spent two years redeveloping the Mozilla Web browser\"},\n{\"name\": \"Proactive architecture management prevents costly repairs\", \"kind\": \"statement\", \"quote\": \"demonstrating the importance of proactive architecture management to prevent costly repairs and project delays.\"},\n{\"name\": \"Erosion degrades performance and quality\", \"kind\": \"statement\", \"quote\": \"Architecture erosion can decrease software performance, substantially increase evolutionary costs, and degrade software quality.\"},\n{\"name\": \"Recovery needed for obsolete documentation\", \"kind\": \"statement\", \"quote\": \"Architecture recovery is often necessary to make informed decisions in the face of obsolete or out-of-date documentation and architecture erosion\"},\n{\"name\": \"No fixed rules for architectural distinction\", \"kind\": \"statement\", \"quote\": \"There are no rules or guidelines that fit all cases, although there have been attempts to formalize the distinction.\"},\n{\"name\": \"Requirements and architecture are complementary\", \"kind\": \"statement\", \"quote\": \"Requirements engineering and software architecture can be seen as complementary approaches\"},\n{\"name\": \"Inputs are ill-defined until architecture emerges\", \"kind\": \"statement\", \"quote\": \"\\\"the inputs (goals, constraints, etc.) are usually ill-defined, and only get discovered or better understood as the architecture starts to emerge\\\"\"},\n{\"name\": \"Architectural concerns can be mandated design decisions\", \"kind\": \"statement\", \"quote\": \"\\\"most architectural concerns are expressed as requirements on the system, they can also include mandated design decisions\\\"\"},\n{\"name\": \"Required behavior impacts architecture, which introduces requirements\", \"kind\": \"statement\", \"quote\": \"In short, required behavior impacts solution architecture, which in turn may introduce new requirements.\"},\n{\"name\": \"Concerns over big design up front in agile\", \"kind\": \"statement\", \"quote\": \"There are also concerns that software architecture leads to too much big design up front, especially among proponents of agile software development.\"}\n]}",
+    "tokens_in": 2730,
+    "tokens_out": 3765,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ccd4b1f05f50a7798a4a11695c5df32d772a5f8667f9f906f65611f409c7a856": {
+    "content": "{\"mentions\": [\n{\"name\": \"Computer architecture\", \"kind\": \"thing\", \"quote\": \"Computer architecture targets the internal structure of a computer system, in terms of collaborating hardware components\"},\n{\"name\": \"CPU (processor)\", \"kind\": \"thing\", \"quote\": \"collaborating hardware components such as the CPU \u2013 or processor \u2013 the bus and the memory.\"},\n{\"name\": \"Bus\", \"kind\": \"thing\", \"quote\": \"collaborating hardware components such as the CPU \u2013 or processor \u2013 the bus and the memory.\"},\n{\"name\": \"Memory\", \"kind\": \"thing\", \"quote\": \"collaborating hardware components such as the CPU \u2013 or processor \u2013 the bus and the memory.\"},\n{\"name\": \"Serverless architecture\", \"kind\": \"thing\", \"quote\": \"Serverless architecture is a cloud computing paradigm that is often misunderstood as being server-free.\"},\n{\"name\": \"Function as a Service (FaaS)\", \"kind\": \"thing\", \"quote\": \"These functions are known as Function as a Service (FaaS), and they offer cost-efficiency through a pay-as-you-go billing model\"},\n{\"name\": \"Systems architecture\", \"kind\": \"thing\", \"quote\": \"The term systems architecture has originally been applied to the architecture of systems that consist of both hardware and software.\"},\n{\"name\": \"Enterprise architecture\", \"kind\": \"thing\", \"quote\": \"The goal of enterprise architecture is to \\\"translate business vision and strategy into effective enterprise\\\".\"},\n{\"name\": \"TOGAF\", \"kind\": \"thing\", \"quote\": \"Enterprise architecture frameworks, such as TOGAF and the Zachman Framework, usually distinguish between different enterprise architecture layers.\"},\n{\"name\": \"Zachman Framework\", \"kind\": \"thing\", \"quote\": \"Enterprise architecture frameworks, such as TOGAF and the Zachman Framework, usually distinguish between different enterprise architecture layers.\"},\n{\"name\": \"Business layer\", \"kind\": \"thing\", \"quote\": \"many include at least a distinction between a *business layer*, an *application* (or *information*) *layer*, and a *technology layer*.\"},\n{\"name\": \"Application (information) layer\", \"kind\": \"thing\", \"quote\": \"many include at least a distinction between a *business layer*, an *application* (or *information*) *layer*, and a *technology layer*.\"},\n{\"name\": \"Technology layer\", \"kind\": \"thing\", \"quote\": \"many include at least a distinction between a *business layer*, an *application* (or *information*) *layer*, and a *technology layer*.\"},\n{\"name\": \"Serverless shifts server management to cloud providers\", \"kind\": \"statement\", \"quote\": \"It essentially shifts server management responsibilities from developers to cloud service providers.\"},\n{\"name\": \"Serverless functions execute on demand, event-driven\", \"kind\": \"statement\", \"quote\": \"The event-driven approach of serverless architecture relies on small, task-specific functions that are executed on-demand.\"},\n{\"name\": \"Serverless offers cost-efficiency and dynamic scaling\", \"kind\": \"statement\", \"quote\": \"they offer cost-efficiency through a pay-as-you-go billing model and dynamic resource scaling based on application demand.\"},\n{\"name\": \"Systems architecture concerns hardware-software integration\", \"kind\": \"statement\", \"quote\": \"The main concern addressed by the systems architecture is then the integration of software and hardware in a complete, correctly working device.\"},\n{\"name\": \"Enterprise architecture goal: translate business vision into enterprise\", \"kind\": \"statement\", \"quote\": \"The goal of enterprise architecture is to \\\"translate business vision and strategy into effective enterprise\\\".\"},\n{\"name\": \"Enterprise architecture aligns layers top-down\", \"kind\": \"statement\", \"quote\": \"Enterprise architecture addresses among others the alignment between these layers, usually in a top-down approach.\"}\n]}",
+    "tokens_in": 1417,
+    "tokens_out": 1579,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "90158be78a06208794cc2f8cb65124de138c6357a4ae9f8e8e53a3808ef2ffba": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19894,
+    "tokens_out": 118,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f188d3771c67846ac7dd47aab1c86d4d4be6809dde8057d885d0f3d0611ef36f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19909,
+    "tokens_out": 149,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "89188bc36e3c9ea20bd8bd3efa089cb294b39dc3135b69cb0804a9478a340a40": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19973,
+    "tokens_out": 110,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "71fe72df1a3cf0e9db40c58e7ece95f4e6c261f95299c62c52ac179d9e0f99b8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19935,
+    "tokens_out": 120,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7be62c168906824286e1b4bf670130c3cc8f6438eecc3552503a26bb5b81133f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20014,
+    "tokens_out": 98,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "15778a537d21296ef73ad55ec26a145a24ef289074007b352fc245e2ac6c94fa": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20152,
+    "tokens_out": 294,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "33a7cd44566ddbb8512fddd0672724d2a060fae9569e62338907d317a8dcfde5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20134,
+    "tokens_out": 185,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b67c64f7cabf5674650c172f9de71fb6b180103a4848e9655596c7c885181267": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20137,
+    "tokens_out": 160,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2f049252e3f52d876df55249716c8121d72deeb5b482a91eb1293627f5f21308": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20191,
+    "tokens_out": 164,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "344dd7e96bd9798d1ad605748fc189ec7b47b2f058aa725921a305e4471aecdc": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20188,
+    "tokens_out": 65,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a1e4c986c97e6a503d93d1da1b60745568abaf819dd8d27890433bf8e44410b7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20207,
+    "tokens_out": 165,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "40a82f7e67e7bd6c56a1fa78e8cdbc8e8054ec7bfda2de4598d156bc331880aa": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20179,
+    "tokens_out": 99,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4f9582fd3fa5d8c527f0f93b7f15a5042545bdcfaed74d81d16295df42dfe3d0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20188,
+    "tokens_out": 138,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "64b61dfd7f7d88d8efa3100d4ef74ed414d476a52ee8d42473bc2d2165d0a389": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20207,
+    "tokens_out": 167,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1e91d56fa615329030df33aa63b36f74047bb12d6a6668a518150f09999b7b50": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20210,
+    "tokens_out": 242,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "65fb095f7f947539effcb6d8563156ef3205aaa4cbd09dc8aad6d64ea75744e7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20190,
+    "tokens_out": 91,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "83de253e760f5af393267cba47ca48a9e32df95cb41f886d09faedae587b3438": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19846,
+    "tokens_out": 147,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4190d3ca7d7a0fb28e00f025a8e285f6b9a1b920839f2a43b853751c15952442": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20209,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4eae164849dcfdf5e056de5cf929ba0c9c9de79bf5c180821ca4491aaa1d8e13": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20176,
+    "tokens_out": 131,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ca6c051102e1a9a65b15b3b2cadc4a9b4168b7bffbac36d2fd2ac9c12ce08246": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20220,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "34415cb0f562a3834ffc74583607edee47585d1476c8279e4f4136da934442ba": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20199,
+    "tokens_out": 91,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "902e449da47af16b8429a647531f03f8a0de24a960899df335895d9f542d2592": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20232,
+    "tokens_out": 118,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0b7e519145cc3d0e5f0ea2f80fde2d3cdff139409919514d71813bebe32a4773": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20257,
+    "tokens_out": 162,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4760fb07a04612fa60543b423491c53b127c3d8ca6d35fec3168d57070f51c74": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20243,
+    "tokens_out": 239,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c8c65c917663c9ca98ccda94e6d4d8c86b455ebb51c2ac15a9c1231dd5aca256": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20229,
+    "tokens_out": 65,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "850c8bff1f3c2e39f08cf6b14fd169b0368a1980673250c9abfac566716738aa": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20199,
+    "tokens_out": 183,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ac9f3a0374ebf654dc165e6a5ff84a8b233c1959fd6cac0fe16e3b0d42c0b727": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20254,
+    "tokens_out": 153,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8b040dbc10c7213352e75e1cb6a2f577229fc25bd4bb864e3152484001a3193b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20259,
+    "tokens_out": 167,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "68e24bf5d174ff62b52605a759401c704f057b7a4e176932b87a001955b48621": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20260,
+    "tokens_out": 113,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4fe27fd7b0b64e219b8fe2e81ab94e11f3527a7c4aa3bb553e844021a125c3ac": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20239,
+    "tokens_out": 68,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2243d20c98e0cb24a6ebd8d0d93cec6a7fa95fd12de52b6ea0c80d17233c5576": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20052,
+    "tokens_out": 167,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5cbec9bb05e91d3617e72f6ed99606903725acd87fd7ac196f315fcce47f11c2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20013,
+    "tokens_out": 74,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b198d31009f64c143b079e39e2ddd7b0fa90a718ad8f517629e6c9f958049137": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20042,
+    "tokens_out": 113,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f9987dbb33638a48a4d86c0b714f8bdef15d129bd617a6852bc9084d62bd94f1": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.55}",
+    "tokens_in": 20225,
+    "tokens_out": 251,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1b8d861b517999950e44275776b51e9be116c66b31048dbb34915ed934d48f7e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
+    "tokens_in": 20102,
+    "tokens_out": 53,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "993aa84d3b8a30c3ff839dd53e2e0d7e97133ed7eaf4832e61a953659ba1ec0b": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.6}",
+    "tokens_in": 20074,
+    "tokens_out": 132,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0daa3add3b58062165c318a58af8ca266dd21c2234b2234cf06dae0107acfe1c": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.8}",
+    "tokens_in": 20079,
+    "tokens_out": 127,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "831b64d8c0abe20f126ed1fd357d3523ca0c9f4fde0ad9900fa26f1c382d6ee2": {
+    "content": "{\"class\": \"motivation.value\", \"confidence\": 0.4}",
+    "tokens_in": 20253,
+    "tokens_out": 278,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f6f60cc2a937184e59485038020c22cbe7430efb517f22377aac5057e1c79a92": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20181,
+    "tokens_out": 63,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8cc278cdd5c5d43331fe8a2abd89fd1db3c563c5539eb96f8709d7088f7fa316": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20228,
+    "tokens_out": 63,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "69639475c6352276ac5aaf6d5589e2de1b0ac26779b817a13f4d479c46e14ece": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.5}",
+    "tokens_in": 20238,
+    "tokens_out": 334,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "301995dbb958c7b030609500d026e1d9884a6fec703940c5f5da3f3087788235": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20103,
+    "tokens_out": 247,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7b59ea21c4b15cb4c14f573a3885674055fec7eee63b6232e14ce6139a002db0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20023,
+    "tokens_out": 267,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bf606f4b4da179f413b35ef9a904e979bbb9cebe284ae684d2e77160fb523d36": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.45}",
+    "tokens_in": 19949,
+    "tokens_out": 405,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2b6edc82c12a9fea96a42f8574b869bdc1f53ebdf953e950e0e7a576a86d8904": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19957,
+    "tokens_out": 138,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "17c4d20db5a6498120b19a039e48f8027f068e6f203f5047ae49e9f4b26cb455": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.5}",
+    "tokens_in": 20069,
+    "tokens_out": 315,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e251e085a846971e428bdf3eb47e06cc665a3fa5f9c80cd709e0c1dcfa70ee33": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20268,
+    "tokens_out": 122,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "402bd942e1ea78bdbc043b42cf4b0559e0baf5ce2d6a79732b451c2a1a9a21d0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20326,
+    "tokens_out": 206,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "db26480b89174ad494d8dbd32c084e9b1d200778c6675a4fd768ca5deeb1a6e5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20306,
+    "tokens_out": 339,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "621c97bcc3521e16a473251469597116af441673b47bc8107716179db34ef976": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 20288,
+    "tokens_out": 588,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "92347a6edf58a9714a869efe6ab279135d079f05f84e072e92e47842cd92ef00": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20172,
+    "tokens_out": 162,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0ab668252b3df83b6e7607f2ab47970c204373db1498dcfe78f47fc84d4eb6dc": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20162,
+    "tokens_out": 91,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fcd7f79d7ccb8cfd176452e95d6b000ca4dc92e51b8d97ec3ad35f59e2cba978": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 19966,
+    "tokens_out": 181,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6ff19c08c1610a20742c6c159fc796da5ab47ec5e84894364e58f7a5eee14091": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20282,
+    "tokens_out": 100,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "50c71ea423dbb24197dc358271efa4fe2e20b09de6bf563cff93be9fbbbfc8e1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20341,
+    "tokens_out": 362,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "27e13d97cd751a737995146cf4666c25bd7e05600982e4bd8d9ff3a8454a21ca": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20281,
+    "tokens_out": 96,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "604efe9a3bdfa9fa470377302f044de096c6d1e929c8d1d9ae89a08a7dd8d529": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20284,
+    "tokens_out": 72,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c4f140bc338ba1b4fbff45886120884f6802c7718d9ebc7ff618a4e353e39cb1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20243,
+    "tokens_out": 52,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "baf7dd45d3683c03afdebf1bad5a8c9defcc3609f366573f9315cced9754888e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.95}",
+    "tokens_in": 20276,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "01d1306589202fd7f8aaa3ee2309586e8dfb3f5c782a86cfe0f92dbd25e6b813": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20283,
+    "tokens_out": 100,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f9a9a65122a4066e391448c0a833ff131d93a31eb4dcbf14343defbb59f7ca9d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20289,
+    "tokens_out": 227,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "dbe2a73985569d37c40402c6b59512588113de3d93e11ceca721886a6aa189fc": {
+    "content": "{\"class\": \"motivation.value\", \"confidence\": 0.45}",
+    "tokens_in": 20276,
+    "tokens_out": 230,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "04e8d062d4e4fd45a953f79f695a96ee1627107bd6fb02efc11f760e3b378bfa": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.62}",
+    "tokens_in": 20273,
+    "tokens_out": 326,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b4d87f7a78320c9f6630beb8d292a6de1a5f1991c10c8ff31446c5c51c0f3567": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20256,
+    "tokens_out": 292,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8b2ccda4bfceb3268ca9363e438b008fc92601198c84a7fad9f641f8e647577a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20277,
+    "tokens_out": 99,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1a75269dc4a9f45282e5d2787cff70d6173ea638db137d3a7fe390effd228bec": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20266,
+    "tokens_out": 95,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7fc9daa26d405dbbb1acdda0ab92d8f2747d615d84e91ac069faf903310d3a21": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20295,
+    "tokens_out": 46,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1a779e01de3f46833f9e4c810f9845735ce8f68a16cddd69509dd6aa5b788e89": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20260,
+    "tokens_out": 142,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fa5a54e278a3a9492d8931b4afeff2bb6e199cbb8429e30ed6262e9e00a6768f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20321,
+    "tokens_out": 242,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3f3a280fb4c3fab17699a729c5e1cd16134288109d34a6f5cea97c71ad87d053": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20376,
+    "tokens_out": 69,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "98365fa4ef5531088041d7b3f821661b8d1f028cf5e5d7d419d3d20fadbeed1e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20329,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "daf4c4e4c7b795dd83a08e59874b2ace22e9ee72c9187eced8ce543d20b8cb24": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20324,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2ae50ccd9d4dd44d86f1c3c51eb9681640b84faf7bfbe39a0f268da81f94d154": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20323,
+    "tokens_out": 72,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d1d17ee25e3ba17722331e68ee78f70e33af6a2772df5dac11aa0d19111c3ff7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20268,
+    "tokens_out": 116,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9cb3d8568e190d919eaf441e19cdf2cd7752dcd8a7cc9118769efe6a8cd043fe": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20310,
+    "tokens_out": 70,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "595320a628f70e93acda43e3b7fc1daca99335eda04cc48df208fa50d236ebb3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20198,
+    "tokens_out": 80,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c6f914f3f122b94866878d1f02dd2c350fb9f5392d7771d4272fb723594f2522": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19972,
+    "tokens_out": 119,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4ff576c4791648d2e6161efa7a65e57f316b255f4eaf265849bd982f15ba347a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20074,
+    "tokens_out": 77,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d6c3a060a11be21dc065ee02ca5053530c4ba50ef80880b03b6a5b2e068fe013": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20210,
+    "tokens_out": 102,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "90d4994c326af9ec9b1fbde6bec1cead382d6d5949e534c4e3a11c7a1d5e3cd6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20074,
+    "tokens_out": 68,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "195c5c35d780ceebafa64429008998c1afa4304eb6ac5b5f505d7bb153e78659": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20123,
+    "tokens_out": 147,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4c03c9fdf918310389721d3db12028d3dd37fcbcc009bde39b0d984e9265aadb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19979,
+    "tokens_out": 140,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "38ff9cc6830f7705329d2899a7fce5a3d719d60f763affef12616be8a3e2d756": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20002,
+    "tokens_out": 241,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b27075986a94ed3b7cc45bae5dd3e9fc133075955016b8c9647615a752e005c3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20230,
+    "tokens_out": 259,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6db748bb1759c8d72c1f00b6e0c271d3d66cd05697a2bf26df8534829d08ae5b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20086,
+    "tokens_out": 157,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "07b0404c6ee0710844341a7e51c91ebb4fc519289621d2d48ed1397859725160": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20090,
+    "tokens_out": 125,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8e9cac9460d5c3ecec3863ce1fff9bdf5f2e43ddd2720afa895b4c02279c9b23": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20063,
+    "tokens_out": 285,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2c86bab3d280fd4ae9b2872131c5d703180fdd84219e6487079d5842984e4e33": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20113,
+    "tokens_out": 196,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "85d0355b66f4cd3972c3feaf27ccaa9d37f15fb68a8ad3eef673e6f06519e8d5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20154,
+    "tokens_out": 195,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ff8e7412e73d4426492e33a519424b6c98b3f15465810392245a02986199449e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20223,
+    "tokens_out": 222,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3228af0451a7e14eebbc0f3269dafca08c9b13d2ddad086a6bf261ce3b02aae7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20282,
+    "tokens_out": 189,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d317925c05dad1560cb76640fd7e0ab042cbf03f5c45af8eeda0d63518c022a5": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.55}",
+    "tokens_in": 20256,
+    "tokens_out": 190,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "44187253bb4e96c7fbd097f1b7feb5372db61a97ba2c0268963c6fdb028023fb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20203,
+    "tokens_out": 117,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1699a2575003d4da7dd60c6cb19e6fb36080379ba9bc38398c6cc097fd73eefd": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.8}",
+    "tokens_in": 20210,
+    "tokens_out": 97,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "705027c9e694e0856704cf57ba21240febb058efa85e5527556eb136c4e2c14e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20225,
+    "tokens_out": 118,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1d4f5626510c4a3569460aac7cc9465d60e06e5fea6a3be117a3c8594d3125fe": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20243,
+    "tokens_out": 385,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "387217b7c25e17228f16abcb4ccfdab6e42db537d0aff606f2e13010ff2163b4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20259,
+    "tokens_out": 121,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c7a297c31f5b0456697246937ac5d3e6797b1b434ec8693410464db4a8ad216a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20277,
+    "tokens_out": 68,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "51c26eb7e62e1833034db817c8d2e5c0ca11bc7eb2cd6da3c72fce5958ee342e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20263,
+    "tokens_out": 269,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "faa672455c62e3c38ef61dc0342d15a51d0971131f7e672b0653110d145d5818": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20254,
+    "tokens_out": 213,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c4a022ba32396fdfa705dd8b56704d2e3a07879aa157efeec029e92c05a70a48": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20258,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "181cd54b5fea7cc76fab461c91778e0e937cfd8f9097d7f0943479ea77cb7f41": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20234,
+    "tokens_out": 78,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c30735ac15fab8598a5005afea319dfb39f5fee48ac6b077f2fe0b8cfed032ee": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20238,
+    "tokens_out": 78,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "466d2f9692bfa2065733ca42b746f4b77f6ab3b573155b61665d8f85bcb4943c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20234,
+    "tokens_out": 97,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a5db56d1146aa49bef810d57f59887103b50a0274bf27259a9dca7e3d6f6390a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20236,
+    "tokens_out": 83,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e80ec98fd427658a786f75babfd503c1f7856db20586cdacc704bd3dec7f6cc3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20083,
+    "tokens_out": 99,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3e49a60cc915da6f9a8ac0b7b04748dbae3e81ad5c2913927225ef81fb0bac52": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20019,
+    "tokens_out": 164,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d48cf20c808901b24f8dc98f2e2a3cfc938076ce1af480a18c15f0cefa1073ee": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19998,
+    "tokens_out": 121,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4416bf7a50caada56264d8b1467a41f1c1ef20083c0289d1650d2dcd9428cf3d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20027,
+    "tokens_out": 79,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "77c50f9a1c4da1cf99399d865e564603aae74ffbdf6ab47cca01dc15e462e21a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19995,
+    "tokens_out": 94,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b39603d35cc16c6bd39b0d87ce6a49ad8b34a2ad6b6a5fc8090f06b993b4effe": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19979,
+    "tokens_out": 51,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0a426cef812d675ae7f21c155dca5bb85629a1fdcfe0d5f9c524125d7f6567c6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20214,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "693acccd897b69ff979f5e3799fcc7e13302ebcdc25037c1d038b85f15298c0b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20265,
+    "tokens_out": 57,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6918cee56b105f95525d57c844f9661ebfb4433b99d8db2f1dbc861da591ca20": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20077,
+    "tokens_out": 219,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1ff57817c7c295813a881e6d5513647aedd92a1eed2e8fae7d73d2dd5f1311c7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20015,
+    "tokens_out": 318,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "07f18d816caba56b22ae3c7495ada952d84172e48ce776721018d18be55671be": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.72}",
+    "tokens_in": 20156,
+    "tokens_out": 131,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3e92dfa8e38445600b9ce222621fc90a12315253cdec2d568f7c82f9a72f7be3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20204,
+    "tokens_out": 79,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d8140cb3ddb5c262a9c57adfe6a8ed6ed4c8cd4e475d846f245fc56c74d3b4b4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20232,
+    "tokens_out": 151,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "edfc9f58901a0924672cb5b02cd5e3b29213b76a863e81dafbfa8be62d15e7b5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20104,
+    "tokens_out": 219,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9975f5bd2ce9ea9813a7e334ff02cb9fd6b19efb40df82ea50141765c0b99cc0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20286,
+    "tokens_out": 69,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "dd96dbeaa88f3b3206099aaf9bc225f91bb738db91563e300b41ffabfdfa31cf": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20267,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3fe02ddbd96b0441915b76cb708d0a7ee1c5b6295d70dcf1996434271c2c1d31": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20270,
+    "tokens_out": 93,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "548200345e30bb702d52ccf3d864274100d44d1d39605341feaf3f77825af233": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20283,
+    "tokens_out": 178,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bc02d22276e40dd774d6cbba20a580256cf9f5f419ca6d208c4e448c03f6a4f3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20226,
+    "tokens_out": 56,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "76320a60c84d592a7e8e7a6babaddc272c207c077675c9f8ddebbde58454a43e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20227,
+    "tokens_out": 63,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "09d380803d89b2c737f02dcf6ce28e457543c3c971974f15dce734ccc9361e67": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20258,
+    "tokens_out": 142,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ce501d078ee6e5b00a4b7f25bb5796d4457613044b25bf42260d4917d701a2ad": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20284,
+    "tokens_out": 126,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "21b6efe255cfce5e08357a9357df1c82649fd8cebacb7ba7dd8e9d11820f453a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20286,
+    "tokens_out": 161,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bea734a3ea3ac9bfc72cbf00adab180a28df68524179e5db5a80bb6c0cde2a76": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20277,
+    "tokens_out": 130,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c0ef1107caa91fa25b68afd172493f476a90b17a4cb4c720c5af65f1d9b74201": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20249,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9e9a8f6cf7f690dcf6e828435887d2958a7be19babc6ffda0e2cb700a99742d5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20259,
+    "tokens_out": 150,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b513bf9d2f846d8dc6f29877dde35eb913c83a04b6ca904bed60f31b145bbced": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20266,
+    "tokens_out": 130,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fa8e9469bf05b1072fdeb7ea353ec623bee9d6fcde86d00aea4fba0c5c6ac2b3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20224,
+    "tokens_out": 98,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d8d68ee07f665434a52d8a9190039981bfeeda3e162076a29e21643f2c3aa62d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20282,
+    "tokens_out": 134,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8c31ffda092cc108fb59bf86fec4a6eed6e3e025248f3473f3ecffb84cd71a02": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20287,
+    "tokens_out": 152,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e5dd8a0fa8ef2821a2d807be7f4bc1674fe497903b68c3d3b05fb1b2d0d11479": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20265,
+    "tokens_out": 98,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "abfa38133bcf0b04cc956d3321b360ec9da937f63caa69846dca226626998cf2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20265,
+    "tokens_out": 60,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f5b7fdd2a92aed8e7ed664fa650a7b248f517561f78d75c76e8cf571a082aa09": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20265,
+    "tokens_out": 212,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "489f2f50361c704b6b1bf671e955b3736fedad03c4210eae19076b795c178d6b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20205,
+    "tokens_out": 74,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "113ea9e81689bf1c5e77918c27493a2bfb0db45efa7ebdbdb1c2ff8ebaaa4c62": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20268,
+    "tokens_out": 188,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cacae79b6a9f3a34ba0650897e1ea32ae304ccce4b5057d0640765416468e4fb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20223,
+    "tokens_out": 61,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "82fc0d897f9a939fa7f20a8a34b36233c8fbed4932b0e7c54570b25e419edc94": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19941,
+    "tokens_out": 106,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4f1710693d14d73f8c8017cd127883f2d150575ad63d6e3fe7d16dfa59149800": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20054,
+    "tokens_out": 51,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b63fac7ea5badbde78da6fa7a3cc738cb8068dc254cab6f4abad50542e4df483": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20164,
+    "tokens_out": 79,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "68eadf517a04da4b3837417da65b07e69d719a2b174da7390d322bccb66fa153": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20272,
+    "tokens_out": 167,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "574e82c435006c1828758f933ee99c6065351875c21265e3ebd500861b59ff6a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20032,
+    "tokens_out": 137,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ad5d48dce6995b13de715905d53317669b1ec9912b0479eea8b72814969a7f04": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20136,
+    "tokens_out": 91,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fdd705c6fc2fd6b33537bd93a4b47c1e6a0637c78fcab841b56f1e62b8757280": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20255,
+    "tokens_out": 147,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b9c3f77a2b488511203622437c9f575404f010cfd5040670c7b764ecc6762962": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20300,
+    "tokens_out": 157,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6232c4b9e6cd2748ec50666ac559bd04fc072c837d01513b7868af6965905515": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20312,
+    "tokens_out": 81,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "71ebd09438f908e27d5d8eabd6ae1d1ca6d0e1c76bdd8e0ff793b704dabddf58": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20277,
+    "tokens_out": 245,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c8a0fbf3fbb3373e0f8e6b54176549945ef1340d9207d0b135d9b88192a76fd6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20255,
+    "tokens_out": 60,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cbdbf18d5d5d73a09d0bfc2c6bddf36f2ebb4b517bb7564267bcd67643ab743a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20061,
+    "tokens_out": 120,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ec7cfbde4bde96f19714ba2df662a549f1e6c4df4048d0928ffbe53c6a327275": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20290,
+    "tokens_out": 285,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "65ee552debc8ca68332a5273b50a511bbfbe548989201e93fdec020869c657d0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20290,
+    "tokens_out": 332,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "283940cb231d4ef76e06b7d62ab28afe4f14b4379e9b76310524da3f320fea4b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20220,
+    "tokens_out": 73,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d92a90f4672eabf08687bee40d72275002cba239666a43d348f0e1f779e3776a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20002,
+    "tokens_out": 165,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "76977321b81647a78dbaced6aeada255e181371f48bfaadd32da2c939d433378": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19943,
+    "tokens_out": 90,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0e28ac8d3e7a17131b64757e6864b0bd0c3325a0e09247372303dd44e20f278e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19957,
+    "tokens_out": 142,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ee3377f275d7757b0482ff59c472fb8a8d860a626e03f16901307b7fe6149a2e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19953,
+    "tokens_out": 179,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b8c2690e3b5e1ab09998939a2138f8c28b14c4586db21e628fe1e1aea44b3eee": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20295,
+    "tokens_out": 93,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4323d5095037d566e27f7aefc35a1e6e28ea1e57da4079a723785ebf6c0cbf22": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19968,
+    "tokens_out": 152,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0e86dff316b0232df54622eb14ce1e12efe4a56c53b03a648000beac549993b3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19953,
+    "tokens_out": 73,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "de2ed45598a21e127e09b0d8541963193e5ffe4efc3338782a080795c8f82a89": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20131,
+    "tokens_out": 233,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5e359c4f9b3581e106a7445a8d2c1a701f83e05437b48fb19059bbba3cc18249": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20004,
+    "tokens_out": 240,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1afb98a439129f47ca5d7a7fe5f9194958dbf43fee68f7d0dee711b71a51a14f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20114,
+    "tokens_out": 124,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "928a89d6fafc1d4c833f0da7b89c36febce5df53e159d4acf0b15ef882c62ed8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
+    "tokens_in": 20035,
+    "tokens_out": 83,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "40f95eed38b9145831aebc5f3305ab09bff1be44bea963ed0b782c09138a554f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20058,
+    "tokens_out": 99,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "39e40176f6399d29d15bd943e7d8f970764cb59f08fda70f3f11489ddb31ffc2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20037,
+    "tokens_out": 78,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d934bcae7a13075f570af0cd608368eb76dd3c9d0433aca086a27a12d23be6ff": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19973,
+    "tokens_out": 78,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8e31b018168d317d968831bc9d2faff57559715480f50de88a1ebf612c5a5922": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19976,
+    "tokens_out": 133,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c1b0feee240e2f277a2d1e36d15af54b153a39e7e8c1ef07d6a1c41f483abd85": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20034,
+    "tokens_out": 107,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a2a62bebc962ce5dce39659d1218a8d00a03a7910cb0adeb0d2cc8ca63b73d27": {
+    "content": "{\"class\": \"application.applicationfunction\", \"confidence\": 0.4}",
+    "tokens_in": 20113,
+    "tokens_out": 344,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7a9f2e073fe9d60a8cd71795b75b7e477bd61cc540428637c80da92c959baf8b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19974,
+    "tokens_out": 66,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6dde0c2a105e77046a9e5bf3b3eca2dd811c12ba36081c699bd620a80866ea31": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20136,
+    "tokens_out": 215,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "767068e7bf5177fb4c96f6949fd8610906e1523b83c7f3a7055c6463a298596b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20128,
+    "tokens_out": 152,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "81a0a4ad0e2845e4d57f99b40963f56ab101a1a3967b4c0c3f1640d2937fefa6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20071,
+    "tokens_out": 387,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ec6fda17d1e4a16d1d3db6486e70d8d216380254af5f899af0f0578e3053b3e3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19939,
+    "tokens_out": 129,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1e998e205b23b51ff8d3dd11dc9f84f65ad66ad046ace0b55bd991f10139c02e": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Synchronous communication entangles components sharing characteristics\", \"label\": \"Synchronous communication entangles components sharing characteristics\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Architectural characteristics\", \"label\": \"Architectural characteristics\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Note that synchronous communication between architectural components entangles them and they must share the same architectural characteristics.\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 2834,
+    "tokens_out": 1108,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "703a5d5556b5d520e976b1ca0293b8e3d3858eac069fd03aa38cac5b3ab755eb": {
+    "content": "```json\n{\"triples\": []}\n```",
+    "tokens_in": 3054,
+    "tokens_out": 277,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "96879bc2b4665d10f3bd44813ad6e8aa9fe22b8c321292d58e03702ccc2758f2": {
+    "content": "```json\n{\"triples\": []}\n```\n\nThe text names architectural characteristics, functional requirements, and development-time non-functional requirements, but it never states that one of them aggregates, realizes, or specializes another. It equates architectural characteristics with \"non-functional requirements\" and lists development-time non-functional requirements as a category, but it doesn't say the development-time category specializes architectural characteristics, so I didn't infer that relation.",
+    "tokens_in": 2620,
+    "tokens_out": 1260,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3b163bef5d1e38b664c3551919657538d5f32b812387ec27de99d05dabf2fb63": {
+    "content": "```json\n{\"individuals\": [\n{\"item\": 1, \"attributes\": {\"requirement_type\": \"non-functional\"}},\n{\"item\": 2, \"attributes\": {\"documentation\": \"Everything is a trade-off\"}},\n{\"item\": 3, \"attributes\": {\"documentation\": \"Why is more important than how\"}},\n{\"item\": 4, \"attributes\": {\"documentation\": \"Synchronous communication between architectural components entangles them and they must share the same architectural characteristics.\"}},\n{\"item\": 5, \"attributes\": {\"documentation\": \"Documenting software architecture facilitates communication between stakeholders, captures early decisions about the high-level design, and allows the reuse of design components between projects.\"}},\n{\"item\": 6, \"attributes\": {\"documentation\": \"Decisions are typically made at the \\\"last responsible moment,\\\" ensuring there is enough information to justify and validate the decision.\"}},\n{\"item\": 7, \"attributes\": {\"documentation\": \"If an architectural decision does not offer tangible business value, or if the business value is misaligned with business stakeholders, it may need to be reconsidered.\"}},\n{\"item\": 8, \"attributes\": {\"documentation\": \"The established way for architects to reduce complexity is to separate the concerns that drive the design.\"}},\n{\"item\": 9, \"attributes\": {\"documentation\": \"It gives a basis for analysis of software systems' behavior before the system has been built.\"}},\n{\"item\": 10, \"attributes\": {\"requirement_type\": \"functional\"}},\n{\"item\": 11, \"attributes\": {\"requirement_type\": \"non-functional\"}},\n{\"item\": 12, \"attributes\": {\"documentation\": \"The event-driven approach of serverless architecture relies on small, task-specific functions that are executed on-demand.\"}}\n]}\n```",
+    "tokens_in": 1619,
+    "tokens_out": 1364,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  }
+}

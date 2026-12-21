@@ -1,0 +1,1108 @@
+{
+  "99a851d121bfbb4f49d723033e82c484ac905162f809c4bec8f55da6527d2740": {
+    "content": "{\"mentions\": [\n{\"name\": \"Software design pattern\", \"kind\": \"thing\", \"quote\": \"A **software design pattern** describes a reusable solution to a commonly needed behavior in software.\"},\n{\"name\": \"Design pattern is not a rigid structure\", \"kind\": \"statement\", \"quote\": \"A design pattern is not a rigid structure to be copied directly into source code.\"},\n{\"name\": \"Design patterns as formalized best practices\", \"kind\": \"statement\", \"quote\": \"Design patterns can be viewed as formalized best practices that the programmer may use to solve common problems when designing software.\"},\n{\"name\": \"Object-oriented design patterns\", \"kind\": \"thing\", \"quote\": \"Object-oriented design patterns typically show relationships and interactions between classes or objects, without specifying the final application classes or objects that are involved.\"},\n{\"name\": \"Object-oriented patterns and relationships between classes\", \"kind\": \"statement\", \"quote\": \"Object-oriented design patterns typically show relationships and interactions between classes or objects, without specifying the final application classes or objects that are involved.\"},\n{\"name\": \"Mutable-state patterns unsuited for functional languages\", \"kind\": \"statement\", \"quote\": \"Patterns that imply mutable state may be unsuited for functional programming languages.\"},\n{\"name\": \"Patterns unnecessary with built-in language support\", \"kind\": \"statement\", \"quote\": \"Some patterns can be rendered unnecessary in languages that have built-in support for solving the problem they are trying to solve\"},\n{\"name\": \"Object-oriented patterns unsuited for non-OO languages\", \"kind\": \"statement\", \"quote\": \"object-oriented patterns are not necessarily suitable for non-object-oriented languages.\"},\n{\"name\": \"Christopher Alexander\", \"kind\": \"thing\", \"quote\": \"Patterns originated as an architectural concept by Christopher Alexander as early as 1977 in A Pattern Language\"},\n{\"name\": \"A Pattern Language\", \"kind\": \"thing\", \"quote\": \"Patterns originated as an architectural concept by Christopher Alexander as early as 1977 in A Pattern Language\"},\n{\"name\": \"The Pattern of Streets\", \"kind\": \"thing\", \"quote\": \"cf. his article, \\\"The Pattern of Streets,\\\" JOURNAL OF THE AIP, September, 1966, Vol. 32, No. 5, pp. 273\u2013278\"},\n{\"name\": \"Kent Beck\", \"kind\": \"thing\", \"quote\": \"In 1987, Kent Beck and Ward Cunningham began experimenting with the idea of applying patterns to programming\"},\n{\"name\": \"Ward Cunningham\", \"kind\": \"thing\", \"quote\": \"In 1987, Kent Beck and Ward Cunningham began experimenting with the idea of applying patterns to programming\"},\n{\"name\": \"Pattern languages for programming\", \"kind\": \"statement\", \"quote\": \"began experimenting with the idea of applying patterns to programming \u2013 specifically pattern languages \u2013 and presented their results at the OOPSLA conference\"},\n{\"name\": \"OOPSLA conference\", \"kind\": \"thing\", \"quote\": \"presented their results at the OOPSLA conference that year.\"},\n{\"name\": \"Design Patterns: Elements of Reusable Object-Oriented Software\", \"kind\": \"thing\", \"quote\": \"after the book *Design Patterns: Elements of Reusable Object-Oriented Software* was published in 1994\"},\n{\"name\": \"Gang of Four\", \"kind\": \"thing\", \"quote\": \"published in 1994 by the so-called \\\"Gang of Four\\\" (Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides)\"},\n{\"name\": \"GoF catalog\", \"kind\": \"thing\", \"quote\": \"This pattern appears in the GoF catalog as \\\"virtual proxy\\\"\"},\n{\"name\": \"Pattern Languages of Programming Conference\", \"kind\": \"thing\", \"quote\": \"That same year, the first Pattern Languages of Programming Conference was held\"},\n{\"name\": \"Portland Pattern Repository\", \"kind\": \"thing\", \"quote\": \"the following year the Portland Pattern Repository was set up for documentation of design patterns.\"},\n{\"name\": \"Design patterns gained popularity after GoF book\", \"kind\": \"statement\", \"quote\": \"Design patterns gained popularity in computer science after the book\"},\n{\"name\": \"Design patterns speed development\", \"kind\": \"statement\", \"quote\": \"Design patterns can speed up the development process by providing proven development paradigms.\"},\n{\"name\": \"Reusing patterns prevents hidden issues\", \"kind\": \"statement\", \"quote\": \"Reusing design patterns can help to prevent such issues, and enhance code readability for those familiar with the patterns.\"},\n{\"name\": \"Design patterns provide general solutions\", \"kind\": \"statement\", \"quote\": \"Design patterns provide general solutions, documented in a format that does not require specifics tied to a particular problem.\"},\n{\"name\": \"Christopher Alexander keynote at OOPSLA 1996\", \"kind\": \"thing\", \"quote\": \"In 1996, Christopher Alexander was invited to give a Keynote Speech to the 1996 OOPSLA Convention.\"},\n{\"name\": \"Blackwell and Fincher\", \"kind\": \"thing\", \"quote\": \"Blackwell and Fincher argues that taking Alexander's architectural argument seriously in computing suggests that end users should be creating their own programs\"},\n{\"name\": \"Design motif\", \"kind\": \"thing\", \"quote\": \"A pattern describes a *design motif*, also known as a *prototypical micro-architecture*, as a set of program constituents (e.g., classes, methods...) and their relationships.\"},\n{\"name\": \"Developer adapts motif to codebase\", \"kind\": \"statement\", \"quote\": \"A developer adapts the motif to their codebase to solve the problem described by the pattern. The resulting code has structure and organization similar to the chosen motif.\"},\n{\"name\": \"User interface design patterns\", \"kind\": \"thing\", \"quote\": \"Examples include user interface design patterns, information visualization, secure design, \\\"secure usability\\\", web design and business model design.\"},\n{\"name\": \"Domain-specific design patterns\", \"kind\": \"thing\", \"quote\": \"Efforts have also been made to codify design patterns in particular domains, including the use of existing design patterns as well as domain-specific design patterns.\"},\n{\"name\": \"Creational pattern\", \"kind\": \"thing\", \"quote\": \"A creational pattern creates objects.\"},\n{\"name\": \"Abstract factory\", \"kind\": \"thing\", \"quote\": \"| Abstract factory | Provide an interface for creating *families* of related or dependent objects without specifying their concrete classes.\"},\n{\"name\": \"Builder\", \"kind\": \"thing\", \"quote\": \"| Builder | Separate the construction of a complex object from its representation\"},\n{\"name\": \"Dependency Injection\", \"kind\": \"thing\", \"quote\": \"| Dependency Injection | A class accepts the objects it requires from an injector instead of creating the objects directly.\"},\n{\"name\": \"Factory method\", \"kind\": \"thing\", \"quote\": \"| Factory method | Define an interface for creating a *single* object, but let subclasses decide which class to instantiate.\"},\n{\"name\": \"Lazy initialization\", \"kind\": \"thing\", \"quote\": \"| Lazy initialization | Tactic of delaying the creation of an object, the calculation of a value, or some other expensive process until the first time it is needed.\"},\n{\"name\": \"Multiton\", \"kind\": \"thing\", \"quote\": \"| Multiton | Ensure a class has only named instances, and provide a global point of access to them.\"},\n{\"name\": \"Object pool\", \"kind\": \"thing\", \"quote\": \"| Object pool | Avoid expensive acquisition and release of resources by recycling objects that are no longer in use.\"},\n{\"name\": \"Prototype\", \"kind\": \"thing\", \"quote\": \"| Prototype | Specify the kinds of objects to create using a prototypical instance\"},\n{\"name\": \"Resource acquisition is initialization (RAII)\", \"kind\": \"thing\", \"quote\": \"| Resource acquisition is initialization (RAII) | Ensure that resources are properly released by tying them to the lifespan of suitable objects.\"},\n{\"name\": \"Singleton\", \"kind\": \"thing\", \"quote\": \"| Singleton | Ensure a class has only one instance, and provide a global point of access to it.\"},\n{\"name\": \"Code Complete\", \"kind\": \"thing\", \"quote\": \"| Name | Description | In *Design Patterns* | In *Code Complete* | Other |\"},\n{\"name\": \"PoEAA\", \"kind\": \"thing\", \"quote\": \"| Lazy initialization | ... | Yes | Yes | PoEAA |\"},\n{\"name\": \"Proxy pattern\", \"kind\": \"thing\", \"quote\": \"This pattern appears in the GoF catalog as \\\"virtual proxy\\\", an implementation strategy for the Proxy pattern.\"},\n{\"name\": \"Connection pool and thread pool patterns\", \"kind\": \"thing\", \"quote\": \"Can be considered a generalisation of connection pool and thread pool patterns.\"}\n]}",
+    "tokens_in": 2984,
+    "tokens_out": 3771,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "36200d8f12b180e42785b1ebea3a0e4a4afc850745f32a68fec5b58e353f0bdd": {
+    "content": "```json\n{\"mentions\": [\n{\"name\": \"Structural pattern\", \"kind\": \"thing\", \"quote\": \"### Structural\\n\\nA structural pattern organizes classes and objects to form larger structures that provide new functionality.\"},\n{\"name\": \"Behavioral pattern\", \"kind\": \"thing\", \"quote\": \"### Behavioral\\n\\nA behavioral pattern describes collaboration between objects.\"},\n{\"name\": \"Structural patterns organize classes and objects into larger structures\", \"kind\": \"statement\", \"quote\": \"A structural pattern organizes classes and objects to form larger structures that provide new functionality.\"},\n{\"name\": \"Behavioral patterns describe collaboration between objects\", \"kind\": \"statement\", \"quote\": \"A behavioral pattern describes collaboration between objects.\"},\n{\"name\": \"Adapter, Wrapper, or Translator\", \"kind\": \"thing\", \"quote\": \"| Adapter, Wrapper, or Translator | Convert the interface of a class into another interface clients expect.\"},\n{\"name\": \"Adapter is the enterprise integration translator\", \"kind\": \"statement\", \"quote\": \"The enterprise integration pattern equivalent is the translator.\"},\n{\"name\": \"Bridge\", \"kind\": \"thing\", \"quote\": \"| Bridge | Decouple an abstraction from its implementation allowing the two to vary independently. |\"},\n{\"name\": \"Composite\", \"kind\": \"thing\", \"quote\": \"| Composite | Compose objects into tree structures to represent part-whole hierarchies.\"},\n{\"name\": \"Decorator\", \"kind\": \"thing\", \"quote\": \"| Decorator | Attach additional responsibilities to an object dynamically keeping the same interface.\"},\n{\"name\": \"Decorators are a flexible alternative to subclassing\", \"kind\": \"statement\", \"quote\": \"Decorators provide a flexible alternative to subclassing for extending functionality.\"},\n{\"name\": \"Delegation\", \"kind\": \"thing\", \"quote\": \"| Delegation | Extend a class by composition instead of subclassing.\"},\n{\"name\": \"Extension object\", \"kind\": \"thing\", \"quote\": \"| Extension object | Adding functionality to a hierarchy without changing the hierarchy.\"},\n{\"name\": \"Facade\", \"kind\": \"thing\", \"quote\": \"| Facade | Provide a unified interface to a set of interfaces in a subsystem.\"},\n{\"name\": \"Flyweight\", \"kind\": \"thing\", \"quote\": \"| Flyweight | Use sharing to support large numbers of similar objects efficiently.\"},\n{\"name\": \"Front controller\", \"kind\": \"thing\", \"quote\": \"| Front controller | The pattern relates to the design of Web applications. It provides a centralized entry point for handling requests.\"},\n{\"name\": \"Marker\", \"kind\": \"thing\", \"quote\": \"| Marker | Empty interface to associate metadata with a class.\"},\n{\"name\": \"Module\", \"kind\": \"thing\", \"quote\": \"| Module | Group several related elements, such as classes, singletons, methods, globally used, into a single conceptual entity.\"},\n{\"name\": \"Proxy\", \"kind\": \"thing\", \"quote\": \"| Proxy | Provide a surrogate or placeholder for another object to control access to it.\"},\n{\"name\": \"Twin\", \"kind\": \"thing\", \"quote\": \"| Twin | Twin allows modeling of multiple inheritance in programming languages that do not support this feature.\"},\n{\"name\": \"Blackboard\", \"kind\": \"thing\", \"quote\": \"| Blackboard | Artificial intelligence pattern for combining disparate sources of data\"},\n{\"name\": \"Chain of responsibility\", \"kind\": \"thing\", \"quote\": \"| Chain of responsibility | Avoid coupling the sender of a request to its receiver by giving more than one object a chance to handle the request.\"},\n{\"name\": \"Command\", \"kind\": \"thing\", \"quote\": \"| Command | Encapsulate a request as an object, thereby allowing for the parameterization of clients with different requests\"},\n{\"name\": \"Fluent interface\", \"kind\": \"thing\", \"quote\": \"| Fluent interface | Design an API to be method chained so that it reads like a DSL.\"},\n{\"name\": \"Interpreter\", \"kind\": \"thing\", \"quote\": \"| Interpreter | Given a language, define a representation for its grammar along with an interpreter\"},\n{\"name\": \"Iterator\", \"kind\": \"thing\", \"quote\": \"| Iterator | Provide a way to access the elements of an aggregate object sequentially without exposing its underlying representation.\"},\n{\"name\": \"Mediator\", \"kind\": \"thing\", \"quote\": \"| Mediator | Define an object that encapsulates how a set of objects interact.\"},\n{\"name\": \"Memento\", \"kind\": \"thing\", \"quote\": \"| Memento | Without violating encapsulation, capture and externalize an object's internal state\"},\n{\"name\": \"Null object\", \"kind\": \"thing\", \"quote\": \"| Null object | Avoid null references by providing a default object.\"},\n{\"name\": \"Observer or Publish/subscribe\", \"kind\": \"thing\", \"quote\": \"| Observer or Publish/subscribe | Define a one-to-many dependency between objects\"},\n{\"name\": \"Servant\", \"kind\": \"thing\", \"quote\": \"| Servant | Define common functionality for a group of classes.\"},\n{\"name\": \"Specification\", \"kind\": \"thing\", \"quote\": \"| Specification | Recombinable business logic in a Boolean fashion. |\"},\n{\"name\": \"State\", \"kind\": \"thing\", \"quote\": \"| State | Allow an object to alter its behavior when its internal state changes.\"},\n{\"name\": \"Strategy\", \"kind\": \"thing\", \"quote\": \"| Strategy | Define a family of algorithms, encapsulate each one, and make them interchangeable.\"},\n{\"name\": \"Template method\", \"kind\": \"thing\", \"quote\": \"| Template method | Define the skeleton of an algorithm in an operation, deferring some steps to subclasses.\"},\n{\"name\": \"Visitor\", \"kind\": \"thing\", \"quote\": \"| Visitor | Represent an operation to be performed on instances of a set of classes.\"},\n{\"name\": \"Visitor lets new operations be defined without changing element classes\", \"kind\": \"statement\", \"quote\": \"Visitor lets a new operation be defined without changing the classes of the elements on which it operates.\"}\n]}\n```",
+    "tokens_in": 2752,
+    "tokens_out": 2708,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "dc4a0fd08cfd19e74e038f66d90c7d66e749012178fe7f9b41cd355929efcb38": {
+    "content": "```json\n{\"mentions\": [\n{\"name\": \"Concurrency pattern\", \"kind\": \"thing\", \"quote\": \"A concurrency pattern supports concurrent processing.\"},\n{\"name\": \"Active Object\", \"kind\": \"thing\", \"quote\": \"| Active Object | Decouples method execution from method invocation that reside in their own thread of control.\"},\n{\"name\": \"Balking\", \"kind\": \"thing\", \"quote\": \"| Balking | Only execute an action on an object when the object is in a particular state.\"},\n{\"name\": \"Binding properties\", \"kind\": \"thing\", \"quote\": \"| Binding properties | Combining multiple observers to force properties in different objects to be synchronized or coordinated in some way.\"},\n{\"name\": \"Compute kernel\", \"kind\": \"thing\", \"quote\": \"| Compute kernel | The same calculation many times in parallel, differing by integer parameters\"},\n{\"name\": \"Double-checked locking\", \"kind\": \"thing\", \"quote\": \"| Double-checked locking | Reduce the overhead of acquiring a lock by first testing the locking criterion\"},\n{\"name\": \"Event-based asynchronous\", \"kind\": \"thing\", \"quote\": \"| Event-based asynchronous | Addresses problems with the asynchronous pattern that occur in multithreaded programs.\"},\n{\"name\": \"Guarded suspension\", \"kind\": \"thing\", \"quote\": \"| Guarded suspension | Manages operations that require both a lock to be acquired and a precondition to be satisfied\"},\n{\"name\": \"Join\", \"kind\": \"thing\", \"quote\": \"| Join | Join-pattern provides a way to write concurrent, parallel and distributed programs by message passing.\"},\n{\"name\": \"Lock\", \"kind\": \"thing\", \"quote\": \"| Lock | One thread puts a \\\"lock\\\" on a resource, preventing other threads from accessing or modifying it.\"},\n{\"name\": \"Messaging design pattern (MDP)\", \"kind\": \"thing\", \"quote\": \"| Messaging design pattern (MDP) | Allows the interchange of information (i.e. messages) between components and applications.\"},\n{\"name\": \"Monitor object\", \"kind\": \"thing\", \"quote\": \"| Monitor object | An object whose methods are subject to mutual exclusion\"},\n{\"name\": \"Reactor\", \"kind\": \"thing\", \"quote\": \"| Reactor | A reactor object provides an asynchronous interface to resources that must be handled synchronously.\"},\n{\"name\": \"Read-write lock\", \"kind\": \"thing\", \"quote\": \"| Read-write lock | Allows concurrent read access to an object, but requires exclusive access for write operations.\"},\n{\"name\": \"Scheduler\", \"kind\": \"thing\", \"quote\": \"| Scheduler | Explicitly control when threads may execute single-threaded code.\"},\n{\"name\": \"Service handler pattern\", \"kind\": \"thing\", \"quote\": \"| Service handler pattern | For each request, a server spawns a dedicated client handler to handle a request.\"},\n{\"name\": \"Thread pool\", \"kind\": \"thing\", \"quote\": \"| Thread pool | A number of threads are created to perform a number of tasks, which are usually organized in a queue.\"},\n{\"name\": \"Thread-specific storage\", \"kind\": \"thing\", \"quote\": \"| Thread-specific storage | Static or \\\"global\\\" memory local to a thread.\"},\n{\"name\": \"Safe Concurrency with Exclusive Ownership\", \"kind\": \"thing\", \"quote\": \"| Safe Concurrency with Exclusive Ownership | Avoiding the need for runtime concurrent mechanisms, because exclusive ownership can be proven.\"},\n{\"name\": \"CPU atomic operation\", \"kind\": \"thing\", \"quote\": \"| CPU atomic operation | x86 and other CPU architectures support a range of atomic instructions\"},\n{\"name\": \"Design Patterns book\", \"kind\": \"thing\", \"quote\": \"the one used by Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides in their book *Design Patterns*.\"},\n{\"name\": \"Documentation format of Gamma et al.\", \"kind\": \"thing\", \"quote\": \"One example of a commonly used documentation format is the one used by Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides\"},\n{\"name\": \"Name section\", \"kind\": \"thing\", \"quote\": \"Name\\n: A descriptive and unique name that helps in identifying and referring to the pattern.\"},\n{\"name\": \"Intent section\", \"kind\": \"thing\", \"quote\": \"Intent\\n: A description of the goal behind the pattern and the reason for using it.\"},\n{\"name\": \"Also Known As section\", \"kind\": \"thing\", \"quote\": \"Also Known As\\n: Other names for the pattern.\"},\n{\"name\": \"Motivation section\", \"kind\": \"thing\", \"quote\": \"Motivation\\n: A scenario consisting of a problem and a context in which this pattern can be used.\"},\n{\"name\": \"Applicability section\", \"kind\": \"thing\", \"quote\": \"Applicability\\n: Situations in which this pattern is usable; the context for the pattern.\"},\n{\"name\": \"Structure section\", \"kind\": \"thing\", \"quote\": \"Structure\\n: A graphical representation of the pattern.\"},\n{\"name\": \"Participants section\", \"kind\": \"thing\", \"quote\": \"Participants\\n: A listing of the classes and objects used in the pattern and their roles in the design.\"},\n{\"name\": \"Collaboration section\", \"kind\": \"thing\", \"quote\": \"Collaboration\\n: A description of how classes and objects used in the pattern interact with each other.\"},\n{\"name\": \"Consequences section\", \"kind\": \"thing\", \"quote\": \"Consequences\\n: A description of the results, side effects, and trade offs caused by using the pattern.\"},\n{\"name\": \"Implementation section\", \"kind\": \"thing\", \"quote\": \"Implementation\\n: A description of an implementation of the pattern; the solution part of the pattern.\"},\n{\"name\": \"Sample Code section\", \"kind\": \"thing\", \"quote\": \"Sample Code\\n: An illustration of how the pattern can be used in a programming language.\"},\n{\"name\": \"Known Uses section\", \"kind\": \"thing\", \"quote\": \"Known Uses\\n: Examples of real usages of the pattern.\"},\n{\"name\": \"Related Patterns section\", \"kind\": \"thing\", \"quote\": \"Related Patterns\\n: Other patterns that have some relationship with the pattern\"},\n{\"name\": \"Componentization\", \"kind\": \"thing\", \"quote\": \"researchers have worked to use generic programming facilities to turn patterns into components, in a process called *componentization*.\"},\n{\"name\": \"Erich Gamma\", \"kind\": \"thing\", \"quote\": \"Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides in their book *Design Patterns*.\"},\n{\"name\": \"Martin Fowler\", \"kind\": \"thing\", \"quote\": \"according to Martin Fowler, certain pattern forms have become more well-known than others\"},\n{\"name\": \"Peter Norvig\", \"kind\": \"thing\", \"quote\": \"Peter Norvig demonstrates that 16 out of the 23 patterns\"},\n{\"name\": \"Hannemann & Kiczales\", \"kind\": \"thing\", \"quote\": \"Hannemann & Kiczales (2002) who implemented several of the 23 design patterns\"},\n{\"name\": \"Meyer & Arnout\", \"kind\": \"thing\", \"quote\": \"Meyer & Arnout (2006) were able to provide full or partial componentization of two-thirds of the patterns\"},\n{\"name\": \"AspectJ\", \"kind\": \"thing\", \"quote\": \"implemented several of the 23 design patterns using an aspect-oriented programming language (AspectJ)\"},\n{\"name\": \"Lisp\", \"kind\": \"thing\", \"quote\": \"are simplified or eliminated (via direct language support) in Lisp or Dylan.\"},\n{\"name\": \"Dylan\", \"kind\": \"thing\", \"quote\": \"are simplified or eliminated (via direct language support) in Lisp or Dylan.\"},\n{\"name\": \"C++\", \"kind\": \"thing\", \"quote\": \"(which is primarily focused on C++)\"},\n{\"name\": \"Rust language\", \"kind\": \"thing\", \"quote\": \"This is a notable capability of the Rust language\"},\n{\"name\": \"C# Interlocked class\", \"kind\": \"thing\", \"quote\": \"The C# language uses the Interlocked class for these capabilities.\"},\n{\"name\": \"Documentation is context, forces, and solution\", \"kind\": \"statement\", \"quote\": \"The documentation for a design pattern describes the context in which the pattern is used, the forces within the context that the pattern seeks to resolve, and the suggested solution.\"},\n{\"name\": \"No single standard documentation format\", \"kind\": \"statement\", \"quote\": \"There is no single, standard format for documenting design patterns.\"},\n{\"name\": \"Active Object goal is concurrency\", \"kind\": \"statement\", \"quote\": \"The goal is to introduce concurrency, by using asynchronous method invocation and a scheduler for handling requests.\"},\n{\"name\": \"Double-checked locking can be an anti-pattern\", \"kind\": \"statement\", \"quote\": \"It can therefore sometimes be considered an anti-pattern.\"},\n{\"name\": \"Need for pattern may signal missing language feature\", \"kind\": \"statement\", \"quote\": \"Some suggest that the need for a design pattern may be a sign that a feature is missing from a programming language.\"},\n{\"name\": \"Norvig finding on language support\", \"kind\": \"statement\", \"quote\": \"16 out of the 23 patterns in the *Design Patterns* book (which is primarily focused on C++) are simplified or eliminated\"},\n{\"name\": \"Aspect-oriented programming simplifies patterns\", \"kind\": \"statement\", \"quote\": \"showed that code-level dependencies were removed from the implementations of 17 of the 23 design patterns and that aspect-oriented programming could simplify the implementations of design patterns.\"},\n{\"name\": \"Inappropriate pattern use increases complexity\", \"kind\": \"statement\", \"quote\": \"Inappropriate use of patterns may unnecessarily increase complexity.\"},\n{\"name\": \"Patterns must be reprogrammed per application\", \"kind\": \"statement\", \"quote\": \"By definition, a pattern must be programmed anew into each application that uses it.\"},\n{\"name\": \"Indirection adds complexity and reduces performance\", \"kind\": \"statement\", \"quote\": \"design patterns may introduce additional levels of indirection, which may complicate the resulting design and decrease runtime performance.\"}\n]}\n```",
+    "tokens_in": 3190,
+    "tokens_out": 4358,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "19d291232f2455b2356f1bb5e57fbc2e9093e15f61159baa019b09e1e708a381": {
+    "content": "{\"mentions\": [\n{\"name\": \"software design pattern\", \"kind\": \"thing\", \"quote\": \"The following concepts are similar in general nature yet differ from software design pattern:\"},\n{\"name\": \"Software architecture pattern\", \"kind\": \"thing\", \"quote\": \"Software architecture pattern\\n: A reusable, proven solution to a recurring problem at the system level\"},\n{\"name\": \"Software architecture style\", \"kind\": \"thing\", \"quote\": \"Software architecture style\\n: A high-level, structural organization that defines the overall system organization\"},\n{\"name\": \"Implementation pattern\", \"kind\": \"thing\", \"quote\": \"Implementation pattern\\n: Beck draws a distinction between design patterns, which generally describe the relationships between classes, and *implementation patterns*\"},\n{\"name\": \"design patterns\", \"kind\": \"thing\", \"quote\": \"design patterns, which generally describe the relationships between classes\"},\n{\"name\": \"Circuit Breaker\", \"kind\": \"thing\", \"quote\": \"Examples include Circuit Breaker.\"},\n{\"name\": \"Layered Architecture\", \"kind\": \"thing\", \"quote\": \"Examples include Layered Architecture, Microservices, and Event-Driven Architecture.\"},\n{\"name\": \"Microservices\", \"kind\": \"thing\", \"quote\": \"Examples include Layered Architecture, Microservices, and Event-Driven Architecture.\"},\n{\"name\": \"Event-Driven Architecture\", \"kind\": \"thing\", \"quote\": \"Examples include Layered Architecture, Microservices, and Event-Driven Architecture.\"},\n{\"name\": \"copy-and-swap\", \"kind\": \"thing\", \"quote\": \"with copy-and-swap and RAII as examples in C++\"},\n{\"name\": \"RAII\", \"kind\": \"thing\", \"quote\": \"with copy-and-swap and RAII as examples in C++\"},\n{\"name\": \"Architecture patterns operate at higher abstraction\", \"kind\": \"statement\", \"quote\": \"Software architecture patterns operate at a higher level of abstraction than design patterns, solving broader system-level challenges.\"},\n{\"name\": \"Architecture styles are the most coarse-grained organization\", \"kind\": \"statement\", \"quote\": \"These styles represent the most coarse-grained level of system organization.\"},\n{\"name\": \"Architecture pattern and style distinction can be blurry\", \"kind\": \"statement\", \"quote\": \"the distinction between architectural patterns and architectural styles can sometimes be blurry.\"},\n{\"name\": \"Implementation pattern is a non-abstracting programming idiom\", \"kind\": \"statement\", \"quote\": \"defines an implementation pattern as a programming idiom which does not introduce an abstraction, and so which resides at the level of implementation details.\"},\n{\"name\": \"Implementation patterns are language-specific\", \"kind\": \"statement\", \"quote\": \"they are commonly specific to the language of implementation\"},\n{\"name\": \"Idioms may be true design patterns in other languages\", \"kind\": \"statement\", \"quote\": \"in other languages, such idioms may constitute true design patterns.\"}\n]}",
+    "tokens_in": 1351,
+    "tokens_out": 1403,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1091e7960c6dc6c91cdcb107a4c03f7810f6c039bafc3b44657b48e127bfa6e0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19949,
+    "tokens_out": 235,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2795ec0d0cc987b5939bd44cbaeba66d29adc3cf81e61ee2f4e5fe468f19c5f4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19972,
+    "tokens_out": 131,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4885759dafe60c906a558b6592ebad5d16cf3d91104dca038a16bf766bf5626f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20168,
+    "tokens_out": 75,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "defa31e165217af74ac96c9ce9e29d73d928a6f057b98769daac13c73ad618f4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20088,
+    "tokens_out": 93,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5ebf2d214389d255bd7eee9b5da713b4b9d70f1ed9990d90efc0f34403845bfd": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20174,
+    "tokens_out": 62,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e5577f05e2f5c88da06e3407ec27ff60129fceeaadfb32b6fcca55d415a6d8a6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20224,
+    "tokens_out": 62,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "15b8e2978ced6ad7e137b55be8cef52c3548ae024775ef295986c7f5573f4b9f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20179,
+    "tokens_out": 76,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e811ff217fddde2e0c2a2782cc759910dcf91111eadb2b9e536ceeda25fbe74f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20245,
+    "tokens_out": 102,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c1f1a554fde44a7adbe410fb9481b873a9425788fd5dd9b8d0c25382ee6c4e66": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20307,
+    "tokens_out": 360,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0886be813d8827f616f2eb7a76a516113183ef6afbd98c169c108594e430316f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20269,
+    "tokens_out": 160,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "da9c7e8eb58fc7487f46438ffbafc127ea59ed6fa4bb30d9c458f05276ef7ed2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20319,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "da0561e68de10cc689351a9fe4e7256ab7ab55974131b6c9f78aee99d52b7ecf": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20268,
+    "tokens_out": 81,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "14eaac01b9636c33ba907c9e8f70f44fb75887e34ac7134e4ecb600d8266822f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20327,
+    "tokens_out": 139,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b4521ce2b1b6f7a085e5ac434db2b2668a31658ce29b26b651e7811ed838cac8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20309,
+    "tokens_out": 94,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "935bd5d30505d2c11641791756864f4bd435adb0e11e63e113e937a2785fe6da": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20286,
+    "tokens_out": 61,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cf0d0de56f251dc662a2289940275b98d8ea1317c0263da08214248077714f41": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20343,
+    "tokens_out": 208,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f92afee71caafddd047b9ac0ff5a69c2c8974fde60410db1d495e6a9d28e5f61": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20330,
+    "tokens_out": 68,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4d43768421e48ec9d79e217b14a41b8e56531c486789d6544e62dfe3ef9033a0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20269,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f6e45bc84d7dffb81709324898c8301ee974d9519ee2b80d939d9ff5ae159f88": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20289,
+    "tokens_out": 62,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ce39fbff311ef9641873d5f279fd301811f4c257fc0df5a5507257e8f6f2ee6d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20317,
+    "tokens_out": 85,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "12a85f219ab73b200f5789d83df28e8b3d205d25c8344b91b4fa1625366688c7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20323,
+    "tokens_out": 147,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9f10342329f4d22c5bb1ec9561539ca3aa9b8b1a1bbef0a0dd0ddfaed2eb9fcd": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20314,
+    "tokens_out": 288,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9f5946ca8ac961ca69c0a56d8774e1f649bd4e6d6aa05bf1199434e5604e10a3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20313,
+    "tokens_out": 301,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f86e706686e20a7ce034b4708ff232ac3513c8cf627daa643a356bf4573b432f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20299,
+    "tokens_out": 94,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f49c7eefae56736a506f17346efa5ea3040eb65ca249e05d686eb5cb6bef2991": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20283,
+    "tokens_out": 47,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "87325ea5fa3417143e2884352840ee9dbca6cd0bd190dd0adcc9aaee0fe88902": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20307,
+    "tokens_out": 107,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8bdf2b992347d27b6ede67b99b66bb333228a02b5d0f44ba675ee68fd3069bd3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20302,
+    "tokens_out": 135,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5e02d847c8b39b4c9af977c7c4b05d82fb81f5fb3dc513496c6db41c3af8cb11": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20317,
+    "tokens_out": 110,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "baf1f08684c922a2bcf4b42fd6c83257abd8d648c1b49c24b7d5cc4375bf6eb7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20308,
+    "tokens_out": 96,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0a2940926bf17557ab8e52d315439542056f964e8506683e455b8eebe96b57c6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20280,
+    "tokens_out": 113,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "46acd476fdcc3f6420d5fc02cc0e6969c8099ca58bbdc064dc3a109f39120554": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20322,
+    "tokens_out": 123,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4a2718fff0a3d542a9f7718de7ebfba70c2c32b1ac9d1838ba32ee2ef1e83903": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20352,
+    "tokens_out": 163,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "62d75c5fa452a35ee5818ad9965aff8f9df9cd056acaefe0412daa5bc9a84a90": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20368,
+    "tokens_out": 157,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "954467ce38d4c9b05fa0404219320abc95a3701095da38491c55ac7a901388c4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20320,
+    "tokens_out": 117,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7eb5b2722cb0141d1256090dd55b7cf5d65ffcf5578d33979e3574230dcd74b1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20377,
+    "tokens_out": 103,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d74d99506b3f01b5f8d3aabd9b35edb079c099a37290a8fb42dc4e0c8c3a01e3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20358,
+    "tokens_out": 173,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0b3a394de431ee87b174eb25ca0a24dc8977f0b4deeb46dd5459f9a7b1c380e1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20090,
+    "tokens_out": 110,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "aca71ba728fb3a66b5528aafee8055813130a790ad4517f309b18310118e941a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20248,
+    "tokens_out": 87,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "880b15dbc30be8ef1af4d2802a653bacf324ef31beac228ca4c2a6a3a13d0bd1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20218,
+    "tokens_out": 250,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "41bd4fde8a8049f30564ac22448a4c6493935c3e461b82bb310074cd56b1f743": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20134,
+    "tokens_out": 65,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "01937e53df91232ac474005dc0f580d02d30eb88ff049e61390912d6ce705208": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20011,
+    "tokens_out": 210,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "150cdad24ad7e24b81747df9ef612525d7eea12c8922804b51170eb0c4b3186a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
+    "tokens_in": 20314,
+    "tokens_out": 59,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ed51809ac3529691ca5813333d726f995c829a617bccdc0d1ed118c65e73d6fa": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20226,
+    "tokens_out": 96,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3c71a43e50d289630414ad40ee1df1681408d469be38b8fd1076b0a9302441d1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20304,
+    "tokens_out": 83,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ebe21fa50f2d2a12d65c93db4eb4b8db71bd8af69e559d6fb04807b91b7624dc": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20165,
+    "tokens_out": 90,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3b55fc1cd58e0462f5c491e8d0baccb4a575f881fea2f08ed773624ccbe3cf3e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20014,
+    "tokens_out": 77,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9d17c2b988aa6f918895c3f1c93d2ce349a0565b6f43c47581c7a6d7e52403ce": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20413,
+    "tokens_out": 79,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0f66c8b9a3c330bf38c6723b82e82ac8839864a4be7812662eb29ab239c47ce0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20416,
+    "tokens_out": 52,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6ec64f5bdf017b91c6c5d5008d8ee2eec873f3d7c76851ca6f07c020d270ac9d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20106,
+    "tokens_out": 86,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e7213e8ed1758304b4138936a083d7816a1f383a08a7a198228c7e75f7fded6f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20143,
+    "tokens_out": 113,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "819139b0b6a7e949a76574ce7f8ecd99e46e0ba6743f2924b28ae676f77819b4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20021,
+    "tokens_out": 67,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "32ef9c4b7d59d0fc32070a5fea637fcddd7429883d557fa3cf2e4d20e8f8ebd4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20197,
+    "tokens_out": 85,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fdb4d27d36bdf956b8500f7dac33d88c673c555fe942b0fea2d0b407fda2596a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20227,
+    "tokens_out": 107,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b1f6b041d7f18084b28f7fc569f94f751499be35cdc80d0f6f21e522c5d3f506": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20315,
+    "tokens_out": 142,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9719ac1cd4c4588cc3efbd3e4b60b1b71e1621b2fc0ad802e061a84aa04e3240": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20344,
+    "tokens_out": 134,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d7ee699262a4087f5a411d6e58b064a51fc22cd423a842cdf4b948ef6985472e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20443,
+    "tokens_out": 166,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0f92d07b0867cae01bd1bfa898ca15a47fc3bf1ffef160a654553e60b0f8ecc7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20365,
+    "tokens_out": 162,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4273a459a0bc25490d33b83844db87ce638cb6dc69ec7c89fdc29d56f701e072": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20434,
+    "tokens_out": 145,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2d9c8478b085badfa2f0c6aa2804b8b51c48f2aa9e7fdcad67e16fb830ae838a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20430,
+    "tokens_out": 91,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e8f715b7f19c477310aceb3df9cbcdc5c5f7396b9037ff04a1c345713a0836e8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20447,
+    "tokens_out": 148,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8387b045fb4e18bce069dc13ff7e10eebfd4e79d00119914d54121db544efb59": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20451,
+    "tokens_out": 135,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b52c173eb1eb4b77335ada8ff7a5aa2838e8be61de4ca1865c3fe1013577e1a0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20467,
+    "tokens_out": 185,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c4256047bd3a336a8bc53eb9b586771105685375509467c2f5e978213bcc514a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20412,
+    "tokens_out": 112,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "04e2a936f7d4cbb2bd5ac11688468861498290829edd4172adfc73e7d562b88e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20431,
+    "tokens_out": 179,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "143733829cb515e3d7d141f2ae555d4f72d54733cc9970a3a7104609d5dd83e6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20452,
+    "tokens_out": 62,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "562722ca5314e0ca9332043cd91dd4b4cda3e75a1dfb28dfdd467c1e69e930c1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
+    "tokens_in": 20423,
+    "tokens_out": 58,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "31ca44a0b0cba8d077bc3eb082b09e8cebb3be2252ccc04edff20edeefabfcd2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20373,
+    "tokens_out": 112,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fe840c7cf75a6cd1922834e99226ce2dd5fb0dfa2c8193c0132be6c159ed6b61": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20387,
+    "tokens_out": 126,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "60319fd22c9e415aaa552cd7ea4d7b37be9f2e62ee15f3094918d847456236d5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20419,
+    "tokens_out": 101,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "388d372ac12c9dddbbe8494c8100e43bf2320f304739dd267f5d3f8ca4b4ec0b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20351,
+    "tokens_out": 138,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "536f75b5cecd1b4689f3dcdf688d8aa2a8ad8adac3021ed66bcc368323f5c0c9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20335,
+    "tokens_out": 61,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "28b1f99fc5523ebd4b9ae9ab6680c9c7595a9d91ca82a8e95f21901fef3d41d0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20390,
+    "tokens_out": 243,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b56cc5ad62fd404cf86db7caea27b0cba5cb1d08a377cfc1c627afc95f8d4108": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20354,
+    "tokens_out": 97,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e10b6a55c06256d81fd1e463d93996917d55c094cf13cc9d3057f5645e788db9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20367,
+    "tokens_out": 120,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d09bb5f9d8714ca213928f19c9313aa1eb8143f7d1919d2af54317794756dfaf": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20326,
+    "tokens_out": 101,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "262b4a0d69c1c5a6915bffeb486a3cb5116f9471a85b57febbf2b40c040a370b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20227,
+    "tokens_out": 138,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b215b392873efe7e3f65d710c2bf111bbb2c52f6e65e94f43cc5331827de659a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20158,
+    "tokens_out": 116,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5b3af8c46a870b58fe25ac1b04288a59452783ac16bbc2d9a7e4ce9a3059a687": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20197,
+    "tokens_out": 54,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ec17cfe8a4140ed8ec3043c1aa4d773c95126f1bf72e653e18bd31ea77898196": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20007,
+    "tokens_out": 139,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ffc5ce14513a7906fa9884c564cb6e78c30e0d102b520664126c2ca0148399f1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20097,
+    "tokens_out": 103,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8b224f845cd16105eafdce55f36db55a87743b5d9625adbe68275f223969d55a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19997,
+    "tokens_out": 184,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d2ff248ae4f8bf29b7f867e0de2e4dcd04a14c997628d8676b2647393f2c966f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19962,
+    "tokens_out": 87,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "05eca74fee38d14fc1e82b5e192191559bbf1c851d6dc0def623bf9b93c386d4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20193,
+    "tokens_out": 148,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c6189af6c1bdb6a1c23a354e14a9f4dc89c99bdfbc9069e74040bee50a82dcc7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20092,
+    "tokens_out": 225,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7fe57f2bdfd59f7b543a1466738e78286889affa569738464cfc410e7faf83dd": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20158,
+    "tokens_out": 183,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "05fd73f16cec6043c4c233f592e3b2ce1e9ef43a85fc658e4c491236832be877": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20029,
+    "tokens_out": 178,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2620f0b66c191169ea4973603760c848382bfb16263847e9c383e981fd2a1d8d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20283,
+    "tokens_out": 238,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "58613980d7eea868cdf87d321e8889a1630e16d79ea6b12ca4e399a4d28fb280": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20381,
+    "tokens_out": 172,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b8a86280d1c23c3c788ecb829b470b4a28fc4756c1c3697a9a15f5f3559e4d9a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20398,
+    "tokens_out": 139,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "724821290a03f6932c4835c5bedcfc7ecd0e6abece37ccbc4a1d00eca80f9a36": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20380,
+    "tokens_out": 114,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2463af49809f5bb1e9e710523d01cd007db5fe6a4203cc3db5926ce710a72869": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20379,
+    "tokens_out": 119,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a2fe992d4e65c1e45b697eb313ad517e7bf33b39f8a0e5b8892e33468d60f43d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20410,
+    "tokens_out": 142,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b77c40b8e8ab6a2ba2829562f92af642e2a151bf748faf8e2e73cacd5bf7fbd3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.65}",
+    "tokens_in": 20381,
+    "tokens_out": 340,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8a52b0b6d4bd2d3e9b5dce03d020d3678bfc225b58d49bc96fd1473b2a95c839": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20381,
+    "tokens_out": 192,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "430a6966e21f3642b0e7b02d9ca2d47ebf2a93e602bfa19ccaea20881e409aa4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20385,
+    "tokens_out": 145,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3ed9138f8e98e327a54207e1b41e78f1f7613b1f0b20e6c6446fc53d23d1f08d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20348,
+    "tokens_out": 200,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "50273f2acb32850603a39567ed5eda0151da9d225c33438bd449f0b902e1bec2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20359,
+    "tokens_out": 47,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "266c3db5b82060f870055715455cef5c400b9188b81f16d98c9d4fe259434217": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20359,
+    "tokens_out": 182,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "abaa3880b6c3f81429d3100ee1259317e5762f86de2c052a3edd74d366e2a73d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20328,
+    "tokens_out": 192,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fa3cd83f9275e0f21cb40ec7b86116a0d6d7867901ec013f42a9a3edf16f4330": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20373,
+    "tokens_out": 142,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1ee2fb614c54ec53c7a0b37c52a0176c4e8ba0ade7a644322919283be81da1d5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20324,
+    "tokens_out": 282,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1a2aac6bc9e4d3fe70ba6f33e91b51d9b6451dcc94ae20809dae52806386c4a9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20325,
+    "tokens_out": 65,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c212ddbeb9ae09af1230506686a5c28df108ac5de4781621be2e8e0cef03a3e6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20341,
+    "tokens_out": 115,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e444cb22febd0c73044db85b0d55896a41aa5fe45213b44deec44b039cbc5ce2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20306,
+    "tokens_out": 130,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "09dddaae944be8829b053b970f2682212484b731567eadaae2f0c917b92603e9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20290,
+    "tokens_out": 110,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a563169ae10386dbbc9f36560592286f1a2cc44294aea480e015b5058c89f168": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20277,
+    "tokens_out": 164,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "31d9f031596fce6095f1bb47cce3804b761584d5e70e6c8e112d5d3c3fa1daad": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20313,
+    "tokens_out": 112,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7dd4a4ce677e3032a308e2d90fc7ecf02e6cc3b6d213b8323d8c9b6fda52a5fd": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20312,
+    "tokens_out": 144,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d3b0df8930c42b2d9344afc63be090d2101445ab921f58cd1c786ebfdf26c1d0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20295,
+    "tokens_out": 155,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5840d6051a6f562616f0902bb9fafe457d8a06c1fa46223cdb0b23ab9bb77bc2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20325,
+    "tokens_out": 140,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ff1dea798fcb790132b960148a2a1b79c8b1400e11814839ad72bf0082ff20b1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20323,
+    "tokens_out": 162,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5ec9f6515aa60bf3be1963bbd7c525b67faf615f3dd806ea012199a468709d5e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20338,
+    "tokens_out": 108,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "55aa30085c3fdaeef738373cf9444f3e511dc32ba0124b37d60da734d78d425e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20339,
+    "tokens_out": 224,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d0caf2e4f93d1ffad368e77fc40819544dd8fec049fa7ac2ec32299817df6b9f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20336,
+    "tokens_out": 131,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "18705a99df33d617e791bc3cca7df728018a23027a3cbc3f52e7d10bdad08a77": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.95}",
+    "tokens_in": 20318,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8e7edc1d87f5db5c101e50c980b01b93a85dba47774849c16f0cf31c63c1b811": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20319,
+    "tokens_out": 150,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5426dba957604ff930b6453f23e503491e241fc2fd93e48a7f865d79ead4f211": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20057,
+    "tokens_out": 80,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e832f2af512020c9eea692c6e89cf06611f9d5b67b09828100b7ec539b525169": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20322,
+    "tokens_out": 145,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f3c88a3187e1df03d350536aa7b655d7c77cfa1ad8208cbefa8b2f76c235d5e9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.95}",
+    "tokens_in": 20293,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ae89cb1c8572da795229b0688c79e712a217de5bbaada886e93c76ccbd05c90a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
+    "tokens_in": 20022,
+    "tokens_out": 71,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8b01b18421b6ad704d0623f147e5e30cc2d64a05c0196a50928960455aa3eba1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.95}",
+    "tokens_in": 20309,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d6faa3579927be604397dd3d2c9fcad6654678cc70633a4d0ecaeca41d43654e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
+    "tokens_in": 20255,
+    "tokens_out": 58,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f013c66eb493c51fd787d51722d44ec522fbd706b1947961f9ec5df9ceb132ec": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20280,
+    "tokens_out": 60,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a3a27bc3d49ebc01f85978e02736acfbf786a0c8c25d59f4d5760dbdb2c0dee0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20280,
+    "tokens_out": 102,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ba834426541258b2a8bbf9cf082b4f75ed70c1d41fff32e220bbf410c1284850": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20243,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e0d8aa7f6ff6187d850cec5c62e2ba180f33719a1f2c299a744447826f58e2c5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.95}",
+    "tokens_in": 20288,
+    "tokens_out": 53,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e3610671434a14ae0e74d366f69fb9d2817fd2b7518777564522aacc7e349671": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.95}",
+    "tokens_in": 20273,
+    "tokens_out": 68,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7a21fa6f80abee73172b081261c9d2b9a646d47c8a2ff2b4695021ead8ee8325": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20300,
+    "tokens_out": 208,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d0c8b6be7e0764a276cac59b12de0cb4bd6530a16bc1650cf502ded7eaed935e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20371,
+    "tokens_out": 85,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "323cd74b56578146faf1a96b3b0171c3ea406dcdf50701490ce3d472d763049e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20346,
+    "tokens_out": 109,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "78ed91e10fb7d7aeef579cf31c98848df7ce924f272265a03d03a0007f663b7b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.95}",
+    "tokens_in": 20299,
+    "tokens_out": 54,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c80e892fdd1d963ed372cb8ee98591aa488f65b1512dfbe49f50d4eaa2e29531": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20332,
+    "tokens_out": 247,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bc82990bd925f6ab0cb8c202b5b1519bef55c0974b25cece96a3cd16108aef0f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20241,
+    "tokens_out": 198,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5f794d950d071fefafa43260e5d2081676f4173717d888982207914e4a254003": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20345,
+    "tokens_out": 136,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "96b57c4aa2cc9fc5c179125cf5e5e97fe59bd11495d709dfeddf525c61e84970": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20082,
+    "tokens_out": 315,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7d8fc490646f0daaba9f8bf23b2515d200c30d496d9470fd0738631e5e6c11ec": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20137,
+    "tokens_out": 166,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "de38886bd4005013b6bfb46afed9cd7d970b50b40ac2da937701aa8f9be1d9ba": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19982,
+    "tokens_out": 106,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "abf563e300eee6102af5a1635aa0e1e15c533e6e1cae91cefec4edfcfcfadef7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20113,
+    "tokens_out": 110,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b1c4d6181c0e16b9c49dde8ffbad936db39864a38dd9e07817b6dad2010ad440": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20064,
+    "tokens_out": 194,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f18bd62f7e1163796b56178499b3f9240b3b22d259b2cca8c77dd21505b6b2da": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19937,
+    "tokens_out": 167,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e973518a50385fdbcd85608483d0d49af8d17de84adca768874b61d8122bdb74": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20043,
+    "tokens_out": 202,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e8af2292e3a1647fd6ebbc26336b13f21341992a1749d571a4f3d31e047ee4fe": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20020,
+    "tokens_out": 55,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b0191be7a844a535f2a4508d809322fec2b66f41057d2e979f65f136b9f8372d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20031,
+    "tokens_out": 197,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "eef5b402db3a999bfb94de8df14ed6f1e3f7c4ff38bae6e942bb18633a1627c6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20046,
+    "tokens_out": 148,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a104d7cdfd9b885d7f6df95e14e8f2ee41a50792203e2065089a640f6a33ad07": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20043,
+    "tokens_out": 104,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "90b002a32252cf7d09d5db2d43c5bced7e8c6e6006c009501ccbec53e054f9ac": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20049,
+    "tokens_out": 106,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c36e81048e2e543dcac5a58773b0d72ae45e45cb8d1c96563940803258a09e17": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19910,
+    "tokens_out": 135,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c871c92e76d8facd28714a2acf4ca7479079e9c595e4cc65c5919df246bce740": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
+    "tokens_in": 19906,
+    "tokens_out": 55,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b8136e49574100447873c0a466b3471a4bb54e04614e1e5d0c9fdb0533d42eac": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20022,
+    "tokens_out": 69,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fe4ee92ecbc36ee4dd36b3af4f148fde1601a67189352a10169caaceab960c6c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20008,
+    "tokens_out": 113,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a02cf1b3d7e13a73a667e3e922f0ceda79005127fd94366e95d5a4983fab0a10": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20046,
+    "tokens_out": 182,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "67127d3ce3912d60ab60ca8fa0add4c06795383a8e3abeea2c100a40b063b454": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20054,
+    "tokens_out": 79,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c4e5884f8d6d1c0d26e637a18dd9db0fa4e4ef18056b4daa140f87ffb1fe891b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19902,
+    "tokens_out": 63,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "21076460d29d72518fd8dca56f4e5da5efc4132ec53c9951db2115d1ea0f03c1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19928,
+    "tokens_out": 115,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  }
+}

@@ -90,17 +90,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "7e8e2d23b624c8e773bea65e6c129f44be2761039529ce9633ff587235a99693": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 19916,
-    "tokens_out": 94,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "dde3e3c4dd7c1896919cd6f0de2a15096fdf0be61408ca7d19f7a771f5362862": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 19579,
     "tokens_out": 123,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "cac8f8c246879e4bea1da72b419d14bb52d210cd5948600053dfb06bc3c7ecfa": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 19936,
+    "tokens_out": 474,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -118,10 +118,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "5184650b104eb878d91dd9ca6954c348a8f5eaa171e8a80654e26cde0b2948d8": {
-    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.5}",
-    "tokens_in": 20074,
-    "tokens_out": 231,
+  "7e8e2d23b624c8e773bea65e6c129f44be2761039529ce9633ff587235a99693": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19916,
+    "tokens_out": 94,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -132,20 +132,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "05e8f0be9bc0494f536a9e402a25a407d0e29dbe157688de840c8ac95704de2e": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20268,
-    "tokens_out": 69,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "cac8f8c246879e4bea1da72b419d14bb52d210cd5948600053dfb06bc3c7ecfa": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
-    "tokens_in": 19936,
-    "tokens_out": 474,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "4253673539843af037caa8cce2eac11f0d5f578c6b414d808e46522a78f27f22": {
     "content": "{\"class\": \"none\", \"confidence\": 0.6}",
     "tokens_in": 20169,
@@ -153,17 +139,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "3aae2e605f55753b5bdc2f05b7c61db4db7737ec693c89d45c4bf55e29dc3284": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20413,
-    "tokens_out": 63,
+  "5184650b104eb878d91dd9ca6954c348a8f5eaa171e8a80654e26cde0b2948d8": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.5}",
+    "tokens_in": 20074,
+    "tokens_out": 231,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "28fd43f41b4b6171883c5e32a2989e8bb3c3638d9e7452ff5d8a43428a8fda71": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20372,
-    "tokens_out": 223,
+  "05e8f0be9bc0494f536a9e402a25a407d0e29dbe157688de840c8ac95704de2e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20268,
+    "tokens_out": 69,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -174,13 +160,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "b4b24c7c9b4aa77326ab030f00926e8ebde0e89bc9434e5f888a3ca28c4c96cc": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20408,
-    "tokens_out": 267,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "2cf0f8d92f5ddf64ca98ae44288765ae5022ae376b5c0e638f70e8db90bf6ce2": {
     "content": "{\"class\": \"technology.technologyinterface\", \"confidence\": 0.35}",
     "tokens_in": 20373,
@@ -188,31 +167,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "e27682b65b7f108f1b2be2534d85ce15d83877dea4e247434005db284f3e9588": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20397,
-    "tokens_out": 107,
+  "28fd43f41b4b6171883c5e32a2989e8bb3c3638d9e7452ff5d8a43428a8fda71": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20372,
+    "tokens_out": 223,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "b6fe33e3acdc8c287b5418f89c4c0efea158d6723246eebc3d1e8c9a4def8f4c": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20461,
-    "tokens_out": 213,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "7c82d7680a2708c9c99bd48469f534d932b681245d0d9e7c3a7c1928042f1a43": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20398,
-    "tokens_out": 197,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "51466bb3f5f57bf0488f88b991df0aa1e353d110b9020fdd7dbe9da674b392a1": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20401,
-    "tokens_out": 140,
+  "3aae2e605f55753b5bdc2f05b7c61db4db7737ec693c89d45c4bf55e29dc3284": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20413,
+    "tokens_out": 63,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -223,6 +188,27 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "b4b24c7c9b4aa77326ab030f00926e8ebde0e89bc9434e5f888a3ca28c4c96cc": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20408,
+    "tokens_out": 267,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "b6fe33e3acdc8c287b5418f89c4c0efea158d6723246eebc3d1e8c9a4def8f4c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20461,
+    "tokens_out": 213,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "e27682b65b7f108f1b2be2534d85ce15d83877dea4e247434005db284f3e9588": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20397,
+    "tokens_out": 107,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "cfe6ca5288beb2dda98336de92257a6d954508a2ce2746f4771742c63d9726e5": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20350,
@@ -230,24 +216,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "3394ff4fada252b1426b91cd121819b771211294a4574f840282c0967d788988": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20302,
-    "tokens_out": 235,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "fd9a5bef5a3656393c7c2c619c50f82c34cbac1045e1fdd8471254412a33f4b6": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 19992,
-    "tokens_out": 92,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "31d4c69d9532e545e0296ee8a39afc5dd8c8a1366976df9b1d839f5d818fdca1": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20360,
-    "tokens_out": 98,
+  "7c82d7680a2708c9c99bd48469f534d932b681245d0d9e7c3a7c1928042f1a43": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20398,
+    "tokens_out": 197,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -258,10 +230,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "3394ff4fada252b1426b91cd121819b771211294a4574f840282c0967d788988": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20302,
+    "tokens_out": 235,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "51466bb3f5f57bf0488f88b991df0aa1e353d110b9020fdd7dbe9da674b392a1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20401,
+    "tokens_out": 140,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "8556cc834712cd2e450a365173a00d532f767bc8c3836b04273fa1dcff83540a": {
     "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.45}",
     "tokens_in": 20453,
     "tokens_out": 451,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "fd9a5bef5a3656393c7c2c619c50f82c34cbac1045e1fdd8471254412a33f4b6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19992,
+    "tokens_out": 92,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -272,10 +265,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "31d4c69d9532e545e0296ee8a39afc5dd8c8a1366976df9b1d839f5d818fdca1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20360,
+    "tokens_out": 98,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "232279aca8afce305786bee7d7b078ebf2e2fa076d208449586dfd2c7cdd1920": {
     "content": "{\"class\": \"none\", \"confidence\": 0.6}",
     "tokens_in": 20422,
     "tokens_out": 278,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "faa74fad1069011da641458fc960f71990ed96c475932082f196e55f6bd91de5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20457,
+    "tokens_out": 212,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -290,27 +297,6 @@
     "content": "{\"class\": \"api.operation\", \"confidence\": 0.6}",
     "tokens_in": 20455,
     "tokens_out": 168,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "cf48bd0d1d5e088a84c161e1b85c8c11acb41f94ef702df5ec7bed56d45c9a6d": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20256,
-    "tokens_out": 19,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "16fc36f599888937c30174d8d394e885b8c520f586e560e49a051bac2c500f9a": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20274,
-    "tokens_out": 19,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "79e10ea914a59d64174d4ad3e04307236186f951bf81588756d107a10f08963f": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20343,
-    "tokens_out": 19,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -335,10 +321,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "faa74fad1069011da641458fc960f71990ed96c475932082f196e55f6bd91de5": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20457,
-    "tokens_out": 212,
+  "16fc36f599888937c30174d8d394e885b8c520f586e560e49a051bac2c500f9a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20274,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "79e10ea914a59d64174d4ad3e04307236186f951bf81588756d107a10f08963f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20343,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "cf48bd0d1d5e088a84c161e1b85c8c11acb41f94ef702df5ec7bed56d45c9a6d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20256,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "da915d4826fa58d17b60a4baaed5bbb74f9fad1d587570cf18ddbd85afdff863": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 20496,
+    "tokens_out": 535,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -363,31 +370,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "cf4f7f76e4eb2562ae1bc5eb6895d3f3a89cfd2ed57bfdfc25e7c86770cfddfb": {
-    "content": "{\"class\": \"security.actor\", \"confidence\": 0.5}",
-    "tokens_in": 20103,
-    "tokens_out": 238,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "5bd9d38f8503ad8d2271cd39eb78fc36edbc19a5ae1dda48cc5e5f052906f671": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20474,
     "tokens_out": 119,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "2fc6a9fdc31361e6fd8a0d383391e33cb9cc8366316aa65bb062334fe86b1e44": {
-    "content": "{\"class\": \"security.actor\", \"confidence\": 0.45}",
-    "tokens_in": 20458,
-    "tokens_out": 383,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "da915d4826fa58d17b60a4baaed5bbb74f9fad1d587570cf18ddbd85afdff863": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
-    "tokens_in": 20496,
-    "tokens_out": 535,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -398,38 +384,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "2fc6a9fdc31361e6fd8a0d383391e33cb9cc8366316aa65bb062334fe86b1e44": {
+    "content": "{\"class\": \"security.actor\", \"confidence\": 0.45}",
+    "tokens_in": 20458,
+    "tokens_out": 383,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "44b7ce6f135acdffa2c1ba1a345d3218b6c7aff0582afc38891ece2a715c8a20": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20280,
     "tokens_out": 96,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "8e9328e2e19b62dc9ebfa0aad31910150277e490806d7b60d2933dae0639fbb6": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20336,
-    "tokens_out": 166,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "44e9ab9d343246d5edf930fba960d2a047cc05a782ff39dd36f7b20d3802711b": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20329,
-    "tokens_out": 157,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "baa2f7f073baa08e8b89f36a41031e11cff9a46cc95571be7e2a917b898e2a24": {
-    "content": "{\"class\": \"application.applicationinteraction\", \"confidence\": 0.5}",
-    "tokens_in": 20295,
-    "tokens_out": 329,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "81295cb016752f9af7c5f80e78d5fb168f18c01a950d158b1c22329e42961402": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20364,
-    "tokens_out": 227,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -440,10 +405,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "0b839a80853789076c4cdd2ab07da87280f261989e09b6a82b4cd8f5aefdc791": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 19964,
-    "tokens_out": 54,
+  "cf4f7f76e4eb2562ae1bc5eb6895d3f3a89cfd2ed57bfdfc25e7c86770cfddfb": {
+    "content": "{\"class\": \"security.actor\", \"confidence\": 0.5}",
+    "tokens_in": 20103,
+    "tokens_out": 238,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "81295cb016752f9af7c5f80e78d5fb168f18c01a950d158b1c22329e42961402": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20364,
+    "tokens_out": 227,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "baa2f7f073baa08e8b89f36a41031e11cff9a46cc95571be7e2a917b898e2a24": {
+    "content": "{\"class\": \"application.applicationinteraction\", \"confidence\": 0.5}",
+    "tokens_in": 20295,
+    "tokens_out": 329,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "8e9328e2e19b62dc9ebfa0aad31910150277e490806d7b60d2933dae0639fbb6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20336,
+    "tokens_out": 166,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -454,10 +440,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "44e9ab9d343246d5edf930fba960d2a047cc05a782ff39dd36f7b20d3802711b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20329,
+    "tokens_out": 157,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "d7386fdeae576399a48b4ebe3536ea1c37e361661fc915d15fd674cfb32327f6": {
     "content": "{\"class\": \"none\", \"confidence\": 0.6}",
     "tokens_in": 20183,
     "tokens_out": 309,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "0b839a80853789076c4cdd2ab07da87280f261989e09b6a82b4cd8f5aefdc791": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19964,
+    "tokens_out": 54,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "024e9783397c08c1cae1e6d35f74261c03271b61756ccf213151ebbdbfca5e3c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20441,
+    "tokens_out": 57,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -475,10 +482,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "024e9783397c08c1cae1e6d35f74261c03271b61756ccf213151ebbdbfca5e3c": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20441,
-    "tokens_out": 57,
+  "3f754d07d27bfd3b8534e34ba4289bdf83c165098b72be2a2b293ba6891fc1f3": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 20143,
+    "tokens_out": 170,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -486,13 +493,6 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20271,
     "tokens_out": 232,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "3f754d07d27bfd3b8534e34ba4289bdf83c165098b72be2a2b293ba6891fc1f3": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
-    "tokens_in": 20143,
-    "tokens_out": 170,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -510,6 +510,13 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "07d8c388ae39eed7e72f1c8810ac7680584be4fb5184b2ff75101e2cb58b38c8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20318,
+    "tokens_out": 152,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "bccae0190971d536ff2b3296f68f4de820c42d751cf9fab2837a7220c0a9ac9e": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20282,
@@ -517,17 +524,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "8b9f0372c32f74149f8582e5b91980ff27eafe4c186cbe1a22e0caafe9a4115d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20529,
+    "tokens_out": 231,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "a298f3bfe1966c279a6c6665d7bf74e87f3c19a3a2f607f8c6d5a60496e9cdb2": {
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
     "tokens_in": 20110,
     "tokens_out": 205,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "07d8c388ae39eed7e72f1c8810ac7680584be4fb5184b2ff75101e2cb58b38c8": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20318,
-    "tokens_out": 152,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -545,24 +552,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "8b9f0372c32f74149f8582e5b91980ff27eafe4c186cbe1a22e0caafe9a4115d": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20529,
-    "tokens_out": 231,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "ff97d154da429410452b1624751adc37727372a4402397eff8bcc1a2821c65a9": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20301,
-    "tokens_out": 159,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "bbcebc9f13acc69ebd7d9b1195e449dc2f7037208727e3cdfb2590372deb6066": {
+  "bcc117a340b1b0effaa9152e347a7880668421fa7967afa3e20c340369d3c595": {
     "content": "{\"class\": \"data-model.schemaproperty\", \"confidence\": 0.4}",
-    "tokens_in": 20366,
-    "tokens_out": 377,
+    "tokens_in": 20324,
+    "tokens_out": 455,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -573,24 +566,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "2f6d72e58e6b945fc95b922f5074eb8b7f71c3f8d8d4f2c9a79ffd92735d2f57": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20302,
-    "tokens_out": 151,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "bcc117a340b1b0effaa9152e347a7880668421fa7967afa3e20c340369d3c595": {
+  "bbcebc9f13acc69ebd7d9b1195e449dc2f7037208727e3cdfb2590372deb6066": {
     "content": "{\"class\": \"data-model.schemaproperty\", \"confidence\": 0.4}",
-    "tokens_in": 20324,
-    "tokens_out": 455,
+    "tokens_in": 20366,
+    "tokens_out": 377,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "dfd6172ec82c0f7425b07e14813732a983997c244e4f3b180e24a615fa2ae515": {
+  "ff97d154da429410452b1624751adc37727372a4402397eff8bcc1a2821c65a9": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20255,
-    "tokens_out": 310,
+    "tokens_in": 20301,
+    "tokens_out": 159,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "c153349833afdff08972bbb513a2b8bbb161a517ba62baa60e20657f4ef7ec46": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20048,
+    "tokens_out": 190,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -601,17 +594,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "ae44f04c789c6f730852ae3e7448da16496911d399cb1e909840e1c4b0343d1e": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 19996,
-    "tokens_out": 146,
+  "2f6d72e58e6b945fc95b922f5074eb8b7f71c3f8d8d4f2c9a79ffd92735d2f57": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20302,
+    "tokens_out": 151,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "c153349833afdff08972bbb513a2b8bbb161a517ba62baa60e20657f4ef7ec46": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20048,
-    "tokens_out": 190,
+  "dfd6172ec82c0f7425b07e14813732a983997c244e4f3b180e24a615fa2ae515": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20255,
+    "tokens_out": 310,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -629,10 +622,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "62cd3d79684f735d6d8c6d42621acdba236b49e020c17ea92c13909781a91803": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20272,
-    "tokens_out": 72,
+  "ae44f04c789c6f730852ae3e7448da16496911d399cb1e909840e1c4b0343d1e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19996,
+    "tokens_out": 146,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -650,31 +643,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "62cd3d79684f735d6d8c6d42621acdba236b49e020c17ea92c13909781a91803": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20272,
+    "tokens_out": 72,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "c839d9753a455f354a60f1e63a3f168009c958db10074e231691e5e6587cb8d0": {
     "content": "{\"class\": \"none\", \"confidence\": 0.95}",
     "tokens_in": 20323,
     "tokens_out": 46,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "770dde184f2b9d260338456a3f2cde926a6696adfcfb64e6c5b0203dabd97176": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20345,
-    "tokens_out": 94,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "26848c81c96bd425ce2c84a90bd405df3cc7924ce567ed7bd1428284a6067dda": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20357,
-    "tokens_out": 71,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "0c76440afd6b323d76f2248aa749e583894c72785de53ec2a515b2b59b6d0012": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20207,
-    "tokens_out": 59,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -685,31 +664,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "37f1f20adf141b1f0e170b41a3abd577b010f59f331e5ce6cba57deccebe4d72": {
+  "26848c81c96bd425ce2c84a90bd405df3cc7924ce567ed7bd1428284a6067dda": {
     "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20356,
-    "tokens_out": 77,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "8a83df21d551856846a4c17b157e48dd177eb33a011580bdcd030a3eee493d64": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20265,
-    "tokens_out": 183,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "7a1c81272209113fb4dc0db47605bdbc599a919c32089276c4d569a5a5a90afa": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20331,
-    "tokens_out": 122,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "6722c236dc73d86d0dcc47b26c019a0a91d868a95f798eba7edc73e2ec1e51ad": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20317,
-    "tokens_out": 92,
+    "tokens_in": 20357,
+    "tokens_out": 71,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -720,52 +678,38 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "bea925504f7220024c1ae292620fe6ab4b0ae8487f8a321cb64347fe5d2767b6": {
+  "770dde184f2b9d260338456a3f2cde926a6696adfcfb64e6c5b0203dabd97176": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20026,
-    "tokens_out": 159,
+    "tokens_in": 20345,
+    "tokens_out": 94,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "4d673b47c10c4f9c4e2b50a6f518e05dbac7cc87dc99c5473b19ae6defd3aba3": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.8}",
-    "tokens_in": 20313,
-    "tokens_out": 145,
+  "0c76440afd6b323d76f2248aa749e583894c72785de53ec2a515b2b59b6d0012": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20207,
+    "tokens_out": 59,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "484a822205828d363bc9a549da7133f25b55146e3e2ff4f019294b646c98a487": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
-    "tokens_in": 20373,
-    "tokens_out": 255,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "3cf13ca43b60d1f4af955e6b4a48c445c148422bbd799e016e584357e3e83f9c": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.8}",
-    "tokens_in": 20391,
-    "tokens_out": 175,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "01a49c8da35ec1a19e745fe9540dbaed4001c1f15aada640e2d5e78791718d21": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
-    "tokens_in": 20390,
-    "tokens_out": 246,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "459cb609f2eadf8b502c277e436cec48939f136ba7ca804f430bd06f1ead27d7": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
-    "tokens_in": 20397,
-    "tokens_out": 127,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "5ba7c7e59e26d5e6bbd2ff50686865daaffcece3089fd049d1a1d89c4df5169b": {
+  "7a1c81272209113fb4dc0db47605bdbc599a919c32089276c4d569a5a5a90afa": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20384,
-    "tokens_out": 175,
+    "tokens_in": 20331,
+    "tokens_out": 122,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "8a83df21d551856846a4c17b157e48dd177eb33a011580bdcd030a3eee493d64": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20265,
+    "tokens_out": 183,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "37f1f20adf141b1f0e170b41a3abd577b010f59f331e5ce6cba57deccebe4d72": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20356,
+    "tokens_out": 77,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -776,10 +720,80 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "bea925504f7220024c1ae292620fe6ab4b0ae8487f8a321cb64347fe5d2767b6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20026,
+    "tokens_out": 159,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "484a822205828d363bc9a549da7133f25b55146e3e2ff4f019294b646c98a487": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 20373,
+    "tokens_out": 255,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "6722c236dc73d86d0dcc47b26c019a0a91d868a95f798eba7edc73e2ec1e51ad": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20317,
+    "tokens_out": 92,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "4d673b47c10c4f9c4e2b50a6f518e05dbac7cc87dc99c5473b19ae6defd3aba3": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.8}",
+    "tokens_in": 20313,
+    "tokens_out": 145,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "01a49c8da35ec1a19e745fe9540dbaed4001c1f15aada640e2d5e78791718d21": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 20390,
+    "tokens_out": 246,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "3cf13ca43b60d1f4af955e6b4a48c445c148422bbd799e016e584357e3e83f9c": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.8}",
+    "tokens_in": 20391,
+    "tokens_out": 175,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "5ba7c7e59e26d5e6bbd2ff50686865daaffcece3089fd049d1a1d89c4df5169b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20384,
+    "tokens_out": 175,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "459cb609f2eadf8b502c277e436cec48939f136ba7ca804f430bd06f1ead27d7": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
+    "tokens_in": 20397,
+    "tokens_out": 127,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "50a21053ddfa96c40a57904ecd96bb233da8f7cbccf15170a5a9ee9ff5ed8c95": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20363,
+    "tokens_out": 350,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "bc9e5b8f7563656d316af181fb34d83bc98b591d934f2dacb3ec43fe805dcd2d": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20371,
     "tokens_out": 215,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "c8b8b77522cdedd361923cd08d9470f279dd249ecbc32c840968a062963ff970": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20339,
+    "tokens_out": 212,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -794,20 +808,6 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20367,
     "tokens_out": 173,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "c8b8b77522cdedd361923cd08d9470f279dd249ecbc32c840968a062963ff970": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20339,
-    "tokens_out": 212,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "50a21053ddfa96c40a57904ecd96bb233da8f7cbccf15170a5a9ee9ff5ed8c95": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
-    "tokens_in": 20363,
-    "tokens_out": 350,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -846,6 +846,13 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "beeb46a86a55cb0a6a72ab8b6d4a0c5c673f626dead02e044c16b4f6b1b1802f": {
+    "content": "{\"class\": \"data-model.schemaproperty\", \"confidence\": 0.5}",
+    "tokens_in": 20051,
+    "tokens_out": 408,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "992b198be516975c4cc4e62d7ef47ded6af3302e00962ecc1b63fb554ebe22e8": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 19995,
@@ -860,31 +867,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "beeb46a86a55cb0a6a72ab8b6d4a0c5c673f626dead02e044c16b4f6b1b1802f": {
-    "content": "{\"class\": \"data-model.schemaproperty\", \"confidence\": 0.5}",
-    "tokens_in": 20051,
-    "tokens_out": 408,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "cca285a81037b4174601089a87b48b3be6eeee272722be760b3dd0dcbb97c8a9": {
-    "content": "{\"class\": \"technology.technologyinterface\", \"confidence\": 0.4}",
-    "tokens_in": 20211,
-    "tokens_out": 441,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "77afdc42e2dbd6f9128869141a9bf5407a85ccdbda9536fc9254c107b83c842b": {
     "content": "{\"class\": \"api.securityscheme\", \"confidence\": 0.45}",
     "tokens_in": 20335,
     "tokens_out": 365,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "ae8574c42f922c1459416c996d11dd4347c7a1b7d2c886957d037c844035a42b": {
-    "content": "{\"class\": \"api.oauthflow\", \"confidence\": 0.4}",
-    "tokens_in": 20461,
-    "tokens_out": 431,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -895,10 +881,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "56d1cbedd7422b65da79687ec843b1044f53aa6db06fd2107e28d0da22dcccfe": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20344,
-    "tokens_out": 242,
+  "ae8574c42f922c1459416c996d11dd4347c7a1b7d2c886957d037c844035a42b": {
+    "content": "{\"class\": \"api.oauthflow\", \"confidence\": 0.4}",
+    "tokens_in": 20461,
+    "tokens_out": 431,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "cca285a81037b4174601089a87b48b3be6eeee272722be760b3dd0dcbb97c8a9": {
+    "content": "{\"class\": \"technology.technologyinterface\", \"confidence\": 0.4}",
+    "tokens_in": 20211,
+    "tokens_out": 441,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -916,17 +909,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "1db8a2dcc7b2b9e27bcecae68f577b804ab858b45ce9b7b161a453bdc3062cfd": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20324,
-    "tokens_out": 230,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "7c4c688a2317fb18f20de5b36bf943e13bc808cd91b829fa1ee4c16d2b0a9b05": {
-    "content": "{\"class\": \"data-model.schemaproperty\", \"confidence\": 0.5}",
-    "tokens_in": 20326,
-    "tokens_out": 370,
+  "56d1cbedd7422b65da79687ec843b1044f53aa6db06fd2107e28d0da22dcccfe": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20344,
+    "tokens_out": 242,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -937,10 +923,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "7a3684556b67c95f41ba8b750fd244fc068793844817371c314601754bab9d20": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20366,
-    "tokens_out": 52,
+  "7c4c688a2317fb18f20de5b36bf943e13bc808cd91b829fa1ee4c16d2b0a9b05": {
+    "content": "{\"class\": \"data-model.schemaproperty\", \"confidence\": 0.5}",
+    "tokens_in": 20326,
+    "tokens_out": 370,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "1db8a2dcc7b2b9e27bcecae68f577b804ab858b45ce9b7b161a453bdc3062cfd": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20324,
+    "tokens_out": 230,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -948,6 +941,13 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20348,
     "tokens_out": 116,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "7a3684556b67c95f41ba8b750fd244fc068793844817371c314601754bab9d20": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20366,
+    "tokens_out": 52,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -979,6 +979,20 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "e3c57273ac13f50ab5230f7296f34facbd49228333ec908350c110161c0a7dd2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20152,
+    "tokens_out": 249,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "0887f6adf8fb734d750f2f08161c95ae50429373dca9fbd2a83144631f656321": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20325,
+    "tokens_out": 266,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "7d25697d952c0ee2a2f63666eb0f1dde5b17973edb521458954739191733a699": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 19982,
@@ -993,17 +1007,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "0887f6adf8fb734d750f2f08161c95ae50429373dca9fbd2a83144631f656321": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20325,
-    "tokens_out": 266,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "e3c57273ac13f50ab5230f7296f34facbd49228333ec908350c110161c0a7dd2": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20152,
-    "tokens_out": 249,
+  "c9b4e6637e623c58b5c93ebe501b3bc60083fcd72ff1c467d2cbc8f65f6459a2": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 20311,
+    "tokens_out": 227,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1014,24 +1021,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "c9b4e6637e623c58b5c93ebe501b3bc60083fcd72ff1c467d2cbc8f65f6459a2": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
-    "tokens_in": 20311,
-    "tokens_out": 227,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "97361c2a368660a41fde276a325dc3221c575e3cd3e17a9fb3b800ccd5ab3d4c": {
     "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
     "tokens_in": 20311,
     "tokens_out": 345,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "ec75a0ed2f115ab23d5ffe7e53f88fc82a1ed044b45463009ff6e2dcb8f13fc5": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
-    "tokens_in": 20320,
-    "tokens_out": 133,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1042,31 +1035,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "ec75a0ed2f115ab23d5ffe7e53f88fc82a1ed044b45463009ff6e2dcb8f13fc5": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
+    "tokens_in": 20320,
+    "tokens_out": 133,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "743467749453f06ec82f9cd2b4e05233a6c244e7f7da24bbed5e2b1649588b5d": {
     "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
     "tokens_in": 20347,
     "tokens_out": 188,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "b1b9706c25192778a37ab9ac141776d1823addc4ed30fc3263a3ce62f2f82cf4": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
-    "tokens_in": 20366,
-    "tokens_out": 182,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "7878aa7ceaba4d1827717a160d718984bcf3e1ff144e71463f956811b41c2889": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20207,
-    "tokens_out": 204,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "a8e10a2086d8a63cd2723ed896d408d4f74545f594bb56e3bd1d23e406d68f66": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20337,
-    "tokens_out": 154,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1077,10 +1056,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "354f9536bb8f67791100205c75f6a240859cc4650bc7c1483f985558c56cf7f1": {
+  "b1b9706c25192778a37ab9ac141776d1823addc4ed30fc3263a3ce62f2f82cf4": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
+    "tokens_in": 20366,
+    "tokens_out": 182,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "a8e10a2086d8a63cd2723ed896d408d4f74545f594bb56e3bd1d23e406d68f66": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20411,
-    "tokens_out": 113,
+    "tokens_in": 20337,
+    "tokens_out": 154,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1091,17 +1077,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "7878aa7ceaba4d1827717a160d718984bcf3e1ff144e71463f956811b41c2889": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20207,
+    "tokens_out": 204,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "0fe8ec149b403a88bb46318b811b4a520ac4c7db8799516b376eb485a8150262": {
     "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
     "tokens_in": 20415,
     "tokens_out": 311,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "e27f6be166e3582df713b7f1786e90ba51b3277600a915a73698408dffd437a6": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20348,
-    "tokens_out": 168,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1112,20 +1098,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "c20d44d611c34175c02cc36d48d936b3519ccd1fd0be2f7614a5fb403d82d0ba": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20060,
-    "tokens_out": 273,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "90aa930714d653c40e83c4b18ca22757a02cbedf49278caaecb0652cc2d1ab41": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20368,
-    "tokens_out": 167,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "c35155b895ad3a5a65e84f320cea4a3136a9cf009d46d2ff4a1ce834134b5ea8": {
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
     "tokens_in": 20514,
@@ -1133,10 +1105,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "04a486be987efc6b9e7ebf44692c9f199e25538cf8b11000b1ca8f5ced6a4e6f": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20332,
-    "tokens_out": 326,
+  "e27f6be166e3582df713b7f1786e90ba51b3277600a915a73698408dffd437a6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20348,
+    "tokens_out": 168,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "c20d44d611c34175c02cc36d48d936b3519ccd1fd0be2f7614a5fb403d82d0ba": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20060,
+    "tokens_out": 273,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1147,17 +1126,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "354f9536bb8f67791100205c75f6a240859cc4650bc7c1483f985558c56cf7f1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20411,
+    "tokens_out": 113,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "04a486be987efc6b9e7ebf44692c9f199e25538cf8b11000b1ca8f5ced6a4e6f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20332,
+    "tokens_out": 326,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "90aa930714d653c40e83c4b18ca22757a02cbedf49278caaecb0652cc2d1ab41": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20368,
+    "tokens_out": 167,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "c0a5b16b93628e8683e7b4b9b0964d8b57b22795da1940eb8e33b8eca4c046bb": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20253,
     "tokens_out": 198,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "4cf37f6101e81c2ca04a63c6ceaee2498a912d0d3e2a4a11c2a5120f8e289439": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20487,
-    "tokens_out": 147,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1168,10 +1161,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "109679089d8380550f136e0eb70abee0cc40aff508ae160cb3c66621ee8e883d": {
-    "content": "{\"class\": \"api.response\", \"confidence\": 0.6}",
-    "tokens_in": 20443,
-    "tokens_out": 183,
+  "4cf37f6101e81c2ca04a63c6ceaee2498a912d0d3e2a4a11c2a5120f8e289439": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20487,
+    "tokens_out": 147,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1179,6 +1172,20 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20402,
     "tokens_out": 192,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "109679089d8380550f136e0eb70abee0cc40aff508ae160cb3c66621ee8e883d": {
+    "content": "{\"class\": \"api.response\", \"confidence\": 0.6}",
+    "tokens_in": 20443,
+    "tokens_out": 183,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "2dc9865bcc0097f4d4ff975b5108002fc22b7c77543d7c71593be9b15e0da202": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20377,
+    "tokens_out": 225,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1210,10 +1217,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "2dc9865bcc0097f4d4ff975b5108002fc22b7c77543d7c71593be9b15e0da202": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20377,
-    "tokens_out": 225,
+  "d08a8daa29535314963ca678de7fe1e292788ade9653a8b3f68e144be2b8630c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20133,
+    "tokens_out": 417,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1224,31 +1231,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "bd1477ed4c6a225f587c426c458e099820aa44a3541c49976941aca627892460": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.8}",
-    "tokens_in": 20521,
-    "tokens_out": 146,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "38c3cd08ef8a3ddbe46ae741a5f28815395c7467071bbbca715348ccb7c93742": {
     "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
     "tokens_in": 20178,
     "tokens_out": 262,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "d08a8daa29535314963ca678de7fe1e292788ade9653a8b3f68e144be2b8630c": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
-    "tokens_in": 20133,
-    "tokens_out": 417,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "15e6ae7fd77fd1398125c876762a73399ae3c75a4c5da23805c69d5d284d5fb8": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20395,
-    "tokens_out": 321,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1259,10 +1245,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "15e6ae7fd77fd1398125c876762a73399ae3c75a4c5da23805c69d5d284d5fb8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20395,
+    "tokens_out": 321,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "bd1477ed4c6a225f587c426c458e099820aa44a3541c49976941aca627892460": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.8}",
+    "tokens_in": 20521,
+    "tokens_out": 146,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "b8362ace3ac2460b7fb363cf18588f0340958b0559488418ff8df3e77e60def3": {
     "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.8}",
     "tokens_in": 20339,
     "tokens_out": 121,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "3f03480dc6022d42fae5ad21e8e2c84d7fb7deca5884f613e7b1804efacc3bec": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20431,
+    "tokens_out": 268,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1280,10 +1287,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "3f03480dc6022d42fae5ad21e8e2c84d7fb7deca5884f613e7b1804efacc3bec": {
+  "6732c2f2091885dd2c7cbce4a4ad5c9c34323105f3841c400e314faa44b7a59b": {
     "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
-    "tokens_in": 20431,
-    "tokens_out": 268,
+    "tokens_in": 20356,
+    "tokens_out": 255,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "71756996977834fd4452fb35a63ff8aee4e25017d09dc48dc99cf2dbd5caa939": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20436,
+    "tokens_out": 299,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1291,13 +1305,6 @@
     "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
     "tokens_in": 20042,
     "tokens_out": 193,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "6732c2f2091885dd2c7cbce4a4ad5c9c34323105f3841c400e314faa44b7a59b": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
-    "tokens_in": 20356,
-    "tokens_out": 255,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1322,10 +1329,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "71756996977834fd4452fb35a63ff8aee4e25017d09dc48dc99cf2dbd5caa939": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20436,
-    "tokens_out": 299,
+  "40a82163ae0a26e8f1377701bd252a01c3d3339f9b88b473b6527b88ab293602": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20289,
+    "tokens_out": 104,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1336,17 +1343,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "40a82163ae0a26e8f1377701bd252a01c3d3339f9b88b473b6527b88ab293602": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20289,
-    "tokens_out": 104,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "5dfe775c318cd4a9c428071f892813919c5fb27a2b272d89d1d540d075121a0c": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20117,
-    "tokens_out": 108,
+  "c67d16fd61d20f3631f8aa281c2a99e8afc2f3d5527de00f53be91fb02ae57bd": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20116,
+    "tokens_out": 125,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1354,13 +1354,6 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.9}",
     "tokens_in": 20116,
     "tokens_out": 105,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "c67d16fd61d20f3631f8aa281c2a99e8afc2f3d5527de00f53be91fb02ae57bd": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20116,
-    "tokens_out": 125,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1378,10 +1371,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "b67f3ec4e004ea73ed53d64701d229721711dc1d5d80a5e7ba8f784ad42b9a41": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20213,
-    "tokens_out": 102,
+  "27b27b6934e24233b38c35db2e4118b5add6f7970b251843727b64933550a019": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20226,
+    "tokens_out": 168,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1392,10 +1385,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "27b27b6934e24233b38c35db2e4118b5add6f7970b251843727b64933550a019": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20226,
-    "tokens_out": 168,
+  "b67f3ec4e004ea73ed53d64701d229721711dc1d5d80a5e7ba8f784ad42b9a41": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20213,
+    "tokens_out": 102,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "5dfe775c318cd4a9c428071f892813919c5fb27a2b272d89d1d540d075121a0c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20117,
+    "tokens_out": 108,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1406,20 +1406,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "251b1a2d5e81b5eb1429fcbd53918ebb3764c938a6e2e13a3da1ec6c0bace267": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20433,
-    "tokens_out": 177,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "1e741bdaf0a7b2448c4701c58178daeeb69349365e944ad5c6aea356a1a23c91": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20468,
-    "tokens_out": 271,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "06da649b72e0274bec5f245291b26816816c87f74df8f3b39c19309a295231c7": {
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
     "tokens_in": 20430,
@@ -1427,10 +1413,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "2b8e8fb79261bc6959e3f3b3ca352c5c2bda295cf3bacfd96a8e7fc396a2e6d3": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20493,
-    "tokens_out": 124,
+  "6e28e86247866d7f2270fc7571743f7899f34e2e78255ab50819a9f2db234f54": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20512,
+    "tokens_out": 263,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "251b1a2d5e81b5eb1429fcbd53918ebb3764c938a6e2e13a3da1ec6c0bace267": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20433,
+    "tokens_out": 177,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1441,10 +1434,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "6e28e86247866d7f2270fc7571743f7899f34e2e78255ab50819a9f2db234f54": {
+  "1e741bdaf0a7b2448c4701c58178daeeb69349365e944ad5c6aea356a1a23c91": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20468,
+    "tokens_out": 271,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "2b8e8fb79261bc6959e3f3b3ca352c5c2bda295cf3bacfd96a8e7fc396a2e6d3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20493,
+    "tokens_out": 124,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "d7d8d52a0db10d1d03045ccbc031a81b42499346c856dcf887a8ad5d6a172b9c": {
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20512,
-    "tokens_out": 263,
+    "tokens_in": 20506,
+    "tokens_out": 214,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "810c7c263a185bbf5deb77d1626e5b84d757714e6b2872750b76fa06a6c5fc6b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20496,
+    "tokens_out": 101,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1462,17 +1476,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "810c7c263a185bbf5deb77d1626e5b84d757714e6b2872750b76fa06a6c5fc6b": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20496,
-    "tokens_out": 101,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "d7d8d52a0db10d1d03045ccbc031a81b42499346c856dcf887a8ad5d6a172b9c": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20506,
-    "tokens_out": 214,
+  "2723433b54a0fdd433ff40071de72f77c42767aedb4bab7bb0a875b225989c0a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20497,
+    "tokens_out": 196,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1480,13 +1487,6 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20512,
     "tokens_out": 129,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "2723433b54a0fdd433ff40071de72f77c42767aedb4bab7bb0a875b225989c0a": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20497,
-    "tokens_out": 196,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1504,13 +1504,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "18006517248dd6cc29642f8b7678a2cb382a4013b7632659b159ec00dcb7f7a7": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 19946,
-    "tokens_out": 117,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "69ad1c5b4462b2732d4d2edee7d675538b3f62b464338176d7ab46f490f5bc9c": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20032,
@@ -1518,17 +1511,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "1cba9afa8477ed43ddc62af6676d98b55568ef9a1c631bd2ebda2a8185f7576f": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20204,
-    "tokens_out": 214,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "3483d79d48afb08dbd2a8ff8876aa4403cc38e3008e0a383c3fe4d718577b07b": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20168,
-    "tokens_out": 155,
+  "18006517248dd6cc29642f8b7678a2cb382a4013b7632659b159ec00dcb7f7a7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19946,
+    "tokens_out": 117,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1539,10 +1525,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "8a6b527814269c4ec9bcf69fdce874ccf7783afda3b70cfda9b66eb618fd3e3b": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
-    "tokens_in": 20188,
-    "tokens_out": 162,
+  "3483d79d48afb08dbd2a8ff8876aa4403cc38e3008e0a383c3fe4d718577b07b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20168,
+    "tokens_out": 155,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1553,10 +1539,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "8a6b527814269c4ec9bcf69fdce874ccf7783afda3b70cfda9b66eb618fd3e3b": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 20188,
+    "tokens_out": 162,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "2bcd5b3ef928f8420d62d72de56237a59ccd95b3feaba1521a5620da32457867": {
     "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
     "tokens_in": 20007,
     "tokens_out": 334,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "a319d14bfaaf51bf179618518bd3669471bc6e4f82d6bd64621dded5be99df3c": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.45}",
+    "tokens_in": 20433,
+    "tokens_out": 288,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "1cba9afa8477ed43ddc62af6676d98b55568ef9a1c631bd2ebda2a8185f7576f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20204,
+    "tokens_out": 214,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1581,10 +1588,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "a319d14bfaaf51bf179618518bd3669471bc6e4f82d6bd64621dded5be99df3c": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.45}",
-    "tokens_in": 20433,
-    "tokens_out": 288,
+  "8d49c1f66a40b2a12fa6c310b2070c1a19cc6a292b334035c662a0e50c3bae53": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 20463,
+    "tokens_out": 269,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1595,20 +1602,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "8d49c1f66a40b2a12fa6c310b2070c1a19cc6a292b334035c662a0e50c3bae53": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
-    "tokens_in": 20463,
-    "tokens_out": 269,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "c6fa7116c78851a7067cd55ed6086bb5fc8f662932c8b21a0f18fc6ba92e3044": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.4}",
-    "tokens_in": 20388,
-    "tokens_out": 348,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "d5454213d5c535bb3ee9b7a59c69b8c24086a1e343c447785a23fc98b91d4907": {
     "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.8}",
     "tokens_in": 20190,
@@ -1616,17 +1609,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "467e05835de1fa93daa6ce4854e4a9b3fb5f891bd9019eae2196b9ba4fdb8aa4": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
-    "tokens_in": 20108,
-    "tokens_out": 204,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "601eff76af493743e6af08dd79ba69a6d2fdb10bc09b856d9a05c44a8412b6be": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.8}",
-    "tokens_in": 20038,
-    "tokens_out": 118,
+  "c6fa7116c78851a7067cd55ed6086bb5fc8f662932c8b21a0f18fc6ba92e3044": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.4}",
+    "tokens_in": 20388,
+    "tokens_out": 348,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1644,6 +1630,13 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "467e05835de1fa93daa6ce4854e4a9b3fb5f891bd9019eae2196b9ba4fdb8aa4": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 20108,
+    "tokens_out": 204,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "2615ead71a1fdf18f117fee19e052a676efde70dd726e145400477ef451b7899": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 19569,
@@ -1651,10 +1644,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "396a6791d716681ae467506874285d5340d879c67ef6169c247306bc1499de0d": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20403,
-    "tokens_out": 61,
+  "601eff76af493743e6af08dd79ba69a6d2fdb10bc09b856d9a05c44a8412b6be": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.8}",
+    "tokens_in": 20038,
+    "tokens_out": 118,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1679,17 +1672,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "e62ae60b554825c0a0f49293604cd599c5fc3cf7465ee2165c7b112a3655116e": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20178,
-    "tokens_out": 66,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "bfa7c8c14f250b1a834726c9df205f7965d1d5318d0deb0f0110764a35b7b441": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20427,
-    "tokens_out": 90,
+  "396a6791d716681ae467506874285d5340d879c67ef6169c247306bc1499de0d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20403,
+    "tokens_out": 61,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1700,13 +1686,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "19fd7f8a2e960124ba7e0fe73f8b02b7dd5de9f319d6e2926306418c60b0b547": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20406,
-    "tokens_out": 79,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "1d042f93f9abe5fcff8482a7aeb354898511532b9cb1050e9f7edc1df7435e02": {
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
     "tokens_in": 19995,
@@ -1714,10 +1693,38 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "e62ae60b554825c0a0f49293604cd599c5fc3cf7465ee2165c7b112a3655116e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20178,
+    "tokens_out": 66,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "ba89e1ff9273dd2d26305a89c7caa42bf1a27a986ef89c76b8ba5d31c7fc8a54": {
     "content": "{\"class\": \"application.dataobject\", \"confidence\": 0.35}",
     "tokens_in": 20368,
     "tokens_out": 399,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "bfa7c8c14f250b1a834726c9df205f7965d1d5318d0deb0f0110764a35b7b441": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20427,
+    "tokens_out": 90,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "19fd7f8a2e960124ba7e0fe73f8b02b7dd5de9f319d6e2926306418c60b0b547": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20406,
+    "tokens_out": 79,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "aa4a2b14af0ac6afd04d1d72890ba16a3e2fb08a2db86caf5d013bf215df79fd": {
+    "content": "{\"class\": \"api.mediatype\", \"confidence\": 0.5}",
+    "tokens_in": 20417,
+    "tokens_out": 383,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1742,17 +1749,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "12a05a907c53f60a247a0f71368a5f1b5e02f0c21ce4562da317aee36880e268": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20422,
+    "tokens_out": 463,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "dbd3c11e5c4d4e618f809b3d35b7aa8258fa78615ae6cdb2fa380d07e0151376": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20404,
     "tokens_out": 137,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "aa4a2b14af0ac6afd04d1d72890ba16a3e2fb08a2db86caf5d013bf215df79fd": {
-    "content": "{\"class\": \"api.mediatype\", \"confidence\": 0.5}",
-    "tokens_in": 20417,
-    "tokens_out": 383,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1763,10 +1770,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "12a05a907c53f60a247a0f71368a5f1b5e02f0c21ce4562da317aee36880e268": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20422,
-    "tokens_out": 463,
+  "62699579d1c0626fd26374bd97af8b8a99fdd9b3382eb27fc3e86a1cc3b9587c": {
+    "content": "{\"class\": \"security.permission\", \"confidence\": 0.4}",
+    "tokens_in": 19939,
+    "tokens_out": 544,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1784,31 +1791,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "62699579d1c0626fd26374bd97af8b8a99fdd9b3382eb27fc3e86a1cc3b9587c": {
-    "content": "{\"class\": \"security.permission\", \"confidence\": 0.4}",
-    "tokens_in": 19939,
-    "tokens_out": 544,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "b5aa43730f8609acb1eb115c5c2b41f4ccd6bc417418c1c7ac2dc42da0f7b47c": {
     "content": "{\"class\": \"api.response\", \"confidence\": 0.4}",
     "tokens_in": 20371,
     "tokens_out": 276,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "7659f6c35e41f299844a32756b8e76d667750e507f7599af808e424d422631aa": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20436,
-    "tokens_out": 180,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "207abfc1bb7b89297f4debaa29685570263c9589f7b6d588e25ac5411cfffc26": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
-    "tokens_in": 20370,
-    "tokens_out": 151,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1819,10 +1805,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "f51a5ea91b9f3fff066ca5a6c15369072a8084c899e97463dd1cbf6dd31766e9": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
-    "tokens_in": 20367,
-    "tokens_out": 177,
+  "7659f6c35e41f299844a32756b8e76d667750e507f7599af808e424d422631aa": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20436,
+    "tokens_out": 180,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1833,6 +1819,13 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "207abfc1bb7b89297f4debaa29685570263c9589f7b6d588e25ac5411cfffc26": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
+    "tokens_in": 20370,
+    "tokens_out": 151,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "86df21b424ec3714eaaa68fe7b63f5682650de068107059dd87acce8998c47b4": {
     "content": "{\"class\": \"security.accesscondition\", \"confidence\": 0.4}",
     "tokens_in": 20435,
@@ -1840,24 +1833,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "e873c403ed29f65255aea6c41468bd173453f60a07650033c01c4b493fe23136": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
-    "tokens_in": 20378,
-    "tokens_out": 178,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "ed08de846d33094cef3baa36fbd0a8a54f62275bfe60a02a5fff18f0d5c299cf": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20419,
-    "tokens_out": 155,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "2fc813d12e0b6f5175687a191f0b41f0a8aad4cc407a645e63fed27d0414d2f8": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20382,
-    "tokens_out": 193,
+  "f51a5ea91b9f3fff066ca5a6c15369072a8084c899e97463dd1cbf6dd31766e9": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20367,
+    "tokens_out": 177,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1868,20 +1847,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "ff6a78f9f6507f23988a67e1d3a09657b4679fc40b0c328cb6f430fe83377e48": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.8}",
-    "tokens_in": 20134,
-    "tokens_out": 124,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "7ba7ee6f7e1b1785a9b327fdf1c5ccd3ef1a54b1b5dc82c7cba200ea6c93b8da": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20389,
-    "tokens_out": 66,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "043d84e863c1b29376340440de48dacd026861ae388808b6688fc4014453bcb9": {
     "content": "{\"class\": \"none\", \"confidence\": 0.6}",
     "tokens_in": 20382,
@@ -1889,17 +1854,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "effaaccce8b779898ad470bef6964e0eafada7fa5061b8fbcadd53245c535237": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
-    "tokens_in": 20013,
-    "tokens_out": 172,
+  "ed08de846d33094cef3baa36fbd0a8a54f62275bfe60a02a5fff18f0d5c299cf": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20419,
+    "tokens_out": 155,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "00b4cbd4d7b2839265fc1116b5a0636cf8d5dce2430acbba2556695437d0ca54": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
-    "tokens_in": 20340,
-    "tokens_out": 54,
+  "e873c403ed29f65255aea6c41468bd173453f60a07650033c01c4b493fe23136": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 20378,
+    "tokens_out": 178,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "2fc813d12e0b6f5175687a191f0b41f0a8aad4cc407a645e63fed27d0414d2f8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20382,
+    "tokens_out": 193,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "ff6a78f9f6507f23988a67e1d3a09657b4679fc40b0c328cb6f430fe83377e48": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.8}",
+    "tokens_in": 20134,
+    "tokens_out": 124,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1910,10 +1889,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "3da76a716531825d21bedb24ac597f0582a1d8dbd3794224d3fef317e3acd65a": {
+  "7ba7ee6f7e1b1785a9b327fdf1c5ccd3ef1a54b1b5dc82c7cba200ea6c93b8da": {
     "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20353,
-    "tokens_out": 69,
+    "tokens_in": 20389,
+    "tokens_out": 66,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "effaaccce8b779898ad470bef6964e0eafada7fa5061b8fbcadd53245c535237": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
+    "tokens_in": 20013,
+    "tokens_out": 172,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1924,6 +1910,13 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "3da76a716531825d21bedb24ac597f0582a1d8dbd3794224d3fef317e3acd65a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20353,
+    "tokens_out": 69,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "861e1bef4915aa2722f40443407e3bd563a03c916558cc7999ae314777ff2ec0": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20104,
@@ -1931,24 +1924,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "00b4cbd4d7b2839265fc1116b5a0636cf8d5dce2430acbba2556695437d0ca54": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
+    "tokens_in": 20340,
+    "tokens_out": 54,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "8b6640d0c054dc6d97d340a7d7b123082b8d783a324b44eef6b782d37db78f44": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 19950,
+    "tokens_out": 371,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "6c1d2848036d21cc3e64363483293becf9faff0748004cc520b1ddb5b849d27d": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20326,
     "tokens_out": 162,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "dae087978a98841cdc9a68a8c9b4fe2e1affa18bcb6e646d1d4cefd709ae4d67": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.8}",
-    "tokens_in": 20214,
-    "tokens_out": 115,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "a0d18093fd615db1afa18cee2c6ab05e42aafec7d8e9050f70444ce307ed2c9b": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
-    "tokens_in": 20270,
-    "tokens_out": 152,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1966,17 +1959,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "8b6640d0c054dc6d97d340a7d7b123082b8d783a324b44eef6b782d37db78f44": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
-    "tokens_in": 19950,
-    "tokens_out": 371,
+  "a0d18093fd615db1afa18cee2c6ab05e42aafec7d8e9050f70444ce307ed2c9b": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
+    "tokens_in": 20270,
+    "tokens_out": 152,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "0db38a983ff686b536b9fc6484df246fddffa3c86821f02d4e7cd3035df977b5": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20343,
-    "tokens_out": 200,
+  "dae087978a98841cdc9a68a8c9b4fe2e1affa18bcb6e646d1d4cefd709ae4d67": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.8}",
+    "tokens_in": 20214,
+    "tokens_out": 115,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1987,10 +1980,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "33818a6e452672f35cf6f2ef0afcdaa51e93d45f730ee1bc606314f3ae1b4b7e": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
-    "tokens_in": 20347,
-    "tokens_out": 241,
+  "0956f5afd0cc706d3a3e934d4792a9b256db0bbad26d8c05dc9c3448980cefb0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20360,
+    "tokens_out": 213,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "0db38a983ff686b536b9fc6484df246fddffa3c86821f02d4e7cd3035df977b5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20343,
+    "tokens_out": 200,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2001,17 +2001,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "0956f5afd0cc706d3a3e934d4792a9b256db0bbad26d8c05dc9c3448980cefb0": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20360,
-    "tokens_out": 213,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "fc198bbf969e697a0954409bd0224be539afdbb0c56355791fd79d5593dedcdb": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
-    "tokens_in": 20369,
-    "tokens_out": 215,
+  "33818a6e452672f35cf6f2ef0afcdaa51e93d45f730ee1bc606314f3ae1b4b7e": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20347,
+    "tokens_out": 241,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2029,17 +2022,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "c62b38402d765ad4a20e26ce21c4aeafa287013128f35024b046557795e52812": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
-    "tokens_in": 20359,
-    "tokens_out": 206,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "c0154fc42bd4c25c540d168152f696b428dfdfc7a52900dfa032058fc412a765": {
     "content": "{\"class\": \"application.applicationfunction\", \"confidence\": 0.45}",
     "tokens_in": 20371,
     "tokens_out": 413,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "13c42cd4e32f34688250ca1998fc634f8d145dabfce8ae05bb36f10d91b66fc5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20354,
+    "tokens_out": 384,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "fc198bbf969e697a0954409bd0224be539afdbb0c56355791fd79d5593dedcdb": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 20369,
+    "tokens_out": 215,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "c62b38402d765ad4a20e26ce21c4aeafa287013128f35024b046557795e52812": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 20359,
+    "tokens_out": 206,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2050,10 +2057,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "13c42cd4e32f34688250ca1998fc634f8d145dabfce8ae05bb36f10d91b66fc5": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
-    "tokens_in": 20354,
-    "tokens_out": 384,
+  "f49ebdaad09af693c2a85931714dcd0e606f3ce105f6b4a8e751d49b813d4698": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20370,
+    "tokens_out": 86,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2071,24 +2078,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "f49ebdaad09af693c2a85931714dcd0e606f3ce105f6b4a8e751d49b813d4698": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20370,
-    "tokens_out": 86,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "860ceb1bd6dea1d4dd2fef6c7f2e6ccfae3a08f147be5c5e9ba220e6d4c431c3": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20342,
-    "tokens_out": 89,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "d684328e2ab67141c1cdd6f35c1a7b5c3ad1a0e95e0552eb889b629ae892f211": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20039,
-    "tokens_out": 127,
+  "64e33797ccc6ee7e6ec1f5cf218e8df542524535e3b222cd8db92e4a70956dba": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 19983,
+    "tokens_out": 323,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2099,10 +2092,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "64e33797ccc6ee7e6ec1f5cf218e8df542524535e3b222cd8db92e4a70956dba": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
-    "tokens_in": 19983,
-    "tokens_out": 323,
+  "d684328e2ab67141c1cdd6f35c1a7b5c3ad1a0e95e0552eb889b629ae892f211": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20039,
+    "tokens_out": 127,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2113,31 +2106,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "e35449167ab4d7714980e9de42438a689c07db73f8bb7e75716c5945bcb4032d": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20060,
-    "tokens_out": 92,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "5a391bbc1e4ed34261c6c41524b6aad8412bad83c8f80f515f0dd434027b9bff": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20227,
-    "tokens_out": 76,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "a6b03f788e3222b046a5e28b3c7aa99685082205f916a3d3ba90c01d0aaf62df": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20060,
-    "tokens_out": 139,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "b79ed7d8ce92a6d903e0cc0086d6429578820a05ae293690db401fb3e8632e7e": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20263,
-    "tokens_out": 156,
+  "860ceb1bd6dea1d4dd2fef6c7f2e6ccfae3a08f147be5c5e9ba220e6d4c431c3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20342,
+    "tokens_out": 89,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2148,10 +2120,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "4788f5fa3a6e918731c73105356b672a2a6994f7f0f04c48e0f738441a341c9e": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20117,
-    "tokens_out": 72,
+  "e35449167ab4d7714980e9de42438a689c07db73f8bb7e75716c5945bcb4032d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20060,
+    "tokens_out": 92,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "a6b03f788e3222b046a5e28b3c7aa99685082205f916a3d3ba90c01d0aaf62df": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20060,
+    "tokens_out": 139,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "5a391bbc1e4ed34261c6c41524b6aad8412bad83c8f80f515f0dd434027b9bff": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20227,
+    "tokens_out": 76,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2159,6 +2145,27 @@
     "content": "{\"class\": \"application.applicationfunction\", \"confidence\": 0.5}",
     "tokens_in": 20025,
     "tokens_out": 288,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "b79ed7d8ce92a6d903e0cc0086d6429578820a05ae293690db401fb3e8632e7e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20263,
+    "tokens_out": 156,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "4788f5fa3a6e918731c73105356b672a2a6994f7f0f04c48e0f738441a341c9e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20117,
+    "tokens_out": 72,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "cec29573aac6ab17a86e48190438e817c4f118b74acc773961e74c4e31378f0d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20305,
+    "tokens_out": 176,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2176,52 +2183,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "cec29573aac6ab17a86e48190438e817c4f118b74acc773961e74c4e31378f0d": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20305,
-    "tokens_out": 176,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "81564bb9fbb874500ab85031a83e3d5594838e056f4df9332e1e271e8e6f3206": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
-    "tokens_in": 20368,
-    "tokens_out": 214,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "cff2a2caac9c443ca3099450dbe243f4270fb6be22d95a75da131e8c4ba90adc": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20364,
-    "tokens_out": 143,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "cbd5cce22fe000d6f44d683e7918ca1f7e1986da66018171d09e107ab40dfeb4": {
     "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
     "tokens_in": 20364,
     "tokens_out": 133,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "bff58b40e79afe7df12ba5481d755dbdcbc7b5e450993b47d39505ac6082f24c": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20373,
-    "tokens_out": 195,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "3407b5ee82f187f09ef927ce429bba4122a4d403b7e40381c5774d577f428409": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20320,
-    "tokens_out": 234,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "f7e62e80c7bc3ec7f1f357a79c30b105123c8345a21192b322b36c6a5f12959b": {
-    "content": "{\"class\": \"application.applicationfunction\", \"confidence\": 0.4}",
-    "tokens_in": 20357,
-    "tokens_out": 482,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2232,17 +2197,45 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "cff2a2caac9c443ca3099450dbe243f4270fb6be22d95a75da131e8c4ba90adc": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20364,
+    "tokens_out": 143,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "81564bb9fbb874500ab85031a83e3d5594838e056f4df9332e1e271e8e6f3206": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
+    "tokens_in": 20368,
+    "tokens_out": 214,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "bff58b40e79afe7df12ba5481d755dbdcbc7b5e450993b47d39505ac6082f24c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20373,
+    "tokens_out": 195,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "f7e62e80c7bc3ec7f1f357a79c30b105123c8345a21192b322b36c6a5f12959b": {
+    "content": "{\"class\": \"application.applicationfunction\", \"confidence\": 0.4}",
+    "tokens_in": 20357,
+    "tokens_out": 482,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "3407b5ee82f187f09ef927ce429bba4122a4d403b7e40381c5774d577f428409": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20320,
+    "tokens_out": 234,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "bf1a7c123a14f3b9779391ebebec52ad5a03530c0d0d6256f8e40e2be820ee6b": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20313,
     "tokens_out": 171,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "cb581e874098d630799c71477da60f441c4fdc83face9e762b37fa532892cda1": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20299,
-    "tokens_out": 72,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2260,6 +2253,13 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "cb581e874098d630799c71477da60f441c4fdc83face9e762b37fa532892cda1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20299,
+    "tokens_out": 72,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "47e872b1069bf401c6076f233a7deed54d767541d1dbd3bcefb6490b2a70a778": {
     "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.7}",
     "tokens_in": 20281,
@@ -2267,31 +2267,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "283241858e80fe28097904b9b3ed6a4c69747321639c5787a089d1949e40d5c1": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20197,
-    "tokens_out": 244,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "ee3e67e27d687578ae212cb7c8613f311ea6955c1f7a4d67793e8deb6fe3e101": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 19906,
-    "tokens_out": 75,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "7900e741d640ea3f98344ce2619c3053345491552d03efbb32d50ec53c7f50bd": {
     "content": "{\"class\": \"none\", \"confidence\": 0.6}",
     "tokens_in": 20105,
     "tokens_out": 228,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "8da88a5e980bc71960ea81dce7135dcd5bf1436c1894077ab8f0a55fd436313c": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
-    "tokens_in": 20078,
-    "tokens_out": 285,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2309,10 +2288,38 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "5e9bc001ca5cbef3f9b87640182e7475aecbeb77f257db810229cb996aed2bf2": {
+  "283241858e80fe28097904b9b3ed6a4c69747321639c5787a089d1949e40d5c1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20197,
+    "tokens_out": 244,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "8da88a5e980bc71960ea81dce7135dcd5bf1436c1894077ab8f0a55fd436313c": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20078,
+    "tokens_out": 285,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "ee3e67e27d687578ae212cb7c8613f311ea6955c1f7a4d67793e8deb6fe3e101": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19906,
+    "tokens_out": 75,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "0aa70862a6328d4214ee4c19b0a6d9c9b207ef8f78c4d8291241fa1a290c1f19": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20005,
-    "tokens_out": 107,
+    "tokens_in": 20055,
+    "tokens_out": 142,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "877735dce76f86358930e729ba71b7d115753d2288254e2ce6af158f49aea57f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.75}",
+    "tokens_in": 20079,
+    "tokens_out": 232,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2330,10 +2337,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "0aa70862a6328d4214ee4c19b0a6d9c9b207ef8f78c4d8291241fa1a290c1f19": {
+  "5e9bc001ca5cbef3f9b87640182e7475aecbeb77f257db810229cb996aed2bf2": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20055,
-    "tokens_out": 142,
+    "tokens_in": 20005,
+    "tokens_out": 107,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "d99456301d7305e2a82a6fd282f55700beb351a645ef22fe06755b689ef71f21": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20066,
+    "tokens_out": 124,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2351,24 +2365,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "d99456301d7305e2a82a6fd282f55700beb351a645ef22fe06755b689ef71f21": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20066,
-    "tokens_out": 124,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "877735dce76f86358930e729ba71b7d115753d2288254e2ce6af158f49aea57f": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.75}",
-    "tokens_in": 20079,
-    "tokens_out": 232,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "2467ee723a10a05835ff08d6078e0f9746ab2f416a63f65babd648df6d5d7644": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20066,
     "tokens_out": 94,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "37a0a8f8d0bbdd9560815926139d7f6b20bdbfdf010cc842676eda7aee72c4d8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19958,
+    "tokens_out": 81,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2393,24 +2400,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "37a0a8f8d0bbdd9560815926139d7f6b20bdbfdf010cc842676eda7aee72c4d8": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 19958,
-    "tokens_out": 81,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "3b68b12e80533d736680d2da93efe4008fe6465d23f3ea5f869345dd99503a61": {
     "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
     "tokens_in": 19950,
     "tokens_out": 357,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "a00d9f84c5ca1b301bfc332a741efa152a1c428ba508e429c85dae1e6503e35d": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
-    "tokens_in": 20059,
-    "tokens_out": 205,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2421,13 +2414,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "974ec2fa851f371b08725c8997642d5749a81eee49adebeeb18700d709d2985e": {
-    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.5}",
-    "tokens_in": 20026,
-    "tokens_out": 338,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "f35f1bdcf5873b6d9a8a0f02a0333959ecaf7d8945353aecea73c02037fc4e5b": {
     "content": "{\"class\": \"security.countermeasure\", \"confidence\": 0.6}",
     "tokens_in": 20086,
@@ -2435,24 +2421,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "262a8a9c790e31b79fde8919e9a709e26afe0a70b7e3ac5b0cd887af64506f79": {
-    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.4}",
-    "tokens_in": 20093,
-    "tokens_out": 424,
+  "974ec2fa851f371b08725c8997642d5749a81eee49adebeeb18700d709d2985e": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.5}",
+    "tokens_in": 20026,
+    "tokens_out": 338,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "f3169970187a32edca306539ebe1f2f13cf1fd545de2e44f8b6527183c5e1612": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 19911,
-    "tokens_out": 188,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "5b31bb8e3de87c7924a0d3f16cb3e6fd8746141d29a039c0df03bfbfe82d530d": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
-    "tokens_in": 20076,
-    "tokens_out": 326,
+  "a00d9f84c5ca1b301bfc332a741efa152a1c428ba508e429c85dae1e6503e35d": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 20059,
+    "tokens_out": 205,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2463,10 +2442,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "b5f332d0cae5e37d233028a471f88fa2a1030aedc95f066e03db81d70171be7d": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 19998,
-    "tokens_out": 308,
+  "262a8a9c790e31b79fde8919e9a709e26afe0a70b7e3ac5b0cd887af64506f79": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.4}",
+    "tokens_in": 20093,
+    "tokens_out": 424,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -2477,75 +2456,96 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "9d17b884a473f0076792dcc3449b30e910d8e0bb73499a5f340ae54017263ba3": {
-    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"POST to inbox for server-to-server federation only\",\"label\":\"POST to inbox for server-to-server federation only\"},\"predicate\":{\"property_definition_id\":\"uses\",\"label\":\"uses\"},\"object\":{\"kind\":\"individual\",\"id\":\"Server to server federated API\",\"label\":\"Server to server federated API\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":6010,\"text_offset_end\":6100,\"raw\":\"You can POST to someone's inbox to send them a message (server-to-server / federation only... this *is* federation!)\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"POST to inbox for server-to-server federation only\",\"label\":\"POST to inbox for server-to-server federation only\"},\"predicate\":{\"property_definition_id\":\"realizes\",\"label\":\"realizes\"},\"object\":{\"kind\":\"individual\",\"id\":\"Sending a message to someone\",\"label\":\"Sending a message to someone\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":6010,\"text_offset_end\":6100,\"raw\":\"You can POST to someone's inbox to send them a message\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"GET from inbox reads latest messages\",\"label\":\"GET from inbox reads latest messages\"},\"predicate\":{\"property_definition_id\":\"realizes\",\"label\":\"realizes\"},\"object\":{\"kind\":\"individual\",\"id\":\"Reading latest messages\",\"label\":\"Reading latest messages\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":6101,\"text_offset_end\":6185,\"raw\":\"You can GET from your inbox to read your latest messages\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"POST to outbox sends messages to the world\",\"label\":\"POST to outbox sends messages to the world\"},\"predicate\":{\"property_definition_id\":\"realizes\",\"label\":\"realizes\"},\"object\":{\"kind\":\"individual\",\"id\":\"Sending messages to the world\",\"label\":\"Sending messages to the world\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":6186,\"text_offset_end\":6260,\"raw\":\"You can POST to your outbox to send messages to the world\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"GET from outbox shows posted messages\",\"label\":\"GET from outbox shows posted messages\"},\"predicate\":{\"property_definition_id\":\"realizes\",\"label\":\"realizes\"},\"object\":{\"kind\":\"individual\",\"id\":\"Viewing posted messages\",\"label\":\"Viewing posted messages\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":6261,\"text_offset_end\":6360,\"raw\":\"You can GET from someone's outbox to see what messages they've posted\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Outbox\",\"label\":\"Outbox\"},\"predicate\":{\"property_definition_id\":\"serves\",\"label\":\"serves\"},\"object\":{\"kind\":\"individual\",\"id\":\"Sending messages to others\",\"label\":\"Sending messages to others\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":1500,\"text_offset_end\":1560,\"raw\":\"How they send messages to others\"}}]}",
-    "tokens_in": 4031,
-    "tokens_out": 2937,
+  "5b31bb8e3de87c7924a0d3f16cb3e6fd8746141d29a039c0df03bfbfe82d530d": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20076,
+    "tokens_out": 326,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "6664b2041cecb98f4c606cf15bc35a9b16b0aef631bca84ee4fbe54fe63db0a1": {
-    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"Servers should validate received content\",\"label\":\"Servers should validate received content\"},\"predicate\":{\"property_definition_id\":\"realizes\",\"label\":\"realizes\"},\"object\":{\"kind\":\"individual\",\"id\":\"avoid content spoofing attacks\",\"label\":\"avoid content spoofing attacks\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":2890,\"text_offset_end\":2971,\"raw\":\"Servers *SHOULD* validate the content they receive to avoid content spoofing attacks.\"}}]}",
-    "tokens_in": 3163,
-    "tokens_out": 1186,
+  "b5f332d0cae5e37d233028a471f88fa2a1030aedc95f066e03db81d70171be7d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19998,
+    "tokens_out": 308,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "d0dd455f2c2b3612bde134ecc208ec00abe592f3544ef7093982dc78fd6281cb": {
-    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"Clients perform source-to-content conversion\",\"label\":\"Clients perform source-to-content conversion\"},\"predicate\":{\"property_definition_id\":\"influence\",\"label\":\"influence\"},\"object\":{\"kind\":\"individual\",\"id\":\"Clients should warn on unknown source media type\",\"label\":\"Clients should warn on unknown source media type\"},\"confidence\":0.7,\"provenance\":{\"text_offset_start\":0,\"text_offset_end\":0,\"raw\":\"since clients are expected to do the conversion from `source` to `content`, some clients may work with a media type that another client does not know how to work with.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Server allocates ID for client-posted objects\",\"label\":\"Server allocates ID for client-posted objects\"},\"predicate\":{\"property_definition_id\":\"specializes\",\"label\":\"specializes\"},\"object\":{\"kind\":\"individual\",\"id\":\"Identifiers required for server-to-server activities\",\"label\":\"Identifiers required for server-to-server activities\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":0,\"text_offset_end\":0,\"raw\":\"However, for client to server communication, a server receiving an object posted to the outbox with no specified `id` *SHOULD* allocate an object ID in the actor's namespace\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"following\",\"label\":\"following\"},\"predicate\":{\"property_definition_id\":\"satisfies\",\"label\":\"satisfies\"},\"object\":{\"kind\":\"individual\",\"id\":\"Implementations should provide following and followers\",\"label\":\"Implementations should provide following and followers\"},\"confidence\":0.55,\"provenance\":{\"text_offset_start\":0,\"text_offset_end\":0,\"raw\":\"Implementations *SHOULD*, in addition, provide the following properties:\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"id property\",\"label\":\"id property\"},\"predicate\":{\"property_definition_id\":\"satisfies\",\"label\":\"satisfies\"},\"object\":{\"kind\":\"individual\",\"id\":\"Identifiers required for server-to-server activities\",\"label\":\"Identifiers required for server-to-server activities\"},\"confidence\":0.4,\"provenance\":{\"text_offset_start\":0,\"text_offset_end\":0,\"raw\":\"All objects have the following properties:\\n\\nid\\n: The object's unique global identifier\"}}]}",
-    "tokens_in": 3984,
-    "tokens_out": 3746,
+  "f3169970187a32edca306539ebe1f2f13cf1fd545de2e44f8b6527183c5e1612": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19911,
+    "tokens_out": 188,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "e5bf5a6ae4ec82c4d37eb13aa06b7e3ce3fa16c8d6ff4c4335380add6dd3b8c6": {
-    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"Outbox\",\"label\":\"Outbox\"},\"predicate\":{\"property_definition_id\":\"serves\",\"label\":\"serves\"},\"object\":{\"kind\":\"individual\",\"id\":\"client-to-server-interactions\",\"label\":\"Client to Server Interactions\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":2960,\"text_offset_end\":3065,\"raw\":\"The outbox accepts HTTP POST requests, with behaviour described in Client to Server Interactions.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"sharedInbox\",\"label\":\"sharedInbox\"},\"predicate\":{\"property_definition_id\":\"serves\",\"label\":\"serves\"},\"object\":{\"kind\":\"individual\",\"id\":\"wide-delivery-of-public-activities\",\"label\":\"wide delivery of publicly addressed activities\"},\"confidence\":0.7,\"provenance\":{\"text_offset_start\":1480,\"text_offset_end\":1596,\"raw\":\"An optional endpoint used for wide delivery of publicly addressed activities and activities sent to followers.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"proxyUrl\",\"label\":\"proxyUrl\"},\"predicate\":{\"property_definition_id\":\"serves\",\"label\":\"serves\"},\"object\":{\"kind\":\"individual\",\"id\":\"remote-object-access\",\"label\":\"client access to authenticated remote ActivityStreams objects\"},\"confidence\":0.7,\"provenance\":{\"text_offset_start\":760,\"text_offset_end\":880,\"raw\":\"Endpoint URI so this actor's clients may access remote ActivityStreams objects which require authentication to access.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"oauthAuthorizationEndpoint\",\"label\":\"oauthAuthorizationEndpoint\"},\"predicate\":{\"property_definition_id\":\"depends-on\",\"label\":\"depends-on\"},\"object\":{\"kind\":\"individual\",\"id\":\"oauth-2-bearer-tokens\",\"label\":\"OAuth 2.0 bearer tokens\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":1010,\"text_offset_end\":1200,\"raw\":\"If OAuth 2.0 bearer tokens RFC6749 RFC6750 are being used for authenticating client to server interactions, this endpoint specifies a URI at which a browser-authenticated user may obtain a new authorization grant.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"de-dup-by-activity-id\",\"label\":\"De-duplication by comparing activity id\"},\"predicate\":{\"property_definition_id\":\"specializes\",\"label\":\"specializes\"},\"object\":{\"kind\":\"individual\",\"id\":\"server-must-deduplicate\",\"label\":\"Server must de-duplicate inbox activities\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":1990,\"text_offset_end\":2110,\"raw\":\"Such deduplication *MUST* be performed by comparing the `id` of the activities and dropping any activities already seen.\"}}]}",
-    "tokens_in": 4088,
-    "tokens_out": 3956,
+  "1759535c9c60cdd9336ceec7a1a0b941646dd44805e1631f82d8c49aa7c5b219": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"POST to inbox for server-to-server federation only\", \"label\": \"POST to inbox for server-to-server federation only\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Server to server federated API\", \"label\": \"Server to server federated API\"},\n      \"confidence\": 0.4,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"You can POST to someone's inbox to send them a message (server-to-server / federation only... this *is* federation!)\"}\n    }\n  ]\n}\n```\n\nThis is a low-confidence triple. The text describes the inbox POST as server-to-server federation and separately describes a \"federated server to server API,\" but it never explicitly links the two. The other operations and individuals (the outbox, the actors, and the Working Group) have no relation in the allowed predicate lists that the text states, so I omitted them. The offsets are placeholders, since I did not compute exact character positions in the source text.",
+    "tokens_in": 3873,
+    "tokens_out": 2108,
     "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
+    "finish_reason": "end_turn"
   },
-  "974e02babba3ba859a4c84455dc926f8e91134a73ecba3bcae49da7f16d4bf2b": {
-    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"Outbox\",\"label\":\"Outbox\"},\"predicate\":{\"property_definition_id\":\"serves\",\"label\":\"serves\"},\"object\":{\"kind\":\"individual\",\"id\":\"Client to server interaction\",\"label\":\"Client to server interaction\"},\"confidence\":0.7,\"provenance\":{\"text_offset_start\":1480,\"text_offset_end\":1600,\"raw\":\"Client to server interaction takes place through clients posting Activities to an actor's outbox.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"201 Created response\",\"label\":\"201 Created response\"},\"predicate\":{\"property_definition_id\":\"composes\",\"label\":\"composes\"},\"object\":{\"kind\":\"individual\",\"id\":\"Location header\",\"label\":\"Location header\"},\"confidence\":0.75,\"provenance\":{\"text_offset_start\":2380,\"text_offset_end\":2516,\"raw\":\"Servers *MUST* return a `201 Created` HTTP code, and unless the activity is transient, *MUST* include the new `id` in the `Location` header.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"sharedInbox endpoint\",\"label\":\"sharedInbox endpoint\"},\"predicate\":{\"property_definition_id\":\"serves\",\"label\":\"serves\"},\"object\":{\"kind\":\"individual\",\"id\":\"Efficient shared delivery of public posts\",\"label\":\"efficient shared delivery of public posts\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":880,\"text_offset_end\":1000,\"raw\":\"actors *MAY* have a `sharedInbox` endpoint which is available for efficient shared delivery of public posts\"}}]}",
-    "tokens_in": 3358,
-    "tokens_out": 2194,
+  "6290e405ed3994f0ec5a43255d0a2de046b5e182ea42045c65dfb6c9e2fab67b": {
+    "content": "```json\n{\"triples\": []}\n```",
+    "tokens_in": 3005,
+    "tokens_out": 530,
     "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
+    "finish_reason": "end_turn"
   },
-  "a361a6dae74ff6b29768afd01e7b679a815890c66325b842c18294a2977e2b08": {
-    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"Clients should retrieve attached object actors\",\"label\":\"Clients should retrieve attached object actors\"},\"predicate\":{\"property_definition_id\":\"specializes\",\"label\":\"specializes\"},\"object\":{\"kind\":\"individual\",\"id\":\"Clients address new activities appropriately\",\"label\":\"Clients address new activities appropriately\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":560,\"text_offset_end\":760,\"raw\":\"Clients *SHOULD* look at any objects attached to the new Activity via the `object`, `target`, `inReplyTo` and/or `tag` fields, retrieve *their* `actor` or `attributedTo` properties\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Clients may recurse with limit\",\"label\":\"Clients may recurse with limit\"},\"predicate\":{\"property_definition_id\":\"specializes\",\"label\":\"specializes\"},\"object\":{\"kind\":\"individual\",\"id\":\"Clients should retrieve attached object actors\",\"label\":\"Clients should retrieve attached object actors\"},\"confidence\":0.45,\"provenance\":{\"text_offset_start\":762,\"text_offset_end\":868,\"raw\":\"Clients *MAY* recurse through attached objects, but if doing so, *SHOULD* set a limit for this recursion.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Clients may let user amend addressing\",\"label\":\"Clients may let user amend addressing\"},\"predicate\":{\"property_definition_id\":\"specializes\",\"label\":\"specializes\"},\"object\":{\"kind\":\"individual\",\"id\":\"Clients address new activities appropriately\",\"label\":\"Clients address new activities appropriately\"},\"confidence\":0.45,\"provenance\":{\"text_offset_start\":1000,\"text_offset_end\":1076,\"raw\":\"Clients *MAY* give the user the chance to amend this addressing in the UI.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Server copies object addressing to Create\",\"label\":\"Server copies object addressing to Create\"},\"predicate\":{\"property_definition_id\":\"specializes\",\"label\":\"specializes\"},\"object\":{\"kind\":\"individual\",\"id\":\"Server copies recipients between Create and object\",\"label\":\"Server copies recipients between Create and object\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":4600,\"text_offset_end\":4740,\"raw\":\"Any `to`, `bto`, `cc`, `bcc`, and `audience` properties specified on the object *MUST* be copied over to the new Create activity by the server.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Server must accept objects for creation\",\"label\":\"Server must accept objects for creation\"},\"predicate\":{\"property_definition_id\":\"aggregates\",\"label\":\"aggregates\"},\"object\":{\"kind\":\"individual\",\"id\":\"Server attaches object to Create activity\",\"label\":\"Server attaches object to Create activity\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":4300,\"text_offset_end\":4480,\"raw\":\"The server *MUST* accept a valid ActivityStreams object that isn't a subtype of `Activity` in the POST request to the outbox. The server then *MUST* attach this object as the `object` of a Create Activity.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Server must accept objects for creation\",\"label\":\"Server must accept objects for creation\"},\"predicate\":{\"property_definition_id\":\"aggregates\",\"label\":\"aggregates\"},\"object\":{\"kind\":\"individual\",\"id\":\"Server attaches ids to non-transient objects\",\"label\":\"Server attaches ids to non-transient objects\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":4482,\"text_offset_end\":4580,\"raw\":\"For non-transient objects, the server *MUST* attach an `id` to both the wrapping `Create` and its wrapped `Object`.\"}}]}",
-    "tokens_in": 2812,
-    "tokens_out": 3614,
+  "ebd3e6ea14f9e42b912fe97ce8fa36aed47e3d764236abc3230d3e63746a09ff": {
+    "content": "```json\n{\"triples\": []}\n```",
+    "tokens_in": 3826,
+    "tokens_out": 743,
     "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
+    "finish_reason": "end_turn"
   },
-  "35c4dcc50cf6576d15147faacc8878b4d094795aa5c6b4f3dfe775b18fc93384": {
-    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"Block prevents interaction\",\"label\":\"Block prevents interaction\"},\"predicate\":{\"property_definition_id\":\"realizes\",\"label\":\"realizes\"},\"object\":{\"kind\":\"individual\",\"id\":\"prevent blocked actor interaction\",\"label\":\"prevent blocked actor interaction\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":2890,\"text_offset_end\":2990,\"raw\":\"The server *SHOULD* prevent the blocked user from interacting with any object posted by the actor.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Add target ownership check\",\"label\":\"Add target ownership check\"},\"predicate\":{\"property_definition_id\":\"references\",\"label\":\"references\"},\"object\":{\"kind\":\"individual\",\"id\":\"target collection\",\"label\":\"target collection\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":1480,\"text_offset_end\":1582,\"raw\":\"the `target` is not owned by the receiving server, and thus they are not authorized to update it.\"}}]}",
-    "tokens_in": 3946,
-    "tokens_out": 2617,
+  "5edd9b10e62aa3385cd5fe0043b12d64e5d86cd3f5508ec5a12d35b38576530f": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"De-duplication by comparing activity id\", \"label\": \"De-duplication by comparing activity id\"},\n      \"predicate\": {\"property_definition_id\": \"specializes\", \"label\": \"specializes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Server must de-duplicate inbox activities\", \"label\": \"Server must de-duplicate inbox activities\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\n        \"text_offset_start\": 2960,\n        \"text_offset_end\": 3080,\n        \"raw\": \"Such deduplication *MUST* be performed by comparing the `id` of the activities and dropping any activities already seen.\"\n      }\n    }\n  ]\n}\n```\n\nThe text mostly describes the Outbox, Inbox, sharedInbox, and endpoint properties, but the allowed predicates for those subject classes don't target any of the other listed individuals, so I omitted them. The one triple above is a weaker inference: the id-comparison requirement appears to refine the general de-duplication requirement. The character offsets are estimates.",
+    "tokens_in": 3930,
+    "tokens_out": 2114,
     "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
+    "finish_reason": "end_turn"
   },
-  "aa5f43c261a914f5f890dffaa7ff60a78d9d92199bbeba7e081e400551223eb1": {
-    "content": "{\"triples\":[]}",
-    "tokens_in": 3927,
-    "tokens_out": 638,
+  "35457755e456630c38b87affc66327b9e1b8b2d40339c1b16fc17fba85e79757": {
+    "content": "```json\n{\"triples\": []}\n```",
+    "tokens_in": 3200,
+    "tokens_out": 652,
     "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
+    "finish_reason": "end_turn"
   },
-  "5057a168cd564a2e0d05d7d9bb1c74a17b5c7cf658b7e4ef30bfaa6876596534": {
-    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"Accepted Follow adds to Following Collection\",\"label\":\"Accepted Follow adds to Following Collection\"},\"predicate\":{\"property_definition_id\":\"accesses\",\"label\":\"accesses\"},\"object\":{\"kind\":\"individual\",\"id\":\"Following Collection\",\"label\":\"Following Collection\"},\"confidence\":0.8,\"provenance\":{\"text_offset_start\":0,\"text_offset_end\":0,\"raw\":\"If the `object` of an `Accept` received to an **inbox** is a `Follow` activity previously sent by the receiver, the server *SHOULD* add the `actor` to the receiver's Following Collection.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Add places object in target collection\",\"label\":\"Add places object in target collection\"},\"predicate\":{\"property_definition_id\":\"accesses\",\"label\":\"accesses\"},\"object\":{\"kind\":\"individual\",\"id\":\"target collection\",\"label\":\"target collection\"},\"confidence\":0.8,\"provenance\":{\"text_offset_start\":0,\"text_offset_end\":0,\"raw\":\"the server *SHOULD* add the `object` to the collection specified in the `target` property\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Server deletion of represented object\",\"label\":\"Server deletion of represented object\"},\"predicate\":{\"property_definition_id\":\"accesses\",\"label\":\"accesses\"},\"object\":{\"kind\":\"individual\",\"id\":\"object representation\",\"label\":\"object representation\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":0,\"text_offset_end\":0,\"raw\":\"the server receiving the delete activity *SHOULD* remove its representation of the `object` with the same `id`\"}}]}",
-    "tokens_in": 3686,
-    "tokens_out": 2004,
+  "537cb9bf30a0e0b7cd259be0d24a851dbcd9f88e3bdedab2817dfe24e2734f30": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"server-copies-object-addressing-to-create\", \"label\": \"Server copies object addressing to Create\"},\n      \"predicate\": {\"property_definition_id\": \"specializes\", \"label\": \"specializes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"server-copies-recipients-between-create-and-object\", \"label\": \"Server copies recipients between Create and object\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 2150, \"text_offset_end\": 2290, \"raw\": \"Any `to`, `bto`, `cc`, `bcc`, and `audience` properties specified on the object *MUST* be copied over to the new Create activity by the server.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"server-must-accept-objects-for-creation\", \"label\": \"Server must accept objects for creation\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"server-attaches-object-to-create-activity\", \"label\": \"Server attaches object to Create activity\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 1850, \"text_offset_end\": 1925, \"raw\": \"The server then *MUST* attach this object as the `object` of a Create Activity.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"server-must-accept-objects-for-creation\", \"label\": \"Server must accept objects for creation\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"server-attaches-ids-to-non-transient-objects\", \"label\": \"Server attaches ids to non-transient objects\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 1930, \"text_offset_end\": 2010, \"raw\": \"For non-transient objects, the server *MUST* attach an `id` to both the wrapping `Create` and its wrapped `Object`.\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 2654,
+    "tokens_out": 2876,
     "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
+    "finish_reason": "end_turn"
   },
-  "ec794c78591f139d8de86ef123dbefaae491da1370b1a40b8c28d2ee4c253ad4": {
-    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"rate-limiting-prevents-client-dos\",\"label\":\"Rate limiting prevents client denial-of-service\"},\"predicate\":{\"property_definition_id\":\"satisfies\",\"label\":\"satisfies\"},\"object\":{\"kind\":\"individual\",\"id\":\"rate-limit-client-submissions\",\"label\":\"Rate limit client submissions\"},\"confidence\":0.7,\"provenance\":{\"text_offset_start\":560,\"text_offset_end\":680,\"raw\":\"1. It prevents malicious clients from conducting denial-of-service attacks on the server.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"rate-limit-client-submissions\",\"label\":\"Rate limit client submissions\"},\"predicate\":{\"property_definition_id\":\"realizes\",\"label\":\"realizes\"},\"object\":{\"kind\":\"individual\",\"id\":\"rate-limiting-avoids-peer-protections\",\"label\":\"Rate limiting avoids triggering peer protections\"},\"confidence\":0.75,\"provenance\":{\"text_offset_start\":682,\"text_offset_end\":810,\"raw\":\"It ensures that the server will not distribute so many activities that it triggers another server's denial-of-service protections.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"servers-protect-federated-dos\",\"label\":\"Servers protect against federated denial-of-service\"},\"predicate\":{\"property_definition_id\":\"realizes\",\"label\":\"realizes\"},\"object\":{\"kind\":\"individual\",\"id\":\"extra-care-side-effects\",\"label\":\"Extra care around side-effect activities\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":230,\"text_offset_end\":336,\"raw\":\"Servers should be especially careful to implement this protection around activities that involve side effects.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"avoid-overloading-other-servers\",\"label\":\"Avoid overloading other servers\"},\"predicate\":{\"property_definition_id\":\"influence\",\"label\":\"influence\"},\"object\":{\"kind\":\"individual\",\"id\":\"servers-protect-federated-dos\",\"label\":\"Servers protect against federated denial-of-service\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":338,\"text_offset_end\":450,\"raw\":\"Servers *SHOULD* also take care not to overload servers with submissions, for example by using an exponential backoff strategy.\"}}]}",
-    "tokens_in": 1787,
-    "tokens_out": 3228,
+  "d252313dfa36277f40137e31053dcb4448d176c893d73cc6f018bd9dea9cd6e9": {
+    "content": "```json\n{\"triples\": []}\n```",
+    "tokens_in": 3788,
+    "tokens_out": 1224,
     "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
+    "finish_reason": "end_turn"
+  },
+  "c38fce57ca0e28993d2b76f23e33bfc760ba6a3f312d2a4aabe219dfa2a23209": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Same-origin check for updates\", \"label\": \"Same-origin check for updates\"},\n      \"predicate\": {\"property_definition_id\": \"specializes\", \"label\": \"specializes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Update must be authorized\", \"label\": \"Update must be authorized\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"At minimum, this may be done by ensuring that the `Update` and its `object` are of same origin.\"}\n    }\n  ]\n}\n```\n\nThe text supports only one clear relationship among the listed individuals. The same-origin check is presented as a minimum way to meet the requirement that an Update be authorized, so I've mapped it as a specialization. The offsets are placeholders and were not computed against the source text, so they should be recomputed before use.",
+    "tokens_in": 3769,
+    "tokens_out": 1122,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c51f8fa1222a4319e5c4b886433b8db2fc9db63515afec98eb769d8644e66c01": {
+    "content": "```json\n{\"triples\": []}\n```\n\nNone of the listed individuals are connected by a relationship the text states outright. The text describes each behavior (delete, follow, accept, reject, add, recursion limits, trust) separately, and none of its sentences ties one listed individual to another through an allowed predicate such as satisfies, realizes, or specializes.",
+    "tokens_in": 3528,
+    "tokens_out": 1199,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "02b4b7509f7d16c94f43bc1908b0e8955886476fd3f04a42737718598aaa8472": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Servers protect against federated denial-of-service\", \"label\": \"Servers protect against federated denial-of-service\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Extra care around side-effect activities\", \"label\": \"Extra care around side-effect activities\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 320, \"text_offset_end\": 440, \"raw\": \"Servers should be especially careful to implement this protection around activities that involve side effects.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Servers protect against federated denial-of-service\", \"label\": \"Servers protect against federated denial-of-service\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Avoid overloading other servers\", \"label\": \"Avoid overloading other servers\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 441, \"text_offset_end\": 514, \"raw\": \"Servers *SHOULD* also take care not to overload servers with submissions\"},\n      \"note\": \"placeholder\"\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Rate limit client submissions\", \"label\": \"Rate limit client submissions\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Rate limiting avoids triggering peer protections\", \"label\": \"Rate limiting avoids triggering peer protections\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 640, \"text_offset_end\": 760, \"raw\": \"It ensures that the server will not distribute so many activities that it triggers another server's denial-of-service protections.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Rate limiting prevents client denial-of-service\", \"label\": \"Rate limiting prevents client denial-of-service\"},\n      \"predicate\": {\"property_definition_id\": \"satisfies\", \"label\": \"satisfies\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Rate limit client submissions\", \"label\": \"Rate limit client submissions\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 540, \"text_offset_end\": 660, \"raw\": \"It prevents malicious clients from conducting denial-of-service attacks on the server.\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 1629,
+    "tokens_out": 2641,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
   },
   "24d39925a24c54f4d41bc73835a0dfdf0126b2b45b4c78410a7ee431de3fa405": {
     "content": "```json\n{\"individuals\": [\n{\"item\": 1, \"attributes\": {\"documentation\": \"A federated server to server API for delivering notifications and content.\"}},\n{\"item\": 2, \"attributes\": {\"documentation\": \"Organization that published this document as a Recommendation and produced the specification.\"}},\n{\"item\": 3, \"attributes\": {\"description\": \"A user's representation on a server via their account. ActivityPub actors are generally one of the ActivityStreams Actor Types, but they don't have to be.\"}},\n{\"item\": 4, \"attributes\": {\"documentation\": \"An ActivityStreams OrderedCollection of all messages produced by an actor. Clients POST Activities to it to send messages. It is discovered through the actor profile's outbox property and is publicly viewable.\"}},\n{\"item\": 6, \"attributes\": {\"documentation\": \"A friend of Alyssa who wants to catch up with her.\"}},\n{\"item\": 7, \"attributes\": {\"http_method\": \"POST\", \"summary\": \"Send a message to someone's inbox (server-to-server federation only)\"}},\n{\"item\": 8, \"attributes\": {\"http_method\": \"GET\", \"summary\": \"Read your latest messages from your inbox (client-to-server)\"}},\n{\"item\": 9, \"attributes\": {\"http_method\": \"POST\", \"summary\": \"Send messages to the world by posting to your outbox (client-to-server)\"}},\n{\"item\": 10, \"attributes\": {\"http_method\": \"GET\", \"summary\": \"See messages someone has posted to their outbox (those you are authorized to see)\"}},\n{\"item\": 11, \"attributes\": {\"description\": \"Actor with the identifier https://chatty.example/ben/\"}},\n{\"item\": 12, \"attributes\": {\"description\": \"Actor with the identifier https://social.example/alyssa/\"}},\n{\"item\": 13, \"attributes\": {\"documentation\": \"A server to server protocol, also called the Federation Protocol.\"}},\n{\"item\": 14, \"attributes\": {\"documentation\": \"Implementers SHOULD include the ActivityPub context in their object definitions.\"}},\n{\"item\": 15, \"attributes\": {\"documentation\": \"Servers SHOULD validate the content they receive to avoid content spoofing attacks.\"}},\n{\"item\": 16, \"attributes\": {\"description\": \"The object's unique global identifier (unless the object is transient, in which case the id MAY be omitted).\"}},\n{\"item\": 17, \"attributes\": {\"description\": \"ActivityPub extends the Object by supplying the source property.\"}},\n{\"item\": 18, \"attributes\": {\"description\": \"A link to an ActivityStreams collection of the actors that this actor is following.\"}},\n{\"item\": 19, \"attributes\": {\"documentation\": \"Identifiers MUST be provided for activities posted in server to server communication, unless the activity is intentionally transient.\"}},\n{\"item\": 20, \"attributes\": {\"documentation\": \"A server receiving an object posted to the outbox with no specified id SHOULD allocate an object ID in the actor's namespace.\"}}\n]}\n```",

@@ -27,38 +27,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "89f6d6f92505bd7876b354aa70f1e0b19118715ff99d770cc7d921892833004f": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20250,
-    "tokens_out": 19,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "50ca4af3a3013a0740c556e55544c413fdd79b06faaf355df872c88278990f66": {
     "content": "{\"class\": \"none\", \"confidence\": 0.9}",
     "tokens_in": 20019,
     "tokens_out": 51,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "1643ceb93e08bf3da5b475f2a243b54c61d878e843b9747f00176a93cff0651f": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20220,
-    "tokens_out": 57,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "67de467e04de47320de900dde2fe4bcd1aca652c080a024c14cfa778b5d5860e": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20209,
-    "tokens_out": 139,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "a16f6cbd76bdf2dbb58ef215ee5ea638da5951a738a0cd5c9bbc0c02c90d576d": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20258,
-    "tokens_out": 108,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -69,10 +41,38 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "577159ec659472406c350623f44f59682bdd8327b5b4a4ba28684c8dd82c0183": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20272,
-    "tokens_out": 189,
+  "67de467e04de47320de900dde2fe4bcd1aca652c080a024c14cfa778b5d5860e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20209,
+    "tokens_out": 139,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "89f6d6f92505bd7876b354aa70f1e0b19118715ff99d770cc7d921892833004f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20250,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "1643ceb93e08bf3da5b475f2a243b54c61d878e843b9747f00176a93cff0651f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20220,
+    "tokens_out": 57,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "a16f6cbd76bdf2dbb58ef215ee5ea638da5951a738a0cd5c9bbc0c02c90d576d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20258,
+    "tokens_out": 108,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "4960aae61214a40cfefcc8cc120bbb799a14359c1f1b3e28311a19d317a16c78": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20249,
+    "tokens_out": 427,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -83,13 +83,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "203ea10087dfaeae7ba3b02932c161b90675b2cf1ef80f8cf6981749fb71187b": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20285,
-    "tokens_out": 124,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "22c7d6516ab4efe917f5bd16b1f26d0936900cb33ddfec728cd9cc823de1e8f6": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20262,
@@ -97,17 +90,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "577159ec659472406c350623f44f59682bdd8327b5b4a4ba28684c8dd82c0183": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20272,
+    "tokens_out": 189,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "203ea10087dfaeae7ba3b02932c161b90675b2cf1ef80f8cf6981749fb71187b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20285,
+    "tokens_out": 124,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "842d0139555cb1e80b83dde33271abc97751c545b1afecadb0e52c3dd68b3464": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20285,
     "tokens_out": 199,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "4960aae61214a40cfefcc8cc120bbb799a14359c1f1b3e28311a19d317a16c78": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20249,
-    "tokens_out": 427,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -122,6 +122,13 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20297,
     "tokens_out": 101,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "ea29400b8de866079de7c45f90ce8478dbafca6172f755128b476827489df756": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20306,
+    "tokens_out": 143,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -146,13 +153,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "ea29400b8de866079de7c45f90ce8478dbafca6172f755128b476827489df756": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20306,
-    "tokens_out": 143,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "dc92bd0a84ec8b4efae2aab12000e75c75ce894b760a08abc20badfc9905013f": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20302,
@@ -164,6 +164,20 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20242,
     "tokens_out": 103,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "5ad896a49c67d322e4e7dbae20a6f6118a0de485c3f2f2bf7c19a0158f6b83b0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20241,
+    "tokens_out": 338,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "5ffce31e628d5fb8c3af9963123324d49106b68ff246ae8846816fee37958a0a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20221,
+    "tokens_out": 190,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -188,20 +202,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "5ffce31e628d5fb8c3af9963123324d49106b68ff246ae8846816fee37958a0a": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20221,
-    "tokens_out": 190,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "5ad896a49c67d322e4e7dbae20a6f6118a0de485c3f2f2bf7c19a0158f6b83b0": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
-    "tokens_in": 20241,
-    "tokens_out": 338,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "338b146963991050031b7ccf6fab297a80579d5a9c100562f547f05ee8aa07b4": {
     "content": "{\"class\": \"none\", \"confidence\": 0.6}",
     "tokens_in": 19946,
@@ -216,38 +216,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "0563d236f4296e4368056fe1a0ea2c643b16c77e68a72e048a9e082671bb40a7": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20012,
-    "tokens_out": 75,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "02745fd5aa20ca03723b44308e64aa174a040bb52d5768e729554a6dd4c7cf69": {
     "content": "{\"class\": \"none\", \"confidence\": 0.6}",
     "tokens_in": 19983,
     "tokens_out": 320,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "fdc4c57085fe866e2b91614dba3d0d11ee954fa142ab0cd3703796f6871b1664": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 19845,
-    "tokens_out": 67,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "c06352f474954d74879549c2c3f30ea504c79122059613e86363674443023c79": {
-    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.4}",
-    "tokens_in": 20084,
-    "tokens_out": 301,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "89872d9499e214ae1bb46d2f5051051fcd9044608f7590a61b27d5efcf44b654": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20237,
-    "tokens_out": 132,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -258,6 +230,13 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "89872d9499e214ae1bb46d2f5051051fcd9044608f7590a61b27d5efcf44b654": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20237,
+    "tokens_out": 132,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "5569d6cecee0f87ddcbff9dcb33386cbfe2f4739e037309b15ec117ba562abbc": {
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
     "tokens_in": 20270,
@@ -265,17 +244,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "65fc9afc35c878a88a6d5386967d19b02d0b8c347968cf733179e99233821b3a": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20302,
-    "tokens_out": 196,
+  "0563d236f4296e4368056fe1a0ea2c643b16c77e68a72e048a9e082671bb40a7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20012,
+    "tokens_out": 75,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "cb7613a900395e9a93ec1d409b801ce68b036cdd3602cdc04e3da945d231b706": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20304,
-    "tokens_out": 221,
+  "c06352f474954d74879549c2c3f30ea504c79122059613e86363674443023c79": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.4}",
+    "tokens_in": 20084,
+    "tokens_out": 301,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "fdc4c57085fe866e2b91614dba3d0d11ee954fa142ab0cd3703796f6871b1664": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19845,
+    "tokens_out": 67,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -293,10 +279,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "b36b2143829715b9b2a4dfcdb5dbc91c31976e4ed9363728e03795c073e99a3a": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20094,
-    "tokens_out": 198,
+  "65fc9afc35c878a88a6d5386967d19b02d0b8c347968cf733179e99233821b3a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20302,
+    "tokens_out": 196,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "cb7613a900395e9a93ec1d409b801ce68b036cdd3602cdc04e3da945d231b706": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20304,
+    "tokens_out": 221,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -307,31 +300,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "b36b2143829715b9b2a4dfcdb5dbc91c31976e4ed9363728e03795c073e99a3a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20094,
+    "tokens_out": 198,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "48a0ea3535f430ef5ba082dd1e7a4cc3973bb66f6093886db6d8acd4935764e7": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20052,
     "tokens_out": 132,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "1691f0e64c02f2a4122a47becf54e27599e63ae2ebcf343887247adab232ee08": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 19924,
-    "tokens_out": 70,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "a26f1dd18c45e4095dca3111551236d917a92d64b5540d90b2d7c121c8a46f64": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 19965,
-    "tokens_out": 122,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "4987240af415e93506f9cd9edc0a32817e7c85eebc5a4bcdd5a10d8e60502be3": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20054,
-    "tokens_out": 160,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -349,66 +328,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "713a21427c0501832b6bf31f8f63a664034a7538a7243837c74440adeac21dcd": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20108,
-    "tokens_out": 128,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "ea854a656659b41798b70429a1fe11a6961582bdda8ec7c5d77c2e742037d8a7": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20255,
-    "tokens_out": 188,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "8291a3ed6517a83917fa596638bf1923a18b347f521d5fa362532285b08d7e0b": {
+  "a26f1dd18c45e4095dca3111551236d917a92d64b5540d90b2d7c121c8a46f64": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20152,
-    "tokens_out": 175,
+    "tokens_in": 19965,
+    "tokens_out": 122,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "3189eb5b4124a2f5d3a945fef942c95abbb26b040abbaf753dc1d50cca27e487": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20227,
-    "tokens_out": 141,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "d434a9186f519e3a344e8f42137168afd7e62456670db516319372fda08c1615": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20268,
-    "tokens_out": 270,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "f12bd12b968d4267a7e18b71c9774bfb695789bf3ca42344b01cb67d6de729bb": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20238,
-    "tokens_out": 142,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "d852efd17771fe2e872aef97f11cd985178d27a9e6da9dd312b764b580ddf959": {
+  "1691f0e64c02f2a4122a47becf54e27599e63ae2ebcf343887247adab232ee08": {
     "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20219,
-    "tokens_out": 71,
+    "tokens_in": 19924,
+    "tokens_out": 70,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "58f59188c02b52d5e0a16a2cfb21e6dadab658ac734956454e51fa48408b20b4": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20217,
-    "tokens_out": 139,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "0f46129210e512bde6fc1a52b78cfb42b4a8cb3e3167c7e83ec1fa12381314ae": {
+  "4987240af415e93506f9cd9edc0a32817e7c85eebc5a4bcdd5a10d8e60502be3": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20213,
-    "tokens_out": 169,
+    "tokens_in": 20054,
+    "tokens_out": 160,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -419,10 +356,59 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "bbd74464f92bdca310432baf8956513717f0391471f9387d5ee4c4855483139c": {
+  "8291a3ed6517a83917fa596638bf1923a18b347f521d5fa362532285b08d7e0b": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20270,
-    "tokens_out": 89,
+    "tokens_in": 20152,
+    "tokens_out": 175,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "d434a9186f519e3a344e8f42137168afd7e62456670db516319372fda08c1615": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20268,
+    "tokens_out": 270,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "3189eb5b4124a2f5d3a945fef942c95abbb26b040abbaf753dc1d50cca27e487": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20227,
+    "tokens_out": 141,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "f12bd12b968d4267a7e18b71c9774bfb695789bf3ca42344b01cb67d6de729bb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20238,
+    "tokens_out": 142,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "58f59188c02b52d5e0a16a2cfb21e6dadab658ac734956454e51fa48408b20b4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20217,
+    "tokens_out": 139,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "713a21427c0501832b6bf31f8f63a664034a7538a7243837c74440adeac21dcd": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20108,
+    "tokens_out": 128,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "0f46129210e512bde6fc1a52b78cfb42b4a8cb3e3167c7e83ec1fa12381314ae": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20213,
+    "tokens_out": 169,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "d852efd17771fe2e872aef97f11cd985178d27a9e6da9dd312b764b580ddf959": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20219,
+    "tokens_out": 71,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -440,17 +426,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "7f012e8d19e4c502712870a5ce756242c6b80f81d4b2f73dfceaf3ffdbf7314e": {
+  "bbd74464f92bdca310432baf8956513717f0391471f9387d5ee4c4855483139c": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20260,
-    "tokens_out": 72,
+    "tokens_in": 20270,
+    "tokens_out": 89,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "5ab1ff2a455fa6b3cc11f1ca4cbf21038476d69fabea6396b7a3f5176c1719da": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20260,
-    "tokens_out": 66,
+  "ea854a656659b41798b70429a1fe11a6961582bdda8ec7c5d77c2e742037d8a7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20255,
+    "tokens_out": 188,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -468,6 +454,13 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "5ab1ff2a455fa6b3cc11f1ca4cbf21038476d69fabea6396b7a3f5176c1719da": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20260,
+    "tokens_out": 66,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "1181a4394bc8d1186f2c5f019a802ab32425a7c8a2812846ba5c2616f40381d9": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20083,
@@ -482,10 +475,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "54962fa3fd61eab8af8e2fa2caaa64a9afb2e31dc9463b1a51cc1c3de969e946": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
-    "tokens_in": 20186,
-    "tokens_out": 54,
+  "7f012e8d19e4c502712870a5ce756242c6b80f81d4b2f73dfceaf3ffdbf7314e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20260,
+    "tokens_out": 72,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -496,10 +489,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "1b4603bd31b17855eda75d22658e9609548f3707cf1d21c07ec1462817acf73d": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20229,
-    "tokens_out": 129,
+  "762812f35137c39e4614a2952082fbc058c267903fd4425249cde66286c78586": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.4}",
+    "tokens_in": 20184,
+    "tokens_out": 415,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -510,17 +503,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "762812f35137c39e4614a2952082fbc058c267903fd4425249cde66286c78586": {
-    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.4}",
-    "tokens_in": 20184,
-    "tokens_out": 415,
+  "1b4603bd31b17855eda75d22658e9609548f3707cf1d21c07ec1462817acf73d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20229,
+    "tokens_out": 129,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "65519325dbe9735916d6729edad6ce3f8181e654190f9b927912d82f90a95e89": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20221,
-    "tokens_out": 295,
+  "4ead82acea82d4db67a4a908077b736f0c0c4ba890c85dad6a24834c2a8957b0": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
+    "tokens_in": 20219,
+    "tokens_out": 291,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -531,10 +524,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "4ead82acea82d4db67a4a908077b736f0c0c4ba890c85dad6a24834c2a8957b0": {
-    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
-    "tokens_in": 20219,
-    "tokens_out": 291,
+  "65519325dbe9735916d6729edad6ce3f8181e654190f9b927912d82f90a95e89": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20221,
+    "tokens_out": 295,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "54962fa3fd61eab8af8e2fa2caaa64a9afb2e31dc9463b1a51cc1c3de969e946": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
+    "tokens_in": 20186,
+    "tokens_out": 54,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "5cebfddc45339148583a55e1a11f8095ae961cee68969f9c8e902525aea1693d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20199,
+    "tokens_out": 337,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -552,52 +559,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "5cebfddc45339148583a55e1a11f8095ae961cee68969f9c8e902525aea1693d": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20199,
-    "tokens_out": 337,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "7858cb5ec3deb13501d448b955d882566288f7a58c6509eb5fb0e8f68511f3e8": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20301,
     "tokens_out": 190,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "9655ae6ff9fcb42896782d7b81e19760f063017a4836e34714638aec8f53311c": {
-    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.7}",
-    "tokens_in": 20213,
-    "tokens_out": 158,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "b3633bbe728afa69a19df5e1811e6964162e992aa1332cb67017b50deecc8a8d": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20067,
-    "tokens_out": 147,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "5b37032551021b4bb05853457ff9540ffd2a0e0f5159de2676641f35564d9fb7": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 19921,
-    "tokens_out": 68,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "c356228ec9047deb78d00eb0678fe31aa8f8be762c413d0dcbfa13724b5c220f": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 19993,
-    "tokens_out": 69,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "0682bcdfe8a5fc820be67e7bcbab86ebf89a309a95925f52830d23b576ac7204": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20001,
-    "tokens_out": 64,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -608,24 +573,38 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "9655ae6ff9fcb42896782d7b81e19760f063017a4836e34714638aec8f53311c": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.7}",
+    "tokens_in": 20213,
+    "tokens_out": 158,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "5b37032551021b4bb05853457ff9540ffd2a0e0f5159de2676641f35564d9fb7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19921,
+    "tokens_out": 68,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "b3633bbe728afa69a19df5e1811e6964162e992aa1332cb67017b50deecc8a8d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20067,
+    "tokens_out": 147,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "0682bcdfe8a5fc820be67e7bcbab86ebf89a309a95925f52830d23b576ac7204": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20001,
+    "tokens_out": 64,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "38ac3ca4c4116c5413d6d5f12e1e16d419822672ed99a3e00ad5a97fcfbee0ab": {
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
     "tokens_in": 19996,
     "tokens_out": 172,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "095a481b60c4ac451f15d827480a4b4e6fd74f3c81b8ccbedf54ffd3c16a4a5c": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20275,
-    "tokens_out": 58,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "fa6c1beb3cf63f34c2452391ba24e841210e8d57ea92c2063c8783a64e0a8bd7": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20286,
-    "tokens_out": 86,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -643,10 +622,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "43a38171104da7555c19bfc1f4c09f3018549feaf4a2001dfa4ea2914dabd73f": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20032,
-    "tokens_out": 220,
+  "c356228ec9047deb78d00eb0678fe31aa8f8be762c413d0dcbfa13724b5c220f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19993,
+    "tokens_out": 69,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "fa6c1beb3cf63f34c2452391ba24e841210e8d57ea92c2063c8783a64e0a8bd7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20286,
+    "tokens_out": 86,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "095a481b60c4ac451f15d827480a4b4e6fd74f3c81b8ccbedf54ffd3c16a4a5c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20275,
+    "tokens_out": 58,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -657,31 +650,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "5dea09f3f79ad80e023bfed8c5439b25a3a519c053cb7109bc822478bad31971": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20205,
-    "tokens_out": 66,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "447e5929c31292c3b193a204e15311eb315a5e4f0840776e56acd5a052e01165": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20182,
-    "tokens_out": 91,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "11205180169547861441276ddf622008ce6429e3a8a4d8be1f66d01655fac5b8": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20128,
-    "tokens_out": 51,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "571a61dbcee3c3e700e459515f1fd6911f1b54cd039c297145fb9fb5499e5fde": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20278,
     "tokens_out": 125,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "43a38171104da7555c19bfc1f4c09f3018549feaf4a2001dfa4ea2914dabd73f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20032,
+    "tokens_out": 220,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -699,10 +678,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "11205180169547861441276ddf622008ce6429e3a8a4d8be1f66d01655fac5b8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20128,
+    "tokens_out": 51,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "5dea09f3f79ad80e023bfed8c5439b25a3a519c053cb7109bc822478bad31971": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20205,
+    "tokens_out": 66,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "179d53904fc096c8461358919c1692b944a9fc31c92d64a08380467f9f42133a": {
     "content": "{\"class\": \"technology.technologycollaboration\", \"confidence\": 0.5}",
     "tokens_in": 20065,
     "tokens_out": 394,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "447e5929c31292c3b193a204e15311eb315a5e4f0840776e56acd5a052e01165": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20182,
+    "tokens_out": 91,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -713,10 +713,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "3906a0dd8d652fb031f3bf5f1c3d5d091b777e6acc769edcbf61e2197633cffe": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.45}",
-    "tokens_in": 20054,
-    "tokens_out": 304,
+  "925da55340b805d056eea2c6222a332532d5c957d0406e9b3cfb7c5b13dc7dd3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20014,
+    "tokens_out": 238,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -727,38 +727,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "925da55340b805d056eea2c6222a332532d5c957d0406e9b3cfb7c5b13dc7dd3": {
+  "d74e1ac3c124f2e0eb8d57f04721cb581bd98db9d7b659968e94d8df9776cd06": {
     "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20014,
-    "tokens_out": 238,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "1151a8285fdee0c921f5b78d8aa9c1342e137ccf68d8f83bebf7a5c1eeb58e79": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 19953,
-    "tokens_out": 131,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "8ecac0430175077ce94bc0ef55b3ce4759a60c77769f29c93da5dd433ff336af": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 19958,
-    "tokens_out": 138,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "a2e64a2b7190ec1db4cc90689ae2007879a5f8c9a9bc6894eade72972615012d": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20078,
-    "tokens_out": 62,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "b6e4aac0000a4cf3c6528fa27ffcef56e7cc76ca577da099d1d30ad918625e3f": {
-    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.6}",
-    "tokens_in": 20141,
-    "tokens_out": 144,
+    "tokens_in": 20002,
+    "tokens_out": 264,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -769,10 +741,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "d74e1ac3c124f2e0eb8d57f04721cb581bd98db9d7b659968e94d8df9776cd06": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20002,
-    "tokens_out": 264,
+  "3906a0dd8d652fb031f3bf5f1c3d5d091b777e6acc769edcbf61e2197633cffe": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.45}",
+    "tokens_in": 20054,
+    "tokens_out": 304,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "8ecac0430175077ce94bc0ef55b3ce4759a60c77769f29c93da5dd433ff336af": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19958,
+    "tokens_out": 138,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "1151a8285fdee0c921f5b78d8aa9c1342e137ccf68d8f83bebf7a5c1eeb58e79": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19953,
+    "tokens_out": 131,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "1c13dc4cf669aac8896297d87dad49481f1ecc6cb77c203f315b27a29568c594": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.5}",
+    "tokens_in": 20231,
+    "tokens_out": 309,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -783,6 +776,20 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "b6e4aac0000a4cf3c6528fa27ffcef56e7cc76ca577da099d1d30ad918625e3f": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.6}",
+    "tokens_in": 20141,
+    "tokens_out": 144,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "a2e64a2b7190ec1db4cc90689ae2007879a5f8c9a9bc6894eade72972615012d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20078,
+    "tokens_out": 62,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "9a34efa1b4be625b05b5cf2643da84d9b4c05c723b997f4a6774090544703193": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20310,
@@ -790,17 +797,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "72a6b07c935215661c59dc9f00d428010abc54cdc168967d8fca60b95c4533e6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19966,
+    "tokens_out": 449,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "031cf3d29f6eb0b4cf314851f2e60a74cf9abb2abda7a5d9c0e32ccafa560f4c": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20219,
     "tokens_out": 132,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "1c13dc4cf669aac8896297d87dad49481f1ecc6cb77c203f315b27a29568c594": {
-    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.5}",
-    "tokens_in": 20231,
-    "tokens_out": 309,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -818,26 +825,19 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "72a6b07c935215661c59dc9f00d428010abc54cdc168967d8fca60b95c4533e6": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 19966,
-    "tokens_out": 449,
+  "2a422ebb9280c5aa0d0bd7387cba9f8412e60a78de374a3702a2d80c85ec1557": {
+    "content": "```json\n{\"triples\": []}\n```",
+    "tokens_in": 3081,
+    "tokens_out": 339,
     "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
+    "finish_reason": "end_turn"
   },
-  "84cc908bc9be03be3ce1c776a59c9e827281c2b7dac046680a086107ea084bde": {
-    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"Many services are harder with different tools and technologies\",\"label\":\"Many services are harder with different tools and technologies\"},\"predicate\":{\"property_definition_id\":\"associated-with\",\"label\":\"associated-with\"},\"object\":{\"kind\":\"individual\",\"id\":\"different tools and technologies\",\"label\":\"different tools and technologies\"},\"confidence\":0.8,\"provenance\":{\"text_offset_start\":3000,\"text_offset_end\":3118,\"raw\":\"Development and support of many services are more challenging if they are built with different tools and technologies\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Complexity is not eliminated by microservice re-implementation\",\"label\":\"Complexity is not eliminated by microservice re-implementation\"},\"predicate\":{\"property_definition_id\":\"associated-with\",\"label\":\"associated-with\"},\"object\":{\"kind\":\"individual\",\"id\":\"microservice re-implementation\",\"label\":\"microservice re-implementation\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":3900,\"text_offset_end\":4020,\"raw\":\"The complexity of a monolithic application does not disappear if it is re-implemented as a set of microservices.\"}}]}",
-    "tokens_in": 3239,
-    "tokens_out": 1345,
+  "35fcdc7138f89cc135c50ff5cff064a9c69f03d4a984dffe115c2d063a4f64f9": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"container\", \"label\": \"container\"},\n      \"predicate\": {\"property_definition_id\": \"composes\", \"label\": \"composes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"service proxy (sidecar proxy)\", \"label\": \"service proxy (sidecar proxy)\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"The service instance and sidecar proxy share a container\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 2145,
+    "tokens_out": 786,
     "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "3d3ceec78c02ff464172deba448f48515b17034ef0bcf3771af8be177d29c287": {
-    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"container\",\"label\":\"container\"},\"predicate\":{\"property_definition_id\":\"composes\",\"label\":\"composes\"},\"object\":{\"kind\":\"individual\",\"id\":\"service-proxy-sidecar-proxy\",\"label\":\"service proxy (sidecar proxy)\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":1040,\"text_offset_end\":1100,\"raw\":\"The service instance and sidecar proxy share a container\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"service-mesh\",\"label\":\"service mesh\"},\"predicate\":{\"property_definition_id\":\"aggregates\",\"label\":\"aggregates\"},\"object\":{\"kind\":\"individual\",\"id\":\"service-proxy-sidecar-proxy\",\"label\":\"service proxy (sidecar proxy)\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":880,\"text_offset_end\":1010,\"raw\":\"In a service mesh, each service instance is paired with an instance of a reverse proxy server, called a service proxy, sidecar proxy, or sidecar\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"stable-interfaces-avoid-coordinating-deployments\",\"label\":\"Stable interfaces avoid coordinating deployments\"},\"predicate\":{\"property_definition_id\":\"influence\",\"label\":\"influence\"},\"object\":{\"kind\":\"individual\",\"id\":\"avoid-coordinating-deployments\",\"label\":\"avoiding coordination of deployments across microservices\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":520,\"text_offset_end\":660,\"raw\":\"To avoid having to coordinate deployments across different microservices, Sam Newman suggests keeping the interfaces of microservices stable\"}}]}",
-    "tokens_in": 2303,
-    "tokens_out": 2674,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
+    "finish_reason": "end_turn"
   },
   "c55e442345076381aba9246a27060288221e1826ae95167cc5db783a6b4acd01": {
     "content": "```json\n{\"individuals\": [\n{\"item\": 1, \"attributes\": {\"documentation\": \"Microservices are generally characterized by a focus on modularity, with each service designed around a specific business capability.\"}},\n{\"item\": 2, \"attributes\": {\"documentation\": \"Services form information barriers.\"}},\n{\"item\": 3, \"attributes\": {\"documentation\": \"Development and support of many services are more challenging if they are built with different tools and technologies.\"}},\n{\"item\": 4, \"attributes\": {\"documentation\": \"The complexity of a monolithic application does not disappear if it is re-implemented as a set of microservices.\"}},\n{\"item\": 5, \"attributes\": {\"documentation\": \"The choice of relationship should balance the principles of DDD with the system's business goals, technical constraints, and operational requirements.\"}},\n{\"item\": 6, \"attributes\": {\"documentation\": \"Microservice interfaces should be kept stable, with backwards-compatible changes made as interfaces evolve.\"}},\n{\"item\": 7, \"attributes\": {\"documentation\": \"In a service mesh, each service instance is paired with an instance of a reverse proxy server.\"}},\n{\"item\": 8, \"attributes\": {\"documentation\": \"A reverse proxy server, called a service proxy, sidecar proxy, or sidecar.\"}},\n{\"item\": 9, \"attributes\": {\"node_type\": \"container\", \"documentation\": \"The service instance and sidecar proxy share a container.\"}},\n{\"item\": 10, \"attributes\": {\"documentation\": \"Each microservice should have its own architectural characteristics (a.k.a. non functional requirements).\"}},\n{\"item\": 11, \"attributes\": {\"documentation\": \"Architects should not define uniform characteristics for the entire distributed system.\"}},\n{\"item\": 12, \"attributes\": {\"documentation\": \"To avoid having to coordinate deployments across different microservices, the interfaces of microservices should be kept stable.\"}},\n{\"item\": 13, \"attributes\": {\"documentation\": \"Consumer-driven contract testing is a better alternative to traditional end-to-end testing in the context of microservices.\"}}\n]}\n```",

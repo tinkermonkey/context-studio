@@ -182,6 +182,8 @@ done
 
 The takes are under `tests/integration/fixtures/cassettes/extraction_benchmark_carry/` and the ledger of paid calls in `tests/integration/fixtures/pipelines/extraction_benchmark_carry/ledger.jsonl`. Since the setting became the default (#2192), each take's answers are also merged into the default's own recording of that take (the committed recording for take 1, `extraction_benchmark_takes/single_call/take<n>/` for takes 2-4) with `python scripts/benchmark_carry.py merge`, so the default replays with the setting on and the off arm still replays from the same files. The takes are therefore frozen: `record` reuses every answer the default's recording holds, and it now holds the setting's answers too, so recording a take again would call nothing. A fresh take needs the default's recording from before #2192 as `--base` (for example from `git show` of the parent of this PR's merge).
 
+**Since 2026-12-21 (#2202):** the relate prompt changed, so the takes this page measured (take 1 re-recorded; takes 2 and up recorded with the old prompt) no longer replay with `benchmark_carry.py score`: it reports every take but the committed one as stale. The old prompt's takes replay as the *before* arm of `python scripts/benchmark_relate_prompt.py score` ([Relate prompt without concept-objects](2026-12-21-relate-prompt-without-concept-objects.md)), takes 1-2 of `single_call` and 1-4 of `find_then_type`; the rest need the repository as of the merge before #2202.
+
 ## Links
 
 - Issue: #2183

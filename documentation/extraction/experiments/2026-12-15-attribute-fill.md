@@ -140,6 +140,8 @@ python scripts/extraction_benchmark.py validate                  # gold, includi
 Recording the fill calls again (paid; `CONFIG_PATH` pointing at a config with an Anthropic key):
 `python scripts/benchmark_takes.py fill --implementation single_call --take 2 --spend`.
 
+**Since 2026-12-21 (#2202):** the relate prompt changed, so the takes this page measured (take 1 re-recorded; takes 2 and up recorded with the old prompt) no longer replay with `benchmark_takes.py score`: it reports every take but the committed one as stale. The old prompt's takes replay as the *before* arm of `python scripts/benchmark_relate_prompt.py score` ([Relate prompt without concept-objects](2026-12-21-relate-prompt-without-concept-objects.md)), takes 1-2 of `single_call` and 1-4 of `find_then_type`; the rest need the repository as of the merge before #2202.
+
 ## Links
 
 - Pull requests: #2084's pull request (this page, the gold values, the scoring)

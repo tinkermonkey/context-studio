@@ -34,45 +34,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "cb48685684158fff8000f2494e0ad7fc6974c9a88c5f60688b87d71a5f4750ec": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20055,
-    "tokens_out": 156,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "b98837a5d8d264c7f24b318c2715d5a3c1e4e61f41c4e7bf4b400f75e166429f": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20045,
-    "tokens_out": 195,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "0d04e0b53f20ad2c8080fd89d9dd4c2a1485ca24816cf2d68be632bdae612226": {
     "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
     "tokens_in": 20229,
     "tokens_out": 406,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "ed621d090f20fcc18945aa92a915fc69bd135bf0d5978b3197a4bfceadc09cf2": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
-    "tokens_in": 20272,
-    "tokens_out": 405,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "872f61dcfe044a83200b6f14232fbc38271d21059571c1bc15b4ad68c8858bcb": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
-    "tokens_in": 19970,
-    "tokens_out": 467,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "cc42a8712956b8e43bcbec0499e6625549916e6d07127568831b8cda820586e4": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20309,
-    "tokens_out": 169,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -83,10 +48,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "f2c4b28eb3fd1195b1a15945afae479fe1a985ae6ada2e554ff208fc4b42a80d": {
+  "872f61dcfe044a83200b6f14232fbc38271d21059571c1bc15b4ad68c8858bcb": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
+    "tokens_in": 19970,
+    "tokens_out": 467,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "b98837a5d8d264c7f24b318c2715d5a3c1e4e61f41c4e7bf4b400f75e166429f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20045,
+    "tokens_out": 195,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "ed621d090f20fcc18945aa92a915fc69bd135bf0d5978b3197a4bfceadc09cf2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 20272,
+    "tokens_out": 405,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "cb48685684158fff8000f2494e0ad7fc6974c9a88c5f60688b87d71a5f4750ec": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20311,
-    "tokens_out": 162,
+    "tokens_in": 20055,
+    "tokens_out": 156,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -97,24 +83,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "d906eed9ef16167dc13474381e2fdb11b75071b861583a1f2dedc5c543a03eb7": {
+  "cc42a8712956b8e43bcbec0499e6625549916e6d07127568831b8cda820586e4": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20325,
-    "tokens_out": 151,
+    "tokens_in": 20309,
+    "tokens_out": 169,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "c2489886f9d0cc939a7fbedd95329eb7cfb2bc296e0f2692bed4202b456cdeb3": {
+  "f2c4b28eb3fd1195b1a15945afae479fe1a985ae6ada2e554ff208fc4b42a80d": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20304,
-    "tokens_out": 185,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "6072c20f3a4e82d643a3626bbe640b26be0db62775377da0334c43d526576f1d": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
-    "tokens_in": 20113,
-    "tokens_out": 370,
+    "tokens_in": 20311,
+    "tokens_out": 162,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -132,10 +111,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "47ac28e28560e32841c1df5107635164fe8821ac19476fa072e466dbcd6f5b4f": {
-    "content": "{\"class\": \"apm.exporterconfig\", \"confidence\": 0.6}",
-    "tokens_in": 20342,
-    "tokens_out": 314,
+  "6072c20f3a4e82d643a3626bbe640b26be0db62775377da0334c43d526576f1d": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
+    "tokens_in": 20113,
+    "tokens_out": 370,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "d906eed9ef16167dc13474381e2fdb11b75071b861583a1f2dedc5c543a03eb7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20325,
+    "tokens_out": 151,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -146,10 +132,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "650dc9e75473b43475960afd296731a6abd926a8d87cee01cdeabd5f506ac526": {
-    "content": "{\"class\": \"apm.metricinstrument\", \"confidence\": 0.8}",
-    "tokens_in": 20360,
-    "tokens_out": 125,
+  "c2489886f9d0cc939a7fbedd95329eb7cfb2bc296e0f2692bed4202b456cdeb3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20304,
+    "tokens_out": 185,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "47ac28e28560e32841c1df5107635164fe8821ac19476fa072e466dbcd6f5b4f": {
+    "content": "{\"class\": \"apm.exporterconfig\", \"confidence\": 0.6}",
+    "tokens_in": 20342,
+    "tokens_out": 314,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -167,10 +160,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "650dc9e75473b43475960afd296731a6abd926a8d87cee01cdeabd5f506ac526": {
+    "content": "{\"class\": \"apm.metricinstrument\", \"confidence\": 0.8}",
+    "tokens_in": 20360,
+    "tokens_out": 125,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "ceeb0ce81f44f23f4c2a9c26053554011fe97d009cb02e6bdd35edfa7fe90346": {
     "content": "{\"class\": \"apm.metricinstrument\", \"confidence\": 0.8}",
     "tokens_in": 20338,
     "tokens_out": 152,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "7e02f4fd3bad0ab352f315612d2dc5b3657c940146e314348b9fcd228e737a49": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.5}",
+    "tokens_in": 20072,
+    "tokens_out": 297,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -181,10 +188,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "7e02f4fd3bad0ab352f315612d2dc5b3657c940146e314348b9fcd228e737a49": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.5}",
-    "tokens_in": 20072,
-    "tokens_out": 297,
+  "f50c3c97ad97542ef18de79d0ac971c0be5805c9d237d37935b9dd77bf3dd69c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19998,
+    "tokens_out": 303,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -202,13 +209,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "f50c3c97ad97542ef18de79d0ac971c0be5805c9d237d37935b9dd77bf3dd69c": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 19998,
-    "tokens_out": 303,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "8b9a2fdf78ccc425f2da5c9ebed70f5fd906793335209419cf16e6700f677732": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20126,
@@ -216,10 +216,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "94e868dbf566620f716d559eb9b0e9abb33368ad2d8cb84cf70a71a292e14010": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20159,
-    "tokens_out": 260,
+  "27a2cae16692c719e896e518c0b17f28a2d674ca402c895a78903847587af869": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20345,
+    "tokens_out": 249,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -230,10 +230,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "27a2cae16692c719e896e518c0b17f28a2d674ca402c895a78903847587af869": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20345,
-    "tokens_out": 249,
+  "94e868dbf566620f716d559eb9b0e9abb33368ad2d8cb84cf70a71a292e14010": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20159,
+    "tokens_out": 260,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -265,17 +265,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "3602fef0a11c9de3dcd0e9b318c8887242c1d2638dda682f993d860a24dd5a1a": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.85}",
-    "tokens_in": 20049,
-    "tokens_out": 108,
+  "a6b7b143ced18e13ca198f3f556608366ecbeb15092a4c4f13f96aff95c3a4d6": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.4}",
+    "tokens_in": 19980,
+    "tokens_out": 618,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "4938a691b5483b704fda9697eb2e022aade123c82e23525213b144d2d12a707c": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20062,
-    "tokens_out": 160,
+  "68b6641e07ef1cfd2a584af12afe624614e99f351f60d38b6d1954adbc392dfb": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.4}",
+    "tokens_in": 20240,
+    "tokens_out": 393,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -286,10 +286,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "68b6641e07ef1cfd2a584af12afe624614e99f351f60d38b6d1954adbc392dfb": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.4}",
-    "tokens_in": 20240,
-    "tokens_out": 393,
+  "4938a691b5483b704fda9697eb2e022aade123c82e23525213b144d2d12a707c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20062,
+    "tokens_out": 160,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "9fd325a2340a304f5d4eddcfcd19af91ab1be589df86d2c8b884d042b6e9180c": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
+    "tokens_in": 20461,
+    "tokens_out": 475,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "3602fef0a11c9de3dcd0e9b318c8887242c1d2638dda682f993d860a24dd5a1a": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.85}",
+    "tokens_in": 20049,
+    "tokens_out": 108,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -307,10 +321,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "a6b7b143ced18e13ca198f3f556608366ecbeb15092a4c4f13f96aff95c3a4d6": {
-    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.4}",
-    "tokens_in": 19980,
-    "tokens_out": 618,
+  "29cc6ec7310a434fdf12ccf85385c4d2c3b17f1e0115702130acb3a72afab23c": {
+    "content": "{\"class\": \"technology.technologyfunction\", \"confidence\": 0.5}",
+    "tokens_in": 20329,
+    "tokens_out": 301,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -321,38 +335,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "29cc6ec7310a434fdf12ccf85385c4d2c3b17f1e0115702130acb3a72afab23c": {
-    "content": "{\"class\": \"technology.technologyfunction\", \"confidence\": 0.5}",
-    "tokens_in": 20329,
-    "tokens_out": 301,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "9fd325a2340a304f5d4eddcfcd19af91ab1be589df86d2c8b884d042b6e9180c": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
-    "tokens_in": 20461,
-    "tokens_out": 475,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "8e28846f21d83f9005627f7243d84070f945b4e21ddbb9756ba91dc2accfb561": {
     "content": "{\"class\": \"technology.path\", \"confidence\": 0.4}",
     "tokens_in": 20347,
     "tokens_out": 375,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "c17aa556389f52bbb0907e8d39e869d233f19557303fc4617e5f769cce1350c5": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 19918,
-    "tokens_out": 126,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "617363128a2436d3e408d62b214c66e6a58c07f90411f35dbc5f68b1caee012c": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.8}",
-    "tokens_in": 20356,
-    "tokens_out": 149,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -370,17 +356,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "853ff5abecbf70c95670086ba3593dc2ba43c53d9727c65929ff38ee1be34412": {
-    "content": "{\"class\": \"security.role\", \"confidence\": 0.7}",
-    "tokens_in": 20441,
-    "tokens_out": 88,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "04b9c2112f948f051ba992b7bfeed9c9a72373b5865b538e22bb1b5a297af894": {
+  "c17aa556389f52bbb0907e8d39e869d233f19557303fc4617e5f769cce1350c5": {
     "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20424,
-    "tokens_out": 59,
+    "tokens_in": 19918,
+    "tokens_out": 126,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -391,6 +370,13 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "617363128a2436d3e408d62b214c66e6a58c07f90411f35dbc5f68b1caee012c": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.8}",
+    "tokens_in": 20356,
+    "tokens_out": 149,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "a638dd56b06b87222b6eda0ac23f2f6c524d95b4646dd9bca4a5afd6710351dd": {
     "content": "{\"class\": \"apm.dashboard\", \"confidence\": 0.5}",
     "tokens_in": 20452,
@@ -398,10 +384,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "f9c1c8eb4ce5472ee0c1c8a087cdffc595e4f8747ba03ecae9f2d52ca2bb0db2": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.72}",
-    "tokens_in": 20447,
-    "tokens_out": 132,
+  "04b9c2112f948f051ba992b7bfeed9c9a72373b5865b538e22bb1b5a297af894": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20424,
+    "tokens_out": 59,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "853ff5abecbf70c95670086ba3593dc2ba43c53d9727c65929ff38ee1be34412": {
+    "content": "{\"class\": \"security.role\", \"confidence\": 0.7}",
+    "tokens_in": 20441,
+    "tokens_out": 88,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -409,6 +402,13 @@
     "content": "{\"class\": \"security.actor\", \"confidence\": 0.55}",
     "tokens_in": 20494,
     "tokens_out": 167,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "f9c1c8eb4ce5472ee0c1c8a087cdffc595e4f8747ba03ecae9f2d52ca2bb0db2": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.72}",
+    "tokens_in": 20447,
+    "tokens_out": 132,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -440,31 +440,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "124ded0decd3c990e838faab7de17eba3266f5ce0f02f83668dc24a130af3c3a": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20329,
-    "tokens_out": 84,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "b7b753a2229969817d96068cdb50806b53ece54febecbff85d028d9308fca009": {
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
     "tokens_in": 20407,
     "tokens_out": 161,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "44d0b7f90d5f24119a0cd37944f6dbe4352b976a723f3a26acbfcfc1e1bf91e9": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.75}",
-    "tokens_in": 20343,
-    "tokens_out": 175,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "f8709d742efeddb3f05dd7aadaf7fc1e85ee0f01f53082e0efbf1ab6b839f18d": {
-    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
-    "tokens_in": 20081,
-    "tokens_out": 168,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -475,6 +454,20 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "44d0b7f90d5f24119a0cd37944f6dbe4352b976a723f3a26acbfcfc1e1bf91e9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.75}",
+    "tokens_in": 20343,
+    "tokens_out": 175,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "124ded0decd3c990e838faab7de17eba3266f5ce0f02f83668dc24a130af3c3a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20329,
+    "tokens_out": 84,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "db1b89165057f4c65e9e34eb63d7b29dde040466d65b15b2800fa6c27ee2f275": {
     "content": "{\"class\": \"none\", \"confidence\": 0.4}",
     "tokens_in": 20285,
@@ -482,24 +475,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "a02207351cc3b23ea2a5a11eb5ce87ebb96ce2e6c24d7491c297d50d34e2b4a9": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20351,
-    "tokens_out": 107,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "0a6a9b131db26d2b09509c27066d3b6cdc0ef0495e1e8dba27bb2e3e8408e54e": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20360,
-    "tokens_out": 146,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "a384c96a7b7ec6fb061c26374f8372fdb496c5e419d56bd5fa939ee1142f0500": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20357,
-    "tokens_out": 251,
+  "f8709d742efeddb3f05dd7aadaf7fc1e85ee0f01f53082e0efbf1ab6b839f18d": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
+    "tokens_in": 20081,
+    "tokens_out": 168,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -517,6 +496,34 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "a384c96a7b7ec6fb061c26374f8372fdb496c5e419d56bd5fa939ee1142f0500": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20357,
+    "tokens_out": 251,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "56ddcc53444be495d3a36639001ea9a3af12d123130e8c33f8b18d02bb63b636": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20395,
+    "tokens_out": 317,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "0a6a9b131db26d2b09509c27066d3b6cdc0ef0495e1e8dba27bb2e3e8408e54e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20360,
+    "tokens_out": 146,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "a02207351cc3b23ea2a5a11eb5ce87ebb96ce2e6c24d7491c297d50d34e2b4a9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20351,
+    "tokens_out": 107,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "ec2a799ffe891f346c6268604ac0ea605a1c8a95f634ec0e4cdd4237de412c71": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20382,
@@ -528,13 +535,6 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20387,
     "tokens_out": 90,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "56ddcc53444be495d3a36639001ea9a3af12d123130e8c33f8b18d02bb63b636": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
-    "tokens_in": 20395,
-    "tokens_out": 317,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -552,17 +552,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "6079eecbab83d2b52b83d27c73da9ee422a54529053405185a7d7216d1748c45": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20476,
-    "tokens_out": 129,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "49459de15f838fd8d6954a41b00f4b4c9caba5eaab9dbb7280ebc8167af764c7": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20432,
-    "tokens_out": 134,
+  "edef7e1b446cfe731dd9193c9153fe5f87a2d356c30b4ee6887fec037ea0c99c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20411,
+    "tokens_out": 455,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -573,10 +566,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "edef7e1b446cfe731dd9193c9153fe5f87a2d356c30b4ee6887fec037ea0c99c": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
-    "tokens_in": 20411,
-    "tokens_out": 455,
+  "49459de15f838fd8d6954a41b00f4b4c9caba5eaab9dbb7280ebc8167af764c7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20432,
+    "tokens_out": 134,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "6079eecbab83d2b52b83d27c73da9ee422a54529053405185a7d7216d1748c45": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20476,
+    "tokens_out": 129,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -594,24 +594,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "e9c4b9f5539e7f1175faccdb0c718c82ec1e22981e1973d762ec9c407adeee3d": {
-    "content": "{\"class\": \"security.authenticationconfig\", \"confidence\": 0.6}",
-    "tokens_in": 20257,
-    "tokens_out": 161,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "a33e49c895aeae4c86ea74c5be89d6f758ad8f29fe66fce4c75c0d7f92fec3ee": {
     "content": "{\"class\": \"technology.technologyinterface\", \"confidence\": 0.55}",
     "tokens_in": 20190,
     "tokens_out": 268,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "dd3c668c167fc979b14c1c363a4c888365883e178324d4469575a3de067c8722": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20242,
-    "tokens_out": 232,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -622,10 +608,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "159ed0c69476ef35a7b9bd18c5605c61a7569bf452897b3186f052b86adc1130": {
-    "content": "{\"class\": \"security.actor\", \"confidence\": 0.55}",
-    "tokens_in": 20270,
-    "tokens_out": 164,
+  "dd3c668c167fc979b14c1c363a4c888365883e178324d4469575a3de067c8722": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20242,
+    "tokens_out": 232,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -636,10 +622,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "7bc3f1454740701840cbc37c323f0d0f162d214d73763f5831c62549b5920cb9": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.8}",
-    "tokens_in": 20510,
-    "tokens_out": 95,
+  "159ed0c69476ef35a7b9bd18c5605c61a7569bf452897b3186f052b86adc1130": {
+    "content": "{\"class\": \"security.actor\", \"confidence\": 0.55}",
+    "tokens_in": 20270,
+    "tokens_out": 164,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "e9c4b9f5539e7f1175faccdb0c718c82ec1e22981e1973d762ec9c407adeee3d": {
+    "content": "{\"class\": \"security.authenticationconfig\", \"confidence\": 0.6}",
+    "tokens_in": 20257,
+    "tokens_out": 161,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -650,17 +643,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "741488aa6616ce58990c08c98eff3cae60cac40efdc45672bf529ee6b976ee9f": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
-    "tokens_in": 20504,
-    "tokens_out": 178,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "0056c5de524e77b91ad5e342cb90b906e3e1833eed1e1665aaccb1aa3bae6901": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20497,
     "tokens_out": 287,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "7bc3f1454740701840cbc37c323f0d0f162d214d73763f5831c62549b5920cb9": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.8}",
+    "tokens_in": 20510,
+    "tokens_out": 95,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -671,13 +664,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "9f773214bbae236bb79a8d058671f59a9c4a30577801e26d0897261de828f14e": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20518,
-    "tokens_out": 346,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "55616e1bba5f6599c7d81a8ca8b5639451af20093d81d2e3cae406ef9cd4475d": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20480,
@@ -685,10 +671,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "23f4bfb868b9a3fb1cc1f49c573d27d18f31c0c97cf4d6f4d9bbdaba5fee096b": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20512,
-    "tokens_out": 124,
+  "9f773214bbae236bb79a8d058671f59a9c4a30577801e26d0897261de828f14e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20518,
+    "tokens_out": 346,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "741488aa6616ce58990c08c98eff3cae60cac40efdc45672bf529ee6b976ee9f": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
+    "tokens_in": 20504,
+    "tokens_out": 178,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -696,6 +689,13 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.6}",
     "tokens_in": 20475,
     "tokens_out": 255,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "2650b64850be36caae04e9f9577fafd6d513058d037d31dfb26c9901ad778579": {
+    "content": "{\"class\": \"data-store.database\", \"confidence\": 0.6}",
+    "tokens_in": 20469,
+    "tokens_out": 172,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -713,10 +713,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "2650b64850be36caae04e9f9577fafd6d513058d037d31dfb26c9901ad778579": {
-    "content": "{\"class\": \"data-store.database\", \"confidence\": 0.6}",
-    "tokens_in": 20469,
-    "tokens_out": 172,
+  "2ce2fcfc1c9a67115ee55742c2ed3beec04a054062f4c279c194f5a93dbec508": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20485,
+    "tokens_out": 206,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "23f4bfb868b9a3fb1cc1f49c573d27d18f31c0c97cf4d6f4d9bbdaba5fee096b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20512,
+    "tokens_out": 124,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -727,10 +734,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "2ce2fcfc1c9a67115ee55742c2ed3beec04a054062f4c279c194f5a93dbec508": {
+  "6bc835a77449212703a1f39ad5811f13af098012661861d2e68ecd3ddd62e311": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20485,
-    "tokens_out": 206,
+    "tokens_in": 20510,
+    "tokens_out": 197,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -738,13 +745,6 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
     "tokens_in": 20489,
     "tokens_out": 124,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "6bc835a77449212703a1f39ad5811f13af098012661861d2e68ecd3ddd62e311": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20510,
-    "tokens_out": 197,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -790,17 +790,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "4ce80a232cb788e86b9002b60dc17e93e63468bd11957af3ad9ce462925503c4": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20498,
-    "tokens_out": 156,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "ed2b509fa57c1658e727b80c59a5a2c0268a1380ddfc7d4e2f29283e771beea9": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
-    "tokens_in": 20386,
-    "tokens_out": 229,
+  "b48d21c5b4e84863ff402a68eb62b16f9759df21f64af62cc0d377e5df3384f5": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.55}",
+    "tokens_in": 20559,
+    "tokens_out": 413,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -811,17 +804,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "b48d21c5b4e84863ff402a68eb62b16f9759df21f64af62cc0d377e5df3384f5": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.55}",
-    "tokens_in": 20559,
-    "tokens_out": 413,
+  "ed2b509fa57c1658e727b80c59a5a2c0268a1380ddfc7d4e2f29283e771beea9": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
+    "tokens_in": 20386,
+    "tokens_out": 229,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "8578162095804767749e44f78ad3acfce4d5f3be86d2ec36c073278c6248ec88": {
+  "4ce80a232cb788e86b9002b60dc17e93e63468bd11957af3ad9ce462925503c4": {
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20246,
-    "tokens_out": 208,
+    "tokens_in": 20498,
+    "tokens_out": 156,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "1962b677427b561c17dcc25c36279be4ba893e8d701c918c5214169bc7844907": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19974,
+    "tokens_out": 321,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -839,10 +839,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "1962b677427b561c17dcc25c36279be4ba893e8d701c918c5214169bc7844907": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 19974,
-    "tokens_out": 321,
+  "8578162095804767749e44f78ad3acfce4d5f3be86d2ec36c073278c6248ec88": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20246,
+    "tokens_out": 208,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -874,6 +874,13 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "46ac70afe09996704a7912c8a45a7e40b6fc1d7058ab61dfeb087b8ed96edaed": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20500,
+    "tokens_out": 308,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "7392bebfd04d789ac35cbe7048141be5fce278edbd019b2231321e37c5777c78": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20486,
@@ -895,17 +902,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "46ac70afe09996704a7912c8a45a7e40b6fc1d7058ab61dfeb087b8ed96edaed": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
-    "tokens_in": 20500,
-    "tokens_out": 308,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "e2d9e4bb37cd40f8befb149592bb73d33549579db70ba8cc2d95a58fa22659b7": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20525,
-    "tokens_out": 199,
+  "efb4e32e85d381ba72c4008733f0caf8f4daf76446c1eb363498e44776b85647": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 20017,
+    "tokens_out": 368,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -916,10 +916,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "e97f9435f60a5f1b34070018cae0181059f3560e03fec94fd19acd0b87ee5c5c": {
-    "content": "{\"class\": \"product.softwarecapability\", \"confidence\": 0.6}",
-    "tokens_in": 20031,
-    "tokens_out": 203,
+  "c602d321f2a3cee3a20a06fec38a37d3b09c18946faf90689ea98e5edc997b13": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20511,
+    "tokens_out": 258,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "e2d9e4bb37cd40f8befb149592bb73d33549579db70ba8cc2d95a58fa22659b7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20525,
+    "tokens_out": 199,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -930,38 +937,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "c602d321f2a3cee3a20a06fec38a37d3b09c18946faf90689ea98e5edc997b13": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20511,
-    "tokens_out": 258,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "f45543abc55d1cbe35bd84c4daf6c63295047ae79094701fb2cc37097cc74b78": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20080,
-    "tokens_out": 79,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "efb4e32e85d381ba72c4008733f0caf8f4daf76446c1eb363498e44776b85647": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
-    "tokens_in": 20017,
-    "tokens_out": 368,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "a3a384a09c8f7df4eb11c2af2ac51f15edb32943d2a710f1c07d05bde28233e6": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20364,
-    "tokens_out": 158,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "94c3a2c75f4c3b83988cf088622af4ecc7462f2264a970c8bc56a2e52a14bd1b": {
-    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.6}",
-    "tokens_in": 20437,
-    "tokens_out": 212,
+  "e97f9435f60a5f1b34070018cae0181059f3560e03fec94fd19acd0b87ee5c5c": {
+    "content": "{\"class\": \"product.softwarecapability\", \"confidence\": 0.6}",
+    "tokens_in": 20031,
+    "tokens_out": 203,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -972,10 +951,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "f2397e6b1f2dbbd4d038859defa8456a6aa228e36e9034fd5cb03f0b28c19b44": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20245,
-    "tokens_out": 350,
+  "94c3a2c75f4c3b83988cf088622af4ecc7462f2264a970c8bc56a2e52a14bd1b": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.6}",
+    "tokens_in": 20437,
+    "tokens_out": 212,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -986,10 +965,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "527a0c2aa1c2da21890d66e52822b53a8b41320c0ec3c3495539cad82ecd1498": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.8}",
-    "tokens_in": 20407,
-    "tokens_out": 107,
+  "f45543abc55d1cbe35bd84c4daf6c63295047ae79094701fb2cc37097cc74b78": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20080,
+    "tokens_out": 79,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "f2397e6b1f2dbbd4d038859defa8456a6aa228e36e9034fd5cb03f0b28c19b44": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20245,
+    "tokens_out": 350,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "a3a384a09c8f7df4eb11c2af2ac51f15edb32943d2a710f1c07d05bde28233e6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20364,
+    "tokens_out": 158,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1000,24 +993,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "f95775ac23e565dc318a6b3c55899f332af3234cb875e2e153cdcfa590a44420": {
-    "content": "{\"class\": \"technology.node\", \"confidence\": 0.6}",
-    "tokens_in": 20344,
-    "tokens_out": 145,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "2d7fb3e974f1abdf1c6664240f0b8c8825f2f5bee92820cb637f541fe73998f7": {
-    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.6}",
-    "tokens_in": 20361,
-    "tokens_out": 261,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "a0edba8f09ab957acb0b154a05d1bcfcbff94af7228e8ab7111fc6c484ad31f0": {
-    "content": "{\"class\": \"data-store.database\", \"confidence\": 0.4}",
-    "tokens_in": 20371,
-    "tokens_out": 308,
+  "527a0c2aa1c2da21890d66e52822b53a8b41320c0ec3c3495539cad82ecd1498": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.8}",
+    "tokens_in": 20407,
+    "tokens_out": 107,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1028,10 +1007,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "2d1dca26286a07ee0bc82ea955147c7374ed691630d8d1edb01aeb47f2d463e9": {
-    "content": "{\"class\": \"api.pathitem\", \"confidence\": 0.5}",
-    "tokens_in": 20138,
-    "tokens_out": 420,
+  "f95775ac23e565dc318a6b3c55899f332af3234cb875e2e153cdcfa590a44420": {
+    "content": "{\"class\": \"technology.node\", \"confidence\": 0.6}",
+    "tokens_in": 20344,
+    "tokens_out": 145,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "a0edba8f09ab957acb0b154a05d1bcfcbff94af7228e8ab7111fc6c484ad31f0": {
+    "content": "{\"class\": \"data-store.database\", \"confidence\": 0.4}",
+    "tokens_in": 20371,
+    "tokens_out": 308,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "2d7fb3e974f1abdf1c6664240f0b8c8825f2f5bee92820cb637f541fe73998f7": {
+    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.6}",
+    "tokens_in": 20361,
+    "tokens_out": 261,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1042,17 +1035,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "acc606836e6d482bdf6cee92b8c6a94d24b86884ca957e7ae5b03d9b573c72de": {
-    "content": "{\"class\": \"data-store.retentionpolicy\", \"confidence\": 0.6}",
-    "tokens_in": 19958,
-    "tokens_out": 239,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "ce945fa3b60e806177303169f71b82823cd96227d1499c735bbf5a8cd8434355": {
-    "content": "{\"class\": \"data-store.retentionpolicy\", \"confidence\": 0.6}",
-    "tokens_in": 19925,
-    "tokens_out": 248,
+  "2d1dca26286a07ee0bc82ea955147c7374ed691630d8d1edb01aeb47f2d463e9": {
+    "content": "{\"class\": \"api.pathitem\", \"confidence\": 0.5}",
+    "tokens_in": 20138,
+    "tokens_out": 420,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1063,17 +1049,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "1033e34b87f3c23b42c56e9db14ac27ba1196d951eb7354aea35d55d98d8129a": {
-    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.6}",
-    "tokens_in": 20461,
-    "tokens_out": 165,
+  "ce945fa3b60e806177303169f71b82823cd96227d1499c735bbf5a8cd8434355": {
+    "content": "{\"class\": \"data-store.retentionpolicy\", \"confidence\": 0.6}",
+    "tokens_in": 19925,
+    "tokens_out": 248,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "1cd5824d81a3881791511684997ed8f27c294807c6075deb8e08cb59b3ebb747": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 19982,
-    "tokens_out": 200,
+  "acc606836e6d482bdf6cee92b8c6a94d24b86884ca957e7ae5b03d9b573c72de": {
+    "content": "{\"class\": \"data-store.retentionpolicy\", \"confidence\": 0.6}",
+    "tokens_in": 19958,
+    "tokens_out": 239,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1084,10 +1070,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "94ed3cd2a54e5b62b0421d6bb4eec59c8c08c1fcd57b6d26506e807b4aaa3fe6": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
-    "tokens_in": 20376,
-    "tokens_out": 167,
+  "71640542e5ca44cda999a86bf1c3de2feae2384a7269d0318331ba4393701abb": {
+    "content": "{\"class\": \"technology.technologyfunction\", \"confidence\": 0.4}",
+    "tokens_in": 20143,
+    "tokens_out": 371,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1098,10 +1084,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "71640542e5ca44cda999a86bf1c3de2feae2384a7269d0318331ba4393701abb": {
-    "content": "{\"class\": \"technology.technologyfunction\", \"confidence\": 0.4}",
-    "tokens_in": 20143,
-    "tokens_out": 371,
+  "1cd5824d81a3881791511684997ed8f27c294807c6075deb8e08cb59b3ebb747": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19982,
+    "tokens_out": 200,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "1033e34b87f3c23b42c56e9db14ac27ba1196d951eb7354aea35d55d98d8129a": {
+    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.6}",
+    "tokens_in": 20461,
+    "tokens_out": 165,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "94ed3cd2a54e5b62b0421d6bb4eec59c8c08c1fcd57b6d26506e807b4aaa3fe6": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.7}",
+    "tokens_in": 20376,
+    "tokens_out": 167,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1109,6 +1109,13 @@
     "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
     "tokens_in": 20245,
     "tokens_out": 133,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "b4ec78ea48202a41ad43a46509322a41489bba48f34a3ccdffe7e931531a36f6": {
+    "content": "{\"class\": \"api.response\", \"confidence\": 0.4}",
+    "tokens_in": 20129,
+    "tokens_out": 330,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -1126,40 +1133,33 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "b4ec78ea48202a41ad43a46509322a41489bba48f34a3ccdffe7e931531a36f6": {
-    "content": "{\"class\": \"api.response\", \"confidence\": 0.4}",
-    "tokens_in": 20129,
-    "tokens_out": 330,
+  "8b25ce11528d95456cd22d1d1088b8edda6b35dbfe3fec726787a52effdb3b4c": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Mastodon\", \"label\": \"Mastodon\"},\n      \"predicate\": {\"property_definition_id\": \"composes\", \"label\": \"composes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Web (Puma) process\", \"label\": \"Web (Puma) process\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 51, \"text_offset_end\": 88, \"raw\": \"Mastodon has three types of processes\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Mastodon\", \"label\": \"Mastodon\"},\n      \"predicate\": {\"property_definition_id\": \"composes\", \"label\": \"composes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Streaming API process\", \"label\": \"Streaming API process\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 51, \"text_offset_end\": 88, \"raw\": \"Mastodon has three types of processes\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"nginx\", \"label\": \"nginx\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Streaming API process\", \"label\": \"Streaming API process\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1480, \"text_offset_end\": 1545, \"raw\": \"using nginx to load balance traffic to each of those instances\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"mastodon_streaming_connected_clients metric\", \"label\": \"mastodon_streaming_connected_clients metric\"},\n      \"predicate\": {\"property_definition_id\": \"flows-to\", \"label\": \"flows-to\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Prometheus metrics endpoint\", \"label\": \"Prometheus metrics endpoint\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1800, \"text_offset_end\": 1896, \"raw\": \"The streaming server also exposes a Prometheus endpoint on `/metrics` with a lot of metrics\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"mastodon_streaming_connected_channels metric\", \"label\": \"mastodon_streaming_connected_channels metric\"},\n      \"predicate\": {\"property_definition_id\": \"flows-to\", \"label\": \"flows-to\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Prometheus metrics endpoint\", \"label\": \"Prometheus metrics endpoint\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1800, \"text_offset_end\": 1896, \"raw\": \"The streaming server also exposes a Prometheus endpoint on `/metrics` with a lot of metrics\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"mastodon_streaming_messages_sent_total metric\", \"label\": \"mastodon_streaming_messages_sent_total metric\"},\n      \"predicate\": {\"property_definition_id\": \"flows-to\", \"label\": \"flows-to\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Prometheus metrics endpoint\", \"label\": \"Prometheus metrics endpoint\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1800, \"text_offset_end\": 1896, \"raw\": \"The streaming server also exposes a Prometheus endpoint on `/metrics` with a lot of metrics\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"mastodon_streaming_redis_messages_received_total metric\", \"label\": \"mastodon_streaming_redis_messages_received_total metric\"},\n      \"predicate\": {\"property_definition_id\": \"flows-to\", \"label\": \"flows-to\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Prometheus metrics endpoint\", \"label\": \"Prometheus metrics endpoint\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1800, \"text_offset_end\": 1896, \"raw\": \"The streaming server also exposes a Prometheus endpoint on `/metrics` with a lot of metrics\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"mastodon_streaming_connected_clients metric\", \"label\": \"mastodon_streaming_connected_clients metric\"},\n      \"predicate\": {\"property_definition_id\": \"monitors\", \"label\": \"monitors\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Streaming API process\", \"label\": \"Streaming API process\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1800, \"text_offset_end\": 1980, \"raw\": \"with a lot of metrics to help you understand the current load on your Mastodon streaming server\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"mastodon_streaming_connected_channels metric\", \"label\": \"mastodon_streaming_connected_channels metric\"},\n      \"predicate\": {\"property_definition_id\": \"monitors\", \"label\": \"monitors\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Streaming API process\", \"label\": \"Streaming API process\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1800, \"text_offset_end\": 1980, \"raw\": \"with a lot of metrics to help you understand the current load on your Mastodon streaming server\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"mastodon_streaming_messages_sent_total metric\", \"label\": \"mastodon_streaming_messages_sent_total metric\"},\n      \"predicate\": {\"property_definition_id\": \"monitors\", \"label\": \"monitors\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Streaming API process\", \"label\": \"Streaming API process\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1800, \"text_offset_end\": 1980, \"raw\": \"with a lot of metrics to help you understand the current load on your Mastodon streaming server\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"mastodon_streaming_redis_messages_received_total metric\", \"label\": \"mastodon_streaming_redis_messages_received_total metric\"},\n      \"predicate\": {\"property_definition_id\": \"monitors\", \"label\": \"monitors\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Streaming API process\", \"label\": \"Streaming API process\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 1800, \"text_offset_end\": 1980, \"raw\": \"with a lot of metrics to help you understand the current load on your Mastodon streaming server\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 3317,
+    "tokens_out": 4565,
     "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
+    "finish_reason": "end_turn"
   },
-  "7855be329f7c7a4f1ee728d153dc20be77813f789308be8e76d15e056bafc55d": {
-    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"Prometheus metrics endpoint\",\"label\":\"Prometheus metrics endpoint\"},\"predicate\":{\"property_definition_id\":\"satisfies\",\"label\":\"satisfies\"},\"object\":{\"kind\":\"individual\",\"id\":\"Monitor each streaming instance rather than nginx endpoint\",\"label\":\"Monitor each streaming instance rather than nginx endpoint\"},\"confidence\":0.4,\"provenance\":{\"text_offset_start\":2650,\"text_offset_end\":2770,\"raw\":\"Note that for Prometheus-based monitoring you should monitor each individual streaming server instance (not the nginx endpoint)\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"mastodon_streaming_connected_clients metric\",\"label\":\"mastodon_streaming_connected_clients metric\"},\"predicate\":{\"property_definition_id\":\"monitors\",\"label\":\"monitors\"},\"object\":{\"kind\":\"individual\",\"id\":\"Streaming API process\",\"label\":\"Streaming API process\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":2180,\"text_offset_end\":2260,\"raw\":\"`mastodon_streaming_connected_clients`: This is the number of connected clients\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"mastodon_streaming_connected_channels metric\",\"label\":\"mastodon_streaming_connected_channels metric\"},\"predicate\":{\"property_definition_id\":\"monitors\",\"label\":\"monitors\"},\"object\":{\"kind\":\"individual\",\"id\":\"Streaming API process\",\"label\":\"Streaming API process\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":2262,\"text_offset_end\":2360,\"raw\":\"`mastodon_streaming_connected_channels`: This is the number of \\\"channels\\\" that are currently subscribed\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"mastodon_streaming_messages_sent_total metric\",\"label\":\"mastodon_streaming_messages_sent_total metric\"},\"predicate\":{\"property_definition_id\":\"monitors\",\"label\":\"monitors\"},\"object\":{\"kind\":\"individual\",\"id\":\"Streaming API process\",\"label\":\"Streaming API process\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":2480,\"text_offset_end\":2580,\"raw\":\"`mastodon_streaming_messages_sent_total`: This is the total number of messages sent to clients since last restart.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"nginx\",\"label\":\"nginx\"},\"predicate\":{\"property_definition_id\":\"serves\",\"label\":\"serves\"},\"object\":{\"kind\":\"individual\",\"id\":\"Streaming API process\",\"label\":\"Streaming API process\"},\"confidence\":0.55,\"provenance\":{\"text_offset_start\":2880,\"text_offset_end\":2990,\"raw\":\"using nginx to load balance traffic to each of those instances\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Nginx upstream streaming configuration\",\"label\":\"Nginx upstream streaming configuration\"},\"predicate\":{\"property_definition_id\":\"realizes\",\"label\":\"realizes\"},\"object\":{\"kind\":\"individual\",\"id\":\"nginx\",\"label\":\"nginx\"},\"confidence\":0.45,\"provenance\":{\"text_offset_start\":3100,\"text_offset_end\":3190,\"raw\":\"An example nginx configuration to route traffic to three different processes\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"More processes better throughput than threads\",\"label\":\"More processes better throughput than threads\"},\"predicate\":{\"property_definition_id\":\"influence\",\"label\":\"influence\"},\"object\":{\"kind\":\"individual\",\"id\":\"throughput\",\"label\":\"throughput\"},\"confidence\":0.4,\"provenance\":{\"text_offset_start\":1000,\"text_offset_end\":1070,\"raw\":\"In terms of throughput, more processes are better than more threads.\"}}]}",
-    "tokens_in": 3475,
-    "tokens_out": 4095,
+  "ca3335a1b07c7ef394ba89f1f76cab9919fe93dd47e54f72fd43e878bbbbd29f": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"assigned-to\", \"label\": \"assigned-to\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"default queue\", \"label\": \"default queue\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\n        \"text_offset_start\": 1480,\n        \"text_offset_end\": 1700,\n        \"raw\": \"Sidekiq uses different queues for tasks of varying importance, where importance is defined by how much it would impact the user experience of your server\u2019s local users if the queue wasn\u2019t working. The queues are listed here, in order of descending importance:\"\n      }\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"assigned-to\", \"label\": \"assigned-to\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"push queue\", \"label\": \"push queue\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\n        \"text_offset_start\": 1480,\n        \"text_offset_end\": 1700,\n        \"raw\": \"Sidekiq uses different queues for tasks of varying importance, where importance is defined by how much it would impact the user experience of your server\u2019s local users if the queue wasn\u2019t working. The queues are listed here, in order of descending importance:\"\n      }\n    }\n  ]\n}\n```",
+    "tokens_in": 4416,
+    "tokens_out": 3104,
     "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
+    "finish_reason": "end_turn"
   },
-  "0ee03c387f1e47998543a9d87b56f69c390bf8cda736d75814974fc432094c71": {
-    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"mastodon-streaming systemd service\",\"label\":\"mastodon-streaming systemd service\"},\"predicate\":{\"property_definition_id\":\"assigned-to\",\"label\":\"assigned-to\"},\"object\":{\"kind\":\"individual\",\"id\":\"process on port 4000\",\"label\":\"process on port 4000\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":0,\"text_offset_end\":88,\"raw\":\"By default, `sudo systemctl start mastodon-streaming` starts just one process on port 4000\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Sidekiq\",\"label\":\"Sidekiq\"},\"predicate\":{\"property_definition_id\":\"assigned-to\",\"label\":\"assigned-to\"},\"object\":{\"kind\":\"individual\",\"id\":\"default queue\",\"label\":\"default queue\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":2200,\"text_offset_end\":2262,\"raw\":\"Sidekiq uses different queues for tasks of varying importance\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Sidekiq\",\"label\":\"Sidekiq\"},\"predicate\":{\"property_definition_id\":\"assigned-to\",\"label\":\"assigned-to\"},\"object\":{\"kind\":\"individual\",\"id\":\"push queue\",\"label\":\"push queue\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":2200,\"text_offset_end\":2262,\"raw\":\"Sidekiq uses different queues for tasks of varying importance\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"PgHero\",\"label\":\"PgHero\"},\"predicate\":{\"property_definition_id\":\"monitors\",\"label\":\"monitors\"},\"object\":{\"kind\":\"individual\",\"id\":\"PostgreSQL connection usage\",\"label\":\"PostgreSQL connection usage\"},\"confidence\":0.8,\"provenance\":{\"text_offset_start\":4500,\"text_offset_end\":4625,\"raw\":\"User roles with `DevOps` permissions in Mastodon can monitor the current usage of PostgreSQL connections through the PgHero link\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"PgBouncer\",\"label\":\"PgBouncer\"},\"predicate\":{\"property_definition_id\":\"realizes\",\"label\":\"realizes\"},\"object\":{\"kind\":\"individual\",\"id\":\"PostgreSQL connection exhaustion mitigation\",\"label\":\"PostgreSQL connection exhaustion mitigation\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":4300,\"text_offset_end\":4415,\"raw\":\"If you start running out of available PostgreSQL connections (the default is 100) then you may find PgBouncer to be a good solution\"}}]}",
-    "tokens_in": 4574,
-    "tokens_out": 6021,
+  "87afa96f0f0d430e5c75b465dc1c6708f15765d5665e052975c6783cdeafaadc": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"predicate\": {\"property_definition_id\": \"provides\", \"label\": \"provides\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"listen_addr\", \"label\": \"listen_addr\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 880, \"text_offset_end\": 983, \"raw\": \"The `listen_addr` and `listen_port` tell PgBouncer which address/port to accept connections.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"predicate\": {\"property_definition_id\": \"provides\", \"label\": \"provides\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"listen_port\", \"label\": \"listen_port\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 880, \"text_offset_end\": 983, \"raw\": \"The `listen_addr` and `listen_port` tell PgBouncer which address/port to accept connections.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Mastodon\", \"label\": \"Mastodon\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 3950, \"text_offset_end\": 4080, \"raw\": \"configure Mastodon to use port 6432 (PgBouncer) instead of 5432 (PostgreSQL)\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Redis\", \"label\": \"Redis\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Mastodon\", \"label\": \"Mastodon\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 5340, \"text_offset_end\": 5380, \"raw\": \"Redis is used widely throughout the application\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Redis cache database\", \"label\": \"Redis cache database\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Redis\", \"label\": \"Redis\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 5650, \"text_offset_end\": 5737, \"raw\": \"you can allocate a separate Redis database specifically for caching\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Separate Redis instance for Sidekiq\", \"label\": \"Separate Redis instance for Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Redis\", \"label\": \"Redis\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 6700, \"text_offset_end\": 6790, \"raw\": \"Creating a separate Redis instance for Sidekiq is relatively simple\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Redis\", \"label\": \"Redis\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 6420, \"text_offset_end\": 6486, \"raw\": \"Redis is used in Sidekiq to keep track of its locks and queue.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Redis Sentinel\", \"label\": \"Redis Sentinel\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Redis\", \"label\": \"Redis\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 8000, \"text_offset_end\": 8070, \"raw\": \"Redis Sentinel can be used to track your Redis instances\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"pgbouncer systemd service\", \"label\": \"pgbouncer systemd service\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 2000, \"text_offset_end\": 2085, \"raw\": \"Don\u2019t forget to reload or restart PgBouncer after making your changes\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PgBouncer log file\", \"label\": \"PgBouncer log file\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 4800, \"text_offset_end\": 4843, \"raw\": \"You can also check the PgBouncer logs like so\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 5036,
+    "tokens_out": 6294,
     "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
+    "finish_reason": "end_turn"
   },
-  "f11e783bbd4682349ca3b00763cbdff90dd83ffd419532dc2b1a1aa4ab3272e0": {
-    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"PgBouncer\",\"label\":\"PgBouncer\"},\"predicate\":{\"property_definition_id\":\"serves\",\"label\":\"serves\"},\"object\":{\"kind\":\"individual\",\"id\":\"Mastodon\",\"label\":\"Mastodon\"},\"confidence\":0.8,\"provenance\":{\"text_offset_start\":6400,\"text_offset_end\":6486,\"raw\":\"Next up, configure Mastodon to use port 6432 (PgBouncer) instead of 5432 (PostgreSQL)\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"PgBouncer\",\"label\":\"PgBouncer\"},\"predicate\":{\"property_definition_id\":\"accesses\",\"label\":\"accesses\"},\"object\":{\"kind\":\"individual\",\"id\":\"PostgreSQL database\",\"label\":\"PostgreSQL database\"},\"confidence\":0.7,\"provenance\":{\"text_offset_start\":560,\"text_offset_end\":690,\"raw\":\"have PgBouncer use the same username/password and database name to connect to the underlying PostgreSQL database\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"PgHero\",\"label\":\"PgHero\"},\"predicate\":{\"property_definition_id\":\"monitors\",\"label\":\"monitors\"},\"object\":{\"kind\":\"individual\",\"id\":\"connection count\",\"label\":\"connection count\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":1150,\"text_offset_end\":1230,\"raw\":\"In PgHero the number of connections reported will correspond to `default_pool_size`\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"listen_port\",\"label\":\"listen_port\"},\"predicate\":{\"property_definition_id\":\"serves\",\"label\":\"serves\"},\"object\":{\"kind\":\"individual\",\"id\":\"client connections\",\"label\":\"client connections\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":330,\"text_offset_end\":400,\"raw\":\"tell PgBouncer which address/port to accept connections\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Redis\",\"label\":\"Redis\"},\"predicate\":{\"property_definition_id\":\"serves\",\"label\":\"serves\"},\"object\":{\"kind\":\"individual\",\"id\":\"Mastodon\",\"label\":\"Mastodon\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":2000,\"text_offset_end\":2060,\"raw\":\"Redis is used widely throughout the application\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Redis Sentinel\",\"label\":\"Redis Sentinel\"},\"predicate\":{\"property_definition_id\":\"serves\",\"label\":\"serves\"},\"object\":{\"kind\":\"individual\",\"id\":\"Mastodon\",\"label\":\"Mastodon\"},\"confidence\":0.6,\"provenance\":{\"text_offset_start\":7400,\"text_offset_end\":7500,\"raw\":\"sentinels that Mastodon can talk with to determine the current master Redis node\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Sidekiq\",\"label\":\"Sidekiq\"},\"predicate\":{\"property_definition_id\":\"depends-on\",\"label\":\"depends-on\"},\"object\":{\"kind\":\"individual\",\"id\":\"Redis\",\"label\":\"Redis\"},\"confidence\":0.8,\"provenance\":{\"text_offset_start\":3400,\"text_offset_end\":3480,\"raw\":\"Redis is used in Sidekiq to keep track of its locks and queue\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Redis cache database\",\"label\":\"Redis cache database\"},\"predicate\":{\"property_definition_id\":\"depends-on\",\"label\":\"depends-on\"},\"object\":{\"kind\":\"individual\",\"id\":\"Redis\",\"label\":\"Redis\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":2400,\"text_offset_end\":2480,\"raw\":\"allocate a separate Redis database specifically for caching\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Separate Redis instance for Sidekiq\",\"label\":\"Separate Redis instance for Sidekiq\"},\"predicate\":{\"property_definition_id\":\"depends-on\",\"label\":\"depends-on\"},\"object\":{\"kind\":\"individual\",\"id\":\"Redis\",\"label\":\"Redis\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":3700,\"text_offset_end\":3770,\"raw\":\"Creating a separate Redis instance for Sidekiq is relatively simple\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"pgbouncer systemd service\",\"label\":\"pgbouncer systemd service\"},\"predicate\":{\"property_definition_id\":\"realizes\",\"label\":\"realizes\"},\"object\":{\"kind\":\"individual\",\"id\":\"PgBouncer\",\"label\":\"PgBouncer\"},\"confidence\":0.4,\"provenance\":{\"text_offset_start\":1500,\"text_offset_end\":1540,\"raw\":\"sudo systemctl reload pgbouncer\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"redis-sidekiq.conf\",\"label\":\"redis-sidekiq.conf\"},\"predicate\":{\"property_definition_id\":\"depends-on\",\"label\":\"depends-on\"},\"object\":{\"kind\":\"individual\",\"id\":\"Sidekiq Redis data directory\",\"label\":\"Sidekiq Redis data directory\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":4300,\"text_offset_end\":4345,\"raw\":\"dir /var/lib/redis-sidekiq\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Mastodon\",\"label\":\"Mastodon\"},\"predicate\":{\"property_definition_id\":\"accesses\",\"label\":\"accesses\"},\"object\":{\"kind\":\"individual\",\"id\":\"mastodon_production database\",\"label\":\"mastodon_production database\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":6520,\"text_offset_end\":6570,\"raw\":\"DB_NAME=mastodon_production\"}}]}",
-    "tokens_in": 5194,
-    "tokens_out": 7531,
+  "1dabb74569c1a2f225f73423ca9a6de1e60adb9a67da3afcdb109a5282097080": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Web load balancer\", \"label\": \"Web load balancer\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Web/Puma servers\", \"label\": \"Web/Puma servers\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1560, \"text_offset_end\": 1670, \"raw\": \"Scaling your deployment to provision multiple web/Puma servers behind one of these virtual load balancers\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Makara driver\", \"label\": \"Makara driver\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Mastodon\", \"label\": \"Mastodon\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1010, \"text_offset_end\": 1135, \"raw\": \"Use the Makara driver in the web and Sidekiq processes, so that writes go to the master database, while reads go to the replica.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PostgreSQL servers\", \"label\": \"PostgreSQL servers\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 2470, \"text_offset_end\": 2600, \"raw\": \"You could have a locally-installed PgBouncer with a configuration to connect to two different servers based on the database name\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Production database configuration (postgresql_makara)\", \"label\": \"Production database configuration (postgresql_makara)\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PostgreSQL servers\", \"label\": \"PostgreSQL servers\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 2410, \"text_offset_end\": 2480, \"raw\": \"Make sure that the URLs point to the correct locations for your PostgreSQL servers.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"satisfies\", \"label\": \"satisfies\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Sidekiq must use stock database config\", \"label\": \"Sidekiq must use stock database config\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 2620, \"text_offset_end\": 2720, \"raw\": \"Make sure the sidekiq processes run with the stock `config/database.yml` to avoid failing jobs and data loss!\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"satisfies\", \"label\": \"satisfies\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Sidekiq must not use replicas\", \"label\": \"Sidekiq must not use replicas\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 1000, \"text_offset_end\": 1125, \"raw\": \"Read replicas are currently not supported for the Sidekiq processes, and using them will lead to failing jobs and data loss.\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 4540,
+    "tokens_out": 3997,
     "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "11fb33b62bb9ff716a35b74b22f3dec732fd91c7c500ea65ad0f52f59ec79b10": {
-    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"Production database configuration (postgresql_makara)\",\"label\":\"Production database configuration (postgresql_makara)\"},\"predicate\":{\"property_definition_id\":\"depends-on\",\"label\":\"depends-on\"},\"object\":{\"kind\":\"individual\",\"id\":\"PostgreSQL servers\",\"label\":\"PostgreSQL servers\"},\"confidence\":0.8,\"provenance\":{\"text_offset_start\":2010,\"text_offset_end\":2093,\"raw\":\"Make sure that the URLs point to the correct locations for your PostgreSQL servers.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Web load balancer\",\"label\":\"Web load balancer\"},\"predicate\":{\"property_definition_id\":\"serves\",\"label\":\"serves\"},\"object\":{\"kind\":\"individual\",\"id\":\"Web/Puma servers\",\"label\":\"Web/Puma servers\"},\"confidence\":0.8,\"provenance\":{\"text_offset_start\":2530,\"text_offset_end\":2650,\"raw\":\"Scaling your deployment to provision multiple web/Puma servers behind one of these virtual load balancers\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Media cache retention setting\",\"label\":\"Media cache retention setting\"},\"predicate\":{\"property_definition_id\":\"governs\",\"label\":\"governs\"},\"object\":{\"kind\":\"individual\",\"id\":\"Remote user media cache\",\"label\":\"remote user media cache\"},\"confidence\":0.8,\"provenance\":{\"text_offset_start\":4700,\"text_offset_end\":4800,\"raw\":\"The media cache retention setting controls how long media from remote users is cached on your server\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"User archive retention period\",\"label\":\"User archive retention period\"},\"predicate\":{\"property_definition_id\":\"governs\",\"label\":\"governs\"},\"object\":{\"kind\":\"individual\",\"id\":\"User archives\",\"label\":\"user archives\"},\"confidence\":0.8,\"provenance\":{\"text_offset_start\":4805,\"text_offset_end\":4905,\"raw\":\"The user archive retention period controls how long backups generated by your own users are kept\"}}]}",
-    "tokens_in": 4698,
-    "tokens_out": 3331,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
+    "finish_reason": "end_turn"
   },
   "6d02ccf8f6e1c0adb43da04d50a8a7f1c268e858568a46098453721fce9f890e": {
     "content": "```json\n{\"individuals\": [\n{\"item\": 1, \"attributes\": {\"documentation\": \"Mastodon runs three types of processes: Web (Puma), Streaming API, and Background processing (Sidekiq). It requires a different pooling mode than the default session-based one, and it has built-in replica support starting with version 4.2.\"}},\n{\"item\": 2, \"attributes\": {\"documentation\": \"The web process serves short-lived HTTP requests for most of the application. WEB_CONCURRENCY sets the number of worker processes and MAX_THREADS sets the threads per process.\"}},\n{\"item\": 3, \"attributes\": {\"documentation\": \"The streaming API handles long-lived HTTP and WebSocket connections, through which clients receive real-time updates. STREAMING_API_BASE_URL sets its base URL and PORT sets its listening port.\"}},\n{\"item\": 5, \"attributes\": {\"documentation\": \"Environment variable controlling the port the streaming server listens on; the default is 4000.\"}},\n{\"item\": 6, \"attributes\": {\"documentation\": \"Redis is used widely throughout the application, but some uses are more important than others. Its Pub/Sub messages feed the streaming server.\"}},\n{\"item\": 7, \"attributes\": {\"documentation\": \"Each additional streaming server process consumes more database connections on PostgreSQL. The default limit is 100 connections.\"}},\n{\"item\": 8, \"attributes\": {\"documentation\": \"Connection pooler for PostgreSQL, configured in /etc/pgbouncer/pgbouncer.ini. It is recommended when PostgreSQL connections run out, and it can route to two different servers based on database name.\"}},\n{\"item\": 9, \"attributes\": {\"documentation\": \"Used to load balance traffic across multiple streaming processes, each run on a different PORT number.\"}},\n{\"item\": 10, \"attributes\": {\"type\": \"prometheus\", \"endpoint\": \"/metrics\"}},\n{\"item\": 11, \"attributes\": {\"description\": \"This is the number of connected clients, tagged by client type.\"}},\n{\"item\": 12, \"attributes\": {\"description\": \"This is the number of \\\"channels\\\" that are currently subscribed.\"}},\n{\"item\": 13, \"attributes\": {\"description\": \"This is the total number of messages sent to clients since last restart.\"}},\n{\"item\": 14, \"attributes\": {\"description\": \"This is the number of messages received from Redis pubsub.\"}},\n{\"item\": 15, \"attributes\": {\"artifact_type\": \"configuration\", \"documentation\": \"Nginx upstream block named streaming, using least_conn load balancing with server 127.0.0.1:4000 and fail_timeout=0.\"}},\n{\"item\": 16, \"attributes\": {\"documentation\": \"In terms of throughput, more processes are better than more threads.\"}},\n{\"item\": 17, \"attributes\": {\"documentation\": \"Applications must correctly request the streaming URL from the instance endpoint.\"}},\n{\"item\": 18, \"attributes\": {\"documentation\": \"Each individual streaming server instance should be monitored, not the nginx endpoint.\"}},\n{\"item\": 19, \"attributes\": {\"documentation\": \"By default, 'sudo systemctl start mastodon-streaming' starts just one streaming process, on port 4000.\"}},\n{\"item\": 20, \"attributes\": {\"documentation\": \"An earlier setup started multiple worker processes and used Node.js to load balance them.\"}}\n]}\n```",

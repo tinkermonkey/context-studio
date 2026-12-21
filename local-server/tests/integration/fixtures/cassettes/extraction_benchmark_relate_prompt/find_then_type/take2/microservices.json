@@ -1,0 +1,856 @@
+{
+  "b894f68b6518aa0a0c952b6efe7abe2cba8ae8ac86a325444fcee57f1318bd26": {
+    "content": "```json\n{\"mentions\": [\n{\"name\": \"microservice architecture\", \"kind\": \"thing\", \"quote\": \"a **microservice** architecture is an architectural pattern that organizes an application into a collection of loosely coupled, fine-grained services\"},\n{\"name\": \"monolithic architecture\", \"kind\": \"thing\", \"quote\": \"making the initial implementation more challenging compared to a monolithic architecture\"},\n{\"name\": \"domain-driven design\", \"kind\": \"thing\", \"quote\": \"Microservices architecture is closely associated with principles such as domain-driven design, decentralization of data and governance\"},\n{\"name\": \"cloud-native applications\", \"kind\": \"thing\", \"quote\": \"It is common for microservices architectures to be adopted for cloud-native applications, serverless computing, and applications using lightweight container deployment\"},\n{\"name\": \"serverless computing\", \"kind\": \"thing\", \"quote\": \"adopted for cloud-native applications, serverless computing, and applications using lightweight container deployment via OS-level virtualization\"},\n{\"name\": \"container deployment\", \"kind\": \"thing\", \"quote\": \"applications using lightweight container deployment via OS-level virtualization\"},\n{\"name\": \"DevOps\", \"kind\": \"thing\", \"quote\": \"decentralized continuous delivery and DevOps with holistic service monitoring are necessary to effectively develop, maintain, and operate such applications\"},\n{\"name\": \"Fowler\", \"kind\": \"thing\", \"quote\": \"According to Fowler, because of the large number (when compared to monolithic application implementations) of services\"},\n{\"name\": \"cell-based architecture\", \"kind\": \"thing\", \"quote\": \"Cell-based architecture is a distributed computing design in which computational resources are organized into self-contained units called cells.\"},\n{\"name\": \"cell\", \"kind\": \"thing\", \"quote\": \"organized into self-contained units called cells. Each cell operates independently, handling a subset of requests\"},\n{\"name\": \"circuit breaker\", \"kind\": \"thing\", \"quote\": \"Some implementations incorporate circuit breakers within and between cells.\"},\n{\"name\": \"Peter Rodgers\", \"kind\": \"thing\", \"quote\": \"In 1999, software developer Peter Rodgers had been working on the Dexter research project at Hewlett Packard Labs\"},\n{\"name\": \"Dexter research project\", \"kind\": \"thing\", \"quote\": \"working on the Dexter research project at Hewlett Packard Labs, whose aim was to make code less brittle\"},\n{\"name\": \"Hewlett Packard Labs\", \"kind\": \"thing\", \"quote\": \"working on the Dexter research project at Hewlett Packard Labs\"},\n{\"name\": \"resource-oriented computing (ROC)\", \"kind\": \"thing\", \"quote\": \"led to the development of resource-oriented computing (ROC), a generalized computation abstraction in which REST is a special subset\"},\n{\"name\": \"REST\", \"kind\": \"thing\", \"quote\": \"a generalized computation abstraction in which REST is a special subset\"},\n{\"name\": \"Web Services Edge conference\", \"kind\": \"thing\", \"quote\": \"during a presentation at the Web Services Edge conference, Rodgers argued for \\\"REST-services\\\"\"},\n{\"name\": \"Unix-like pipelines\", \"kind\": \"thing\", \"quote\": \"Micro-Services are composed using Unix-like pipelines (the Web meets Unix = true loose-coupling)\"},\n{\"name\": \"Alistair Cockburn\", \"kind\": \"thing\", \"quote\": \"Also in 2005, Alistair Cockburn wrote about hexagonal architecture\"},\n{\"name\": \"hexagonal architecture\", \"kind\": \"thing\", \"quote\": \"Alistair Cockburn wrote about hexagonal architecture which is a software design pattern that is used along with the microservices\"},\n{\"name\": \"Neal Ford\", \"kind\": \"thing\", \"quote\": \"Neal Ford highlights the role of integrator and disintegrator factors in this context.\"},\n{\"name\": \"integrator factors\", \"kind\": \"thing\", \"quote\": \"Integrator factors, such as shared transactions or tightly coupled processes, favor combining services\"},\n{\"name\": \"disintegrator factors\", \"kind\": \"thing\", \"quote\": \"disintegrator factors, such as fault tolerance or independent scalability, encourage splitting services\"},\n{\"name\": \"fitness functions\", \"kind\": \"thing\", \"quote\": \"fitness functions, as proposed by Neal Ford, can be used to validate architectural decisions and service granularity\"},\n{\"name\": \"service granularity\", \"kind\": \"thing\", \"quote\": \"Determining the appropriate level of (micro)service granularity in a microservices architecture often requires iterative collaboration between architects and developers.\"},\n{\"name\": \"coarse-grained services\", \"kind\": \"thing\", \"quote\": \"Coarse-grained services exhibit contrasting characteristics.\"},\n{\"name\": \"fine-grained microservices\", \"kind\": \"thing\", \"quote\": \"Very fine-grained microservices are typically easier to test and deploy independently\"},\n{\"name\": \"Microservices are loosely coupled and independently deployable\", \"kind\": \"statement\", \"quote\": \"These services are loosely coupled, independently deployable, and often developed and scaled separately\"},\n{\"name\": \"Teams develop, deploy, and scale services independently\", \"kind\": \"statement\", \"quote\": \"This pattern allows teams to develop, deploy, and scale services independently, improving modularity, scalability, and adaptability.\"},\n{\"name\": \"Microservices introduce additional complexity\", \"kind\": \"statement\", \"quote\": \"However, it introduces additional complexity, particularly in managing distributed systems and inter-service communication\"},\n{\"name\": \"Each service is designed around a business capability\", \"kind\": \"statement\", \"quote\": \"each service designed around a specific business capability\"},\n{\"name\": \"Decentralized data and governance are microservice principles\", \"kind\": \"statement\", \"quote\": \"principles such as domain-driven design, decentralization of data and governance, and the flexibility to use different technologies\"},\n{\"name\": \"Individual microservices can be scaled individually\", \"kind\": \"statement\", \"quote\": \"A consequence of (and rationale for) following this approach is that the individual microservices can be individually scaled.\"},\n{\"name\": \"Monolithic applications must be scaled in entirety\", \"kind\": \"statement\", \"quote\": \"In the monolithic approach, an application supporting three functions would have to be scaled in its entirety even if only one of these functions had a resource constraint.\"},\n{\"name\": \"Microservices provide resource and cost optimization\", \"kind\": \"statement\", \"quote\": \"only the microservice supporting the function with resource constraints needs to be scaled out, thus providing resource and cost optimization benefits.\"},\n{\"name\": \"Microservices require monitoring and fault tolerance\", \"kind\": \"statement\", \"quote\": \"the need for robust monitoring and fault tolerance mechanisms\"},\n{\"name\": \"Cells limit impact of localized failures\", \"kind\": \"statement\", \"quote\": \"This approach is intended to improve system-wide resilience by limiting the impact of localized failures.\"},\n{\"name\": \"Requests rerouted to operational cell on failure\", \"kind\": \"statement\", \"quote\": \"enabling requests to be rerouted to another operational cell if one experiences a failure\"},\n{\"name\": \"Circuit breakers mitigate cascading failures\", \"kind\": \"statement\", \"quote\": \"Within a cell, circuit breakers may be used to mitigate cascading failures among microservices\"},\n{\"name\": \"Hexagonal architecture isolates business logic in layers\", \"kind\": \"statement\", \"quote\": \"it isolates in layers the business logic from the auxiliary services needed in order to deploy and run the microservice\"},\n{\"name\": \"Granularity determined by business drivers\", \"kind\": \"statement\", \"quote\": \"The appropriate level of service granularity is determined by business drivers.\"},\n{\"name\": \"Fine-grained services easier to test but less reliable\", \"kind\": \"statement\", \"quote\": \"Very fine-grained microservices are typically easier to test and deploy independently, but they often experience lower performance and reduced overall reliability\"},\n{\"name\": \"Coarse-grained services more robust but harder to test\", \"kind\": \"statement\", \"quote\": \"They generally provide higher robustness and reliability by minimizing communication overhead and coordination complexity, but they are more challenging to test and deploy\"},\n{\"name\": \"Fitness functions validate architecture by measuring qualities\", \"kind\": \"statement\", \"quote\": \"by continuously measuring system qualities or behaviors that are critical to stakeholders, ensuring alignment with overall architectural objectives\"}\n]}\n```",
+    "tokens_in": 2814,
+    "tokens_out": 3180,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7aab138b50fd217c89142376c95cb2d0899e5f98c27b4a66f57d9ffee4f6ddbb": {
+    "content": "{\"mentions\": [\n{\"name\": \"bounded context\", \"kind\": \"thing\", \"quote\": \"A bounded context, a fundamental concept in domain-driven design (DDD), defines a specific area within which a domain model is consistent and valid\"},\n{\"name\": \"domain-driven design (DDD)\", \"kind\": \"thing\", \"quote\": \"a fundamental concept in domain-driven design (DDD)\"},\n{\"name\": \"microservice\", \"kind\": \"thing\", \"quote\": \"In microservices architecture, a bounded context often maps to a microservice\"},\n{\"name\": \"one-to-one mapping of bounded context to microservice\", \"kind\": \"thing\", \"quote\": \"A one-to-one relationship, where each bounded context is implemented as a single microservice, is typically ideal\"},\n{\"name\": \"one-to-many mapping of bounded context to microservices\", \"kind\": \"thing\", \"quote\": \"a one-to-many relationship can arise when a bounded context is divided into multiple microservices\"},\n{\"name\": \"many-to-one mapping of bounded contexts to microservice\", \"kind\": \"thing\", \"quote\": \"a many-to-one relationship may consolidate multiple bounded contexts into a single microservice\"},\n{\"name\": \"monolithic architecture\", \"kind\": \"thing\", \"quote\": \"This benefit is often argued in comparison to the complexity of monolithic architectures.\"},\n{\"name\": \"legacy monolithic application\", \"kind\": \"thing\", \"quote\": \"microservices are considered a viable means for modernizing existing monolithic software application\"},\n{\"name\": \"HTTP protocol\", \"kind\": \"thing\", \"quote\": \"The protocol typically used with microservices (HTTP) was designed for public-facing services\"},\n{\"name\": \"two-phase commit\", \"kind\": \"thing\", \"quote\": \"Two-phased commits are regarded as an anti-pattern in microservices-based architectures\"},\n{\"name\": \"functional decomposition\", \"kind\": \"thing\", \"quote\": \"the decomposition methodology often uses functional decomposition, which does not handle changes in the requirements\"},\n{\"name\": \"data aggregation\", \"kind\": \"thing\", \"quote\": \"Data aggregation. In order to have a full view of a working system, it is required to extract data sets from the microservices repositories\"},\n{\"name\": \"HATEOAS\", \"kind\": \"thing\", \"quote\": \"hypermedia as the engine of application state (HATEOAS)\"},\n{\"name\": \"Swagger\", \"kind\": \"thing\", \"quote\": \"interface and data model documentation captured via Swagger\"},\n{\"name\": \"data-driven migration antipattern\", \"kind\": \"thing\", \"quote\": \"The \\\"data-driven migration antipattern\\\", coined by Mark Richards, highlights the challenges of prioritizing data migration\"},\n{\"name\": \"timeout antipattern\", \"kind\": \"thing\", \"quote\": \"The \\\"timeout antipattern\\\", coined by Mark Richards, describes the challenges of setting timeout values in distributed systems\"},\n{\"name\": \"circuit breaker pattern\", \"kind\": \"thing\", \"quote\": \"The circuit breaker pattern can address these issues by monitoring service health through mechanisms such as heartbeats\"},\n{\"name\": \"reach-in reporting antipattern\", \"kind\": \"thing\", \"quote\": \"Mark Richards refers to this as the \\\"reach-in reporting antipattern\\\".\"},\n{\"name\": \"fallacies of distributed computing\", \"kind\": \"thing\", \"quote\": \"Microservices are susceptible to the fallacies of distributed computing \u2013 a series of misconceptions\"},\n{\"name\": \"Mark Richards\", \"kind\": \"thing\", \"quote\": \"coined by Mark Richards\"},\n{\"name\": \"Modularity benefit\", \"kind\": \"statement\", \"quote\": \"Modularity: This makes the application easier to understand, develop, test, and become more resilient to architecture erosion.\"},\n{\"name\": \"Scalability benefit\", \"kind\": \"statement\", \"quote\": \"they can be monitored and scaled independently\"},\n{\"name\": \"Heterogeneous and legacy integration benefit\", \"kind\": \"statement\", \"quote\": \"The process for software modernization of legacy applications is done using an incremental approach.\"},\n{\"name\": \"Distributed development benefit\", \"kind\": \"statement\", \"quote\": \"it parallelizes development by enabling small autonomous teams to develop, deploy and scale their respective services independently\"},\n{\"name\": \"Continuous delivery support\", \"kind\": \"statement\", \"quote\": \"Microservice-based architectures facilitate continuous integration, continuous delivery and deployment.\"},\n{\"name\": \"Services form information barriers\", \"kind\": \"statement\", \"quote\": \"Services form information barriers.\"},\n{\"name\": \"Network call cost\", \"kind\": \"statement\", \"quote\": \"Inter-service calls over a network have a higher cost in terms of network latency and message processing time than in-process calls\"},\n{\"name\": \"Testing and deployment complexity\", \"kind\": \"statement\", \"quote\": \"Testing and deployment can be complicated.\"},\n{\"name\": \"Moving responsibilities is difficult\", \"kind\": \"statement\", \"quote\": \"Moving responsibilities between services is more difficult.\"},\n{\"name\": \"Service size as primary structuring mechanism\", \"kind\": \"statement\", \"quote\": \"Viewing the size of services as the primary structuring mechanism can lead to too many services\"},\n{\"name\": \"Two-phase commit anti-pattern\", \"kind\": \"statement\", \"quote\": \"Two-phased commits are regarded as an anti-pattern in microservices-based architectures, resulting in a tighter coupling\"},\n{\"name\": \"Tooling diversity challenge\", \"kind\": \"statement\", \"quote\": \"Development and support of many services are more challenging if they are built with different tools and technologies\"},\n{\"name\": \"HTTP unsuitable for internal microservices\", \"kind\": \"statement\", \"quote\": \"as such is unsuitable for working internal microservices that often must be impeccably reliable.\"},\n{\"name\": \"Microservice concept is misleading\", \"kind\": \"statement\", \"quote\": \"The very concept of microservice is misleading since there are only services.\"},\n{\"name\": \"Architecture complexity increase\", \"kind\": \"statement\", \"quote\": \"The architecture introduces additional complexity and new problems to deal with, such as latency, message format design\"},\n{\"name\": \"Complexity not eliminated by re-implementation\", \"kind\": \"statement\", \"quote\": \"The complexity of a monolithic application does not disappear if it is re-implemented as a set of microservices.\"},\n{\"name\": \"Iterative migration approach\", \"kind\": \"statement\", \"quote\": \"an iterative approach can be helpful where application code is migrated first, with new microservices temporarily relying on the existing monolithic database\"},\n{\"name\": \"Circuit breaker reduces failure detection time\", \"kind\": \"statement\", \"quote\": \"This approach can enable faster failure detection and can improve the overall user experience in distributed architectures.\"},\n{\"name\": \"Asynchronous push for reporting\", \"kind\": \"statement\", \"quote\": \"databases to asynchronously push the necessary data to the reporting service instead of the reporting service pulling it\"},\n{\"name\": \"Mapping choice balances DDD principles with business goals\", \"kind\": \"statement\", \"quote\": \"The choice of relationship should balance the principles of DDD with the system's business goals, technical constraints, and operational requirements.\"}\n]}",
+    "tokens_in": 3064,
+    "tokens_out": 2738,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5690c79e247bd9e39bd0113f79de071e82d30bc3415bd4d0518cf55916a1b6aa": {
+    "content": "{\"mentions\": [\n{\"name\": \"microservices\", \"kind\": \"thing\", \"quote\": \"Ideally, microservices follow a \\\"share-nothing\\\" architecture.\"},\n{\"name\": \"share-nothing architecture\", \"kind\": \"thing\", \"quote\": \"Ideally, microservices follow a \\\"share-nothing\\\" architecture.\"},\n{\"name\": \"shared libraries\", \"kind\": \"thing\", \"quote\": \"utilizing separate shared libraries for reusable components (e.g., a security library)\"},\n{\"name\": \"replicated stable modules\", \"kind\": \"thing\", \"quote\": \"replicating stable modules with minimal changes across services\"},\n{\"name\": \"consolidated microservice\", \"kind\": \"thing\", \"quote\": \"consolidating multiple microservices into a single service to reduce complexity\"},\n{\"name\": \"architectural characteristics\", \"kind\": \"thing\", \"quote\": \"each microservice should have its own architectural characteristics (a.k.a. non functional requirements)\"},\n{\"name\": \"interfaces of microservices\", \"kind\": \"thing\", \"quote\": \"keeping the interfaces of microservices stable and making backwards-compatible changes as interfaces evolve\"},\n{\"name\": \"consumer-driven contract testing\", \"kind\": \"thing\", \"quote\": \"proposes consumer-driven contract testing as a better alternative to traditional end-to-end testing\"},\n{\"name\": \"end-to-end testing\", \"kind\": \"thing\", \"quote\": \"consumer-driven contract testing as a better alternative to traditional end-to-end testing\"},\n{\"name\": \"log aggregation\", \"kind\": \"thing\", \"quote\": \"the use of log aggregation and metrics aggregation as well as distributed tracing tools\"},\n{\"name\": \"metrics aggregation\", \"kind\": \"thing\", \"quote\": \"the use of log aggregation and metrics aggregation as well as distributed tracing tools\"},\n{\"name\": \"distributed tracing tools\", \"kind\": \"thing\", \"quote\": \"distributed tracing tools to ensure the observability of systems composed of microservices\"},\n{\"name\": \"communication style\", \"kind\": \"thing\", \"quote\": \"the way microservices communicate with each other (synchronous, asynchronous, UI integration)\"},\n{\"name\": \"communication protocols\", \"kind\": \"thing\", \"quote\": \"the protocols used for the communication (e.g. RESTful HTTP, messaging, GraphQL)\"},\n{\"name\": \"Eclipse MicroProfile\", \"kind\": \"thing\", \"quote\": \"The Eclipse Foundation has published a specification for developing microservices, Eclipse MicroProfile.\"},\n{\"name\": \"service mesh\", \"kind\": \"thing\", \"quote\": \"In a service mesh, each service instance is paired with an instance of a reverse proxy server\"},\n{\"name\": \"service instance\", \"kind\": \"thing\", \"quote\": \"each service instance is paired with an instance of a reverse proxy server\"},\n{\"name\": \"service proxy\", \"kind\": \"thing\", \"quote\": \"a reverse proxy server, called a service proxy, sidecar proxy, or sidecar\"},\n{\"name\": \"sidecar proxy\", \"kind\": \"thing\", \"quote\": \"called a service proxy, sidecar proxy, or sidecar.\"},\n{\"name\": \"container\", \"kind\": \"thing\", \"quote\": \"The service instance and sidecar proxy share a container\"},\n{\"name\": \"container orchestration tool\", \"kind\": \"thing\", \"quote\": \"the containers are managed by a container orchestration tool such as Kubernetes, Docker Swarm, or DC/OS\"},\n{\"name\": \"Kubernetes\", \"kind\": \"thing\", \"quote\": \"managed by a container orchestration tool such as Kubernetes, Docker Swarm, or DC/OS\"},\n{\"name\": \"Docker Swarm\", \"kind\": \"thing\", \"quote\": \"managed by a container orchestration tool such as Kubernetes, Docker Swarm, or DC/OS\"},\n{\"name\": \"DC/OS\", \"kind\": \"thing\", \"quote\": \"managed by a container orchestration tool such as Kubernetes, Docker Swarm, or DC/OS\"},\n{\"name\": \"Share-nothing ideal\", \"kind\": \"statement\", \"quote\": \"Ideally, microservices follow a \\\"share-nothing\\\" architecture.\"},\n{\"name\": \"Code must often be shared across services\", \"kind\": \"statement\", \"quote\": \"in practice, microservices architectures often encounter situations where code must be shared across services\"},\n{\"name\": \"Each code-sharing approach has trade-offs\", \"kind\": \"statement\", \"quote\": \"Each approach has its advantages and trade-offs, depending on the specific context and requirements.\"},\n{\"name\": \"Each microservice should have its own characteristics\", \"kind\": \"statement\", \"quote\": \"each microservice should have its own architectural characteristics (a.k.a. non functional requirements), and architects should not define uniform characteristics\"},\n{\"name\": \"Keep microservice interfaces stable to avoid coordinated deployments\", \"kind\": \"statement\", \"quote\": \"To avoid having to coordinate deployments across different microservices, Sam Newman suggests keeping the interfaces of microservices stable\"},\n{\"name\": \"Consumer-driven contract testing is preferable to end-to-end testing\", \"kind\": \"statement\", \"quote\": \"proposes consumer-driven contract testing as a better alternative to traditional end-to-end testing in the context of microservices\"},\n{\"name\": \"Observability requires logs, metrics and tracing\", \"kind\": \"statement\", \"quote\": \"He also suggests the use of log aggregation and metrics aggregation as well as distributed tracing tools to ensure the observability of systems composed of microservices.\"},\n{\"name\": \"Communication and protocol choices are the most important technology choices\", \"kind\": \"statement\", \"quote\": \"the most important technology choices are the way microservices communicate with each other\"},\n{\"name\": \"Technology choice approach differs from traditional systems\", \"kind\": \"statement\", \"quote\": \"In a traditional system, most technology choices like the programming language impact the whole system. Therefore, the approach to choosing technologies is quite different.\"},\n{\"name\": \"Service proxies handle inter-service communication capabilities\", \"kind\": \"statement\", \"quote\": \"The service proxies are responsible for communication with other service instances and can support capabilities such as service (instance) discovery, load balancing\"}\n]}",
+    "tokens_in": 1644,
+    "tokens_out": 2549,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fa13a445a77ed18d327636f114e18634b2fb847e3a1cc2a3c849cc87e7cfd2b6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19931,
+    "tokens_out": 165,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "50ca4af3a3013a0740c556e55544c413fdd79b06faaf355df872c88278990f66": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20019,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "79476a739e3cab8e4a242ef3ac4e6887dc9e1b7643c4b70b3b24d1923ac72786": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20169,
+    "tokens_out": 210,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "89f6d6f92505bd7876b354aa70f1e0b19118715ff99d770cc7d921892833004f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20250,
+    "tokens_out": 59,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b597e95537e1699d706386a55c67a4312eeb3eae266fbd2e1f5353a0efae2edf": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20200,
+    "tokens_out": 96,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "690742b8aca1242ba030ffc25510ed388c3e480bf6fb594f87f15b15f30a6d89": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20237,
+    "tokens_out": 73,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "577159ec659472406c350623f44f59682bdd8327b5b4a4ba28684c8dd82c0183": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20272,
+    "tokens_out": 161,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "287c9eae23e2362471eee6582f2f14a480c5308fdfb6ef4978a42c235f9c2515": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20249,
+    "tokens_out": 56,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4522a74b9234601adb79fca5f9547b026bfdccb54edd5fa0d2bbec8a6fa3d58f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20255,
+    "tokens_out": 244,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2c4dad705164217d4b00fe6534604635e8ce688fc61bf700024ae2dcaf953264": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20221,
+    "tokens_out": 89,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4246722cc9d9a4c2f466b6e90a9658d10441151edacdb7fc4d415e64d14aa0eb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20303,
+    "tokens_out": 269,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "22c7d6516ab4efe917f5bd16b1f26d0936900cb33ddfec728cd9cc823de1e8f6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20262,
+    "tokens_out": 95,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a3795f94171fefc0ff1de62bc55df5c5b9a5fd5dcae11116aa6167de7fff4180": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20270,
+    "tokens_out": 138,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d76d6be572649c16e3cfeec1583b6177214b7c58da624ac585b48024dc452f14": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20293,
+    "tokens_out": 113,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "776619fc79c887ad5b5bacac9cd06524352b0a672fef4ed9fd164e38425a2154": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20275,
+    "tokens_out": 241,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b0fab5fada550c1f06e6f08040ce06dd684f9ce10e762ef48f19d72b6498c7a3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20316,
+    "tokens_out": 135,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3d37840cb5f05b091005ba1d8b7242e58438c2af5c82c3ec40a6dc4283bc9ac1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.95}",
+    "tokens_in": 20287,
+    "tokens_out": 55,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e1ac76485f5436c3586fd67fc3a292681b94b7e9733234a02308c8937fa17bb2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20297,
+    "tokens_out": 98,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2b22736aae3ae1ec6a1eec030923fde5f198fa36a4b0e2a767310d34624c3c43": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20304,
+    "tokens_out": 71,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d067c913a9dfc9f90b44d003f22772a03db820890950eb608fcd0303a96f25b5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20242,
+    "tokens_out": 141,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5ad896a49c67d322e4e7dbae20a6f6118a0de485c3f2f2bf7c19a0158f6b83b0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20241,
+    "tokens_out": 370,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "807148b58c1df7baad467346cc63a2af85c702be2e314932b2dc5c7e75b5a469": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.95}",
+    "tokens_in": 20274,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9fa7e69be40223b86a366025236855e4727778b8d2600257ff291258b00b3e5c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 20245,
+    "tokens_out": 302,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5ffce31e628d5fb8c3af9963123324d49106b68ff246ae8846816fee37958a0a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20221,
+    "tokens_out": 238,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "dc92bd0a84ec8b4efae2aab12000e75c75ce894b760a08abc20badfc9905013f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20302,
+    "tokens_out": 76,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d64cefa0f97d2215019c4e551ea8345d9842825aee72e536e70051cf959c29d6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20116,
+    "tokens_out": 92,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "32161c6a9aa868cb50db82f8e82094d9a19e1b0f6bac75c8bd0ffbf20b863ae8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20010,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2ec6a7ef75e51160d67ba3b0db1d4b57b62ad5a0d7e9e22409210dbec0f4e00f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20028,
+    "tokens_out": 133,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7f805ef82336a6e47114337f4738cd38e6a030a21c83e94ad8aecb88a12df731": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19984,
+    "tokens_out": 286,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d8964766cacaa9d3207e9a9f05de789a9cffef9bf906ce9816c63be94dabbe52": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20098,
+    "tokens_out": 86,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0fd61330c9179fd67e9c083ac16c1d6c08674d00c991cc644af60b47a5914a12": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20069,
+    "tokens_out": 398,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1c45a58de2001237e8591d3a797b96089e59792e1a381735f0341fb3c0bec39b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20194,
+    "tokens_out": 285,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "39289dde9baa699c04c02458534207e014f66ebfd47879f53dce30c8c0c2c681": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20238,
+    "tokens_out": 317,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "83ce2204a50a4b1a82ba406c8d5b758a3f710e8802f0723465bfbf5417c923b5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20273,
+    "tokens_out": 184,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c175d68b5d1410821f6646afd7575465ab848163ef0e2c4879dc19820b524f9b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20273,
+    "tokens_out": 362,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a78b339e7e5a16435efc818aff93e64258748f1312857d6bf5e5a7f63c3c7b9a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20234,
+    "tokens_out": 182,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1d1669c62fe7dc7318b6da188eec8057a0a9743087e678d9cec0bc59973097b9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20281,
+    "tokens_out": 226,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "764e220189b9f13fa118e3b455d35d9dac3fb38ed8b91125b6425c7bd0f29bcf": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20296,
+    "tokens_out": 123,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "087b7cfd5539c320b482128a466bb9d670eb1304afd5956c4bfd89fd8d812fef": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20263,
+    "tokens_out": 299,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2a5b772f7c8077f93afcc9fb3aa1cc74e2a6de010a14d4205a314606a7a39a37": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20293,
+    "tokens_out": 202,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1e51fe278ccb1bc896a8b8327fe680dc5efc0696021a2a93429d3118f4e39259": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.5}",
+    "tokens_in": 19953,
+    "tokens_out": 254,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "abdc5c0db2f9803988f0c5d1a64cbf63d8948c2aec28ee1c94f9b85a047d76ac": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20125,
+    "tokens_out": 342,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6ab978cc1318834d30af3b88bbec95fc7729b7065b3aed48c617bb03cf90b625": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20048,
+    "tokens_out": 226,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6786c637e457f47015c97c6eb6f6da323fdfdd30e28e9e36940816a013b3d258": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20206,
+    "tokens_out": 173,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "07e87b59afce53cc093a987da27001803248ab2216d4cbeefec8dd44ea09be88": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19923,
+    "tokens_out": 93,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fb787e48ece7b09797dc01ce4ec708972ee3c451c2a564ca1899aab488e2af0e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20108,
+    "tokens_out": 81,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3f5e175a5187c4326c4efce664b65a60f3cf6657349902d041b0a11b549524dc": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19964,
+    "tokens_out": 262,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "53ac5239e6028d6208c7db7488c6a52fc337ba3615976a122feee4d5215f6834": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20054,
+    "tokens_out": 136,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "667dcafe955f0ed366b8e0b238a831b4542e65db46f3ae265f465a3e061f1a78": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19975,
+    "tokens_out": 147,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0f46129210e512bde6fc1a52b78cfb42b4a8cb3e3167c7e83ec1fa12381314ae": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20213,
+    "tokens_out": 95,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1c951c81b7dfd256ac74a8313c7f5aabb5b98f75a3d18291c75dc096d356f3db": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20218,
+    "tokens_out": 80,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0be7e190d186fd9b380b992217260f5141ca888ae134853e48fa94c1b87105ca": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20151,
+    "tokens_out": 229,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "26383c1840c58161899e140c9990dd637ed75aba9526d43d6fa63504c3673be4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20216,
+    "tokens_out": 102,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0ae834e94e58f71a554b8fa917775e9550cf6230b9b27d78aa1d9ba4b23dc041": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20246,
+    "tokens_out": 115,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "26d6e9a97433ff5dcccf0da86624f7c30c380538f44ce89d520035fb3e0211d7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20230,
+    "tokens_out": 92,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e4f4d8c63a86204c37c67a680e4a430a1d150d3b6e21856fb0ac4e1737c05f16": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20225,
+    "tokens_out": 211,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "81a238b7b3e87aba34da3278df2db0b455e817276a6da22eb12b8c972ad5af3a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20274,
+    "tokens_out": 127,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "17da4e2a07f61f4d83c9d2110a9c1551b882d9f4adcfd65ed89ee3d2342c8f68": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20279,
+    "tokens_out": 276,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f7c567fd9963613ccc0197dd1ec724a5dcf6554e85d09af0054eb1085012a2a4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20272,
+    "tokens_out": 79,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9ea4ef437ed1dd18ab61b1ceb20e69b65412ad6f5baca9d4bcecb96faddb9378": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20227,
+    "tokens_out": 148,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3f418b909d48e2f27ea6e2fcc108aad55193036645d110f13bd7769e09730609": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20082,
+    "tokens_out": 126,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "13e43c7b88ccd505aa3b157955f19b09caedac59514d765b5133057d3f1dbdb1": {
+    "content": "{\"class\": \"motivation.value\", \"confidence\": 0.6}",
+    "tokens_in": 20209,
+    "tokens_out": 158,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "90e0cc3d78ecc52000d872219d4289610db283c4ee1b5b799a300ceef55f8104": {
+    "content": "{\"class\": \"motivation.value\", \"confidence\": 0.6}",
+    "tokens_in": 20258,
+    "tokens_out": 210,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a6c0c16eccc63da79f087fce0b73d16308eda4975b6c1d52ce853496b253ec7f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19950,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f26bce3da34126fbeca918fd96e0fde8db8bf3e6497c1d924ac3ea5b52f4b884": {
+    "content": "{\"class\": \"motivation.value\", \"confidence\": 0.6}",
+    "tokens_in": 20229,
+    "tokens_out": 251,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "855703aa59952fd9c4bd050961296cd41f3b06fa5cae772a1a53b46707b09a87": {
+    "content": "{\"class\": \"motivation.value\", \"confidence\": 0.45}",
+    "tokens_in": 20236,
+    "tokens_out": 278,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "49701239c5bea217590b3726a2e6eed1c41339a34661e1ac85f571144d24833d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.95}",
+    "tokens_in": 20213,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "762812f35137c39e4614a2952082fbc058c267903fd4425249cde66286c78586": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20184,
+    "tokens_out": 87,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6614e031bfcaf1807a04de97283fcf406d3f8c744966e66c0fbcd5ff8f13282b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20184,
+    "tokens_out": 76,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "86870ef4b157311ea38f362b6332ad47b97bf73c6379f04fd493cb89a661d6be": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20229,
+    "tokens_out": 77,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e09aabf362d95eaec9c6449ce5495737408b9ecfc625fdbb498b9eac120a8937": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20228,
+    "tokens_out": 222,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "dc699ded29883fa6a31101565d70c91aa3efbcda0a7c720c6b076e4a7b997b0a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20196,
+    "tokens_out": 502,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2f119ca423fad6bfbe17ba268938e522c92bf57dedfb630a24ab0b48754ae7cb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20242,
+    "tokens_out": 334,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ebad55a4b31b884bb8cd6b64bd323afcdfb018ee846d8bc1e899818ad80da05d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20219,
+    "tokens_out": 316,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "aace44b0bec301a6b401ca8bea61942d97f52ce792d853f1b50f9c62cc44dbe1": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20215,
+    "tokens_out": 169,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d5dc8290fa43847281abe52e747b5dacc28b2faf2ae0e952edcc31d2cef6f9e1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20220,
+    "tokens_out": 94,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d8b79b17f71d860421df01c999496ea1cdbfc6e472958dc83eb2257710254475": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
+    "tokens_in": 20198,
+    "tokens_out": 256,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fa18631c34b9f0b6d454a19fecf78c669d5c2afe806e78c2f5ce8e3dab2cf964": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20234,
+    "tokens_out": 123,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d8f1d51f2189561c6903f1df5f6a0a87a7828ac6edbf5853bbdc53dd4d5d4658": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20245,
+    "tokens_out": 171,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0bcee899a66bb8eeced25436edfb9546598b73709e30d7aa666a8d58603bfb71": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 20297,
+    "tokens_out": 336,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e6d47ea8a6f42229096d6ae08286607eaa6ba3aaada79a2832f8543df169934e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20220,
+    "tokens_out": 105,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8b69a7feb87d95515d8a82346340632ae69a61b23567a05e66d3bd74868618f0": {
+    "content": "{\"class\": \"application.applicationinteraction\", \"confidence\": 0.4}",
+    "tokens_in": 20058,
+    "tokens_out": 425,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ff6ddf8f2dd113197b10fcec26678df760b6c5cc0dbfc2b953c1a3089bc18736": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.55}",
+    "tokens_in": 20210,
+    "tokens_out": 213,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0682bcdfe8a5fc820be67e7bcbab86ebf89a309a95925f52830d23b576ac7204": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20001,
+    "tokens_out": 97,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "38ac3ca4c4116c5413d6d5f12e1e16d419822672ed99a3e00ad5a97fcfbee0ab": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 19996,
+    "tokens_out": 146,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5b37032551021b4bb05853457ff9540ffd2a0e0f5159de2676641f35564d9fb7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19921,
+    "tokens_out": 88,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6a1ab9783c4d8b9727b0e1cc9042fffa81fe7232ea71130e50e064634993b752": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20033,
+    "tokens_out": 79,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "644c8cbbb27144854d17cb888e5cd40b401480c80d9b6573ebab9082c04e92f8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20135,
+    "tokens_out": 376,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "05447fb78896962b81b4e66cb976d06f1c71f59555ef429099de63efa2199c01": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20236,
+    "tokens_out": 274,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "095a481b60c4ac451f15d827480a4b4e6fd74f3c81b8ccbedf54ffd3c16a4a5c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20275,
+    "tokens_out": 121,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b4eee33594f07d8b0893e9e96e00962f6dfcd2366103457965c87b55317d0a68": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20292,
+    "tokens_out": 126,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fa6c1beb3cf63f34c2452391ba24e841210e8d57ea92c2063c8783a64e0a8bd7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20286,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bcc394dc729fd2c77a95ac34a543b16e4399a9c8797635a48c1cd5698f6375dc": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20277,
+    "tokens_out": 56,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "571a61dbcee3c3e700e459515f1fd6911f1b54cd039c297145fb9fb5499e5fde": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20278,
+    "tokens_out": 89,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "179d53904fc096c8461358919c1692b944a9fc31c92d64a08380467f9f42133a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 20065,
+    "tokens_out": 495,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d09ca5aecacdec7c54e5e2f90c5dbf0ddd273316ac411bbca4bcfbfeff561e4a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20112,
+    "tokens_out": 253,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "466bcb19f3ff79383a369352ea20eaa9131b2bb1b2e8bbb0890bb616b93206f3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20204,
+    "tokens_out": 171,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "447e5929c31292c3b193a204e15311eb315a5e4f0840776e56acd5a052e01165": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20182,
+    "tokens_out": 66,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1a594bcb3b9d99c51d3d8e738f11ef4228a7ebde475a047c408c11f906e5a3ce": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
+    "tokens_in": 20045,
+    "tokens_out": 249,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "28ddbfa152bd4b55c0224bd4aeaea1c2cbbd32c7873b303972b7d81a98d0c8ec": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
+    "tokens_in": 20032,
+    "tokens_out": 424,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "09788a2273403780e5a92257986a3e0ccdda3a46515c5296ebdb7fadb3ffe223": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20008,
+    "tokens_out": 239,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6274ea5233f2392ca48dd701523958fe61ecda4a13cb34535351e04fde1099e5": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
+    "tokens_in": 20055,
+    "tokens_out": 296,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "925da55340b805d056eea2c6222a332532d5c957d0406e9b3cfb7c5b13dc7dd3": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.7}",
+    "tokens_in": 20014,
+    "tokens_out": 153,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d734e36c3cf9e1aae567cfcc988fda1eb60c421daa2715eda5fcef5ef28f4572": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20001,
+    "tokens_out": 302,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d74e1ac3c124f2e0eb8d57f04721cb581bd98db9d7b659968e94d8df9776cd06": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20002,
+    "tokens_out": 159,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4971da864f2a5d00009a903b6ce19fdd082398f437df8c4503a161f7dc9bcada": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20000,
+    "tokens_out": 193,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bb9bd55744393fbe9de3611baa591a3e37b8237a7293b654c99c316ae0386991": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19958,
+    "tokens_out": 264,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "840b13d4dd0d68ad9cbc6cde8543e9ba22382ec77788b2a399fcafd8bfbef630": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.6}",
+    "tokens_in": 19922,
+    "tokens_out": 168,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a9e5455a927435e4868d654e057258907adb28c2814e03a75e1e2c9fb3e97b4d": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.6}",
+    "tokens_in": 20172,
+    "tokens_out": 262,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a2e64a2b7190ec1db4cc90689ae2007879a5f8c9a9bc6894eade72972615012d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20078,
+    "tokens_out": 66,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "79ff3bdddf2c22ba4745dff67e493b2047de0df55a6446f4c9baaa39bffc970d": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.6}",
+    "tokens_in": 20237,
+    "tokens_out": 201,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "77a06e3d0f9dac5937b36f294818240ce5a339a998e0cc45c5dde59ab168908b": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.5}",
+    "tokens_in": 20320,
+    "tokens_out": 298,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d006593ea57b31d0a98c552da07ac8102fef2edb64c05cea43040af5f39db913": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20327,
+    "tokens_out": 209,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "55560228fd0236df485118bc125b38bd82942daa05c687f6c4b4b4bee0fb1d52": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20176,
+    "tokens_out": 328,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "aa676b26a70240ea61c5d15ab20e61e7045f4e4ebb95cde76a1a3c3611a8669d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20220,
+    "tokens_out": 144,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c2259bb15d15e5863cd4c1890ac3772e3e3cffa71e9d4a0b42bf884ca2aa8a93": {
+    "content": "{\"class\": \"technology.technologyfunction\", \"confidence\": 0.5}",
+    "tokens_in": 19992,
+    "tokens_out": 284,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "78b2525d19c29fe75a88ca9ecc17893c5cb07bfb345bbbc7b9631fdce8dcfaa0": {
+    "content": "```json\n{\"triples\": []}\n```\n\nThe text does not state any relationship between two of the listed individuals. The benefits, the tooling-diversity criticism, the \"misleading microservice concept\" assessment, the asynchronous push alternative, and the mapping-choice principle are each discussed on their own, without connecting them to one another in a way the allowed predicates would capture.",
+    "tokens_in": 3302,
+    "tokens_out": 741,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a14c15f511f121a7e1b52a85f1ebce19edba85aa9ad4b3ba114b50c5cd62c102": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"service proxy\", \"label\": \"service proxy\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"service instance\", \"label\": \"service instance\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 318, \"text_offset_end\": 404, \"raw\": \"The service proxies are responsible for communication with other service instances\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"sidecar proxy\", \"label\": \"sidecar proxy\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"service instance\", \"label\": \"service instance\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 146, \"text_offset_end\": 146, \"raw\": \"each service instance is paired with an instance of a reverse proxy server, called a service proxy, sidecar proxy, or sidecar\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 2206,
+    "tokens_out": 1387,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c929f9db09e0b2d7a5781dd490001d7dbaac45d813b8be4a3b5a2aebb3edf383": {
+    "content": "```json\n{\"individuals\": [\n{\"item\": 1, \"attributes\": {\"documentation\": \"The appropriate level of service granularity is determined by business drivers.\"}},\n{\"item\": 2, \"attributes\": {\"documentation\": \"Modularity: This makes the application easier to understand, develop, test, and become more resilient to architecture erosion.\"}},\n{\"item\": 3, \"attributes\": {\"documentation\": \"Services can be monitored and scaled independently, which provides a scalability benefit.\"}},\n{\"item\": 4, \"attributes\": {\"documentation\": \"The process for software modernization of legacy applications is done using an incremental approach, which supports heterogeneous and legacy integration.\"}},\n{\"item\": 5, \"attributes\": {\"documentation\": \"Microservices parallelize development by enabling small autonomous teams to develop, deploy and scale their respective services independently.\"}},\n{\"item\": 6, \"attributes\": {\"documentation\": \"Development and support of many services are more challenging if they are built with different tools and technologies.\"}},\n{\"item\": 7, \"attributes\": {\"documentation\": \"The very concept of microservice is misleading since there are only services.\"}},\n{\"item\": 8, \"attributes\": {\"documentation\": \"Databases asynchronously push the necessary data to the reporting service, instead of the reporting service pulling it.\"}},\n{\"item\": 9, \"attributes\": {\"documentation\": \"The choice of relationship should balance the principles of DDD with the system's business goals, technical constraints, and operational requirements.\"}},\n{\"item\": 10, \"attributes\": {\"documentation\": \"Each service instance is paired with an instance of a reverse proxy server.\"}},\n{\"item\": 11, \"attributes\": {\"documentation\": \"A reverse proxy server, called a service proxy, sidecar proxy, or sidecar, is paired with each service instance.\"}},\n{\"item\": 12, \"attributes\": {\"documentation\": \"A reverse proxy server called a sidecar proxy (also called a service proxy or sidecar) is paired with each service instance.\"}},\n{\"item\": 13, \"attributes\": {\"documentation\": \"Containers are managed by a container orchestration tool such as Kubernetes, Docker Swarm, or DC/OS.\"}},\n{\"item\": 14, \"attributes\": {\"documentation\": \"Ideally, microservices follow a \\\"share-nothing\\\" architecture.\"}},\n{\"item\": 15, \"attributes\": {\"documentation\": \"Each microservice should have its own architectural characteristics (a.k.a. non functional requirements), and architects should not define uniform characteristics.\"}},\n{\"item\": 16, \"attributes\": {\"documentation\": \"To avoid having to coordinate deployments across different microservices, the interfaces of microservices should be kept stable.\"}},\n{\"item\": 17, \"attributes\": {\"documentation\": \"Consumer-driven contract testing is proposed as a better alternative to traditional end-to-end testing in the context of microservices.\"}},\n{\"item\": 18, \"attributes\": {\"documentation\": \"Service proxies are responsible for communication with other service instances and can support capabilities such as service (instance) discovery and load balancing.\"}}\n]}\n```",
+    "tokens_in": 2306,
+    "tokens_out": 1844,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  }
+}
