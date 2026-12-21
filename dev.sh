@@ -508,7 +508,8 @@ migrate_copies() {
     || { tail -20 "$STATE_DIR/migrate.log" >&2; fail "migration failed$($STARTING && echo "; removing .qa-instance/" || echo " (log: .qa-instance/migrate.log)")"; }
 }
 
-# Write .qa-instance/config.json from this worktree's config.json, else the
+# Write .qa-instance/config.json from this worktree's config.json (unless setup
+# made it with only the carried key), else the
 # main checkout's, else config.example.json, pointing everything the instance
 # writes into .qa-instance/. With --from-workspace the main checkout's comes
 # first: the instance runs on the workspace's data, so it takes the workspace's
@@ -516,6 +517,10 @@ migrate_copies() {
 write_config() {
   local base candidates
   if $from_workspace; then
+    candidates=("$MAIN/local-server/config.json" "$SERVER_DIR/config.json" "$SERVER_DIR/config.example.json")
+  elif is_recorded local-server/config.json; then
+    # setup made this worktree's config.json with only the key (carry_llm_key),
+    # which is not a configuration to run on: the main checkout's is.
     candidates=("$MAIN/local-server/config.json" "$SERVER_DIR/config.json" "$SERVER_DIR/config.example.json")
   else
     candidates=("$SERVER_DIR/config.json" "$MAIN/local-server/config.json" "$SERVER_DIR/config.example.json")
@@ -526,7 +531,7 @@ write_config() {
   echo "==> Writing .qa-instance/config.json (from $base)"
   local other
   for other in "$SERVER_DIR/config.json" "$MAIN/local-server/config.json"; do
-    if [[ "$other" != "$base" && -s "$other" ]] && ! cmp -s "$base" "$other"; then
+    if [[ "$other" != "$base" && -s "$other" ]] && ! cmp -s "$base" "$other" && ! { is_recorded local-server/config.json && [[ "$other" == "$SERVER_DIR/config.json" ]]; }; then
       echo "    note: $other differs and was not used"
     fi
   done

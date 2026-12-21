@@ -7,6 +7,7 @@ need no network and no managed Python. One test uses the real uv.
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -660,3 +661,50 @@ def test_teardown_removes_the_config_setup_created_but_not_one_it_found(repos, t
     assert setup(worktree, tools, "--backend-only").returncode == 0
     assert run("./dev.sh", "--worktree", "--teardown", cwd=worktree, env=tools.env).returncode == 0
     assert own.exists(), "a config the developer made is not setup's to remove"
+
+
+def qa_config(worktree: Path, main: Path) -> "subprocess.CompletedProcess[str]":
+    """Run dev.sh's write_config on its own, as a QA instance's start does after setup."""
+    state_dir = worktree / ".qa-instance"
+    script = worktree / "write-config.sh"
+    functions = [
+        line
+        for name in ("is_recorded", "write_config")
+        for line in re.findall(
+            rf"^{name}\(\) \{{.*?^\}}$|^{name}\(\) \{{.*\}}$", DEV_SH.read_text(), re.M | re.S
+        )
+    ]
+    script.write_text(
+        "\n".join(
+            [
+                f"MAIN={main}; SERVER_DIR={worktree}/local-server; STATE_DIR={state_dir}",
+                f"LINKS_FILE={state_dir}/links; from_workspace=false",
+                *functions,
+                "write_config 8010 3110",
+            ]
+        )
+    )
+    return run("bash", str(script), cwd=worktree)
+
+
+def test_a_qa_instance_runs_on_the_main_checkouts_config_not_the_key_only_one(repos, tools):
+    main, worktree = repos
+    write_config(main, {"llm": {"anthropic_api_key": KEY}, "decision_models": {"x": 1}})
+    assert setup(worktree, tools, "--backend-only").returncode == 0
+    result = qa_config(worktree, main)
+    assert result.returncode == 0, result.stderr
+    config = json.loads((worktree / ".qa-instance" / "config.json").read_text())
+    assert config["decision_models"] == {"x": 1} and config["llm"]["anthropic_api_key"] == KEY
+    assert "differs and was not used" not in result.stdout
+
+
+def test_a_qa_instance_still_runs_on_a_worktree_config_the_developer_made(repos, tools):
+    main, worktree = repos
+    write_config(main, {"llm": {"anthropic_api_key": KEY}, "decision_models": {"x": 1}})
+    write_config(
+        worktree, {"llm": {"anthropic_api_key": "sk-ant-own"}, "decision_models": {"y": 2}}
+    )
+    assert setup(worktree, tools, "--backend-only").returncode == 0
+    assert qa_config(worktree, main).returncode == 0
+    config = json.loads((worktree / ".qa-instance" / "config.json").read_text())
+    assert config["decision_models"] == {"y": 2}
