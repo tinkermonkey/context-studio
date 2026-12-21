@@ -1835,6 +1835,52 @@
     color: rgb(var(--canvas-fg-1));
   }
 
+  /* An attribute value the reviewer can correct before accepting (#2228). */
+  .review-value {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .review-value--edited .review-diff__now {
+    color: rgb(var(--status-cyan));
+  }
+
+  .review-value__editor {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .review-value__editor > :first-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .review-value__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .review-value__changed {
+    color: rgb(var(--canvas-fg-3));
+  }
+
+  .review-value__changed code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-decoration: line-through;
+  }
+
+  .review-value__error {
+    margin: 0;
+    font-size: 12px;
+    color: rgb(var(--status-rose));
+  }
+
   /* Long text: one inline word diff that wraps to the inspector's width. */
   .review-word-diff {
     margin: 0;

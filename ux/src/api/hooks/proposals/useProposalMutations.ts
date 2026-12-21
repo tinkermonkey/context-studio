@@ -144,8 +144,9 @@ export function useProposeRuleFixes() {
 /**
  * Apply operations. `data.edits` maps an operation id to the fields a reviewer corrected it to
  * (property updates and deletes, where an edited delete applies as an update; an individual
- * create's `title` and `class_ids`; a relationship create's `property_definition_id`, `source_id`
- * and `target_id`). Each applied operation's `applied_fields` reports what was
+ * create's `title` and `class_ids`; an individual create's or update's `data_properties`, the
+ * whole set, which replaces the proposed one (#2228); a relationship create's
+ * `property_definition_id`, `source_id` and `target_id`). Each applied operation's `applied_fields` reports what was
  * applied. `data.review_ms` records the time the reviewer spent on each operation.
  */
 export function useApplyChangeProposal() {

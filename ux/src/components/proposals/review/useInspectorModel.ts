@@ -17,12 +17,14 @@ import {
   type NearMatchChoice,
 } from "../sourceModel";
 import type { OperationContext } from "../useOperationContext";
-import type { ApplyOutcome, ProposalActions } from "../useProposalActions";
+import { applyErrorMessage, type ApplyOutcome, type ProposalActions } from "../useProposalActions";
 import type { ReviewInspectorProps, ReviewNames } from "./ReviewInspector";
 import type { OperationLink, ReviewPillsValue } from "./ReviewPills";
 import type { EndCandidate, EndInfo } from "./ReviewRelationship";
 import { useReviewSchema } from "./useReviewSchema";
 import { useIndividualAttributes, type IndividualAttributes } from "./individualAttributes";
+import { unparsedIdentifiers, valuesPayload, type ValueEdits } from "./attributeEdit";
+import { dataValues } from "../proposalModel";
 import { litmusSuggestion } from "./LitmusAdvice";
 import { additionsBlocked, splitErrorMessage } from "./addFromText";
 import type { useReviewClock } from "./useReviewClock";
@@ -301,6 +303,20 @@ export function useInspectorModel(
 
   // A near match's choice, by operation: an existing individual, or create new.
   const [nearChoices, setNearChoices] = useState<Record<string, NearMatchChoice>>({});
+  // The attribute values a reviewer corrected, per operation, and why the server
+  // refused them the last time they were sent (#2228).
+  const [valueEdits, setValueEdits] = useState<Record<string, ValueEdits>>({});
+  const [valueRefusals, setValueRefusals] = useState<Record<string, string>>({});
+  const editValue = (operationId: string, identifier: string, value: unknown) => {
+    setValueEdits((all) => {
+      const { [identifier]: _, ...rest } = all[operationId] ?? {};
+      const edits = value === undefined ? rest : { ...rest, [identifier]: value };
+      const { [operationId]: __, ...others } = all;
+      return Object.keys(edits).length > 0 ? { ...others, [operationId]: edits } : others;
+    });
+    // Correcting a value clears the refusal it got.
+    setValueRefusals(({ [operationId]: _, ...others }) => others);
+  };
   const nearChoiceOf = (operation: ProposedOperation) =>
     nearChoices[operation.id] ?? defaultNearMatchChoice(operation);
   /** The existing individual a near match is accepted as; undefined to create it. */
@@ -425,6 +441,15 @@ export function useInspectorModel(
     const existing = existingOf(decided);
     // The server takes an existing individual or a class or title edit, never both.
     if ((decision.kind === "class" || decision.kind === "title") && existing) return;
+    // Corrected values go with any accept of an individual (#2228), as the whole set:
+    // they replace the proposed ones. One that doesn't parse yet holds the accept.
+    const accepting = decision.kind !== "edit" && decision.kind !== "reject";
+    const edited = accepting && !existing ? valueEdits[decided.id] : undefined;
+    const unparsed = unparsedIdentifiers(edited ?? {});
+    if (unparsed.length > 0) {
+      toast("error", "Fix the values first", `${unparsed.join(", ")} doesn't parse yet.`);
+      return;
+    }
     // A decided one is decided again: checked first, so a refusal reopens nothing.
     const redeciding = !isAwaiting(decided);
     if (decision.kind !== "reject") {
@@ -442,6 +467,8 @@ export function useInspectorModel(
       ({ operation, operations: current } = reopened);
     }
     const reviewMs = clock ? { [operation.id]: clock.spentOn(operation.id) } : undefined;
+    const values = valuesPayload(dataValues(operation.fields?.data_properties), edited);
+    const valuesEdit = values ? { data_properties: values } : {};
     // A first decision moves on; a changed one stays to show it.
     const moveOn = (after: ProposedOperation[]) => {
       if (!redeciding) onDecided?.(operation.id, after);
@@ -462,17 +489,20 @@ export function useInspectorModel(
       reviewMs,
       edits:
         decision.kind === "class"
-          ? { [operation.id]: { class_ids: [decision.classId] } }
+          ? { [operation.id]: { class_ids: [decision.classId], ...valuesEdit } }
           : decision.kind === "title"
             ? {
                 [operation.id]: {
                   title: decision.title,
                   ...(decision.classId ? { class_ids: [decision.classId] } : {}),
+                  ...valuesEdit,
                 },
               }
             : edit
               ? { [operation.id]: edit }
-              : undefined,
+              : values
+                ? { [operation.id]: valuesEdit }
+                : undefined,
       chosenAlternatives: existing ? { [operation.id]: existing } : undefined,
       annotations: goldAnnotations(
         operation,
@@ -480,6 +510,17 @@ export function useInspectorModel(
       ),
     });
     const after = appliedOutcome(operation, outcome);
+    if (values) {
+      // A refusal is kept to show on the attribute's row; applied, the edits are done with.
+      const failed = outcome.proposal?.operations.find((o) => o.id === operation.id);
+      const refusal = outcome.error
+        ? applyErrorMessage(outcome.error)
+        : failed?.status === "failed"
+          ? (failed.reason ?? undefined)
+          : undefined;
+      if (refusal) setValueRefusals((all) => ({ ...all, [decided.id]: refusal }));
+      if (after) setValueEdits(({ [decided.id]: _, ...others }) => others);
+    }
     if (!after) return;
     if (decision.kind === "class" || decision.kind === "title") {
       if (decision.classId) rememberClass(decision.classId);
@@ -609,6 +650,9 @@ export function useInspectorModel(
         void decide(operation, { kind: "title", title, classId }),
       onReject: (reasonCode, note) => void decide(operation, { kind: "reject", reasonCode, note }),
       onAcceptEdited: (edit) => void decide(operation, { kind: "edit", edit }),
+      valueEdits: valueEdits[operation.id],
+      valueRefusal: valueRefusals[operation.id],
+      onEditValue: (identifier, value) => editValue(operation.id, identifier, value),
       // #1869: a mapping failure retries after the operations that fix its rules
       onRetry: deciding ? (fixes) => void actions.retry(operation.id, { fixes }) : undefined,
       onRejectRelationships: () => void rejectRelationshipsOf(operation),

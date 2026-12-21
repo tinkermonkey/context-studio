@@ -48,6 +48,8 @@ import {
 import { ReviewClassPicker } from "./ReviewClassPicker";
 import { isIndividualValues, type IndividualAttributes } from "./individualAttributes";
 import { SplitElement } from "./SplitElement";
+import { refusedIdentifier, type ValueEdits } from "./attributeEdit";
+import type { ValueEditing } from "./AttributeValueEditor";
 import { CaptureWhy } from "./CaptureWhy";
 import { TierControl } from "./TierControl";
 import {
@@ -212,6 +214,12 @@ export interface ReviewInspectorProps {
   gold?: GoldInspector;
   /** The advocates' opinions on this operation, oldest first: advice, never a control. */
   opinions?: Opinion[];
+  /** The attribute values the reviewer corrected, sent with any accept of it (#2228). */
+  valueEdits?: ValueEdits;
+  /** Why the server refused the corrected values, the last time they were sent. */
+  valueRefusal?: string;
+  /** Correct an attribute value; undefined puts the proposed one back. */
+  onEditValue?: (identifier: string, value: unknown) => void;
 }
 
 /** What a relationship type's operation adds to the inspector (#1662). */
@@ -567,6 +575,9 @@ export function ReviewInspector({
   gold,
   opinions,
   classesLoading = false,
+  valueEdits,
+  valueRefusal,
+  onEditValue,
 }: ReviewInspectorProps) {
   const [note, setNote] = useState("");
   const [changing, setChanging] = useState(false);
@@ -658,8 +669,26 @@ export function ReviewInspector({
         source: endOf(shownFields(operation).source_id),
         target: endOf(shownFields(operation).target_id),
       };
+  // An individual's values can be corrected before it is accepted (#2228), but not
+  // while an existing individual is used instead: it keeps its own values.
+  const valuesEdited = Object.keys(valueEdits ?? {}).length > 0;
+  const proposedValues = dataValues(operation.fields?.data_properties);
+  const refusedRow = valueRefusal
+    ? refusedIdentifier(valueRefusal, Object.keys(proposedValues))
+    : undefined;
+  const valueEditing =
+    canDecide && individualValues && !usingExisting && onEditValue
+      ? (identifier: string): ValueEditing => ({
+          proposed: proposedValues[identifier],
+          edited: valueEdits?.[identifier],
+          refusal: identifier === refusedRow ? valueRefusal : undefined,
+          disabled: busy,
+          onEdit: (value) => onEditValue(identifier, value),
+          onUndo: () => onEditValue(identifier, undefined),
+        })
+      : undefined;
   // Already correct as proposed: nothing for Correct to change.
-  const alreadyCorrect = verdict === "correct" && !operation.matched;
+  const alreadyCorrect = verdict === "correct" && !operation.matched && !valuesEdited;
   // The ends no longer fit its type (an end's class changed): it can't apply as it is.
   const misfit = !!relationshipEnds && !!misfitOf(operation, relationshipEnds, schema);
   // An end was rejected: rejecting this too is the decision left (one click, or key X).
@@ -668,17 +697,22 @@ export function ReviewInspector({
     onReject(END_REJECTED_REASON, note.trim() || endRejectedNote(ends.rejected.map((e) => e.seq)));
   // Verbs follow the origin: an extraction's creates are correct or not an element;
   // anything else is accepted (anyway, when stale; again, when its apply failed) or rejected.
-  const acceptLabel = extraction
-    ? usingExisting
-      ? "Correct: use existing"
-      : "Correct"
-    : operation.stale
-      ? "Apply anyway"
-      : operation.status === "failed"
-        ? "Apply again"
-        : usingExisting
-          ? "Accept: use existing"
-          : "Accept";
+  const acceptLabel =
+    valueEditing && valuesEdited
+      ? extraction
+        ? "Correct with these values"
+        : "Accept with these values"
+      : extraction
+        ? usingExisting
+          ? "Correct: use existing"
+          : "Correct"
+        : operation.stale
+          ? "Apply anyway"
+          : operation.status === "failed"
+            ? "Apply again"
+            : usingExisting
+              ? "Accept: use existing"
+              : "Accept";
   const rejectLabel = !extraction || change ? "Reject" : `Not ${kind}`;
   /**
    * Open the reason step (the "Not …" button and key X): highlight the reasons with a
@@ -781,6 +815,11 @@ export function ReviewInspector({
             busy={busy}
           />
         </>
+      )}
+      {valueEditing && valueRefusal && !refusedRow && (
+        <FormCallout variant="warn" icon="alert" data-testid="review-values-refused">
+          {valueRefusal}
+        </FormCallout>
       )}
       {ends.rejected.length > 0 ? (
         <FormCallout variant="warn" icon="alert" data-testid="review-ends-callout">
@@ -1351,6 +1390,7 @@ export function ReviewInspector({
                 onWide={onWide}
                 omit={MAPPING_FIELDS_SHOWN_AS_CHIPS[operation.kind]}
                 attributeOf={individualValues ? attributeOf : undefined}
+                valueEditing={valueEditing}
               />
             )}
           </Block>
@@ -1402,6 +1442,7 @@ export function ReviewInspector({
               schema={schema}
               only={(field) => field.startsWith(DATA_FIELD_PREFIX)}
               attributeOf={attributeOf}
+              valueEditing={valueEditing}
             />
           </Block>
         )}
