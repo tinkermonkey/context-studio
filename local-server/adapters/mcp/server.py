@@ -349,9 +349,15 @@ def build_session_manager(server: Server, security: TransportSecuritySettings):
     )
 
 
+# The paths the endpoint answers at, each served directly, never with a redirect: /mcp, and
+# /mcp/ with anything after it (the connectors gateway always forwards to <origin>/mcp/ and
+# follows no redirect, #2248). The URL the server announces stays /mcp (mcp_url).
+MCP_PATHS = ("/mcp", "/mcp/{rest:path}")
+
+
 class McpEndpoint:
     """
-    ASGI app for /mcp.
+    ASGI app for /mcp and /mcp/ (MCP_PATHS).
 
     It is mounted when the app module loads, but the session manager and the
     auth token only exist inside the lifespan, so requests are refused until

@@ -10,7 +10,7 @@ import socket
 import subprocess
 import sys
 import threading
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -47,12 +47,14 @@ def read_lines(process: "subprocess.Popen[str]", lines: "queue.Queue[str | None]
     lines.put(None)
 
 
-def start_server(data_dir: Path, log_dir: Path, port: int) -> RunningServer:
-    """Run desktop_entry.py with a stdin pipe and wait for its ready line."""
+def launch(
+    data_dir: Path, log_dir: Path, config_port: int, extra_args: Sequence[str] = ()
+) -> "subprocess.Popen[str]":
+    """Start desktop_entry.py as the shell does (stdin and stdout piped), config.json naming config_port."""
     data_dir.mkdir(parents=True, exist_ok=True)
-    config = {"server": {"port": port}, "embedding": {"provider": "fake"}}
+    config = {"server": {"port": config_port}, "embedding": {"provider": "fake"}}
     (data_dir / "config.json").write_text(json.dumps(config))
-    process = subprocess.Popen(
+    return subprocess.Popen(
         [
             sys.executable,
             "-I",
@@ -63,12 +65,20 @@ def start_server(data_dir: Path, log_dir: Path, port: int) -> RunningServer:
             "--log-dir",
             str(log_dir),
             "--exit-on-stdin-eof",
+            *extra_args,
         ],
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
     )
+
+
+def start_server(
+    data_dir: Path, log_dir: Path, port: int, extra_args: Sequence[str] = ()
+) -> RunningServer:
+    """Run desktop_entry.py with a stdin pipe and wait for its ready line."""
+    process = launch(data_dir, log_dir, port, extra_args)
     lines: "queue.Queue[str | None]" = queue.Queue()
     threading.Thread(target=read_lines, args=(process, lines), daemon=True).start()
     output: list[str] = []
@@ -91,8 +101,10 @@ def start_server(data_dir: Path, log_dir: Path, port: int) -> RunningServer:
 
 
 @contextmanager
-def running_server(data_dir: Path, log_dir: Path, port: int) -> Iterator[RunningServer]:
-    server = start_server(data_dir, log_dir, port)
+def running_server(
+    data_dir: Path, log_dir: Path, port: int, extra_args: Sequence[str] = ()
+) -> Iterator[RunningServer]:
+    server = start_server(data_dir, log_dir, port, extra_args)
     try:
         yield server
     finally:
@@ -142,3 +154,38 @@ def test_closing_stdin_stops_the_server_and_removes_runtime_json(tmp_path: Path)
         server.process.stdin.close()
         assert server.process.wait(timeout=STOP_TIMEOUT_SECONDS) == 0
         assert not server.runtime_path.exists()
+
+
+class TestFixedPort:
+    """--port N: exactly N, whatever config.json says, and a start-up error when N is taken."""
+
+    def test_holds_the_port_it_is_given_over_the_one_in_config_json(self, tmp_path: Path) -> None:
+        wanted = free_port()
+        with running_server(
+            tmp_path / "data", tmp_path / "logs", free_port(), ["--port", str(wanted)]
+        ) as server:
+            assert server.port == wanted
+            health = httpx.get(f"http://127.0.0.1:{wanted}/api/v1/admin/health", timeout=5)
+            assert health.status_code == 200
+
+    def test_a_taken_port_is_an_error_naming_the_port_and_nothing_is_served(
+        self, tmp_path: Path
+    ) -> None:
+        with socket.socket() as holder:
+            holder.bind(("127.0.0.1", 0))
+            holder.listen()
+            taken = holder.getsockname()[1]
+            process = launch(
+                tmp_path / "data", tmp_path / "logs", free_port(), ["--port", str(taken)]
+            )
+            try:
+                output, _ = process.communicate(timeout=START_TIMEOUT_SECONDS)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+                raise
+
+        assert process.returncode != 0
+        assert f"Port {taken} on 127.0.0.1 is already in use" in output
+        assert READY_PREFIX not in output
+        assert not (tmp_path / "data" / "runtime.json").exists()

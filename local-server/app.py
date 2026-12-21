@@ -61,7 +61,7 @@ from adapters.graph.networkx_engine import NetworkXGraphEngine
 from adapters.graph.rdflib_engine import RDFLibQueryEngine
 from adapters.interchange.sssom import SssomExporter
 from adapters.llm.provider_router import LLMProviderRouter
-from adapters.mcp.server import McpEndpoint, is_loopback_host, start_mcp_server
+from adapters.mcp.server import MCP_PATHS, McpEndpoint, is_loopback_host, start_mcp_server
 from adapters.metrics.system_collector import SystemMetricsCollector
 from adapters.nlp.spacy_processor import SpacyNLPProcessor
 from adapters.persistence.sqlite.advocate_repo import (
@@ -1098,9 +1098,10 @@ app.include_router(decision_router)
 app.include_router(mappings_router)
 app.include_router(litmus_router)
 app.include_router(advocates_router)
-# A route rather than a mount, so POST /mcp is served without a redirect to /mcp/
+# Routes rather than a mount, so POST /mcp and POST /mcp/ are served without a redirect.
 # mcp_endpoint is an ASGI app, which Route serves as one; the stubs only list request handlers
-app.add_route("/mcp", mcp_endpoint, include_in_schema=False)  # type: ignore[arg-type]
+for mcp_path in MCP_PATHS:
+    app.add_route(mcp_path, mcp_endpoint, include_in_schema=False)  # type: ignore[arg-type]
 
 # The built UI, when one is configured: answers only what no route above did
 if settings.server.ui_dir:

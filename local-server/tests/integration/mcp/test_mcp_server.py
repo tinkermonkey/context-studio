@@ -10,6 +10,7 @@ from contextlib import AsyncExitStack, asynccontextmanager
 from types import SimpleNamespace
 
 import httpx
+import pytest
 from starlette.applications import Starlette
 from starlette.routing import Route
 
@@ -17,6 +18,7 @@ from adapters.chat.proposal_tools import MarkProposalLandedTool, build_proposal_
 from adapters.chat.tools import build_chat_tools
 from adapters.mcp.links import EntityLinks
 from adapters.mcp.server import (
+    MCP_PATHS,
     PROPOSE_INSTRUCTIONS,
     READ_ONLY_INSTRUCTIONS,
     McpEndpoint,
@@ -85,7 +87,7 @@ async def mcp_client(workspace, write_tools=(), sssom=None):
     )
     manager = build_session_manager(server, loopback_security())
     endpoint = McpEndpoint()
-    app = Starlette(routes=[Route("/mcp", endpoint)])
+    app = Starlette(routes=[Route(path, endpoint) for path in MCP_PATHS])
     async with manager.run():
         endpoint.session_manager = manager
         endpoint.auth_token = TOKEN
@@ -94,10 +96,10 @@ async def mcp_client(workspace, write_tools=(), sssom=None):
             yield c
 
 
-async def rpc(client, method, params=None, headers=None):
-    """POST one JSON-RPC request to /mcp and return the HTTP response."""
+async def rpc(client, method, params=None, headers=None, path="/mcp"):
+    """POST one JSON-RPC request to the MCP endpoint (at path) and return the HTTP response."""
     body = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}}
-    return await client.post("/mcp", json=body, headers={**HEADERS, **(headers or {})})
+    return await client.post(path, json=body, headers={**HEADERS, **(headers or {})})
 
 
 async def result_of(client, method, params=None):
@@ -340,6 +342,24 @@ async def test_request_with_the_token_is_served(dr_workspace):
 
         assert response.status_code == 200
         assert response.json()["result"]["tools"]
+
+
+@pytest.mark.parametrize("path", ["/mcp", "/mcp/", "/mcp/anything/else"])
+async def test_endpoint_answers_at_every_mcp_path_without_a_redirect(dr_workspace, path):
+    """The connectors gateway always posts to <origin>/mcp/ and follows no redirect (#2248)."""
+    async with mcp_client(dr_workspace) as client:
+        response = await rpc(client, "tools/list", path=path)
+
+        assert response.status_code == 200, response.text
+        assert "location" not in response.headers
+        assert response.json()["result"]["tools"]
+
+
+async def test_endpoint_at_mcp_slash_still_needs_the_token(dr_workspace):
+    async with mcp_client(dr_workspace) as client:
+        response = await rpc(client, "tools/list", headers={"authorization": ""}, path="/mcp/")
+
+        assert response.status_code == 401
 
 
 async def test_startup_generates_the_token_and_wires_endpoint_and_state(
