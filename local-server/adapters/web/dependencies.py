@@ -12,7 +12,6 @@ Database session management:
 Service dependencies:
 - get_ontology_service()
 - get_graph_service()
-- get_extraction_service()
 - get_reference_sources()
 - etc.
 
@@ -43,7 +42,6 @@ from domain.advocacy.services import AdvocateService
 from domain.chat.services import ChatService
 from domain.decision.ports import DecisionModels
 from domain.extraction.ports import ReferenceSource
-from domain.extraction.services import ExtractionService
 from domain.extraction.sources import SourceService
 from domain.graph.services import GraphAnalysisService
 from domain.interchange.ports import BatchRunRepository
@@ -114,25 +112,6 @@ async def get_chat_service(request: Request) -> ChatService:
     service = getattr(request.app.state, "chat_service", None)
     if service is None:
         raise RuntimeError("ChatService not initialized in app.state")
-    return service
-
-
-async def get_extraction_service(request: Request) -> ExtractionService:
-    """
-    Extract the ExtractionService from app state.
-
-    Args:
-        request: FastAPI request object
-
-    Returns:
-        The ExtractionService instance from app.state
-
-    Raises:
-        RuntimeError: If service is not initialized in app.state
-    """
-    service = getattr(request.app.state, "extraction_service", None)
-    if service is None:
-        raise RuntimeError("ExtractionService not initialized in app.state")
     return service
 
 

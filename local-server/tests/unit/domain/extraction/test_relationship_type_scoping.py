@@ -27,10 +27,6 @@ def extraction(ontology):
         ontology_repo=ontology._repository,
         embedding_service=FakeEmbeddingService(),
         llm=Mock(),
-        nlp=Mock(),
-        reference_sources=[],
-        event_publisher=FakeEventPublisher(),
-        extraction_repo=Mock(),
     )
 
 

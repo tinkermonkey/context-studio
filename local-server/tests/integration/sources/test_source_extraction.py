@@ -17,7 +17,6 @@ import re
 import threading
 import time
 from types import SimpleNamespace
-from unittest.mock import Mock
 
 import pytest
 from fastapi import FastAPI
@@ -950,10 +949,6 @@ def _extraction_service(parts, llm):
         ontology_repo=parts.repo,
         embedding_service=FakeEmbeddingService(),
         llm=llm,
-        nlp=Mock(),
-        reference_sources=[],
-        event_publisher=InProcessEventPublisher(),
-        extraction_repo=Mock(),
         sleep=lambda seconds: None,
     )
 

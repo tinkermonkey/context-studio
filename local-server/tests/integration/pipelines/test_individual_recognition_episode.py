@@ -79,10 +79,6 @@ def _build_service_over_dr():
         ontology_repo=repo,
         embedding_service=emb,
         llm=Mock(),
-        nlp=Mock(),
-        reference_sources=[],
-        event_publisher=Mock(),
-        extraction_repo=Mock(),
         individual_index=index,
     )
     return service, repo, index, emb

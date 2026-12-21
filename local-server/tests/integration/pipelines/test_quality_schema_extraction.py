@@ -39,13 +39,11 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from adapters.events.in_process import InProcessEventPublisher
 from adapters.llm.provider_router import LLMProviderRouter
 from adapters.persistence.sqlite.connection import (
     create_local_db_engine,
     create_session_factory,
 )
-from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from config import get_settings
@@ -69,8 +67,6 @@ from domain.pipelines.schema_extraction.apply_service import (
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.fakes.fake_event_publisher import FakeEventPublisher
 from tests.fakes.fake_llm_provider import FakeLLMProvider
-from tests.fakes.fake_nlp_processor import FakeNLPProcessor
-from tests.fakes.fake_reference_source import FakeReferenceSource
 from tests.fixtures.pipeline_fixtures import (
     load_distractors,
     load_expected_output,
@@ -528,21 +524,15 @@ def ontology_repo(session_factory):
 
 
 @pytest.fixture
-def extraction_service(ontology_repo, session_factory):
+def extraction_service(ontology_repo):
     """Create ExtractionService with fake adapters."""
     embedding_service = FakeEmbeddingService()
-    event_publisher = InProcessEventPublisher()
-    extraction_repo = SQLiteExtractionRepository(session_factory)
     llm_provider = FakeLLMProvider()
 
     return ExtractionService(
         ontology_repo=ontology_repo,
         embedding_service=embedding_service,
         llm=llm_provider,
-        nlp=FakeNLPProcessor(),
-        reference_sources=[FakeReferenceSource()],
-        event_publisher=event_publisher,
-        extraction_repo=extraction_repo,
     )
 
 

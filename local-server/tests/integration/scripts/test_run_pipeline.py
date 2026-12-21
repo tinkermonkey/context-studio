@@ -21,7 +21,6 @@ from domain.pipelines.registry import (
 from scripts.run_pipeline import build_app_state, instantiate_run
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.fakes.fake_llm_provider import FakeLLMProvider
-from tests.fakes.fake_nlp_processor import FakeNLPProcessor
 
 RESOLVER = register_pipelines(PipelineImplementationRegistry(), PipelineConfigurationRegistry())
 
@@ -47,7 +46,6 @@ def app_state(tmp_path, llm):
         settings=settings,
         llm_provider=llm,
         embedding_service=FakeEmbeddingService(),
-        nlp_processor=FakeNLPProcessor(),
         # Not started: reference sources address their own APIs and are not called
         reference_proxy=ReferenceProxy(settings.reference.proxy),
     )

@@ -56,9 +56,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adapters.embedding.fake_embedding_service import FakeEmbeddingService
 from adapters.embedding.onnx_embedding import OnnxEmbedding
-from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.connection import create_local_db_engine, create_session_factory
-from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.sources.readers import MarkdownReader
@@ -85,8 +83,6 @@ from domain.pipelines.registry import (
 from domain.pipelines.selection import PipelineResolver, PipelineSelection
 from domain.versioning.proposals import OperationKind
 from scripts.benchmark_external import NO_KEY_MESSAGE
-from tests.fakes.fake_nlp_processor import FakeNLPProcessor
-from tests.fakes.fake_reference_source import FakeReferenceSource
 from tests.integration.pipelines._harness.benchmark import (
     BENCHMARK_DIR,
     DEV_DOCUMENTS,
@@ -396,10 +392,6 @@ async def plan_document(
         ontology_repo=ontology.repo,
         embedding_service=ontology.embedding,
         llm=provider,
-        nlp=FakeNLPProcessor(),
-        reference_sources=[FakeReferenceSource()],
-        event_publisher=InProcessEventPublisher(),
-        extraction_repo=SQLiteExtractionRepository(ontology.session_factory),
     )
     orchestrator = target.orchestrator(
         llm_provider=provider,

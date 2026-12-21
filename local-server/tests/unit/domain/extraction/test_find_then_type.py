@@ -462,10 +462,6 @@ def _service(llm):
         ontology_repo=_Repo(),
         embedding_service=None,
         llm=llm,
-        nlp=None,
-        reference_sources=[],
-        event_publisher=None,
-        extraction_repo=None,
         sleep=_no_sleep,
     )
 

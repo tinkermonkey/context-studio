@@ -122,7 +122,6 @@ from adapters.web.bundle_routes import router as bundle_router
 from adapters.web.chat_routes import router as chat_router
 from adapters.web.claims_routes import router as claims_router
 from adapters.web.decision_routes import router as decision_router
-from adapters.web.extraction_routes import router as extraction_router
 from adapters.web.graph_routes import router as graph_router
 from adapters.web.interchange_routes import router as interchange_router
 from adapters.web.database_errors import add_database_error_handlers
@@ -453,12 +452,7 @@ async def lifespan(app: FastAPI):
             ontology_repo=cast(OntologyRepository, ontology_repo),
             embedding_service=embedding_service,
             llm=llm_router,
-            nlp=nlp_processor,
-            reference_sources=reference_sources,
-            event_publisher=event_publisher,
-            extraction_repo=extraction_repo,
             individual_index=individual_vector_index,
-            individual_recognizer=individual_recognizer,
         )
         logger.info("ExtractionService created and wired with adapters")
 
@@ -1109,7 +1103,6 @@ add_llm_error_handlers(app)
 # Include routers (these are the FastAPI APIRouter instances)
 app.include_router(ontology_router)
 app.include_router(graph_router)
-app.include_router(extraction_router)
 app.include_router(pipelines_router)
 app.include_router(pipeline_config_router)
 app.include_router(reference_router)

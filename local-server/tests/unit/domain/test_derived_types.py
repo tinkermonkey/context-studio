@@ -98,10 +98,6 @@ def test_extraction_never_offers_derived_types(service, house):
         ontology_repo=service._repository,
         embedding_service=FakeEmbeddingService(),
         llm=Mock(),
-        nlp=Mock(),
-        reference_sources=[],
-        event_publisher=FakeEventPublisher(),
-        extraction_repo=Mock(),
     )
     taxonomy = house["taxonomy"]
 

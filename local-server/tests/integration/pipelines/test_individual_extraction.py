@@ -23,8 +23,6 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from adapters.events.in_process import InProcessEventPublisher
-from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.pipeline_run_repo import PipelineRepository
@@ -45,8 +43,6 @@ from domain.pipelines.registry import (
 from tests.fakes.canon_aware_fake_llm import CanonAwareFakeLLMProvider
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.fakes.fake_llm_provider import FakeLLMProvider
-from tests.fakes.fake_nlp_processor import FakeNLPProcessor
-from tests.fakes.fake_reference_source import FakeReferenceSource
 from tests.utils.canon_assertions import load_canon
 from tests.utils.parent_rows import create_batch_row
 
@@ -138,11 +134,9 @@ def ontology_repo(session_factory):
 
 
 @pytest.fixture
-def extraction_service(ontology_repo, session_factory):
+def extraction_service(ontology_repo):
     """Create ExtractionService with fake adapters."""
     embedding_service = FakeEmbeddingService()
-    event_publisher = InProcessEventPublisher()
-    extraction_repo = SQLiteExtractionRepository(session_factory)
 
     # Use a fake LLM provider with structured response
     llm_response = """{
@@ -161,10 +155,6 @@ def extraction_service(ontology_repo, session_factory):
         ontology_repo=ontology_repo,
         embedding_service=embedding_service,
         llm=FakeLLMProvider(response_content=llm_response),
-        nlp=FakeNLPProcessor(),
-        reference_sources=[FakeReferenceSource()],
-        event_publisher=event_publisher,
-        extraction_repo=extraction_repo,
     )
     return service
 
