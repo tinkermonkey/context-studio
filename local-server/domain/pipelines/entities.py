@@ -192,9 +192,6 @@ class IndividualExtractionRun(PipelineRun):
     """
     Domain entity for individual text extraction operations.
 
-    Migrated from Wave A's ExtractionRun; maintains backward compatibility
-    with existing extraction pipeline configurations and results.
-
     Per-type fields:
         source_text_hash: SHA256 hash of extracted-from text (audit)
         source_document_uri: Optional URI/filename of the source document

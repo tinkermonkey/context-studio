@@ -902,7 +902,7 @@ class ChangeEvent(Base):
         timestamp: UTC timestamp of the change
         user_id: Optional ID of the user who made the change
         change_reason: Optional explanation of why the change was made
-        batch_run_id: Optional ID of the batch run that produced this change (import or extraction)
+        batch_run_id: Optional ID of the batch run that produced this change (an import or a pipeline run)
     """
 
     __tablename__ = "change_events"
@@ -946,7 +946,7 @@ class ChangeEvent(Base):
         ForeignKey("batch_runs.id", ondelete="SET NULL"),
         nullable=True,
         index=True,
-        doc="Optional batch run (import or extraction) that produced this change",
+        doc="Optional batch run (an import or a pipeline run) that produced this change",
     )
     processed: Mapped[bool] = mapped_column(
         Boolean,
@@ -1104,7 +1104,7 @@ class BatchRun(Base):
     joined-table inheritance, with their own tables containing type-specific fields.
 
     This class is abstract and should not be instantiated directly.
-    Use ImportRun or ExtractionRun instead.
+    Use ImportRun or a PipelineRun subtype (IndividualExtractionRun, ...) instead.
 
     Attributes:
         id: UUID as string, primary key
@@ -1113,7 +1113,7 @@ class BatchRun(Base):
         created_by: Optional ID of the user who initiated the run
         status: Current status (pending, committed, failed, etc. depending on type)
         affected_entity_ids: JSON list of entity IDs affected by this run
-        run_type: Discriminator column (import, extraction, etc.)
+        run_type: Discriminator column (import, individual_extraction, etc.)
     """
 
     __tablename__ = "batch_runs"
@@ -1153,7 +1153,7 @@ class BatchRun(Base):
         String(50),
         nullable=False,
         index=True,
-        doc="Discriminator: import, extraction, etc.",
+        doc="Discriminator: import, individual_extraction, etc.",
     )
 
     __mapper_args__: Dict[str, Any] = {
@@ -1240,81 +1240,6 @@ class ImportRun(BatchRun):
 
     def __repr__(self) -> str:
         return f"<ImportRun(id={self.id}, format={self.format}, status={self.status})>"
-
-
-class ExtractionRun(BatchRun):
-    """
-    Record of an extraction operation.
-
-    Tracks extraction runs from initiation through completion, recording
-    pipeline configuration, LLM settings, resource metrics, and outcome counts.
-    Uses joined-table inheritance from BatchRun.
-
-    Attributes:
-        id: UUID as string, primary key (FK to batch_runs.id)
-        source_document_uri: Optional URI or filename of the source document
-        source_text_hash: SHA256 hash of the extracted-from text (audit only)
-        pipeline_config_ref: Pipeline configuration slug (e.g., "extraction-single-call")
-        model: LLM model name (e.g., "claude-opus-4-7")
-        temperature: Sampling temperature (0.0–2.0)
-        tokens_used: Total tokens consumed by the LLM call
-        duration_ms: Total wall-clock execution time (milliseconds)
-        triples_extracted: Count of triples returned by the LLM API
-        triples_committed: Count of triples persisted after review
-    """
-
-    __tablename__ = "extraction_runs"
-
-    id: Mapped[str] = mapped_column(
-        String(36),
-        ForeignKey("batch_runs.id", ondelete="CASCADE"),
-        primary_key=True,
-        nullable=False,
-    )
-    source_document_uri: Mapped[str | None] = mapped_column(
-        Text, nullable=True, doc="Optional URI or filename of the source document"
-    )
-    source_text_hash: Mapped[str] = mapped_column(
-        String(64), nullable=False, doc="SHA256 hash of source text (audit only)"
-    )
-    pipeline_config_ref: Mapped[str] = mapped_column(
-        String(100),
-        nullable=False,
-        doc="Pipeline configuration slug (e.g., 'extraction-single-call')",
-    )
-    model: Mapped[str] = mapped_column(String(100), nullable=False, doc="LLM model name")
-    temperature: Mapped[float] = mapped_column(
-        Float, nullable=False, doc="Sampling temperature (0.0–2.0)"
-    )
-    tokens_used: Mapped[int] = mapped_column(Integer, nullable=False, doc="Total tokens consumed")
-    duration_ms: Mapped[int] = mapped_column(
-        Integer, nullable=False, doc="Total execution time (ms)"
-    )
-    triples_extracted: Mapped[int] = mapped_column(
-        Integer, nullable=False, doc="Count of triples returned by API"
-    )
-    triples_committed: Mapped[int] = mapped_column(
-        Integer, nullable=False, doc="Count of triples persisted after review"
-    )
-
-    __mapper_args__: Dict[str, Any] = {
-        "polymorphic_identity": "extraction",
-    }
-    __table_args__: Tuple[Any, ...] = (
-        CheckConstraint("temperature >= 0.0", name="check_temperature_min"),
-        CheckConstraint("temperature <= 2.0", name="check_temperature_max"),
-        CheckConstraint("tokens_used >= 0", name="check_tokens_non_negative"),
-        CheckConstraint("duration_ms >= 0", name="check_duration_non_negative"),
-        CheckConstraint("triples_extracted >= 0", name="check_triples_extracted_non_negative"),
-        CheckConstraint("triples_committed >= 0", name="check_triples_committed_non_negative"),
-        CheckConstraint(
-            "triples_committed <= triples_extracted",
-            name="check_triples_committed_le_extracted",
-        ),
-    )
-
-    def __repr__(self) -> str:
-        return f"<ExtractionRun(id={self.id}, model={self.model}, status={self.status})>"
 
 
 class PipelineRun(BatchRun):
@@ -1489,9 +1414,6 @@ class NoOpPipelineRun(PipelineRun):
 class IndividualExtractionRun(PipelineRun):
     """
     Extraction of RDF triples from individual text documents.
-
-    Migrated from Wave A's ExtractionRun; maintains backward compatibility
-    with extraction configurations and results.
 
     Uses joined-table inheritance from PipelineRun with discriminator
     run_type='individual_extraction'.
