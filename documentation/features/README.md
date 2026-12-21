@@ -32,8 +32,8 @@ This directory contains comprehensive technical documentation for Context Studio
 
 ## Feature Inventory Summary
 
-**Version:** 0.3.0
-**Last Updated:** 2026-12-14
+**Version:** 0.4.0
+**Last Updated:** 2026-12-21
 **Status:** Beta (Backend), Alpha (Frontend), macOS desktop app (not yet notarized)
 
 **Note:** This documentation reflects the current implementation status. Features marked as "planned" or "in development" are not yet available in the codebase.

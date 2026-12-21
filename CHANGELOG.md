@@ -2,7 +2,9 @@
 
 What changed in each version of Context Studio, for the person using the app or building it. Each line ends with its GitHub issue.
 
-## Unreleased
+## 0.4.0 — 2026-12-21
+
+Leaner extraction, easier review: the unused extraction record, repository and four-layer API are removed, two prompt experiments are recorded (one kept, one rejected), and a reviewer can correct an attribute value before accepting it.
 
 ### Datasets
 
@@ -15,7 +17,6 @@ What changed in each version of Context Studio, for the person using the app or 
 - The benchmark scores the attribute values extraction sets. The gold records 193 values on nine of the ten documents, each with the passage that states it, all checked by a person in the app's attribute check (`extraction_benchmark.py check --attributes`, then `write-gold`). Attribute precision and recall are scored over the gold individuals a run found and pooled over a split's documents, and pinned for `single_call` and `find_then_type`. Over four takes `single_call` sets a right value 70% of the time on dev and 63% on the holdout, and sets about 46% of the values a source states: most of the loss is values left unset, not wrong ones ($7.84) (#2084)
 - The relate stage's prompt no longer invites the model to name a new concept as a relationship's object: `relate()` keeps only relationships between two typed individuals, so those triples (15-19% of `single_call`'s relate triples, 19-25% of `find_then_type`'s) were always dropped. Over two paired takes of `single_call` and four of `find_then_type`, relate output falls 18% and 26% (about $0.07 a document of `single_call`'s $0.67), relationship recall and precision stay within the noise thresholds (dev recall +0.001 and −0.018, precision +0.009 and −0.027, typed F1 unchanged), and every object is now a listed individual. Kept by the rule set in advance; both committed recordings replay the new prompt, and `single_call`'s holdout attribute precision pin moved 0.526 to 0.476 on two re-asked attribute prompts ($7.47) (#2202)
 - Measured and rejected: giving `single_call` four of the reviewer's own retype decisions (the class first given, the class chosen, the passage) as examples in its find prompt. In the one paired take the rule set in advance allowed, dev mistyped individuals fell from 14 to 12 against a bar of 3, so the prompt is unchanged; the harness and take stay as `scripts/benchmark_decision_examples.py` ($2.10) (#1682)
-
 - The `ExtractionRun` record, its repository and the `extraction_runs` table are removed; the migration drops the table. Nothing has written one since the two-pass extraction went. Extraction runs stay on record as pipeline runs (`pipeline_runs` and `individual_extraction_runs`), which hold the configuration, status, times, failure reason, model and token metadata and the proposal each run made (#2200)
 - The four-layer extraction API is removed: `ExtractionService.extract`, `analyze_text` and `enrich_from_references`, the `/api/extract`, `/api/analyze_text` and `/api/enrich_from_references` routes with their schemas, `domain/extraction/layers/`, and the tests that only covered them. No client called them. `ExtractionService` now does individual extraction only and no longer takes `nlp`, `reference_sources`, `event_publisher`, `extraction_repo` or `similarity_threshold`; the NLP processor and reference sources stay for the metrics collector, grounding and refinement (#2201)
 - The extraction repository, the `extraction_results` table, `ExtractedEntity`, `ExtractionResult`, `ExtractionLayerResult` and the `ExtractionCompleted` event with its change recorder handler are removed; nothing called or published them after #2201, and the migration drops the table. The refinement traversal's `get_usages` hook, which nothing implemented or called, goes with them. Refinement prompts are unchanged (#2239)
@@ -25,7 +26,7 @@ What changed in each version of Context Studio, for the person using the app or 
 - Advocate opinions measured on schema changes to the DR spec: 40 operations, 28 changes a person accepted and 12 made to fail, three takes with lookups and three without. With lookups (the default) the panel's oppose-or-concern opinions are right 66% of the time and catch every bad change; its opposes alone are right 97% of the time. Without lookups precision is 0.57, inconclusive by the rule set before the run. Lookups make no difference by that rule. Nothing changes in the app ($7.71) (#2197)
 - A decision model reply cut off at its output limit says so: the error names the stop reason and the output tokens used, and a reply cut off after some answers keeps them with a warning. Before, it failed with "no usable answer in the response" and nothing recorded why (#2217)
 - `scripts/reflect_dr_spec.py` runs relationship reflection on the `dr-spec` demo taxonomy one scheme at a time, from fresh databases in a folder of their own: `estimate` counts every prompt and projects the cost with no model call, `run --spend` proposes the change plan with Claude Sonnet 5.5 when no default decision model is configured, and `refine --spend` runs definition refinement on a scheme instead. The blind review of its proposal, and the advocates' scores against it, are pre-registered on the experiment page (#2213)
-- At the default 8,000 output tokens, four of the five starter advocates are cut off on a 40-operation schema proposal and record no opinions; the run's output names them. The default is unchanged pending a decision (#2205)
+- `advocate_review` gives each advocate 16,000 output tokens by default (was 8,000). On a 40-operation schema proposal, four of the five starter advocates ran out at 8,000 and recorded no opinions; at 16,000 they used 4,400 to 12,200. Only the tokens used are paid for (#2205)
 
 ### Review
 
@@ -34,10 +35,6 @@ What changed in each version of Context Studio, for the person using the app or 
 - A reviewer can correct an individual's attribute values on the Review page before accepting a create or update: Edit on a value row opens a select of its allowed values, or a text, number, true/false or date field. A corrected row reads "Changed from" the proposed value, with Undo. Any accept of the operation (Correct, a class, another title, key A) sends the whole corrected set as its edit, and a value the server refuses says why on its row (#2228)
 - On an update operation, the source pane highlights the passages it cites, and "Show in source" and clicking a quote scroll to them. Before, they did nothing on updates (#2084)
 
-### Advocates
-
-- `advocate_review` gives each advocate 16,000 output tokens by default (was 8,000). On a 40-operation schema proposal, four of the five starter advocates ran out at 8,000 and recorded no opinions; at 16,000 they used 4,400 to 12,200. Only the tokens used are paid for (#2205)
-
 ### Mappings
 
 - A mapping has a `placement` rule kind: a relationship type that says which element hosts which (`relationship_type`, `host` as the `source` or `target` end, and the `target_class` of each instance) makes one instance element per host, so an element on three hosts is three instances, each with its host as parent. It is checked like the other kinds (the relationship type and class must exist on their sides, `host` is one of the two ends), proposed and reviewed like them (a rule line on the mapping page and the Review page, and the rule editor), and carried unchanged in a bundle's `mappings` on import and export. The database's rule kind check gains `placement` in a migration (#2018)
@@ -45,10 +42,12 @@ What changed in each version of Context Studio, for the person using the app or 
 ### Desktop app
 
 - `desktop_entry.py` warns in the log at start when `--ui-dir` holds a UI built for another API origin than the address it serves on, naming both and the fix (`npm run build:desktop`). A plain `npm run build` bakes `VITE_API_BASE_URL` (`http://localhost:8100` from `.env`) into the UI, which then loaded on port 8765 and failed every page with a bare Network Error. The UI build now records its API origin in `api-origin.json`, which the entry reads; a build without it is left alone (#2220)
+- The version number is now 0.4.0 in the desktop shell, the back end, the UX header and the API's OpenAPI document (#2227)
 
 ### Developer setup
 
 - `./dev.sh --worktree --setup` gives the worktree's gitignored `local-server/config.json` the main checkout's Anthropic key (created with just that key when absent, a blank key filled, a key already set kept; never printed), so the paid benchmark scripts run in a worktree. With no key to carry it says so and carries on. The scripts' "No Anthropic API key" error now names `CONFIG_PATH` as the way to use another config (#2237)
+- The Documentation Robotics model is reconciled with the code before 0.4.0: the DR spec reflection script and bundle drift check, current descriptions for the decision model, advocate review and extraction-run elements, 18 reviewed links, and the House milestone mirror (#2222)
 
 ### Dependencies
 
