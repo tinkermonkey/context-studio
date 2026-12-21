@@ -493,10 +493,6 @@ class TestForget:
             ontology_repo=repo,
             embedding_service=None,
             llm=RecordingLLMProvider(fake, tmp_path / "c.json"),
-            nlp=None,
-            reference_sources=[],
-            event_publisher=Mock(),
-            extraction_repo=None,
         )
 
         typed = [

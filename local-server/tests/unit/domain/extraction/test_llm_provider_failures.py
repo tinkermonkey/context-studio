@@ -122,10 +122,6 @@ def _extract(llm):
         ontology_repo=_BareOntologyRepo(),
         embedding_service=None,
         llm=llm,
-        nlp=None,
-        reference_sources=[],
-        event_publisher=None,
-        extraction_repo=None,
         sleep=waits.append,
     )
     result = service.relate(TEXT, TYPED, "tax-1", "model-1", 0.0)

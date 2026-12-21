@@ -9,12 +9,6 @@ class ExtractionError(Exception):
     pass
 
 
-class LayerExecutionError(ExtractionError):
-    """Raised when an extraction layer fails to execute."""
-
-    pass
-
-
 class InvalidInputError(ExtractionError):
     """Raised when extraction input is invalid or malformed."""
 

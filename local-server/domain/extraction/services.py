@@ -1,9 +1,12 @@
 """
 Business logic service for the Knowledge Extraction bounded context.
 
-ExtractionService orchestrates four extraction layers sequentially, deduplicates
-results, and emits domain events. It depends on port interfaces for repositories,
-embedding services, LLM providers, NLP processors, and reference sources.
+ExtractionService holds the calls individual extraction is made of: find
+mentions, type them, find individuals, review them, fill their attributes,
+relate them and recognize them against the graph. The pipeline orchestrators
+in domain/pipelines/individual_extraction reach it through ExtractionPort. It
+depends on port interfaces for the ontology repository, the embedding service,
+the LLM provider and the individual vector index.
 """
 
 from __future__ import annotations
@@ -12,15 +15,11 @@ import json
 import logging
 import re
 import time
-from datetime import datetime, timezone
-from types import MappingProxyType
-from typing import TYPE_CHECKING, Any, Callable, Mapping, Sequence
-from uuid import uuid4
+from typing import Any, Callable, Mapping, Sequence
 
 from domain.extraction.triples import (
     _normalize_predicate_label,
     class_reference_aliases,
-    is_below_confidence,
     is_typing_triple,
 )
 from domain.ontology.attribute_values import attributes_of_classes
@@ -29,36 +28,21 @@ from domain.ontology.ports import (
     IndividualVectorIndex,
     OntologyRepository,
 )
-from domain.pipelines.candidate_ids import mention_key
 from domain.pipelines.ports import LLMProvider
 from domain.pipelines.stage_prompts import StagePrompt, render, resolve_stage_prompts
-from domain.ports import EventPublisher
 
-if TYPE_CHECKING:
-    from domain.extraction.ports import IndividualRecognizer
-
-from . import attribute_values, find_then_type, layers, pre_review, single_call
+from . import attribute_values, find_then_type, pre_review, single_call
 from .entities import (
-    ExtractedEntity,
-    ExtractionResult,
     FoundIndividualsResult,
     Mention,
     MentionsResult,
-    RecognitionPreviewHit,
-    RecognitionPreviewResult,
     TripleExtractionResult,
     TypingPrompt,
     TypingResult,
 )
-from .events import ExtractionCompleted
 from .exceptions import ExtractionError, IncompleteLLMResponseError, InvalidInputError
 from .llm_calls import TokenTally as _TokenTally
 from .llm_calls import complete_parsed, failure_fields
-from .ports import (
-    ExtractionRepository,
-    NLPProcessor,
-    ReferenceSource,
-)
 from .prompts import (
     FILL_ATTRIBUTES_STAGE,
     PRE_REVIEW_STAGE,
@@ -71,7 +55,7 @@ from .prompts import (
     TYPE_MENTION,
 )
 from .span_resolution import resolve_span
-from .value_objects import ExtractionLayerResult, LayerInput, LayerOutput, SourceSpan
+from .value_objects import SourceSpan
 
 _logger = logging.getLogger(__name__)
 
@@ -148,32 +132,21 @@ def _canonical_class_ref(cls) -> str:
 
 class ExtractionService:
     """
-    Service implementing knowledge extraction orchestration.
+    Service implementing the calls of individual extraction.
 
-    This service:
-    1. Coordinates four extraction layers (KG context, LLM, NLP, reference)
-    2. Passes forward-output between layers for context
-    3. Recovers from individual layer failures
-    4. Deduplicates entities across layers
-    5. Emits domain events on completion
+    Each public method is one call an orchestrator makes: finding mentions,
+    typing one, finding individuals, reviewing them, filling their attributes,
+    relating them, and recognizing them against the individuals already in the
+    graph. The service holds no run state; the pipeline run records what the
+    calls cost.
     """
-
-    # Deduplication priority: higher source_layer values deprioritized
-    # Priority order: 1 > 0 > 2 > 3
-    DEDUP_PRIORITY = {1: 0, 0: 1, 2: 2, 3: 3}
 
     def __init__(
         self,
         ontology_repo: OntologyRepository,
         embedding_service: EmbeddingService,
         llm: LLMProvider,
-        nlp: NLPProcessor,
-        reference_sources: list[ReferenceSource],
-        event_publisher: EventPublisher,
-        extraction_repo: ExtractionRepository,
-        similarity_threshold: float = 0.85,
         individual_index: IndividualVectorIndex | None = None,
-        individual_recognizer: "IndividualRecognizer | None" = None,
         recog_threshold: float = 0.90,
         recog_margin: float = 0.05,
         recog_min_len: int = 4,
@@ -187,272 +160,28 @@ class ExtractionService:
             ontology_repo: Port for querying the knowledge graph
             embedding_service: Port for semantic embeddings
             llm: Port for LLM completions
-            nlp: Port for NLP processing
-            reference_sources: List of reference source ports
-            event_publisher: Port for publishing domain events
-            extraction_repo: Port for persisting extraction results
-            similarity_threshold: Threshold for entity label similarity matching (0.0–1.0).
-                Defaults to 0.85. Entities with normalized label similarity >= this value
-                are considered duplicates.
-            individual_recognizer: Optional port for resolving extracted individual
-                mentions to existing graph nodes. When provided, enables the
-                preview_recognition() method for recognition preview queries.
+            individual_index: Port for searching the individuals already in the
+                graph; None turns recognition into a no-op
+            recog_threshold: Similarity a vector match needs to be accepted
+            recog_margin: How far the best match must lead the runner-up
+            recog_min_len: Mentions shorter than this need the acronym threshold
+            recog_acronym_threshold: Similarity a short mention's match needs
             sleep: Waits the given seconds before an LLM call is made again
                 after a provider failure that may pass
         """
-        if not 0.0 <= similarity_threshold <= 1.0:
-            raise ValueError(
-                f"similarity_threshold must be between 0.0 and 1.0, got {similarity_threshold}"
-            )
         self._ontology_repo = ontology_repo
         self._embedding_service = embedding_service
         self._llm = llm
-        self._nlp = nlp
-        self._reference_sources = reference_sources
-        self._event_publisher = event_publisher
-        self._extraction_repo = extraction_repo
-        self._similarity_threshold = similarity_threshold
         # Recognition (issue #1142). When individual_index is None, recognition is
         # a no-op and behavior is unchanged. The thresholds are precision-first —
         # a false merge corrupts the graph, a missed merge is a recoverable
         # duplicate — so acceptance is conservative and biased toward "new node".
         self._individual_index = individual_index
-        self._individual_recognizer = individual_recognizer
         self._recog_threshold = recog_threshold
         self._recog_margin = recog_margin
         self._recog_min_len = recog_min_len
         self._recog_acronym_threshold = recog_acronym_threshold
         self._sleep = sleep
-
-    def extract(self, text: str) -> ExtractionResult:
-        """
-        Extract entities from text through four coordinated layers.
-
-        This is the main use case that orchestrates the full extraction pipeline.
-        Layers execute sequentially:
-        - Layer 0: Knowledge graph context (uses embedding similarity)
-        - Layer 1: LLM extraction (structured JSON output)
-        - Layer 2: NLP gap-filling (catches missed entities)
-        - Layer 3: Reference source enrichment (adds URIs and metadata)
-
-        If a single layer fails, its error is recorded but subsequent layers
-        continue executing. Empty results are valid and do not raise an error;
-        they indicate the text contains no entities.
-
-        Args:
-            text: Source text to extract entities from
-
-        Returns:
-            ExtractionResult containing deduplicated entities and layer metadata
-            (may be empty if text contains no entities)
-
-        Raises:
-            ExtractionError: If text validation fails
-        """
-        if not text or not text.strip():
-            raise ExtractionError("Text cannot be empty")
-
-        result_id = str(uuid4())
-        start_time = time.time()
-        layers_executed: list[ExtractionLayerResult] = []
-        all_entities: list[ExtractedEntity] = []
-
-        # Layer 0: Knowledge graph context
-        layer_0_output = self._execute_layer(
-            layer_num=0,
-            layer_name="Knowledge Graph Context",
-            layer_fn=lambda: layers.kg_context.execute(
-                text=text,
-                ontology_repo=self._ontology_repo,
-                embedding_service=self._embedding_service,
-            ),
-            layers_executed=layers_executed,
-        )
-        all_entities.extend(layer_0_output.entities)
-
-        # Layer 1: LLM extraction
-        layer_1_input = LayerInput(
-            text=text,
-            existing_entities=tuple(all_entities.copy()),
-        )
-        layer_1_output = self._execute_layer(
-            layer_num=1,
-            layer_name="LLM Extraction",
-            layer_fn=lambda: layers.llm_extract.execute(
-                input=layer_1_input,
-                llm=self._llm,
-            ),
-            layers_executed=layers_executed,
-        )
-        all_entities.extend(layer_1_output.entities)
-
-        # Layer 2: NLP gap-filling
-        layer_2_input = LayerInput(
-            text=text,
-            existing_entities=tuple(all_entities.copy()),
-        )
-        layer_2_output = self._execute_layer(
-            layer_num=2,
-            layer_name="NLP Gap-Filling",
-            layer_fn=lambda: layers.nlp_gap.execute(
-                input=layer_2_input,
-                nlp=self._nlp,
-            ),
-            layers_executed=layers_executed,
-        )
-        all_entities.extend(layer_2_output.entities)
-
-        # Layer 3: Reference source enrichment
-        layer_3_input = LayerInput(
-            text=text,
-            existing_entities=tuple(all_entities.copy()),
-        )
-        layer_3_output = self._execute_layer(
-            layer_num=3,
-            layer_name="Reference Source Enrichment",
-            layer_fn=lambda: layers.reference.execute(
-                input=layer_3_input,
-                sources=self._reference_sources,
-            ),
-            layers_executed=layers_executed,
-        )
-        all_entities.extend(layer_3_output.entities)
-
-        # Deduplicate entities across layers
-        deduplicated = self._deduplicate(all_entities)
-
-        # Empty results are valid—text may legitimately contain no entities
-        # Build and return result (with or without entities)
-        return self._build_result(
-            result_id=result_id,
-            text=text,
-            deduplicated=deduplicated,
-            layers_executed=layers_executed,
-            start_time=start_time,
-        )
-
-    def analyze_text(self, text: str) -> ExtractionResult:
-        """
-        Analyze text for linguistic features and named entities.
-
-        This use case focuses on NLP-based analysis including tokenization,
-        entity recognition, language detection, and linguistic features.
-        It may also provide context from the knowledge graph.
-
-        Args:
-            text: Source text to analyze
-
-        Returns:
-            ExtractionResult containing analyzed entities and linguistic metadata
-
-        Raises:
-            ExtractionError: If text validation fails
-        """
-        if not text or not text.strip():
-            raise ExtractionError("Text cannot be empty")
-
-        result_id = str(uuid4())
-        start_time = time.time()
-        layers_executed: list[ExtractionLayerResult] = []
-        all_entities: list[ExtractedEntity] = []
-
-        # Layer 0: Knowledge graph context
-        layer_0_output = self._execute_layer(
-            layer_num=0,
-            layer_name="Knowledge Graph Context",
-            layer_fn=lambda: layers.kg_context.execute(
-                text=text,
-                ontology_repo=self._ontology_repo,
-                embedding_service=self._embedding_service,
-            ),
-            layers_executed=layers_executed,
-        )
-        all_entities.extend(layer_0_output.entities)
-
-        # Layer 2: NLP gap-filling (primary for text analysis)
-        layer_2_input = LayerInput(
-            text=text,
-            existing_entities=tuple(all_entities.copy()),
-        )
-        layer_2_output = self._execute_layer(
-            layer_num=2,
-            layer_name="NLP Gap-Filling",
-            layer_fn=lambda: layers.nlp_gap.execute(
-                input=layer_2_input,
-                nlp=self._nlp,
-            ),
-            layers_executed=layers_executed,
-        )
-        all_entities.extend(layer_2_output.entities)
-
-        # Deduplicate entities
-        deduplicated = self._deduplicate(all_entities)
-
-        # Build and return result
-        return self._build_result(
-            result_id=result_id,
-            text=text,
-            deduplicated=deduplicated,
-            layers_executed=layers_executed,
-            start_time=start_time,
-        )
-
-    def enrich_from_references(
-        self, text: str, extracted_entities: list[ExtractedEntity]
-    ) -> ExtractionResult:
-        """
-        Enrich extracted entities with external reference knowledge.
-
-        This use case takes already-extracted entities and enriches them with
-        URIs, metadata, and relationships from external knowledge sources like
-        ConceptNet, DBpedia, Wikidata, and schema.org.
-
-        Args:
-            text: Original source text
-            extracted_entities: Entities to enrich
-
-        Returns:
-            ExtractionResult with enriched entities and reference metadata
-
-        Raises:
-            ExtractionError: If text validation fails
-        """
-        if not text or not text.strip():
-            raise ExtractionError("Text cannot be empty")
-
-        result_id = str(uuid4())
-        start_time = time.time()
-        layers_executed: list[ExtractionLayerResult] = []
-        all_entities = extracted_entities.copy()
-
-        # Layer 3: Reference source enrichment
-        layer_3_input = LayerInput(
-            text=text,
-            existing_entities=tuple(all_entities.copy()),
-            kg_context=None,
-        )
-        layer_3_output = self._execute_layer(
-            layer_num=3,
-            layer_name="Reference Source Enrichment",
-            layer_fn=lambda: layers.reference.execute(
-                input=layer_3_input,
-                sources=self._reference_sources,
-            ),
-            layers_executed=layers_executed,
-        )
-        all_entities.extend(layer_3_output.entities)
-
-        # Deduplicate entities
-        deduplicated = self._deduplicate(all_entities)
-
-        # Build and return result
-        return self._build_result(
-            result_id=result_id,
-            text=text,
-            deduplicated=deduplicated,
-            layers_executed=layers_executed,
-            start_time=start_time,
-        )
 
     # Individual extraction (domain/extraction/find_then_type.py and
     # single_call.py): the calls the orchestrators make. The pipeline run
@@ -1161,7 +890,7 @@ class ExtractionService:
 
         For each distinct typed mention (subject of an ``is_a`` triple; its
         grounded class taken from the triple's object), resolve against the
-        existing individuals of that class via `_resolve_mention` (exact-label,
+        existing individuals of that class via `_recognize_mention` (exact-label,
         then a conservative vector match). A resolution rewrites every triple that
         references the mention as a subject/object individual — never a class — to
         the resolved node's canonical title, and stamps ``id`` so apply reuses the
@@ -1226,17 +955,6 @@ class ExtractionService:
                 if resolved is not None:
                     node["id"], node["label"] = resolved[0], resolved[1]
         return triples
-
-    def _resolve_mention(
-        self, mention: str, class_id: str | None, dataset_id: str | None = None
-    ) -> tuple[str, str] | None:
-        """
-        Resolve one extracted mention to an existing individual, or None (new node).
-
-        Returns ``(individual_id, canonical_title)`` on resolution; see
-        `_recognize_mention` for the rules.
-        """
-        return self._recognize_mention(mention, class_id, dataset_id)[0]
 
     def _recognize_mention(
         self, mention: str, class_id: str | None, dataset_id: str | None = None
@@ -1706,404 +1424,3 @@ class ExtractionService:
         }
 
         return triple, warnings
-
-    def _build_result(
-        self,
-        result_id: str,
-        text: str,
-        deduplicated: list[ExtractedEntity],
-        layers_executed: list[ExtractionLayerResult],
-        start_time: float,
-    ) -> ExtractionResult:
-        """
-        Construct ExtractionResult from deduplicated entities and layer metadata.
-
-        This helper consolidates common result assembly and event publishing logic
-        used by extract(), analyze_text(), and enrich_from_references().
-
-        Args:
-            result_id: Unique identifier for this extraction result
-            text: Original source text
-            deduplicated: Deduplicated list of extracted entities
-            layers_executed: Execution details for each layer that ran
-            start_time: Start time (from time.time()) for calculating duration
-
-        Returns:
-            Fully constructed ExtractionResult with completion event published
-        """
-        # Calculate execution time
-        duration_ms = int((time.time() - start_time) * 1000)
-
-        # Create result
-        result = ExtractionResult(
-            id=result_id,
-            text=text,
-            extracted_entities=deduplicated,
-            layers_executed=layers_executed,
-            total_duration_ms=duration_ms,
-            created_at=datetime.now(timezone.utc),
-        )
-
-        # Persist the result, but don't fail the entire extraction if persistence fails.
-        # This is critical: extraction results from expensive LLM calls must never be
-        # lost due to a persistence layer failure. The result is still returned to the
-        # caller and the domain event is still published even if the database save fails.
-        try:
-            self._extraction_repo.save_extraction_result(result)
-        except Exception as exc:
-            _logger.error(
-                "Failed to persist extraction result %s: %s: %s. Result will still be"
-                " returned to caller.",
-                result_id,
-                type(exc).__name__,
-                str(exc),
-                exc_info=exc,
-            )
-            # IMPORTANT: Continue execution. The result is still returned to the caller
-            # and the completion event is still published. Persistence is fire-and-forget.
-
-        # Publish completion event
-        failures = self._event_publisher.publish(
-            ExtractionCompleted(
-                result_id=result_id,
-                entity_count=len(deduplicated),
-                duration_ms=duration_ms,
-            )
-        )
-        if failures:
-            handler_names = ", ".join(name for name, _ in failures)
-            _logger.warning(
-                "Event handlers failed for ExtractionCompleted (result_id=%s): %s. "
-                "Extraction result is returned but audit trail may have gaps.",
-                result_id,
-                handler_names,
-            )
-
-        return result
-
-    def _execute_layer(
-        self,
-        layer_num: int,
-        layer_name: str,
-        layer_fn,
-        layers_executed: list[ExtractionLayerResult],
-    ) -> LayerOutput:
-        """
-        Execute a single extraction layer with error isolation.
-
-        If the layer raises an exception, it is caught, logged in metadata,
-        and an empty LayerOutput is returned. The layer is still recorded
-        in layers_executed with success=False.
-
-        Args:
-            layer_num: Layer index (0–3)
-            layer_name: Human-readable layer name
-            layer_fn: Callable returning LayerOutput
-            layers_executed: List to append execution metadata to
-
-        Returns:
-            LayerOutput from the layer, or empty output if layer failed
-        """
-        layer_start = time.time()
-
-        try:
-            output = layer_fn()
-            duration_ms = int((time.time() - layer_start) * 1000)
-
-            layers_executed.append(
-                ExtractionLayerResult(
-                    layer_number=layer_num,
-                    layer_name=layer_name,
-                    entities_found=len(output.entities),
-                    duration_ms=duration_ms,
-                    success=True,
-                )
-            )
-
-            return output
-
-        except Exception as exc:
-            duration_ms = int((time.time() - layer_start) * 1000)
-            error_msg = str(exc)
-
-            _logger.error(
-                "Layer %d (%s) failed: %s: %s",
-                layer_num,
-                layer_name,
-                type(exc).__name__,
-                error_msg,
-                exc_info=exc,
-            )
-
-            layers_executed.append(
-                ExtractionLayerResult(
-                    layer_number=layer_num,
-                    layer_name=layer_name,
-                    entities_found=0,
-                    duration_ms=duration_ms,
-                    success=False,
-                    error_message=error_msg,
-                )
-            )
-
-            # Return empty output so subsequent layers can continue
-            return LayerOutput(entities=tuple(), metadata=MappingProxyType({"error": error_msg}))
-
-    def _deduplicate(self, entities: list[ExtractedEntity]) -> list[ExtractedEntity]:
-        """
-        Deduplicate entities across layers using ID and string similarity.
-
-        Deduplication rules:
-        1. Sort by priority: source_layer 1 > 0 > 2 > 3
-        2. Group entities by ID first (exact match) - entities with same ID are the same entity
-           Special handling: if multiple entities share an ID, prefer enriched copies from layer 3
-           (reference layer) as they contain additional URIs, descriptions, and metadata from
-           external sources. Never discard enrichment data when deduplicating.
-        3. Then group entities with normalized labels matching >= threshold similarity
-        4. Keep the highest-priority entity in each group, or the enriched version if available
-        5. Return deduplicated entities
-
-        Args:
-            entities: Unfiltered list of entities from all layers
-
-        Returns:
-            Deduplicated list of entities with enrichment data preserved
-        """
-        if not entities:
-            return []
-
-        if len(entities) == 1:
-            return entities
-
-        # Sort by priority (lower value = higher priority)
-        # Layer 1 (LLM) has highest priority, then Layer 0 (KG), then
-        # Layer 2 (NLP), then Layer 3 (Reference)
-        sorted_entities = sorted(
-            entities,
-            key=lambda e: self.DEDUP_PRIORITY.get(e.source_layer, 999),
-        )
-
-        deduplicated: list[ExtractedEntity] = []
-        used_indices: set[int] = set()
-
-        for i, entity in enumerate(sorted_entities):
-            if i in used_indices:
-                continue
-
-            # Find all entities that represent the same concept
-            used_indices.add(i)
-            entity_to_keep = entity
-            enriched_from_layer_3 = False
-
-            for j in range(i + 1, len(sorted_entities)):
-                if j in used_indices:
-                    continue
-
-                other = sorted_entities[j]
-
-                if entity.id == other.id:
-                    # When reference enrichment (layer 3) provides additional metadata,
-                    # merge it with the higher-priority entity for maximum data retention
-                    if other.source_layer == 3 and not enriched_from_layer_3:
-                        entity_to_keep = ExtractedEntity(
-                            id=entity.id,
-                            label=entity.label,
-                            entity_type=entity.entity_type,
-                            source_layer=entity.source_layer,
-                            confidence=max(entity.confidence, other.confidence),
-                            uri=other.uri or entity.uri,
-                            description=other.description or entity.description,
-                            matched_class_id=entity.matched_class_id,
-                            span=entity.span or other.span,
-                            properties={
-                                **(entity.properties or {}),
-                                **(other.properties or {}),
-                            },
-                        )
-                        enriched_from_layer_3 = True
-                    used_indices.add(j)
-                    continue
-
-                label_similarity = self._normalized_similarity(entity.label, other.label)
-
-                if label_similarity >= self._similarity_threshold:
-                    # Mark as used; higher-priority entity is kept
-                    used_indices.add(j)
-
-            deduplicated.append(entity_to_keep)
-
-        return deduplicated
-
-    def preview_recognition(
-        self,
-        triples: list[dict],
-        confidence_threshold: float = 0.5,
-        recognition_threshold: float = 0.90,
-        dataset_id: str | None = None,
-        recognition_model: str | None = None,
-    ) -> RecognitionPreviewResult:
-        """
-        Preview which extracted individuals would match existing graph nodes.
-
-        Computes at request time against current ontology state, with zero writes.
-        For each distinct typing triple (subject is an individual) with confidence
-        >= confidence_threshold, or with no confidence at all (is_below_confidence),
-        attempts to resolve the mention via IndividualRecognizer
-        if configured. Returns a hit for each qualifying mention, whether it would match
-        or be created as new.
-
-        Args:
-            triples: List of extracted triples from a completed pipeline run
-            confidence_threshold: Minimum confidence for extracted mentions (0.0–1.0).
-                                  Mentions below this threshold are skipped.
-            recognition_threshold: Minimum confidence for recognition matches (0.0–1.0).
-                                  Matches below this threshold are not reported.
-            dataset_id: Match only individuals of this dataset (None: any).
-            recognition_model: The model that settles a recognition tie: the
-                recognition_model of the run's configuration. None: no tiebreak
-                call is made and a tie goes to the top-scoring candidate.
-
-        Returns:
-            RecognitionPreviewResult with hits and skipped_count.
-        """
-        hits: list[RecognitionPreviewHit] = []
-        seen_mentions: set[str] = set()
-        skipped_count = 0
-
-        if self._individual_recognizer is None:
-            _logger.warning(
-                "Individual recognizer is not configured; returning empty recognition preview"
-            )
-            return RecognitionPreviewResult(hits=hits, skipped_count=skipped_count)
-
-        for triple in triples:
-            subject = triple.get("subject", {})
-            if subject.get("kind") != "individual":
-                continue
-
-            mention_label = (subject.get("label") or "").strip()
-            if not mention_label or mention_key(mention_label) in seen_mentions:
-                continue
-
-            seen_mentions.add(mention_key(mention_label))
-
-            if is_below_confidence(triple, confidence_threshold):
-                skipped_count += 1
-                continue
-
-            class_id = subject.get("class_id")
-            class_ids = subject.get("class_ids") or ([class_id] if class_id else [])
-            if not class_ids:
-                hits.append(
-                    RecognitionPreviewHit(
-                        mention_label=mention_label,
-                        resolved_individual_id=None,
-                        resolved_individual_title=None,
-                        match_method=None,
-                        match_score=None,
-                        will_match_existing=False,
-                        candidate_class_ids=[],
-                    )
-                )
-                continue
-
-            match = self._individual_recognizer.recognize(
-                label=mention_label,
-                context="",
-                class_ids=class_ids,
-                taxonomy_id=None,
-                threshold=recognition_threshold,
-                dataset_id=dataset_id,
-                model=recognition_model,
-            )
-
-            if match is not None:
-                hits.append(
-                    RecognitionPreviewHit(
-                        mention_label=mention_label,
-                        resolved_individual_id=match.individual_id,
-                        resolved_individual_title=match.title,
-                        match_method=match.method,
-                        match_score=match.score,
-                        will_match_existing=True,
-                        candidate_class_ids=class_ids,
-                    )
-                )
-            else:
-                hits.append(
-                    RecognitionPreviewHit(
-                        mention_label=mention_label,
-                        resolved_individual_id=None,
-                        resolved_individual_title=None,
-                        match_method=None,
-                        match_score=None,
-                        will_match_existing=False,
-                        candidate_class_ids=class_ids,
-                    )
-                )
-
-        return RecognitionPreviewResult(hits=hits, skipped_count=skipped_count)
-
-    def _normalized_similarity(self, label_a: str, label_b: str) -> float:
-        """
-        Compute normalized string similarity between two labels.
-
-        Uses case-insensitive comparison with Levenshtein distance normalization.
-
-        Args:
-            label_a: First label
-            label_b: Second label
-
-        Returns:
-            Similarity score from 0.0 to 1.0
-        """
-        # Normalize: lowercase and strip whitespace
-        a = label_a.lower().strip()
-        b = label_b.lower().strip()
-
-        # Exact match
-        if a == b:
-            return 1.0
-
-        # Empty strings
-        if not a or not b:
-            return 0.0
-
-        # Levenshtein distance normalization
-        max_len = max(len(a), len(b))
-        distance = self._levenshtein_distance(a, b)
-        similarity = 1.0 - (distance / max_len)
-
-        return max(0.0, similarity)
-
-    @staticmethod
-    def _levenshtein_distance(s1: str, s2: str) -> int:
-        """
-        Calculate Levenshtein distance between two strings.
-
-        Args:
-            s1: First string
-            s2: Second string
-
-        Returns:
-            Minimum edit distance
-        """
-        if len(s1) < len(s2):
-            return ExtractionService._levenshtein_distance(s2, s1)
-
-        if len(s2) == 0:
-            return len(s1)
-
-        previous_row: list[int] = list(range(len(s2) + 1))
-
-        for i, c1 in enumerate(s1):
-            current_row = [i + 1]
-            for j, c2 in enumerate(s2):
-                # j+1 instead of j since previous_row and current_row are one character longer
-                insertions = previous_row[j + 1] + 1
-                deletions = current_row[j] + 1
-                substitutions = previous_row[j] + (c1 != c2)
-                current_row.append(min(insertions, deletions, substitutions))
-            previous_row = current_row
-
-        return previous_row[-1]

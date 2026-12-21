@@ -20,7 +20,6 @@ Routes live in `local-server/adapters/web/`. Each context has its own router fil
 
 ```
 ontology_routes.py     — /api/taxonomies, /api/schemes, /api/classes, /api/individuals, /api/relationships, /api/properties
-extraction_routes.py   — /api/extract, /api/analyze_text, /api/enrich_from_references
 graph_routes.py        — /api/graph/*
 pipeline_routes.py     — /api/pipelines, /api/pipelines/{id}/execute, /api/pipelines/{id}/executions
 versioning_routes.py   — /api/v1/versioning/*

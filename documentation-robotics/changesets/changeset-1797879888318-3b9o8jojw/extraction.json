@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797879888318-3b9o8jojw",
+  "changesetName": "remove-four-layer-extraction-api-as-built",
+  "gitHead": "b71316b6e57a1f75acc986a09915b9b2c97044c5",
+  "since": "origin/main",
+  "base": "5b3ce84a278b086c4d26d22299f9028d6454ef19",
+  "layers": null,
+  "writtenAt": "2026-12-21T19:04:49.003Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [
+    "api.operation.analyze-text",
+    "api.operation.enrich-from-references",
+    "api.operation.extract-entities",
+    "api.requestbody.analyze-text-request",
+    "api.requestbody.enrich-from-references-request",
+    "api.requestbody.extract-request",
+    "api.response.extraction-result-schema",
+    "data-model.objectschema.processing-metrics"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

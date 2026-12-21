@@ -74,7 +74,6 @@ from adapters.factories.orchestrator_factory import (
 )
 from adapters.factories.litmus_factory import build_litmus_measurement
 from adapters.llm.provider_router import LLMProviderRouter
-from adapters.nlp.spacy_processor import SpacyNLPProcessor
 from adapters.persistence.sqlite.advocate_repo import (
     SQLiteAdvocateOpinionRepository,
     SQLiteAdvocateRepository,
@@ -100,7 +99,6 @@ from adapters.reference.wikidata import WikidataSource
 from config import Settings, get_settings
 from domain.advocacy.opinions import OpinionService
 from domain.advocacy.services import AdvocateService
-from domain.extraction.ports import NLPProcessor, ReferenceSource
 from domain.extraction.services import ExtractionService
 from domain.litmus.services import LitmusService
 from domain.ontology.ports import EmbeddingService, OntologyRepository
@@ -249,7 +247,6 @@ def main() -> int:
             settings=settings,
             llm_provider=llm_provider,
             embedding_service=OnnxEmbedding(model_name="all-MiniLM-L12-v2"),
-            nlp_processor=SpacyNLPProcessor(),
             reference_proxy=reference_proxy,
         )
         # An advocate that names a configuration is asked with it, as in the app
@@ -353,7 +350,6 @@ def build_app_state(
     settings: Settings,
     llm_provider: LLMProvider,
     embedding_service: EmbeddingService,
-    nlp_processor: NLPProcessor,
     reference_proxy: ReferenceProxy,
 ) -> SimpleNamespace:
     """
@@ -368,7 +364,6 @@ def build_app_state(
             decision models
         llm_provider: The LLM provider runs and decision models call
         embedding_service: Embeds text for the vector indexes and grounding
-        nlp_processor: The spaCy processor extraction's NLP layer parses with
         reference_proxy: Where reference sources send their requests (their
             own APIs when it is not running)
     """
@@ -396,12 +391,6 @@ def build_app_state(
         upstream_url=reference_proxy.upstream_url("wikidata"),
     )
     schema_org_source = SchemaOrgSource()
-    reference_sources: list[ReferenceSource] = [
-        conceptnet_source,
-        dbpedia_source,
-        wikidata_source,
-        schema_org_source,
-    ]
 
     ontology_service = OntologyService(
         repository=ontology_repo,
@@ -415,10 +404,6 @@ def build_app_state(
         ontology_repo=ontology_repo,
         embedding_service=embedding_service,
         llm=llm_provider,
-        nlp=nlp_processor,
-        reference_sources=reference_sources,
-        event_publisher=event_publisher,
-        extraction_repo=extraction_repo,
         individual_index=individual_vector_index,
     )
     # Litmus tests: a litmus_drafting run proposes them, and a revert undoes them

@@ -17,6 +17,7 @@ What changed in each version of Context Studio, for the person using the app or 
 - Measured and rejected: giving `single_call` four of the reviewer's own retype decisions (the class first given, the class chosen, the passage) as examples in its find prompt. In the one paired take the rule set in advance allowed, dev mistyped individuals fell from 14 to 12 against a bar of 3, so the prompt is unchanged; the harness and take stay as `scripts/benchmark_decision_examples.py` ($2.10) (#1682)
 
 - The `ExtractionRun` record, its repository and the `extraction_runs` table are removed; the migration drops the table. Nothing has written one since the two-pass extraction went. Extraction runs stay on record as pipeline runs (`pipeline_runs` and `individual_extraction_runs`), which hold the configuration, status, times, failure reason, model and token metadata and the proposal each run made (#2200)
+- The four-layer extraction API is removed: `ExtractionService.extract`, `analyze_text` and `enrich_from_references`, the `/api/extract`, `/api/analyze_text` and `/api/enrich_from_references` routes with their schemas, `domain/extraction/layers/`, and the tests that only covered them. No client called them. `ExtractionService` now does individual extraction only and no longer takes `nlp`, `reference_sources`, `event_publisher`, `extraction_repo` or `similarity_threshold`; the NLP processor and reference sources stay for the metrics collector, grounding and refinement (#2201)
 
 ### Advocates
 

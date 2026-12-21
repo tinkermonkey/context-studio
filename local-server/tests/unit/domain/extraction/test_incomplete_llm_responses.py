@@ -118,10 +118,6 @@ def _relate(llm, ontology_id="tax-1", **parameters):
         ontology_repo=_BareOntologyRepo(),
         embedding_service=None,
         llm=llm,
-        nlp=None,
-        reference_sources=[],
-        event_publisher=None,
-        extraction_repo=None,
     )
     return service.relate(TEXT, TYPED, ontology_id, "model-1", 0.0, **parameters)
 

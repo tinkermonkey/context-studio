@@ -26,10 +26,7 @@ from domain.ontology.entities import AttributeDefinition
 from domain.pipelines.exceptions import LLMRequestRefusedError
 from domain.pipelines.ports import LLMResponse
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
-from tests.fakes.fake_event_publisher import FakeEventPublisher
-from tests.fakes.fake_extraction_repository import FakeExtractionRepository
 from tests.fakes.fake_llm_provider import FakeLLMProvider
-from tests.fakes.fake_nlp_processor import FakeNLPProcessor
 from tests.unit.domain.versioning.test_proposal_service import (  # noqa: F401 - fixtures
     ontology,
     proposals,
@@ -229,10 +226,6 @@ def _service(repo, answer):
         ontology_repo=repo,
         embedding_service=FakeEmbeddingService(),
         llm=FakeLLMProvider(response_content=answer),
-        nlp=FakeNLPProcessor(),
-        reference_sources=[],
-        event_publisher=FakeEventPublisher(),
-        extraction_repo=FakeExtractionRepository(),
     )
 
 

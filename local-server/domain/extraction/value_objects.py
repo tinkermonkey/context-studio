@@ -5,11 +5,6 @@ Immutable dataclasses representing immutable values in the extraction domain.
 """
 
 from dataclasses import dataclass
-from types import MappingProxyType
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from domain.extraction.entities import ExtractedEntity
 
 
 @dataclass(frozen=True)
@@ -90,33 +85,3 @@ class ExtractionLayerResult:
         """Validate extraction layer result invariants."""
         if not 0 <= self.layer_number <= 3:
             raise ValueError(f"layer_number must be 0-3, got {self.layer_number}")
-
-
-@dataclass(frozen=True)
-class LayerInput:
-    """
-    Input passed to each extraction layer.
-
-    Attributes:
-        text: The source text to extract from
-        existing_entities: Entities found by previous layers
-        kg_context: Optional knowledge graph context from layer 0
-    """
-
-    text: str
-    existing_entities: tuple["ExtractedEntity", ...]
-    kg_context: tuple[dict, ...] | None = None
-
-
-@dataclass(frozen=True)
-class LayerOutput:
-    """
-    Output produced by each extraction layer.
-
-    Attributes:
-        entities: Tuple of entities found by this layer
-        metadata: Optional immutable key-value metadata about the extraction
-    """
-
-    entities: tuple["ExtractedEntity", ...]
-    metadata: MappingProxyType | None = None

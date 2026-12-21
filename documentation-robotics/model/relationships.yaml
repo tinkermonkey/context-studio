@@ -191,26 +191,6 @@
   layer: api
   targetLayer: motivation
   category: structural
-- source: api.operation.analyze-text
-  target: api.requestbody.analyze-text-request
-  predicate: composes
-  layer: api
-  category: structural
-- source: api.operation.analyze-text
-  target: api.responses.analyze-text-responses
-  predicate: composes
-  layer: api
-  category: structural
-- source: api.operation.analyze-text
-  target: application.applicationservice.extraction-service
-  predicate: references
-  layer: api
-  targetLayer: application
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
-    basis: shared source file
 - source: api.operation.apply-pipeline-run
   target: api.requestbody.apply-run-request
   predicate: composes
@@ -999,26 +979,6 @@
   layer: api
   targetLayer: application
   category: structural
-- source: api.operation.enrich-from-references
-  target: api.requestbody.enrich-from-references-request
-  predicate: composes
-  layer: api
-  category: structural
-- source: api.operation.enrich-from-references
-  target: api.responses.enrich-from-references-responses
-  predicate: composes
-  layer: api
-  category: structural
-- source: api.operation.enrich-from-references
-  target: application.applicationservice.extraction-service
-  predicate: references
-  layer: api
-  targetLayer: application
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
-    basis: shared source file
 - source: api.operation.execute-pipeline
   target: api.requestbody.pipeline-run-request
   predicate: composes
@@ -1159,26 +1119,6 @@
   layer: api
   targetLayer: motivation
   category: structural
-- source: api.operation.extract-entities
-  target: api.requestbody.extract-request
-  predicate: composes
-  layer: api
-  category: structural
-- source: api.operation.extract-entities
-  target: api.responses.extract-entities-responses
-  predicate: composes
-  layer: api
-  category: structural
-- source: api.operation.extract-entities
-  target: application.applicationservice.extraction-service
-  predicate: references
-  layer: api
-  targetLayer: application
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
-    basis: shared source file
 - source: api.operation.extract-source
   target: api.requestbody.source-extract-request
   predicate: composes
@@ -4155,11 +4095,6 @@
   predicate: composes
   layer: api
   category: structural
-- source: api.responses.analyze-text-responses
-  target: api.response.extraction-result-schema
-  predicate: composes
-  layer: api
-  category: structural
 - source: api.responses.apply-pipeline-run-responses
   target: api.response.apply-run-response
   predicate: composes
@@ -4285,11 +4220,6 @@
   predicate: composes
   layer: api
   category: structural
-- source: api.responses.enrich-from-references-responses
-  target: api.response.extraction-result-schema
-  predicate: composes
-  layer: api
-  category: structural
 - source: api.responses.execute-pipeline-responses
   target: api.response.pipeline-run-response
   predicate: composes
@@ -4297,11 +4227,6 @@
   category: structural
 - source: api.responses.execute-sparql-responses
   target: api.response.sparqlresponse
-  predicate: composes
-  layer: api
-  category: structural
-- source: api.responses.extract-entities-responses
-  target: api.response.extraction-result-schema
   predicate: composes
   layer: api
   category: structural
@@ -5261,11 +5186,6 @@
   layer: application
   category: structural
 - source: application.applicationcollaboration.hexagonal-port-adapter-wiring
-  target: application.applicationinteraction.external-reference-enrichment
-  predicate: assigned-to
-  layer: application
-  category: structural
-- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
   target: application.applicationinteraction.llm-provider-request
   predicate: assigned-to
   layer: application
@@ -5374,14 +5294,6 @@
   predicate: uses
   layer: application
   category: structural
-- source: application.applicationcomponent.cached-reference-source
-  target: application.applicationservice.extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
 - source: application.applicationcomponent.cached-reference-source
   target: application.applicationcomponent.concept-net-reference-source
   predicate: uses
@@ -5532,15 +5444,6 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.concept-net-reference-source
-  target: application.applicationservice.extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
-    basis: architectural role
-- source: application.applicationcomponent.concept-net-reference-source
   target: application.applicationservice.reference-source
   predicate: realizes
   layer: application
@@ -5551,15 +5454,6 @@
   layer: application
   targetLayer: security
   category: structural
-- source: application.applicationcomponent.dbpedia-reference-source
-  target: application.applicationservice.extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
-    basis: architectural role
 - source: application.applicationcomponent.dbpedia-reference-source
   target: application.applicationservice.reference-source
   predicate: realizes
@@ -5702,14 +5596,6 @@
   targetLayer: security
   category: structural
 - source: application.applicationcomponent.in-process-event-publisher
-  target: application.applicationservice.extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
-- source: application.applicationcomponent.in-process-event-publisher
   target: application.applicationservice.ontology-service
   predicate: realizes
   layer: application
@@ -5811,14 +5697,6 @@
   predicate: uses
   layer: application
   category: structural
-- source: application.applicationcomponent.local-reference-repository
-  target: application.applicationservice.extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
 - source: application.applicationcomponent.local-server
   target: application.applicationprocess.local-server-start-up
   predicate: assigned-to
@@ -6276,15 +6154,6 @@
     confidence: high
     basis: architectural role
 - source: application.applicationcomponent.schema-org-reference-source
-  target: application.applicationservice.extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
-    basis: architectural role
-- source: application.applicationcomponent.schema-org-reference-source
   target: application.applicationservice.reference-source
   predicate: realizes
   layer: application
@@ -6330,15 +6199,6 @@
   layer: application
   targetLayer: security
   category: structural
-- source: application.applicationcomponent.spa-cy-nlp-processor
-  target: application.applicationservice.extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
-    basis: architectural role
 - source: application.applicationcomponent.spa-cy-nlp-processor
   target: application.applicationservice.health-checkable-nlp
   predicate: realizes
@@ -6686,14 +6546,6 @@
   predicate: realizes
   layer: application
   category: structural
-- source: application.applicationcomponent.sqlite-extraction-repository
-  target: application.applicationservice.extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
 - source: application.applicationcomponent.sqlite-individual-vector-index
   target: data-store.collection.ontology-entities
   predicate: accesses
@@ -7101,15 +6953,6 @@
   layer: application
   targetLayer: technology
   category: structural
-- source: application.applicationcomponent.wikidata-reference-source
-  target: application.applicationservice.extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
-    basis: architectural role
 - source: application.applicationcomponent.wikidata-reference-source
   target: application.applicationservice.reference-source
   predicate: realizes
@@ -8826,12 +8669,6 @@
   targetLayer: product
   category: structural
 - source: application.applicationservice.extraction-service
-  target: data-model.objectschema.extracted-entity
-  predicate: accesses
-  layer: application
-  targetLayer: data-model
-  category: structural
-- source: application.applicationservice.extraction-service
   target: data-model.objectschema.triple-extraction-result
   predicate: accesses
   layer: application
@@ -8839,11 +8676,6 @@
   category: structural
 - source: application.applicationservice.extraction-service
   target: application.applicationservice.embedding-service
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationservice.extraction-service
-  target: application.applicationservice.extraction-repository
   predicate: depends-on
   layer: application
   category: structural
@@ -8857,11 +8689,6 @@
     confidence: medium
     basis: domain pattern
 - source: application.applicationservice.extraction-service
-  target: application.applicationservice.individual-recognizer
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationservice.extraction-service
   target: application.applicationservice.individual-vector-index
   predicate: depends-on
   layer: application
@@ -8872,22 +8699,12 @@
   layer: application
   category: structural
 - source: application.applicationservice.extraction-service
-  target: application.applicationservice.nlpprocessor
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationservice.extraction-service
   target: application.applicationservice.ontology-repository
   predicate: depends-on
   layer: application
   category: structural
 - source: application.applicationservice.extraction-service
   target: application.applicationservice.ontology-service
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationservice.extraction-service
-  target: application.applicationservice.reference-source
   predicate: depends-on
   layer: application
   category: structural
@@ -11314,25 +11131,6 @@
   layer: data-model
   targetLayer: data-store
   category: structural
-- source: data-model.objectschema.extracted-entity
-  target: api.response.extraction-result-schema
-  predicate: maps-to
-  layer: data-model
-  targetLayer: api
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: medium
-    basis: domain pattern
-- source: data-model.objectschema.extraction-result
-  target: api.response.extraction-result-schema
-  predicate: maps-to
-  layer: data-model
-  targetLayer: api
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
 - source: data-model.objectschema.extraction-result
   target: data-store.collection.extraction-results-table
   predicate: maps-to
@@ -11571,16 +11369,6 @@
   layer: data-model
   targetLayer: motivation
   category: structural
-- source: data-model.objectschema.processing-metrics
-  target: api.response.service-metrics-response
-  predicate: maps-to
-  layer: data-model
-  targetLayer: api
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: medium
-    basis: domain pattern
 - source: data-model.objectschema.property-definition
   target: api.requestbody.property-definition-create-request
   predicate: maps-to

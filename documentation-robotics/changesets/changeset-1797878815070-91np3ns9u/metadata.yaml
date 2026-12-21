@@ -1,0 +1,19 @@
+id: changeset-1797878815070-91np3ns9u
+name: remove-four-layer-extraction-api
+description: |-
+  Remove the unused four-layer entity extraction API (#2201, owner's decision 2026-12-21: no known clients), leaving `ExtractionService` as the individual-extraction service.
+
+  **In scope:**
+  - api: the operations `api.operation.extract-entities`, `api.operation.analyze-text`, `api.operation.enrich-from-references` (`POST /api/extract`, `/api/analyze_text`, `/api/enrich_from_references`) with their responses, request bodies and `api.response.extraction-result-schema`
+  - application: `application.applicationservice.extraction-service` (description now says individual extraction only; it no longer depends on the NLP processor, reference sources, event publisher, extraction repository or the individual recognizer)
+  - data-model: `data-model.objectschema.processing-metrics` (per-layer metrics nothing but its own test used)
+  - kept on purpose, for a follow-up: `ExtractionRepository`, `SQLiteExtractionRepository`, `ExtractedEntity`, `ExtractionResult`, the `extraction_results` table and the `ExtractionCompleted` event with its recorder handler. The issue says keep the repository; nothing writes through it or publishes the event after this change, and unrelated tests use the event as a stand-in.
+
+  **Done when:** the three routes, `domain/extraction/layers/`, the four-layer methods of `ExtractionService` and their tests are gone, the model no longer holds the elements above, and the as-built verification matches.
+created: 2026-12-21T18:46:55.083Z
+modified: 2026-12-21T19:05:31.451Z
+status: committed
+baseSnapshot: v2:sha256:09ab5f99f5594973bcee75289e4490607fd6c7a895425310ae63051af680ab28
+origin:
+  kind: plan
+purpose: plan
