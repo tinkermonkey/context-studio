@@ -5,7 +5,7 @@ ux.componentinstance.attribute-value-editor:
   type: componentinstance
   layer_id: ux
   name: Attribute Value Editor
-  description: "On a value row of an individual create or update awaiting a decision in the Review inspector (#2228): Edit opens an editor for the attribute's datatype, a Select of its allowed values, else a text, number (whole for integer), true/false or date (YYYY-MM-DD) input. A value that doesn't parse says so on the row. An edited row reads 'Changed from <proposed>' with Undo; a refusal from the server that names the attribute shows on its row. Hidden while an existing individual is chosen."
+  description: "On a value row of an individual create or update awaiting a decision in the Review inspector (#2228): Edit opens an editor for the attribute's datatype, a Select of its allowed values, else a text, number (whole for integer), true/false or date (YYYY-MM-DD) input. Focus moves into the editor as it opens and back to Edit as it closes; the number field keeps what is typed. A value that doesn't parse says so on the row. An edited row reads 'Changed from <proposed>' with Undo; a refusal from the server that names the attribute shows on its row. Hidden while an existing individual is chosen. On a decided operation it shows a corrected value read-only, beside the proposed one, with no controls."
   attributes:
     props:
       datatypes:
@@ -22,8 +22,8 @@ ux.componentinstance.attribute-value-editor:
         symbol: AttributeValueEditor
   metadata:
     created_at: 2026-12-21T15:17:41.721Z
-    updated_at: 2026-12-21T15:17:41.721Z
-    version: 1
+    updated_at: 2026-12-21T16:04:04.123Z
+    version: 2
 ux.componentinstance.list-rail:
   id: 6b2f4954-8525-4a9b-ab63-852ca3e86b92
   path: ux.componentinstance.list-rail
