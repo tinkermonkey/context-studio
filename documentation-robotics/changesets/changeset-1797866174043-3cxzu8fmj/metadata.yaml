@@ -1,0 +1,18 @@
+id: changeset-1797866174043-3cxzu8fmj
+name: 2194-attribute-value-edits
+description: |-
+  A reviewer can correct an individual's attribute values (`data_properties`) before accepting its operation on the proposal Review page (#2194; the inspector editor is #2228).
+
+  **In scope:**
+  - `ProposalService` apply: an individual create's edit may carry `data_properties` beside `title` and `class_ids`; an individual update's edit may carry `data_properties` only. The edit's map replaces the proposed one and is checked as proposed values are (attributes of the classes, own or inherited, with the edited `class_ids` on a create; datatype; allowed values; null rules), failing only that operation as `invalid_edit` naming the attribute.
+  - `api.requestbody.change-proposal-apply-request`: the `edits` description states the contract.
+  - The decision keeps the edit as `applied_fields` (applied_with_edits).
+
+  **Done when:** unit and integration tests cover a create, an update, an inherited attribute, an unknown attribute, a wrong datatype, a value outside the allowed values, and a create whose edited `class_ids` change which attributes apply. The full model reconcile is #2222.
+created: 2026-12-21T15:16:14.066Z
+modified: 2026-12-21T15:30:07.433Z
+status: committed
+baseSnapshot: v2:sha256:9d2385c9d7b30202efd6baae5c6dae4b6dc7da25f90a494f81cc235f6ab5ab11
+origin:
+  kind: plan
+purpose: plan

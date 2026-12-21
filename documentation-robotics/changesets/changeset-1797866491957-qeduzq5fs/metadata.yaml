@@ -1,0 +1,14 @@
+id: changeset-1797866491957-qeduzq5fs
+name: extract-5d25c42..5d5ccc4
+description: "As-built record of #2194 (attribute value edits before accepting), verifying plan 2194-attribute-value-edits."
+created: 2026-12-21T15:21:31.976Z
+modified: 2026-12-21T15:30:07.516Z
+status: recorded
+baseSnapshot: v2:sha256:9d2385c9d7b30202efd6baae5c6dae4b6dc7da25f90a494f81cc235f6ab5ab11
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797866174043-3cxzu8fmj
+scope:
+  since: origin/main
+  codeCommit: 5d5ccc4805786645dd2f0f2a51bc932ff6783cf9

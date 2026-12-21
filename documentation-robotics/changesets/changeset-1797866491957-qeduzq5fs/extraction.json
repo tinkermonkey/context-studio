@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797866491957-qeduzq5fs",
+  "changesetName": "extract-5d25c42..5d5ccc4",
+  "gitHead": "5d5ccc4805786645dd2f0f2a51bc932ff6783cf9",
+  "since": "origin/main",
+  "base": "5d25c42d5afa9cb7635638073f7cfa4b8b21467d",
+  "layers": null,
+  "writtenAt": "2026-12-21T15:22:15.960Z",
+  "staged": [
+    {
+      "id": "application.applicationfunction.attribute-value-edits-before-accepting",
+      "file": "local-server/domain/versioning/proposal_service.py",
+      "symbol": "ProposalService._apply_edited_individual_update",
+      "name": "Attribute value edits before accepting",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationservice.bundle-import-service::depends-on::application.applicationservice.proposal-service"
+  ],
+  "suggestedDeletes": []
+}
