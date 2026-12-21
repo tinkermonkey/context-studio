@@ -167,8 +167,7 @@ The system decomposes into the bounded contexts below. Each context owns its dom
 **Responsibility:** Extract entities from text using the RAG pipeline, NLP processing, and external knowledge enrichment.
 
 **Domain Entities:**
-- `ExtractionResult` — entities extracted from text
-- `ExtractionLayer` — one stage of the pipeline
+- `TripleExtractionResult` — triples extracted from text
 - `ProcessingMetrics`
 
 **Driving Ports:**
@@ -321,7 +320,7 @@ local-server/
 │   │
 │   ├── extraction/                 # Bounded context: Knowledge Extraction
 │   │   ├── __init__.py
-│   │   ├── entities.py             # ExtractionResult, ExtractionLayer
+│   │   ├── entities.py             # TripleExtractionResult, PreReviewVerdict
 │   │   ├── services.py             # ExtractionService
 │   │   └── ports.py                # LLMProvider, NLPProcessor, ReferenceSource
 │   │
@@ -521,7 +520,6 @@ class EventPublisher(Protocol):
 # domain/extraction/ports.py
 
 from typing import Protocol, Sequence, Optional
-from domain.extraction.entities import ExtractionResult
 
 class LLMProvider(Protocol):
     """Port for LLM inference."""

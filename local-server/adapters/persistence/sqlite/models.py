@@ -968,67 +968,6 @@ class ChangeEvent(Base):
         )
 
 
-class ExtractionResult(Base):
-    """
-    Persistence model for an extraction operation result.
-
-    Stores the complete output of an extraction pipeline execution including
-    extracted entities, layer execution metadata, and performance metrics.
-
-    Attributes:
-        id: UUID as string, primary key
-        text: The source text that was extracted
-        extracted_entities: JSON list of ExtractedEntity objects
-        layers_executed: JSON list of ExtractionLayerResult metadata
-        total_duration_ms: Total time spent on extraction (milliseconds)
-        created_at: Timestamp when extraction completed (UTC)
-    """
-
-    __tablename__ = "extraction_results"
-
-    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
-    text: Mapped[str] = mapped_column(Text, nullable=False)
-    extracted_entities: Mapped[Any] = mapped_column(
-        JSON,
-        nullable=False,
-        default=list,
-        doc=(
-            "JSON list of {id, label, entity_type, source_layer, confidence, uri,"
-            " description, properties}"
-        ),
-    )
-    layers_executed: Mapped[Any] = mapped_column(
-        JSON,
-        nullable=False,
-        default=list,
-        doc=(
-            "JSON list of {layer_number, layer_name, entities_found, duration_ms,"
-            " success, error_message}"
-        ),
-    )
-    total_duration_ms: Mapped[int] = mapped_column(
-        Integer,
-        nullable=False,
-        default=0,
-        doc="Total time spent on extraction (milliseconds)",
-    )
-    created_at: Mapped[datetime] = mapped_column(
-        UtcDateTime(),
-        nullable=False,
-        default=lambda: datetime.now(timezone.utc),
-        index=True,
-        doc="UTC timestamp of extraction completion",
-    )
-
-    __table_args__ = (Index("idx_created_at", "created_at"),)
-
-    def __repr__(self) -> str:
-        return (
-            f"<ExtractionResult(id={self.id}, text_len={len(self.text or '')},"
-            f" entities={len(self.extracted_entities or [])})>"
-        )
-
-
 class Batch(Base):
     """
     Aggregate root for a batch of pipeline runs.

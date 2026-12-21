@@ -77,7 +77,6 @@ from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
 # Import adapters
 from adapters.persistence.sqlite.connection import DatabaseManager
 from adapters.persistence.sqlite.entity_source_repo import SQLiteEntitySourceRepository
-from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
 from adapters.persistence.sqlite.individual_vector_index import (
     SqliteIndividualVectorIndex,
 )
@@ -148,7 +147,6 @@ from domain.admin.services import AdminService
 from domain.advocacy.opinions import OpinionService
 from domain.advocacy.services import AdvocateService
 from domain.chat.services import ChatService
-from domain.extraction.events import ExtractionCompleted
 from domain.extraction.ports import ReferenceSource
 from domain.extraction.services import ExtractionService
 from domain.extraction.sources import SourceService
@@ -308,9 +306,8 @@ async def lifespan(app: FastAPI):
         ontology_repo: OntologyRepository = cast(
             OntologyRepository, SQLiteOntologyRepository(shared_session_factory)
         )
-        extraction_repo = SQLiteExtractionRepository(local_session_factory)
         interchange_repo = SQLiteInterchangeRepository(local_session_factory)
-        logger.info("OntologyRepository, ExtractionRepository and InterchangeRepository created")
+        logger.info("OntologyRepository and InterchangeRepository created")
 
         operations_session_factory = db_manager.get_operations_session_factory()
         pipeline_run_repo = PipelineRepository(local_session_factory)
@@ -686,12 +683,6 @@ async def lifespan(app: FastAPI):
             "Event subscription: GraphInvalidated ->" " GraphAnalysisService.on_graph_invalidated"
         )
 
-        event_publisher.subscribe(ExtractionCompleted, change_recorder.on_extraction_completed)
-        logger.info(
-            "Event subscription: ExtractionCompleted ->"
-            " ChangeEventRecorder.on_extraction_completed"
-        )
-
         event_publisher.subscribe(SyncCompleted, versioning_service.on_sync_completed)
         logger.info("Event subscription: SyncCompleted -> VersioningService.on_sync_completed")
 
@@ -910,7 +901,6 @@ async def lifespan(app: FastAPI):
         # Store grounding dependencies for orchestrator factory
         app.state.grounding_adapter = grounding_adapter
         app.state.grounding_scorer = grounding_scorer
-        app.state.extraction_repo = extraction_repo
 
         # Store adapters needed for health checks
         app.state.llm_router = llm_router

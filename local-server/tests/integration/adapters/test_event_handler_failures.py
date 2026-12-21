@@ -1,19 +1,19 @@
 """
 Integration tests verifying that event handler failures are logged in services.
 
-This test suite validates that ExtractionService properly captures and logs
-event publishing failures, ensuring operators have visibility into audit trail gaps.
+This test suite validates that the in-process publisher captures event handler
+failures, ensuring operators have visibility into audit trail gaps.
 """
 
 from adapters.events.in_process import InProcessEventPublisher
-from domain.extraction.events import ExtractionCompleted
+from domain.ontology.events import GraphInvalidated
 
 
-class TestExtractionServiceEventHandlerFailures:
-    """Test ExtractionService logs event handler failures."""
+class TestEventHandlerFailures:
+    """Test a failing event handler is reported to the publisher's caller."""
 
-    def test_logs_warning_when_extraction_completion_event_fails(self):
-        """ExtractionService should log warning when event handlers fail."""
+    def test_reports_a_failing_handler(self):
+        """A handler that raises is returned as a (name, exception) failure."""
         # Create publisher that will cause handler failure
         publisher = InProcessEventPublisher()
 
@@ -21,10 +21,10 @@ class TestExtractionServiceEventHandlerFailures:
             raise ValueError("Simulated handler failure")
 
         failing_handler.__name__ = "audit_recorder"
-        publisher.subscribe(ExtractionCompleted, failing_handler)
+        publisher.subscribe(GraphInvalidated, failing_handler)
 
         # Publish an event directly to verify the failure is captured
-        event = ExtractionCompleted(result_id="test", entity_count=5, duration_ms=100)
+        event = GraphInvalidated(taxonomy_id="test", reason="test")
         failures = publisher.publish(event)
 
         # Verify that the failure was captured
@@ -53,11 +53,11 @@ class TestInProcessEventPublisherFailureReporting:
 
         bad_handler.__name__ = "bad_handler"
 
-        publisher.subscribe(ExtractionCompleted, good_handler)
-        publisher.subscribe(ExtractionCompleted, bad_handler)
+        publisher.subscribe(GraphInvalidated, good_handler)
+        publisher.subscribe(GraphInvalidated, bad_handler)
 
         # Publish event and check return value
-        event = ExtractionCompleted(result_id="test", entity_count=0, duration_ms=100)
+        event = GraphInvalidated(taxonomy_id="test", reason="test")
         failures = publisher.publish(event)
 
         # Verify good handler executed and bad handler failure was reported

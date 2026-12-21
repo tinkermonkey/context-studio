@@ -161,11 +161,7 @@ def _build_definition_refinement(
     ontology_repo = services.get("ontology_repo")
     if not ontology_repo:
         raise ValueError("ontology_repo is required for DefinitionRefinementOrchestrator")
-    extraction_repo = services.get("extraction_repo")
-    traversal = SchemaNeighborhoodTraversal(
-        ontology_repo=ontology_repo,
-        extraction_repo=extraction_repo,
-    )
+    traversal = SchemaNeighborhoodTraversal(ontology_repo=ontology_repo)
     return DefinitionRefinementOrchestrator(
         llm_provider=llm_provider,
         traversal=traversal,
@@ -183,11 +179,7 @@ def _build_connection_refinement(
     ontology_repo = services.get("ontology_repo")
     if not ontology_repo:
         raise ValueError("ontology_repo is required for ConnectionRefinementOrchestrator")
-    extraction_repo = services.get("extraction_repo")
-    traversal = SchemaNeighborhoodTraversal(
-        ontology_repo=ontology_repo,
-        extraction_repo=extraction_repo,
-    )
+    traversal = SchemaNeighborhoodTraversal(ontology_repo=ontology_repo)
     return ConnectionRefinementOrchestrator(
         llm_provider=llm_provider,
         traversal=traversal,
@@ -465,7 +457,6 @@ def build_orchestrator_services(
         "claim_steps": _claim_steps(app_state),
         "chat_model": getattr(app_state, "chat_model", None),
         "advocate_lookup_tools": getattr(app_state, "advocate_lookup_tools", None),
-        "extraction_repo": getattr(app_state, "extraction_repo", None),
         "grounding_adapter": getattr(app_state, "grounding_adapter", None),
         "scorer": getattr(app_state, "grounding_scorer", None),
         "config": config,

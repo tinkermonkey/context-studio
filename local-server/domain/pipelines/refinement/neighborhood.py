@@ -2,14 +2,13 @@
 Shared schema neighborhood traversal for refinement pipelines.
 
 Provides utilities to extract schema context around nodes
-(parent/sibling/child classes, properties, and extraction examples)
+(parent/sibling/child classes and properties)
 for use by Definition and Connection Refinement pipelines.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Protocol
 
 from domain.ontology.entities import Class, PropertyDefinition
 from domain.ontology.ports import OntologyRepository
@@ -53,56 +52,17 @@ class PropertyNeighborhood:
             object.__setattr__(self, "sibling_properties", [])
 
 
-@dataclass(frozen=True)
-class ExtractionUsage:
-    """Example usage of an entity from extraction runs."""
-
-    run_id: str
-    entity_id: str
-    extracted_text: str
-    context: str
-    confidence: float
-    source_uri: str | None = None
-
-
-class ExtractionUsageRepository(Protocol):
-    """Port for accessing extraction usage examples."""
-
-    def get_usages(
-        self,
-        entity_id: str,
-        limit: int = 50,
-    ) -> list[ExtractionUsage]:
-        """
-        Get extraction examples that reference an entity.
-
-        Args:
-            entity_id: ID of the class or property
-            limit: Maximum number of results
-
-        Returns:
-            List of ExtractionUsage records
-        """
-        ...
-
-
 class SchemaNeighborhoodTraversal:
     """Traversal utility for schema neighborhoods."""
 
-    def __init__(
-        self,
-        ontology_repo: OntologyRepository,
-        extraction_repo: ExtractionUsageRepository | None = None,
-    ) -> None:
+    def __init__(self, ontology_repo: OntologyRepository) -> None:
         """
-        Initialize traversal with repository ports.
+        Initialize traversal with the ontology repository port.
 
         Args:
             ontology_repo: Port for ontology queries
-            extraction_repo: Optional port for extraction usages
         """
         self._ontology = ontology_repo
-        self._extraction = extraction_repo
 
     def get_class_neighborhood(
         self,
@@ -265,25 +225,3 @@ class SchemaNeighborhoodTraversal:
             range_neighborhood=range_neighborhood,
             sibling_properties=sibling_properties,
         )
-
-    def get_extraction_usages(
-        self,
-        entity_id: str,
-        limit: int = 50,
-    ) -> list[ExtractionUsage]:
-        """
-        Get validated extraction examples referencing this entity.
-
-        Returns recent extraction-pipeline candidates that referenced
-        this entity, with provenance.
-
-        Args:
-            entity_id: ID of class or property
-            limit: Maximum number of results
-
-        Returns:
-            List of ExtractionUsage records, or empty if no extraction repo
-        """
-        if not self._extraction:
-            return []
-        return self._extraction.get_usages(entity_id, limit)
