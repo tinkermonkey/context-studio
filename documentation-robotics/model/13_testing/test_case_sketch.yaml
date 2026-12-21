@@ -1309,7 +1309,7 @@ testing.testcasesketch.payload-bundles-the-files-the-embedding-adapter-loads:
   type: testcasesketch
   layer_id: testing
   name: Payload bundles the files the embedding adapter loads
-  description: build_payload.sh downloads exactly MODEL_FILES, the files the ONNX embedding adapter reads (#1880).
+  description: "The desktop payload build (build_payload.sh) and the server image's Dockerfile each download exactly MODEL_FILES, the files the ONNX embedding adapter reads (#1880, #2250): one parametrized test over both."
   attributes:
     status: automated
     implementationFormat: automated
@@ -1317,11 +1317,11 @@ testing.testcasesketch.payload-bundles-the-files-the-embedding-adapter-loads:
     provenance: manual
     locations:
       - file: local-server/tests/unit/test_payload_model_files.py
-        symbol: test_build_payload_downloads_the_files_the_adapter_loads
+        symbol: test_build_downloads_the_files_the_adapter_loads
   metadata:
     created_at: 2026-12-14T12:33:12.982Z
-    updated_at: 2026-12-14T12:33:12.982Z
-    version: 1
+    updated_at: 2026-12-21T23:29:36.983Z
+    version: 2
 testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly:
   id: defda2fe-9dfd-45a2-b302-2c49c44f9acf
   path: testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly
@@ -2064,6 +2064,25 @@ testing.testcasesketch.test-fixed-port-test-holds-the-port-it-is-given-over-the-
   metadata:
     created_at: 2026-12-21T22:46:47.390Z
     updated_at: 2026-12-21T22:46:47.390Z
+    version: 1
+testing.testcasesketch.test-image-command-holds-the-fixed-port-and-does-not-follow-stdin:
+  id: c40a2c5e-6238-486f-9649-1bac2bcf1d21
+  path: testing.testcasesketch.test-image-command-holds-the-fixed-port-and-does-not-follow-stdin
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Test Image Command Holds The Fixed Port And Does Not Follow Stdin
+  description: The Dockerfile's CMD passes --port 8765 and leaves out --exit-on-stdin-eof (a detached container's stdin is closed), runs as USER contextstudio and declares only /data and /logs as volumes.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/test_payload_model_files.py
+        symbol: test_image_command_holds_the_fixed_port_and_does_not_follow_stdin
+  metadata:
+    created_at: 2026-12-21T23:21:06.566Z
+    updated_at: 2026-12-21T23:21:06.566Z
     version: 1
 testing.testcasesketch.test-list-demo-datasets-test-each-dataset-says-who-it-is-for:
   id: dc931c2c-52a6-4f96-8503-33000c8e6c07

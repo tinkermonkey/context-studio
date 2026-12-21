@@ -1,0 +1,10 @@
+id: changeset-1797895669203-nh9ejkokt
+name: close-model-gaps-reviewing-pr-2260
+description: "Close the model gaps a fresh review of PR 2260 found: the old payload-model-files test sketch whose test was renamed and parametrized (keep one sketch, with the old one's links), descriptions that misstated the Dockerfile's stages and the release workflow, and the smoke check's link to the requirement it checks."
+created: 2026-12-21T23:27:49.218Z
+modified: 2026-12-21T23:29:37.169Z
+status: committed
+baseSnapshot: v2:sha256:91b0c7984a8a4d8d2e6407ba967619b0650c12ad1b4d22a950858539d078f12a
+origin:
+  kind: plan
+purpose: plan

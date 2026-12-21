@@ -1,0 +1,28 @@
+# The build context of ./Dockerfile (BuildKit reads this file for it instead of .dockerignore, which
+# is Dockerfile.agent's): only what the image copies in. In particular no local-server/config.json
+# (it can hold keys and the MCP token), no database and no node_modules.
+*
+!local-server/constraints.txt
+!local-server/requirements-runtime.txt
+!local-server/adapters
+!local-server/domain
+!local-server/utils
+!local-server/configs
+!local-server/datafiles
+!local-server/app.py
+!local-server/config.py
+!local-server/desktop_entry.py
+!ux
+
+**/__pycache__
+**/*.db
+**/*.db-*
+local-server/datafiles/validation
+ux/node_modules
+ux/.env*
+ux/coverage
+ux/playwright-report
+ux/dist
+ux/e2e
+ux/design
+ux/test-results.txt

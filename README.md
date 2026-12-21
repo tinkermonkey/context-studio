@@ -54,6 +54,36 @@ With the Software Architecture demo loaded, ask Claude Code about it:
 
 Agents can search and traverse the model, propose changes for review, add and extract sources, ask a taxonomy's advocates for their opinions, and triage claims. The [Agents guide](https://tinkermonkey.github.io/context-studio/#agents) lists all 36 tools.
 
+## Run the server on a shared host
+
+The `Dockerfile` builds the server as a container image: the desktop entry point, the UI (built for the page's own origin, so it works under any hostname), the embedding model and the packages pinned in `local-server/constraints.txt`. A container starts offline, migrates an empty data folder and serves the UI, the REST API and the MCP endpoint at one address. It runs as user 10001, with `/data` (`config.json`, `local.db`, `operations.db`) and `/logs` as its only volumes.
+
+```bash
+docker build -t context-studio-server .
+docker run -d --name context-studio --restart unless-stopped --network host \
+  -v /srv/context-studio/data:/data -v /srv/context-studio/logs:/logs \
+  context-studio-server
+```
+
+Both folders must be writable by user 10001 (`chown 10001 /srv/context-studio/*`), or start the container with `--user` and a user that owns them. A new data folder gets a `config.json` with a generated MCP token on the first start. To update, run a new container from the new image on the same folders: it migrates the databases to the new schema after copying each one to a `.bak` file beside it. `python3 local-server/scripts/check_server_image.py context-studio-server` runs the checks a release repeats: start-up migrations, the UI, health, the offline embedding model, MCP `tools/list` with the token, the Host guard, the volumes, a restart and a clean stop.
+
+### Behind a proxy or tunnel
+
+The server listens on port 8765 of `127.0.0.1` and `::1` only, and the REST API has no login, so a published port (`-p 8765:8765`) cannot reach it and is not what you want. Run the container with `--network host` and put a proxy or tunnel on the same host that forwards to `http://127.0.0.1:8765`. Three things must match for requests that arrive under a public name:
+
+- **The Host header.** The request guard refuses any `Host` that is not a loopback name (`127.0.0.1`, `localhost`, `::1`) with `403 {"detail": "Host is not a local address."}`, for every path including `/mcp`. A proxy forwards the public name by default, so make it send `Host: 127.0.0.1:8765` (or `localhost`): Cloudflare Tunnel's `httpHostHeader: 127.0.0.1:8765` under the route's `originRequest`, nginx's `proxy_set_header Host 127.0.0.1:8765;`, Caddy's `header_up Host 127.0.0.1:8765`.
+- **`ui_base_url`.** A browser sends the page's `Origin` with every write, and the guard allows only the origin of `server.ui_base_url` (default `http://localhost:3100`), the ones in `server.cors_origins`, and the address the request names in its `Host`, which behind a proxy is the loopback one. Without the public origin the UI loads and every save answers `403 {"detail": "Origin is not allowed."}`. Set it in `/data/config.json` to the address people open, such as `"server": {"ui_base_url": "https://studio.example.com"}`, and restart the container. The MCP tools use it for the page links they give agents. The UI's own Configuration page can't do this: its saves are the writes that get refused.
+- **The MCP token.** `mcp.auth_token` in `/data/config.json` is the bearer token every MCP request needs (`/mcp` and `/mcp/`, 401 without it). It is generated on the first start and kept across restarts and image updates. Give an agent the public address and the token:
+
+  ```bash
+  claude mcp add --transport http context-studio https://studio.example.com/mcp \
+    --header "Authorization: Bearer <mcp.auth_token>"
+  ```
+
+### What the REST API exposes
+
+Anything that can send a request to the port can read and change the whole workspace, with no login: taxonomies, proposals, sources, pipeline runs and the chat. It can also change `config.json` through `/api/v1/admin/configuration` (keys come back masked, but a new one can be set, and runs spend the Anthropic key), and `GET /api/v1/admin/mcp` returns the MCP token, so reaching the UI is reaching MCP. The bearer token protects `/mcp` alone. So the whole public name that serves the UI must sit behind an access policy that you control (Cloudflare Access, a VPN, mutual TLS). If agents reach MCP from places that policy excludes, give `/mcp` its own route that forwards only that path, and leave `/api` and the UI behind the policy.
+
 ## Learn more
 
 | To… | Read |
@@ -72,7 +102,7 @@ The back-end design is in [architecture_design.md](rearchitecture/architecture_d
 
 ## Security
 
-Context Studio keeps everything in SQLite files on your machine. It can export logs and traces over OpenTelemetry, but `config.example.json` leaves that off; to send them to your own collector, set `telemetry.enabled` to `true` and point the `otlp_endpoint_*` values at it. The REST API has no login: anything that can reach the back end's port can read and change the workspace, so keep `server.host` on a loopback address. The Vite dev server listens on this machine only; don't pass it `--host`, because its `/api` proxy would hand the whole API, MCP token included, to your network. The MCP server starts only on a loopback host and needs its bearer token. Only the app's own UI may call the API from a browser; add another origin to `server.cors_origins` if you open the UI elsewhere. URL sources refuse private and loopback addresses unless `sources.allow_private_urls` is on. The back end reads `local-server/config.json`; an invalid value is logged and replaced by its default rather than discarding the file.
+Context Studio keeps everything in SQLite files on your machine. It can export logs and traces over OpenTelemetry, but `config.example.json` leaves that off; to send them to your own collector, set `telemetry.enabled` to `true` and point the `otlp_endpoint_*` values at it. The REST API has no login: anything that can reach the back end's port can read and change the workspace, so keep `server.host` on a loopback address. A shared host that serves it through a proxy or tunnel needs an access policy in front of the whole UI hostname: [Run the server on a shared host](#run-the-server-on-a-shared-host). The Vite dev server listens on this machine only; don't pass it `--host`, because its `/api` proxy would hand the whole API, MCP token included, to your network. The MCP server starts only on a loopback host and needs its bearer token. Only the app's own UI may call the API from a browser; add another origin to `server.cors_origins` if you open the UI elsewhere. URL sources refuse private and loopback addresses unless `sources.allow_private_urls` is on. The back end reads `local-server/config.json`; an invalid value is logged and replaced by its default rather than discarding the file.
 
 ## Contributing
 

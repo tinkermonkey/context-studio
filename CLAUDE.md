@@ -17,6 +17,7 @@ Context Studio is local-first, designed to be packaged as a desktop app and run 
 /brand              # The logo and app icon: SVG sources, the scripts that make every other size (see brand/README.md)
 /documentation      # Product documentation
 /documentation-robotics  # This repo's Documentation Robotics model
+/Dockerfile          # The server as a container image (README: Run the server on a shared host); Dockerfile.agent is the build agent's, not the server's
 /legacy             # REFERENCE ONLY — the previous back end (legacy-server/) and front end (legacy_ux/), frozen
 /local-server       # Python back-end for the desktop app (active greenfield build)
 /rearchitecture     # Architecture design documents for the new back-end

@@ -1243,6 +1243,22 @@ motivation.requirement.secrets-stay-in-the-configuration-file:
     created_at: 2026-11-19T16:14:23.186Z
     updated_at: 2026-11-19T16:14:23.186Z
     version: 1
+motivation.requirement.server-image-runs-unprivileged-and-offline:
+  id: 49e25624-fc08-4145-acd4-734440253392
+  path: motivation.requirement.server-image-runs-unprivileged-and-offline
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Server Image Runs Unprivileged And Offline
+  description: "The container image of the server runs desktop_entry.py as a non-root user with only the data and log folders as volumes. It carries the same-origin UI, the embedding model and the pinned runtime packages, so it starts offline (no model download) and migrates an empty data folder. It listens on 127.0.0.1:8765 only: a published port cannot reach it, so it runs with host networking."
+  attributes:
+    requirementType: non-functional
+    priority: high
+    obligation: must
+  metadata:
+    created_at: 2026-12-21T23:12:33.148Z
+    updated_at: 2026-12-21T23:12:33.148Z
+    version: 1
 motivation.requirement.starter-advocates-ship-as-demo-data:
   id: 6040a72c-198e-4a7c-8ef8-e01221a80ed7
   path: motivation.requirement.starter-advocates-ship-as-demo-data

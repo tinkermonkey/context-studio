@@ -1,0 +1,10 @@
+id: changeset-1797894733957-fj23zil98
+name: 2250-2252-server-image-and-proxy-docs
+description: "Container image of the headless server (#2250) and the README on running it behind a proxy or tunnel (#2252). Technology layer: the image, its build, the container that runs it on a shared host, and the smoke check; linked to the local server, the artifacts it carries, the loopback port and the shared-server milestone."
+created: 2026-12-21T23:12:13.968Z
+modified: 2026-12-21T23:21:37.351Z
+status: committed
+baseSnapshot: v2:sha256:e3117385d482ff3efde5b099a42d375beb901143bae178271d061516b2efc781
+origin:
+  kind: plan
+purpose: plan
