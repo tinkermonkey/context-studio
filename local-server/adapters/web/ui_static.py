@@ -12,9 +12,16 @@ For a GET or HEAD request the 404 becomes:
 - under /assets (the build's hashed files) and not found: the 404;
 - anything else: index.html, which the UI's router resolves (a client-side route
   such as /settings, loaded directly).
+
+A build calls the API at the origin it was built for (VITE_API_BASE_URL). The
+build records it in api-origin.json; ui_api_origin_problem says when that is not
+the address the server is serving the build on, where every page would fail with
+a Network Error (#2220).
 """
 
+import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Request
 from fastapi.exception_handlers import http_exception_handler
@@ -25,6 +32,10 @@ INDEX_FILE = "index.html"
 # Paths the server owns: an unknown one is a 404, not a UI page
 API_PREFIXES = ("/api", "/mcp")
 ASSETS_PREFIX = "/assets/"
+# Written into the build by the front end (ux/apiOriginMarker.ts): {"apiBaseUrl": "..."}
+API_ORIGIN_MARKER = "api-origin.json"
+# Names that reach the server on its own port: the shell opens 127.0.0.1, a browser may use localhost
+LOOPBACK_NAMES = frozenset({"127.0.0.1", "localhost", "::1"})
 
 
 def _under(path: str, prefix: str) -> bool:
@@ -38,6 +49,35 @@ def _file_in(ui_root: Path, path: str) -> Path | None:
     if candidate.is_file() and candidate.is_relative_to(ui_root):
         return candidate
     return None
+
+
+def ui_api_origin_problem(ui_dir: Path, served_port: int) -> str | None:
+    """
+    A message when the build in ui_dir calls an API other than the server it is served by.
+
+    None when the build calls its own origin (an empty or relative base URL, or the
+    server's own loopback address and port), and when it has no readable marker (a
+    build from before the marker is left alone, not guessed at).
+    """
+    try:
+        marker = json.loads((ui_dir / API_ORIGIN_MARKER).read_text())
+        base_url = marker["apiBaseUrl"]
+        if not isinstance(base_url, str):
+            return None
+        parts = urlsplit(base_url)
+        port = parts.port
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    if not parts.netloc:
+        return None  # "" or a path such as "/api": the page's own origin
+    if parts.scheme == "http" and parts.hostname in LOOPBACK_NAMES and port == served_port:
+        return None
+    return (
+        f"The UI in {ui_dir} was built to call the API at {base_url}, but this server serves it"
+        f" at http://127.0.0.1:{served_port}, so every page will fail with a Network Error."
+        " Rebuild the UI for this server with `npm run build:desktop` in ux/ (it calls the"
+        " page's own origin), then start again."
+    )
 
 
 def add_ui_fallback(app: FastAPI, ui_dir: Path) -> None:

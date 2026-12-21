@@ -84,3 +84,50 @@ class TestStopWhenStdinCloses:
         server = FakeServer()
         desktop_entry.stop_when_stdin_closes(server)
         assert server.should_exit
+
+
+class TestWarnWhenUiCallsAnotherOrigin:
+    """desktop_entry says so at start when the UI would fail every page (#2220)."""
+
+    @pytest.fixture
+    def ui_dir(self, tmp_path: Path) -> Path:
+        folder = tmp_path / "dist"
+        folder.mkdir()
+        (folder / "index.html").write_text("<html></html>")
+        return folder
+
+    @staticmethod
+    def warnings(caplog: pytest.LogCaptureFixture) -> list[str]:
+        return [r.getMessage() for r in caplog.records if r.levelname == "WARNING"]
+
+    @pytest.fixture(autouse=True)
+    def propagate_logs(self) -> None:
+        # The server's loggers write to a file; let caplog see them too
+        import logging
+
+        logging.getLogger("desktop_entry").propagate = True
+
+    def test_warns_about_a_build_made_for_another_origin(
+        self, ui_dir: Path, caplog: pytest.LogCaptureFixture
+    ) -> None:
+        (ui_dir / "api-origin.json").write_text('{"apiBaseUrl": "http://localhost:8100"}')
+
+        desktop_entry.warn_when_ui_calls_another_origin(str(ui_dir), 8765)
+
+        [message] = self.warnings(caplog)
+        assert "http://localhost:8100" in message
+        assert "npm run build:desktop" in message
+
+    def test_says_nothing_for_a_same_origin_build(
+        self, ui_dir: Path, caplog: pytest.LogCaptureFixture
+    ) -> None:
+        (ui_dir / "api-origin.json").write_text('{"apiBaseUrl": ""}')
+
+        desktop_entry.warn_when_ui_calls_another_origin(str(ui_dir), 8765)
+
+        assert self.warnings(caplog) == []
+
+    def test_says_nothing_when_no_ui_is_served(self, caplog: pytest.LogCaptureFixture) -> None:
+        desktop_entry.warn_when_ui_calls_another_origin(None, 8765)
+
+        assert self.warnings(caplog) == []
