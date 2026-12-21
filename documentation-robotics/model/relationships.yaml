@@ -17006,6 +17006,12 @@
   layer: testing
   targetLayer: ux
   category: structural
+- source: testing.testcasesketch.attribute-value-editors-and-the-edit-payload
+  target: ux.subview.review-inspector
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
 - source: testing.testcasesketch.attribute-values-are-scored-on-found-individuals
   target: product.feature.benchmark-scores-attribute-values
   predicate: tests
@@ -19160,6 +19166,11 @@
   layer: ux
   targetLayer: motivation
   category: structural
+- source: ux.componentinstance.attribute-value-editor
+  target: ux.dataconfig.use-inspector-model
+  predicate: binds-to
+  layer: ux
+  category: structural
 - source: ux.componentinstance.list-rail
   target: ux.dataconfig.pane-rail-preference
   predicate: binds-to
@@ -20814,6 +20825,11 @@
   category: structural
 - source: ux.subview.review-inspector
   target: ux.actioncomponent.schema-needs-to-change
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.subview.review-inspector
+  target: ux.componentinstance.attribute-value-editor
   predicate: composes
   layer: ux
   category: structural

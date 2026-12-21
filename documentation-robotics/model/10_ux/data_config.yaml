@@ -1692,7 +1692,7 @@ ux.dataconfig.use-inspector-model:
   type: dataconfig
   layer_id: ux
   name: useInspectorModel
-  description: Derives the inspector's data for any operation of a proposal (pills, evidence, the change, why, decided record, verbs, applicable reason codes) from the proposal and the entities it names.
+  description: "Derives the inspector's data for any operation of a proposal (pills, evidence, the change, why, decided record, verbs, applicable reason codes) from the proposal and the entities it names. It keeps the attribute values a reviewer edited, per operation (#2228): any accept of that operation (Correct, a class, another title, key A) sends them as applied_fields.data_properties, the whole proposed set with the edits, and a refusal of the edit is kept for the inspector to show on the attribute's row."
   attributes:
     source: state
     target: api.response.change-proposal-response
@@ -1703,8 +1703,8 @@ ux.dataconfig.use-inspector-model:
         symbol: useInspectorModel
   metadata:
     created_at: 2026-11-19T17:00:51.604Z
-    updated_at: 2026-11-19T17:00:51.604Z
-    version: 1
+    updated_at: 2026-12-21T15:57:59.522Z
+    version: 2
 ux.dataconfig.use-litmus-tests:
   id: f5f35cae-bb92-4e11-abf0-a74789ffd54e
   path: ux.dataconfig.use-litmus-tests

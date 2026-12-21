@@ -1,0 +1,21 @@
+id: changeset-1797866255557-cjv5gq4js
+name: 2228-inspector-attribute-editor
+description: |-
+  A reviewer corrects an individual's attribute values in the Review inspector before accepting (#2228, the front end of #2194).
+
+  **In scope:**
+  - `ux.componentinstance.attribute-value-editor`: on each value row of an individual create or update awaiting a decision, Edit opens an editor for the attribute's datatype: a select of its allowed values, else a text, number (integer or number), true/false or date editor. The row marks a value changed from the proposed one, with Undo.
+  - `ux.dataconfig.use-inspector-model`: keeps the edited values per operation; any accept of that operation (Correct, a class, another title, key A) sends them as `applied_fields.data_properties`, the whole edited set, replacing the proposed one (#2194's contract). A refusal naming an attribute shows on its row.
+  - `ux.subview.review-inspector` composes the editor.
+  - A Vitest sketch for the editors and the edit payload.
+
+  **Done when:** each datatype's editor works and is tested, the payload is the whole edited set, and a refused value's message shows on its row.
+
+  The model has drifted from the code (its reconcile is #2222): this plans the UX elements it touches on the model as it is.
+created: 2026-12-21T15:17:35.570Z
+modified: 2026-12-21T15:57:59.805Z
+status: committed
+baseSnapshot: v2:sha256:9d2385c9d7b30202efd6baae5c6dae4b6dc7da25f90a494f81cc235f6ab5ab11
+origin:
+  kind: plan
+purpose: plan
