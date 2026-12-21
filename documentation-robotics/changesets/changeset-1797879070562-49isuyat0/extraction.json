@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797879070562-49isuyat0",
+  "changesetName": "desktop-ui-api-origin-warning-as-built",
+  "gitHead": "6e437ddfad2000077d7fbefe50ae11f0eca229f3",
+  "since": "origin/main",
+  "base": "5b3ce84a278b086c4d26d22299f9028d6454ef19",
+  "layers": null,
+  "writtenAt": "2026-12-21T18:51:38.476Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.test-api-origin-problem-test-names-both-origins-and-the-fix-for-a-build-made-for-another-port",
+      "file": "local-server/tests/unit/adapters/web/test_ui_static.py",
+      "symbol": "TestApiOriginProblem.test_names_both_origins_and_the_fix_for_a_build_made_for_another_port",
+      "name": "TestApiOriginProblem.test_names_both_origins_and_the_fix_for_a_build_made_for_another_port",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "technology.artifact.ui-api-origin-marker",
+      "file": "ux/apiOriginMarker.ts",
+      "symbol": "apiOriginMarker",
+      "name": "UI API Origin Marker",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "testing.testcasesketch.test-api-origin-problem-test-names-both-origins-and-the-fix-for-a-build-made-for-another-port::tests::application.applicationcomponent.ui-static-route"
+  ],
+  "suggestedDeletes": []
+}

@@ -7095,6 +7095,12 @@
   predicate: realizes
   layer: application
   category: structural
+- source: application.applicationcomponent.ui-static-route
+  target: technology.artifact.ui-api-origin-marker
+  predicate: depends-on
+  layer: application
+  targetLayer: technology
+  category: structural
 - source: application.applicationcomponent.wikidata-reference-source
   target: application.applicationservice.extraction-service
   predicate: realizes
@@ -17940,6 +17946,12 @@
   predicate: tests
   layer: testing
   targetLayer: product
+  category: structural
+- source: testing.testcasesketch.test-api-origin-problem-test-names-both-origins-and-the-fix-for-a-build-made-for-another-port
+  target: application.applicationcomponent.ui-static-route
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural
 - source: testing.testcasesketch.test-dr-spec-dataset-is-listed-with-its-bundles
   target: application.applicationcomponent.canon-demo-dataset-loader

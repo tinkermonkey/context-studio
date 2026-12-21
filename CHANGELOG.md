@@ -38,6 +38,10 @@ What changed in each version of Context Studio, for the person using the app or 
 
 - A mapping has a `placement` rule kind: a relationship type that says which element hosts which (`relationship_type`, `host` as the `source` or `target` end, and the `target_class` of each instance) makes one instance element per host, so an element on three hosts is three instances, each with its host as parent. It is checked like the other kinds (the relationship type and class must exist on their sides, `host` is one of the two ends), proposed and reviewed like them (a rule line on the mapping page and the Review page, and the rule editor), and carried unchanged in a bundle's `mappings` on import and export. The database's rule kind check gains `placement` in a migration (#2018)
 
+### Desktop app
+
+- `desktop_entry.py` warns in the log at start when `--ui-dir` holds a UI built for another API origin than the address it serves on, naming both and the fix (`npm run build:desktop`). A plain `npm run build` bakes `VITE_API_BASE_URL` (`http://localhost:8100` from `.env`) into the UI, which then loaded on port 8765 and failed every page with a bare Network Error. The UI build now records its API origin in `api-origin.json`, which the entry reads; a build without it is left alone (#2220)
+
 ## 0.3.0 — 2026-12-14
 
 Extraction you can trust on real documents: the default extraction implementation confirmed on the ten-document benchmark, its gate margins measured, and the proposal tools consistent. No DMG is attached to this version.

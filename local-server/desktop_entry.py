@@ -11,7 +11,9 @@ Before the server starts it:
   config.json is written with defaults on first run, mode 0600) and the log file in L;
 - upgrades local.db and operations.db to the current schema, copying an existing one first;
 - points the embedding model at M, a model folder in the app bundle, with the hub offline;
-- serves the built UI in U, the front end's build folder in the app bundle, at the server's own address.
+- serves the built UI in U, the front end's build folder in the app bundle, at the server's own address
+  (and warns in the log when that build was made for another API origin: `npm run build:desktop`
+  makes the one that works).
 
 Then serve() binds 127.0.0.1 and ::1 itself (port 8765 unless config.json sets server.port,
 another free port if that one is taken), prints `CS_READY {"port": N}` once the server is
@@ -256,8 +258,28 @@ def stop_when_stdin_closes(server: Any) -> None:
     server.should_exit = True
 
 
+def warn_when_ui_calls_another_origin(ui_dir: Optional[str], port: int) -> None:
+    """
+    Log a warning when the built UI was made for an API origin other than this server's (#2220).
+
+    Such a UI loads and then fails every page with a bare Network Error.
+    """
+    from adapters.web.ui_static import ui_api_origin_problem
+    from utils.logger import get_logger
+
+    if not ui_dir:
+        return
+    problem = ui_api_origin_problem(Path(ui_dir).expanduser(), port)
+    if problem:
+        get_logger("desktop_entry").warning(problem)
+
+
 def serve(
-    app: "FastAPI", preferred_port: int, runtime_path: Path, exit_on_stdin_eof: bool = False
+    app: "FastAPI",
+    preferred_port: int,
+    runtime_path: Path,
+    exit_on_stdin_eof: bool = False,
+    ui_dir: Optional[str] = None,
 ) -> None:
     """
     Run the server on 127.0.0.1 and ::1 until it is stopped.
@@ -265,7 +287,8 @@ def serve(
     The port is preferred_port, or a free one when that is taken; the app learns it
     as app.state.bound_port. Once the server listens, it writes runtime.json and
     prints `CS_READY {"port": N}`. runtime.json is removed when the server stops.
-    With exit_on_stdin_eof the server also stops when stdin closes.
+    With exit_on_stdin_eof the server also stops when stdin closes. A ui_dir whose
+    build calls another API origin than the bound address is warned about in the log.
     """
     import uvicorn
 
@@ -273,6 +296,7 @@ def serve(
 
     sockets, port = bind_loopback(preferred_port, fall_back_when_taken=True)
     app.state.bound_port = port
+    warn_when_ui_calls_another_origin(ui_dir, port)
     runtime_path.unlink(missing_ok=True)  # a crashed run's file must not outlive it
     server = uvicorn.Server(uvicorn.Config(app, lifespan="on"))
     finished = threading.Event()
@@ -308,7 +332,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         )
     # The desktop's own port unless config.json sets one (8000 is only dev's schema default)
     port = server.port if "port" in server.model_fields_set else DESKTOP_DEFAULT_PORT
-    serve(app, port, paths.runtime_path, paths.exit_on_stdin_eof)
+    serve(app, port, paths.runtime_path, paths.exit_on_stdin_eof, server.ui_dir)
     return 0
 
 

@@ -5,6 +5,7 @@ API paths keeping their own 404.
 Uses add_ui_fallback, the same wiring app.py installs, on a small app.
 """
 
+import json
 import os
 import sys
 
@@ -22,7 +23,7 @@ import pytest
 from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 
-from adapters.web.ui_static import add_ui_fallback
+from adapters.web.ui_static import add_ui_fallback, ui_api_origin_problem
 
 INDEX = "<html><body>Context Studio</body></html>"
 
@@ -128,3 +129,67 @@ class TestWrongFolder:
     def test_a_folder_without_index_html_is_refused(self, tmp_path: Path) -> None:
         with pytest.raises(ValueError, match="index.html"):
             add_ui_fallback(FastAPI(), tmp_path)
+
+
+def write_marker(ui_dir: Path, api_base_url: object) -> None:
+    (ui_dir / "api-origin.json").write_text(json.dumps({"apiBaseUrl": api_base_url}))
+
+
+class TestApiOriginProblem:
+    """A build made for another API origin fails every page with a Network Error (#2220)."""
+
+    def test_names_both_origins_and_the_fix_for_a_build_made_for_another_port(
+        self, ui_dir: Path
+    ) -> None:
+        # What `npm run build` bakes in from ux/.env
+        write_marker(ui_dir, "http://localhost:8100")
+
+        problem = ui_api_origin_problem(ui_dir, served_port=8765)
+
+        assert problem is not None
+        assert "http://localhost:8100" in problem
+        assert "http://127.0.0.1:8765" in problem
+        assert "npm run build:desktop" in problem
+
+    @pytest.mark.parametrize("base_url", ["", "/", "/api"])
+    def test_a_build_for_its_own_origin_is_fine(self, ui_dir: Path, base_url: str) -> None:
+        # `npm run build:desktop` bakes in an empty base URL
+        write_marker(ui_dir, base_url)
+
+        assert ui_api_origin_problem(ui_dir, served_port=8765) is None
+
+    def test_the_address_the_shell_opens_is_fine(self, ui_dir: Path) -> None:
+        write_marker(ui_dir, "http://127.0.0.1:8765")
+
+        assert ui_api_origin_problem(ui_dir, served_port=8765) is None
+
+    @pytest.mark.parametrize(
+        "base_url",
+        [
+            "http://localhost:8765",  # cross-origin to the page at 127.0.0.1: the guard answers 403
+            "http://[::1]:8765/",
+            "http://127.0.0.1:8766",  # another port: the server fell back from a taken one
+            "http://127.0.0.1",  # port 80
+            "https://127.0.0.1:8765",  # the server speaks plain HTTP
+            "http://192.168.1.5:8765",  # another machine
+            "http://example.com:8765",
+        ],
+    )
+    def test_any_other_origin_is_a_problem(self, ui_dir: Path, base_url: str) -> None:
+        write_marker(ui_dir, base_url)
+
+        assert ui_api_origin_problem(ui_dir, served_port=8765) is not None
+
+    def test_a_build_without_a_marker_is_left_alone(self, ui_dir: Path) -> None:
+        assert ui_api_origin_problem(ui_dir, served_port=8765) is None
+
+    @pytest.mark.parametrize("content", ["", "not json", "[]", '{"apiBaseUrl": 5}', "{}"])
+    def test_an_unreadable_marker_is_left_alone(self, ui_dir: Path, content: str) -> None:
+        (ui_dir / "api-origin.json").write_text(content)
+
+        assert ui_api_origin_problem(ui_dir, served_port=8765) is None
+
+    def test_a_base_url_that_is_not_a_url_is_left_alone(self, ui_dir: Path) -> None:
+        write_marker(ui_dir, "http://localhost:not-a-port")
+
+        assert ui_api_origin_problem(ui_dir, served_port=8765) is None

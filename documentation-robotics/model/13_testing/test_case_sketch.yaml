@@ -1838,6 +1838,25 @@ testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through:
     created_at: 2026-12-03T14:59:35.908Z
     updated_at: 2026-12-03T14:59:35.908Z
     version: 1
+testing.testcasesketch.test-api-origin-problem-test-names-both-origins-and-the-fix-for-a-build-made-for-another-port:
+  id: 0cde4bbf-ac84-464c-9010-71ffe0f31223
+  path: testing.testcasesketch.test-api-origin-problem-test-names-both-origins-and-the-fix-for-a-build-made-for-another-port
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: TestApiOriginProblem.test_names_both_origins_and_the_fix_for_a_build_made_for_another_port
+  description: "A UI build whose api-origin.json says http://localhost:8100, served on port 8765, gets a message naming both origins and `npm run build:desktop` (the #2220 mismatch). Its siblings cover same-origin, loopback, other-origin, missing and unreadable markers."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/adapters/web/test_ui_static.py
+        symbol: TestApiOriginProblem.test_names_both_origins_and_the_fix_for_a_build_made_for_another_port
+  metadata:
+    created_at: 2026-12-21T18:50:36.577Z
+    updated_at: 2026-12-21T18:50:36.577Z
+    version: 1
 testing.testcasesketch.test-dr-spec-dataset-is-listed-with-its-bundles:
   id: 5b027d96-db27-4728-bdf5-f7fd83a0344a
   path: testing.testcasesketch.test-dr-spec-dataset-is-listed-with-its-bundles
