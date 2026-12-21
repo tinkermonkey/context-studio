@@ -1,0 +1,15 @@
+id: changeset-1797880674396-theozqtuq
+name: remove-stale-reference-enrichment-interaction
+description: |-
+  Close the model gap found reviewing PR #2241 (#2201): the four-layer extraction API's reference-enrichment behaviour no longer exists in code.
+
+  **In scope:** delete `application.applicationinteraction.external-reference-enrichment` (sourced to `local-server/adapters/reference/` symbol `enrich_from_references`, which was removed) and its links.
+
+  **Done when:** the element and its relationships are gone from the model and nothing else referenced it.
+created: 2026-12-21T19:17:54.409Z
+modified: 2026-12-21T19:21:22.438Z
+status: committed
+baseSnapshot: v2:sha256:e027f1869e82a4ef0369b591ce6bdce7f22dea3ded53775d534d3f2ed2ce4aa1
+origin:
+  kind: plan
+purpose: plan
