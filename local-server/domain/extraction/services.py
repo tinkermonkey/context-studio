@@ -1474,15 +1474,10 @@ class ExtractionService:
         ontology declares no predicates at all, a free-form short-verb-phrase
         instruction so relationships are still derived.
 
-        The object of a relationship may be a listed individual OR a new concept,
-        quality, or outcome the text names as the relationship's target. Typing
-        against a class catalog biases extraction toward concrete typeable
-        entities and drops the abstract qualities/outcomes many relationships
-        point at (readability, loose coupling, duplication), so restricting the
-        object to the typed individuals left those relationships unformed. Only
-        the OBJECT side is opened this way — the subject stays a typed individual and the predicate
-        still clamps to the closed vocabulary — so this captures the missing
-        relationship objects without loosening subject grounding or predicate drift.
+        Both ends of a relationship are listed individuals: ``relate()`` keeps only
+        relationships between two typed individuals, so the prompt does not invite
+        a new concept as the object (it did until #2202, and the model spent
+        output on triples that were always dropped).
 
         Args:
             text: Source text to extract from

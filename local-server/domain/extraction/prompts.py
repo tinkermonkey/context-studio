@@ -42,22 +42,16 @@ evidences the relationship (typically spanning both entities and the connecting 
 not just a single entity mention), and set text_offset_start/text_offset_end to the
 best-effort character positions of that substring.
 
-Use one of the individuals listed in the prompt as the SUBJECT of each relationship,
-copying its label EXACTLY. The OBJECT may be one of the listed individuals OR a new
-concept, quality, or outcome the text names as what the subject relates to (for example
-an abstract quality such as "readability", "loose coupling", or "duplication") — many
-relationships point at such concepts even though they are not concrete typeable
-entities. When the object is a new concept, set object.kind to "individual" and give it
-a concise label taken from the text; never introduce a new SUBJECT this way. Emit a
+Use one of the individuals listed in the prompt as the SUBJECT of each relationship
+and another listed individual as its OBJECT, copying each label EXACTLY. Emit a
 relationship only when the text states one. Do NOT emit typing ("is_a") triples in this
 step. {predicate_instruction}
 
 Return only valid JSON. If no relationships can be extracted, return {"triples": []}."""
 
 _DERIVE_USER = """State the relationships the following text asserts, scoped to the
-        ontology context provided. Each relationship's subject is one of the identified
-        individuals; its object is either another identified individual or a new concept
-        the text names as the relationship's target.
+        ontology context provided. Each relationship's subject and object are both among
+        the identified individuals.
 
 Text:
 {text}

@@ -55,10 +55,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "973d01ad54ddf3968f7e0dd4505a407dcfc1deb3029cafeb806380b26c02d77a": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
+    "tokens_in": 19962,
+    "tokens_out": 440,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "43afcc59043865b0ae6d943e93c64bd3cd8e421e640c4fd4a65d8ebfb9e05890": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 19958,
+    "tokens_out": 290,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "d490dee31edf580ae8e5c3a56ff8d368bae653781df1fee4668eee004d50ca49": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20015,
     "tokens_out": 76,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "48e7c3046d29a90d0f958118edd21ebe26c7d23aa3f706f17d492ce8d3d87a52": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20001,
+    "tokens_out": 304,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -76,10 +97,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "48e7c3046d29a90d0f958118edd21ebe26c7d23aa3f706f17d492ce8d3d87a52": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20001,
-    "tokens_out": 304,
+  "f88b73494f04d2c90f90fcc8c55da4ecb72a1dbd0f3e7f0e4f7255e87c1bdd61": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20089,
+    "tokens_out": 87,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3b3c457077c9f2d55c56ea7efeec9fbd6eb75253d905431d6d5f15d13672bfd6": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.55}",
+    "tokens_in": 20254,
+    "tokens_out": 379,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -90,38 +118,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "f88b73494f04d2c90f90fcc8c55da4ecb72a1dbd0f3e7f0e4f7255e87c1bdd61": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20089,
-    "tokens_out": 87,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "43afcc59043865b0ae6d943e93c64bd3cd8e421e640c4fd4a65d8ebfb9e05890": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
-    "tokens_in": 19958,
-    "tokens_out": 290,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "8524ba4a4d293fb24ee599ff8380209d6c35bea4d1d8601ca1be981764d47f7b": {
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
     "tokens_in": 20068,
     "tokens_out": 134,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "973d01ad54ddf3968f7e0dd4505a407dcfc1deb3029cafeb806380b26c02d77a": {
-    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
-    "tokens_in": 19962,
-    "tokens_out": 440,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "d6f4bb61b1b9a622c8e3f5348eb96d8f53ed84ea6b5c74ce7d9e14f829b7b22b": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
-    "tokens_in": 20287,
-    "tokens_out": 156,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -139,38 +139,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "c925ee4b760f6280781af0b39a0ea0c4d97b90eedcd035ec1307bc428151ab1f": {
+  "d6f4bb61b1b9a622c8e3f5348eb96d8f53ed84ea6b5c74ce7d9e14f829b7b22b": {
     "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
     "tokens_in": 20287,
-    "tokens_out": 192,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "3b3c457077c9f2d55c56ea7efeec9fbd6eb75253d905431d6d5f15d13672bfd6": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.55}",
-    "tokens_in": 20254,
-    "tokens_out": 379,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "75127660af4caba5c37a6566b44c4f42ad6395c203d198d0831f0022e2a9fda3": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.8}",
-    "tokens_in": 20305,
-    "tokens_out": 121,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "ac2a6603ff53857c6593095679947445fea5209ed860e241437393a902affce6": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.7}",
-    "tokens_in": 20318,
-    "tokens_out": 197,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "7536dc262797522a9c8f620b642055a57a5a5b972b61e1ad65313cec38270a04": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.85}",
-    "tokens_in": 20313,
-    "tokens_out": 127,
+    "tokens_out": 156,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -188,10 +160,38 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "75127660af4caba5c37a6566b44c4f42ad6395c203d198d0831f0022e2a9fda3": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.8}",
+    "tokens_in": 20305,
+    "tokens_out": 121,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c925ee4b760f6280781af0b39a0ea0c4d97b90eedcd035ec1307bc428151ab1f": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
+    "tokens_in": 20287,
+    "tokens_out": 192,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ac2a6603ff53857c6593095679947445fea5209ed860e241437393a902affce6": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.7}",
+    "tokens_in": 20318,
+    "tokens_out": 197,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "fc8cb066311baa0f87a091729ae619f220830d3a5aa5774efd45e99f8e375b6b": {
     "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
     "tokens_in": 20294,
     "tokens_out": 260,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7536dc262797522a9c8f620b642055a57a5a5b972b61e1ad65313cec38270a04": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.85}",
+    "tokens_in": 20313,
+    "tokens_out": 127,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -202,10 +202,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "a0128e910845f25e541407f7d2516d2c0b2a10cfcccde0e7ece4d039e82d0f81": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20319,
-    "tokens_out": 315,
+  "67ac5e3280460f80c6a45c339b8ad2000682429fcffb47659a26b835b887d0b8": {
+    "content": "{\"class\": \"application.applicationinterface\", \"confidence\": 0.6}",
+    "tokens_in": 20318,
+    "tokens_out": 378,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -216,17 +216,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "f784c07d276ab2f43ebbb5d076128b7c8757bb205c0b6e74035663afdbea866c": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
-    "tokens_in": 20327,
-    "tokens_out": 169,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "67ac5e3280460f80c6a45c339b8ad2000682429fcffb47659a26b835b887d0b8": {
-    "content": "{\"class\": \"application.applicationinterface\", \"confidence\": 0.6}",
-    "tokens_in": 20318,
-    "tokens_out": 378,
+  "a0128e910845f25e541407f7d2516d2c0b2a10cfcccde0e7ece4d039e82d0f81": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20319,
+    "tokens_out": 315,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -234,13 +227,6 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
     "tokens_in": 20348,
     "tokens_out": 185,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "9da2af5f88be0dde609445bb4fb0d67b3e2a0ab9061054792206d9d0ca0341b1": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20330,
-    "tokens_out": 353,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -258,38 +244,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "f784c07d276ab2f43ebbb5d076128b7c8757bb205c0b6e74035663afdbea866c": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
+    "tokens_in": 20327,
+    "tokens_out": 169,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9da2af5f88be0dde609445bb4fb0d67b3e2a0ab9061054792206d9d0ca0341b1": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20330,
+    "tokens_out": 353,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "768e75025f03e3f6f7a9bea2e2246f2cf8649158537195e5f82fe86f6ec06b9e": {
     "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.7}",
     "tokens_in": 20331,
     "tokens_out": 220,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "5ca88f0592889ecdf0927329d3a0b9ebb53333fc903d4aae67b2a9448772cf2b": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20354,
-    "tokens_out": 203,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "721706baa2ec8e08d86681c60e8167c5afe2e147676d5ada48ef0554bcf0cb86": {
-    "content": "{\"class\": \"application.dataobject\", \"confidence\": 0.4}",
-    "tokens_in": 20331,
-    "tokens_out": 359,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "61e6b84e7d3338771d6fbc902a05ba6eeebfc7d33265a85fd4984110f8e1accf": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20283,
-    "tokens_out": 19,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "823ba49391110de5d487328f85cd22c1de51b12e9cb14d8a8a02359ab87b7f33": {
-    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.6}",
-    "tokens_in": 20263,
-    "tokens_out": 236,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -307,10 +279,59 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "5ca88f0592889ecdf0927329d3a0b9ebb53333fc903d4aae67b2a9448772cf2b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20354,
+    "tokens_out": 203,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "721706baa2ec8e08d86681c60e8167c5afe2e147676d5ada48ef0554bcf0cb86": {
+    "content": "{\"class\": \"application.dataobject\", \"confidence\": 0.4}",
+    "tokens_in": 20331,
+    "tokens_out": 359,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "823ba49391110de5d487328f85cd22c1de51b12e9cb14d8a8a02359ab87b7f33": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.6}",
+    "tokens_in": 20263,
+    "tokens_out": 236,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "2ad162d90a3e1c0901951bcbc0b3eee55521d5490c26ebe63fa1e2d8583ce287": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20327,
     "tokens_out": 167,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "31eeb1134bbd44bce46ff538afc2784f2078ec77857989e229370dd4c78ee90d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20423,
+    "tokens_out": 189,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3818a77b473822559f2b75c18e3c9e5bfd5d6e52b905a669fa622cc421eb1fd8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20389,
+    "tokens_out": 107,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "61e6b84e7d3338771d6fbc902a05ba6eeebfc7d33265a85fd4984110f8e1accf": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20283,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0406f585301074635aeab8c11dab0173c796695925dc579045c85999ae791f8c": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.55}",
+    "tokens_in": 20447,
+    "tokens_out": 379,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -328,17 +349,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "3818a77b473822559f2b75c18e3c9e5bfd5d6e52b905a669fa622cc421eb1fd8": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20389,
-    "tokens_out": 107,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "31eeb1134bbd44bce46ff538afc2784f2078ec77857989e229370dd4c78ee90d": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20423,
-    "tokens_out": 189,
+  "0ac973616eef5e806a17d6fa73439166450b0cbc6c212c6df6cf1b0040c92619": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.55}",
+    "tokens_in": 20434,
+    "tokens_out": 239,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -346,20 +360,6 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
     "tokens_in": 20196,
     "tokens_out": 157,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "dd9974a26047d1aff91497008763a30eb301f571d360496d881b0ca31585f337": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20207,
-    "tokens_out": 65,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "0406f585301074635aeab8c11dab0173c796695925dc579045c85999ae791f8c": {
-    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.55}",
-    "tokens_in": 20447,
-    "tokens_out": 379,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -377,17 +377,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "0ac973616eef5e806a17d6fa73439166450b0cbc6c212c6df6cf1b0040c92619": {
-    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.55}",
-    "tokens_in": 20434,
-    "tokens_out": 239,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "59b42af7c9686a5c79c6ff46064d15a16f02da21ad0dd0020b43d63c7a1ce5d7": {
-    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.8}",
-    "tokens_in": 20456,
-    "tokens_out": 100,
+  "dd9974a26047d1aff91497008763a30eb301f571d360496d881b0ca31585f337": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20207,
+    "tokens_out": 65,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -398,10 +391,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "1c4aeb93d62c0eafd0f4a3d88e2ddda6f879804c35dc355c7f02e353c3728652": {
-    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.7}",
-    "tokens_in": 20272,
-    "tokens_out": 153,
+  "59b42af7c9686a5c79c6ff46064d15a16f02da21ad0dd0020b43d63c7a1ce5d7": {
+    "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.8}",
+    "tokens_in": 20456,
+    "tokens_out": 100,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "235e7aa1d1279b70b86feec07a6fcd5c795ec0f322220850257904a58e232aca": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
+    "tokens_in": 20260,
+    "tokens_out": 288,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -409,6 +409,20 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20338,
     "tokens_out": 107,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "27ebc3a1a154e9ed49a946a511e3f5053782466c517ac7c7206afffbd8f2fe63": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.4}",
+    "tokens_in": 20264,
+    "tokens_out": 391,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1c4aeb93d62c0eafd0f4a3d88e2ddda6f879804c35dc355c7f02e353c3728652": {
+    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.7}",
+    "tokens_in": 20272,
+    "tokens_out": 153,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -426,20 +440,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "235e7aa1d1279b70b86feec07a6fcd5c795ec0f322220850257904a58e232aca": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
-    "tokens_in": 20260,
-    "tokens_out": 288,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "27ebc3a1a154e9ed49a946a511e3f5053782466c517ac7c7206afffbd8f2fe63": {
-    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.4}",
-    "tokens_in": 20264,
-    "tokens_out": 391,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "07f3bf9b38e80e9e5d80e44376f4b89f0ff895eca7d2c87dd4713191a219be6c": {
     "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
     "tokens_in": 20376,
@@ -447,17 +447,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "11ff454701a9dc5bfba4c4690c7bfbab6e91ff0bc3b464522352b0661504bcc6": {
-    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.6}",
-    "tokens_in": 20393,
-    "tokens_out": 254,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "7d578b8bf3d57cffabf346b44d2fe416bf395becb7ade6e72df3d5d2501e4808": {
     "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.6}",
     "tokens_in": 20636,
     "tokens_out": 193,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "11ff454701a9dc5bfba4c4690c7bfbab6e91ff0bc3b464522352b0661504bcc6": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.6}",
+    "tokens_in": 20393,
+    "tokens_out": 254,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -475,13 +475,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "170366a5b0648f73932fca8b8ac1ba28ffc9f8b1ed1c6280abacb60ea0c46408": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
-    "tokens_in": 20676,
-    "tokens_out": 200,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "4f6b6f00768cfcd37721e708e5d3e0726513de1471700d517ba2919c38ed6883": {
     "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.6}",
     "tokens_in": 20717,
@@ -489,10 +482,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "7709dba7f9f9b9d670650756ee6e7fbcd0321717a59e81d903dbbc6dffc9ebe8": {
+  "170366a5b0648f73932fca8b8ac1ba28ffc9f8b1ed1c6280abacb60ea0c46408": {
     "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
-    "tokens_in": 20684,
-    "tokens_out": 276,
+    "tokens_in": 20676,
+    "tokens_out": 200,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -503,17 +496,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "6117cc5156a5cc6e223a191f487bbc26bbd3e75466ef545f27b541e463f88641": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
-    "tokens_in": 20646,
-    "tokens_out": 219,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "604c3d4411ec36a5055ff5ac4263967e5e974f4bb3f064ac306f878a1ed7f4fb": {
     "content": "{\"class\": \"technology.technologyprocess\", \"confidence\": 0.55}",
     "tokens_in": 20682,
     "tokens_out": 345,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6117cc5156a5cc6e223a191f487bbc26bbd3e75466ef545f27b541e463f88641": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
+    "tokens_in": 20646,
+    "tokens_out": 219,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -524,24 +517,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "f63482b1ec359e39a2e93ec4e7ff2ea93f9d07fc3cd563f75d509478340a2d11": {
-    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.6}",
-    "tokens_in": 20676,
-    "tokens_out": 219,
+  "455f9e41f4276cee6b6aea42de265e524f30a80d39103ed449fa79e633b6069d": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
+    "tokens_in": 20690,
+    "tokens_out": 543,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "12a516f21dc02323a18f02d654fbafd96ed460cadb7c999481b9b6516ab087b3": {
+  "7709dba7f9f9b9d670650756ee6e7fbcd0321717a59e81d903dbbc6dffc9ebe8": {
     "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
-    "tokens_in": 20727,
+    "tokens_in": 20684,
     "tokens_out": 276,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "f3f9cd32c20bce826e1783828a483c39bb4cf87a1575dccc40c2133ca8774347": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
-    "tokens_in": 20744,
-    "tokens_out": 286,
+  "f63482b1ec359e39a2e93ec4e7ff2ea93f9d07fc3cd563f75d509478340a2d11": {
+    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.6}",
+    "tokens_in": 20676,
+    "tokens_out": 219,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -552,17 +545,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "455f9e41f4276cee6b6aea42de265e524f30a80d39103ed449fa79e633b6069d": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
-    "tokens_in": 20690,
-    "tokens_out": 543,
+  "f3f9cd32c20bce826e1783828a483c39bb4cf87a1575dccc40c2133ca8774347": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
+    "tokens_in": 20744,
+    "tokens_out": 286,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "aeb635ad5f822b86a7feb15849a70a62f3259cf8b33334bced57938f8c114884": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.55}",
-    "tokens_in": 20757,
-    "tokens_out": 302,
+  "12a516f21dc02323a18f02d654fbafd96ed460cadb7c999481b9b6516ab087b3": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
+    "tokens_in": 20727,
+    "tokens_out": 276,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -573,24 +566,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "594cb9880288f2b32cb02eb7a66ee8eb8397dff19d005ca0490df352e9397969": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
-    "tokens_in": 20737,
-    "tokens_out": 242,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "fa270839b2567c7b7ac85e64f0fa7f6ab5452b288fa1d4627f8ed984849bfb5d": {
-    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.5}",
-    "tokens_in": 20754,
-    "tokens_out": 308,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "d2800875a5bfdceb500212c5de2daa6c41a581b3db46b9aa55e9f2ce43271f7a": {
-    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.5}",
-    "tokens_in": 20756,
-    "tokens_out": 318,
+  "aeb635ad5f822b86a7feb15849a70a62f3259cf8b33334bced57938f8c114884": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.55}",
+    "tokens_in": 20757,
+    "tokens_out": 302,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -601,17 +580,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "a4e6b90bed21202c4bf8953e6663ef0162731327b237165bcdc8234feffc490b": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20213,
-    "tokens_out": 44,
+  "594cb9880288f2b32cb02eb7a66ee8eb8397dff19d005ca0490df352e9397969": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
+    "tokens_in": 20737,
+    "tokens_out": 242,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "dc19b710795b7645d7e42c8c18b69667f6308d10889d86268f02d97bbdab472b": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20220,
-    "tokens_out": 62,
+  "d2800875a5bfdceb500212c5de2daa6c41a581b3db46b9aa55e9f2ce43271f7a": {
+    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.5}",
+    "tokens_in": 20756,
+    "tokens_out": 318,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -619,6 +598,13 @@
     "content": "{\"class\": \"data-store.database\", \"confidence\": 0.55}",
     "tokens_in": 20780,
     "tokens_out": 331,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fa270839b2567c7b7ac85e64f0fa7f6ab5452b288fa1d4627f8ed984849bfb5d": {
+    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.5}",
+    "tokens_in": 20754,
+    "tokens_out": 308,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -636,6 +622,27 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "dc19b710795b7645d7e42c8c18b69667f6308d10889d86268f02d97bbdab472b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20220,
+    "tokens_out": 62,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ae2852a8e5f03bd9b9367392d4a219e320774c5ff780368d0e49b7a9a4891c48": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
+    "tokens_in": 20768,
+    "tokens_out": 284,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f0468ffc843783e641b533b75528387af85b1ec4520c0001a34da9a8fa3b7c64": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
+    "tokens_in": 20173,
+    "tokens_out": 67,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "95806f75a56e01bfe22ab591d8f273f706c3b75b3515a2f82d51798e78753099": {
     "content": "{\"class\": \"none\", \"confidence\": 0.9}",
     "tokens_in": 20184,
@@ -650,10 +657,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "ae2852a8e5f03bd9b9367392d4a219e320774c5ff780368d0e49b7a9a4891c48": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
-    "tokens_in": 20768,
-    "tokens_out": 284,
+  "a4e6b90bed21202c4bf8953e6663ef0162731327b237165bcdc8234feffc490b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20213,
+    "tokens_out": 44,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -664,17 +671,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "f0468ffc843783e641b533b75528387af85b1ec4520c0001a34da9a8fa3b7c64": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.93}",
-    "tokens_in": 20173,
-    "tokens_out": 67,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "11ec4953046dda7ca233cca76587f28630846b0e3124e67fabf2760d7b1be77b": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20139,
-    "tokens_out": 74,
+  "3eec19cc8eae6c7d8df928694a5633cd19065363828ee08c25193daa0184ed6e": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
+    "tokens_in": 20253,
+    "tokens_out": 268,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -692,17 +692,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "3eec19cc8eae6c7d8df928694a5633cd19065363828ee08c25193daa0184ed6e": {
-    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
-    "tokens_in": 20253,
-    "tokens_out": 268,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "fa7d496f1d6f9683de62a88a3c52142f3375bfe7e022030ba135be22e8c14ba5": {
-    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
-    "tokens_in": 20473,
-    "tokens_out": 266,
+  "11ec4953046dda7ca233cca76587f28630846b0e3124e67fabf2760d7b1be77b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20139,
+    "tokens_out": 74,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -713,10 +706,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "3a4d7d6a29bbab9e53951d61c4035c0b5e7020b8a25ff6b0084e50957eace925": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
-    "tokens_in": 20490,
-    "tokens_out": 308,
+  "fa7d496f1d6f9683de62a88a3c52142f3375bfe7e022030ba135be22e8c14ba5": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
+    "tokens_in": 20473,
+    "tokens_out": 266,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -727,17 +720,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "ad75c73ec6b134191f29f30420578fd48823036cb91d6acfc090d00d47d02d6b": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
-    "tokens_in": 20490,
-    "tokens_out": 228,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "6c09b3b49acfe7bda76bc8b2c34014685594a05b9288cefbf2f9d1c423781e5d": {
     "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
     "tokens_in": 20484,
     "tokens_out": 445,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3a4d7d6a29bbab9e53951d61c4035c0b5e7020b8a25ff6b0084e50957eace925": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
+    "tokens_in": 20490,
+    "tokens_out": 308,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ad75c73ec6b134191f29f30420578fd48823036cb91d6acfc090d00d47d02d6b": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
+    "tokens_in": 20490,
+    "tokens_out": 228,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -755,31 +755,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "b2ad7cdfe61250b45d687018b1dc8cf19c43266ef1cb95acf6bcfa421ca7b13d": {
-    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.5}",
-    "tokens_in": 20435,
-    "tokens_out": 321,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "7e07bafced5ecfda5756f63b155a789a847e5b86304859973b486fa37cc10d08": {
-    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.6}",
-    "tokens_in": 20424,
-    "tokens_out": 204,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "6414209ca26c4fd6f5f093c7fa809cac6146674d649e230039f0fc7b3833e4f7": {
     "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
     "tokens_in": 20402,
     "tokens_out": 148,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "9d9696a0e6053abe6656ffebdaccd977bd12ac13fab43009bd7b922af8a6d1d8": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.4}",
-    "tokens_in": 20436,
-    "tokens_out": 345,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -790,17 +769,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "9d9696a0e6053abe6656ffebdaccd977bd12ac13fab43009bd7b922af8a6d1d8": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.4}",
+    "tokens_in": 20436,
+    "tokens_out": 345,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7e07bafced5ecfda5756f63b155a789a847e5b86304859973b486fa37cc10d08": {
+    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.6}",
+    "tokens_in": 20424,
+    "tokens_out": 204,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b2ad7cdfe61250b45d687018b1dc8cf19c43266ef1cb95acf6bcfa421ca7b13d": {
+    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.5}",
+    "tokens_in": 20435,
+    "tokens_out": 321,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "68835348019557577bcdfb33abc674a96faca530913dd0f4967719ec7ab07a1f": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20004,
     "tokens_out": 210,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "f2c6a1f2b81e778c396989f6c2f41e0c75a091e086b48c564e47d19de4897232": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 19989,
-    "tokens_out": 205,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -818,17 +811,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "16c6a70c7fb362dfcc4ed6eaed3cdf549cc32ee30b145312ae97eeb96c44ca2d": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20169,
-    "tokens_out": 140,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "a02cc5b3367ac0e12f6dc6fe529f33d3771513c4f4e7f63fa2d0463d466df6c0": {
     "content": "{\"class\": \"technology.node\", \"confidence\": 0.4}",
     "tokens_in": 19995,
     "tokens_out": 455,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f2c6a1f2b81e778c396989f6c2f41e0c75a091e086b48c564e47d19de4897232": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 19989,
+    "tokens_out": 205,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -839,10 +832,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "16c6a70c7fb362dfcc4ed6eaed3cdf549cc32ee30b145312ae97eeb96c44ca2d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20169,
+    "tokens_out": 140,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "4190d9003026788df8827e7bd1371998f9d69917746020ba0a3566e8f16d3a44": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20402,
     "tokens_out": 107,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "36e6d2b9302336239f5b8513e27575fc9bc1fafa6c2827c47f57719f6daba51f": {
+    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.4}",
+    "tokens_in": 20385,
+    "tokens_out": 436,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8f931ebc43b68bd734c2ec793f0660d905714655ec5031e3d838b4da8e0bdf81": {
+    "content": "{\"class\": \"application.applicationservice\", \"confidence\": 0.55}",
+    "tokens_in": 20355,
+    "tokens_out": 373,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -860,24 +874,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "8f931ebc43b68bd734c2ec793f0660d905714655ec5031e3d838b4da8e0bdf81": {
-    "content": "{\"class\": \"application.applicationservice\", \"confidence\": 0.55}",
-    "tokens_in": 20355,
-    "tokens_out": 373,
+  "f15e63fecfd19523fe13be3ef7a304aceefcbec73db8af10a2a40ea319cbf03a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20391,
+    "tokens_out": 289,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "36e6d2b9302336239f5b8513e27575fc9bc1fafa6c2827c47f57719f6daba51f": {
-    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.4}",
-    "tokens_in": 20385,
-    "tokens_out": 436,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "fb5906b593d0249b0ec1d5c5b2cb79718162ceff9d1ba9e9caabbe050c94bb09": {
+  "16c6475b1bf5758e4786f0dfa6936e8165779dba542dd7b25c539887394f77c8": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20387,
-    "tokens_out": 100,
+    "tokens_in": 20406,
+    "tokens_out": 190,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -888,10 +895,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "16c6475b1bf5758e4786f0dfa6936e8165779dba542dd7b25c539887394f77c8": {
+  "fb5906b593d0249b0ec1d5c5b2cb79718162ceff9d1ba9e9caabbe050c94bb09": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20406,
-    "tokens_out": 190,
+    "tokens_in": 20387,
+    "tokens_out": 100,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f4cb3991783d853e179531a53d99db9dbfabb6d7a5fc0a27372ee0f483808e82": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
+    "tokens_in": 20530,
+    "tokens_out": 230,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -906,20 +920,6 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20373,
     "tokens_out": 129,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "f4cb3991783d853e179531a53d99db9dbfabb6d7a5fc0a27372ee0f483808e82": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
-    "tokens_in": 20530,
-    "tokens_out": 230,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "f15e63fecfd19523fe13be3ef7a304aceefcbec73db8af10a2a40ea319cbf03a": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20391,
-    "tokens_out": 289,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -993,6 +993,13 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "2b19d472de643082a7c362251d71c6f34a9337e33fa4e73b5e4d2a98324f43a5": {
+    "content": "{\"class\": \"application.applicationprocess\", \"confidence\": 0.45}",
+    "tokens_in": 20501,
+    "tokens_out": 536,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "7902f6d699a5c8722209bc20b4ff47d1b67445dc8a0600d36c15a2a1080c9cfa": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20464,
@@ -1007,10 +1014,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "4078d18a71552c142b4b51737a20d103768dc65315fbbd55cc1dd8d4f399f72a": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20287,
-    "tokens_out": 19,
+  "fdd57cd3d045022e7a6868502a45241d68fd07de59b61541d91f73a6bb7c5908": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
+    "tokens_in": 20601,
+    "tokens_out": 364,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1021,13 +1028,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "9ed5fffe55bee59a660972abe0b02ff5a8e609806bf45f1d3ea6fc4047a9c66f": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20555,
-    "tokens_out": 185,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "455d6bd158b347f4a6f34b3896e17447fb42dd38489e7da0a7b8623d5f48b1a8": {
     "content": "{\"class\": \"none\", \"confidence\": 0.6}",
     "tokens_in": 20552,
@@ -1035,17 +1035,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "2b19d472de643082a7c362251d71c6f34a9337e33fa4e73b5e4d2a98324f43a5": {
-    "content": "{\"class\": \"application.applicationprocess\", \"confidence\": 0.45}",
-    "tokens_in": 20501,
-    "tokens_out": 536,
+  "9ed5fffe55bee59a660972abe0b02ff5a8e609806bf45f1d3ea6fc4047a9c66f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20555,
+    "tokens_out": 185,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "fdd57cd3d045022e7a6868502a45241d68fd07de59b61541d91f73a6bb7c5908": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
-    "tokens_in": 20601,
-    "tokens_out": 364,
+  "4078d18a71552c142b4b51737a20d103768dc65315fbbd55cc1dd8d4f399f72a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20287,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b2073cbf6d5dfd4f3eedfb2f0458bc313adc921a73d4ddf1d8a1c938055a54ec": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20003,
+    "tokens_out": 346,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "184f531889c08949d27bbe09ea8de7a9adc6087096ee0f6548842fa35522a098": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.45}",
+    "tokens_in": 20317,
+    "tokens_out": 402,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1063,13 +1077,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "e9c46444511d2c91ea343917605a2f2132f5f20212348635b400e1a5807e82d0": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
-    "tokens_in": 20679,
-    "tokens_out": 276,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "ab0ac030671920022003912daa39f48a4f554d84611955c8b7604b9696e53fba": {
     "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
     "tokens_in": 20527,
@@ -1077,17 +1084,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "184f531889c08949d27bbe09ea8de7a9adc6087096ee0f6548842fa35522a098": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.45}",
-    "tokens_in": 20317,
-    "tokens_out": 402,
+  "97b2c35a7fd481bbb140f21390935e10609d0f6c527cbeacba152235783d42b2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20486,
+    "tokens_out": 372,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "b2073cbf6d5dfd4f3eedfb2f0458bc313adc921a73d4ddf1d8a1c938055a54ec": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20003,
-    "tokens_out": 346,
+  "e9c46444511d2c91ea343917605a2f2132f5f20212348635b400e1a5807e82d0": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
+    "tokens_in": 20679,
+    "tokens_out": 276,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "28f84d7f48bad9867d2b92da8aa0faff547681675e8988f7daf5de78acc55130": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.5}",
+    "tokens_in": 20609,
+    "tokens_out": 324,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1095,13 +1109,6 @@
     "content": "{\"class\": \"application.applicationfunction\", \"confidence\": 0.6}",
     "tokens_in": 20542,
     "tokens_out": 217,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "f355999e590b54aeee42ea25a0375203329c2c1e885c531375cfa61abf1dab1b": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
-    "tokens_in": 20557,
-    "tokens_out": 145,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1119,17 +1126,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "28f84d7f48bad9867d2b92da8aa0faff547681675e8988f7daf5de78acc55130": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.5}",
-    "tokens_in": 20609,
-    "tokens_out": 324,
+  "32249b809e8bcc67634d864640386fdc12aba723a8dad60d121eb01886529819": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
+    "tokens_in": 20387,
+    "tokens_out": 156,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "97b2c35a7fd481bbb140f21390935e10609d0f6c527cbeacba152235783d42b2": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20486,
-    "tokens_out": 372,
+  "f355999e590b54aeee42ea25a0375203329c2c1e885c531375cfa61abf1dab1b": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
+    "tokens_in": 20557,
+    "tokens_out": 145,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1140,17 +1147,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "32249b809e8bcc67634d864640386fdc12aba723a8dad60d121eb01886529819": {
+  "375e0279fb536cfe01f6c6481d763ef96a0b74c18be697d37abbc7b8b76da1e0": {
     "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
-    "tokens_in": 20387,
-    "tokens_out": 156,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "82b9ed7e85705725168e195d9ee5561d8311eb2efbae1b859f3ae2cbf364a203": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20158,
-    "tokens_out": 83,
+    "tokens_in": 20107,
+    "tokens_out": 148,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1161,17 +1161,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "c50070119b4488c01e4bf36e4d7308b33050800d765661e3b58125f15e73b4c5": {
+  "82b9ed7e85705725168e195d9ee5561d8311eb2efbae1b859f3ae2cbf364a203": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20632,
-    "tokens_out": 88,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "375e0279fb536cfe01f6c6481d763ef96a0b74c18be697d37abbc7b8b76da1e0": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
-    "tokens_in": 20107,
-    "tokens_out": 148,
+    "tokens_in": 20158,
+    "tokens_out": 83,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1179,6 +1172,34 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20193,
     "tokens_out": 92,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c50070119b4488c01e4bf36e4d7308b33050800d765661e3b58125f15e73b4c5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20632,
+    "tokens_out": 88,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "84cc4d2d196bae6b7a9d0b7a8a5e0df106e4ec62c21036b8f320abdfdb9e50ed": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20621,
+    "tokens_out": 230,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "af90a3409b4d28dbf473afa4d671a61b2191f5260be550f83b8429f5f1eec027": {
+    "content": "{\"class\": \"security.actor\", \"confidence\": 0.4}",
+    "tokens_in": 20623,
+    "tokens_out": 322,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f928a8314b78f5d69d27d4e61c7f5cf0fe839d8125f4d83d91ffbf57f3ddfae6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20460,
+    "tokens_out": 168,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1196,24 +1217,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "84cc4d2d196bae6b7a9d0b7a8a5e0df106e4ec62c21036b8f320abdfdb9e50ed": {
+  "2b5d81c94bf9d4f659ddb7049f5d49c9e880bd58f43d1664916b3e4d90525257": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20621,
-    "tokens_out": 230,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "f928a8314b78f5d69d27d4e61c7f5cf0fe839d8125f4d83d91ffbf57f3ddfae6": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20460,
-    "tokens_out": 168,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "af90a3409b4d28dbf473afa4d671a61b2191f5260be550f83b8429f5f1eec027": {
-    "content": "{\"class\": \"security.actor\", \"confidence\": 0.4}",
-    "tokens_in": 20623,
-    "tokens_out": 322,
+    "tokens_in": 20461,
+    "tokens_out": 131,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1224,17 +1231,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "2b5d81c94bf9d4f659ddb7049f5d49c9e880bd58f43d1664916b3e4d90525257": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20461,
-    "tokens_out": 131,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "b561346c33629b2994ab3d97a1fd9e9890e4160527c6b14d401334e8ca2c3346": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.7}",
-    "tokens_in": 20162,
-    "tokens_out": 121,
+  "23fa013319221ba6d5d7380f41f02bc102330425041152b4b15ccb67c6398f07": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.8}",
+    "tokens_in": 20166,
+    "tokens_out": 124,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1245,17 +1245,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "23fa013319221ba6d5d7380f41f02bc102330425041152b4b15ccb67c6398f07": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.8}",
-    "tokens_in": 20166,
-    "tokens_out": 124,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "f885f2416b6b7a018678e349133373c4b01a678ffc9d2ee53dd32c74aba79c40": {
     "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
     "tokens_in": 20162,
     "tokens_out": 191,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b561346c33629b2994ab3d97a1fd9e9890e4160527c6b14d401334e8ca2c3346": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.7}",
+    "tokens_in": 20162,
+    "tokens_out": 121,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e08e3099fb5596ad773766dfa7ea66dc2e5081d13f31b7c63007139c911d48cc": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
+    "tokens_in": 20142,
+    "tokens_out": 135,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1266,10 +1273,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "e08e3099fb5596ad773766dfa7ea66dc2e5081d13f31b7c63007139c911d48cc": {
+  "28b22f46763c42eeefc2b9bd579662be56a398350dbd234ea89c12437a1cc834": {
     "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
-    "tokens_in": 20142,
-    "tokens_out": 135,
+    "tokens_in": 20187,
+    "tokens_out": 132,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1294,10 +1301,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "28b22f46763c42eeefc2b9bd579662be56a398350dbd234ea89c12437a1cc834": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
-    "tokens_in": 20187,
-    "tokens_out": 132,
+  "963be7a1431a38ef2a8a297f53072b1e73713af1bdfe3e4cbbaf7b0cbf9fe076": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20186,
+    "tokens_out": 161,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1308,13 +1315,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "963be7a1431a38ef2a8a297f53072b1e73713af1bdfe3e4cbbaf7b0cbf9fe076": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20186,
-    "tokens_out": 161,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "4d07ae2884e0562b991688a1b597bac1d873699cdf2546ca97846b57f23a4839": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20209,
@@ -1322,17 +1322,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "2c37db96141fd326d40ddeef02e7e73bb834d59788a36c0b08cfcd0378bebdb7": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.4}",
-    "tokens_in": 20346,
-    "tokens_out": 219,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "ebbe696d00f1d775cfd2a904e33fbb9fb20b372a4df89b10b51e1c18558e2ab3": {
     "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.4}",
     "tokens_in": 20251,
     "tokens_out": 264,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5e81dd59dde7a857dec96b09cf671ea234639fe4fca3d42041cd5f4a50dc3430": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.35}",
+    "tokens_in": 20263,
+    "tokens_out": 398,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1350,17 +1350,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "2c37db96141fd326d40ddeef02e7e73bb834d59788a36c0b08cfcd0378bebdb7": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.4}",
+    "tokens_in": 20346,
+    "tokens_out": 219,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "3892859648ed7bdadc7e49f5382b1e14cfd3ebb1e9ab1900b0b4089bd2994fc6": {
     "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.7}",
     "tokens_in": 20387,
     "tokens_out": 169,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "5e81dd59dde7a857dec96b09cf671ea234639fe4fca3d42041cd5f4a50dc3430": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.35}",
-    "tokens_in": 20263,
-    "tokens_out": 398,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1371,24 +1371,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "74eb0824491e64dd95719732734f8cdb89d9fa656e7789dcdcf287458d62e4d9": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20460,
-    "tokens_out": 111,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "94e680a207b0bc3ada0eb99f51952cd299fcc38c0d57f04c576d319be940a35d": {
     "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.7}",
     "tokens_in": 20403,
     "tokens_out": 203,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "77259f9141347b66172230c1513e09b0ada7c043cd857c4973a236ac8a1f306a": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20306,
-    "tokens_out": 198,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1399,17 +1385,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "d383e58f1d9d63ba153b4b7d597cd4e6753261ff0cb9371f26fd1f882de57bb9": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20282,
-    "tokens_out": 153,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "392788996fa06954db92212207210666efa0dc38198b100ae1dccfb3c6114789": {
     "content": "{\"class\": \"none\", \"confidence\": 0.6}",
     "tokens_in": 20380,
     "tokens_out": 472,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "74eb0824491e64dd95719732734f8cdb89d9fa656e7789dcdcf287458d62e4d9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20460,
+    "tokens_out": 111,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d383e58f1d9d63ba153b4b7d597cd4e6753261ff0cb9371f26fd1f882de57bb9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20282,
+    "tokens_out": 153,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1420,24 +1413,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "9a3c9d44c9ec1494c4de891eff672c88f1ac1f5356d58c0d5ae735c983c0b5fc": {
+  "77259f9141347b66172230c1513e09b0ada7c043cd857c4973a236ac8a1f306a": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20153,
-    "tokens_out": 133,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "092f93f0be7650a371bcffae395bedf4014ed2e09c0adb45281d53707c77d6b6": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20046,
-    "tokens_out": 122,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "17a9dd6ad509f2cebbb2b1faddb2cef0bef3a42757498b3d30351cc402bd704e": {
-    "content": "{\"class\": \"security.actor\", \"confidence\": 0.6}",
-    "tokens_in": 20110,
-    "tokens_out": 105,
+    "tokens_in": 20306,
+    "tokens_out": 198,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1448,10 +1427,31 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "90f10274dffb4d6be0f76a882182539e44a2a2f15335b8360dd2bd50474696a7": {
+  "17a9dd6ad509f2cebbb2b1faddb2cef0bef3a42757498b3d30351cc402bd704e": {
+    "content": "{\"class\": \"security.actor\", \"confidence\": 0.6}",
+    "tokens_in": 20110,
+    "tokens_out": 105,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9a3c9d44c9ec1494c4de891eff672c88f1ac1f5356d58c0d5ae735c983c0b5fc": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20153,
+    "tokens_out": 133,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8701e976509c5dde1792550c35ea65eb660093dfa1019e89801225d23a784075": {
+    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.4}",
+    "tokens_in": 20000,
+    "tokens_out": 362,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "092f93f0be7650a371bcffae395bedf4014ed2e09c0adb45281d53707c77d6b6": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 19997,
-    "tokens_out": 19,
+    "tokens_in": 20046,
+    "tokens_out": 122,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1462,17 +1462,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "90f10274dffb4d6be0f76a882182539e44a2a2f15335b8360dd2bd50474696a7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 19997,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "d6d09c40426534a744cd48af9bfa279634d929b5750e7cf96920cb790d29e235": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20471,
     "tokens_out": 175,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "8701e976509c5dde1792550c35ea65eb660093dfa1019e89801225d23a784075": {
-    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.4}",
-    "tokens_in": 20000,
-    "tokens_out": 362,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1490,13 +1490,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "2c6b633982cdd8c4f5fd01e57b42333a1d2194e1351280c1bfdbc214662de3ab": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
-    "tokens_in": 20320,
-    "tokens_out": 345,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "d05fa6bb6d5d10bbd70252a5c97c252307db0a2e59dc9bd2e7b3c2e47a7bf0b6": {
     "content": "{\"class\": \"motivation.principle\", \"confidence\": 0.45}",
     "tokens_in": 20423,
@@ -1504,10 +1497,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "561cd35f72fbdcfefe45c49ed74d52d8373f6d45b4b6a02b0667bd28ae9a17a9": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20224,
-    "tokens_out": 83,
+  "2c6b633982cdd8c4f5fd01e57b42333a1d2194e1351280c1bfdbc214662de3ab": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20320,
+    "tokens_out": 345,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1525,6 +1518,13 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "343bc0ad7e2f29c21a6277f652e37638a4bdf8e5421a48fee7e6b8c1d62e44b4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20105,
+    "tokens_out": 89,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "8119d5fd9be701fa8d271708cda96072f5662ee32b107690291db1af1a44b86c": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20118,
@@ -1539,13 +1539,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "343bc0ad7e2f29c21a6277f652e37638a4bdf8e5421a48fee7e6b8c1d62e44b4": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20105,
-    "tokens_out": 89,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "0fdfdae50dfe194991e703e668d329f3f72688617d2c52b60cd4110e909473b3": {
     "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.4}",
     "tokens_in": 20007,
@@ -1553,52 +1546,59 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "2dcbea70ad5af6ff2783e72012fd21fba9bff67d782096757629dd15d596e482": {
-    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"NGINX\", \"label\": \"NGINX\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1480, \"text_offset_end\": 1545, \"raw\": \"uses NGINX or Apache as a web server to proxy through\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Apache\", \"label\": \"Apache\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1480, \"text_offset_end\": 1545, \"raw\": \"uses NGINX or Apache as a web server to proxy through\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"gitlab/public directory\", \"label\": \"gitlab/public directory\"},\n      \"confidence\": 0.9,\n      \"provenance\": {\"text_offset_start\": 1870, \"text_offset_end\": 1915, \"raw\": \"Workhorse accesses the `gitlab/public` directory\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Shell\", \"label\": \"GitLab Shell\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"SSH keys\", \"label\": \"SSH keys\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 2420, \"text_offset_end\": 2510, \"raw\": \"The add-on component GitLab Shell serves repositories over SSH. It manages the SSH keys\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Shell\", \"label\": \"GitLab Shell\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Bare Git repositories\", \"label\": \"Bare Git repositories\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\"text_offset_start\": 2600, \"text_offset_end\": 2660, \"raw\": \"GitLab Shell accesses the bare\\nrepositories through Gitaly\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Shell\", \"label\": \"GitLab Shell\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Gitaly\", \"label\": \"Gitaly\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 2600, \"text_offset_end\": 2660, \"raw\": \"GitLab Shell accesses the bare\\nrepositories through Gitaly\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Shell\", \"label\": \"GitLab Shell\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab API\", \"label\": \"GitLab API\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 2740, \"text_offset_end\": 2800, \"raw\": \"GitLab Shell queries the GitLab API to determine authorization and access\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Gitaly\", \"label\": \"Gitaly\"},\n      \"predicate\": {\"property_definition_id\": \"provides\", \"label\": \"provides\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"API to the GitLab web app\", \"label\": \"API to the GitLab web app\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 2810, \"text_offset_end\": 2910, \"raw\": \"Gitaly executes Git operations from GitLab Shell and the GitLab web app, and provides an API to the\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Redis\", \"label\": \"Redis\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 1330, \"text_offset_end\": 1400, \"raw\": \"Sidekiq as a job queue which, in turn, uses Redis as a non-persistent\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab.com\", \"label\": \"GitLab.com\"},\n      \"predicate\": {\"property_definition_id\": \"composes\", \"label\": \"composes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Helm chart\", \"label\": \"GitLab Helm chart\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 1060, \"text_offset_end\": 1150, \"raw\": \"deployed using our official GitLab Helm chart and the official Linux package\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab.com\", \"label\": \"GitLab.com\"},\n      \"predicate\": {\"property_definition_id\": \"composes\", \"label\": \"composes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Official Linux package\", \"label\": \"Official Linux package\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 1060, \"text_offset_end\": 1150, \"raw\": \"deployed using our official GitLab Helm chart and the official Linux package\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"API-first philosophy\", \"label\": \"API-first philosophy\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Kubernetes compatibility first\", \"label\": \"Kubernetes compatibility first\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 3700, \"text_offset_end\": 3870, \"raw\": \"Since components written with the API-first philosophy in mind are compatible with both methods, all new features and services must be written to consider Kubernetes compatibility first.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Services exchange information through APIs\", \"label\": \"Services exchange information through APIs\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Avoid files for service exchange\", \"label\": \"Avoid files for service exchange\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 3390, \"text_offset_end\": 3560, \"raw\": \"Services that need to have access to the same files, need to be able to exchange information through the appropriate APIs. Whenever possible, this should not be done with files.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Shared files not an option on Kubernetes\", \"label\": \"Shared files not an option on Kubernetes\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Avoid files for service exchange\", \"label\": \"Avoid files for service exchange\"},\n      \"confidence\": 0.45,\n      \"provenance\": {\"text_offset_start\": 2990, \"text_offset_end\": 3065, \"raw\": \"Shared files are not an option for the application running on the Kubernetes\"}\n    }\n  ]\n}\n```",
-    "tokens_in": 4334,
-    "tokens_out": 7806,
+  "561cd35f72fbdcfefe45c49ed74d52d8373f6d45b4b6a02b0667bd28ae9a17a9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20224,
+    "tokens_out": 83,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "8dcda95049146873b86de044d0130b0dff768ff5407ed1d48385cde05719e21c": {
-    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"NGINX\", \"label\": \"NGINX\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"NGINX --> GitLabWorkhorse\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"NGINX\", \"label\": \"NGINX\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Pages\", \"label\": \"GitLab Pages\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"NGINX -- TCP 8090 --> GitLabPages\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"NGINX\", \"label\": \"NGINX\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab agent server\", \"label\": \"GitLab agent server\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"NGINX -- TCP 8150 --> GitLabKas\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"NGINX\", \"label\": \"NGINX\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Registry\", \"label\": \"Registry\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"NGINX --> Registry\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Puma (GitLab Rails)\", \"label\": \"Puma (GitLab Rails)\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Registry\", \"label\": \"Registry\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"Puma <--> Registry\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Puma (GitLab Rails)\", \"label\": \"Puma (GitLab Rails)\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"GitLabWorkhorse[GitLab Workhorse] <--> Puma\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Puma (GitLab Rails)\", \"label\": \"Puma (GitLab Rails)\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Praefect\", \"label\": \"Praefect\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"Puma --> Praefect\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab agent server\", \"label\": \"GitLab agent server\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"GitLabKas[GitLab agent server] --> GitLabWorkhorse\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Pages\", \"label\": \"GitLab Pages\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"GitLabPages[GitLab Pages] --> GitLabWorkhorse\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Shell\", \"label\": \"GitLab Shell\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"GitLabShell --> GitLabWorkhorse\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Shell\", \"label\": \"GitLab Shell\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Praefect\", \"label\": \"Praefect\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"GitLabShell --> Praefect\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Praefect\", \"label\": \"Praefect\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Gitaly\", \"label\": \"Gitaly\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"Praefect --> Gitaly\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Gitaly\", \"label\": \"Gitaly\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"Gitaly --> GitLabWorkhorse\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Redis\", \"label\": \"Redis\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"Sidekiq --> Redis\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"Sidekiq --> PgBouncer\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Consul\", \"label\": \"Consul\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"Sidekiq ---> Consul\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Sentinel\", \"label\": \"Sentinel\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"Sidekiq --> Sentinel\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PostgreSQL\", \"label\": \"PostgreSQL\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Consul\", \"label\": \"Consul\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"PostgreSQL --> Consul\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PostgreSQL\", \"label\": \"PostgreSQL\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"PgBouncer --> PostgreSQL\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Consul\", \"label\": \"Consul\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"PgBouncer --> Consul\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Grafana\", \"label\": \"Grafana\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Prometheus\", \"label\": \"Prometheus\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"Grafana -- TCP 9090 --> Prometheus[Prometheus]\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Redis Exporter\", \"label\": \"Redis Exporter\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Redis\", \"label\": \"Redis\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"RedisExporter[Redis Exporter] --> Redis\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PostgreSQL Exporter\", \"label\": \"PostgreSQL Exporter\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PostgreSQL\", \"label\": \"PostgreSQL\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"PostgreSQLExporter[PostgreSQL Exporter] --> PostgreSQL\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PgBouncer Exporter\", \"label\": \"PgBouncer Exporter\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 1, \"text_offset_end\": 1, \"raw\": \"PgBouncerExporter[PgBouncer Exporter] --> PgBouncer\"}\n    }\n  ]\n}\n```",
-    "tokens_in": 5494,
-    "tokens_out": 7984,
+  "e9ee69b3febee39416bebe90be4c9616799b4f1f815d5f3d91e7afee08aaa94b": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Redis\", \"label\": \"Redis\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1380, \"text_offset_end\": 1500, \"raw\": \"It uses Sidekiq as a job queue which, in turn, uses Redis as a non-persistent\\ndatabase backend for job information\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Shell\", \"label\": \"GitLab Shell\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Gitaly\", \"label\": \"Gitaly\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 2130, \"text_offset_end\": 2230, \"raw\": \"GitLab Shell accesses the bare\\nrepositories through Gitaly to serve Git objects\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Shell\", \"label\": \"GitLab Shell\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"SSH keys\", \"label\": \"SSH keys\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1990, \"text_offset_end\": 2110, \"raw\": \"It manages the SSH keys within the\\nlocation defined in the configuration file, `GitLab Shell` section.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Shell\", \"label\": \"GitLab Shell\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Bare Git repositories\", \"label\": \"Bare Git repositories\"},\n      \"confidence\": 0.65,\n      \"provenance\": {\"text_offset_start\": 2130, \"text_offset_end\": 2230, \"raw\": \"GitLab Shell accesses the bare\\nrepositories through Gitaly to serve Git objects\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"gitlab/public directory\", \"label\": \"gitlab/public directory\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1560, \"text_offset_end\": 1660, \"raw\": \"Workhorse accesses the `gitlab/public` directory, bypassing the\\nPuma application server to serve static pages\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"NGINX\", \"label\": \"NGINX\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 1200, \"text_offset_end\": 1300, \"raw\": \"uses NGINX or Apache as a web server to proxy through\\nGitLab Workhorse\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Apache\", \"label\": \"Apache\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 1200, \"text_offset_end\": 1300, \"raw\": \"uses NGINX or Apache as a web server to proxy through\\nGitLab Workhorse\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 4176,
+    "tokens_out": 4181,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "51829f6d3492d57472358572505ae46162c7727c88d9ab43422e1dae7d279f04": {
-    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Praefect\", \"label\": \"Praefect\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Gitaly\", \"label\": \"Gitaly\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"A transparent proxy between any Git client and Gitaly storage nodes.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"NGINX\", \"label\": \"NGINX\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"appropriate components\", \"label\": \"appropriate components\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"NGINX | Routes requests to appropriate components, terminates SSL\"}\n    }\n  ]\n}\n```",
-    "tokens_in": 5220,
-    "tokens_out": 3442,
+  "c777c83287907f741b75e15536c0bfd36d48d753c711b2f12bf15332fabeda3a": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Puma (GitLab Rails)\", \"label\": \"Puma (GitLab Rails)\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"GitLabWorkhorse[GitLab Workhorse] <--> Puma\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Puma (GitLab Rails)\", \"label\": \"Puma (GitLab Rails)\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Registry\", \"label\": \"Registry\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Puma <--> Registry\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Praefect\", \"label\": \"Praefect\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Gitaly\", \"label\": \"Gitaly\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Praefect --> Gitaly\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Gitaly\", \"label\": \"Gitaly\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"confidence\": 0.65,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Gitaly --> GitLabWorkhorse\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab agent server\", \"label\": \"GitLab agent server\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"confidence\": 0.65,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"GitLabKas[GitLab agent server] --> GitLabWorkhorse\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Pages\", \"label\": \"GitLab Pages\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"confidence\": 0.65,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"GitLabPages[GitLab Pages] --> GitLabWorkhorse\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Shell\", \"label\": \"GitLab Shell\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"confidence\": 0.65,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"GitLabShell --> GitLabWorkhorse\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Sidekiq --> PgBouncer\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Puma (GitLab Rails)\", \"label\": \"Puma (GitLab Rails)\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Puma --> PgBouncer\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PostgreSQL\", \"label\": \"PostgreSQL\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"PgBouncer --> PostgreSQL\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Consul\", \"label\": \"Consul\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"PgBouncer --> Consul\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Redis\", \"label\": \"Redis\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Sidekiq --> Redis\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sentinel\", \"label\": \"Sentinel\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Redis\", \"label\": \"Redis\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Sentinel <--> Redis\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Sentinel\", \"label\": \"Sentinel\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Sidekiq --> Sentinel\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PostgreSQL\", \"label\": \"PostgreSQL\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Consul\", \"label\": \"Consul\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"PostgreSQL --> Consul\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Grafana\", \"label\": \"Grafana\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Prometheus\", \"label\": \"Prometheus\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Grafana -- TCP 9090 --> Prometheus[Prometheus]\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Redis Exporter\", \"label\": \"Redis Exporter\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Redis\", \"label\": \"Redis\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"RedisExporter[Redis Exporter] --> Redis\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PostgreSQL Exporter\", \"label\": \"PostgreSQL Exporter\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PostgreSQL\", \"label\": \"PostgreSQL\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"PostgreSQLExporter[PostgreSQL Exporter] --> PostgreSQL\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PgBouncer Exporter\", \"label\": \"PgBouncer Exporter\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"PgBouncerExporter[PgBouncer Exporter] --> PgBouncer\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Prometheus\", \"label\": \"Prometheus\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Node Exporter\", \"label\": \"Node Exporter\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Prometheus -- TCP 9100 --> NodeExporter[Node Exporter]\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 5336,
+    "tokens_out": 6564,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "0e503253ea42a32d7455dc9c20610098cc3fd6c83096fc56dd12e00de3d2d3e1": {
-    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Praefect\", \"label\": \"Praefect\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Gitaly\", \"label\": \"Gitaly\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\n        \"text_offset_start\": 0,\n        \"text_offset_end\": 0,\n        \"raw\": \"Praefect is a transparent proxy between each Git client and the Gitaly\"\n      }\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Redis Exporter\", \"label\": \"Redis Exporter\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Redis\", \"label\": \"Redis\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\n        \"text_offset_start\": 0,\n        \"text_offset_end\": 0,\n        \"raw\": \"Prometheus endpoint with Redis metrics\"\n      }\n    }\n  ]\n}\n```\n\nOffsets are approximate because the source is a long table with line wrapping. The Redis Exporter triple is an inference from its description as a Prometheus endpoint exposing Redis metrics, so its confidence is lower.",
-    "tokens_in": 5394,
-    "tokens_out": 1942,
+  "58fe98c6d85ec035f8330f435f055401f02acc2c83fbed54d122f09588369e7f": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Praefect\", \"label\": \"Praefect\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Gitaly\", \"label\": \"Gitaly\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"A transparent proxy between any Git client and Gitaly storage nodes.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Patroni\", \"label\": \"Patroni\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PostgreSQL\", \"label\": \"PostgreSQL\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Manage PostgreSQL HA cluster leader selection and replication\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PostgreSQL\", \"label\": \"PostgreSQL\"},\n      \"confidence\": 0.4,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Database connection pooling, failover\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PgBouncer Exporter\", \"label\": \"PgBouncer Exporter\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Prometheus endpoint with PgBouncer metrics\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PostgreSQL Exporter\", \"label\": \"PostgreSQL Exporter\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PostgreSQL\", \"label\": \"PostgreSQL\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Prometheus endpoint with PostgreSQL metrics\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 5062,
+    "tokens_out": 2248,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "db06a957ec3976045981185b3573b5baff3af88629fd7c11659ca1ad808451bb": {
-    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Redis\", \"label\": \"Redis\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Sidekiq is a Ruby background job processor that pulls jobs from the Redis queue and processes them.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Puma\", \"label\": \"Puma\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Rails application\", \"label\": \"Rails application\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Puma is a Ruby application server that is used to run the core Rails Application that provides the user facing features in GitLab.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Registry\", \"label\": \"Registry\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"NGINX\", \"label\": \"NGINX\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"registry uses NGINX as a load balancer\"}\n    }\n  ]\n}\n```",
-    "tokens_in": 5932,
-    "tokens_out": 3229,
+  "5d38fc16873cc170d3fe1c8aaadf98f9458a10889fae235ae980733ca1e7aded": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Praefect\", \"label\": \"Praefect\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Gitaly\", \"label\": \"Gitaly\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\n        \"text_offset_start\": 0,\n        \"text_offset_end\": 0,\n        \"raw\": \"Praefect is a transparent proxy between each Git client and the Gitaly\"\n      }\n    }\n  ]\n}\n```\n\nOnly one relationship is stated between the listed individuals. The Praefect\u2013Gitaly link is inferred from the proxy description, so confidence is moderate. The offsets are placeholders and were not computed against the source text.",
+    "tokens_in": 5236,
+    "tokens_out": 1097,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "c1d237faad4267fdbe396624d6154766da1eec96057a93b528e7ea8a20055820": {
-    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Workhorse\", \"label\": \"Workhorse\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Gitaly\", \"label\": \"Gitaly\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1500, \"text_offset_end\": 1575, \"raw\": \"Workhorse->>+Gitaly: SmartHTTPService.InfoRefsUploadPack request\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Workhorse\", \"label\": \"Workhorse\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Rails\", \"label\": \"Rails\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1000, \"text_offset_end\": 1064, \"raw\": \"Workhorse->>+Rails: GET /info/refs?service=git-upload-pack\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Gitaly\", \"label\": \"Gitaly\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Git on server\", \"label\": \"Git on server\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 1580, \"text_offset_end\": 1650, \"raw\": \"Gitaly->>+Git on server: git upload-pack --stateless-rpc --advertise-refs\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Shell\", \"label\": \"GitLab Shell\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Gitaly\", \"label\": \"Gitaly\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 4000, \"text_offset_end\": 4060, \"raw\": \"GitLab Shell->>+Gitaly: SSHService.SSHUploadPack request\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Shell\", \"label\": \"GitLab Shell\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Rails\", \"label\": \"Rails\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 3700, \"text_offset_end\": 3770, \"raw\": \"GitLab Shell->>+Rails: GET /internal/api/allowed?action=upload_pack&key_id=1\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"SSH server\", \"label\": \"SSH server\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Shell\", \"label\": \"GitLab Shell\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 3600, \"text_offset_end\": 3660, \"raw\": \"SSH server->>+GitLab Shell: gitlab-shell upload-pack key_id=1\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"NGINX\", \"label\": \"NGINX\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Workhorse\", \"label\": \"Workhorse\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 900, \"text_offset_end\": 990, \"raw\": \"NGINX and any other HTTP load balancers, but are not transformed in any\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Git on client\", \"label\": \"Git on client\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"SSH server\", \"label\": \"SSH server\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 3050, \"text_offset_end\": 3150, \"raw\": \"Git on the client machine and the SSH server, which terminates the connection.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"AuthorizedKeysCommand\", \"label\": \"AuthorizedKeysCommand\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Shell\", \"label\": \"GitLab Shell\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 3200, \"text_offset_end\": 3260, \"raw\": \"is an executable provided by\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"AuthorizedKeysWorker\", \"label\": \"AuthorizedKeysWorker\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"authorized_keys file\", \"label\": \"authorized_keys file\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 4700, \"text_offset_end\": 4790, \"raw\": \"This is kept up to date by an `AuthorizedKeysWorker`\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Apache httpd\", \"label\": \"Apache httpd\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Puma\", \"label\": \"Puma\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 5300, \"text_offset_end\": 5380, \"raw\": \"uses Apache `httpd` or NGINX to `proxypass` Puma\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"NGINX\", \"label\": \"NGINX\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Puma\", \"label\": \"Puma\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 5300, \"text_offset_end\": 5380, \"raw\": \"uses Apache `httpd` or NGINX to `proxypass` Puma\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab init script\", \"label\": \"GitLab init script\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Puma\", \"label\": \"Puma\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 6000, \"text_offset_end\": 6080, \"raw\": \"The GitLab init script starts and stops Puma and Sidekiq:\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab init script\", \"label\": \"GitLab init script\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 6000, \"text_offset_end\": 6080, \"raw\": \"The GitLab init script starts and stops Puma and Sidekiq:\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"SSH daemon init script\", \"label\": \"SSH daemon init script\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"SSH server\", \"label\": \"SSH server\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 6400, \"text_offset_end\": 6420, \"raw\": \"/etc/init.d/sshd\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PostgreSQL init script\", \"label\": \"PostgreSQL init script\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PostgreSQL\", \"label\": \"PostgreSQL\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 6800, \"text_offset_end\": 6830, \"raw\": \"/etc/init.d/postgresql\"}\n    }\n  ]\n}\n```",
-    "tokens_in": 5020,
-    "tokens_out": 6249,
+  "7911f333fe50a0806a0edd61f3d29295bc5a4d7316723f5cb25bc1e3b7dbc1b8": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Redis\", \"label\": \"Redis\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1560, \"text_offset_end\": 1668, \"raw\": \"Sidekiq is a Ruby background job processor that pulls jobs from the Redis queue and processes them.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Puma\", \"label\": \"Puma\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Rails application\", \"label\": \"Rails application\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 2010, \"text_offset_end\": 2134, \"raw\": \"Puma is a Ruby application server that is used to run the core Rails Application that provides the user facing features in GitLab.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Object storage\", \"label\": \"Object storage\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Registry\", \"label\": \"Registry\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 3390, \"text_offset_end\": 3530, \"raw\": \"GitLab requires an S3-compatible object storage for storing data such as CI artifacts, LFS objects, uploads, and container registry images.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"NGINX\", \"label\": \"NGINX\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"GitLab Workhorse\", \"label\": \"GitLab Workhorse\"},\n      \"confidence\": 0.45,\n      \"provenance\": {\"text_offset_start\": 2600, \"text_offset_end\": 2700, \"raw\": \"NGINX has an Ingress port for all HTTP requests and routes them to the appropriate sub-systems within GitLab.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PostgreSQL\", \"label\": \"PostgreSQL\"},\n      \"confidence\": 0.4,\n      \"provenance\": {\"text_offset_start\": 1990, \"text_offset_end\": 2040, \"raw\": \"Lightweight connection pooler for PostgreSQL.\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 5774,
+    "tokens_out": 3953,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "151f67638f0a3e49f13c96df35808ad0d48a86d84f69c81e50da5f52c8f9f7f7": {
-    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab log directory\", \"label\": \"GitLab log directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"application.log\", \"label\": \"application.log\"},\n      \"confidence\": 0.9,\n      \"provenance\": {\"text_offset_start\": 76, \"text_offset_end\": 224, \"raw\": \"`/home/git/gitlab/log/` usually contains `application.log`, `production.log`, `sidekiq.log`, `puma.stdout.log`, `git_json.log`, and `puma.stderr.log`.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab log directory\", \"label\": \"GitLab log directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"production.log\", \"label\": \"production.log\"},\n      \"confidence\": 0.9,\n      \"provenance\": {\"text_offset_start\": 76, \"text_offset_end\": 224, \"raw\": \"`/home/git/gitlab/log/` usually contains `application.log`, `production.log`, `sidekiq.log`, `puma.stdout.log`, `git_json.log`, and `puma.stderr.log`.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab log directory\", \"label\": \"GitLab log directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"sidekiq.log\", \"label\": \"sidekiq.log\"},\n      \"confidence\": 0.9,\n      \"provenance\": {\"text_offset_start\": 76, \"text_offset_end\": 224, \"raw\": \"`/home/git/gitlab/log/` usually contains `application.log`, `production.log`, `sidekiq.log`, `puma.stdout.log`, `git_json.log`, and `puma.stderr.log`.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab log directory\", \"label\": \"GitLab log directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"puma.stdout.log\", \"label\": \"puma.stdout.log\"},\n      \"confidence\": 0.9,\n      \"provenance\": {\"text_offset_start\": 76, \"text_offset_end\": 224, \"raw\": \"`/home/git/gitlab/log/` usually contains `application.log`, `production.log`, `sidekiq.log`, `puma.stdout.log`, `git_json.log`, and `puma.stderr.log`.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab log directory\", \"label\": \"GitLab log directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"git_json.log\", \"label\": \"git_json.log\"},\n      \"confidence\": 0.9,\n      \"provenance\": {\"text_offset_start\": 76, \"text_offset_end\": 224, \"raw\": \"`/home/git/gitlab/log/` usually contains `application.log`, `production.log`, `sidekiq.log`, `puma.stdout.log`, `git_json.log`, and `puma.stderr.log`.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab log directory\", \"label\": \"GitLab log directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"puma.stderr.log\", \"label\": \"puma.stderr.log\"},\n      \"confidence\": 0.9,\n      \"provenance\": {\"text_offset_start\": 76, \"text_offset_end\": 224, \"raw\": \"`/home/git/gitlab/log/` usually contains `application.log`, `production.log`, `sidekiq.log`, `puma.stdout.log`, `git_json.log`, and `puma.stderr.log`.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab configuration directory\", \"label\": \"GitLab configuration directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"gitlab.yml\", \"label\": \"gitlab.yml\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\"text_offset_start\": 804, \"text_offset_end\": 965, \"raw\": \"GitLab has configuration files located in `/home/git/gitlab/config/*`. Commonly referenced\\nconfiguration files include:\\n\\n- `gitlab.yml`: GitLab Rails configuration\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab configuration directory\", \"label\": \"GitLab configuration directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"puma.rb\", \"label\": \"puma.rb\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\"text_offset_start\": 966, \"text_offset_end\": 1010, \"raw\": \"- `puma.rb`: Puma web server settings\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab configuration directory\", \"label\": \"GitLab configuration directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"database.yml\", \"label\": \"database.yml\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\"text_offset_start\": 1011, \"text_offset_end\": 1055, \"raw\": \"- `database.yml`: Database connection settings\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"SaaS model gateway\", \"label\": \"SaaS model gateway\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"AI-native features\", \"label\": \"AI-native features\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 2600, \"text_offset_end\": 2664, \"raw\": \"A SaaS model gateway is available to enable AI-native features.\"}\n    }\n  ]\n}\n```",
-    "tokens_in": 3547,
-    "tokens_out": 6067,
+  "0da586098f2a8841a36017c41ced9d360266b199b1e2313d4e29d6a7189d25eb": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Apache httpd\", \"label\": \"Apache httpd\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Puma\", \"label\": \"Puma\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1020, \"text_offset_end\": 1080, \"raw\": \"uses Apache `httpd` or NGINX to `proxypass`\\nPuma (a simple Ruby HTTP server\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"NGINX\", \"label\": \"NGINX\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Puma\", \"label\": \"Puma\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1020, \"text_offset_end\": 1080, \"raw\": \"uses Apache `httpd` or NGINX to `proxypass`\\nPuma (a simple Ruby HTTP server\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"GitLab Shell\", \"label\": \"GitLab Shell\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Gitaly\", \"label\": \"Gitaly\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 5400, \"text_offset_end\": 5480, \"raw\": \"GitLab Shell also has a few operations that do not involve Gitaly\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 4862,
+    "tokens_out": 3546,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "57e0b95e6b58813b873d617475388610a3b188b48e6ffdb4932a0a6671b225cc": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"gitlab-log-directory\", \"label\": \"GitLab log directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"application-log\", \"label\": \"application.log\"},\n      \"confidence\": 0.9,\n      \"provenance\": {\"text_offset_start\": 78, \"text_offset_end\": 228, \"raw\": \"`/home/git/gitlab/log/` usually contains `application.log`, `production.log`, `sidekiq.log`, `puma.stdout.log`, `git_json.log`, and `puma.stderr.log`.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"gitlab-log-directory\", \"label\": \"GitLab log directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"production-log\", \"label\": \"production.log\"},\n      \"confidence\": 0.9,\n      \"provenance\": {\"text_offset_start\": 78, \"text_offset_end\": 228, \"raw\": \"`/home/git/gitlab/log/` usually contains `application.log`, `production.log`, `sidekiq.log`, `puma.stdout.log`, `git_json.log`, and `puma.stderr.log`.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"gitlab-log-directory\", \"label\": \"GitLab log directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"sidekiq-log\", \"label\": \"sidekiq.log\"},\n      \"confidence\": 0.9,\n      \"provenance\": {\"text_offset_start\": 78, \"text_offset_end\": 228, \"raw\": \"`/home/git/gitlab/log/` usually contains `application.log`, `production.log`, `sidekiq.log`, `puma.stdout.log`, `git_json.log`, and `puma.stderr.log`.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"gitlab-log-directory\", \"label\": \"GitLab log directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"puma-stdout-log\", \"label\": \"puma.stdout.log\"},\n      \"confidence\": 0.9,\n      \"provenance\": {\"text_offset_start\": 78, \"text_offset_end\": 228, \"raw\": \"`/home/git/gitlab/log/` usually contains `application.log`, `production.log`, `sidekiq.log`, `puma.stdout.log`, `git_json.log`, and `puma.stderr.log`.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"gitlab-log-directory\", \"label\": \"GitLab log directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"git-json-log\", \"label\": \"git_json.log\"},\n      \"confidence\": 0.9,\n      \"provenance\": {\"text_offset_start\": 78, \"text_offset_end\": 228, \"raw\": \"`/home/git/gitlab/log/` usually contains `application.log`, `production.log`, `sidekiq.log`, `puma.stdout.log`, `git_json.log`, and `puma.stderr.log`.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"gitlab-log-directory\", \"label\": \"GitLab log directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"puma-stderr-log\", \"label\": \"puma.stderr.log\"},\n      \"confidence\": 0.9,\n      \"provenance\": {\"text_offset_start\": 78, \"text_offset_end\": 228, \"raw\": \"`/home/git/gitlab/log/` usually contains `application.log`, `production.log`, `sidekiq.log`, `puma.stdout.log`, `git_json.log`, and `puma.stderr.log`.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"redis\", \"label\": \"Redis\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"redis-log\", \"label\": \"redis.log\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 420, \"text_offset_end\": 480, \"raw\": \"Redis:\\n\\n- `/var/log/redis/redis.log` there are also log-rotated logs there.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"apache-httpd\", \"label\": \"Apache httpd\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"var-log-apache2\", \"label\": \"/var/log/apache2/\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 560, \"text_offset_end\": 640, \"raw\": \"`/var/log/apache2/` contains error and output logs (on Ubuntu).\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"apache-httpd\", \"label\": \"Apache httpd\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"var-log-httpd\", \"label\": \"/var/log/httpd/\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 645, \"text_offset_end\": 712, \"raw\": \"`/var/log/httpd/` contains error and output logs (on RHEL).\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"gitlab-configuration-directory\", \"label\": \"GitLab configuration directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"gitlab-yml\", \"label\": \"gitlab.yml\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\"text_offset_start\": 1500, \"text_offset_end\": 1600, \"raw\": \"- `gitlab.yml`: GitLab Rails configuration\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"gitlab-configuration-directory\", \"label\": \"GitLab configuration directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"puma-rb\", \"label\": \"puma.rb\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\"text_offset_start\": 1601, \"text_offset_end\": 1650, \"raw\": \"- `puma.rb`: Puma web server settings\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"gitlab-configuration-directory\", \"label\": \"GitLab configuration directory\"},\n      \"predicate\": {\"property_definition_id\": \"aggregates\", \"label\": \"aggregates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"database-yml\", \"label\": \"database.yml\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\"text_offset_start\": 1651, \"text_offset_end\": 1700, \"raw\": \"- `database.yml`: Database connection settings\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"puma\", \"label\": \"Puma\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"puma-rb\", \"label\": \"puma.rb\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 1601, \"text_offset_end\": 1650, \"raw\": \"- `puma.rb`: Puma web server settings\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"sidekiq-log\", \"label\": \"sidekiq.log\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 34, \"text_offset_end\": 74, \"raw\": \"GitLab (includes Puma and Sidekiq logs):\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 3389,
+    "tokens_out": 5053,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },

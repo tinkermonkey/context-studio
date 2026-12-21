@@ -1,0 +1,1157 @@
+{
+  "5d72afe2c4c02ed2ddb684fbfc2bc98782b37dacd56e3b96012b1b3d90f9f6ce": {
+    "content": "```json\n{\"mentions\": [\n{\"name\": \"Mastodon\", \"kind\": \"thing\", \"quote\": \"Mastodon has three types of processes:\"},\n{\"name\": \"Web (Puma) process\", \"kind\": \"thing\", \"quote\": \"The web process serves short-lived HTTP requests for most of the application.\"},\n{\"name\": \"Streaming API process\", \"kind\": \"thing\", \"quote\": \"The streaming API handles long-lived HTTP and WebSocket connections, through which clients receive real-time updates.\"},\n{\"name\": \"Background processing (Sidekiq)\", \"kind\": \"thing\", \"quote\": \"Background processing (Sidekiq)\"},\n{\"name\": \"WEB_CONCURRENCY\", \"kind\": \"thing\", \"quote\": \"`WEB_CONCURRENCY` controls the number of worker processes\"},\n{\"name\": \"MAX_THREADS\", \"kind\": \"thing\", \"quote\": \"`MAX_THREADS` controls the number of threads per process\"},\n{\"name\": \"STREAMING_API_BASE_URL\", \"kind\": \"thing\", \"quote\": \"`STREAMING_API_BASE_URL` controls the base URL of the streaming API\"},\n{\"name\": \"PORT\", \"kind\": \"thing\", \"quote\": \"`PORT` controls the port the streaming server will listen on, by default 4000.\"},\n{\"name\": \"BIND environment variable\", \"kind\": \"thing\", \"quote\": \"The `BIND` and `SOCKET` environment variables are also able to be used.\"},\n{\"name\": \"SOCKET environment variable\", \"kind\": \"thing\", \"quote\": \"The `BIND` and `SOCKET` environment variables are also able to be used.\"},\n{\"name\": \"Shared database and Redis environment variables\", \"kind\": \"thing\", \"quote\": \"Additionally, the shared database and Redis environment variables are used.\"},\n{\"name\": \"Redis\", \"kind\": \"thing\", \"quote\": \"`mastodon_streaming_redis_messages_received_total`: This is the number of messages received from Redis pubsub\"},\n{\"name\": \"PostgreSQL\", \"kind\": \"thing\", \"quote\": \"The more streaming server processes that you run, the more database connections will be consumed on PostgreSQL\"},\n{\"name\": \"PgBouncer\", \"kind\": \"thing\", \"quote\": \"you'll likely want to use PgBouncer, as documented below.\"},\n{\"name\": \"nginx\", \"kind\": \"thing\", \"quote\": \"using nginx to load balance traffic to each of those instances\"},\n{\"name\": \"Prometheus metrics endpoint\", \"kind\": \"thing\", \"quote\": \"The streaming server also exposes a Prometheus endpoint on `/metrics` with a lot of metrics\"},\n{\"name\": \"mastodon_streaming_connected_clients metric\", \"kind\": \"thing\", \"quote\": \"`mastodon_streaming_connected_clients`: This is the number of connected clients, tagged by client type (websocket or eventsource)\"},\n{\"name\": \"mastodon_streaming_connected_channels metric\", \"kind\": \"thing\", \"quote\": \"`mastodon_streaming_connected_channels`: This is the number of \\\"channels\\\" that are currently subscribed\"},\n{\"name\": \"mastodon_streaming_messages_sent_total metric\", \"kind\": \"thing\", \"quote\": \"`mastodon_streaming_messages_sent_total`: This is the total number of messages sent to clients since last restart.\"},\n{\"name\": \"mastodon_streaming_redis_messages_received_total metric\", \"kind\": \"thing\", \"quote\": \"`mastodon_streaming_redis_messages_received_total`: This is the number of messages received from Redis pubsub\"},\n{\"name\": \"Distributed systemd files\", \"kind\": \"thing\", \"quote\": \"If you're using the distributed systemd files, then you can start up multiple streaming servers\"},\n{\"name\": \"Example nginx upstream configuration\", \"kind\": \"thing\", \"quote\": \"An example nginx configuration to route traffic to three different processes on `PORT` 4000, 4001, and 4002\"},\n{\"name\": \"Threads share parent process memory\", \"kind\": \"statement\", \"quote\": \"Threads share the memory of their parent process.\"},\n{\"name\": \"Processes allocate own memory\", \"kind\": \"statement\", \"quote\": \"Different processes allocate their own memory, though they share some memory via copy-on-write.\"},\n{\"name\": \"More threads exhaust CPU first\", \"kind\": \"statement\", \"quote\": \"A larger number of threads maxes out your CPU first\"},\n{\"name\": \"More processes exhaust RAM first\", \"kind\": \"statement\", \"quote\": \"a larger number of processes maxes out your RAM first.\"},\n{\"name\": \"Process and thread counts limit concurrent HTTP requests\", \"kind\": \"statement\", \"quote\": \"These values affect how many HTTP requests can be served at the same time.\"},\n{\"name\": \"More processes better for throughput\", \"kind\": \"statement\", \"quote\": \"In terms of throughput, more processes are better than more threads.\"},\n{\"name\": \"Separate streaming subdomain allows dedicated load balancer\", \"kind\": \"statement\", \"quote\": \"This allows you to have one load balancer for streaming and one for web/API requests.\"},\n{\"name\": \"Applications must request streaming URL from instance endpoint\", \"kind\": \"statement\", \"quote\": \"this also requires applications to correctly request the streaming URL from the instance endpoint\"},\n{\"name\": \"Multiple streaming processes can handle higher load\", \"kind\": \"statement\", \"quote\": \"you can run multiple processes by varying the `PORT` number of each\"},\n{\"name\": \"Typical streaming load for mid-sized community\", \"kind\": \"statement\", \"quote\": \"a community of about 50,000 accounts with 10,000-20,000 monthly active accounts, you'll typically have an average concurrent load of about 800-1200 streaming connections.\"},\n{\"name\": \"Monitor each streaming server instance individually\", \"kind\": \"statement\", \"quote\": \"you should monitor each individual streaming server instance (not the nginx endpoint)\"},\n{\"name\": \"More streaming processes consume more PostgreSQL connections\", \"kind\": \"statement\", \"quote\": \"The more streaming server processes that you run, the more database connections will be consumed on PostgreSQL\"}\n]}\n```",
+    "tokens_in": 2109,
+    "tokens_out": 2559,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bf88c8fe7f7bcc20f58e8290a7dfa9742f55f43d82238e6f6971f29aaf7f8f2e": {
+    "content": "```json\n{\"mentions\": [\n{\"name\": \"Mastodon streaming server\", \"kind\": \"thing\", \"quote\": \"`sudo systemctl start mastodon-streaming` starts just one process on port 4000\"},\n{\"name\": \"mastodon-streaming systemd service\", \"kind\": \"thing\", \"quote\": \"equivalent to running `sudo systemctl start mastodon-streaming@4000.service`\"},\n{\"name\": \"STREAMING_CLUSTER_NUM\", \"kind\": \"thing\", \"quote\": \"Previous versions of Mastodon had a `STREAMING_CLUSTER_NUM` environment variable that made the streaming server use clustering\"},\n{\"name\": \"DB_POOL\", \"kind\": \"thing\", \"quote\": \"The size of this pool is managed by the `DB_POOL` environment variable\"},\n{\"name\": \"Node.js\", \"kind\": \"thing\", \"quote\": \"used Node.js to load balance them\"},\n{\"name\": \"PostgreSQL\", \"kind\": \"thing\", \"quote\": \"If you start running out of available PostgreSQL connections (the default is 100)\"},\n{\"name\": \"Sidekiq\", \"kind\": \"thing\", \"quote\": \"Sidekiq is a single process, with a configurable number of threads.\"},\n{\"name\": \"Sidekiq threads\", \"kind\": \"thing\", \"quote\": \"bundle exec sidekiq -c 15\"},\n{\"name\": \"default queue\", \"kind\": \"thing\", \"quote\": \"`default` All tasks that affect local users.\"},\n{\"name\": \"push queue\", \"kind\": \"thing\", \"quote\": \"`push` Delivery of payloads to other servers.\"},\n{\"name\": \"ingress queue\", \"kind\": \"thing\", \"quote\": \"`ingress` Incoming remote activities. Lower priority than the default queue\"},\n{\"name\": \"mailers queue\", \"kind\": \"thing\", \"quote\": \"`mailers` Delivery of e-mails.\"},\n{\"name\": \"pull queue\", \"kind\": \"thing\", \"quote\": \"`pull` Lower priority tasks, such as handling imports, backups, resolving threads, deleting users, forwarding replies.\"},\n{\"name\": \"scheduler queue\", \"kind\": \"thing\", \"quote\": \"`scheduler` Handling cron jobs, such as refreshing trending hashtags and cleaning up logs.\"},\n{\"name\": \"fasp queue\", \"kind\": \"thing\", \"quote\": \"`fasp` Management of FASP interactions with servers providing external services.\"},\n{\"name\": \"FASP\", \"kind\": \"thing\", \"quote\": \"Management of <abbr title=\\\"Fediverse Auxiliary Service Provider\\\">FASP</abbr> interactions with servers providing external services.\"},\n{\"name\": \"config/sidekiq.yml\", \"kind\": \"thing\", \"quote\": \"The default queues and their priorities are stored in config/sidekiq.yml\"},\n{\"name\": \"Puma\", \"kind\": \"thing\", \"quote\": \"the number of connections open is equal to the total threads in Puma, Sidekiq, and the streaming API combined.\"},\n{\"name\": \"PgBouncer\", \"kind\": \"thing\", \"quote\": \"Transaction pooling with PgBouncer\"},\n{\"name\": \"PgHero\", \"kind\": \"thing\", \"quote\": \"users can monitor the current usage of PostgreSQL connections through the PgHero link in the Administration view\"},\n{\"name\": \"Query Stats\", \"kind\": \"thing\", \"quote\": \"To enable \\\"Query Stats\\\" in PgHero, review the query stats guide\"},\n{\"name\": \"DevOps user role\", \"kind\": \"thing\", \"quote\": \"User roles with `DevOps` permissions in Mastodon can monitor the current usage of PostgreSQL connections\"},\n{\"name\": \"userlist.txt\", \"kind\": \"thing\", \"quote\": \"Edit `/etc/pgbouncer/userlist.txt`\"},\n{\"name\": \"pgbouncer.ini\", \"kind\": \"thing\", \"quote\": \"As long as you specify a user/password in `pgbouncer.ini` later\"},\n{\"name\": \"mastodon PostgreSQL user\", \"kind\": \"thing\", \"quote\": \"if your `mastodon` user in PostgreSQL is set up without a password, you will need to set a password.\"},\n{\"name\": \"pgbouncer admin user\", \"kind\": \"thing\", \"quote\": \"You\u2019ll also want to create a `pgbouncer` admin user to log in to the PgBouncer admin database.\"},\n{\"name\": \"Streaming defaults to one process\", \"kind\": \"statement\", \"quote\": \"By default, `sudo systemctl start mastodon-streaming` starts just one process on port 4000\"},\n{\"name\": \"Clustering complicated capacity planning\", \"kind\": \"statement\", \"quote\": \"This interacted with the other settings in ways which made capacity planning difficult\"},\n{\"name\": \"Clustering exhausted database connections\", \"kind\": \"statement\", \"quote\": \"misconfiguring the `STREAMING_CLUSTER_NUM` would exhaust your database connections by opening up a connection pool per cluster worker process\"},\n{\"name\": \"Streaming process capped at DB_POOL connections\", \"kind\": \"statement\", \"quote\": \"a single streaming server process will only use at maximum `DB_POOL` PostgreSQL connections, and scaling is handled by running more instances\"},\n{\"name\": \"Background processing keeps HTTP requests fast\", \"kind\": \"statement\", \"quote\": \"Many tasks in Mastodon are delegated to background processing to ensure the HTTP requests are fast\"},\n{\"name\": \"Each thread needs a database connection\", \"kind\": \"statement\", \"quote\": \"each thread requires a database connection, so this requires a large database pool.\"},\n{\"name\": \"DB_POOL should be at least thread count\", \"kind\": \"statement\", \"quote\": \"which should be set to a value at least equal to the number of threads.\"},\n{\"name\": \"Queue importance defines priority\", \"kind\": \"statement\", \"quote\": \"importance is defined by how much it would impact the user experience of your server\u2019s local users if the queue wasn\u2019t working\"},\n{\"name\": \"Overfilled first queue delays others\", \"kind\": \"statement\", \"quote\": \"if the first queue is overfilled, tasks in the other queues may experience delays.\"},\n{\"name\": \"Scheduler queue must run in one process\", \"kind\": \"statement\", \"quote\": \"the `scheduler` queue should never be run in more than one Sidekiq process at a time.\"},\n{\"name\": \"Separate Sidekiq processes enable parallel execution\", \"kind\": \"statement\", \"quote\": \"It is possible to start different Sidekiq processes for the queues to ensure truly parallel execution\"},\n{\"name\": \"PgBouncer solves connection exhaustion\", \"kind\": \"statement\", \"quote\": \"If you start running out of available PostgreSQL connections (the default is 100) then you may find PgBouncer to be a good solution.\"},\n{\"name\": \"Connections equal total threads\", \"kind\": \"statement\", \"quote\": \"Generally, the number of connections open is equal to the total threads in Puma, Sidekiq, and the streaming API combined.\"},\n{\"name\": \"userlist credentials need not match roles\", \"kind\": \"statement\", \"quote\": \"the values in `userlist.txt` do _not_ have to correspond to real PostgreSQL roles.\"}\n]}\n```",
+    "tokens_in": 3080,
+    "tokens_out": 3107,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0d290dcf8cda97bbbc03b24f9b25299979949fdd16667614f6ba2796639548ae": {
+    "content": "{\"mentions\": [\n{\"name\": \"PgBouncer\", \"kind\": \"thing\", \"quote\": \"Here we\u2019ll just have PgBouncer use the same username/password and database name to connect to the underlying PostgreSQL database\"},\n{\"name\": \"pgbouncer.ini\", \"kind\": \"thing\", \"quote\": \"Edit `/etc/pgbouncer/pgbouncer.ini`\"},\n{\"name\": \"PostgreSQL database\", \"kind\": \"thing\", \"quote\": \"Add a line under `databases` listing the PostgreSQL databases you want to connect to.\"},\n{\"name\": \"mastodon_production database\", \"kind\": \"thing\", \"quote\": \"mastodon_production = host=127.0.0.1 port=5432 dbname=mastodon_production user=mastodon password=password\"},\n{\"name\": \"listen_addr setting\", \"kind\": \"thing\", \"quote\": \"The `listen_addr` and `listen_port` tell PgBouncer which address/port to accept connections.\"},\n{\"name\": \"listen_port setting\", \"kind\": \"thing\", \"quote\": \"listen_port = 6432\"},\n{\"name\": \"auth_type setting\", \"kind\": \"thing\", \"quote\": \"Put `md5` as the `auth_type` (assuming you\u2019re using the md5 format in `userlist.txt`):\"},\n{\"name\": \"userlist.txt\", \"kind\": \"thing\", \"quote\": \"assuming you\u2019re using the md5 format in `userlist.txt`\"},\n{\"name\": \"admin_users setting\", \"kind\": \"thing\", \"quote\": \"Make sure the `pgbouncer` user is an admin:\"},\n{\"name\": \"pool_mode setting\", \"kind\": \"thing\", \"quote\": \"it is essential to change the `pool_mode` setting from `session` to `transaction`\"},\n{\"name\": \"max_client_conn setting\", \"kind\": \"thing\", \"quote\": \"`max_client_conn` defines how many connections PgBouncer itself will accept\"},\n{\"name\": \"default_pool_size setting\", \"kind\": \"thing\", \"quote\": \"`default_pool_size` puts a limit on how many PostgreSQL connections will be opened under the hood.\"},\n{\"name\": \"PgHero\", \"kind\": \"thing\", \"quote\": \"In PgHero the number of connections reported will correspond to `default_pool_size` because it has no knowledge of PgBouncer.\"},\n{\"name\": \"Mastodon\", \"kind\": \"thing\", \"quote\": \"Mastodon requires a different pooling mode than the default session-based one.\"},\n{\"name\": \"PREPARED_STATEMENTS setting\", \"kind\": \"thing\", \"quote\": \"In your `.env.production` file, first off make sure that this is set: PREPARED_STATEMENTS=false\"},\n{\"name\": \".env.production file\", \"kind\": \"thing\", \"quote\": \"In your `.env.production` file, first off make sure that this is set:\"},\n{\"name\": \"DB connection environment variables\", \"kind\": \"thing\", \"quote\": \"DB_HOST=localhost DB_USER=mastodon DB_NAME=mastodon_production DB_PASS=password DB_PORT=6432\"},\n{\"name\": \"db:migrate task\", \"kind\": \"thing\", \"quote\": \"You cannot use PgBouncer to perform `db:migrate` tasks\"},\n{\"name\": \"PgBouncer admin console\", \"kind\": \"thing\", \"quote\": \"psql -p 6432 -U pgbouncer pgbouncer\"},\n{\"name\": \"PgBouncer log file\", \"kind\": \"thing\", \"quote\": \"tail -f /var/log/postgresql/pgbouncer.log\"},\n{\"name\": \"PgBouncer systemd service\", \"kind\": \"thing\", \"quote\": \"sudo systemctl reload pgbouncer\"},\n{\"name\": \"Redis\", \"kind\": \"thing\", \"quote\": \"Redis is used widely throughout the application, but some uses are more important than others.\"},\n{\"name\": \"Home feeds\", \"kind\": \"thing\", \"quote\": \"Home feeds, list feeds, and Sidekiq queues as well as the streaming API are backed by Redis\"},\n{\"name\": \"List feeds\", \"kind\": \"thing\", \"quote\": \"Home feeds, list feeds, and Sidekiq queues as well as the streaming API are backed by Redis\"},\n{\"name\": \"Streaming API\", \"kind\": \"thing\", \"quote\": \"Home feeds, list feeds, and Sidekiq queues as well as the streaming API are backed by Redis\"},\n{\"name\": \"Redis cache database\", \"kind\": \"thing\", \"quote\": \"you can allocate a separate Redis database specifically for caching.\"},\n{\"name\": \"CACHE_REDIS_URL setting\", \"kind\": \"thing\", \"quote\": \"set `CACHE_REDIS_URL` in the environment, or define individual components such as `CACHE_REDIS_HOST`, `CACHE_REDIS_PORT`, etc.\"},\n{\"name\": \"Sidekiq\", \"kind\": \"thing\", \"quote\": \"Redis is used in Sidekiq to keep track of its locks and queue.\"},\n{\"name\": \"Sidekiq Redis instance\", \"kind\": \"thing\", \"quote\": \"some instances may benefit from having a separate Redis instance for Sidekiq.\"},\n{\"name\": \"SIDEKIQ_REDIS_URL setting\", \"kind\": \"thing\", \"quote\": \"you can specify `SIDEKIQ_REDIS_URL` or individual parts like `SIDEKIQ_REDIS_HOST`, `SIDEKIQ_REDIS_PORT` etc.\"},\n{\"name\": \"redis-sidekiq.service\", \"kind\": \"thing\", \"quote\": \"cp /etc/systemd/system/redis.service /etc/systemd/system/redis-sidekiq.service\"},\n{\"name\": \"redis-sidekiq.conf\", \"kind\": \"thing\", \"quote\": \"cp /etc/redis/redis.conf /etc/redis/redis-sidekiq.conf\"},\n{\"name\": \"Redis data directory for Sidekiq\", \"kind\": \"thing\", \"quote\": \"mkdir /var/lib/redis-sidekiq\"},\n{\"name\": \"mastodon-web.service\", \"kind\": \"thing\", \"quote\": \"systemctl restart mastodon-web.service\"},\n{\"name\": \"Redis Sentinel\", \"kind\": \"thing\", \"quote\": \"Redis Sentinel can be used to track your Redis instances and automatically direct clients to a new primary if one goes down.\"},\n{\"name\": \"REDIS_SENTINELS setting\", \"kind\": \"thing\", \"quote\": \"You can specify `REDIS_SENTINELS`, which is a comma-delimited list of the IP:Port combinations of sentinels\"},\n{\"name\": \"REDIS_SENTINEL_MASTER setting\", \"kind\": \"thing\", \"quote\": \"You also need to specify the name of the master you would like to connect to in `REDIS_SENTINEL_MASTER`.\"},\n{\"name\": \"Read replica (hot streaming replication)\", \"kind\": \"thing\", \"quote\": \"you may wish to set up hot streaming replication (read replica)\"},\n{\"name\": \"Transaction-based pooling\", \"kind\": \"statement\", \"quote\": \"Mastodon requires a different pooling mode than the default session-based one. Specifically, it needs a transaction-based pooling mode.\"},\n{\"name\": \"Connection lifetime per transaction\", \"kind\": \"statement\", \"quote\": \"a PostgreSQL connection is established at the start of a transaction and terminated upon its completion.\"},\n{\"name\": \"Prepared statements unusable with transaction pooling\", \"kind\": \"statement\", \"quote\": \"Since we\u2019re using transaction-based pooling, we can\u2019t use prepared statements.\"},\n{\"name\": \"PgBouncer cannot run migrations\", \"kind\": \"statement\", \"quote\": \"You cannot use PgBouncer to perform `db:migrate` tasks, but this is easy to work around.\"},\n{\"name\": \"PostgreSQL database must never be lost\", \"kind\": \"statement\", \"quote\": \"unlike the loss of the PostgreSQL database - never lose that!\"},\n{\"name\": \"Redis queue data is important\", \"kind\": \"statement\", \"quote\": \"that's important data you wouldn't want to lose (even though the loss can be survived\"},\n{\"name\": \"Cache Redis can disable background saving\", \"kind\": \"statement\", \"quote\": \"it is possible to disable background saving to disk, as data loss on restart is not critical in this context\"},\n{\"name\": \"Cache Redis should limit memory and set eviction\", \"kind\": \"statement\", \"quote\": \"consider setting a maximum memory limit and implementing a key eviction policy.\"},\n{\"name\": \"Small performance gain from separate Sidekiq Redis\", \"kind\": \"statement\", \"quote\": \"Although in general the performance gain is not that big, some instances may benefit\"},\n{\"name\": \"Restart web and Sidekiq together after Redis change\", \"kind\": \"statement\", \"quote\": \"Ensure that you restart both web and Sidekiq (otherwise, one of them will still be working from the wrong instance)\"},\n{\"name\": \"Redis outage can take down the instance\", \"kind\": \"statement\", \"quote\": \"if that instance goes down it can bring the entire Mastodon instance down as well.\"},\n{\"name\": \"Sentinel failover after one minute unreachable\", \"kind\": \"statement\", \"quote\": \"By default Sentinel will set an instance as down and select a new master after a minute of the current master being unreachable\"},\n{\"name\": \"Reduce PostgreSQL load with read replicas\", \"kind\": \"statement\", \"quote\": \"To reduce the load on your PostgreSQL server, you may wish to set up hot streaming replication (read replica).\"}\n]}",
+    "tokens_in": 3771,
+    "tokens_out": 3656,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "62f27d8c120c26b97d6bf0a69e1a555e01d554aa2df8d152cf04011e2d8d89d3": {
+    "content": "{\"mentions\": [\n{\"name\": \"Mastodon\", \"kind\": \"thing\", \"quote\": \"Mastodon has built-in replica support starting with version 4.2.\"},\n{\"name\": \"Read replica support\", \"kind\": \"thing\", \"quote\": \"some queries will be directed to your read-only replica, when possible, using Rails's built-in replica support\"},\n{\"name\": \"Rails built-in replica support\", \"kind\": \"thing\", \"quote\": \"using Rails's built-in replica support\"},\n{\"name\": \"Sidekiq\", \"kind\": \"thing\", \"quote\": \"You can use the same configuration for every service (Sidekiq included)\"},\n{\"name\": \"REPLICA_DB_HOST\", \"kind\": \"thing\", \"quote\": \"REPLICA_DB_HOST\\nREPLICA_DB_PORT\"},\n{\"name\": \"REPLICA_DB_PORT\", \"kind\": \"thing\", \"quote\": \"REPLICA_DB_HOST\\nREPLICA_DB_PORT\"},\n{\"name\": \"REPLICA_DB_NAME\", \"kind\": \"thing\", \"quote\": \"REPLICA_DB_NAME\\nREPLICA_DB_USER\"},\n{\"name\": \"REPLICA_DB_USER\", \"kind\": \"thing\", \"quote\": \"REPLICA_DB_NAME\\nREPLICA_DB_USER\"},\n{\"name\": \"REPLICA_DB_PASS\", \"kind\": \"thing\", \"quote\": \"REPLICA_DB_PASS\\nREPLICA_PREPARED_STATEMENTS\"},\n{\"name\": \"REPLICA_PREPARED_STATEMENTS\", \"kind\": \"thing\", \"quote\": \"`REPLICA_PREPARED_STATEMENTS` is an optional override for the `PREPARED_STATEMENTS` value.\"},\n{\"name\": \"REPLICA_DB_TASKS\", \"kind\": \"thing\", \"quote\": \"`REPLICA_DB_TASKS=false` will connect to an replica database without any database management tasks\"},\n{\"name\": \"REPLICA_DATABASE_URL\", \"kind\": \"thing\", \"quote\": \"you can also use `REPLICA_DATABASE_URL` if you want to configure them all using the same variable\"},\n{\"name\": \"PREPARED_STATEMENTS\", \"kind\": \"thing\", \"quote\": \"`REPLICA_PREPARED_STATEMENTS` is an optional override for the `PREPARED_STATEMENTS` value.\"},\n{\"name\": \"Streaming API server\", \"kind\": \"thing\", \"quote\": \"The streaming API server does not issue writes at all, so you can connect it straight to the replica\"},\n{\"name\": \"Makara driver\", \"kind\": \"thing\", \"quote\": \"Use the Makara driver in the web and Sidekiq processes, so that writes go to the master database, while reads go to the replica.\"},\n{\"name\": \"config/database.yml\", \"kind\": \"thing\", \"quote\": \"You will have to use a separate `config/database.yml` file for the web processes\"},\n{\"name\": \"Stock config/database.yml\", \"kind\": \"thing\", \"quote\": \"Make sure the sidekiq processes run with the stock `config/database.yml` to avoid failing jobs and data loss!\"},\n{\"name\": \"PostgreSQL servers\", \"kind\": \"thing\", \"quote\": \"Make sure that the URLs point to the correct locations for your PostgreSQL servers.\"},\n{\"name\": \"PgBouncer\", \"kind\": \"thing\", \"quote\": \"You could have a locally-installed PgBouncer with a configuration to connect to two different servers based on the database name\"},\n{\"name\": \"Primary and replica database connections\", \"kind\": \"thing\", \"quote\": \"\\\"mastodon\\\" going to the primary, \\\"mastodon_replica\\\" going to the replica\"},\n{\"name\": \"Web/Puma servers\", \"kind\": \"thing\", \"quote\": \"Scaling your deployment to provision multiple web/Puma servers behind one of these virtual load balancers\"},\n{\"name\": \"Virtual load balancer\", \"kind\": \"thing\", \"quote\": \"Cloud providers like DigitalOcean, AWS, Hetzner, etc., offer virtual load balancing solutions that distribute network traffic across multiple servers\"},\n{\"name\": \"Web/Puma health endpoint\", \"kind\": \"thing\", \"quote\": \"- **Web/Puma:** `/health`\"},\n{\"name\": \"Streaming API health endpoint\", \"kind\": \"thing\", \"quote\": \"- **Streaming API:** `/api/v1/streaming/health`\"},\n{\"name\": \"Content retention settings\", \"kind\": \"thing\", \"quote\": \"review the settings under **Administration** > **Content retention** and set them to values appropriate for your server and users\"},\n{\"name\": \"Cleanup task\", \"kind\": \"thing\", \"quote\": \"The cleanup task runs via the background job scheduler, and does not need manual triggering or cron settings.\"},\n{\"name\": \"Background job scheduler\", \"kind\": \"thing\", \"quote\": \"The cleanup task runs via the background job scheduler\"},\n{\"name\": \"Media cache retention setting\", \"kind\": \"thing\", \"quote\": \"The media cache retention setting controls how long media from remote users is cached on your server\"},\n{\"name\": \"User archive retention period\", \"kind\": \"thing\", \"quote\": \"The user archive retention period controls how long backups generated by your own users are kept\"},\n{\"name\": \"Replica lag threshold\", \"kind\": \"statement\", \"quote\": \"If your replica is lagging behind for more than a few seconds, then the app will stop sending it queries until it catches up.\"},\n{\"name\": \"Sidekiq must not use replicas\", \"kind\": \"statement\", \"quote\": \"Read replicas are currently not supported for the Sidekiq processes, and using them will lead to failing jobs and data loss.\"},\n{\"name\": \"Replica connection without management tasks\", \"kind\": \"statement\", \"quote\": \"`REPLICA_DB_TASKS=false` will connect to an replica database without any database management tasks such as schema management, migrations, seeds, etc.\"},\n{\"name\": \"Replica prepared statements default\", \"kind\": \"statement\", \"quote\": \"By default it is set to true if `PREPARED_STATEMENTS` is not set.\"},\n{\"name\": \"Multiple replicas allowed\", \"kind\": \"statement\", \"quote\": \"You can add multiple replicas.\"},\n{\"name\": \"Load balancer must monitor backend health\", \"kind\": \"statement\", \"quote\": \"you need to configure your load balancer to monitor the health of the backend web/Puma nodes, otherwise you may send traffic to a service that is not responsive.\"},\n{\"name\": \"Consistent performance through scaling\", \"kind\": \"statement\", \"quote\": \"Scaling your deployment to provision multiple web/Puma servers behind one of these virtual load balancers can help provide more consistent performance\"},\n{\"name\": \"Reduced downtime during maintenance\", \"kind\": \"statement\", \"quote\": \"decrease downtime when performing maintenance or upgrades\"},\n{\"name\": \"Health endpoint expected response\", \"kind\": \"statement\", \"quote\": \"These endpoints should both return an HTTP status code of 200, and the text `OK` as a result.\"},\n{\"name\": \"Prevent runaway growth of stored assets\", \"kind\": \"statement\", \"quote\": \"To prevent runaway growth of stored assets, review the settings under **Administration** > **Content retention**\"},\n{\"name\": \"Cleanup runs without manual triggering\", \"kind\": \"statement\", \"quote\": \"does not need manual triggering or cron settings.\"}\n]}",
+    "tokens_in": 2373,
+    "tokens_out": 3376,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "01f44dfcfbaa344291ffa1675aab00fcd1e55778ab2ea21b9380254797addabd": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
+    "tokens_in": 19946,
+    "tokens_out": 334,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0d04e0b53f20ad2c8080fd89d9dd4c2a1485ca24816cf2d68be632bdae612226": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
+    "tokens_in": 20229,
+    "tokens_out": 458,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0c1d2398752021346b92356da27a9c031751123aab12bf5d12e057afd14fa79d": {
+    "content": "{\"class\": \"technology.technologyfunction\", \"confidence\": 0.5}",
+    "tokens_in": 20010,
+    "tokens_out": 357,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ed621d090f20fcc18945aa92a915fc69bd135bf0d5978b3197a4bfceadc09cf2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20272,
+    "tokens_out": 473,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "872f61dcfe044a83200b6f14232fbc38271d21059571c1bc15b4ad68c8858bcb": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.45}",
+    "tokens_in": 19970,
+    "tokens_out": 541,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b98837a5d8d264c7f24b318c2715d5a3c1e4e61f41c4e7bf4b400f75e166429f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20045,
+    "tokens_out": 262,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cb48685684158fff8000f2494e0ad7fc6974c9a88c5f60688b87d71a5f4750ec": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20055,
+    "tokens_out": 196,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ae2bbae627423c15aba6eed5fa4b46f7d4c1992b30867c57f1e29b4ff13a5004": {
+    "content": "{\"class\": \"technology.technologyinterface\", \"confidence\": 0.45}",
+    "tokens_in": 20278,
+    "tokens_out": 351,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cc42a8712956b8e43bcbec0499e6625549916e6d07127568831b8cda820586e4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20309,
+    "tokens_out": 228,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f2c4b28eb3fd1195b1a15945afae479fe1a985ae6ada2e554ff208fc4b42a80d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20311,
+    "tokens_out": 139,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d906eed9ef16167dc13474381e2fdb11b75071b861583a1f2dedc5c543a03eb7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20325,
+    "tokens_out": 151,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9666f2e799d437609c6476b597639ed944f95ac2dfdd530e7e5a6b59df0a16f1": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
+    "tokens_in": 20159,
+    "tokens_out": 199,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "83575e647c6cb69b3fed9f89c2fbfc57e6b8dbbc7f0c7174ed896c1e24b8d5b5": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
+    "tokens_in": 20290,
+    "tokens_out": 372,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6072c20f3a4e82d643a3626bbe640b26be0db62775377da0334c43d526576f1d": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.8}",
+    "tokens_in": 20113,
+    "tokens_out": 118,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "dba574e910ee6a472df6f637f54ee607be233c3ed7c2a5d01ae1eb640ae57abc": {
+    "content": "{\"class\": \"apm.metricinstrument\", \"confidence\": 0.7}",
+    "tokens_in": 20386,
+    "tokens_out": 152,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c354c07b0687bd3d99cf863f849e69db1d4123ccc6d9f603d1ecfa0614db63ba": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.6}",
+    "tokens_in": 20305,
+    "tokens_out": 179,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6192b54520ea6d3953daa428c66d2327d1827e3398abd83367b3044ad78e7f48": {
+    "content": "{\"class\": \"apm.metricinstrument\", \"confidence\": 0.82}",
+    "tokens_in": 20307,
+    "tokens_out": 119,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "47ac28e28560e32841c1df5107635164fe8821ac19476fa072e466dbcd6f5b4f": {
+    "content": "{\"class\": \"technology.technologyinterface\", \"confidence\": 0.6}",
+    "tokens_in": 20342,
+    "tokens_out": 253,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "353a2079692cd214e68f6a2399b5ea8762beec28381d49fff1a669ed419f0d32": {
+    "content": "{\"class\": \"apm.metricinstrument\", \"confidence\": 0.7}",
+    "tokens_in": 20386,
+    "tokens_out": 157,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "109d0e5cdc0b563e03e73558fd31d3104b1d235f22bd29a32525090819f974aa": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.45}",
+    "tokens_in": 20111,
+    "tokens_out": 313,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ceeb0ce81f44f23f4c2a9c26053554011fe97d009cb02e6bdd35edfa7fe90346": {
+    "content": "{\"class\": \"apm.metricinstrument\", \"confidence\": 0.85}",
+    "tokens_in": 20338,
+    "tokens_out": 180,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f50c3c97ad97542ef18de79d0ac971c0be5805c9d237d37935b9dd77bf3dd69c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19998,
+    "tokens_out": 362,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e10dc5325d4ca40cfa8d90e47643728f6e7fa91c97de9259e67798791fce2377": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20064,
+    "tokens_out": 98,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "177a99b2c14e3c7b562af5eaafb7106c6435abbe92473cdf0bee1b9368a20423": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20109,
+    "tokens_out": 178,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8b9a2fdf78ccc425f2da5c9ebed70f5fd906793335209419cf16e6700f677732": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20126,
+    "tokens_out": 215,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f3ced8049d589d76f837cb0f3a4a9b7643de702864d4640c05bc2f501d454043": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20103,
+    "tokens_out": 81,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a76ae696f00d6e59235c3376d696a16f19ec9a9ab08176de7ab42f864a117292": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20164,
+    "tokens_out": 359,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "94e868dbf566620f716d559eb9b0e9abb33368ad2d8cb84cf70a71a292e14010": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20159,
+    "tokens_out": 184,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6fdbd55d52e7eb7c34651a870d296ee59afc0e11b2fc0c8d48d493553b898bb6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 20319,
+    "tokens_out": 369,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2429ab09d4a4ff8213f421bae81d7447acdb5d1a180a2436301879cd5918566e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20382,
+    "tokens_out": 103,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9e0a4575de56c9390d6db8a14079b8b2d13543613fd478f4c13944524c2049f2": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20329,
+    "tokens_out": 167,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bbea28737f6bc13225dde4c57e45565d2c87f919933b87291c890adddbd4147d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20317,
+    "tokens_out": 186,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3feb23be4b0a760f8561f7914981762fc86aca4bc02dbef5b58182d290c9967f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20170,
+    "tokens_out": 225,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "04980a1854d50b21d7cea0ede534cf4300ea89cddd5f1ee5669adfb3b0dd41ca": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.8}",
+    "tokens_in": 19974,
+    "tokens_out": 248,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f517fcfb7864acebb46cace7dcc598d5a443142e5368dfd8dadbf3d33e0617e8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20233,
+    "tokens_out": 247,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4938a691b5483b704fda9697eb2e022aade123c82e23525213b144d2d12a707c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20062,
+    "tokens_out": 207,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d6ea55329f7696958a548d46d3011ac53abbd9cc363b55601a0e68ae103f39a7": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
+    "tokens_in": 20007,
+    "tokens_out": 534,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "78eda09f1455618f63ea688c677bc0e59123cee3a36a21e3fecf93c5398169d8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20346,
+    "tokens_out": 180,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f5a17ab567b2018536f185a6b9e733219a1ac46cbf5008e56917382819b391b5": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.85}",
+    "tokens_in": 20039,
+    "tokens_out": 91,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e2cf7e79a9189b7d721da91ee1754ff019822517782d95dd27f00f1f97babeef": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
+    "tokens_in": 20308,
+    "tokens_out": 251,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ea0d181e4974434ec2bbdcedda586fcc44f9fe18c7b97ed5c4a8f57717ca3eea": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20343,
+    "tokens_out": 457,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "db88c90975d15e85609c30cf7b2e686737f36dd9aec971ccff3ddc4e7377f801": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20308,
+    "tokens_out": 148,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8dfcf69cd6b3ad7f5c9bd65695c252be754c5dbb4a83dea8b0a3c3f170135521": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 19916,
+    "tokens_out": 212,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d91f20131c7bb752e2d04fc6788b20b4490292cb17b0810b4a2ded62fe780f5a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19918,
+    "tokens_out": 139,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3719841c16a6af23d26ea26b4faefe2e9b5c8562ff9e4d06e20239f6d794b6e4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19918,
+    "tokens_out": 111,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "592368b0db47ffe189cf86e25bd09df3add7826ddd153ebb806849bf6ed40fda": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19917,
+    "tokens_out": 74,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "221660dc914f1db104713df7cc6debe700aff4232981258a1e1dfc127258132c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19919,
+    "tokens_out": 150,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c17aa556389f52bbb0907e8d39e869d233f19557303fc4617e5f769cce1350c5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19918,
+    "tokens_out": 92,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ab3f1844df6ddb69814981ae166ef4bb709bb71d5b2b9cb88a1315a57ea4a6e9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20400,
+    "tokens_out": 342,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "617363128a2436d3e408d62b214c66e6a58c07f90411f35dbc5f68b1caee012c": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.75}",
+    "tokens_in": 20356,
+    "tokens_out": 147,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9fd325a2340a304f5d4eddcfcd19af91ab1be589df86d2c8b884d042b6e9180c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20461,
+    "tokens_out": 180,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "04b9c2112f948f051ba992b7bfeed9c9a72373b5865b538e22bb1b5a297af894": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20424,
+    "tokens_out": 173,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3ad42ea54ad79b18a4d2f567812c5da354cd6de6a60c0b13963c2e085bd98f3f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20531,
+    "tokens_out": 125,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7683ccdbc673ef2c7e69d5e5e079475c99f9bafa5c06b1a43a7eb567c1138b36": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20433,
+    "tokens_out": 263,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "853ff5abecbf70c95670086ba3593dc2ba43c53d9727c65929ff38ee1be34412": {
+    "content": "{\"class\": \"security.role\", \"confidence\": 0.8}",
+    "tokens_in": 20441,
+    "tokens_out": 127,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ae7b290a25152e5ca844d6643d92c419236577e88803165f4a280551b023d6db": {
+    "content": "{\"class\": \"security.actor\", \"confidence\": 0.6}",
+    "tokens_in": 20494,
+    "tokens_out": 138,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5b911d5c6e40e090785f7dd040fb3d36e3918340e532c3670d638f7ae29626f4": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.8}",
+    "tokens_in": 20436,
+    "tokens_out": 113,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "23cbe681983c71e2f235e226fb0f67b2eb3405a772c47844155092dc90b051b5": {
+    "content": "{\"class\": \"security.actor\", \"confidence\": 0.72}",
+    "tokens_in": 20182,
+    "tokens_out": 119,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5711b6c382ef987e8ae5ae6746462c35d17cad3f87feaaf00093ee4ceb70fdca": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20340,
+    "tokens_out": 209,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f329ccb23396a9b0375c88da717cba3a810ce1fda085a67b70bf58be6bacd040": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19978,
+    "tokens_out": 231,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4dd2d5dfcab06954ec730b37d357ed19b7fd872438ed08418a8bcf137b4b8649": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20233,
+    "tokens_out": 213,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f8709d742efeddb3f05dd7aadaf7fc1e85ee0f01f53082e0efbf1ab6b839f18d": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20081,
+    "tokens_out": 180,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1964d32010e3c945fccdd6ad65d512b3ce4c7d0ffadb90ec92e64e60c40b5f31": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 20310,
+    "tokens_out": 408,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f307fe1a0945ee689cad4588e3cd51fd03e488349656ef982f7cd72d183d0113": {
+    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.5}",
+    "tokens_in": 20350,
+    "tokens_out": 360,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ba5320c8ed980995f80b217f3f383cdf87ab68b457d010ce6324d564f107e547": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20387,
+    "tokens_out": 149,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "76777b7adb089b4b587e5e688346280e4edf71c775f522d7d179a0d6f31ebe6c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20379,
+    "tokens_out": 174,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fe5a34079498e27d723c29fb0ab744b7a1b8703c36c7328875d2776079877f2a": {
+    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.6}",
+    "tokens_in": 20424,
+    "tokens_out": 165,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0a6a9b131db26d2b09509c27066d3b6cdc0ef0495e1e8dba27bb2e3e8408e54e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20360,
+    "tokens_out": 214,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b8e1d1c48b88ae4e2f63f4c74d7f2cd1765e08cf448c5b7c0d99d2195b596794": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
+    "tokens_in": 20472,
+    "tokens_out": 490,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "46236b8aa65ba349b6cee48ad22f1e0529f7a3b94157b368aa57224888acd93e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20424,
+    "tokens_out": 254,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "23b0fe14115eef56be98c5b64d7a9b43bd409dcc3d707a282605d375b5bc4375": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20474,
+    "tokens_out": 19,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5c481640370747c81c1e6f57e12f9b370c8d26e50190c33cc2add3ef8418e45c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20424,
+    "tokens_out": 97,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a272b6082ca0fbb7439dd3a0b0fd2a6b12fd9a3bb41a5efad751c6b174e7e4ef": {
+    "content": "{\"class\": \"data-store.database\", \"confidence\": 0.8}",
+    "tokens_in": 20062,
+    "tokens_out": 133,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ec51202460c072ffb104a6334692dc6b536ab22ef82646ecdc0a732eff2b2e77": {
+    "content": "{\"class\": \"technology.technologyinterface\", \"confidence\": 0.6}",
+    "tokens_in": 20192,
+    "tokens_out": 363,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fc572ba3139c75b6ad66799586ffca621bd5075d002e987cfc26f707554a4d71": {
+    "content": "{\"class\": \"technology.technologyinterface\", \"confidence\": 0.6}",
+    "tokens_in": 20193,
+    "tokens_out": 292,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ffbd78b53e4a470f3d7da633f1e77f0927e07ff38ff8a8111ef496fc4781d065": {
+    "content": "{\"class\": \"data-store.database\", \"confidence\": 0.8}",
+    "tokens_in": 20161,
+    "tokens_out": 152,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cd840ddc2ab91a1f463083cccd81c6782dc4880ae81da5a5994144f50f0554a2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.45}",
+    "tokens_in": 20269,
+    "tokens_out": 410,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4a5ae82e5ae663050a829915abc8053e2e67e19ed53bb3ef5a15cad68642b02e": {
+    "content": "{\"class\": \"security.authenticationconfig\", \"confidence\": 0.7}",
+    "tokens_in": 20260,
+    "tokens_out": 184,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cd18d26f9649bb28b121408f946ac9b68320f304608b432aa217d06010eab622": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20520,
+    "tokens_out": 140,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1b3df04cca040bc2a11e37031fc947c45ec2f610a42ad14e324acfce0b0dbaad": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20499,
+    "tokens_out": 259,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "fc1c2559252903a0f366150a08ecbcf2660e45e6753f40264f21c16024198a95": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20433,
+    "tokens_out": 255,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6da31053fa1c08b9d39a5fe46ea0ca2d717f1c68a3be8f292e31d31b3a035fa2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19995,
+    "tokens_out": 90,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a69af6c01cbcdb83a7d516a45444dacf048e9241fb542cfa7d8257424878a1ad": {
+    "content": "{\"class\": \"technology.technologyinterface\", \"confidence\": 0.5}",
+    "tokens_in": 20470,
+    "tokens_out": 320,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "741488aa6616ce58990c08c98eff3cae60cac40efdc45672bf529ee6b976ee9f": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.45}",
+    "tokens_in": 20504,
+    "tokens_out": 238,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ced57aa2b2a6e7d9dfd6bdb8f97892eb8add3320ea248d260555cd9596ff3dd2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 20500,
+    "tokens_out": 306,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7bc3f1454740701840cbc37c323f0d0f162d214d73763f5831c62549b5920cb9": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
+    "tokens_in": 20510,
+    "tokens_out": 120,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "076aa8b4414fb06df7ffc9c32a1c35fcd6087999d6aa9d693297e395a8276b09": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20545,
+    "tokens_out": 161,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "476bb0a576448ff93aa448de222d1c565f4501a4ecb961bebf8efcd3414a2c2a": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.55}",
+    "tokens_in": 20498,
+    "tokens_out": 197,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a8ed9b1d2292dea46cf3222a4d10f2b9db2c213863c55f95f6fded2ef6a3f517": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20486,
+    "tokens_out": 363,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2ce2fcfc1c9a67115ee55742c2ed3beec04a054062f4c279c194f5a93dbec508": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20485,
+    "tokens_out": 188,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3374a732f300a6b4da0b33af67090e155f6d547ceba35bfa81b12a9f0e9125b0": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20534,
+    "tokens_out": 459,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f2da99f06636af23cf1a859848eed6ed64f2497f1b902af8fc3542128e23bcd5": {
+    "content": "{\"class\": \"application.applicationservice\", \"confidence\": 0.45}",
+    "tokens_in": 20486,
+    "tokens_out": 270,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0102300b06429725ed365f061d6e53b8431947bd56cfbb5f83e0015ba0ac54d5": {
+    "content": "{\"class\": \"data-store.database\", \"confidence\": 0.6}",
+    "tokens_in": 20470,
+    "tokens_out": 246,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a9de7f572964aac6f4bb2168c6230ae0f85153919268f5cd44750ee85976921a": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.8}",
+    "tokens_in": 20565,
+    "tokens_out": 134,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3cf27a0389d2eb6296fde76d0a7bdf9680193505d1da81f757f09622a5e14b0f": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.55}",
+    "tokens_in": 20531,
+    "tokens_out": 369,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7963fba5a4e90469f0bc95bf90a4d44d5ac13a73dc8edf20cea5fe2066033d43": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20601,
+    "tokens_out": 130,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5349a838c094bf640323fa7948939d0d00149e104eee31f56f024772b8392922": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.35}",
+    "tokens_in": 20542,
+    "tokens_out": 409,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c21b9aa5faa001b25ee269ec83fa1e58c3d9b1709e7b8ce30b01803d0412dadb": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.7}",
+    "tokens_in": 20577,
+    "tokens_out": 269,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4ce80a232cb788e86b9002b60dc17e93e63468bd11957af3ad9ce462925503c4": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.4}",
+    "tokens_in": 20498,
+    "tokens_out": 447,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "42f662709eaa9338c383cc0a1bcd518584e9b744c29711f66495105c6ade39b3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20336,
+    "tokens_out": 278,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "96d2b7d723a24d633bbcd3cbd751e7110137689f6fce520295f742812c0e5df5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20248,
+    "tokens_out": 191,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "de62aa5d13a55e3e7c1864427d95c8c1bccd7ae76e0f72ed1889009a58692bd6": {
+    "content": "{\"class\": \"data-store.database\", \"confidence\": 0.45}",
+    "tokens_in": 19977,
+    "tokens_out": 363,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1fd6824c724469f0a5efc545ded56fd95eca0ec2f965a693a7e241cc25206001": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20368,
+    "tokens_out": 257,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ed2b509fa57c1658e727b80c59a5a2c0268a1380ddfc7d4e2f29283e771beea9": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.8}",
+    "tokens_in": 20386,
+    "tokens_out": 167,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "811b855459698a845d2c46f3e72ef5c6e6046f4c2b5ccd4ad31902e508eee5d4": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20404,
+    "tokens_out": 121,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "37a20abd1e813e5bc6a82d6743098180d07d5a19e708b9c0366abd9572bb5694": {
+    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.5}",
+    "tokens_in": 20531,
+    "tokens_out": 151,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f55fe6056203a92dbaf3b8155fce9d2d71787615720eee83ca349a2df46cb380": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20525,
+    "tokens_out": 166,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a45d18f83c101dff451e5b3a8cdda406a3c7a5bc17aa88990b910e09bc5b93fe": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20491,
+    "tokens_out": 100,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "247a4cbaadee2a857e736355ac6d20011224a2bf379af791d05353443995e2c8": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20500,
+    "tokens_out": 281,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a518d7e64a0d08979aec8665df75f6497595cc3e62245e749421aa6afd131892": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20535,
+    "tokens_out": 314,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d250fe28752bd90f7dda7528f6a1620a0b847b4f4a6b0d899bc652d39fe23140": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20519,
+    "tokens_out": 232,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f655b33858e038d6803054d31a5a6fc4196c63e71f4b82d19c250533a6e3b9b8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20415,
+    "tokens_out": 181,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7a028f95cb198139423340e52dae39899413340fed1cd839f846b638afd3404f": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.4}",
+    "tokens_in": 20518,
+    "tokens_out": 380,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "cda489b83a09c671839e6322ddeed688b3525c8eb301c31526025e49eff40feb": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20556,
+    "tokens_out": 161,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "91dd9c767d44b307edf30f99f6413daed7cfd87477fc6b71fa472dbcb177b5ee": {
+    "content": "{\"class\": \"technology.technologyfunction\", \"confidence\": 0.4}",
+    "tokens_in": 20192,
+    "tokens_out": 361,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0e36aaa5e82308be26261b562f529c8965384d8fb91d4b5140f24cd5aef4dc4d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20019,
+    "tokens_out": 408,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "356d4b2e7c1c4b2d571f2883d79ceafd12f7d8807574689544829662f6d079ea": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20080,
+    "tokens_out": 124,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e2d4d7f32ac263e2d1182c6854cb0c4ee2fe2366047c756fcac73e08f70bbd23": {
+    "content": "{\"class\": \"product.softwarecapability\", \"confidence\": 0.5}",
+    "tokens_in": 20095,
+    "tokens_out": 169,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8affcb1e189da6f9c85e737964bb68afd52ae3b0a63183529ac3caee6e058ebc": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20168,
+    "tokens_out": 190,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9c0c26ba75fb1b2f45a68c045573260c7d924d313fb68e72c26127b9abaeda0d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20168,
+    "tokens_out": 137,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7aa43b72dbc06e029f040ca0d2c79b752f9c0c6b89eb7ecaf5ce946c1bab025c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20176,
+    "tokens_out": 258,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "feffe3fa32c82befbd9e154d66a10eef882ca441f237c89627f0217f85b53784": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.75}",
+    "tokens_in": 20177,
+    "tokens_out": 236,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "22c86e05a3cb05daf935299473a8efc24bd785a25b82b4443e3f8cf3767d1ed3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20245,
+    "tokens_out": 97,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "94c3a2c75f4c3b83988cf088622af4ecc7462f2264a970c8bc56a2e52a14bd1b": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.6}",
+    "tokens_in": 20437,
+    "tokens_out": 248,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a3a384a09c8f7df4eb11c2af2ac51f15edb32943d2a710f1c07d05bde28233e6": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20364,
+    "tokens_out": 219,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "0679e26e97d794b093da77a165ad6ddd52cc6673dba362664f03ead0b98e5259": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20198,
+    "tokens_out": 206,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bbc8c8ad60e6c77b62d6f6636cff6a6bf03c843972a6c6df5c664cda4c95f30e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20283,
+    "tokens_out": 198,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "855f2f1bf80f9e92aafccb82bd045f4d285a679777b8aa42bcc045862cec494a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20358,
+    "tokens_out": 130,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "527a0c2aa1c2da21890d66e52822b53a8b41320c0ec3c3495539cad82ecd1498": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.8}",
+    "tokens_in": 20407,
+    "tokens_out": 135,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ade04c96df6ecef8869161e0728f061354323d3e669e19f93f948fd40bad99ad": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
+    "tokens_in": 20373,
+    "tokens_out": 146,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8007398877d0983f7c706ad565609db937ce0df775e8480b8ff44279a0013211": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.5}",
+    "tokens_in": 20449,
+    "tokens_out": 310,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f95775ac23e565dc318a6b3c55899f332af3234cb875e2e153cdcfa590a44420": {
+    "content": "{\"class\": \"technology.node\", \"confidence\": 0.7}",
+    "tokens_in": 20344,
+    "tokens_out": 195,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "689b284e29a7e5c1edc23395e6a26400cec3878ac693609e091c8a6a3e23553a": {
+    "content": "{\"class\": \"technology.path\", \"confidence\": 0.5}",
+    "tokens_in": 20330,
+    "tokens_out": 184,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "09978c309aaad51c6a4a90b1ae2c5c53fd1cb732895caeefabb854acb425b0a9": {
+    "content": "{\"class\": \"data-store.database\", \"confidence\": 0.5}",
+    "tokens_in": 20345,
+    "tokens_out": 219,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "3c424e334835a8f444f968ab445d983c5c0ea95bb2f568d0860ad0ea2cc834de": {
+    "content": "{\"class\": \"technology.technologyinterface\", \"confidence\": 0.5}",
+    "tokens_in": 20136,
+    "tokens_out": 364,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2d1dca26286a07ee0bc82ea955147c7374ed691630d8d1edb01aeb47f2d463e9": {
+    "content": "{\"class\": \"technology.technologyinterface\", \"confidence\": 0.5}",
+    "tokens_in": 20138,
+    "tokens_out": 430,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8cc1916e6fafc82d39765d86f5180dd2bc75fef57d85d7ed3f3940bbcce4c34e": {
+    "content": "{\"class\": \"technology.technologyservice\", \"confidence\": 0.6}",
+    "tokens_in": 20394,
+    "tokens_out": 292,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1cd5824d81a3881791511684997ed8f27c294807c6075deb8e08cb59b3ebb747": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19982,
+    "tokens_out": 220,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "026199659745d6aca1dab838ae8a68759488bc67048e786af112514ead345a5f": {
+    "content": "{\"class\": \"data-store.retentionpolicy\", \"confidence\": 0.5}",
+    "tokens_in": 20047,
+    "tokens_out": 374,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "61b94fd75cd203f3fe747998ad92eabd129decbda331474701395e5ad2bfa159": {
+    "content": "{\"class\": \"technology.technologyprocess\", \"confidence\": 0.5}",
+    "tokens_in": 19996,
+    "tokens_out": 251,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "06fabf855bef5da74df63f930001631de0e00af5c420eac7564ef8d03bf12c54": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 20143,
+    "tokens_out": 432,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "acc606836e6d482bdf6cee92b8c6a94d24b86884ca957e7ae5b03d9b573c72de": {
+    "content": "{\"class\": \"data-store.retentionpolicy\", \"confidence\": 0.5}",
+    "tokens_in": 19958,
+    "tokens_out": 261,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ce945fa3b60e806177303169f71b82823cd96227d1499c735bbf5a8cd8434355": {
+    "content": "{\"class\": \"data-store.retentionpolicy\", \"confidence\": 0.6}",
+    "tokens_in": 19925,
+    "tokens_out": 192,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "1033e34b87f3c23b42c56e9db14ac27ba1196d951eb7354aea35d55d98d8129a": {
+    "content": "{\"class\": \"motivation.constraint\", \"confidence\": 0.6}",
+    "tokens_in": 20461,
+    "tokens_out": 138,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f380fa06ac6f47c0f5fdcecfabfd00196ef1adf30cef58e42d0f4a26b5d12fbc": {
+    "content": "{\"class\": \"data-store.database\", \"confidence\": 0.4}",
+    "tokens_in": 20310,
+    "tokens_out": 402,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d0f762588c1d0e65a214c8d2a3fc43749bde6f6eda58aef379615aeccb223326": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20365,
+    "tokens_out": 221,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c6beb6e2bfa8b9f5c6ac78ae664a404e2985be4c09d7d208d663ad7d53e25d05": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 20244,
+    "tokens_out": 144,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "87452a410ddb62753db69d560ee43b64ec596995be798fce896cbd03c4c23a0e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20316,
+    "tokens_out": 139,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f9a35d8835d99e2946321ad01575f0d11b1c88dea58788cc6c9bf9e5d0ca8698": {
+    "content": "{\"class\": \"motivation.value\", \"confidence\": 0.5}",
+    "tokens_in": 20274,
+    "tokens_out": 351,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f88cfa8169b2626ce7dff0a7522862eff9be8a0fafae705eb27c3d855a3ff39e": {
+    "content": "{\"class\": \"motivation.value\", \"confidence\": 0.5}",
+    "tokens_in": 20368,
+    "tokens_out": 230,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b4ec78ea48202a41ad43a46509322a41489bba48f34a3ccdffe7e931531a36f6": {
+    "content": "{\"class\": \"api.response\", \"confidence\": 0.5}",
+    "tokens_in": 20129,
+    "tokens_out": 208,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b39a3b38a37d431d3d1962e292c8503fbd56761745bf0723625da2b4799ad83a": {
+    "content": "{\"class\": \"technology.technologyprocess\", \"confidence\": 0.4}",
+    "tokens_in": 19971,
+    "tokens_out": 509,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "8f9b08eb61c0a42287a5e4a8bc1b8459557b5326e9f5368ef11be2a0bb2678cd": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.5}",
+    "tokens_in": 20071,
+    "tokens_out": 198,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "266bfa6ce8cc620d06c1041e06ab227619c889ac118aa1cec9c5d404be5c1d5f": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"mastodon_streaming_connected_clients metric\", \"label\": \"mastodon_streaming_connected_clients metric\"},\n      \"predicate\": {\"property_definition_id\": \"monitors\", \"label\": \"monitors\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Streaming API process\", \"label\": \"Streaming API process\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1500, \"text_offset_end\": 1600, \"raw\": \"`mastodon_streaming_connected_clients`: This is the number of connected clients, tagged by client type (websocket or eventsource)\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"mastodon_streaming_connected_channels metric\", \"label\": \"mastodon_streaming_connected_channels metric\"},\n      \"predicate\": {\"property_definition_id\": \"monitors\", \"label\": \"monitors\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Streaming API process\", \"label\": \"Streaming API process\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1601, \"text_offset_end\": 1720, \"raw\": \"`mastodon_streaming_connected_channels`: This is the number of \\\"channels\\\" that are currently subscribed\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"mastodon_streaming_messages_sent_total metric\", \"label\": \"mastodon_streaming_messages_sent_total metric\"},\n      \"predicate\": {\"property_definition_id\": \"monitors\", \"label\": \"monitors\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Streaming API process\", \"label\": \"Streaming API process\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1721, \"text_offset_end\": 1800, \"raw\": \"`mastodon_streaming_messages_sent_total`: This is the total number of messages sent to clients since last restart.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"mastodon_streaming_redis_messages_received_total metric\", \"label\": \"mastodon_streaming_redis_messages_received_total metric\"},\n      \"predicate\": {\"property_definition_id\": \"monitors\", \"label\": \"monitors\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Streaming API process\", \"label\": \"Streaming API process\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1801, \"text_offset_end\": 1900, \"raw\": \"`mastodon_streaming_redis_messages_received_total`: This is the number of messages received from Redis pubsub\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"nginx\", \"label\": \"nginx\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Streaming API process\", \"label\": \"Streaming API process\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 2000, \"text_offset_end\": 2110, \"raw\": \"using nginx to load balance traffic to each of those instances\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 3262,
+    "tokens_out": 2641,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "2ffa168155b8943d439631971843942473e394d8bb5d42e352f41935b162e077": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"mastodon-streaming-systemd-service\", \"label\": \"mastodon-streaming systemd service\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"mastodon-streaming-server\", \"label\": \"Mastodon streaming server\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 13, \"text_offset_end\": 90, \"raw\": \"sudo systemctl start mastodon-streaming` starts just one process on port 4000\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"pgbouncer\", \"label\": \"PgBouncer\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"userlist-txt\", \"label\": \"userlist.txt\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Edit `/etc/pgbouncer/userlist.txt`\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"config-sidekiq-yml\", \"label\": \"config/sidekiq.yml\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"The default queues and their priorities are stored in config/sidekiq.yml\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"satisfies\", \"label\": \"satisfies\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"scheduler-queue-constraint\", \"label\": \"Scheduler queue must run in one process\"},\n      \"confidence\": 0.4,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"the `scheduler` queue should never be run in more than one Sidekiq process at a time\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 3868,
+    "tokens_out": 3645,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "22a275ff08670c0f85bb05fe02ed8fd58d18b51fe02bc57585248e26a4b8c3a4": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"PgBouncer\", \"label\": \"PgBouncer\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Mastodon\", \"label\": \"Mastodon\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 6400, \"text_offset_end\": 6510, \"raw\": \"configure Mastodon to use port 6432 (PgBouncer) instead of 5432 (PostgreSQL)\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Redis\", \"label\": \"Redis\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\"text_offset_start\": 8100, \"text_offset_end\": 8170, \"raw\": \"Redis is used in Sidekiq to keep track of its locks and queue.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Sidekiq Redis instance\", \"label\": \"Sidekiq Redis instance\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 8380, \"text_offset_end\": 8455, \"raw\": \"Creating a separate Redis instance for Sidekiq is relatively simple\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Redis Sentinel\", \"label\": \"Redis Sentinel\"},\n      \"predicate\": {\"property_definition_id\": \"assigned-to\", \"label\": \"assigned-to\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Sentinel failover after one minute unreachable\", \"label\": \"Sentinel failover after one minute unreachable\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 10150, \"text_offset_end\": 10275, \"raw\": \"By default Sentinel will set an instance as down and select a new master after a minute of the current master being unreachable\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Read replica (hot streaming replication)\", \"label\": \"Read replica (hot streaming replication)\"},\n      \"predicate\": {\"property_definition_id\": \"replicates\", \"label\": \"replicates\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"PostgreSQL database\", \"label\": \"PostgreSQL database\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 10700, \"text_offset_end\": 10830, \"raw\": \"To reduce the load on your PostgreSQL server, you may wish to set up hot streaming replication (read replica).\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"mastodon-web.service\", \"label\": \"mastodon-web.service\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Mastodon\", \"label\": \"Mastodon\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 9150, \"text_offset_end\": 9185, \"raw\": \"systemctl restart mastodon-web.service\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"redis-sidekiq.service\", \"label\": \"redis-sidekiq.service\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Sidekiq Redis instance\", \"label\": \"Sidekiq Redis instance\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 8600, \"text_offset_end\": 8690, \"raw\": \"cp /etc/systemd/system/redis.service /etc/systemd/system/redis-sidekiq.service\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 5456,
+    "tokens_out": 5825,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7dac3591341383f13c9684d9443e91b848e49441c93478ca1cdf0c16cf1e3952": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Virtual load balancer\", \"label\": \"Virtual load balancer\"},\n      \"predicate\": {\"property_definition_id\": \"serves\", \"label\": \"serves\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Web/Puma servers\", \"label\": \"Web/Puma servers\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1480, \"text_offset_end\": 1620, \"raw\": \"Scaling your deployment to provision multiple web/Puma servers behind one of these virtual load balancers can help provide more consistent performance\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Virtual load balancer\", \"label\": \"Virtual load balancer\"},\n      \"predicate\": {\"property_definition_id\": \"satisfies\", \"label\": \"satisfies\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Load balancer must monitor backend health\", \"label\": \"Load balancer must monitor backend health\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1890, \"text_offset_end\": 2010, \"raw\": \"you need to configure your load balancer to monitor the health of the backend web/Puma nodes\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Sidekiq\", \"label\": \"Sidekiq\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Stock config/database.yml\", \"label\": \"Stock config/database.yml\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 2790, \"text_offset_end\": 2860, \"raw\": \"Make sure the sidekiq processes run with the stock `config/database.yml`\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Makara driver\", \"label\": \"Makara driver\"},\n      \"predicate\": {\"property_definition_id\": \"accesses\", \"label\": \"accesses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"config/database.yml\", \"label\": \"config/database.yml\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 1480, \"text_offset_end\": 1560, \"raw\": \"You will have to use a separate `config/database.yml` file for the web processes\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 4491,
+    "tokens_out": 3306,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bb25b7978ab974e833a298e80334fce8f9fe28e380a56f682e3482f0e4910ab2": {
+    "content": "```json\n{\"individuals\": [\n{\"item\": 1, \"attributes\": {\"documentation\": \"Mastodon runs three types of processes: web (Puma), streaming API, and background processing (Sidekiq). It requires a non-default database pooling mode and has built-in replica support starting with version 4.2.\"}},\n{\"item\": 2, \"attributes\": {\"documentation\": \"Serves short-lived HTTP requests for most of the application. Controlled by the WEB_CONCURRENCY (number of worker processes) and MAX_THREADS (threads per process) environment variables.\"}},\n{\"item\": 3, \"attributes\": {\"documentation\": \"Handles long-lived HTTP and WebSocket connections through which clients receive real-time updates. Controlled by the STREAMING_API_BASE_URL and PORT environment variables.\"}},\n{\"item\": 4, \"attributes\": {\"documentation\": \"Background processing is one of the three process types Mastodon runs, alongside Web (Puma) and Streaming API. Sidekiq is named as its implementation in the passage.\"}},\n{\"item\": 5, \"attributes\": {\"documentation\": \"Port on which the streaming server listens, controlled by the PORT environment variable; defaults to 4000.\"}},\n{\"item\": 6, \"attributes\": {\"documentation\": \"Redis is used widely throughout the application, with some uses more important than others. The streaming server receives messages from Redis pubsub.\"}},\n{\"item\": 7, \"attributes\": {\"documentation\": \"Each streaming server process consumes database connections on PostgreSQL. The default connection limit is 100; running out of available connections is a risk as more streaming processes run.\"}},\n{\"item\": 8, \"attributes\": {\"documentation\": \"Connection pooler placed in front of PostgreSQL. Uses transaction pooling, and can use the same username, password and database name as the underlying PostgreSQL database. Can also be configured to connect to two different servers based on database name.\"}},\n{\"item\": 9, \"attributes\": {\"documentation\": \"Used to load balance traffic to each of the streaming server instances.\"}},\n{\"item\": 10, \"attributes\": {\"documentation\": \"Prometheus metrics endpoint exposed by the streaming server on the /metrics path, providing a large set of metrics.\"}},\n{\"item\": 11, \"attributes\": {\"description\": \"Number of connected clients, tagged by client type (websocket or eventsource).\"}},\n{\"item\": 12, \"attributes\": {\"description\": \"Number of \\\"channels\\\" that are currently subscribed.\"}},\n{\"item\": 13, \"attributes\": {\"description\": \"Total number of messages sent to clients since last restart.\"}},\n{\"item\": 14, \"attributes\": {\"description\": \"Number of messages received from Redis pubsub.\"}},\n{\"item\": 15, \"attributes\": {\"artifact_type\": \"configuration\", \"documentation\": \"Example nginx configuration that routes traffic to three different streaming processes on PORT 4000, 4001, and 4002.\"}},\n{\"item\": 16, \"attributes\": {\"documentation\": \"Applications must correctly request the streaming URL from the instance endpoint in order to use the streaming server.\"}},\n{\"item\": 17, \"attributes\": {\"documentation\": \"Started with `sudo systemctl start mastodon-streaming`, which starts just one streaming process on port 4000.\"}},\n{\"item\": 18, \"attributes\": {\"documentation\": \"systemd service for the streaming server. Starting mastodon-streaming is equivalent to running `sudo systemctl start mastodon-streaming@4000.service`.\"}},\n{\"item\": 19, \"attributes\": {\"documentation\": \"Used to load balance multiple processes.\"}},\n{\"item\": 20, \"attributes\": {\"documentation\": \"Sidekiq is a single process with a configurable number of threads. It uses Redis to track its locks and queue. The same configuration can be used for every service, Sidekiq included.\"}}\n]}\n```",
+    "tokens_in": 3352,
+    "tokens_out": 3158,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "05e2d754c97656a30abf13880e3349ba469aef6b11c5f7350eda802a769d2f08": {
+    "content": "```json\n{\"individuals\": [\n{\"item\": 1, \"attributes\": {\"documentation\": \"Stores the default Sidekiq queues and their priorities.\"}},\n{\"item\": 2, \"attributes\": {\"description\": \"Role with DevOps permissions in Mastodon that can monitor the current usage of PostgreSQL connections.\"}},\n{\"item\": 3, \"attributes\": {\"documentation\": \"PgBouncer user list at /etc/pgbouncer/userlist.txt, edited to hold credentials in md5 format.\"}},\n{\"item\": 4, \"attributes\": {\"description\": \"The mastodon user account in PostgreSQL, which needs a password if it was set up without one.\"}},\n{\"item\": 5, \"attributes\": {\"description\": \"Admin user for logging in to the PgBouncer admin database.\"}},\n{\"item\": 6, \"attributes\": {\"documentation\": \"Clustering interacted with other settings in ways that made capacity planning difficult.\"}},\n{\"item\": 7, \"attributes\": {\"documentation\": \"DB_POOL should be set to a value at least equal to the number of threads.\"}},\n{\"item\": 8, \"attributes\": {\"documentation\": \"The scheduler queue should never be run in more than one Sidekiq process at a time.\"}},\n{\"item\": 9, \"attributes\": {\"documentation\": \"PgBouncer may be a good solution if PostgreSQL connections (default limit 100) start running out.\"}},\n{\"item\": 10, \"attributes\": {\"engine\": \"PostgreSQL\"}},\n{\"item\": 12, \"attributes\": {\"documentation\": \"listen_addr and listen_port tell PgBouncer which address and port to accept connections on.\"}},\n{\"item\": 13, \"attributes\": {\"documentation\": \"PgBouncer listens on port 6432 (listen_port = 6432).\"}},\n{\"item\": 15, \"attributes\": {\"documentation\": \"The .env.production file must contain a specific setting for the application configuration.\"}},\n{\"item\": 16, \"attributes\": {\"documentation\": \"PgBouncer admin console, reached with psql on port 6432 as the pgbouncer user against the pgbouncer database.\"}},\n{\"item\": 17, \"attributes\": {\"documentation\": \"PgBouncer log file at /var/log/postgresql/pgbouncer.log.\"}},\n{\"item\": 18, \"attributes\": {\"documentation\": \"PgBouncer systemd service, reloaded with sudo systemctl reload pgbouncer.\"}},\n{\"item\": 19, \"attributes\": {\"documentation\": \"Streaming API, which along with home feeds, list feeds and Sidekiq queues is backed by Redis.\"}},\n{\"item\": 20, \"attributes\": {\"engine\": \"Redis\"}}\n]}\n```",
+    "tokens_in": 4140,
+    "tokens_out": 2540,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "59edb7b06fd55622dfea7ce4bbbc489c49cba96d226758e43582108a7a85505c": {
+    "content": "```json\n{\"individuals\": [\n{\"item\": 1, \"attributes\": {\"documentation\": \"Some instances may benefit from running a separate Redis instance dedicated to Sidekiq.\"}},\n{\"item\": 2, \"attributes\": {\"documentation\": \"Systemd unit file for the Sidekiq Redis instance, created by copying /etc/systemd/system/redis.service.\"}},\n{\"item\": 3, \"attributes\": {\"documentation\": \"Redis configuration file for the Sidekiq Redis instance, created by copying /etc/redis/redis.conf.\"}},\n{\"item\": 4, \"attributes\": {\"documentation\": \"Data directory for the separate Sidekiq Redis instance, created at /var/lib/redis-sidekiq.\"}},\n{\"item\": 5, \"attributes\": {\"documentation\": \"Systemd service for the Mastodon web processes, restarted with systemctl.\"}},\n{\"item\": 6, \"attributes\": {\"documentation\": \"Redis Sentinel tracks the Redis instances and automatically directs clients to a new primary if one goes down.\"}},\n{\"item\": 7, \"attributes\": {\"deployment_model\": \"REPLICATED\", \"documentation\": \"Hot streaming replication read replica of the PostgreSQL primary.\"}},\n{\"item\": 8, \"attributes\": {\"documentation\": \"Prepared statements cannot be used because transaction-based pooling is in use.\"}},\n{\"item\": 9, \"attributes\": {\"documentation\": \"The PostgreSQL database must never be lost; its loss is far more serious than the loss of Redis data.\"}},\n{\"item\": 10, \"attributes\": {\"documentation\": \"In general the performance gain from a separate Sidekiq Redis instance is not large, though some instances may benefit.\"}},\n{\"item\": 11, \"attributes\": {\"documentation\": \"By default, Sentinel sets an instance as down and selects a new master after the current master has been unreachable for one minute.\"}},\n{\"item\": 12, \"attributes\": {\"documentation\": \"Some queries are directed to the read-only replica, when possible, using Rails's built-in replica support.\"}},\n{\"item\": 13, \"attributes\": {\"documentation\": \"The streaming API server issues no writes, so it can be connected directly to the replica.\"}},\n{\"item\": 14, \"attributes\": {\"documentation\": \"The Makara driver is used in the web and Sidekiq processes so that writes go to the master database and reads go to the replica.\"}},\n{\"item\": 15, \"attributes\": {\"documentation\": \"A separate config/database.yml file is required for the web processes.\"}},\n{\"item\": 16, \"attributes\": {\"documentation\": \"Sidekiq processes must run with the stock config/database.yml to avoid failing jobs and data loss.\"}},\n{\"item\": 17, \"attributes\": {\"documentation\": \"The URLs must point to the correct locations of the PostgreSQL servers.\"}},\n{\"item\": 18, \"attributes\": {\"documentation\": \"The 'mastodon' connection goes to the primary database and the 'mastodon_replica' connection goes to the replica.\"}},\n{\"item\": 19, \"attributes\": {\"documentation\": \"Multiple web/Puma servers are provisioned behind one virtual load balancer when scaling the deployment.\"}},\n{\"item\": 20, \"attributes\": {\"documentation\": \"Cloud providers such as DigitalOcean, AWS and Hetzner offer virtual load balancing that distributes network traffic across multiple servers.\"}}\n]}\n```",
+    "tokens_in": 4062,
+    "tokens_out": 2574,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a5df9b600a7833d9a867880902a83faa8d3f05863e22c61e31f8f8b46e1a32e4": {
+    "content": "```json\n{\"individuals\": [\n{\"item\": 1, \"attributes\": {\"documentation\": \"Health endpoint at path /health on the Web/Puma service.\"}},\n{\"item\": 2, \"attributes\": {\"documentation\": \"Health endpoint at path /api/v1/streaming/health on the Streaming API service.\"}},\n{\"item\": 4, \"attributes\": {\"documentation\": \"Cleanup task runs via the background job scheduler and does not need manual triggering or cron settings.\"}},\n{\"item\": 5, \"attributes\": {\"target_collection\": \"media cached from remote users\"}},\n{\"item\": 6, \"attributes\": {\"target_collection\": \"backups generated by local users\"}},\n{\"item\": 7, \"attributes\": {\"documentation\": \"Read replicas are currently not supported for the Sidekiq processes; using them will lead to failing jobs and data loss.\", \"constraint_type\": \"technical\"}},\n{\"item\": 9, \"attributes\": {\"documentation\": \"The load balancer must be configured to monitor the health of the backend web/Puma nodes; otherwise traffic may be sent to a service that is not responsive.\"}},\n{\"item\": 10, \"attributes\": {\"documentation\": \"Scaling the deployment to provision multiple web/Puma servers behind a virtual load balancer can help provide more consistent performance.\"}},\n{\"item\": 11, \"attributes\": {\"documentation\": \"Using a load balancer can decrease downtime when performing maintenance or upgrades.\"}},\n{\"item\": 12, \"attributes\": {\"description\": \"Both health endpoints return an HTTP status code of 200 and the text `OK`.\"}},\n{\"item\": 13, \"attributes\": {\"documentation\": \"To prevent runaway growth of stored assets, review the settings under Administration > Content retention.\"}},\n{\"item\": 14, \"attributes\": {\"documentation\": \"The cleanup task does not need manual triggering or cron settings.\"}}\n]}\n```",
+    "tokens_in": 3413,
+    "tokens_out": 1802,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  }
+}

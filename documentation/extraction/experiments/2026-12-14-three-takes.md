@@ -199,6 +199,8 @@ ledger of paid calls in `tests/integration/fixtures/pipelines/extraction_benchma
 To record a take again (costs): `python scripts/benchmark_takes.py record --implementation
 single_call --take 2 --spend`.
 
+**Since 2026-12-21 (#2202):** the relate prompt changed, so the takes this page measured (take 1 re-recorded; takes 2 and up recorded with the old prompt) no longer replay with `benchmark_takes.py score`: it reports every take but the committed one as stale. The old prompt's takes replay as the *before* arm of `python scripts/benchmark_relate_prompt.py score` ([Relate prompt without concept-objects](2026-12-21-relate-prompt-without-concept-objects.md)), takes 1-2 of `single_call` and 1-4 of `find_then_type`; the rest need the repository as of the merge before #2202.
+
 ## Links
 
 - Issues: #1969, #2152, #2182 (removing the two-pass path), #2151, #2155

@@ -498,7 +498,9 @@ COMMITTED_SCORES = {
         },
         "holdout": {
             "typed_f1": 0.5814,
-            "attribute_precision": 0.5263,
+            # 0.5263 until 2026-12-21 (#2202): the relate prompt's new answers
+            # changed two attribute-fill prompts of activitypub, answered again
+            "attribute_precision": 0.4762,
             "attribute_recall": 0.4762,
         },
     },

@@ -48,10 +48,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "c5d42b2beeadb477fdff5b82a1e34c49613e81a6e8d583e659fb84a2566758e3": {
-    "content": "{\"class\": \"product.feature\", \"confidence\": 0.7}",
-    "tokens_in": 20167,
-    "tokens_out": 132,
+  "4b7bcafd44b77fbdb71dc3002f94eb88738b2cd6f8240e39c69da024db4038c6": {
+    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.7}",
+    "tokens_in": 20027,
+    "tokens_out": 190,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -62,10 +62,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "18acbff82f99ecb7c948c5c87b89ebd000f89e1b2d776191e459e3ccd9ed6d04": {
+  "aacc86515bddbc9bdcd8b57716a3df122427f2c714ad332a9c3a1d52844cadad": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20170,
+    "tokens_out": 134,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c5d42b2beeadb477fdff5b82a1e34c49613e81a6e8d583e659fb84a2566758e3": {
     "content": "{\"class\": \"product.feature\", \"confidence\": 0.7}",
-    "tokens_in": 20190,
-    "tokens_out": 181,
+    "tokens_in": 20167,
+    "tokens_out": 132,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -76,17 +83,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "4b7bcafd44b77fbdb71dc3002f94eb88738b2cd6f8240e39c69da024db4038c6": {
-    "content": "{\"class\": \"business.businessactor\", \"confidence\": 0.7}",
-    "tokens_in": 20027,
-    "tokens_out": 190,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "aacc86515bddbc9bdcd8b57716a3df122427f2c714ad332a9c3a1d52844cadad": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20170,
-    "tokens_out": 134,
+  "18acbff82f99ecb7c948c5c87b89ebd000f89e1b2d776191e459e3ccd9ed6d04": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.7}",
+    "tokens_in": 20190,
+    "tokens_out": 181,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -97,10 +97,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "ef32f5679d358a09a6bf938ff634009847d67384c4c96e73a8cc86a406405c12": {
-    "content": "{\"class\": \"product.feature\", \"confidence\": 0.6}",
-    "tokens_in": 20230,
-    "tokens_out": 159,
+  "8a04b87c243584db1e3b9e7bc8a419be430429f6ad038a7454f5707f7c0c5859": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.7}",
+    "tokens_in": 20244,
+    "tokens_out": 164,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9785a192e746e2793a2ffc1818badd6a2060f3839d73917d236ef89bcdb7ea53": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.8}",
+    "tokens_in": 20336,
+    "tokens_out": 176,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -111,13 +118,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "8a04b87c243584db1e3b9e7bc8a419be430429f6ad038a7454f5707f7c0c5859": {
-    "content": "{\"class\": \"product.feature\", \"confidence\": 0.7}",
-    "tokens_in": 20244,
-    "tokens_out": 164,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "0b660c506f30326f4cd13e663476742cde28aefac3732902bbf1705265285415": {
     "content": "{\"class\": \"none\", \"confidence\": 0.9}",
     "tokens_in": 20254,
@@ -125,10 +125,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "9785a192e746e2793a2ffc1818badd6a2060f3839d73917d236ef89bcdb7ea53": {
-    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.8}",
-    "tokens_in": 20336,
-    "tokens_out": 176,
+  "ef32f5679d358a09a6bf938ff634009847d67384c4c96e73a8cc86a406405c12": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.6}",
+    "tokens_in": 20230,
+    "tokens_out": 159,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a47f1f7d17f784d1e68df95c7d4dd50c712cb6660fc707ffb7e26a10d87fc8fe": {
+    "content": "{\"class\": \"ux.view\", \"confidence\": 0.35}",
+    "tokens_in": 20122,
+    "tokens_out": 408,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -146,10 +153,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "f7ee95dac64db10e7b416e302dadd108d15a859c0a0193831d8e40b8e562a651": {
-    "content": "{\"class\": \"product.feature\", \"confidence\": 0.6}",
-    "tokens_in": 20356,
-    "tokens_out": 192,
+  "5582c4a24bfd75335c3b86de31217e69c6e31c0da4f3a10bd1123f7ab2d519a3": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20358,
+    "tokens_out": 227,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -160,10 +167,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "a47f1f7d17f784d1e68df95c7d4dd50c712cb6660fc707ffb7e26a10d87fc8fe": {
-    "content": "{\"class\": \"ux.view\", \"confidence\": 0.35}",
-    "tokens_in": 20122,
-    "tokens_out": 408,
+  "f7ee95dac64db10e7b416e302dadd108d15a859c0a0193831d8e40b8e562a651": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.6}",
+    "tokens_in": 20356,
+    "tokens_out": 192,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -181,17 +188,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "5582c4a24bfd75335c3b86de31217e69c6e31c0da4f3a10bd1123f7ab2d519a3": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20358,
-    "tokens_out": 227,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "e267cd71cb072a90d0010749c280069d3b70996bee7c5e966098535849b6cfca": {
-    "content": "{\"class\": \"ux.actioncomponent\", \"confidence\": 0.8}",
-    "tokens_in": 20323,
-    "tokens_out": 183,
+  "410b94e4f2f3708d47bc7b5cb95dfb1d1fd24a8dd52a4a4a76b12898e93a4756": {
+    "content": "{\"class\": \"ux.view\", \"confidence\": 0.4}",
+    "tokens_in": 20344,
+    "tokens_out": 294,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -199,6 +199,13 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
     "tokens_in": 20317,
     "tokens_out": 320,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "e267cd71cb072a90d0010749c280069d3b70996bee7c5e966098535849b6cfca": {
+    "content": "{\"class\": \"ux.actioncomponent\", \"confidence\": 0.8}",
+    "tokens_in": 20323,
+    "tokens_out": 183,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -223,13 +230,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "410b94e4f2f3708d47bc7b5cb95dfb1d1fd24a8dd52a4a4a76b12898e93a4756": {
-    "content": "{\"class\": \"ux.view\", \"confidence\": 0.4}",
-    "tokens_in": 20344,
-    "tokens_out": 294,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "b69ffc55c05b911e91b7cafef4abaa5f5cbcd377dbda7e15e6db68f9cb4e21fa": {
     "content": "{\"class\": \"none\", \"confidence\": 0.6}",
     "tokens_in": 20306,
@@ -251,13 +251,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "aa87d3bac762b667c9d5259f397a6ed6ee4caa67226efbca52ce7aa6081d75bc": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20206,
-    "tokens_out": 85,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "b9f6d6a1a9e12a9d86fb93381fe9349b441363942832aa50738cb45acaf59763": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20314,
@@ -265,17 +258,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "aa87d3bac762b667c9d5259f397a6ed6ee4caa67226efbca52ce7aa6081d75bc": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20206,
+    "tokens_out": 85,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "65211d7e9cac57f2a7d929015bd017ebb4d0e1d66f5f43a6d628477b90ac8dc2": {
     "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.6}",
     "tokens_in": 20334,
     "tokens_out": 288,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "7b4d638bec14536f1235010159146ed42901311ff81c27f25bc808e363b781d0": {
-    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.6}",
-    "tokens_in": 20094,
-    "tokens_out": 161,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -293,6 +286,27 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "7b4d638bec14536f1235010159146ed42901311ff81c27f25bc808e363b781d0": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.6}",
+    "tokens_in": 20094,
+    "tokens_out": 161,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "63cfdfb73e2b7f0897a741865122f36a902c379e391189644d4583180068304f": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.45}",
+    "tokens_in": 20346,
+    "tokens_out": 287,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6d40e5ec8e960f23c13849be0f44443748744c94eb7be342e6ee1d852ad1429b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20318,
+    "tokens_out": 183,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "3b62d63f67fbb043664cf52722583f775c20b81e6047d5da5774b38cdd6aa27c": {
     "content": "{\"class\": \"product.feature\", \"confidence\": 0.6}",
     "tokens_in": 20027,
@@ -307,17 +321,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "6d40e5ec8e960f23c13849be0f44443748744c94eb7be342e6ee1d852ad1429b": {
+  "95ab32721a276eb2324693bf51553eb99891f44bea5639c29b10b4ba379e1aa5": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20318,
-    "tokens_out": 183,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "63cfdfb73e2b7f0897a741865122f36a902c379e391189644d4583180068304f": {
-    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.45}",
-    "tokens_in": 20346,
-    "tokens_out": 287,
+    "tokens_in": 20316,
+    "tokens_out": 210,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -328,10 +335,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "95ab32721a276eb2324693bf51553eb99891f44bea5639c29b10b4ba379e1aa5": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20316,
-    "tokens_out": 210,
+  "145a51d4dc6e69a7783f26816b53961a8c0ebece69763c4bec4475ea53cfc460": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.5}",
+    "tokens_in": 20318,
+    "tokens_out": 360,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -342,10 +349,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "faaea114e9c3e4d15ce0949bae4d6685e495b027cb59df1058b3e33b236bfc62": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20325,
-    "tokens_out": 71,
+  "7ba1e284da893232bc36dc22d982ed472b122f4a8e7a8180de7ced3208d958ba": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.5}",
+    "tokens_in": 20304,
+    "tokens_out": 345,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "a02a2c55fedf1310e0ba042a7052f29d5ab18a7902a4a23b45565a5bf834c762": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20005,
+    "tokens_out": 220,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -360,27 +374,6 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20343,
     "tokens_out": 106,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "a02a2c55fedf1310e0ba042a7052f29d5ab18a7902a4a23b45565a5bf834c762": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20005,
-    "tokens_out": 220,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "145a51d4dc6e69a7783f26816b53961a8c0ebece69763c4bec4475ea53cfc460": {
-    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.5}",
-    "tokens_in": 20318,
-    "tokens_out": 360,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "7ba1e284da893232bc36dc22d982ed472b122f4a8e7a8180de7ced3208d958ba": {
-    "content": "{\"class\": \"product.feature\", \"confidence\": 0.5}",
-    "tokens_in": 20304,
-    "tokens_out": 345,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -405,10 +398,38 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "faaea114e9c3e4d15ce0949bae4d6685e495b027cb59df1058b3e33b236bfc62": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20325,
+    "tokens_out": 71,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "530ed3222c927e737a92a7217f05ddf738eeb29305ee8d47124e8d5baf78cfc1": {
     "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.5}",
     "tokens_in": 20315,
     "tokens_out": 246,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "c891e8e1211e0540a51137bcb93120647da0b2cb4f13e6a052fd77e8144a647c": {
+    "content": "{\"class\": \"ux.uxapplication\", \"confidence\": 0.5}",
+    "tokens_in": 20245,
+    "tokens_out": 356,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9041d20c128d6a0706f7cd327222ee540bbc40933ed941b2454c3d71fed76c43": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20347,
+    "tokens_out": 273,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "962d003639f515040023d4bf01be9c63eb45c51ffe9d8ed3e8698284262c2616": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.55}",
+    "tokens_in": 20183,
+    "tokens_out": 342,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -426,24 +447,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "c891e8e1211e0540a51137bcb93120647da0b2cb4f13e6a052fd77e8144a647c": {
-    "content": "{\"class\": \"ux.uxapplication\", \"confidence\": 0.5}",
-    "tokens_in": 20245,
-    "tokens_out": 356,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "962d003639f515040023d4bf01be9c63eb45c51ffe9d8ed3e8698284262c2616": {
-    "content": "{\"class\": \"product.feature\", \"confidence\": 0.55}",
-    "tokens_in": 20183,
-    "tokens_out": 342,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "9041d20c128d6a0706f7cd327222ee540bbc40933ed941b2454c3d71fed76c43": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20347,
-    "tokens_out": 273,
+  "5e72d84f0aca23197d3d8ce37966f50ba8a0368c5686c66e7350554e6288cf6e": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.7}",
+    "tokens_in": 20307,
+    "tokens_out": 170,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -454,31 +461,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "5e72d84f0aca23197d3d8ce37966f50ba8a0368c5686c66e7350554e6288cf6e": {
-    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.7}",
-    "tokens_in": 20307,
-    "tokens_out": 170,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "73adb452992f484b9fe95d4ac005552ec7b2ea69047f85109d9ae48bdb64e4c5": {
     "content": "{\"class\": \"none\", \"confidence\": 0.9}",
     "tokens_in": 20339,
     "tokens_out": 73,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "66527d19dc3124f5eccc4469a28409b691600e76e6f3d6cf16b60a7409f3bba8": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20279,
-    "tokens_out": 80,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "53a594ae01c9110c564573b8c95d7716be21883e1f916993013f0466744e4e2b": {
-    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.7}",
-    "tokens_in": 20079,
-    "tokens_out": 175,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -489,24 +475,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "37a7be9242115c59a2571f84dcdc11b729dc46aeb61fa93f16a84cebc6e7c224": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
-    "tokens_in": 20368,
-    "tokens_out": 251,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "28eab70d60930277dd77ebb41bdcda42902333376d08a6763a8165a3fe8d6d3d": {
-    "content": "{\"class\": \"product.softwarecapability\", \"confidence\": 0.5}",
-    "tokens_in": 20334,
-    "tokens_out": 264,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "e24908ce9b71f9703988b9d293194a5a5f1bcdd5fb319c369615028212cb0359": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
-    "tokens_in": 20171,
-    "tokens_out": 433,
+  "66527d19dc3124f5eccc4469a28409b691600e76e6f3d6cf16b60a7409f3bba8": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20279,
+    "tokens_out": 80,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -517,6 +489,34 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "e24908ce9b71f9703988b9d293194a5a5f1bcdd5fb319c369615028212cb0359": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20171,
+    "tokens_out": 433,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "53a594ae01c9110c564573b8c95d7716be21883e1f916993013f0466744e4e2b": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.7}",
+    "tokens_in": 20079,
+    "tokens_out": 175,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "28eab70d60930277dd77ebb41bdcda42902333376d08a6763a8165a3fe8d6d3d": {
+    "content": "{\"class\": \"product.softwarecapability\", \"confidence\": 0.5}",
+    "tokens_in": 20334,
+    "tokens_out": 264,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "37a7be9242115c59a2571f84dcdc11b729dc46aeb61fa93f16a84cebc6e7c224": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20368,
+    "tokens_out": 251,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "025923fb21f1440bda55404945e4170cd95185fe3e0332083b394dc3e938c3d0": {
     "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.55}",
     "tokens_in": 20327,
@@ -524,10 +524,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "501db3974780e5f239500cffa6fa4b673bb96b523bb5e3b551ca62bf304e4c44": {
-    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.6}",
-    "tokens_in": 20394,
-    "tokens_out": 186,
+  "9ed922e47d6b486566036ab7ccb60a62a1d88f347512d8416e28b1588c2426a1": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
+    "tokens_in": 20348,
+    "tokens_out": 333,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -538,10 +538,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "9ed922e47d6b486566036ab7ccb60a62a1d88f347512d8416e28b1588c2426a1": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.6}",
-    "tokens_in": 20348,
-    "tokens_out": 333,
+  "2c28b9cad57c489119e1b2a9bfd33030ed6b483bc92163d503978626ad319077": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.35}",
+    "tokens_in": 20351,
+    "tokens_out": 674,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "501db3974780e5f239500cffa6fa4b673bb96b523bb5e3b551ca62bf304e4c44": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.6}",
+    "tokens_in": 20394,
+    "tokens_out": 186,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -559,10 +566,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "2c28b9cad57c489119e1b2a9bfd33030ed6b483bc92163d503978626ad319077": {
-    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.35}",
-    "tokens_in": 20351,
-    "tokens_out": 674,
+  "aa6530b60050755998d5d62106c80b022a9edaa022ce0589824f5ee3ef7ddc3e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20353,
+    "tokens_out": 258,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -573,13 +580,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "aa2e7e1b689ae35c95e99a89654941973e0f9d8cad607f35a3c2ba574285acd1": {
-    "content": "{\"class\": \"ux.subview\", \"confidence\": 0.5}",
-    "tokens_in": 20371,
-    "tokens_out": 248,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "d6368c6f44adf53674726078e78ebcf4788ae393518a87f147fe6422cfc541de": {
     "content": "{\"class\": \"product.feature\", \"confidence\": 0.6}",
     "tokens_in": 20379,
@@ -587,17 +587,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "51039413655d5b6fc8488760b45658252d82ce8068a10f067cd44e19ed60949d": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20059,
-    "tokens_out": 155,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "aa6530b60050755998d5d62106c80b022a9edaa022ce0589824f5ee3ef7ddc3e": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20353,
-    "tokens_out": 258,
+  "aa2e7e1b689ae35c95e99a89654941973e0f9d8cad607f35a3c2ba574285acd1": {
+    "content": "{\"class\": \"ux.subview\", \"confidence\": 0.5}",
+    "tokens_in": 20371,
+    "tokens_out": 248,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -608,10 +601,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "647c1606790fccc007d79fead596ac9d24b8fcce0a7e9f6331bf887299611aa7": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20314,
-    "tokens_out": 88,
+  "46630bc7bb8b7b22afa67da2cd07b706fa131673773f1c14c51b97502c18d59c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20321,
+    "tokens_out": 184,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -622,10 +615,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "46630bc7bb8b7b22afa67da2cd07b706fa131673773f1c14c51b97502c18d59c": {
+  "51039413655d5b6fc8488760b45658252d82ce8068a10f067cd44e19ed60949d": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20321,
-    "tokens_out": 184,
+    "tokens_in": 20059,
+    "tokens_out": 155,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "647c1606790fccc007d79fead596ac9d24b8fcce0a7e9f6331bf887299611aa7": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20314,
+    "tokens_out": 88,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -636,10 +636,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "ef75aa4de6a38e5f5930bbf4441fe59d1c79f5cfcf474ae6ee70737eac199793": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 19915,
-    "tokens_out": 343,
+  "b0e4fe892f09dac980d760e7b20e5765c8b23bfb654c84ddc15c626ff2019ec2": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
+    "tokens_in": 20025,
+    "tokens_out": 333,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -664,10 +664,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "b0e4fe892f09dac980d760e7b20e5765c8b23bfb654c84ddc15c626ff2019ec2": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.5}",
-    "tokens_in": 20025,
-    "tokens_out": 333,
+  "ef75aa4de6a38e5f5930bbf4441fe59d1c79f5cfcf474ae6ee70737eac199793": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19915,
+    "tokens_out": 343,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "4cf0ea716ff373f5542dbaacfb54f5534c24d5aba685098edc5cc6c32da73e85": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20298,
+    "tokens_out": 562,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -678,17 +685,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "88a52d4e99bdf627be4197f4d985a7ea837651160a6d8a356c400f22e0d1c8bd": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20283,
-    "tokens_out": 111,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "9e6f4330bf7b57eba4a8a07d3761d52ec4ad4d6aeb3bece56575aef5e5870727": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 20199,
-    "tokens_out": 54,
+  "c1643b568e9b74db9d78311ccb70713d278e9fde8af8ca81bc4e89c3672c04bf": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.4}",
+    "tokens_in": 20323,
+    "tokens_out": 334,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -699,10 +699,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "c1643b568e9b74db9d78311ccb70713d278e9fde8af8ca81bc4e89c3672c04bf": {
-    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.4}",
-    "tokens_in": 20323,
-    "tokens_out": 334,
+  "9e6f4330bf7b57eba4a8a07d3761d52ec4ad4d6aeb3bece56575aef5e5870727": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 20199,
+    "tokens_out": 54,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "88a52d4e99bdf627be4197f4d985a7ea837651160a6d8a356c400f22e0d1c8bd": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20283,
+    "tokens_out": 111,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "ae8f5d69d9512fd1f41cb4f9a868e29e55e45475d61a63097e6b4bf976c018da": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.35}",
+    "tokens_in": 20347,
+    "tokens_out": 378,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -720,24 +734,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "4cf0ea716ff373f5542dbaacfb54f5534c24d5aba685098edc5cc6c32da73e85": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
-    "tokens_in": 20298,
-    "tokens_out": 562,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "ae8f5d69d9512fd1f41cb4f9a868e29e55e45475d61a63097e6b4bf976c018da": {
-    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.35}",
-    "tokens_in": 20347,
-    "tokens_out": 378,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "2de681c651e115f43c389cd2947d06b6b4fc5c8e3ad8189f84c3829d59ca0722": {
     "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
     "tokens_in": 20374,
     "tokens_out": 291,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7239bb6073cecf0d6c4555857d242624a83b086dbe2926ee370559768254094b": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20104,
+    "tokens_out": 141,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -748,10 +755,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "7239bb6073cecf0d6c4555857d242624a83b086dbe2926ee370559768254094b": {
+  "76a9493f1e8bc84e402dbcbbf74bdf586e13a2a039ef5613232ef6914df3daea": {
     "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
-    "tokens_in": 20104,
-    "tokens_out": 141,
+    "tokens_in": 20326,
+    "tokens_out": 264,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "01437ce3116d0211ead38877746df6d906e3e2b94909936ad0827004b5283703": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
+    "tokens_in": 20346,
+    "tokens_out": 250,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -769,31 +783,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "01437ce3116d0211ead38877746df6d906e3e2b94909936ad0827004b5283703": {
-    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.5}",
-    "tokens_in": 20346,
-    "tokens_out": 250,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "76a9493f1e8bc84e402dbcbbf74bdf586e13a2a039ef5613232ef6914df3daea": {
-    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
-    "tokens_in": 20326,
-    "tokens_out": 264,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "dd6094f544a7377320d11ffc50f7b79de7da4f136240ac6037df708b8e63eaf4": {
     "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.5}",
     "tokens_in": 20333,
     "tokens_out": 277,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "160faa8d9da414681c76a057197a27ebbb35e0ad6cd7ca65cbc2dcafe1c26bcb": {
-    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
-    "tokens_in": 20205,
-    "tokens_out": 221,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -804,13 +797,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "9caba5c607cd2456bf3205c6e86de2e54b1727cc358fed1be430a279f5fe1994": {
-    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.4}",
-    "tokens_in": 20085,
-    "tokens_out": 216,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "d371e2c59ffb29fb2199f355de5a57005fab512dfe46bbe3349923113916f207": {
     "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
     "tokens_in": 20376,
@@ -818,24 +804,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "b9a46ee165497e9519df1ae110970f4603e78c8ed16ba81cd82185b80a460874": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 19965,
-    "tokens_out": 126,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "74d9362ab8fdced709f6954dc20eab5731272ec06e7711f3648de0e50854a7a2": {
-    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.8}",
-    "tokens_in": 20407,
-    "tokens_out": 134,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "1fdfa04e7f8304067e39ede23a8ee400e0f4fbb82f61871093550e3a3f65bd94": {
-    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.6}",
-    "tokens_in": 20249,
-    "tokens_out": 282,
+  "9caba5c607cd2456bf3205c6e86de2e54b1727cc358fed1be430a279f5fe1994": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.4}",
+    "tokens_in": 20085,
+    "tokens_out": 216,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -846,6 +818,20 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "160faa8d9da414681c76a057197a27ebbb35e0ad6cd7ca65cbc2dcafe1c26bcb": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.6}",
+    "tokens_in": 20205,
+    "tokens_out": 221,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "b9a46ee165497e9519df1ae110970f4603e78c8ed16ba81cd82185b80a460874": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19965,
+    "tokens_out": 126,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "bbd0b93a900cbb92467e122e7cd9f4df21b00cf6be673a8b9059c623f43fa2a5": {
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
     "tokens_in": 20014,
@@ -853,10 +839,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "7bc06f2bc026c479c969e1de0a4e7f18f2c548ea13ed7c2d4f8634f249dece2c": {
+  "74d9362ab8fdced709f6954dc20eab5731272ec06e7711f3648de0e50854a7a2": {
     "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.8}",
-    "tokens_in": 20295,
-    "tokens_out": 131,
+    "tokens_in": 20407,
+    "tokens_out": 134,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -867,17 +853,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "7cbae31a33bfb3a8bda22b393e814fc7963d51dd3ae5af153cd67300deec7877": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20291,
-    "tokens_out": 136,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "10b22d67adb6114d8dadc42918c9352f0112482d93c7b0c64650fc43f7705561": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20359,
-    "tokens_out": 205,
+  "1fdfa04e7f8304067e39ede23a8ee400e0f4fbb82f61871093550e3a3f65bd94": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.6}",
+    "tokens_in": 20249,
+    "tokens_out": 282,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -902,24 +881,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "9d7471a0c36dcbb7fd8d7205d38e68f2e8dbee6223bc9d9316a4ff1187b20510": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 19949,
-    "tokens_out": 81,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "cab8b8c6085aa232d8c37a7e63ce4f9e300703ad52399671ca610cb728bac55d": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20294,
-    "tokens_out": 141,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "d366adeb7f589c5f6b3654dd39fb57b1dd7ddef6dc3f1b2b872a66fda015d2e5": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 19975,
-    "tokens_out": 234,
+  "7bc06f2bc026c479c969e1de0a4e7f18f2c548ea13ed7c2d4f8634f249dece2c": {
+    "content": "{\"class\": \"motivation.stakeholder\", \"confidence\": 0.8}",
+    "tokens_in": 20295,
+    "tokens_out": 131,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -930,10 +895,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "afad8071417f8b7f1df1c8b4d3160d1b8fdaece05f05ec47b4675658056640e2": {
-    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.8}",
-    "tokens_in": 20415,
-    "tokens_out": 127,
+  "d366adeb7f589c5f6b3654dd39fb57b1dd7ddef6dc3f1b2b872a66fda015d2e5": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 19975,
+    "tokens_out": 234,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "7cbae31a33bfb3a8bda22b393e814fc7963d51dd3ae5af153cd67300deec7877": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20291,
+    "tokens_out": 136,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "10b22d67adb6114d8dadc42918c9352f0112482d93c7b0c64650fc43f7705561": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20359,
+    "tokens_out": 205,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -944,6 +923,20 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "cab8b8c6085aa232d8c37a7e63ce4f9e300703ad52399671ca610cb728bac55d": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20294,
+    "tokens_out": 141,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "9d7471a0c36dcbb7fd8d7205d38e68f2e8dbee6223bc9d9316a4ff1187b20510": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19949,
+    "tokens_out": 81,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "3c22c2728ba51b23f6503d9548e90265ad1b8f829a42333251bcd4f11b45461d": {
     "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.8}",
     "tokens_in": 20413,
@@ -951,17 +944,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "6ce5d3259eee59ee05c4bcb054342a9d005cf9f66e271c4bdcf34bcc0cabb176": {
-    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.5}",
-    "tokens_in": 20375,
-    "tokens_out": 304,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "040ed26c1724cf4b292b867c0019059b4b70899a34f6f4fec764b9032c689f65": {
-    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.5}",
-    "tokens_in": 20367,
-    "tokens_out": 363,
+  "afad8071417f8b7f1df1c8b4d3160d1b8fdaece05f05ec47b4675658056640e2": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.8}",
+    "tokens_in": 20415,
+    "tokens_out": 127,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -972,17 +958,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "338bf0b0cdeb8080815162db2f3975282af6db5e4a1c9032e866b82506cdbac5": {
-    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.8}",
-    "tokens_in": 20325,
-    "tokens_out": 128,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "984a85cc1d333ddb50c43126a1cab56e05216a284ca12b2b23721a2d463e9de4": {
-    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.6}",
-    "tokens_in": 20337,
-    "tokens_out": 258,
+  "6ce5d3259eee59ee05c4bcb054342a9d005cf9f66e271c4bdcf34bcc0cabb176": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.5}",
+    "tokens_in": 20375,
+    "tokens_out": 304,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -993,6 +972,20 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "040ed26c1724cf4b292b867c0019059b4b70899a34f6f4fec764b9032c689f65": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.5}",
+    "tokens_in": 20367,
+    "tokens_out": 363,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "984a85cc1d333ddb50c43126a1cab56e05216a284ca12b2b23721a2d463e9de4": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.6}",
+    "tokens_in": 20337,
+    "tokens_out": 258,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "9d73131dc4b4ef9f60f1349d99c7b5d0f46948380021d22a12709e3cc4c8623e": {
     "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.6}",
     "tokens_in": 20275,
@@ -1000,10 +993,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "fe3aec10b3c0b70485206d2a14e4def7623786b6517c7ae634d6cb0aa4949e11": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 19999,
-    "tokens_out": 118,
+  "338bf0b0cdeb8080815162db2f3975282af6db5e4a1c9032e866b82506cdbac5": {
+    "content": "{\"class\": \"motivation.outcome\", \"confidence\": 0.8}",
+    "tokens_in": 20325,
+    "tokens_out": 128,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1014,10 +1007,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "6041cfe19d0877bb039d172b20a7a680b703fe18be009b53fefbdbb3e0947c50": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20061,
-    "tokens_out": 282,
+  "fe3aec10b3c0b70485206d2a14e4def7623786b6517c7ae634d6cb0aa4949e11": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 19999,
+    "tokens_out": 118,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "48cfcca3105085c63444c98ce48b9c7bd3e8f4daa7cb488c845583aad20e0bb9": {
+    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.45}",
+    "tokens_in": 20174,
+    "tokens_out": 338,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1035,10 +1035,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "48cfcca3105085c63444c98ce48b9c7bd3e8f4daa7cb488c845583aad20e0bb9": {
-    "content": "{\"class\": \"motivation.assessment\", \"confidence\": 0.45}",
-    "tokens_in": 20174,
-    "tokens_out": 338,
+  "6041cfe19d0877bb039d172b20a7a680b703fe18be009b53fefbdbb3e0947c50": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20061,
+    "tokens_out": 282,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1084,6 +1084,13 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "9ccffefce764e3b9ff773f6470bcc23eadbdde948387708ee145470f34558c59": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20524,
+    "tokens_out": 155,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "be5f3bdc265d71ef374d3c6ac01acc7dff9b4099b5df821cda92dc766a4e3a39": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20435,
@@ -1098,10 +1105,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "9ccffefce764e3b9ff773f6470bcc23eadbdde948387708ee145470f34558c59": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20524,
-    "tokens_out": 155,
+  "c3a51702cd3a63260a8251351a4cac059d2101c797eb1bf3c600cc0fd2e87c7e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20598,
+    "tokens_out": 343,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1109,20 +1116,6 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.55}",
     "tokens_in": 20543,
     "tokens_out": 256,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "92e0e3529f975c5f552aa21e38c0bdfaad17ef006ce279d4f8680341c53c0ad2": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.4}",
-    "tokens_in": 20494,
-    "tokens_out": 281,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "c3a51702cd3a63260a8251351a4cac059d2101c797eb1bf3c600cc0fd2e87c7e": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20598,
-    "tokens_out": 343,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1140,6 +1133,13 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "92e0e3529f975c5f552aa21e38c0bdfaad17ef006ce279d4f8680341c53c0ad2": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.4}",
+    "tokens_in": 20494,
+    "tokens_out": 281,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "b92447899f81cf655da8a24178bac635eb81ab3e5bc3953bc1a30d992d1a3765": {
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20539,
@@ -1154,13 +1154,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "d7a468cb2e68a4e0012e6d4c19b094c7730d42628818e2265ccb8df765c22b40": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 20478,
-    "tokens_out": 283,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "5863e6961270afd6f2e47aa6a6996d29dfdd3d186c9500f77de260c98b1251f5": {
     "content": "{\"class\": \"none\", \"confidence\": 0.55}",
     "tokens_in": 20535,
@@ -1168,17 +1161,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "d7a468cb2e68a4e0012e6d4c19b094c7730d42628818e2265ccb8df765c22b40": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 20478,
+    "tokens_out": 283,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "bd791a0f47595061ae8c9689081601f0fef378aff12505cc755775ae5e3c5c4d": {
     "content": "{\"class\": \"none\", \"confidence\": 0.6}",
     "tokens_in": 20438,
     "tokens_out": 362,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "4d1d5ce90bf225793b6ed809cb16c5388887e4f1dd04b779ab6e33d6024ef062": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20440,
-    "tokens_out": 278,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1196,13 +1189,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "cd44ac58f959d92a38edfc12fe0ace2b6281e13eea57cf83d1c26401e3c72d00": {
-    "content": "{\"class\": \"product.feature\", \"confidence\": 0.5}",
-    "tokens_in": 20511,
-    "tokens_out": 204,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "d35cad6a57ab71c6e88883015e1185782cf6f94f0a0104b1f831ac923b988fd3": {
     "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.45}",
     "tokens_in": 20452,
@@ -1210,17 +1196,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "38fe4e88bb5fbe151cc898a981e5da9031167f4f9d6bd38e938c7365a94d41e9": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
-    "tokens_in": 20446,
-    "tokens_out": 240,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "b6bf02081a2f976418986c81a5cc2ac47a8ad8ae7e9180d83dc823b881da09ed": {
-    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.45}",
-    "tokens_in": 20453,
-    "tokens_out": 314,
+  "4d1d5ce90bf225793b6ed809cb16c5388887e4f1dd04b779ab6e33d6024ef062": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20440,
+    "tokens_out": 278,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1231,24 +1210,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "38bce6e2970b7556b251325ff3cfa91a92301036b4d7e19507b4a8296bb80c9c": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20402,
-    "tokens_out": 189,
+  "38fe4e88bb5fbe151cc898a981e5da9031167f4f9d6bd38e938c7365a94d41e9": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.5}",
+    "tokens_in": 20446,
+    "tokens_out": 240,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "d84ffe6ca339a470df17b39897e83242cc0f331bb094a8a5ff2e3b2e418b4366": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20421,
-    "tokens_out": 205,
+  "cd44ac58f959d92a38edfc12fe0ace2b6281e13eea57cf83d1c26401e3c72d00": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.5}",
+    "tokens_in": 20511,
+    "tokens_out": 204,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "bfcb17b6fcf106ba058689ecaaddf3cc5ffe3239af71ff54d2d55d4d3a0e5a65": {
-    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.6}",
-    "tokens_in": 20501,
-    "tokens_out": 298,
+  "b6bf02081a2f976418986c81a5cc2ac47a8ad8ae7e9180d83dc823b881da09ed": {
+    "content": "{\"class\": \"motivation.goal\", \"confidence\": 0.45}",
+    "tokens_in": 20453,
+    "tokens_out": 314,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1259,10 +1238,38 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "38bce6e2970b7556b251325ff3cfa91a92301036b4d7e19507b4a8296bb80c9c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20402,
+    "tokens_out": 189,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "2c519eb40b762f50a8a47de3261a6d7c2322ac0ee98278c77397cd0092fc5ebe": {
     "content": "{\"class\": \"security.policyrule\", \"confidence\": 0.4}",
     "tokens_in": 20496,
     "tokens_out": 384,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "bfcb17b6fcf106ba058689ecaaddf3cc5ffe3239af71ff54d2d55d4d3a0e5a65": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.6}",
+    "tokens_in": 20501,
+    "tokens_out": 298,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d84ffe6ca339a470df17b39897e83242cc0f331bb094a8a5ff2e3b2e418b4366": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20421,
+    "tokens_out": 205,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "5a4994777e88c5c760081ea2e43db3bf2b94ed13ad8d9baf67f0433bf9524cc9": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.35}",
+    "tokens_in": 20428,
+    "tokens_out": 502,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1280,24 +1287,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "92874cc0219dd7b2219733219cb2d85575a14eda59191264f6ff8cf326bcfd95": {
-    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.35}",
-    "tokens_in": 20541,
-    "tokens_out": 198,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "5a4994777e88c5c760081ea2e43db3bf2b94ed13ad8d9baf67f0433bf9524cc9": {
-    "content": "{\"class\": \"product.feature\", \"confidence\": 0.35}",
-    "tokens_in": 20428,
-    "tokens_out": 502,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "007f0047105da59a090920c681d7a64f87f816d9e94c4c215e74284216907ac6": {
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
     "tokens_in": 20472,
     "tokens_out": 319,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "92874cc0219dd7b2219733219cb2d85575a14eda59191264f6ff8cf326bcfd95": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.35}",
+    "tokens_in": 20541,
+    "tokens_out": 198,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1322,38 +1322,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "90b85faa1c94b339353f2487aed0f378ed28fe4156a0e842cdc4187e37932edf": {
-    "content": "{\"class\": \"product.feature\", \"confidence\": 0.4}",
-    "tokens_in": 20538,
-    "tokens_out": 432,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "2eb9d2e5d64ff1279f5fa20a3396123ab362c911fce343e340da19ebb15c57e2": {
-    "content": "{\"class\": \"product.userworkflow\", \"confidence\": 0.5}",
-    "tokens_in": 20495,
-    "tokens_out": 377,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "6c5d7d029fc36cc3ac5b1c282ad3323948fa6f87fe31bf886c2655190f78aaca": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.45}",
-    "tokens_in": 20061,
-    "tokens_out": 155,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
   "ff3b8bab3bdd857d1ceb5c962bd66cb9096cfb278adc5963886038a0351e9fb8": {
     "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.45}",
     "tokens_in": 20416,
     "tokens_out": 345,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "d393c6945d4bfc35bf55161210c64d35c00b5584d4541ccc38374d9550ed4afc": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20186,
-    "tokens_out": 229,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1364,24 +1336,38 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "2eb9d2e5d64ff1279f5fa20a3396123ab362c911fce343e340da19ebb15c57e2": {
+    "content": "{\"class\": \"product.userworkflow\", \"confidence\": 0.5}",
+    "tokens_in": 20495,
+    "tokens_out": 377,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "90b85faa1c94b339353f2487aed0f378ed28fe4156a0e842cdc4187e37932edf": {
+    "content": "{\"class\": \"product.feature\", \"confidence\": 0.4}",
+    "tokens_in": 20538,
+    "tokens_out": 432,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "6c5d7d029fc36cc3ac5b1c282ad3323948fa6f87fe31bf886c2655190f78aaca": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.45}",
+    "tokens_in": 20061,
+    "tokens_out": 155,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "d393c6945d4bfc35bf55161210c64d35c00b5584d4541ccc38374d9550ed4afc": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20186,
+    "tokens_out": 229,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "94496e591804dc114c3b5ee0ecfca42726c739d87398516089ad7edec0d23575": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 19947,
     "tokens_out": 73,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "a860b84311906505d17acc1f81d408d969760b1d99d515c446f2d7cb1901d62a": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 19949,
-    "tokens_out": 86,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "a2d428946edbd2bb1cc2a03c709532340b74d71c85269e44333579bdae998cc2": {
-    "content": "{\"class\": \"ux.view\", \"confidence\": 0.6}",
-    "tokens_in": 19961,
-    "tokens_out": 183,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1392,10 +1378,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "4d2474b74dbb3a13ee91b4f602410ae73e933ef4919fb4629ac5b626c7ffee5f": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
-    "tokens_in": 19934,
-    "tokens_out": 353,
+  "a2d428946edbd2bb1cc2a03c709532340b74d71c85269e44333579bdae998cc2": {
+    "content": "{\"class\": \"ux.view\", \"confidence\": 0.6}",
+    "tokens_in": 19961,
+    "tokens_out": 183,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1406,10 +1392,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "f53883975283028fd435fc9d63bc555b72acd6e2e9fad00679fb216452aae227": {
-    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
-    "tokens_in": 19945,
-    "tokens_out": 386,
+  "a860b84311906505d17acc1f81d408d969760b1d99d515c446f2d7cb1901d62a": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19949,
+    "tokens_out": 86,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1427,17 +1413,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "4d2474b74dbb3a13ee91b4f602410ae73e933ef4919fb4629ac5b626c7ffee5f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.6}",
+    "tokens_in": 19934,
+    "tokens_out": 353,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
+  "f53883975283028fd435fc9d63bc555b72acd6e2e9fad00679fb216452aae227": {
+    "content": "{\"class\": \"application.applicationcomponent\", \"confidence\": 0.5}",
+    "tokens_in": 19945,
+    "tokens_out": 386,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "d31c171c3f746bc2ea6dc7c26a457de92464d11e2377e68bb27534b68bbc27ec": {
     "content": "{\"class\": \"none\", \"confidence\": 0.45}",
     "tokens_in": 19964,
     "tokens_out": 402,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "end_turn"
-  },
-  "00ed8aa08ecd7080de924f73508fd85e14f42d5ff4675ab0c752b8e16e12e08c": {
-    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.4}",
-    "tokens_in": 19981,
-    "tokens_out": 320,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
@@ -1455,6 +1448,13 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
+  "00ed8aa08ecd7080de924f73508fd85e14f42d5ff4675ab0c752b8e16e12e08c": {
+    "content": "{\"class\": \"motivation.requirement\", \"confidence\": 0.4}",
+    "tokens_in": 19981,
+    "tokens_out": 320,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "end_turn"
+  },
   "cedd481005ce17fbdc2d3becf67653d831b3c02d6136dd63e246254be7db0969": {
     "content": "{\"class\": \"none\", \"confidence\": 0.7}",
     "tokens_in": 19950,
@@ -1462,45 +1462,45 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "4cb463caac264d5f4ed9cde266f7467616e436beb7644f3e3e29dc3c89b72f57": {
-    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"reference-check\", \"label\": \"Reference check\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"edit-check\", \"label\": \"Edit Check\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 726, \"text_offset_end\": 798, \"raw\": \"Several features are available within Edit Check:\\n\\n- **Reference check**\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"link-check-and-reference-reliability\", \"label\": \"Link check and Reference reliability\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"edit-check\", \"label\": \"Edit Check\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 799, \"text_offset_end\": 840, \"raw\": \"- **Link check and Reference reliability**\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"paste-check\", \"label\": \"Paste Check\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"edit-check\", \"label\": \"Edit Check\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 842, \"text_offset_end\": 859, \"raw\": \"- **Paste Check**\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"tone-check\", \"label\": \"Tone check\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"edit-check\", \"label\": \"Edit Check\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 861, \"text_offset_end\": 915, \"raw\": \"The Editing team works on new Checks:\\n\\n- **Tone check**\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"edit-check\", \"label\": \"Edit Check\"},\n      \"predicate\": {\"property_definition_id\": \"supports\", \"label\": \"supports\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"help-newcomers-understand-wikipedia-policies\", \"label\": \"Help newcomers understand Wikipedia policies\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 14, \"text_offset_end\": 97, \"raw\": \"Offer people actionable feedback about Wikipedia policies while they are editing.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"edit-check\", \"label\": \"Edit Check\"},\n      \"predicate\": {\"property_definition_id\": \"supports\", \"label\": \"supports\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"moderators-configure-how-edit-check-presents-policies\", \"label\": \"Moderators configure how Edit Check presents policies\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 2100, \"text_offset_end\": 2200, \"raw\": \"a complimentary set of features that will enable moderators to configure the user experience newcomers and Junior Contributors will see\"}\n    }\n  ]\n}\n```",
-    "tokens_in": 4118,
-    "tokens_out": 5561,
+  "90a68b7db99fd1bedf6b5c11d1d00933a6a3c8c8c4d79dd4560a366a1406aeeb": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Reference check\", \"label\": \"Reference check\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Edit Check\", \"label\": \"Edit Check\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 771, \"text_offset_end\": 835, \"raw\": \"Several features are available within Edit Check:\\n\\n- **Reference check**\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Link check and Reference reliability\", \"label\": \"Link check and Reference reliability\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Edit Check\", \"label\": \"Edit Check\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 771, \"text_offset_end\": 880, \"raw\": \"Several features are available within Edit Check:\\n\\n- **Reference check**\\n- **Link check and Reference reliability**\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Paste Check\", \"label\": \"Paste Check\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Edit Check\", \"label\": \"Edit Check\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 771, \"text_offset_end\": 910, \"raw\": \"Several features are available within Edit Check:\\n\\n- **Reference check**\\n- **Link check and Reference reliability**\\n- **Paste Check**\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Moderators at English and French Wikipedias\", \"label\": \"Moderators at English and French Wikipedias\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Moderators configure how Edit Check presents policies\", \"label\": \"Moderators configure how Edit Check presents policies\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 1230, \"text_offset_end\": 1295, \"raw\": \"be motivated to configure how Edit Check presents policies to them\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 3960,
+    "tokens_out": 3805,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "7567bc47ba0beef07766924ea91c036e734350d34c8b12573c909a955cfec55d": {
-    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"edit-check\", \"label\": \"Edit Check\"},\n      \"predicate\": {\"property_definition_id\": \"satisfies\", \"label\": \"satisfies\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"relevant-feedback-during-editing\", \"label\": \"Relevant feedback during editing\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 2010, \"text_offset_end\": 2180, \"raw\": \"Offering inexperienced volunteers relevant and actionable feedback about Wikipedia policies in the precious moments when they are in the midst of making a change using the visual editor.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"edit-check\", \"label\": \"Edit Check\"},\n      \"predicate\": {\"property_definition_id\": \"supports\", \"label\": \"supports\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"avoid-unnecessary-prompts-for-sources\", \"label\": \"Avoid unnecessary prompts for sources\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 3390, \"text_offset_end\": 3520, \"raw\": \"Decrease the likelihood that Edit Check is creating more work for experienced volunteers by prompting newcomers and Junior Contributors to add sources when they are not needed\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"edit-check\", \"label\": \"Edit Check\"},\n      \"predicate\": {\"property_definition_id\": \"satisfies\", \"label\": \"satisfies\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"moderators-configure-activation\", \"label\": \"Moderators configure activation\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 4010, \"text_offset_end\": 4150, \"raw\": \"Edit Check will enable volunteers, on a per project basis to:\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"desktop-edit-checks\", \"label\": \"Desktop edit checks\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"edit-check\", \"label\": \"Edit Check\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 3950, \"text_offset_end\": 4000, \"raw\": \"Edit checks are shown at the side on Desktop.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"inexperienced-volunteers\", \"label\": \"Inexperienced volunteers\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"relevant-feedback-during-editing\", \"label\": \"Relevant feedback during editing\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 2010, \"text_offset_end\": 2070, \"raw\": \"Offering inexperienced volunteers relevant and actionable feedback\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"newcomers\", \"label\": \"Newcomers\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"newcomers-feel-safe\", \"label\": \"Newcomers feel safe when they predict alignment with policy\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 2500, \"text_offset_end\": 2700, \"raw\": \"people who are new, particularly people who have historically been excluded from and harmed by established power structures, will feel safe and motivated making changes to Wikipedia\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"experienced-volunteers-and-moderators\", \"label\": \"Experienced volunteers and moderators\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"moderators-configure-activation\", \"label\": \"Moderators configure activation\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 3700, \"text_offset_end\": 3830, \"raw\": \"The Editing Team thinks it is crucial that moderators be empowered to configure when, and for whom, Edit Check becomes activated.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"visual-editor-does-not-show-policies\", \"label\": \"Visual editor does not show policies\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"relevant-feedback-during-editing\", \"label\": \"Relevant feedback during editing\"},\n      \"confidence\": 0.45,\n      \"provenance\": {\"text_offset_start\": 560, \"text_offset_end\": 690, \"raw\": \"The trouble is that the visual editor and other editing interfaces do not make people aware of the Wikipedia policies and guidelines they are expected to follow.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"editing-team\", \"label\": \"Editing Team\"},\n      \"predicate\": {\"property_definition_id\": \"references\", \"label\": \"references\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"newcomers\", \"label\": \"Newcomers\"},\n      \"confidence\": 0.4,\n      \"provenance\": {\"text_offset_start\": 1000, \"text_offset_end\": 1100, \"raw\": \"The Editing Team is centering the needs of people in this work who are:\"}\n    }\n  ]\n}\n```",
-    "tokens_in": 4680,
-    "tokens_out": 5238,
+  "a3281ea9ee60e24f29c22d7692376f73cd9eb191aa25ac931b08d72e577d06df": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Desktop edit checks\", \"label\": \"Desktop edit checks\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Edit Check\", \"label\": \"Edit Check\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1690, \"text_offset_end\": 1737, \"raw\": \"Edit checks are shown at the side on Desktop.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Edit Check\", \"label\": \"Edit Check\"},\n      \"predicate\": {\"property_definition_id\": \"supports\", \"label\": \"supports\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Avoid unnecessary prompts for sources\", \"label\": \"Avoid unnecessary prompts for sources\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1020, \"text_offset_end\": 1190, \"raw\": \"Decrease the likelihood that Edit Check is creating more work for experienced volunteers by prompting newcomers and Junior Contributors to add sources when they are not needed\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Edit Check\", \"label\": \"Edit Check\"},\n      \"predicate\": {\"property_definition_id\": \"supports\", \"label\": \"supports\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Limited initial rule set for intuitive experience\", \"label\": \"Limited initial rule set for intuitive experience\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 880, \"text_offset_end\": 990, \"raw\": \"The Editing Team arrived at the decision to *start* with a relatively limited and straightforward set of rules in order to:\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Edit Check\", \"label\": \"Edit Check\"},\n      \"predicate\": {\"property_definition_id\": \"satisfies\", \"label\": \"satisfies\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Moderators configure activation\", \"label\": \"Moderators configure activation\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1420, \"text_offset_end\": 1545, \"raw\": \"The Editing Team thinks it is crucial that moderators be empowered to configure when, and for whom, Edit Check becomes activated.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Newcomers\", \"label\": \"Newcomers\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Newcomers feel safe when they predict alignment with policy\", \"label\": \"Newcomers feel safe when they predict alignment with policy\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 2010, \"text_offset_end\": 2175, \"raw\": \"people who are new, particularly people who have historically been excluded from and harmed by established power structures, will feel safe and motivated making changes to Wikipedia\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Inexperienced volunteers\", \"label\": \"Inexperienced volunteers\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Relevant feedback during editing\", \"label\": \"Relevant feedback during editing\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 560, \"text_offset_end\": 700, \"raw\": \"Offering inexperienced volunteers relevant and actionable feedback about Wikipedia policies in the precious moments when they are in the midst of making a change using the visual editor.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Relevant feedback during editing\", \"label\": \"Relevant feedback during editing\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Norms made legible and actionable\", \"label\": \"Norms made legible and actionable\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 2420, \"text_offset_end\": 2545, \"raw\": \"we first need to make the norms and standards that are currently in place legible and actionable to people while they are editing.\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 4522,
+    "tokens_out": 5449,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "ab5ae2c280886dad5518516aeca492c39cb78cd6d76c7c5ddd4f7a918d664513": {
-    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"reference-edit-check\", \"label\": \"Reference Edit Check\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"edit-check\", \"label\": \"Edit Check\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1280, \"text_offset_end\": 1370, \"raw\": \"To learn whether the Reference Edit Check is effective at causing **newcomers to make edits they intended and experienced volunteers value**\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"multi-check\", \"label\": \"Multi-Check\"},\n      \"predicate\": {\"property_definition_id\": \"depends-on\", \"label\": \"depends-on\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"reference-check\", \"label\": \"Reference Check\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 520, \"text_offset_end\": 600, \"raw\": \"Edits that were shown multiple Reference Checks in a session are **1.3 times** more likely\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"multi-check-increases-inclusion-of-references\", \"label\": \"Multi-check increases inclusion of references\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"proportion-of-users-publishing-new-content-edit-with-reference\", \"label\": \"Proportion of users publishing a new content edit with a reference\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 170, \"text_offset_end\": 300, \"raw\": \"Overall, there was a **5.5% increase** in the proportion of distinct users who published a new content edit with a reference when multi-check was available.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"no-decrease-edit-completion-multi-checks\", \"label\": \"No decrease in edit completion from multi-checks\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"multi-check-does-not-disrupt-editors\", \"label\": \"Multi-check does not disrupt editors\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 1040, \"text_offset_end\": 1190, \"raw\": \"indicating that multiple checks are not causing significant disruption or confusion to the editors.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"reference-check-increases-edits-with-references\", \"label\": \"Reference Check increases edits with references\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"constructive-new-content-edit\", \"label\": \"Constructive new content edit\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 2790, \"text_offset_end\": 2960, \"raw\": \"People shown the Reference Check are **2.2 times more likely** to publish a new content edit that includes a reference and is constructive\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"sub-saharan-africa-contributors-segment\", \"label\": \"Sub-Saharan Africa contributors segment\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"reference-check-reduces-revert-rate\", \"label\": \"Reference Check reduces revert rate\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 3260, \"text_offset_end\": 3420, \"raw\": \"New content edits by contributors from Sub-Saharan Africa are **53% less likely** to be reverted when Reference Check is shown to eligible edits.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"design-change-reduced-revert-rate\", \"label\": \"Design change reduced revert rate of reference-check edits\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"design-change-to-siderail-net-positive\", \"label\": \"Design change to siderail is net positive\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 1990, \"text_offset_end\": 2090, \"raw\": \"The revert rate of new content edits where Reference Check was activated decreased by **15.7%**.\"}\n    }\n  ]\n}\n```",
-    "tokens_in": 4357,
-    "tokens_out": 4271,
+  "d64290cb511a6cb096dc3743934fcfcaf412899acac8d6f5f649c2d45fb50ee7": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Reference Check increases quality without disruption (a motivation.assessment)\", \"label\": \"Reference Check increases quality without disruption\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Reference Check likely net positive as default-on (a motivation.assessment)\", \"label\": \"Reference Check likely net positive as default-on\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"This combination is leading the Editing team to be confident that offering Reference Check as a default-on feature would have a net positive impact on all wikis and the people who contribute to them.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Design change reduced revert rate of reference-check edits (a motivation.assessment)\", \"label\": \"Design change reduced revert rate of reference-check edits\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Design change to siderail is net positive (a motivation.assessment)\", \"label\": \"Design change to siderail is net positive\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"The findings above suggest this design change has been net positive.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Reference Check increases edits with references (a motivation.assessment)\", \"label\": \"Reference Check increases edits with references\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Reference Check increases quality without disruption (a motivation.assessment)\", \"label\": \"Reference Check increases quality without disruption\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"there was a higher proportion of constructive new content edits with a reference added (23.4 percentage point increase). As a result, we observed an overall increase in the quality of new content edits.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"No decrease in edit completion from multi-checks (a motivation.assessment)\", \"label\": \"No decrease in edit completion from multi-checks\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Multi-check does not disrupt editors (a motivation.assessment)\", \"label\": \"Multi-check does not disrupt editors\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"The edit completion rate for sessions that were shown multiple checks within a session was **76.1% compared to 75%** for sessions shown only one check, indicating that multiple checks are not causing significant disruption or confusion to the editors.\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 4199,
+    "tokens_out": 4061,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "257f61489dc1e24a0df7dc806a113850ea1f79d851b520c0cc5d1cfc40f72583": {
-    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Newcomers and Junior Contributors\", \"label\": \"Newcomers and Junior Contributors\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Increase edit quality impact\", \"label\": \"Increase edit quality impact\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\"text_offset_start\": 560, \"text_offset_end\": 690, \"raw\": \"Increase the quality of edits newcomers and Junior Contributors editing from within Sub-Saharan Africa publish in the main namespace\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Newcomers and Junior Contributors\", \"label\": \"Newcomers and Junior Contributors\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Increase likelihood of including references\", \"label\": \"Increase likelihood of including references\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\"text_offset_start\": 760, \"text_offset_end\": 920, \"raw\": \"Increase the likelihood that newcomers and Junior Contributors editing from within Sub-Saharan Africa will accompany the new content they are adding with a reference\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Newcomers and Junior Contributors\", \"label\": \"Newcomers and Junior Contributors\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Newcomers feel safe and confident\", \"label\": \"Newcomers feel safe and confident\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\"text_offset_start\": 1080, \"text_offset_end\": 1215, \"raw\": \"Newcomers and Junior Contributors editing from within Sub-Saharan Africa will report feeling safe and confident making changes to Wikipedia\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Experienced volunteers\", \"label\": \"Experienced volunteers\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Experienced volunteers audit defaults for productive edits\", \"label\": \"Experienced volunteers audit defaults for productive edits\"},\n      \"confidence\": 0.85,\n      \"provenance\": {\"text_offset_start\": 1280, \"text_offset_end\": 1385, \"raw\": \"Experienced volunteers will independently audit and iterate upon Edit Check's default configurations\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Newcomers and Junior Contributors\", \"label\": \"Newcomers and Junior Contributors\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Visual editor raises reference awareness\", \"label\": \"Visual editor raises reference awareness\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1500, \"text_offset_end\": 1700, \"raw\": \"Newcomers and Junior Contributors will be more aware of the need to add a reference when contributing new content because the visual editor will prompt them to do so in cases where they have not done so themselves.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Visual editor\", \"label\": \"Visual editor\"},\n      \"predicate\": {\"property_definition_id\": \"supports\", \"label\": \"supports\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Visual editor raises reference awareness\", \"label\": \"Visual editor raises reference awareness\"},\n      \"confidence\": 0.75,\n      \"provenance\": {\"text_offset_start\": 1600, \"text_offset_end\": 1700, \"raw\": \"because the visual editor will prompt them to do so in cases where they have not done so themselves\"}\n    }\n  ]\n}\n```",
-    "tokens_in": 3345,
-    "tokens_out": 3444,
+  "fdb3da2cf34b9a616755117109fd22e648f293463c54f072ac60c0f09fcf2698": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Increase edit quality impact\", \"label\": \"Increase edit quality impact\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Newcomers and Junior Contributors\", \"label\": \"Newcomers and Junior Contributors\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 380, \"text_offset_end\": 520, \"raw\": \"Increase the quality of edits newcomers and Junior Contributors editing from within Sub-Saharan Africa publish in the main namespace\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Increase likelihood of including references\", \"label\": \"Increase likelihood of including references\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Newcomers and Junior Contributors\", \"label\": \"Newcomers and Junior Contributors\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 620, \"text_offset_end\": 780, \"raw\": \"Increase the likelihood that newcomers and Junior Contributors editing from within Sub-Saharan Africa will accompany the new content they are adding with a reference\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Newcomers feel safe and confident\", \"label\": \"Newcomers feel safe and confident\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Newcomers and Junior Contributors\", \"label\": \"Newcomers and Junior Contributors\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1000, \"text_offset_end\": 1140, \"raw\": \"Newcomers and Junior Contributors editing from within Sub-Saharan Africa will report feeling safe and confident making changes to Wikipedia\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Experienced volunteers audit defaults for productive edits\", \"label\": \"Experienced volunteers audit defaults for productive edits\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Experienced volunteers\", \"label\": \"Experienced volunteers\"},\n      \"confidence\": 0.8,\n      \"provenance\": {\"text_offset_start\": 1200, \"text_offset_end\": 1330, \"raw\": \"Experienced volunteers will independently audit and iterate upon Edit Check's default configurations\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Visual editor\", \"label\": \"Visual editor\"},\n      \"predicate\": {\"property_definition_id\": \"supports\", \"label\": \"supports\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Visual editor raises reference awareness\", \"label\": \"Visual editor raises reference awareness\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 1400, \"text_offset_end\": 1560, \"raw\": \"Newcomers and Junior Contributors will be more aware of the need to add a reference when contributing new content because the visual editor will prompt them to do so\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Edits harder to patrol\", \"label\": \"Edits harder to patrol\"},\n      \"predicate\": {\"property_definition_id\": \"associated-with\", \"label\": \"associated-with\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"New and developing volunteers\", \"label\": \"New and developing volunteers\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 2300, \"text_offset_end\": 2420, \"raw\": \"Significant increase in the percentage of new content edits new and developing volunteers make that include a reference\"}\n    }\n  ]\n}\n```",
+    "tokens_in": 3187,
+    "tokens_out": 2966,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "3d49289c868cae7403b526678d43226d1022c06279178517e3bad2acb0448050": {
-    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Extension:AbuseFilter\", \"label\": \"Extension:AbuseFilter\"},\n      \"predicate\": {\"property_definition_id\": \"triggers\", \"label\": \"triggers\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"specific actions to be taken\", \"label\": \"specific actions to be taken\"},\n      \"confidence\": 0.7,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Enables privileged users to set specific actions to be taken when actions by users, such as edits, match certain criteria.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Extension:AbuseFilter\", \"label\": \"Extension:AbuseFilter\"},\n      \"predicate\": {\"property_definition_id\": \"uses\", \"label\": \"uses\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"certain criteria\", \"label\": \"certain criteria\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"such as edits, match certain criteria.\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Editwizard\", \"label\": \"Editwizard\"},\n      \"predicate\": {\"property_definition_id\": \"composes\", \"label\": \"composes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"step-by-step process\", \"label\": \"step-by-step process\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Editwizard | A step-by-step process for guiding newcomers to source the content they are attempting to add to Wikipedia articles\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Editwizard\", \"label\": \"Editwizard\"},\n      \"predicate\": {\"property_definition_id\": \"delivers\", \"label\": \"delivers\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"newcomers sourcing content\", \"label\": \"newcomers sourcing content\"},\n      \"confidence\": 0.55,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"A step-by-step process for guiding newcomers to source the content they are attempting to add to Wikipedia articles\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Editnotices as pop-ups wish\", \"label\": \"Editnotices as pop-ups wish\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"awareness of contentious-topic editing risk\", \"label\": \"awareness of contentious-topic editing risk\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Make people aware when they are at risk of changing an article volunteers consider to be about a contentious topic\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Copy-paste warning wish\", \"label\": \"Copy-paste warning wish\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"warning for copy-pasted content\", \"label\": \"warning for copy-pasted content\"},\n      \"confidence\": 0.5,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"A wish to warn people who are pasting text into Wikipedia and to annotate edits in which this occurs\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Reference requirement for new articles wish\", \"label\": \"Reference requirement for new articles wish\"},\n      \"predicate\": {\"property_definition_id\": \"realizes\", \"label\": \"realizes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"referenced new articles\", \"label\": \"referenced new articles\"},\n      \"confidence\": 0.45,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"Wish: Reference requirement for new article creation | Require new article to include references\"}\n    },\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Edit notices more visible in Visual Editor\", \"label\": \"Edit notices more visible in Visual Editor\"},\n      \"predicate\": {\"property_definition_id\": \"influence\", \"label\": \"influence\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"people internalizing edit notice information\", \"label\": \"people internalizing edit notice information\"},\n      \"confidence\": 0.45,\n      \"provenance\": {\"text_offset_start\": 0, \"text_offset_end\": 0, \"raw\": \"How might we make it so people who are in the midst of an edit are likely to see and \\\"internalize\\\" the information that is currently presented within Edit Notices?\"}\n    }\n  ]\n}\n```",
-    "tokens_in": 4832,
-    "tokens_out": 3621,
+  "b32fa966eb595e67f1af8bf4f599e385e37d76204ceafca8016e1aa50c63b658": {
+    "content": "```json\n{\"triples\": []}\n```",
+    "tokens_in": 4674,
+    "tokens_out": 876,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },
-  "fea09d1519aa366fa0dd9180fbd6179658a4ef89b9d93c2ba5a441de308045da": {
-    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Visual editor\", \"label\": \"Visual editor\"},\n      \"predicate\": {\"property_definition_id\": \"composes-subview\", \"label\": \"composes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Publish changes dialogue\", \"label\": \"Publish changes dialogue\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\"text_offset_start\": 223, \"text_offset_end\": 286, \"raw\": \"A notice in the \\\"Publish changes\\\" dialogue of the visual editor\"}\n    }\n  ]\n}\n```",
-    "tokens_in": 2039,
-    "tokens_out": 1803,
+  "d3cb11d873288e7d6c017b169ac8385d4a475e0edfe3e9c99e0a648e8aba0367": {
+    "content": "```json\n{\n  \"triples\": [\n    {\n      \"subject\": {\"kind\": \"individual\", \"id\": \"Visual editor\", \"label\": \"Visual editor\"},\n      \"predicate\": {\"property_definition_id\": \"composes\", \"label\": \"composes\"},\n      \"object\": {\"kind\": \"individual\", \"id\": \"Publish changes dialogue\", \"label\": \"Publish changes dialogue\"},\n      \"confidence\": 0.6,\n      \"provenance\": {\n        \"text_offset_start\": 224,\n        \"text_offset_end\": 291,\n        \"raw\": \"A notice in the \\\"Publish changes\\\" dialogue of the visual editor\"\n      }\n    }\n  ]\n}\n```",
+    "tokens_in": 1881,
+    "tokens_out": 1180,
     "model": "claude-haiku-5-5",
     "finish_reason": "end_turn"
   },

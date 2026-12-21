@@ -13,6 +13,20 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "6064d26d93e6784c74516abac81fc833d944f2e1f9cee403d394128f58125b89": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.4}",
+    "tokens_in": 19940,
+    "tokens_out": 495,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "f7f96a7898ea96282ac694687d6c4968494a1b927853021338b08925b9375c73": {
+    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.45}",
+    "tokens_in": 19945,
+    "tokens_out": 416,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "fc87075f6ee4a59e3489321134fd6135c2938d7d303ce78bfe0e536b91dd7fcb": {
     "content": "{\"class\": \"none\", \"confidence\": 0.9}",
     "tokens_in": 19974,
@@ -41,13 +55,6 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "5d3a567218e07e4bf9c93b138d9c1cd034e92aa33b1851dff39698f12f46ac9b": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
-    "tokens_in": 20099,
-    "tokens_out": 60,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "37be10a3b858c40a13f4d344b519409c29d93612ac3e7dcc67432b89cec0459a": {
     "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.8}",
     "tokens_in": 20028,
@@ -62,24 +69,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "31f2e35e183dbbda489bde593d3cd152d135c385bc8cecb9ff2ce53f43dad52f": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20160,
+    "tokens_out": 202,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "9423c7aea2d693cde1ea911f6c4cdaf44d85e094a4df9746f969d6901a27729f": {
     "content": "{\"class\": \"none\", \"confidence\": 0.85}",
     "tokens_in": 20120,
     "tokens_out": 113,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "f7f96a7898ea96282ac694687d6c4968494a1b927853021338b08925b9375c73": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.45}",
-    "tokens_in": 19945,
-    "tokens_out": 416,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "6064d26d93e6784c74516abac81fc833d944f2e1f9cee403d394128f58125b89": {
-    "content": "{\"class\": \"technology.systemsoftware\", \"confidence\": 0.4}",
-    "tokens_in": 19940,
-    "tokens_out": 495,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -90,10 +90,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "31f2e35e183dbbda489bde593d3cd152d135c385bc8cecb9ff2ce53f43dad52f": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20160,
-    "tokens_out": 202,
+  "5d3a567218e07e4bf9c93b138d9c1cd034e92aa33b1851dff39698f12f46ac9b": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.85}",
+    "tokens_in": 20099,
+    "tokens_out": 60,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -101,27 +101,6 @@
     "content": "{\"class\": \"none\", \"confidence\": 0.8}",
     "tokens_in": 20237,
     "tokens_out": 137,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "312fd086c71de1d528be17d5e293e0dfde3f89b869d3646ff609d5a551ddf639": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20177,
-    "tokens_out": 194,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "b81b25eef6987a56bb623ad593862401276fe95e90fefc129a7719089d9203d9": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20191,
-    "tokens_out": 190,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "dd6e22628b7540b027a912ae8431aa7bd560170c601dcf148e8b3020d3c72e29": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
-    "tokens_in": 19990,
-    "tokens_out": 63,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -139,10 +118,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "b81b25eef6987a56bb623ad593862401276fe95e90fefc129a7719089d9203d9": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20191,
+    "tokens_out": 190,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "7b2a2d1626d19c5edec73ced930dc352be4e9c6a5bb0e902c843d1e9a821cebf": {
     "content": "{\"class\": \"security.actor\", \"confidence\": 0.5}",
     "tokens_in": 20044,
     "tokens_out": 159,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "312fd086c71de1d528be17d5e293e0dfde3f89b869d3646ff609d5a551ddf639": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20177,
+    "tokens_out": 194,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -153,10 +146,24 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "66a455fa1f7ac42fa04f272a1edc2ee65159166019f5315d26173b72d1eeaeed": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
-    "tokens_in": 19992,
-    "tokens_out": 225,
+  "dd6e22628b7540b027a912ae8431aa7bd560170c601dcf148e8b3020d3c72e29": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.9}",
+    "tokens_in": 19990,
+    "tokens_out": 63,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "74f8b164c949c3ef302349b58f68647e40043a57bba6f9e91c73f0a6b74cd09e": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
+    "tokens_in": 20266,
+    "tokens_out": 155,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "9684091fca6c8a2361c0c6c6e428e18b8b324f3dda0629c967b4cb7a0b200b5c": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
+    "tokens_in": 20029,
+    "tokens_out": 391,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -174,17 +181,17 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "74f8b164c949c3ef302349b58f68647e40043a57bba6f9e91c73f0a6b74cd09e": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.7}",
-    "tokens_in": 20266,
-    "tokens_out": 155,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
   "60735ede718d9eda468c97c0a937e6e1816da4bd44dddacbd97aa65389bdb05a": {
     "content": "{\"class\": \"none\", \"confidence\": 0.6}",
     "tokens_in": 19980,
     "tokens_out": 247,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
+  "66a455fa1f7ac42fa04f272a1edc2ee65159166019f5315d26173b72d1eeaeed": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.6}",
+    "tokens_in": 19992,
+    "tokens_out": 225,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -195,17 +202,10 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "2b42fcc9e91a7158b8b21803441fa44b0c7c8ce55d03e3ddbb80d9fcdc27b519": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
-    "tokens_in": 20124,
-    "tokens_out": 138,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "9684091fca6c8a2361c0c6c6e428e18b8b324f3dda0629c967b4cb7a0b200b5c": {
-    "content": "{\"class\": \"none\", \"confidence\": 0.55}",
-    "tokens_in": 20029,
-    "tokens_out": 391,
+  "30dcbc6a97681052392236e9dba73552bbd03ea072d16ec7aa4b2ce7773f3b97": {
+    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.45}",
+    "tokens_in": 20014,
+    "tokens_out": 316,
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
@@ -216,6 +216,13 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
+  "2b42fcc9e91a7158b8b21803441fa44b0c7c8ce55d03e3ddbb80d9fcdc27b519": {
+    "content": "{\"class\": \"none\", \"confidence\": 0.8}",
+    "tokens_in": 20124,
+    "tokens_out": 138,
+    "model": "claude-haiku-5-5",
+    "finish_reason": "stop"
+  },
   "45ec50f3e1c1582edf0d19256521caf745496e6cf703cbe717095960e1709ea1": {
     "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.45}",
     "tokens_in": 19917,
@@ -223,19 +230,12 @@
     "model": "claude-haiku-5-5",
     "finish_reason": "stop"
   },
-  "30dcbc6a97681052392236e9dba73552bbd03ea072d16ec7aa4b2ce7773f3b97": {
-    "content": "{\"class\": \"technology.artifact\", \"confidence\": 0.45}",
-    "tokens_in": 20014,
-    "tokens_out": 316,
+  "e8c811dbf7d56ce3803b5e9e28965ad37525daed77a9a30ce795219c643f7a07": {
+    "content": "```json\n{\"triples\": []}\n```",
+    "tokens_in": 2105,
+    "tokens_out": 757,
     "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
-  },
-  "9806d8b4826bd908361ceb506b0268fa4b05423a36868fc61d21aa5018f67496": {
-    "content": "{\"triples\":[{\"subject\":{\"kind\":\"individual\",\"id\":\"Ruby on Rails\",\"label\":\"Ruby on Rails\"},\"predicate\":{\"property_definition_id\":\"depends-on\",\"label\":\"depends-on\"},\"object\":{\"kind\":\"individual\",\"id\":\"Ruby\",\"label\":\"Ruby\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":405,\"text_offset_end\":524,\"raw\":\"You need Ruby, Node.js, PostgreSQL and Redis, which is a pretty standard set of dependencies for Rails applications.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Ruby on Rails\",\"label\":\"Ruby on Rails\"},\"predicate\":{\"property_definition_id\":\"depends-on\",\"label\":\"depends-on\"},\"object\":{\"kind\":\"individual\",\"id\":\"Node.js\",\"label\":\"Node.js\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":405,\"text_offset_end\":524,\"raw\":\"You need Ruby, Node.js, PostgreSQL and Redis, which is a pretty standard set of dependencies for Rails applications.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Ruby on Rails\",\"label\":\"Ruby on Rails\"},\"predicate\":{\"property_definition_id\":\"depends-on\",\"label\":\"depends-on\"},\"object\":{\"kind\":\"individual\",\"id\":\"PostgreSQL\",\"label\":\"PostgreSQL\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":405,\"text_offset_end\":524,\"raw\":\"You need Ruby, Node.js, PostgreSQL and Redis, which is a pretty standard set of dependencies for Rails applications.\"}},{\"subject\":{\"kind\":\"individual\",\"id\":\"Ruby on Rails\",\"label\":\"Ruby on Rails\"},\"predicate\":{\"property_definition_id\":\"depends-on\",\"label\":\"depends-on\"},\"object\":{\"kind\":\"individual\",\"id\":\"Redis\",\"label\":\"Redis\"},\"confidence\":0.5,\"provenance\":{\"text_offset_start\":405,\"text_offset_end\":524,\"raw\":\"You need Ruby, Node.js, PostgreSQL and Redis, which is a pretty standard set of dependencies for Rails applications.\"}}]}",
-    "tokens_in": 2263,
-    "tokens_out": 2736,
-    "model": "claude-haiku-5-5",
-    "finish_reason": "stop"
+    "finish_reason": "end_turn"
   },
   "b2d0ea9d754326681fdbeac6fb00d72ef507a003e99b03b6ff2632232a059ef4": {
     "content": "```json\n{\"individuals\": [\n  {\"item\": 1, \"attributes\": {\"documentation\": \"Ruby on Rails application with a React.js front-end.\"}},\n  {\"item\": 8, \"attributes\": {\"documentation\": \"Runs continuously and re-compiles JS and CSS assets when front-end files change.\"}},\n  {\"item\": 9, \"attributes\": {\"description\": \"Default admin account created automatically during db:seed.\"}},\n  {\"item\": 10, \"attributes\": {\"documentation\": \"Top-level Docker configuration distributed with Mastodon, optimized for the production environment.\", \"artifact_type\": \"configuration\"}},\n  {\"item\": 11, \"attributes\": {\"documentation\": \"Docker configuration nested in .devcontainer/, meant specifically for development and not production use.\", \"artifact_type\": \"configuration\"}},\n  {\"item\": 12, \"attributes\": {\"documentation\": \"Top-level Docker configuration distributed with Mastodon, optimized for production and an extremely bad fit for development.\", \"artifact_type\": \"configuration\"}},\n  {\"item\": 13, \"attributes\": {\"documentation\": \"Docker configuration in .devcontainer/, meant specifically for development only and not production use.\", \"artifact_type\": \"configuration\"}}\n]}\n```",
