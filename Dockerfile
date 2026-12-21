@@ -33,7 +33,10 @@ ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1
 RUN python -m venv --without-pip /opt/venv
 COPY local-server/constraints.txt local-server/requirements-runtime.txt /build/
 RUN pip --python /opt/venv/bin/python install --no-compile \
-      -c /build/constraints.txt -r /build/requirements-runtime.txt
+      -c /build/constraints.txt -r /build/requirements-runtime.txt \
+ && find /opt/venv -type d \( -name tests -o -name test \) -prune -exec rm -rf {} + \
+ && find /opt/venv -name '*.pyi' -delete \
+ && /opt/venv/bin/python -m compileall -q -j 0 --invalidation-mode unchecked-hash /opt/venv/lib > /dev/null
 
 # The embedding model's ONNX export and tokenizer files, as a folder the server loads from disk
 # (the files of MODEL_FILES in local-server/adapters/embedding/onnx_embedding.py, the same ones
@@ -63,13 +66,10 @@ COPY local-server/configs /opt/server/configs
 COPY local-server/datafiles /opt/server/datafiles
 COPY local-server/app.py local-server/config.py local-server/desktop_entry.py /opt/server/
 
-# Drop what the server never runs, and compile bytecode now: the server runs with -B and the
-# application folder is not writable.
+# Compile the server's bytecode now: it runs with -B and the application folder is not writable.
+# (The packages' tests and stubs were dropped, and their bytecode compiled, after they installed.)
 RUN rm -rf /opt/model/.cache \
- && find /opt/venv -type d \( -name tests -o -name test \) -prune -exec rm -rf {} + \
- && find /opt/venv -name '*.pyi' -delete \
- && /opt/venv/bin/python -m compileall -q -j 0 --invalidation-mode unchecked-hash \
-      /opt/venv/lib /opt/server > /dev/null
+ && /opt/venv/bin/python -m compileall -q -j 0 --invalidation-mode unchecked-hash /opt/server > /dev/null
 
 # ---------------------------------------------------------------------------------------------
 FROM python:3.14-slim

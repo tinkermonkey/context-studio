@@ -4,8 +4,8 @@ Check that a built server image (the repository's Dockerfile) runs the way a sha
 
 Usage: python3 local-server/scripts/check_server_image.py IMAGE
 
-Starts IMAGE with host networking and two new, empty named volumes for /data and /logs (the same
-command README.md gives), then checks, from inside the container (the server listens on its
+Starts IMAGE with host networking and two new, empty named volumes for /data and /logs (the run
+command of README.md, with named volumes in place of the host folders), then checks, from inside the container (the server listens on its
 loopback, which a Mac's Docker VM does not share with the Mac):
 - the ready line, and that the process is not root;
 - local.db and operations.db were migrated, and config.json holds an MCP token;
@@ -63,15 +63,12 @@ def fail(message: str) -> None:
     sys.exit(1)
 
 
-def docker(*args: str, check: bool = True, stdin: Optional[str] = None) -> str:
-    """Run a docker command and return its output (stdout and stderr together)."""
-    result = subprocess.run(
-        ["docker", *args], input=stdin, capture_output=True, text=True, check=False
-    )
-    output = result.stdout + result.stderr
+def docker(*args: str, check: bool = True, with_stderr: bool = False) -> str:
+    """Run a docker command and return its stdout (with its stderr too when with_stderr)."""
+    result = subprocess.run(["docker", *args], capture_output=True, text=True, check=False)
     if check and result.returncode != 0:
-        fail(f"docker {' '.join(args[:3])} exited {result.returncode}: {output.strip()}")
-    return output
+        fail(f"docker {' '.join(args[:3])} exited {result.returncode}: {result.stderr.strip()}")
+    return result.stdout + result.stderr if with_stderr else result.stdout
 
 
 class Container:
@@ -93,7 +90,7 @@ class Container:
         )  # fmt: skip
 
     def logs(self) -> str:
-        return docker("logs", self.name, check=False)
+        return docker("logs", self.name, check=False, with_stderr=True)
 
     def wait_for_ready_line(self, since: int = 0) -> None:
         """Wait for a CS_READY line after the first `since` ones (a restart prints another)."""
@@ -153,7 +150,7 @@ def wait_for_embedding_model(container: Container) -> None:
 
 def check_running_container(container: Container) -> str:
     """The checks of a started server; returns the MCP token."""
-    user = docker("exec", container.name, "id", "-u").strip()
+    user = docker("exec", container.name, "stat", "-c", "%u", "/proc/1").strip()
     if user == "0":
         fail("the server runs as root")
     print(f"runs as uid {user}")
@@ -207,7 +204,9 @@ def check_volumes(container: Container) -> None:
     """/data and /logs, and nothing else, are volumes."""
     mounts = json.loads(docker("inspect", "-f", "{{json .Mounts}}", container.name))
     destinations = sorted(mount["Destination"] for mount in mounts)
-    declared = json.loads(docker("inspect", "-f", "{{json .Config.Volumes}}", container.image))
+    declared = json.loads(
+        docker("image", "inspect", "-f", "{{json .Config.Volumes}}", container.image)
+    )
     if destinations != ["/data", "/logs"] or sorted(declared) != ["/data", "/logs"]:
         fail(f"volumes are not just /data and /logs: mounted {destinations}, declared {declared}")
     print("volumes: /data, /logs")

@@ -19,6 +19,9 @@
 **/*.db-*
 local-server/datafiles/validation
 ux/node_modules
+ux/.env*
+ux/coverage
+ux/playwright-report
 ux/dist
 ux/e2e
 ux/design
