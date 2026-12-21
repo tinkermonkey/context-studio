@@ -1869,6 +1869,42 @@ testing.testcasesketch.the-attribute-check-proposes-values-and-writes-the-verdic
     created_at: 2026-12-15T12:51:10.534Z
     updated_at: 2026-12-15T12:51:10.534Z
     version: 1
+testing.testcasesketch.the-dr-spec-bundle-record-names-the-spec-version-the-bundle-holds:
+  id: 685a5f07-2597-491a-9639-d90fc82a49ca
+  path: testing.testcasesketch.the-dr-spec-bundle-record-names-the-spec-version-the-bundle-holds
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: The dr-spec bundle record names the spec version the bundle holds
+  description: datafiles/dr_spec.source.json names a DR spec version and commit; the bundle holds what the record counts, and what the spec gained after the last refresh (#2199). The companion to the bundle drift check script, which covers the DR repository's side; this test does not run it.
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/test_dr_spec_bundle_record.py
+  metadata:
+    created_at: 2026-12-21T16:10:46.062Z
+    updated_at: 2026-12-21T16:10:46.062Z
+    version: 1
+testing.testcasesketch.the-dr-spec-reflection-script-estimates-from-prompts-and-refuses-to-spend-without-the-flag:
+  id: 871eb527-1182-4372-ac63-29f5631be489
+  path: testing.testcasesketch.the-dr-spec-reflection-script-estimates-from-prompts-and-refuses-to-spend-without-the-flag
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: The DR spec reflection script estimates from prompts and refuses to spend without the flag
+  description: reflect_dr_spec.py prices its decision model from the price card, counts a prompt with its system prompt, spans the cost over the output range with one call per prompt, lists the largest scheme first with a total, costs refine's tokens at the model's prices, and run and refine refuse to start without --spend.
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/scripts/test_reflect_dr_spec.py
+  metadata:
+    created_at: 2026-12-21T16:10:46.062Z
+    updated_at: 2026-12-21T16:10:46.062Z
+    version: 1
 testing.testcasesketch.the-header-shows-the-package-version:
   id: 7975b68a-3203-48fc-9b7c-1934712ceb6f
   path: testing.testcasesketch.the-header-shows-the-package-version

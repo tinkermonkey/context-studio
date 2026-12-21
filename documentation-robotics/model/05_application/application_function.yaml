@@ -179,6 +179,23 @@ application.applicationfunction.domain-import-check:
     created_at: 2026-11-24T12:27:23.131Z
     updated_at: 2026-11-24T12:27:23.131Z
     version: 1
+application.applicationfunction.dr-spec-bundle-drift-check:
+  id: b106dc0d-88a3-4a4c-bcc2-51b87ae7bb7e
+  path: application.applicationfunction.dr-spec-bundle-drift-check
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: DR Spec Bundle Drift Check
+  description: "scripts/check_dr_spec_bundle.py (#2199): runs DR's own spec-to-bundle check on datafiles/dr_spec.bundle.json against a checkout of the Documentation Robotics repository and compares that checkout's spec version with the one datafiles/dr_spec.source.json records. It needs the checkout (CI has none), so it is a dev-script check run before a release and after DR's spec changes; exits 1 on any difference."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/check_dr_spec_bundle.py
+        symbol: main
+  metadata:
+    created_at: 2026-12-21T16:10:52.845Z
+    updated_at: 2026-12-21T16:10:52.845Z
+    version: 1
 application.applicationfunction.embedding-generation:
   id: a76818f8-38c0-4efd-b0bb-202d225665bb
   path: application.applicationfunction.embedding-generation

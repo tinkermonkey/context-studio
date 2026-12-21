@@ -444,33 +444,6 @@ product.milestone.extraction-review-ux:
     created_at: 2026-12-03T13:36:26.154Z
     updated_at: 2026-12-03T13:36:26.154Z
     version: 1
-product.milestone.extraction-you-can-trust-on-real-documents:
-  id: eaf70e67-3f31-4d04-ba7f-5bd1948266eb
-  path: product.milestone.extraction-you-can-trust-on-real-documents
-  spec_node_id: product.milestone
-  type: milestone
-  layer_id: product
-  name: Extraction you can trust on real documents
-  description: Extraction runs on real sources from the UI and over MCP into named datasets, its pipeline is finished, and how well it extracts and how much review saves are measured on human-checked gold.
-  attributes:
-    status: completed
-    documentation: |-
-      Extraction runs on real sources from the UI and over MCP into named datasets, its pipeline is finished, and how well it extracts and how much review saves are measured on human-checked gold. GitHub milestone 12, closed. Reached 2026-12-14 and released as v0.3.0 (https://github.com/tinkermonkey/context-studio/releases/tag/v0.3.0, no DMG).
-
-      - [x] Extraction runs on files, uploads and web pages from the UI, into a proposal with provenance (#1450)
-      - [x] Extraction and round-trip tools work over MCP (#1451)
-      - [x] Named datasets share one schema (#1452)
-      - [x] Litmus tests and examples on schema and data are answered by a decision model (#1333)
-      - [x] edit_check gold checked by a person
-      - [x] gitlab_architecture gold checked
-      - [x] The holdout gold and the spurious items checked
-      - [x] Ten or more documents with human-confirmed gold and a real holdout
-      - [x] single_call confirmed on human-checked gold, with its noise measured over three takes
-      - [x] Review value per pipeline and version, with a from-scratch baseline (#1616)
-  metadata:
-    created_at: 2026-12-03T13:36:26.154Z
-    updated_at: 2026-12-03T13:36:26.154Z
-    version: 1
 product.milestone.extractions-attribute-fill-measured:
   id: 0a8e7772-521b-4c91-b679-6f7a4853b8d7
   path: product.milestone.extractions-attribute-fill-measured
@@ -480,17 +453,17 @@ product.milestone.extractions-attribute-fill-measured:
   name: Extraction's attribute fill measured
   description: The benchmark gold records the attribute values each source states, so extraction's attribute precision and recall are scored, not assumed.
   attributes:
-    status: active
+    status: completed
     documentation: |-
-      The benchmark gold records the attribute values each source states, so extraction's attribute precision and recall are scored, not assumed. Follows 0.3.0. GitHub milestone 31.
+      The benchmark gold records the attribute values each source states, so extraction's attribute precision and recall are scored, not assumed. Follows 0.3.0. GitHub milestone 31. Reached 2026-12-21.
 
       - [x] The benchmark gold records attribute values for every document, checked by a person
       - [x] extraction_benchmark.py scores attribute precision and recall, pinned in COMMITTED_SCORES (#2084)
       - [x] carry_individuals is measured on three takes and its default chosen (#2183)
   metadata:
     created_at: 2026-12-14T23:14:53.613Z
-    updated_at: 2026-12-14T23:14:53.613Z
-    version: 1
+    updated_at: 2026-12-21T16:23:20.254Z
+    version: 2
 product.milestone.honest-ci-gates:
   id: 0f240f3e-d6fd-4060-af4c-2f4c259924aa
   path: product.milestone.honest-ci-gates
@@ -585,6 +558,57 @@ product.milestone.n-0-2-0-desktop-app-ready-to-distribute:
     created_at: 2026-12-13T14:16:30.745Z
     updated_at: 2026-12-13T14:16:30.745Z
     version: 1
+product.milestone.n-0-3-0-extraction-you-can-trust-on-real-documents:
+  id: fade5456-19fb-4fe3-ad49-8344405daaa4
+  path: product.milestone.n-0-3-0-extraction-you-can-trust-on-real-documents
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: 0.3.0 — Extraction you can trust on real documents
+  description: Extraction runs on real sources from the UI and over MCP into named datasets, its pipeline is finished, and how well it extracts and how much review saves are measured on human-checked gold.
+  attributes:
+    status: completed
+    documentation: |-
+      Extraction runs on real sources from the UI and over MCP into named datasets, its pipeline is finished, and how well it extracts and how much review saves are measured on human-checked gold. GitHub milestone 12, closed. Reached 2026-12-14 and released as v0.3.0 (https://github.com/tinkermonkey/context-studio/releases/tag/v0.3.0, no DMG).
+
+      - [x] Extraction runs on files, uploads and web pages from the UI, into a proposal with provenance (#1450)
+      - [x] Extraction and round-trip tools work over MCP (#1451)
+      - [x] Named datasets share one schema (#1452)
+      - [x] Litmus tests and examples on schema and data are answered by a decision model (#1333)
+      - [x] edit_check gold checked by a person
+      - [x] gitlab_architecture gold checked
+      - [x] The holdout gold and the spurious items checked
+      - [x] Ten or more documents with human-confirmed gold and a real holdout
+      - [x] single_call confirmed on human-checked gold, with its noise measured over three takes
+      - [x] Review value per pipeline and version, with a from-scratch baseline (#1616)
+  metadata:
+    created_at: 2026-12-03T13:36:26.154Z
+    updated_at: 2026-12-21T16:10:26.092Z
+    version: 1
+product.milestone.n-0-4-0-leaner-extraction-easier-review:
+  id: 2768e4e1-fc01-47d3-bd6b-1c0ed63d3dac
+  path: product.milestone.n-0-4-0-leaner-extraction-easier-review
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: 0.4.0 — Leaner extraction, easier review
+  description: "Extraction gets leaner and its review easier: the code nothing uses comes out, two prompt changes are measured, reviewers correct attribute values, and gaps found in use are closed."
+  attributes:
+    status: active
+    documentation: |-
+      Extraction gets leaner and its review easier: the code nothing uses comes out, two prompt changes are measured, reviewers correct attribute values, and gaps found in use are closed. Follows Extraction's attribute fill measured. GitHub milestone 34.
+
+      - [ ] The DR model is reconciled with the code at the start, as Context Studio's known-good baseline (#2222, DR #2215)
+      - [ ] The ExtractionRun record and table are gone, and extraction runs are still recorded as pipeline runs (#2200)
+      - [ ] The unused four-layer extraction API is removed, leaving ExtractionService as the individual-extraction service with docstrings to match (#2201)
+      - [ ] A reviewer corrects an attribute value on an individual operation before accepting (#2194)
+      - [ ] The relate prompt without concept-objects (#2202) and single_call with the reviewer's decisions as examples (#1682) are each measured and kept or rejected
+      - [ ] Placement rules travel in a bundle's mappings and get proposal review (#2018)
+      - [ ] desktop_entry warns when it serves a UI built for another API origin (#2220)
+  metadata:
+    created_at: 2026-12-21T16:10:23.414Z
+    updated_at: 2026-12-21T16:10:23.414Z
+    version: 1
 product.milestone.navigation-and-entity-pages:
   id: 56dd6ec0-60f8-48fb-ad06-fce97ea12554
   path: product.milestone.navigation-and-entity-pages
@@ -616,8 +640,10 @@ product.milestone.notarized-public-release:
   name: Notarized public release
   description: The macOS desktop app signed with a Developer ID and notarized by Apple, with keys in the keychain, so people outside the project can install it. Follows 0.2.0 — Desktop app ready to distribute, which took in the payload and upstream-error work.
   attributes:
-    status: active
+    status: proposed
     documentation: |-
+      Set aside.
+
       The macOS desktop app signed with a Developer ID and notarized by Apple, with keys in the keychain, so people outside the project can install it. Follows 0.2.0 — Desktop app ready to distribute, which took in the payload and upstream-error work. Waits on the Apple Developer Program decision. GitHub milestone 23.
 
       - [ ] The release .app and DMG are signed with a Developer ID and notarized
@@ -625,8 +651,8 @@ product.milestone.notarized-public-release:
       - [ ] LLM keys and the MCP token live in the macOS keychain (#1727)
   metadata:
     created_at: 2026-12-03T13:36:26.155Z
-    updated_at: 2026-12-03T13:36:26.155Z
-    version: 1
+    updated_at: 2026-12-21T16:23:20.254Z
+    version: 2
 product.milestone.ontology-mappings:
   id: 6fd9c5ab-5e42-4c4f-8ec7-1e38065010e9
   path: product.milestone.ontology-mappings
