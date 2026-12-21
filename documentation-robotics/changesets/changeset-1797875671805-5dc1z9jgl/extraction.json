@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797875671805-5dc1z9jgl",
+  "changesetName": "extract-309977d..ae1ec73",
+  "gitHead": "ae1ec732bbaace4671050e341b44409632ce006a",
+  "since": "309977dede924620177f383e7e76f5e1f73057c7",
+  "base": "309977dede924620177f383e7e76f5e1f73057c7",
+  "layers": null,
+  "writtenAt": "2026-12-21T17:59:37.031Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [
+    "application.applicationcomponent.sqlite-extraction-run-repository",
+    "application.applicationservice.extraction-run-repository",
+    "data-model.objectschema.extraction-run",
+    "data-store.collection.extraction-runs"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}

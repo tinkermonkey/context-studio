@@ -1165,25 +1165,6 @@ application.applicationcomponent.sqlite-extraction-repository:
     created_at: 2026-05-08T12:19:42.929Z
     updated_at: 2026-05-08T12:19:42.929Z
     version: 1
-application.applicationcomponent.sqlite-extraction-run-repository:
-  id: 5ad907fc-53e4-4ea2-94c4-e9b0133a1de6
-  path: application.applicationcomponent.sqlite-extraction-run-repository
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: SQLite Extraction Run Repository
-  description: ExtractionRunRepository over local.db. Nothing writes an ExtractionRun since the two-pass extraction was removed (#2182); the repository, port and table remain until their removal (#2200).
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/persistence/sqlite/extraction_run_repo.py
-        symbol: SQLiteExtractionRunRepository
-  metadata:
-    created_at: 2026-11-19T14:51:53.022Z
-    updated_at: 2026-12-21T16:23:20.258Z
-    version: 2
 application.applicationcomponent.sqlite-individual-vector-index:
   id: 626d2dbb-7051-4900-b5b8-dfeb762e2a83
   path: application.applicationcomponent.sqlite-individual-vector-index
