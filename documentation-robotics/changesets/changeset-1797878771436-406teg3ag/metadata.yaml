@@ -1,0 +1,15 @@
+id: changeset-1797878771436-406teg3ag
+name: desktop-ui-api-origin-warning
+description: |-
+  #2220: `desktop_entry.py` warns at start when `--ui-dir` holds a UI build whose API origin is not the address the server serves it on, instead of every page failing with a silent Network Error. The UI build records the API base URL it was built with in `api-origin.json` (a Vite plugin), and the server reads it once it knows its bound port and logs an actionable warning (`npm run build:desktop`). No behavior of the dev server or `VITE_API_BASE_URL` changes.
+
+  **In scope:** `application.applicationprocess.local-server-start-up` (the check at start), `application.applicationcomponent.ui-static-route` (reads the marker), new `technology.artifact.ui-api-origin-marker`.
+
+  **Done when:** a build for another origin makes the desktop entry log a warning naming both origins and the fix; a same-origin build logs nothing; a build with no marker is left alone; a test reproduces the mismatch.
+created: 2026-12-21T18:46:11.450Z
+modified: 2026-12-21T18:52:16.831Z
+status: committed
+baseSnapshot: v2:sha256:09ab5f99f5594973bcee75289e4490607fd6c7a895425310ae63051af680ab28
+origin:
+  kind: plan
+purpose: plan
