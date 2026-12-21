@@ -1,0 +1,15 @@
+id: changeset-1797879353012-1ca4tat07
+name: ui-api-origin-check-exact-address
+description: |-
+  Review fix for #2238: the UI API origin check accepts only the address the shell opens (`http://127.0.0.1:<port>`) or an empty or relative base URL; `localhost` and `[::1]` are cross-origin there and the request guard refuses them.
+
+  **In scope:** `application.applicationcomponent.ui-static-route` (description).
+
+  **Done when:** the description states the exact-address rule.
+created: 2026-12-21T18:55:53.027Z
+modified: 2026-12-21T18:56:14.552Z
+status: committed
+baseSnapshot: v2:sha256:e87e3c5c59f47e601e2a54e01aedca13e85168169f53c2c93532a099213b4512
+origin:
+  kind: plan
+purpose: plan
