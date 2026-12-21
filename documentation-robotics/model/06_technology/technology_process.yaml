@@ -30,6 +30,22 @@ technology.technologyprocess.build-desktop-release:
     created_at: 2026-12-02T11:07:52.834Z
     updated_at: 2026-12-02T11:07:52.834Z
     version: 1
+technology.technologyprocess.build-server-image:
+  id: f404fd1b-7e3b-4d52-8aac-4030c219a7e2
+  path: technology.technologyprocess.build-server-image
+  spec_node_id: technology.technologyprocess
+  type: technologyprocess
+  layer_id: technology
+  name: Build Server Image
+  description: "docker build of the Dockerfile: a UI stage runs npm ci and npm run build:desktop, a model stage downloads the embedding model's ONNX files once, and the runtime stage installs the pinned packages and copies in the server, UI and model. Nothing is downloaded when the container starts."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: Dockerfile
+  metadata:
+    created_at: 2026-12-21T23:12:33.148Z
+    updated_at: 2026-12-21T23:12:33.148Z
+    version: 1
 technology.technologyprocess.refresh-dependency-constraints:
   id: 66ef70a9-3cab-45cc-b459-a53bcfd82c99
   path: technology.technologyprocess.refresh-dependency-constraints

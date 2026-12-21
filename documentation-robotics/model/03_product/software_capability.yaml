@@ -170,6 +170,24 @@ product.softwarecapability.schema-and-data-curation:
     created_at: 2026-11-19T16:21:41.306Z
     updated_at: 2026-11-19T16:21:41.306Z
     version: 1
+product.softwarecapability.server-container-image:
+  id: 3394564b-8bb2-4999-8c72-280411bb93ff
+  path: product.softwarecapability.server-container-image
+  spec_node_id: product.softwarecapability
+  type: softwarecapability
+  layer_id: product
+  name: Server Container Image
+  description: "Context Studio's server as a container image for a shared host (#2250): the UI, the embedding model and the pinned packages in one image that a homelab runs with host networking and a data folder, reached through a proxy or tunnel that sends a loopback Host header (README: Running the server behind a proxy or tunnel, #2252). Publishing belongs to the release workflow (#2251)."
+  attributes:
+    status: developing
+  source_reference:
+    provenance: manual
+    locations:
+      - file: README.md
+  metadata:
+    created_at: 2026-12-21T23:12:36.038Z
+    updated_at: 2026-12-21T23:12:36.038Z
+    version: 1
 product.softwarecapability.source-extraction:
   id: 786701ae-142e-480f-a40e-f5bfd9bdb3b3
   path: product.softwarecapability.source-extraction

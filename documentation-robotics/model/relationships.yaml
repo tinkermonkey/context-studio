@@ -14883,6 +14883,11 @@
   layer: product
   targetLayer: motivation
   category: structural
+- source: product.softwarecapability.server-container-image
+  target: product.milestone.shared-context-studio-on-the-latest-release
+  predicate: scheduled-for
+  layer: product
+  category: structural
 - source: product.softwarecapability.source-extraction
   target: motivation.requirement.extracted-facts-cite-their-source
   predicate: satisfies
@@ -15909,6 +15914,48 @@
   predicate: realizes
   layer: technology
   category: structural
+- source: technology.artifact.server-container-image
+  target: technology.artifact.embedding-model-files
+  predicate: composes
+  layer: technology
+  category: structural
+- source: technology.artifact.server-container-image
+  target: technology.artifact.local-server-package
+  predicate: composes
+  layer: technology
+  category: structural
+- source: technology.artifact.server-container-image
+  target: technology.artifact.ui-build
+  predicate: composes
+  layer: technology
+  category: structural
+- source: technology.artifact.server-container-image
+  target: technology.artifact.dependency-constraints
+  predicate: depends-on
+  layer: technology
+  category: structural
+- source: technology.artifact.server-container-image
+  target: technology.artifact.runtime-requirements
+  predicate: depends-on
+  layer: technology
+  category: structural
+- source: technology.artifact.server-container-image
+  target: application.applicationcomponent.local-server
+  predicate: realizes
+  layer: technology
+  targetLayer: application
+  category: structural
+- source: technology.artifact.server-container-image
+  target: motivation.requirement.server-image-runs-unprivileged-and-offline
+  predicate: satisfies
+  layer: technology
+  targetLayer: motivation
+  category: structural
+- source: technology.artifact.server-image-smoke-check
+  target: technology.artifact.server-container-image
+  predicate: depends-on
+  layer: technology
+  category: structural
 - source: technology.communicationnetwork.localhost-lan
   target: technology.node.local-workstation
   predicate: connects
@@ -15949,6 +15996,33 @@
   predicate: satisfies
   layer: technology
   targetLayer: motivation
+  category: structural
+- source: technology.node.server-container
+  target: technology.artifact.server-container-image
+  predicate: composes
+  layer: technology
+  category: structural
+- source: technology.node.server-container
+  target: technology.technologyinterface.local-server-loopback-port
+  predicate: composes
+  layer: technology
+  category: structural
+- source: technology.node.server-container
+  target: technology.technologyservice.shared-server-runtime
+  predicate: realizes
+  layer: technology
+  category: structural
+- source: technology.node.server-container
+  target: motivation.requirement.server-image-runs-unprivileged-and-offline
+  predicate: satisfies
+  layer: technology
+  targetLayer: motivation
+  category: structural
+- source: technology.node.server-container
+  target: application.applicationcomponent.local-server
+  predicate: serves
+  layer: technology
+  targetLayer: application
   category: structural
 - source: technology.systemsoftware.alembic
   target: technology.systemsoftware.python
@@ -16498,6 +16572,27 @@
   layer: technology
   targetLayer: motivation
   category: structural
+- source: technology.technologyprocess.build-server-image
+  target: technology.artifact.dependency-constraints
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.build-server-image
+  target: technology.artifact.runtime-requirements
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.build-server-image
+  target: technology.artifact.server-container-image
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.build-server-image
+  target: motivation.requirement.server-image-runs-unprivileged-and-offline
+  predicate: satisfies
+  layer: technology
+  targetLayer: motivation
+  category: structural
 - source: technology.technologyprocess.refresh-dependency-constraints
   target: technology.artifact.dependency-constraints
   predicate: accesses
@@ -16537,6 +16632,24 @@
   target: technology.node.local-workstation
   predicate: serves
   layer: technology
+  category: structural
+- source: technology.technologyservice.shared-server-runtime
+  target: product.softwarecapability.server-container-image
+  predicate: realizes
+  layer: technology
+  targetLayer: product
+  category: structural
+- source: technology.technologyservice.shared-server-runtime
+  target: motivation.requirement.server-image-runs-unprivileged-and-offline
+  predicate: satisfies
+  layer: technology
+  targetLayer: motivation
+  category: structural
+- source: technology.technologyservice.shared-server-runtime
+  target: application.applicationcomponent.local-server
+  predicate: serves
+  layer: technology
+  targetLayer: application
   category: structural
 - source: testing.coverageexclusion.llm-api-live-call-tests
   target: testing.testcoveragetarget.llm-pipeline-execution
@@ -17688,6 +17801,12 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.test-build-downloads-the-files-the-adapter-loads
+  target: application.applicationcomponent.local-server
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.test-dr-spec-dataset-is-listed-with-its-bundles
   target: application.applicationcomponent.canon-demo-dataset-loader
   predicate: tests
@@ -17744,6 +17863,18 @@
   category: structural
 - source: testing.testcasesketch.test-fixed-port-test-holds-the-port-it-is-given-over-the-one-in-config-json
   target: application.applicationprocess.local-server-start-up
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.test-image-command-holds-the-fixed-port-and-does-not-follow-stdin
+  target: motivation.requirement.server-image-runs-unprivileged-and-offline
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.test-image-command-holds-the-fixed-port-and-does-not-follow-stdin
+  target: application.applicationcomponent.local-server
   predicate: tests
   layer: testing
   targetLayer: application

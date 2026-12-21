@@ -12,3 +12,21 @@ technology.node.local-workstation:
     created_at: 2026-11-19T16:40:33.684Z
     updated_at: 2026-11-19T16:40:33.684Z
     version: 1
+technology.node.server-container:
+  id: c8bc3b30-8df5-43f2-bd48-7c35aff2e72b
+  path: technology.node.server-container
+  spec_node_id: technology.node
+  type: node
+  layer_id: technology
+  name: Server Container
+  description: "The running container of the server image on a shared host (the homelab's t5610): host networking, so the server's loopback address is the host's, with the data folder on the host's disk. A proxy or tunnel on the same host reaches it with Host 127.0.0.1:8765."
+  attributes:
+    nodeType: container
+  source_reference:
+    provenance: manual
+    locations:
+      - file: Dockerfile
+  metadata:
+    created_at: 2026-12-21T23:12:33.148Z
+    updated_at: 2026-12-21T23:12:33.148Z
+    version: 1

@@ -192,6 +192,42 @@ technology.artifact.runtime-site-packages:
     created_at: 2026-11-24T13:56:14.956Z
     updated_at: 2026-11-24T13:56:14.956Z
     version: 1
+technology.artifact.server-container-image:
+  id: a826c490-2653-4ffb-ae57-ab8885823033
+  path: technology.artifact.server-container-image
+  spec_node_id: technology.artifact
+  type: artifact
+  layer_id: technology
+  name: Server Container Image
+  description: "The image built by the repository's Dockerfile: Python 3.14, the packages of requirements-runtime.txt at the versions of constraints.txt, local-server's code and migrations, the same-origin UI build, and the embedding model's ONNX files. Runs desktop_entry.py as a non-root user on 127.0.0.1:8765 with /data and /logs as its only volumes and no --exit-on-stdin-eof."
+  attributes:
+    artifactType: container-image
+  source_reference:
+    provenance: manual
+    locations:
+      - file: Dockerfile
+  metadata:
+    created_at: 2026-12-21T23:12:33.148Z
+    updated_at: 2026-12-21T23:12:33.148Z
+    version: 1
+technology.artifact.server-image-smoke-check:
+  id: 751f3e1d-ee08-424d-a065-d23aeb174f81
+  path: technology.artifact.server-image-smoke-check
+  spec_node_id: technology.artifact
+  type: artifact
+  layer_id: technology
+  name: Server Image Smoke Check
+  description: "local-server/scripts/check_server_image.py: runs the image with host networking and two new named volumes, and checks from inside the container: the ready line, a non-root user, local.db and operations.db migrated, config.json's MCP token, the UI and a client-side route, health, the offline embedding model, MCP tools/list at /mcp and /mcp/ with the token and 401 without it, a foreign Host header refused, /data and /logs the only volumes, and a restart and a clean stop. The release workflow repeats it before it publishes."
+  attributes:
+    artifactType: script
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/check_server_image.py
+  metadata:
+    created_at: 2026-12-21T23:12:33.148Z
+    updated_at: 2026-12-21T23:12:33.148Z
+    version: 1
 technology.artifact.ui-api-origin-marker:
   id: 706f14b1-ed77-44a9-807d-127cfe7e7489
   path: technology.artifact.ui-api-origin-marker

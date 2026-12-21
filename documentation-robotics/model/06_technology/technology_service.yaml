@@ -12,3 +12,21 @@ technology.technologyservice.desktop-application-runtime:
     created_at: 2026-11-24T13:56:14.948Z
     updated_at: 2026-11-24T13:56:14.948Z
     version: 1
+technology.technologyservice.shared-server-runtime:
+  id: bc3d4a01-cec9-4fea-bce4-e2991a443a2d
+  path: technology.technologyservice.shared-server-runtime
+  spec_node_id: technology.technologyservice
+  type: technologyservice
+  layer_id: technology
+  name: Shared Server Runtime
+  description: "What the image offers a shared host: the Context Studio server (REST API, MCP endpoint and UI at one origin) as one container with no desktop shell, the workspace in a mounted data folder and logs in a mounted log folder."
+  attributes:
+    serviceType: compute
+  source_reference:
+    provenance: manual
+    locations:
+      - file: Dockerfile
+  metadata:
+    created_at: 2026-12-21T23:12:33.148Z
+    updated_at: 2026-12-21T23:12:33.148Z
+    version: 1

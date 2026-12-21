@@ -1876,6 +1876,25 @@ testing.testcasesketch.test-api-origin-problem-test-names-both-origins-and-the-f
     created_at: 2026-12-21T18:50:36.577Z
     updated_at: 2026-12-21T18:50:36.577Z
     version: 1
+testing.testcasesketch.test-build-downloads-the-files-the-adapter-loads:
+  id: 532349e4-cc58-4ef7-8a63-b310b412bf85
+  path: testing.testcasesketch.test-build-downloads-the-files-the-adapter-loads
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Test Build Downloads The Files The Adapter Loads
+  description: The desktop payload build and the server image's Dockerfile each download exactly the files of MODEL_FILES that the embedding adapter reads (parametrized over both).
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/test_payload_model_files.py
+        symbol: test_build_downloads_the_files_the_adapter_loads
+  metadata:
+    created_at: 2026-12-21T23:21:06.566Z
+    updated_at: 2026-12-21T23:21:06.566Z
+    version: 1
 testing.testcasesketch.test-dr-spec-dataset-is-listed-with-its-bundles:
   id: 5b027d96-db27-4728-bdf5-f7fd83a0344a
   path: testing.testcasesketch.test-dr-spec-dataset-is-listed-with-its-bundles
@@ -2064,6 +2083,25 @@ testing.testcasesketch.test-fixed-port-test-holds-the-port-it-is-given-over-the-
   metadata:
     created_at: 2026-12-21T22:46:47.390Z
     updated_at: 2026-12-21T22:46:47.390Z
+    version: 1
+testing.testcasesketch.test-image-command-holds-the-fixed-port-and-does-not-follow-stdin:
+  id: c40a2c5e-6238-486f-9649-1bac2bcf1d21
+  path: testing.testcasesketch.test-image-command-holds-the-fixed-port-and-does-not-follow-stdin
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Test Image Command Holds The Fixed Port And Does Not Follow Stdin
+  description: The Dockerfile's CMD passes --port 8765 and leaves out --exit-on-stdin-eof (a detached container's stdin is closed), runs as USER contextstudio and declares only /data and /logs as volumes.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/test_payload_model_files.py
+        symbol: test_image_command_holds_the_fixed_port_and_does_not_follow_stdin
+  metadata:
+    created_at: 2026-12-21T23:21:06.566Z
+    updated_at: 2026-12-21T23:21:06.566Z
     version: 1
 testing.testcasesketch.test-list-demo-datasets-test-each-dataset-says-who-it-is-for:
   id: dc931c2c-52a6-4f96-8503-33000c8e6c07

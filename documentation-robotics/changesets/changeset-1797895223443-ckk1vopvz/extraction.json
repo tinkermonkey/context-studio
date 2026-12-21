@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797895223443-ckk1vopvz",
+  "changesetName": "extract-2ac6676..96fb523",
+  "gitHead": "96fb523f34ceab4054d9c4cecec0418b1f0b4bb8",
+  "since": "2ac6676e2d891e205e609481ee8e3f63ffca8610",
+  "base": "2ac6676e2d891e205e609481ee8e3f63ffca8610",
+  "layers": null,
+  "writtenAt": "2026-12-21T23:20:23.822Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.test-build-downloads-the-files-the-adapter-loads",
+      "file": "local-server/tests/unit/test_payload_model_files.py",
+      "symbol": "test_build_downloads_the_files_the_adapter_loads",
+      "name": "test_build_downloads_the_files_the_adapter_loads",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-image-command-holds-the-fixed-port-and-does-not-follow-stdin",
+      "file": "local-server/tests/unit/test_payload_model_files.py",
+      "symbol": "test_image_command_holds_the_fixed_port_and_does_not_follow_stdin",
+      "name": "test_image_command_holds_the_fixed_port_and_does_not_follow_stdin",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [
+    "testing.testcasesketch.payload-bundles-the-files-the-embedding-adapter-loads"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": [
+    "testing.testcasesketch.payload-bundles-the-files-the-embedding-adapter-loads"
+  ]
+}
