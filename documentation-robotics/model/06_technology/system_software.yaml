@@ -141,7 +141,7 @@ technology.systemsoftware.heimdall-ui:
   description: "@tinkermonkey/heimdall-ui design system: shell, navigation, inputs, overlays, data display, graph and chat components for the UX."
   attributes:
     softwareType: middleware
-    documentation: "@tinkermonkey/heimdall-ui 0.24.1, installed from the npm registry and pinned exactly in ux/package.json. ESM only, one module per source file; dropdown panels (RowMenu, Select, FilterDropdown, EntityPicker) render in a portal on document.body."
+    documentation: "@tinkermonkey/heimdall-ui 0.25.0, installed from the npm registry and pinned exactly in ux/package.json. ESM only, one module per source file; dropdown panels (RowMenu, Select, FilterDropdown, EntityPicker) render in a portal on document.body."
   source_reference:
     provenance: extracted
     locations:
@@ -149,8 +149,8 @@ technology.systemsoftware.heimdall-ui:
         symbol: "@tinkermonkey/heimdall-ui"
   metadata:
     created_at: 2026-11-19T14:57:00.157Z
-    updated_at: 2026-11-19T14:57:00.157Z
-    version: 1
+    updated_at: 2026-12-21T19:41:24.952Z
+    version: 2
 technology.systemsoftware.httpx:
   id: 81f58122-8f3e-47d0-b416-78b327c903f4
   path: technology.systemsoftware.httpx

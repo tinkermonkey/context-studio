@@ -1,0 +1,15 @@
+id: changeset-1797880591754-9pdpc7327
+name: heimdall-ui-0-25-0
+description: |-
+  Move the UX from `@tinkermonkey/heimdall-ui` 0.24.1 to 0.25.0 (#2231). 0.25.0 changes only the orthogonal graph layout; the model records the pinned version in two elements.
+
+  **In scope:** `technology.systemsoftware.heimdall-ui` (documentation attribute names the pinned version) and `ux.uxlibrary.heimdall-ui-library` (`version`).
+
+  **Done when:** both elements say 0.25.0 and match `ux/package.json`.
+created: 2026-12-21T19:16:31.770Z
+modified: 2026-12-21T19:41:25.057Z
+status: committed
+baseSnapshot: v2:sha256:94be81e5e1e94e67510ac87fe71666c5bd9ff05c87d517cf019dbb073213fc23
+origin:
+  kind: plan
+purpose: plan
