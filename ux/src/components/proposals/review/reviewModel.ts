@@ -7,7 +7,7 @@
 import type { ChangeProposal, ProposedOperation, RejectionReason } from "@/api/services/proposals";
 import type { components } from "@/api/types";
 import type { KeyedSpan } from "./sourceSpans";
-import { isAwaiting, type ChipVariant } from "../proposalModel";
+import { dataValues, isAwaiting, type ChipVariant } from "../proposalModel";
 import { relationshipEnds, sourcePassagesOf, type RelationshipEnd } from "../sourceModel";
 import { offsetMap } from "./textOffsets";
 
@@ -97,6 +97,28 @@ export function titleChanged(operation: ProposedOperation): boolean {
   return typeof applied === "string" && applied !== operation.fields?.title;
 }
 
+/**
+ * The attribute values an individual operation was applied with other than
+ * proposed (#2228), by identifier: each corrected value. A value the edit
+ * carried over from the individual unchanged (an update's untouched one, as
+ * its base has it) is not a correction.
+ */
+export function correctedValues(operation: ProposedOperation): Record<string, unknown> {
+  if (operation.status !== "applied" || operation.kind !== "individual") return {};
+  if (!operation.applied_fields || !("data_properties" in operation.applied_fields)) return {};
+  const applied = dataValues(operation.applied_fields.data_properties);
+  const proposed = dataValues(operation.fields?.data_properties);
+  const base = dataValues(operation.base?.data_properties);
+  const text = (value: unknown) => JSON.stringify(value ?? null);
+  return Object.fromEntries(
+    Object.entries(applied).filter(
+      ([identifier, value]) =>
+        text(value) !== text(proposed[identifier]) &&
+        (identifier in proposed || text(value) !== text(base[identifier])),
+    ),
+  );
+}
+
 /** A relationship create's type and ends, as an edit can change them. */
 export const RELATIONSHIP_FIELDS = ["property_definition_id", "source_id", "target_id"] as const;
 
@@ -127,7 +149,11 @@ export function verdictOf(operation: ProposedOperation): Verdict {
   if (operation.status === "rejected") return "rejected";
   if (operation.added_by_reviewer) return "added";
   if (isRelationship(operation)) return relationshipEdited(operation) ? "changed" : "correct";
-  return classChanged(operation) || titleChanged(operation) ? "changed" : "correct";
+  return classChanged(operation) ||
+    titleChanged(operation) ||
+    Object.keys(correctedValues(operation)).length > 0
+    ? "changed"
+    : "correct";
 }
 
 /** A verdict's label for this operation: a relationship is "edited" or "not a relationship". */

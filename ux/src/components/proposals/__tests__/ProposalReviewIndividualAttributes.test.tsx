@@ -7,6 +7,7 @@
  */
 import { describe, it, expect, beforeAll, beforeEach, afterEach, afterAll, vi } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { render } from "@/test/test-utils";
@@ -189,5 +190,157 @@ describe("an individual create's values in the review inspector", () => {
     const attribute = await within(values).findByTestId("review-attribute-component_status");
     expect(attribute).toHaveTextContent("Open or done.");
     expect(within(attribute).getByText("open")).toHaveAttribute("aria-current", "true");
+  });
+});
+
+describe("correcting an individual's values before accepting (#2228)", () => {
+  type Apply = { operation_ids: string[]; edits?: Record<string, Record<string, unknown>> };
+  let applied: Apply[];
+  let refusal: string | undefined;
+  beforeEach(() => {
+    applied = [];
+    refusal = undefined;
+    server.use(
+      http.post("*/api/proposals/:id/apply", async ({ request }) => {
+        const body = (await request.json()) as Apply;
+        applied.push(body);
+        if (refusal) return HttpResponse.json({ detail: refusal }, { status: 422 });
+        for (const op of proposal.operations) {
+          if (!body.operation_ids.includes(op.id)) continue;
+          Object.assign(op, { status: "applied", applied_fields: body.edits?.[op.id] ?? null });
+        }
+        return HttpResponse.json(proposal);
+      }),
+    );
+  });
+
+  async function correctStatus(operationId: string, value: string) {
+    const user = userEvent.setup();
+    renderPage(operationId);
+    await user.click(
+      await screen.findByTestId("review-attribute-component_status-edit", {}, { timeout: 10000 }),
+    );
+    await user.selectOptions(screen.getByTestId("review-attribute-component_status-select"), value);
+    return user;
+  }
+
+  it("accepts a create with the corrected values, the whole set replacing the proposed one", async () => {
+    const user = await correctStatus("op-create", "done");
+    expect(screen.getByTestId("review-attribute-component_status-changed")).toHaveTextContent(
+      "Changed from open",
+    );
+    const accept = screen.getByTestId("review-correct");
+    expect(accept).toHaveTextContent("with these values");
+    await user.click(accept);
+    await waitFor(() => expect(applied).toHaveLength(1));
+    expect(applied[0].edits).toEqual({
+      "op-create": { data_properties: { component_status: "done" } },
+    });
+  });
+
+  it("sends an update's corrected values as its only edit, with the values it didn't touch", async () => {
+    const user = await correctStatus("op-values", "open");
+    await user.click(screen.getByTestId("review-correct"));
+    await waitFor(() => expect(applied).toHaveLength(1));
+    expect(applied[0].edits).toEqual({
+      "op-values": {
+        data_properties: { component_status: "open", protocol: "grpc", colour: "red" },
+      },
+    });
+  });
+
+  it("shows the server's refusal on the attribute's row, until the value is corrected again", async () => {
+    refusal = "seq 2: data_properties 'component_status' allows only ['open'], not ['done']";
+    const user = await correctStatus("op-create", "done");
+    await user.click(screen.getByTestId("review-correct"));
+    const error = await screen.findByTestId("review-attribute-component_status-error");
+    expect(error).toHaveTextContent("allows only ['open']");
+    expect(screen.getByTestId("review-diff-row-data_properties.component_status")).toContainElement(
+      error,
+    );
+    await user.click(screen.getByTestId("review-attribute-component_status-undo"));
+    expect(screen.queryByText(/allows only \['open'\]/)).not.toBeInTheDocument();
+  });
+
+  it("shows the refusal on the row when the server fails the operation for its edit", async () => {
+    // #2194 fails only that operation, with the attribute in its reason.
+    server.use(
+      http.post("*/api/proposals/:id/apply", async ({ request }) => {
+        applied.push((await request.json()) as Apply);
+        Object.assign(proposal.operations[1], {
+          status: "failed",
+          reason: "invalid_edit: data_properties 'component_status' allows only ['open']",
+        });
+        return HttpResponse.json(proposal);
+      }),
+    );
+    const user = await correctStatus("op-create", "done");
+    await user.click(screen.getByTestId("review-correct"));
+    const error = await screen.findByTestId("review-attribute-component_status-error");
+    expect(error).toHaveTextContent("allows only ['open']");
+    // The correction is kept, to fix and accept again.
+    expect(screen.getByTestId("review-attribute-component_status-changed")).toBeInTheDocument();
+  });
+
+  it("forgets a refusal once the operation is accepted", async () => {
+    refusal = "seq 2: data_properties 'component_status' allows only ['open'], not ['done']";
+    const user = await correctStatus("op-create", "done");
+    await user.click(screen.getByTestId("review-correct"));
+    await screen.findByTestId("review-attribute-component_status-error");
+    refusal = undefined;
+    await user.click(screen.getByTestId("review-correct"));
+    await waitFor(() => expect(applied).toHaveLength(2));
+    await user.click(await screen.findByTestId("review-change-decision"));
+    expect(screen.queryByText(/allows only \['open'\]/)).not.toBeInTheDocument();
+    expect(screen.queryByTestId("review-values-refused")).not.toBeInTheDocument();
+  });
+
+  it("accepts as proposed, with no values edit, once a correction is undone", async () => {
+    const user = await correctStatus("op-create", "done");
+    await user.click(screen.getByTestId("review-attribute-component_status-undo"));
+    expect(screen.getByTestId("review-correct")).not.toHaveTextContent("with these values");
+    await user.click(screen.getByTestId("review-correct"));
+    await waitFor(() => expect(applied).toHaveLength(1));
+    expect(applied[0].edits).toEqual({});
+  });
+});
+
+describe("a decided individual's corrected values (#2228)", () => {
+  it("reads as changed, each corrected value beside what was proposed, with no controls", async () => {
+    Object.assign(proposal.operations[1], {
+      status: "applied",
+      applied_fields: {
+        title: "Job Runner",
+        class_ids: [component.id],
+        data_properties: { component_status: "done" },
+      },
+    });
+    renderPage("op-create");
+    const decided = await screen.findByTestId("review-decided-values", {}, { timeout: 10000 });
+    expect(decided).toHaveTextContent("with 1 value corrected");
+    const values = screen.getByTestId("review-values");
+    await waitFor(() =>
+      expect(
+        within(values).getByTestId("review-attribute-component_status-changed"),
+      ).toHaveTextContent("Changed from open"),
+    );
+    expect(
+      within(values).getByTestId("review-diff-row-data_properties.component_status"),
+    ).toHaveTextContent("done");
+    expect(screen.queryByTestId("review-attribute-component_status-edit")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("review-attribute-component_status-undo")).not.toBeInTheDocument();
+  });
+
+  it("says nothing was corrected when it applied with the proposed values", async () => {
+    Object.assign(proposal.operations[1], {
+      status: "applied",
+      applied_fields: { data_properties: { component_status: "open" } },
+    });
+    renderPage("op-create");
+    await screen.findByTestId("review-decided", {}, { timeout: 10000 });
+    expect(screen.queryByTestId("review-decided-values")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("review-attribute-component_status-changed"),
+    ).not.toBeInTheDocument();
   });
 });

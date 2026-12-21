@@ -123,7 +123,8 @@ export function bulkSummary(
   return [failed > 0 || sent.length === 0 ? "info" : "success", title, left.join(" ") || undefined];
 }
 
-function message(error: unknown): string {
+/** What the server said when an apply failed. */
+export function applyErrorMessage(error: unknown): string {
   if (error instanceof ApiError) return error.detail;
   if (error instanceof Error) return error.message;
   return "An unexpected error occurred.";
@@ -245,7 +246,7 @@ export function useProposalActions(proposal: ChangeProposal | undefined) {
           `The page stopped waiting after ${APPLY_TIMEOUT_MS / 60_000} minutes; the server may still be applying. The operations were refreshed: check where they stand before applying again.`,
         );
       } else {
-        toast("error", "Apply failed", message(error));
+        toast("error", "Apply failed", applyErrorMessage(error));
       }
       return { error };
     }

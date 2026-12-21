@@ -3430,7 +3430,7 @@ selectors:
     description: "The class an element was accepted or added as, a class pill with its overlay"
   - selector: review-decided-*
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "An edited relationship's decision: review-decided-predicate, -source_id, -target_id, each as it is now beside what was proposed"
+    description: 'An edited relationship''s decision: review-decided-predicate, -source_id, -target_id, each as it is now beside what was proposed; an individual applied with corrected attribute values (#2228): review-decided-values, "with N values corrected"'
   - selector: review-change-*
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "review-change-decision: Change the decision / Keep this decision (secondary, aria-expanded, aria-controls review-change) on a decided operation, review-change-note its hint; review-change-{predicate,source,target}: a correction row's Change / Cancel (aria-expanded)"
@@ -4972,4 +4972,8 @@ selectors:
     description: "ITS VALUES · n: an individual create's attribute values, a review-diff-row-data_properties.{identifier} each with its review-attribute-{identifier} (#2193)"
   - selector: review-attribute-*
     component: src/components/proposals/review/ReviewChange.tsx
-    description: 'Under an individual''s attribute value row (#2193): the attribute''s definition (.review-attribute__definition) and the values it allows (review-attribute-{identifier}-allowed, a list labelled "Values <title> allows", the value set marked aria-current); .review-attribute--missing when the individual''s classes have no such attribute'
+    description: 'Under an individual''s attribute value row (#2193): the attribute''s definition (.review-attribute__definition) and the values it allows (review-attribute-{identifier}-allowed, a list labelled "Values <title> allows", the value set marked aria-current); .review-attribute--missing when the individual''s classes have no such attribute. While the value can be corrected (#2228, AttributeValueEditor.tsx): review-attribute-{identifier}-value (.review-value, --edited once corrected) wraps the value; -edit opens -editor (role group) with -select (allowed values, or true/false) or -input (text, number, date) and -done; -changed reads "Changed from <proposed>" with -undo; -error (role alert) says why the value does not parse or why the server refused it'
+
+  - selector: review-values-refused
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: "In the Decide block (#2228): the server refused the corrected attribute values with a message that names no value row; the message, as a warning FormCallout"

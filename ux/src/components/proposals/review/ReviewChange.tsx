@@ -19,6 +19,8 @@ import { showsAsTextDiff, wordDiff, type WordSegment } from "../textDiff";
 import type { OperationContext } from "../useOperationContext";
 import { ClassPill } from "./ReviewPills";
 import { chosenOptions, type AttributeLookup } from "./individualAttributes";
+import { isUnparsed } from "./attributeEdit";
+import { AttributeValueEditor, type ValueEditing } from "./AttributeValueEditor";
 import { longChangeFields } from "./wideDiff";
 import type { ReviewSchema } from "./reviewSchema";
 
@@ -291,13 +293,14 @@ function AttributeMeaning({
 
 /** One row of the change: was → now, a word diff for long text, or what a list gained and lost. */
 function ChangeRowView({
-  row,
+  row: proposedRow,
   operation,
   operations,
   context,
   schema,
   onWide,
   attributeOf,
+  valueEditing,
 }: {
   row: ChangeRow;
   operation: ProposedOperation;
@@ -308,10 +311,21 @@ function ChangeRowView({
   onWide?: () => void;
   /** An attribute value's definition, by the attribute's identifier. */
   attributeOf?: (identifier: string) => AttributeLookup;
+  /** An attribute value row's editor, while its value can be corrected (#2228). */
+  valueEditing?: (identifier: string) => ValueEditing | undefined;
 }) {
-  const label = labelOf(operation, row.field);
-  const identifier = attributeIdentifierOf(row.field);
+  const label = labelOf(operation, proposedRow.field);
+  const identifier = attributeIdentifierOf(proposedRow.field);
   const attribute = identifier !== undefined ? attributeOf?.(identifier) : undefined;
+  const editing =
+    identifier !== undefined && attribute && attribute !== "missing"
+      ? valueEditing?.(identifier)
+      : undefined;
+  // An edited value reads as the value now; one that doesn't parse yet, as proposed.
+  const row =
+    editing?.edited !== undefined && !isUnparsed(editing.edited)
+      ? { ...proposedRow, after: editing.edited }
+      : proposedRow;
   const value = (v: unknown) => (
     <Value
       field={row.field}
@@ -409,7 +423,13 @@ function ChangeRowView({
             {anchored === 1 ? "it" : "them"} to the text as it is then.
           </span>
         )}
-        {body}
+        {identifier !== undefined && editing && attribute && attribute !== "missing" ? (
+          <AttributeValueEditor attribute={attribute} identifier={identifier} editing={editing}>
+            {body}
+          </AttributeValueEditor>
+        ) : (
+          body
+        )}
         {identifier !== undefined && (
           <AttributeMeaning
             attribute={attribute}
@@ -465,6 +485,7 @@ export function ChangeBlock({
   omit = [],
   only,
   attributeOf,
+  valueEditing,
 }: {
   operation: ProposedOperation;
   operations: ProposedOperation[];
@@ -478,6 +499,8 @@ export function ChangeBlock({
   only?: (field: string) => boolean;
   /** An individual's attribute value rows read with their attribute's definition (#2193). */
   attributeOf?: (identifier: string) => AttributeLookup;
+  /** An attribute value row's editor, while its values can be corrected (#2228). */
+  valueEditing?: (identifier: string) => ValueEditing | undefined;
 }) {
   if (operation.op === "merge") return <MergeChange operation={operation} context={context} />;
   const wide = onWide ? longChangeFields(operation) : [];
@@ -500,6 +523,7 @@ export function ChangeBlock({
               schema={schema}
               onWide={wide.includes(row.field) ? () => onWide?.(row.field) : undefined}
               attributeOf={attributeOf}
+              valueEditing={valueEditing}
             />
           ))}
         </dl>

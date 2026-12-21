@@ -358,6 +358,31 @@ testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break:
     created_at: 2026-12-03T20:54:07.188Z
     updated_at: 2026-12-03T20:54:07.188Z
     version: 1
+testing.testcasesketch.attribute-value-editors-and-the-edit-payload:
+  id: 84bcd8ac-d916-405e-81b0-9fedd069a8b4
+  path: testing.testcasesketch.attribute-value-editors-and-the-edit-payload
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Attribute value editors and the edit payload
+  description: "Vitest: each datatype's editor (select of allowed values, string, number, integer, boolean, date) sets the row's value and marks it changed, with Undo; a number that doesn't parse shows an error that clears on change, and a decimal is kept as typed; focus goes into the editor and back to Edit; Correct sends applied_fields.data_properties as the whole proposed set with the edits; a server refusal naming the attribute shows on its row and is forgotten once the operation is accepted. A decided individual reads as changed, each corrected value beside the proposed one with no controls, and shows no corrections when it applied as proposed."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/__tests__/AttributeValueEditor.test.tsx
+        symbol: AttributeValueEditor
+      - file: ux/src/components/proposals/review/__tests__/attributeEdit.test.ts
+      - file: ux/src/components/proposals/__tests__/ProposalReviewIndividualAttributes.test.tsx
+        symbol: correcting an individual's values before accepting (#2228)
+      - file: ux/src/components/proposals/__tests__/ProposalReviewIndividualAttributes.test.tsx
+        symbol: a decided individual's corrected values (#2228)
+  metadata:
+    created_at: 2026-12-21T15:17:41.724Z
+    updated_at: 2026-12-21T16:04:04.123Z
+    version: 2
 testing.testcasesketch.attribute-values-are-scored-on-found-individuals:
   id: d9b528a7-33d6-48ba-a3e2-8b69d77cedbf
   path: testing.testcasesketch.attribute-values-are-scored-on-found-individuals

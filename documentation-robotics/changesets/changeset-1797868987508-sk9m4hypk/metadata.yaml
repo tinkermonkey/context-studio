@@ -1,0 +1,18 @@
+id: changeset-1797868987508-sk9m4hypk
+name: 2228-decided-values-model
+description: |-
+  Describe the decided view of corrected values that #2228 built late, found reviewing PR #2230.
+
+  **In scope:**
+  - `ux.componentinstance.attribute-value-editor`: its read-only mode.
+  - `ux.subview.review-inspector`: its value editors and the decided view (`correctedValues`), with that source location.
+  - `testing.testcasesketch.attribute-value-editors-and-the-edit-payload`: what the decided-view tests check.
+
+  **Done when:** the three descriptions say what the code does.
+created: 2026-12-21T16:03:07.521Z
+modified: 2026-12-21T16:04:05.574Z
+status: committed
+baseSnapshot: v2:sha256:743a50761fba6a6304672334fc081ac2a49985ebb2d6db6269e9b4f08124365c
+origin:
+  kind: plan
+purpose: plan

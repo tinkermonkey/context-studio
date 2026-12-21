@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797868588292-qjc02wtih",
+  "changesetName": "extract-49ef49b..5233a80",
+  "gitHead": "5233a80df55eaae04ec952b4eb7542649731bb5b",
+  "since": "origin/main",
+  "base": "49ef49b616c27593722de02ad6a48bba3a334426",
+  "layers": null,
+  "writtenAt": "2026-12-21T15:56:28.713Z",
+  "staged": [
+    {
+      "id": "ux.componentinstance.attribute-value-editor",
+      "file": "ux/src/components/proposals/review/AttributeValueEditor.tsx",
+      "symbol": "AttributeValueEditor",
+      "name": "Attribute Value Editor",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
