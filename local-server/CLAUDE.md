@@ -129,6 +129,7 @@ python scripts/run_migrations.py all upgrade head
 ├── scripts/
 │   ├── check_domain_imports.py     # Verify domain/ has no infrastructure imports
 │   ├── run_migrations.py           # Helper to run migrations for both databases
+│   ├── check_server_image.py       # Run a built server image (/Dockerfile) and check what a release repeats
 │   └── update_api_specs.py
 └── utils/
     └── logger.py
