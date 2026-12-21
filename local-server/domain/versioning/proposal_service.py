@@ -2928,9 +2928,11 @@ class ProposalService:
                 the reviewer read it (amended_at); nothing is applied
             ValueError: If an operation id is not in the proposal, or an edit is
                 misplaced (its operation isn't being applied or isn't a property
-                update or delete or an individual create, it is empty, it points
-                at a "$ref", or an individual create's sets anything but a
-                non-empty title or class_ids), or a
+                update or delete, an individual create or update or a
+                relationship create, it is empty, it points at a "$ref", an
+                individual create's sets anything but a non-empty title,
+                class_ids or data_properties, or an individual update's
+                anything but data_properties), or a
                 resolution is (its operation isn't being applied, isn't a
                 property delete or update), or a chosen alternative is (its
                 operation isn't being applied, it is empty, it is an
@@ -4000,6 +4002,9 @@ class ProposalService:
         except _ApplyFailed as exc:
             self._record_outcome(operation, proposal.id, _raising(exc))
             return
+        # _apply_one reads the operation's fields: lend it the edited ones for the
+        # apply, so an edited update takes the proposed path (survivor, "$ref"
+        # target, staleness) instead of a copy of it, and give the proposed back.
         operation.fields = fields
         try:
             self._apply_one(operation, refs, proposal, forced)
@@ -4008,7 +4013,9 @@ class ProposalService:
         if operation.status is not OperationStatus.APPLIED:
             operation.base = proposed_base
             return
-        touched = proposed_base.get(DATA_FIELD) or {}
+        # The base as the apply left it: rebased onto a merge survivor, if it
+        # landed on one; the individual's values before for keys only the edit sets.
+        touched = operation.base.get(DATA_FIELD) or {}
         base = {
             **operation.base,
             DATA_FIELD: {

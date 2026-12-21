@@ -482,6 +482,25 @@ class TestEditedAttributeValues:
         assert outcome.applied_fields == {"title": "Snug", "data_properties": {"floor": 1}}
         assert outcome.base == {"title": "Den", "data_properties": {"floor": None}}
 
+    def test_an_edited_update_of_a_changed_individual_is_stale_unless_forced(
+        self, service, graph, repo, attributes
+    ):
+        op = self.den_update(service, graph, floor=2)
+        other = self.den_update(service, graph, floor=5)
+        service.apply(other.proposal_id, [other.id])
+        edit = {op.id: {"data_properties": {"floor": 3}}}
+
+        [stale] = service.apply(op.proposal_id, [op.id], edits=edit).operations
+        assert stale.status is OperationStatus.FAILED
+        assert stale.reason.startswith("target_changed:")
+        assert values_of(repo.get_individual(graph["den"])) == {"floor": 5}
+
+        [forced] = service.apply(
+            op.proposal_id, [op.id], edits=edit, force_stale=[op.id]
+        ).operations
+        assert forced.status is OperationStatus.APPLIED, forced.reason
+        assert values_of(repo.get_individual(graph["den"])) == {"floor": 3}
+
     def test_an_update_edit_may_remove_a_value_the_individual_has(
         self, service, graph, repo, attributes
     ):
