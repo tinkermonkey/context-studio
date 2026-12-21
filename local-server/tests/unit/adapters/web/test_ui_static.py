@@ -158,21 +158,19 @@ class TestApiOriginProblem:
 
         assert ui_api_origin_problem(ui_dir, served_port=8765) is None
 
-    @pytest.mark.parametrize(
-        "base_url",
-        ["http://127.0.0.1:8765", "http://localhost:8765", "http://[::1]:8765/"],
-    )
-    def test_the_servers_own_loopback_address_is_fine(self, ui_dir: Path, base_url: str) -> None:
-        write_marker(ui_dir, base_url)
+    def test_the_address_the_shell_opens_is_fine(self, ui_dir: Path) -> None:
+        write_marker(ui_dir, "http://127.0.0.1:8765")
 
         assert ui_api_origin_problem(ui_dir, served_port=8765) is None
 
     @pytest.mark.parametrize(
         "base_url",
         [
-            "http://localhost:8766",  # another port: the server fell back from a taken one
-            "http://localhost",  # port 80
-            "https://localhost:8765",  # the server speaks plain HTTP
+            "http://localhost:8765",  # cross-origin to the page at 127.0.0.1: the guard answers 403
+            "http://[::1]:8765/",
+            "http://127.0.0.1:8766",  # another port: the server fell back from a taken one
+            "http://127.0.0.1",  # port 80
+            "https://127.0.0.1:8765",  # the server speaks plain HTTP
             "http://192.168.1.5:8765",  # another machine
             "http://example.com:8765",
         ],

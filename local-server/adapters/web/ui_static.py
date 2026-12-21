@@ -34,8 +34,6 @@ API_PREFIXES = ("/api", "/mcp")
 ASSETS_PREFIX = "/assets/"
 # Written into the build by the front end (ux/apiOriginMarker.ts): {"apiBaseUrl": "..."}
 API_ORIGIN_MARKER = "api-origin.json"
-# Names that reach the server on its own port: the shell opens 127.0.0.1, a browser may use localhost
-LOOPBACK_NAMES = frozenset({"127.0.0.1", "localhost", "::1"})
 
 
 def _under(path: str, prefix: str) -> bool:
@@ -55,9 +53,11 @@ def ui_api_origin_problem(ui_dir: Path, served_port: int) -> str | None:
     """
     A message when the build in ui_dir calls an API other than the server it is served by.
 
-    None when the build calls its own origin (an empty or relative base URL, or the
-    server's own loopback address and port), and when it has no readable marker (a
-    build from before the marker is left alone, not guessed at).
+    None when the build calls its own origin (an empty or relative base URL, or exactly
+    the address the shell opens, http://127.0.0.1:<port>), and when it has no readable
+    marker (a build from before the marker is left alone, not guessed at). Any other
+    absolute URL is cross-origin to the page, even localhost on the same port: the
+    request guard compares the Origin with the Host as strings and answers 403.
     """
     try:
         marker = json.loads((ui_dir / API_ORIGIN_MARKER).read_text())
@@ -70,7 +70,7 @@ def ui_api_origin_problem(ui_dir: Path, served_port: int) -> str | None:
         return None
     if not parts.netloc:
         return None  # "" or a path such as "/api": the page's own origin
-    if parts.scheme == "http" and parts.hostname in LOOPBACK_NAMES and port == served_port:
+    if parts.scheme == "http" and parts.hostname == "127.0.0.1" and port == served_port:
         return None
     return (
         f"The UI in {ui_dir} was built to call the API at {base_url}, but this server serves it"

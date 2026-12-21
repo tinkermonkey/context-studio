@@ -2,6 +2,7 @@
 
 import io
 import json
+import logging
 import os
 import stat
 import sys
@@ -101,11 +102,9 @@ class TestWarnWhenUiCallsAnotherOrigin:
         return [r.getMessage() for r in caplog.records if r.levelname == "WARNING"]
 
     @pytest.fixture(autouse=True)
-    def propagate_logs(self) -> None:
+    def propagate_logs(self, monkeypatch: pytest.MonkeyPatch) -> None:
         # The server's loggers write to a file; let caplog see them too
-        import logging
-
-        logging.getLogger("desktop_entry").propagate = True
+        monkeypatch.setattr(logging.getLogger("desktop_entry"), "propagate", True)
 
     def test_warns_about_a_build_made_for_another_origin(
         self, ui_dir: Path, caplog: pytest.LogCaptureFixture
