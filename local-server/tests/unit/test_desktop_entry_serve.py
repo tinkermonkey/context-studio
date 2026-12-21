@@ -1,5 +1,6 @@
 """Unit tests for what desktop_entry.serve() is made of: loopback binding, runtime.json, readiness."""
 
+import errno
 import io
 import json
 import logging
@@ -10,6 +11,7 @@ import threading
 from pathlib import Path
 
 import pytest
+from fastapi import FastAPI
 
 import desktop_entry
 
@@ -130,3 +132,73 @@ class TestWarnWhenUiCallsAnotherOrigin:
         desktop_entry.warn_when_ui_calls_another_origin(None, 8765)
 
         assert self.warnings(caplog) == []
+
+
+class TestPortOption:
+    ARGS = ["--data-dir", "data", "--log-dir", "logs"]
+
+    def test_none_unless_asked_for(self) -> None:
+        assert desktop_entry.parse_args(self.ARGS).port is None
+
+    def test_reads_the_port(self) -> None:
+        assert desktop_entry.parse_args([*self.ARGS, "--port", "8765"]).port == 8765
+
+    @pytest.mark.parametrize("value", ["0", "65536", "-1", "eighty", ""])
+    def test_refuses_what_is_not_a_port(
+        self, value: str, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        with pytest.raises(SystemExit) as exit_info:
+            desktop_entry.parse_args([*self.ARGS, "--port", value])
+
+        assert exit_info.value.code == 2
+        assert "--port" in capsys.readouterr().err
+
+
+class TestFixedPortFailure:
+    def test_a_taken_port_says_so_and_what_to_do(self) -> None:
+        error = OSError(errno.EADDRINUSE, "Address already in use")
+
+        message = desktop_entry.describe_fixed_port_failure(8765, error)
+
+        assert "Port 8765 on 127.0.0.1 is already in use" in message
+        assert "another --port" in message
+
+    def test_another_failure_keeps_the_systems_reason(self) -> None:
+        error = OSError(errno.EACCES, "Permission denied")
+
+        message = desktop_entry.describe_fixed_port_failure(80, error)
+
+        assert "Cannot listen on 127.0.0.1 port 80" in message
+        assert "Permission denied" in message
+
+    def test_serve_exits_with_the_message_and_starts_nothing(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        def refuse(port: int, fall_back_when_taken: bool) -> None:
+            assert fall_back_when_taken is False
+            raise OSError(errno.EADDRINUSE, "Address already in use")
+
+        monkeypatch.setattr("utils.loopback.bind_loopback", refuse)
+        runtime_path = tmp_path / "runtime.json"
+
+        with pytest.raises(SystemExit) as exit_info:
+            desktop_entry.serve(FastAPI(), 8765, runtime_path, fixed_port=True)
+
+        assert "Port 8765 on 127.0.0.1 is already in use" in str(exit_info.value)
+        assert not runtime_path.exists()
+
+    def test_without_the_flag_serve_asks_for_a_fallback_and_lets_other_errors_through(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        asked: list[bool] = []
+
+        def refuse(port: int, fall_back_when_taken: bool) -> None:
+            asked.append(fall_back_when_taken)
+            raise OSError(errno.EACCES, "Permission denied")
+
+        monkeypatch.setattr("utils.loopback.bind_loopback", refuse)
+
+        with pytest.raises(OSError):
+            desktop_entry.serve(FastAPI(), 80, tmp_path / "runtime.json")
+
+        assert asked == [True]

@@ -3671,7 +3671,7 @@ api.operation.mcp-endpoint:
   type: operation
   layer_id: api
   name: MCP Endpoint
-  description: Streamable-HTTP MCP endpoint mounted on the FastAPI app; agent clients (DR, House) call the chat and proposal tools through it with a bearer token.
+  description: Streamable-HTTP MCP endpoint mounted on the FastAPI app at /mcp, and at /mcp/ and /mcp/<rest> with no redirect (the phone-home connectors gateway always forwards to <origin>/mcp/ and follows no redirect); agent clients (DR, House) call the chat and proposal tools through it with a bearer token.
   attributes:
     operationId: mcp_endpoint
     summary: MCP server endpoint (streamable HTTP)
@@ -3685,8 +3685,8 @@ api.operation.mcp-endpoint:
         symbol: mcp_endpoint
   metadata:
     created_at: 2026-11-19T14:46:21.106Z
-    updated_at: 2026-11-19T14:46:21.106Z
-    version: 1
+    updated_at: 2026-12-21T22:47:17.783Z
+    version: 2
 api.operation.measure-litmus-test:
   id: 09234d2e-c7fd-4100-977c-9225dae321d9
   path: api.operation.measure-litmus-test

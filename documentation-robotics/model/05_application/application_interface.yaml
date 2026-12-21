@@ -5,7 +5,7 @@ application.applicationinterface.mcp-interface:
   type: applicationinterface
   layer_id: application
   name: MCP Interface
-  description: The /mcp streamable-HTTP endpoint through which agent clients reach the chat, proposal, source, run, claim and interchange tools.
+  description: The /mcp streamable-HTTP endpoint, also answered at /mcp/ and /mcp/<rest> without a redirect, through which agent clients reach the chat, proposal, source, run, claim and interchange tools.
   attributes:
     protocol: HTTP
   source_reference:
@@ -15,8 +15,8 @@ application.applicationinterface.mcp-interface:
         symbol: McpEndpoint
   metadata:
     created_at: 2026-11-19T14:51:53.023Z
-    updated_at: 2026-11-19T14:51:53.023Z
-    version: 1
+    updated_at: 2026-12-21T22:47:17.783Z
+    version: 2
 application.applicationinterface.rest-api-interface:
   id: aefb5723-cbd0-486b-a43a-36d50607942c
   path: application.applicationinterface.rest-api-interface

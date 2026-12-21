@@ -1838,6 +1838,25 @@ testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through:
     created_at: 2026-12-03T14:59:35.908Z
     updated_at: 2026-12-03T14:59:35.908Z
     version: 1
+testing.testcasesketch.test-a-path-that-only-starts-with-mcp-is-not-the-endpoint:
+  id: de4568fe-7aab-4ce3-92ad-442548572e53
+  path: testing.testcasesketch.test-a-path-that-only-starts-with-mcp-is-not-the-endpoint
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: test_a_path_that_only_starts_with_mcp_is_not_the_endpoint
+  description: /mcpx is not routed to the endpoint (404).
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/test_mcp_paths.py
+        symbol: test_a_path_that_only_starts_with_mcp_is_not_the_endpoint
+  metadata:
+    created_at: 2026-12-21T22:46:47.390Z
+    updated_at: 2026-12-21T22:46:47.390Z
+    version: 1
 testing.testcasesketch.test-api-origin-problem-test-names-both-origins-and-the-fix-for-a-build-made-for-another-port:
   id: 0cde4bbf-ac84-464c-9010-71ffe0f31223
   path: testing.testcasesketch.test-api-origin-problem-test-names-both-origins-and-the-fix-for-a-build-made-for-another-port
@@ -1875,6 +1894,177 @@ testing.testcasesketch.test-dr-spec-dataset-is-listed-with-its-bundles:
     created_at: 2026-12-13T19:32:49.225Z
     updated_at: 2026-12-13T19:32:49.225Z
     version: 1
+testing.testcasesketch.test-endpoint-answers-at-every-mcp-path-without-a-redirect:
+  id: 93e7b340-5c2e-447f-a436-1ed5d94e8535
+  path: testing.testcasesketch.test-endpoint-answers-at-every-mcp-path-without-a-redirect
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: test_endpoint_answers_at_every_mcp_path_without_a_redirect
+  description: "With the session manager running, POST tools/list at /mcp, /mcp/ and /mcp/anything/else with the token returns 200 and the tools, with no Location header (#2248: the connectors gateway posts to <origin>/mcp/ and follows no redirect)."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/integration/mcp/test_mcp_server.py
+        symbol: test_endpoint_answers_at_every_mcp_path_without_a_redirect
+  metadata:
+    created_at: 2026-12-21T22:46:47.390Z
+    updated_at: 2026-12-21T22:46:47.390Z
+    version: 1
+testing.testcasesketch.test-endpoint-at-mcp-slash-still-needs-the-token:
+  id: d8158fb4-b6c3-4cd9-aa82-02750a0ca833
+  path: testing.testcasesketch.test-endpoint-at-mcp-slash-still-needs-the-token
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: test_endpoint_at_mcp_slash_still_needs_the_token
+  description: POST at /mcp/ without a bearer token is refused with 401.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/integration/mcp/test_mcp_server.py
+        symbol: test_endpoint_at_mcp_slash_still_needs_the_token
+  metadata:
+    created_at: 2026-12-21T22:46:47.390Z
+    updated_at: 2026-12-21T22:46:47.390Z
+    version: 1
+testing.testcasesketch.test-every-mcp-path-reaches-the-endpoint-not-a-redirect:
+  id: 315ae195-ad50-4db8-b93c-774080f7d2d4
+  path: testing.testcasesketch.test-every-mcp-path-reaches-the-endpoint-not-a-redirect
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: test_every_mcp_path_reaches_the_endpoint_not_a_redirect
+  description: The real app answers GET, POST and DELETE at /mcp, /mcp/ and /mcp/anything/else with the endpoint's own 503 (lifespan not started), never a redirect or a 404.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/test_mcp_paths.py
+        symbol: test_every_mcp_path_reaches_the_endpoint_not_a_redirect
+  metadata:
+    created_at: 2026-12-21T22:46:47.390Z
+    updated_at: 2026-12-21T22:46:47.390Z
+    version: 1
+testing.testcasesketch.test-fixed-port-failure-test-a-taken-port-says-so-and-what-to-do:
+  id: 9f04601c-87c2-4f4b-a326-e6b86e842637
+  path: testing.testcasesketch.test-fixed-port-failure-test-a-taken-port-says-so-and-what-to-do
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: TestFixedPortFailure.test_a_taken_port_says_so_and_what_to_do
+  description: The message for a taken --port names the port and tells what to do.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/test_desktop_entry_serve.py
+        symbol: TestFixedPortFailure.test_a_taken_port_says_so_and_what_to_do
+  metadata:
+    created_at: 2026-12-21T22:46:47.390Z
+    updated_at: 2026-12-21T22:46:47.390Z
+    version: 1
+testing.testcasesketch.test-fixed-port-failure-test-another-failure-keeps-the-systems-reason:
+  id: 4234f3b2-1d4e-469f-b342-33afd6416217
+  path: testing.testcasesketch.test-fixed-port-failure-test-another-failure-keeps-the-systems-reason
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: TestFixedPortFailure.test_another_failure_keeps_the_systems_reason
+  description: A --port that cannot be bound for another reason (permission denied) keeps the system's reason in the message.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/test_desktop_entry_serve.py
+        symbol: TestFixedPortFailure.test_another_failure_keeps_the_systems_reason
+  metadata:
+    created_at: 2026-12-21T22:46:47.390Z
+    updated_at: 2026-12-21T22:46:47.390Z
+    version: 1
+testing.testcasesketch.test-fixed-port-failure-test-serve-exits-with-the-message-and-starts-nothing:
+  id: 7d5238f8-18d0-44b2-ae88-0115eb59da36
+  path: testing.testcasesketch.test-fixed-port-failure-test-serve-exits-with-the-message-and-starts-nothing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: TestFixedPortFailure.test_serve_exits_with_the_message_and_starts_nothing
+  description: serve with fixed_port binds without fallback, and a taken port exits (SystemExit) with the message and no runtime.json.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/test_desktop_entry_serve.py
+        symbol: TestFixedPortFailure.test_serve_exits_with_the_message_and_starts_nothing
+  metadata:
+    created_at: 2026-12-21T22:46:47.390Z
+    updated_at: 2026-12-21T22:46:47.390Z
+    version: 1
+testing.testcasesketch.test-fixed-port-failure-test-without-the-flag-serve-asks-for-a-fallback-and-lets-other-errors-3ce02ee5:
+  id: d94fd8e7-033e-4042-8c43-aa7dc2410922
+  path: testing.testcasesketch.test-fixed-port-failure-test-without-the-flag-serve-asks-for-a-fallback-and-lets-other-errors-3ce02ee5
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: TestFixedPortFailure.test_without_the_flag_serve_asks_for_a_fallback_and_lets_other_errors_through
+  description: Without fixed_port serve asks bind_loopback for the fallback and raises any bind error as before (the desktop shell's behaviour).
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/test_desktop_entry_serve.py
+        symbol: TestFixedPortFailure.test_without_the_flag_serve_asks_for_a_fallback_and_lets_other_errors_through
+  metadata:
+    created_at: 2026-12-21T22:46:47.390Z
+    updated_at: 2026-12-21T22:46:47.390Z
+    version: 1
+testing.testcasesketch.test-fixed-port-test-a-taken-port-is-an-error-naming-the-port-and-nothing-is-served:
+  id: 26f4dc85-342b-4a8e-9450-ecadc1cb4b04
+  path: testing.testcasesketch.test-fixed-port-test-a-taken-port-is-an-error-naming-the-port-and-nothing-is-served
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: TestFixedPort.test_a_taken_port_is_an_error_naming_the_port_and_nothing_is_served
+  description: desktop_entry.py --port N on a port something holds exits non-zero with a message naming the port, prints no CS_READY and writes no runtime.json.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/integration/test_desktop_entry_sockets.py
+        symbol: TestFixedPort.test_a_taken_port_is_an_error_naming_the_port_and_nothing_is_served
+  metadata:
+    created_at: 2026-12-21T22:46:47.390Z
+    updated_at: 2026-12-21T22:46:47.390Z
+    version: 1
+testing.testcasesketch.test-fixed-port-test-holds-the-port-it-is-given-over-the-one-in-config-json:
+  id: 5fc68a20-c444-4cee-bb0c-733910079f38
+  path: testing.testcasesketch.test-fixed-port-test-holds-the-port-it-is-given-over-the-one-in-config-json
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: TestFixedPort.test_holds_the_port_it_is_given_over_the_one_in_config_json
+  description: desktop_entry.py --port N, with config.json naming another port, serves on N (ready line, health check).
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/integration/test_desktop_entry_sockets.py
+        symbol: TestFixedPort.test_holds_the_port_it_is_given_over_the_one_in_config_json
+  metadata:
+    created_at: 2026-12-21T22:46:47.390Z
+    updated_at: 2026-12-21T22:46:47.390Z
+    version: 1
 testing.testcasesketch.test-list-demo-datasets-test-each-dataset-says-who-it-is-for:
   id: dc931c2c-52a6-4f96-8503-33000c8e6c07
   path: testing.testcasesketch.test-list-demo-datasets-test-each-dataset-says-who-it-is-for
@@ -1893,6 +2083,63 @@ testing.testcasesketch.test-list-demo-datasets-test-each-dataset-says-who-it-is-
   metadata:
     created_at: 2026-12-13T19:32:49.225Z
     updated_at: 2026-12-13T19:32:49.225Z
+    version: 1
+testing.testcasesketch.test-port-option-test-none-unless-asked-for:
+  id: 19bbf452-541f-445a-9199-a23ed1e3b405
+  path: testing.testcasesketch.test-port-option-test-none-unless-asked-for
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: TestPortOption.test_none_unless_asked_for
+  description: desktop_entry parses no --port as None, so the desktop shell's start is unchanged.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/test_desktop_entry_serve.py
+        symbol: TestPortOption.test_none_unless_asked_for
+  metadata:
+    created_at: 2026-12-21T22:46:47.390Z
+    updated_at: 2026-12-21T22:46:47.390Z
+    version: 1
+testing.testcasesketch.test-port-option-test-reads-the-port:
+  id: 71f41342-c792-4b1d-a427-d279713afd28
+  path: testing.testcasesketch.test-port-option-test-reads-the-port
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: TestPortOption.test_reads_the_port
+  description: --port 8765 is read as 8765.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/test_desktop_entry_serve.py
+        symbol: TestPortOption.test_reads_the_port
+  metadata:
+    created_at: 2026-12-21T22:46:47.390Z
+    updated_at: 2026-12-21T22:46:47.390Z
+    version: 1
+testing.testcasesketch.test-port-option-test-refuses-what-is-not-a-port:
+  id: 21b9b8fb-2fe6-43c9-b173-714e7e541500
+  path: testing.testcasesketch.test-port-option-test-refuses-what-is-not-a-port
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: TestPortOption.test_refuses_what_is_not_a_port
+  description: --port 0, 65536, -1, a word or an empty value is a usage error (exit 2) naming --port.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/test_desktop_entry_serve.py
+        symbol: TestPortOption.test_refuses_what_is_not_a_port
+  metadata:
+    created_at: 2026-12-21T22:46:47.390Z
+    updated_at: 2026-12-21T22:46:47.390Z
     version: 1
 testing.testcasesketch.the-attribute-check-proposes-values-and-writes-the-verdicts-back:
   id: 69c5ff9e-bcca-430d-a6e3-8496bcc4b85d

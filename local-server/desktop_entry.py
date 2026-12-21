@@ -4,6 +4,7 @@ Entry point for the desktop app: start the local server from the user's app-data
 The desktop shell runs it as
 
     python -I -B desktop_entry.py --data-dir D --log-dir L [--model-dir M] [--ui-dir U] [--exit-on-stdin-eof]
+        [--port N]
 
 Before the server starts it:
 - sets SSL_CERT_FILE to certifi's CA bundle, so HTTPS calls verify under a bundled interpreter;
@@ -16,9 +17,10 @@ Before the server starts it:
   makes the one that works).
 
 Then serve() binds 127.0.0.1 and ::1 itself (port 8765 unless config.json sets server.port,
-another free port if that one is taken), prints `CS_READY {"port": N}` once the server is
-listening, writes runtime.json in the data folder, and with --exit-on-stdin-eof stops when
-stdin closes.
+another free port if that one is taken; with --port N exactly N, and it exits with an error
+when N is taken, for a server reached through a fixed route), prints `CS_READY {"port": N}`
+once the server is listening, writes runtime.json in the data folder, and with
+--exit-on-stdin-eof stops when stdin closes.
 
 Imports of the server's own modules are inside functions: the environment (CONFIG_PATH,
 SSL_CERT_FILE) and the log folder must be set before they load, and -I leaves this
@@ -26,6 +28,7 @@ file's folder off sys.path.
 """
 
 import argparse
+import errno
 import json
 import os
 import sys
@@ -51,6 +54,7 @@ class DesktopPaths:
     model_dir: Optional[Path] = None
     exit_on_stdin_eof: bool = False
     ui_dir: Optional[Path] = None
+    port: Optional[int] = None
 
     @property
     def config_path(self) -> Path:
@@ -59,6 +63,17 @@ class DesktopPaths:
     @property
     def runtime_path(self) -> Path:
         return self.data_dir / RUNTIME_FILE_NAME
+
+
+def port_number(text: str) -> int:
+    """An argparse type: a TCP port from 1 to 65535."""
+    try:
+        port = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{text!r} is not a port number") from None
+    if not 1 <= port <= 65535:
+        raise argparse.ArgumentTypeError(f"{port} is not a port from 1 to 65535")
+    return port
 
 
 def parse_args(argv: Optional[Sequence[str]] = None) -> DesktopPaths:
@@ -83,6 +98,12 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> DesktopPaths:
         type=Path,
         help="the built UI (ux/dist, with index.html); the server serves it at its own address",
     )
+    parser.add_argument(
+        "--port",
+        type=port_number,
+        help="hold exactly this port, over server.port in config.json, and exit with an error"
+        " when it is taken, instead of taking a free one (for a server behind a fixed route)",
+    )
     args = parser.parse_args(argv)
     if args.model_dir is not None and not args.model_dir.expanduser().is_dir():
         # A broken bundle: say so now, not as an embedding error later
@@ -95,6 +116,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> DesktopPaths:
         model_dir=args.model_dir.expanduser().resolve() if args.model_dir else None,
         exit_on_stdin_eof=args.exit_on_stdin_eof,
         ui_dir=args.ui_dir.expanduser().resolve() if args.ui_dir else None,
+        port=args.port,
     )
 
 
@@ -274,19 +296,32 @@ def warn_when_ui_calls_another_origin(ui_dir: Optional[str], port: int) -> None:
         get_logger("desktop_entry").warning(problem)
 
 
+def describe_fixed_port_failure(port: int, error: OSError) -> str:
+    """The message for a --port that could not be bound: what happened and what to do."""
+    if error.errno == errno.EADDRINUSE:
+        return (
+            f"Port {port} on 127.0.0.1 is already in use, and --port {port} asks for exactly that"
+            " port. Stop what is using it, or start with another --port."
+        )
+    return f"Cannot listen on 127.0.0.1 port {port} (--port {port}): {error.strerror or error}"
+
+
 def serve(
     app: "FastAPI",
     preferred_port: int,
     runtime_path: Path,
     exit_on_stdin_eof: bool = False,
     ui_dir: Optional[str] = None,
+    fixed_port: bool = False,
 ) -> None:
     """
     Run the server on 127.0.0.1 and ::1 until it is stopped.
 
     The port is preferred_port, or a free one when that is taken; the app learns it
-    as app.state.bound_port. Once the server listens, it writes runtime.json and
-    prints `CS_READY {"port": N}`. runtime.json is removed when the server stops.
+    as app.state.bound_port. With fixed_port it is exactly preferred_port, and a port that
+    cannot be bound exits (SystemExit, with the reason) before anything starts. Once the server
+    listens, it writes runtime.json and prints `CS_READY {"port": N}`. runtime.json is removed
+    when the server stops.
     With exit_on_stdin_eof the server also stops when stdin closes. A ui_dir whose
     build calls another API origin than the bound address is warned about in the log.
     """
@@ -294,7 +329,12 @@ def serve(
 
     from utils.loopback import bind_loopback
 
-    sockets, port = bind_loopback(preferred_port, fall_back_when_taken=True)
+    try:
+        sockets, port = bind_loopback(preferred_port, fall_back_when_taken=not fixed_port)
+    except OSError as error:
+        if not fixed_port:
+            raise
+        raise SystemExit(describe_fixed_port_failure(preferred_port, error)) from error
     app.state.bound_port = port
     warn_when_ui_calls_another_origin(ui_dir, port)
     runtime_path.unlink(missing_ok=True)  # a crashed run's file must not outlive it
@@ -330,9 +370,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         get_logger("desktop_entry").warning(
             "server.host %r is ignored: the desktop server binds loopback only", server.host
         )
-    # The desktop's own port unless config.json sets one (8000 is only dev's schema default)
-    port = server.port if "port" in server.model_fields_set else DESKTOP_DEFAULT_PORT
-    serve(app, port, paths.runtime_path, paths.exit_on_stdin_eof, server.ui_dir)
+    if paths.port is not None:
+        port = paths.port  # asked for on the command line: held exactly, over config.json
+    else:
+        # The desktop's own port unless config.json sets one (8000 is only dev's schema default)
+        port = server.port if "port" in server.model_fields_set else DESKTOP_DEFAULT_PORT
+    serve(
+        app,
+        port,
+        paths.runtime_path,
+        paths.exit_on_stdin_eof,
+        server.ui_dir,
+        fixed_port=paths.port is not None,
+    )
     return 0
 
 

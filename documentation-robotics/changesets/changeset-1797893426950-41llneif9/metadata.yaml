@@ -1,0 +1,15 @@
+id: changeset-1797893426950-41llneif9
+name: close-model-gaps-reviewing-pr-2259
+description: |-
+  Close model gaps found reviewing PR #2259 (MCP at /mcp/, desktop_entry --port).
+
+  **In scope:** descriptions that still say the MCP endpoint is at /mcp only (`application.applicationcomponent.mcp-server`, `api.securityscheme.mcp-bearer-token`), and the loopback Host-header constraint on `technology.technologyinterface.local-server-loopback-port`.
+
+  **Done when:** every element naming the MCP endpoint's path also names /mcp/, and the loopback port element says what a forwarding gateway or published container port must present.
+created: 2026-12-21T22:50:26.963Z
+modified: 2026-12-21T22:50:40.343Z
+status: committed
+baseSnapshot: v2:sha256:5dcda37da0c738876ca6e6dcf89b5cd2c795f67c036b36300564770f3a0284a4
+origin:
+  kind: plan
+purpose: plan

@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797893119144-lnejz6etc",
+  "changesetName": "extract-f9055cd..2759bf9",
+  "gitHead": "2759bf9fc4e79d3b345498fe5158276852ce2a3b",
+  "since": "origin/main",
+  "base": "f9055cdbb0e64e22395abcad17dcd4292e4d2b1d",
+  "layers": null,
+  "writtenAt": "2026-12-21T22:45:58.193Z",
+  "staged": [
+    {
+      "id": "testing.testcasesketch.test-endpoint-answers-at-every-mcp-path-without-a-redirect",
+      "file": "local-server/tests/integration/mcp/test_mcp_server.py",
+      "symbol": "test_endpoint_answers_at_every_mcp_path_without_a_redirect",
+      "name": "test_endpoint_answers_at_every_mcp_path_without_a_redirect",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-endpoint-at-mcp-slash-still-needs-the-token",
+      "file": "local-server/tests/integration/mcp/test_mcp_server.py",
+      "symbol": "test_endpoint_at_mcp_slash_still_needs_the_token",
+      "name": "test_endpoint_at_mcp_slash_still_needs_the_token",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-fixed-port-test-a-taken-port-is-an-error-naming-the-port-and-nothing-is-served",
+      "file": "local-server/tests/integration/test_desktop_entry_sockets.py",
+      "symbol": "TestFixedPort.test_a_taken_port_is_an_error_naming_the_port_and_nothing_is_served",
+      "name": "TestFixedPort.test_a_taken_port_is_an_error_naming_the_port_and_nothing_is_served",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-fixed-port-test-holds-the-port-it-is-given-over-the-one-in-config-json",
+      "file": "local-server/tests/integration/test_desktop_entry_sockets.py",
+      "symbol": "TestFixedPort.test_holds_the_port_it_is_given_over_the_one_in_config_json",
+      "name": "TestFixedPort.test_holds_the_port_it_is_given_over_the_one_in_config_json",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-fixed-port-failure-test-a-taken-port-says-so-and-what-to-do",
+      "file": "local-server/tests/unit/test_desktop_entry_serve.py",
+      "symbol": "TestFixedPortFailure.test_a_taken_port_says_so_and_what_to_do",
+      "name": "TestFixedPortFailure.test_a_taken_port_says_so_and_what_to_do",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-fixed-port-failure-test-another-failure-keeps-the-systems-reason",
+      "file": "local-server/tests/unit/test_desktop_entry_serve.py",
+      "symbol": "TestFixedPortFailure.test_another_failure_keeps_the_systems_reason",
+      "name": "TestFixedPortFailure.test_another_failure_keeps_the_systems_reason",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-fixed-port-failure-test-serve-exits-with-the-message-and-starts-nothing",
+      "file": "local-server/tests/unit/test_desktop_entry_serve.py",
+      "symbol": "TestFixedPortFailure.test_serve_exits_with_the_message_and_starts_nothing",
+      "name": "TestFixedPortFailure.test_serve_exits_with_the_message_and_starts_nothing",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-fixed-port-failure-test-without-the-flag-serve-asks-for-a-fallback-and-lets-other-errors-3ce02ee5",
+      "file": "local-server/tests/unit/test_desktop_entry_serve.py",
+      "symbol": "TestFixedPortFailure.test_without_the_flag_serve_asks_for_a_fallback_and_lets_other_errors_through",
+      "name": "TestFixedPortFailure.test_without_the_flag_serve_asks_for_a_fallback_and_lets_other_errors_through",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-port-option-test-none-unless-asked-for",
+      "file": "local-server/tests/unit/test_desktop_entry_serve.py",
+      "symbol": "TestPortOption.test_none_unless_asked_for",
+      "name": "TestPortOption.test_none_unless_asked_for",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-port-option-test-reads-the-port",
+      "file": "local-server/tests/unit/test_desktop_entry_serve.py",
+      "symbol": "TestPortOption.test_reads_the_port",
+      "name": "TestPortOption.test_reads_the_port",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-port-option-test-refuses-what-is-not-a-port",
+      "file": "local-server/tests/unit/test_desktop_entry_serve.py",
+      "symbol": "TestPortOption.test_refuses_what_is_not_a_port",
+      "name": "TestPortOption.test_refuses_what_is_not_a_port",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-a-path-that-only-starts-with-mcp-is-not-the-endpoint",
+      "file": "local-server/tests/unit/test_mcp_paths.py",
+      "symbol": "test_a_path_that_only_starts_with_mcp_is_not_the_endpoint",
+      "name": "test_a_path_that_only_starts_with_mcp_is_not_the_endpoint",
+      "origin": {
+        "by": "agent"
+      }
+    },
+    {
+      "id": "testing.testcasesketch.test-every-mcp-path-reaches-the-endpoint-not-a-redirect",
+      "file": "local-server/tests/unit/test_mcp_paths.py",
+      "symbol": "test_every_mcp_path_reaches_the_endpoint_not_a_redirect",
+      "name": "test_every_mcp_path_reaches_the_endpoint_not_a_redirect",
+      "origin": {
+        "by": "agent"
+      }
+    }
+  ],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims::tests::application.applicationcomponent.ontology-chat-tools",
+    "testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims::tests::application.applicationservice.bundle-export-service",
+    "testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names::tests::application.applicationcomponent.mcp-server",
+    "testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names::tests::application.applicationcomponent.ontology-chat-tools",
+    "testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names::tests::application.applicationservice.bundle-export-service",
+    "testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim::tests::application.applicationcomponent.ontology-chat-tools",
+    "testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim::tests::application.applicationservice.bundle-export-service",
+    "testing.testcasesketch.test-endpoint-answers-at-every-mcp-path-without-a-redirect::tests::application.applicationcomponent.mcp-server",
+    "testing.testcasesketch.test-endpoint-answers-at-every-mcp-path-without-a-redirect::tests::application.applicationcomponent.ontology-chat-tools",
+    "testing.testcasesketch.test-endpoint-answers-at-every-mcp-path-without-a-redirect::tests::application.applicationservice.bundle-export-service",
+    "testing.testcasesketch.test-endpoint-at-mcp-slash-still-needs-the-token::tests::application.applicationcomponent.mcp-server",
+    "testing.testcasesketch.test-endpoint-at-mcp-slash-still-needs-the-token::tests::application.applicationcomponent.ontology-chat-tools",
+    "testing.testcasesketch.test-endpoint-at-mcp-slash-still-needs-the-token::tests::application.applicationservice.bundle-export-service",
+    "testing.testcasesketch.test-fixed-port-failure-test-a-taken-port-says-so-and-what-to-do::tests::application.applicationprocess.local-server-start-up",
+    "testing.testcasesketch.test-fixed-port-failure-test-another-failure-keeps-the-systems-reason::tests::application.applicationprocess.local-server-start-up",
+    "testing.testcasesketch.test-fixed-port-failure-test-serve-exits-with-the-message-and-starts-nothing::tests::application.applicationprocess.local-server-start-up",
+    "testing.testcasesketch.test-fixed-port-failure-test-without-the-flag-serve-asks-for-a-fallback-and-lets-other-errors-3ce02ee5::tests::application.applicationprocess.local-server-start-up",
+    "testing.testcasesketch.test-port-option-test-none-unless-asked-for::tests::application.applicationprocess.local-server-start-up",
+    "testing.testcasesketch.test-port-option-test-reads-the-port::tests::application.applicationprocess.local-server-start-up",
+    "testing.testcasesketch.test-port-option-test-refuses-what-is-not-a-port::tests::application.applicationprocess.local-server-start-up"
+  ],
+  "suggestedDeletes": []
+}
