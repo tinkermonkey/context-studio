@@ -1842,8 +1842,9 @@
     gap: 4px;
   }
 
+  /* A corrected value reads heavier than the proposed ones; "Changed from" says what it was. */
   .review-value--edited .review-diff__now {
-    color: rgb(var(--status-cyan));
+    font-weight: 600;
   }
 
   .review-value__editor {
