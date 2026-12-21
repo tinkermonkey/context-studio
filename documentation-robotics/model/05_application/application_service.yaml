@@ -517,25 +517,6 @@ application.applicationservice.extraction-port:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z
     version: 1
-application.applicationservice.extraction-repository:
-  id: 0de72393-1bc8-4f02-bd9f-e151d090e14b
-  path: application.applicationservice.extraction-repository
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: ExtractionRepository
-  description: "Hexagonal port: persistence of extraction results."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/extraction/ports.py
-        symbol: ExtractionRepository
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
 application.applicationservice.extraction-service:
   id: ac538f94-e5e0-4722-897d-af6cfbe93924
   path: application.applicationservice.extraction-service
@@ -555,25 +536,6 @@ application.applicationservice.extraction-service:
     created_at: 2026-05-07T22:15:07.512Z
     updated_at: 2026-12-21T19:05:30.933Z
     version: 2
-application.applicationservice.extraction-usage-repository:
-  id: ddc4cfc4-2f59-4fc2-9606-6c16cb01ef43
-  path: application.applicationservice.extraction-usage-repository
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: ExtractionUsageRepository
-  description: "Hexagonal port: extraction usage examples for an entity. No adapter implements it today; the traversal treats it as optional."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/refinement/neighborhood.py
-        symbol: ExtractionUsageRepository
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
 application.applicationservice.from-scratch-review-service:
   id: 63a36960-6b53-4eaf-8f65-0d77e551c1eb
   path: application.applicationservice.from-scratch-review-service

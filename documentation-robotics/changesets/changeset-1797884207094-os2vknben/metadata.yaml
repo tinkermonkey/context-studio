@@ -1,0 +1,14 @@
+id: changeset-1797884207094-os2vknben
+name: remove-dead-extraction-repository-as-built
+description: "As-built record of #2239: what the build commit removed, read from the code against 6574529a, to verify the plan `remove-dead-extraction-repository`. Never landed."
+created: 2026-12-21T20:16:47.111Z
+modified: 2026-12-21T20:17:41.715Z
+status: recorded
+baseSnapshot: v2:sha256:2a170b10d062a8abb61cc4f5ef94e81b67b7fe7f39fd1924da6c38c50904b180
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797883623519-lf16dtxzj
+scope:
+  since: 6574529a1dd9fcf97a188b81b268e7daf16f7296
+  codeCommit: fac7b9621ac0188eb1aa14d73d8063b5ec63e8ff

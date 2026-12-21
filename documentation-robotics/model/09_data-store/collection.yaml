@@ -309,25 +309,6 @@ data-store.collection.entity-sources:
     created_at: 2026-11-19T14:55:18.999Z
     updated_at: 2026-11-19T14:55:18.999Z
     version: 1
-data-store.collection.extraction-results-table:
-  id: da240f89-17dc-4c75-9603-3eada0b5902f
-  path: data-store.collection.extraction-results-table
-  spec_node_id: data-store.collection
-  type: collection
-  layer_id: data-store
-  name: extraction_results table
-  description: "SQLite table: extraction_results — stores NLP/LLM extraction run outputs, source text, extracted entity IDs, and processing metrics; in local.db"
-  attributes:
-    collectionType: TABLE
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/persistence/sqlite/models.py
-        symbol: ExtractionResult
-  metadata:
-    created_at: 2026-05-08T12:52:58.501Z
-    updated_at: 2026-05-08T12:52:58.502Z
-    version: 1
 data-store.collection.grounding-workflows:
   id: eec815ac-bf5e-44a3-8a5c-61528695ec0b
   path: data-store.collection.grounding-workflows

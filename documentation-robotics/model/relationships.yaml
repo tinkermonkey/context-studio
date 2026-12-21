@@ -5126,11 +5126,6 @@
   layer: application
   category: structural
 - source: application.applicationcollaboration.hexagonal-port-adapter-wiring
-  target: application.applicationcomponent.sqlite-extraction-repository
-  predicate: aggregates
-  layer: application
-  category: structural
-- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
   target: application.applicationcomponent.sqlite-litmus-repository
   predicate: aggregates
   layer: application
@@ -6519,33 +6514,6 @@
   predicate: realizes
   layer: application
   category: structural
-- source: application.applicationcomponent.sqlite-extraction-repository
-  target: data-model.objectschema.extracted-entity
-  predicate: accesses
-  layer: application
-  targetLayer: data-model
-  category: structural
-- source: application.applicationcomponent.sqlite-extraction-repository
-  target: data-model.objectschema.extraction-result
-  predicate: accesses
-  layer: application
-  targetLayer: data-model
-  category: structural
-- source: application.applicationcomponent.sqlite-extraction-repository
-  target: data-store.collection.extraction-results-table
-  predicate: accesses
-  layer: application
-  targetLayer: data-store
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
-    basis: repository-table ownership
-- source: application.applicationcomponent.sqlite-extraction-repository
-  target: application.applicationservice.extraction-repository
-  predicate: realizes
-  layer: application
-  category: structural
 - source: application.applicationcomponent.sqlite-individual-vector-index
   target: data-store.collection.ontology-entities
   predicate: accesses
@@ -6961,11 +6929,6 @@
 - source: application.applicationcomponent.workers-ai-decision-model
   target: application.applicationservice.decision-model
   predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationevent.extraction-completed-event
-  target: application.applicationprocess.background-task-executor
-  predicate: triggers
   layer: application
   category: structural
 - source: application.applicationevent.graph-invalidated-event
@@ -8662,12 +8625,6 @@
   predicate: serves
   layer: application
   category: structural
-- source: application.applicationservice.extraction-repository
-  target: product.softwarecapability.source-extraction
-  predicate: realizes
-  layer: application
-  targetLayer: product
-  category: structural
 - source: application.applicationservice.extraction-service
   target: data-model.objectschema.triple-extraction-result
   predicate: accesses
@@ -8730,11 +8687,6 @@
   predicate: satisfies
   layer: application
   targetLayer: motivation
-  category: structural
-- source: application.applicationservice.extraction-usage-repository
-  target: application.applicationfunction.schema-neighborhood-traversal
-  predicate: serves
-  layer: application
   category: structural
 - source: application.applicationservice.from-scratch-review-service
   target: application.applicationservice.ontology-repository
@@ -11131,12 +11083,6 @@
   layer: data-model
   targetLayer: data-store
   category: structural
-- source: data-model.objectschema.extraction-result
-  target: data-store.collection.extraction-results-table
-  predicate: maps-to
-  layer: data-model
-  targetLayer: data-store
-  category: structural
 - source: data-model.objectschema.graph-metrics
   target: api.response.graph-metrics-response
   predicate: maps-to
@@ -12146,11 +12092,6 @@
   category: structural
 - source: data-store.database.localdb
   target: data-store.collection.entity-sources
-  predicate: composes
-  layer: data-store
-  category: structural
-- source: data-store.database.localdb
-  target: data-store.collection.extraction-results-table
   predicate: composes
   layer: data-store
   category: structural

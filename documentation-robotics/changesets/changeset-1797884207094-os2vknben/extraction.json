@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797884207094-os2vknben",
+  "changesetName": "remove-dead-extraction-repository-as-built",
+  "gitHead": "fac7b9621ac0188eb1aa14d73d8063b5ec63e8ff",
+  "since": "6574529a1dd9fcf97a188b81b268e7daf16f7296",
+  "base": "6574529a1dd9fcf97a188b81b268e7daf16f7296",
+  "layers": null,
+  "writtenAt": "2026-12-21T20:16:47.788Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [
+    "application.applicationcomponent.sqlite-extraction-repository",
+    "application.applicationevent.extraction-completed-event",
+    "application.applicationservice.extraction-repository",
+    "application.applicationservice.extraction-usage-repository",
+    "data-model.objectschema.extracted-entity",
+    "data-model.objectschema.extraction-result",
+    "data-store.collection.extraction-results-table"
+  ],
+  "suggestedLinks": [],
+  "suggestedDeletes": []
+}
