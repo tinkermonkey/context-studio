@@ -262,6 +262,12 @@
   targetLayer: product
   category: structural
 - source: api.operation.apply-proposal
+  target: application.applicationfunction.attribute-value-edits-before-accepting
+  predicate: realizes
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.apply-proposal
   target: application.applicationservice.proposal-service
   predicate: references
   layer: api
@@ -7183,6 +7189,17 @@
   layer: application
   targetLayer: motivation
   category: structural
+- source: application.applicationfunction.attribute-value-edits-before-accepting
+  target: application.applicationservice.proposal-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.attribute-value-edits-before-accepting
+  target: motivation.requirement.a-reviewer-corrects-attribute-values-before-accepting
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
 - source: application.applicationfunction.attribute-value-filling
   target: data-model.objectschema.attribute-definition-entity
   predicate: accesses
@@ -9940,6 +9957,11 @@
   category: structural
 - source: application.applicationservice.proposal-service
   target: application.applicationfunction.anchored-text-edits
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: application.applicationfunction.attribute-value-edits-before-accepting
   predicate: serves
   layer: application
   category: structural
@@ -14955,6 +14977,12 @@
   category: structural
 - source: product.softwarecapability.proposal-review-and-apply
   target: motivation.requirement.a-decided-element-can-still-be-split
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.softwarecapability.proposal-review-and-apply
+  target: motivation.requirement.a-reviewer-corrects-attribute-values-before-accepting
   predicate: satisfies
   layer: product
   targetLayer: motivation

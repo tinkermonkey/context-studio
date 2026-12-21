@@ -229,11 +229,11 @@ def test_an_edited_stale_target_fails_unless_forced(service, graph, ontology):
         ("not_applied", "not being applied"),
         (
             "class_update",
-            "only a property update or delete, or an individual or relationship create, can be edited",
+            "only a property update or delete, an individual create or update, or a relationship create can be edited",
         ),
         (
             "create",
-            "only a property update or delete, or an individual or relationship create, can be edited",
+            "only a property update or delete, an individual create or update, or a relationship create can be edited",
         ),
         ("empty", "an edit needs at least one field"),
         ("ref", "can't point at a $ref"),

@@ -394,6 +394,44 @@ def test_a_pending_update_of_a_merged_individual_lands_on_the_survivor(parts, wo
     ]
 
 
+def test_an_edited_update_of_a_merged_individual_reads_its_base_from_the_survivor(parts, world):
+    """#2194: what the edited values replaced is the survivor's, not the merged twin's."""
+    ontology, repo, service, _ = parts
+    ontology.create_attribute_definition(world["thing"], "color", "Color", "string")
+    ontology.update_individual(
+        world["survivor"], data_properties=[DataPropertyValue("color", "blue", "string")]
+    )
+    ontology.update_individual(
+        world["twin"], data_properties=[DataPropertyValue("color", "red", "string")]
+    )
+    drafts = [
+        OperationDraft(
+            1,
+            T.UPDATE,
+            K.INDIVIDUAL,
+            target_id=world["twin"],
+            fields={"data_properties": {"color": "green"}},
+        )
+    ]
+    pending = service.propose(world["taxonomy"], "Recolor", drafts, ProposalSource.USER)
+    apply_all(service, merge(service, world))
+
+    [operation] = service.apply(
+        pending.id,
+        [pending.operations[0].id],
+        edits={pending.operations[0].id: {"data_properties": {"color": "yellow"}}},
+    ).operations
+
+    assert operation.status is OperationStatus.APPLIED, operation.reason
+    assert operation.result_entity_id == world["survivor"]
+    color = {
+        v.property_identifier: v.value
+        for v in repo.get_individual(world["survivor"]).data_properties
+    }
+    assert color == {"color": "yellow"}
+    assert operation.base == {"data_properties": {"color": "blue"}}
+
+
 def test_a_pending_delete_of_a_merged_individual_does_not_delete_the_survivor(parts, world):
     _, repo, service, _ = parts
     drafts = [OperationDraft(1, T.DELETE, K.INDIVIDUAL, target_id=world["twin"])]

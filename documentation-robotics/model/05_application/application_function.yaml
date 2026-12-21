@@ -49,6 +49,27 @@ application.applicationfunction.anchored-text-edits:
     created_at: 2026-11-25T02:12:36.073Z
     updated_at: 2026-11-25T02:12:36.073Z
     version: 1
+application.applicationfunction.attribute-value-edits-before-accepting:
+  id: 853473f5-6709-4d79-89c2-0d06dc827063
+  path: application.applicationfunction.attribute-value-edits-before-accepting
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Attribute value edits before accepting
+  description: "ProposalService apply: a reviewer's edit of an individual create (title, class_ids, data_properties) or individual update (data_properties only). The edit's data_properties replace the proposed ones and are checked as proposed values are: each key an attribute of the individual's classes, own or inherited (the edited class_ids on a create), each value fitting its datatype and allowed values, no nulls on a create; a misfit fails only that operation as invalid_edit naming the attribute. The applied edit is recorded as applied_fields, so its decision is applied_with_edits."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService._apply_edited_individual_update
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService._check_edited_update_values
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService._check_individual_create_edit
+  metadata:
+    created_at: 2026-12-21T15:16:20.682Z
+    updated_at: 2026-12-21T15:16:20.682Z
+    version: 1
 application.applicationfunction.attribute-value-filling:
   id: 664846c7-714c-4633-b544-58dd4f840731
   path: application.applicationfunction.attribute-value-filling

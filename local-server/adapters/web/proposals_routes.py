@@ -844,9 +844,11 @@ async def propose_review_why(
         422: {
             "description": (
                 "An operation id is not in the proposal, or an edit is misplaced "
-                "(not in operation_ids, not a property update/delete or individual create, "
-                "empty, uses a $ref, or an individual create's sets more than a non-empty title "
-                "and class_ids), or review_ms names an operation not in operation_ids, "
+                "(not in operation_ids, not a property update/delete, individual create or "
+                "update, or relationship create, empty, uses a $ref, an individual create's sets "
+                "more than a non-empty title, class_ids and data_properties, an individual "
+                "update's sets more than data_properties, or data_properties is not an object), "
+                "or review_ms names an operation not in operation_ids, "
                 "or a resolution is (not in operation_ids, not a property delete or update, "
                 "an edited delete, a move without replacement_property_id, or a move to a type the "
                 "proposal deletes); nothing was applied"
@@ -891,12 +893,17 @@ async def apply_proposal(
     the ends of every relationship using it in place (each keeps its id), and
     a rename keeps them, in one transaction with the update; Revert undoes both.
 
-    edits also corrects an individual create's title and/or class_ids: the
-    individual is created with the proposed fields overridden by the edit
-    (recorded as applied_fields, decided applied_with_edits). A class that
-    doesn't exist or isn't in the proposal's taxonomy, or proposed
-    data_properties the edited classes don't define, fails only that operation
-    with "invalid_edit: ...".
+    edits also corrects an individual create's title, class_ids and/or
+    data_properties: the individual is created with the proposed fields
+    overridden by the edit (recorded as applied_fields, decided
+    applied_with_edits). An individual update's edit corrects its
+    data_properties only. Edited data_properties (attribute identifier to
+    value) replace the proposed ones and are checked as proposed values are:
+    each an attribute of the individual's classes, own or inherited (the edited
+    class_ids on a create), each fitting its datatype and allowed values, none
+    null on a create. A class that doesn't exist or isn't in the proposal's
+    taxonomy, or a value that doesn't fit, fails only that operation with
+    "invalid_edit: ..." naming the attribute.
 
     edits also corrects a relationship create's type and ends: any of
     property_definition_id, source_id and target_id (ids of existing entities,

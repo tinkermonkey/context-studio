@@ -1,0 +1,14 @@
+id: changeset-1797866961343-nnf5vy15i
+name: extract-5d25c42..f20c89d
+description: As-built extraction of the code at f20c89d, files changed since origin/main. Staged by codebase_extract.
+created: 2026-12-21T15:29:21.358Z
+modified: 2026-12-21T15:30:07.522Z
+status: recorded
+baseSnapshot: v2:sha256:9d2385c9d7b30202efd6baae5c6dae4b6dc7da25f90a494f81cc235f6ab5ab11
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797866174043-3cxzu8fmj
+scope:
+  since: origin/main
+  codeCommit: f20c89d8f971590f15089a37af5ab147cee531a3
