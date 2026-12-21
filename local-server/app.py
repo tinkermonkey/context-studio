@@ -99,7 +99,6 @@ from adapters.persistence.sqlite.schema_vector_index import SqliteSchemaVectorIn
 from adapters.persistence.sqlite.source_repo import SQLiteSourceRepository
 from adapters.persistence.sqlite.transaction import SharedSessionFactory, SqliteTransactionScope
 from adapters.pipelines.run_executor import BackgroundRunExecutor
-from adapters.recognition.individual_recognizer import CascadeIndividualRecognizer
 from adapters.reference.conceptnet import ConceptNetSource
 from adapters.reference.dbpedia import DBpediaSource
 from adapters.reference.grounding import GroundingAdapter
@@ -417,17 +416,6 @@ async def lifespan(app: FastAPI):
         if unindexed_individuals:
             indexed = individual_vector_index.reindex_all_individuals()
             logger.info("Individual recognition backfill: indexed %d individuals", indexed)
-
-        # Recognition stage: resolves an extracted individual to an existing
-        # graph node before individual_extraction apply() treats it as new.
-        individual_recognizer = CascadeIndividualRecognizer(
-            individual_index=individual_vector_index,
-            embedding_service=embedding_service,
-            llm=llm_router,
-            threshold=settings.recognition.individual_match_threshold,
-        )
-        app.state.individual_recognizer = individual_recognizer
-        logger.info("CascadeIndividualRecognizer created")
 
         ontology_service = OntologyService(
             repository=ontology_repo,
