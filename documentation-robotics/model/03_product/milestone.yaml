@@ -594,21 +594,22 @@ product.milestone.n-0-4-0-leaner-extraction-easier-review:
   name: 0.4.0 — Leaner extraction, easier review
   description: "Extraction gets leaner and its review easier: the code nothing uses comes out, two prompt changes are measured, reviewers correct attribute values, and gaps found in use are closed."
   attributes:
-    status: active
+    status: completed
     documentation: |-
-      Extraction gets leaner and its review easier: the code nothing uses comes out, two prompt changes are measured, reviewers correct attribute values, and gaps found in use are closed. Follows Extraction's attribute fill measured. GitHub milestone 34.
+      Extraction gets leaner and its review easier: the code nothing uses comes out, two prompt changes are measured, reviewers correct attribute values, and gaps found in use are closed. Follows Extraction's attribute fill measured. GitHub milestone 34, closed. Reached 2026-12-21 and released as v0.4.0 (https://github.com/tinkermonkey/context-studio/releases/tag/v0.4.0, no DMG).
 
-      - [ ] The DR model is reconciled with the code at the start, as Context Studio's known-good baseline (#2222, DR #2215)
-      - [ ] The ExtractionRun record and table are gone, and extraction runs are still recorded as pipeline runs (#2200)
-      - [ ] The unused four-layer extraction API is removed, leaving ExtractionService as the individual-extraction service with docstrings to match (#2201)
-      - [ ] A reviewer corrects an attribute value on an individual operation before accepting (#2194)
-      - [ ] The relate prompt without concept-objects (#2202) and single_call with the reviewer's decisions as examples (#1682) are each measured and kept or rejected
-      - [ ] Placement rules travel in a bundle's mappings and get proposal review (#2018)
-      - [ ] desktop_entry warns when it serves a UI built for another API origin (#2220)
+      - [x] The DR model is reconciled with the code at the start, as Context Studio's known-good baseline (#2222, DR #2215)
+      - [x] The ExtractionRun record and table are gone, and extraction runs are still recorded as pipeline runs (#2200)
+      - [x] The unused four-layer extraction API is removed, leaving ExtractionService as the individual-extraction service with docstrings to match (#2201)
+      - [x] A reviewer corrects an attribute value on an individual operation before accepting (#2194)
+      - [x] The relate prompt without concept-objects (#2202) and single_call with the reviewer's decisions as examples (#1682) are each measured and kept or rejected
+      - [x] Placement rules travel in a bundle's mappings and get proposal review (#2018)
+      - [x] desktop_entry warns when it serves a UI built for another API origin (#2220)
+      - [x] The UX is on Heimdall 0.25.0, with its orthogonal-layout graph views checked (#2231)
   metadata:
     created_at: 2026-12-21T16:10:23.414Z
-    updated_at: 2026-12-21T16:10:23.414Z
-    version: 1
+    updated_at: 2026-12-21T20:54:17.669Z
+    version: 2
 product.milestone.navigation-and-entity-pages:
   id: 56dd6ec0-60f8-48fb-ad06-fce97ea12554
   path: product.milestone.navigation-and-entity-pages
@@ -898,4 +899,28 @@ product.milestone.security-gaps-closed:
   metadata:
     created_at: 2026-12-03T13:36:26.154Z
     updated_at: 2026-12-03T13:36:26.154Z
+    version: 1
+product.milestone.shared-context-studio-on-the-latest-release:
+  id: ab5201e6-77d3-4417-b5a6-0050817c3308
+  path: product.milestone.shared-context-studio-on-the-latest-release
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: Shared Context Studio on the latest release
+  description: One shared Context Studio, on the latest release, runs on t5610 and agents reach it from any session through connectors.austinsand.com, so Context Studio work no longer depends on one MacBook.
+  attributes:
+    status: active
+    documentation: |-
+      One shared Context Studio, on the latest release, runs on t5610 and agents reach it from any session through connectors.austinsand.com, so Context Studio work no longer depends on one MacBook. GitHub milestone 35.
+
+      Criteria:
+      - Each Context Studio release publishes a tested server image
+      - The homelab runs the latest release on t5610, updates it after each release and rolls back on a failed health check
+      - The shared workspace is backed up nightly, and its health, logs and traces are in Elasticsearch
+      - Agents reach it through connectors.austinsand.com, and only the owner reaches its UI, through Cloudflare Access
+      - The shared workspace holds the DR spec and House taxonomies
+      - The practice uses the shared instance for Context Studio work
+  metadata:
+    created_at: 2026-12-21T20:53:57.695Z
+    updated_at: 2026-12-21T20:53:57.695Z
     version: 1
