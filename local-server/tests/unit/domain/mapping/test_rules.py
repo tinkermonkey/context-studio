@@ -104,6 +104,52 @@ class TestReferences:
         assert {r.side for r in refs if r.role.endswith("target_classes")} == {Side.TARGET}
 
 
+class TestPlacement:
+    PARAMS = {
+        "relationship_type": "node hosts service",
+        "host": "source",
+        "target_class": "svc.instance",
+    }
+
+    def test_params_are_kept_and_name_a_relationship_type_and_a_target_class(self):
+        stored, refs = check_params("placement", self.PARAMS)
+        assert stored == self.PARAMS
+        assert [(r.side, r.kind, r.entity_id, r.role) for r in refs] == [
+            (Side.SOURCE, EntityKind.PROPERTY, "node hosts service", "relationship_type"),
+            (Side.TARGET, EntityKind.CLASS, "svc.instance", "target_class"),
+        ]
+
+    def test_placement_is_a_rule_kind_that_loads_as_a_rule(self):
+        assert _rule("placement", self.PARAMS).kind is RuleKind.PLACEMENT
+
+    def test_the_host_may_be_either_end(self):
+        assert check_params("placement", {**self.PARAMS, "host": "target"})[0]["host"] == "target"
+
+    @pytest.mark.parametrize(
+        "params, message",
+        [
+            ({"host": "source", "target_class": "c"}, "relationship_type is required"),
+            ({"relationship_type": "r", "target_class": "c"}, "host must be one of"),
+            (
+                {"relationship_type": "r", "host": "both", "target_class": "c"},
+                "host must be one of",
+            ),
+            ({"relationship_type": "r", "host": "source"}, "target_class is required"),
+            (
+                {"relationship_type": "r", "host": "source", "target_class": "c", "mode": "strict"},
+                "Unknown keys",
+            ),
+            (
+                {"relationship_type": "", "host": "source", "target_class": "c"},
+                "must be an entity id",
+            ),
+        ],
+    )
+    def test_malformed_params_are_refused(self, params, message):
+        with pytest.raises(InvalidMappingRuleError, match=message):
+            check_params("placement", params)
+
+
 class TestRefusals:
     @pytest.mark.parametrize(
         "kind, params, message",

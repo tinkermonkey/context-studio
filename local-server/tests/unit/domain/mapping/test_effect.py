@@ -35,6 +35,10 @@ def test_predicate_and_containment_rules_match_relationships():
     assert rule_scope("fold", {"predicate": "p"}).matches is MatchKind.RELATIONSHIPS
     contain = rule_scope("containment", {"relationship_type": "t"})
     assert (contain.matches, contain.property_ids) == (MatchKind.RELATIONSHIPS, ("t",))
+    place = rule_scope(
+        "placement", {"relationship_type": "t", "host": "source", "target_class": "c"}
+    )
+    assert (place.matches, place.property_ids) == (MatchKind.RELATIONSHIPS, ("t",))
 
 
 class TestGuard:

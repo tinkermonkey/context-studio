@@ -161,8 +161,8 @@ always present, sorted by mapping identifier, and empty when the taxonomy owns
 none. A mapping lists `identifier`, `title`, `description`, `target`,
 `settings` and `rules`; a rule lists `kind` and `params`, and `identifier`,
 `description` and `curation` when it has them. Rules come in the order they
-apply: by kind (element, identity, containment, fold, relationship, derived),
-then by position within the kind. Element rules are first match wins;
+apply: by kind (element, identity, containment, placement, fold, relationship,
+derived), then by position within the kind. Element rules are first match wins;
 containment rules apply strict before shared. Context Studio stores, reviews
 and checks mappings but never runs them: running one is the client's job.
 
@@ -188,6 +188,11 @@ Rule params by kind (S = a source-side name, T = a target-side name, as above):
                   (two elements joined by the predicate are one element of the class)
     containment   relationship_type: S relationship type, parent: source | target
                   (which end is the parent), mode: strict | shared
+    placement     relationship_type: S relationship type, host: source | target,
+                  target_class: T class
+                  (which end hosts; the link makes one element of the class per
+                  host, so an element on three hosts is three instances, each of
+                  that element with its host as parent)
     fold          predicate: S predicate, folded: source | target (which end folds
                   onto the other), classes?: [S class] (the classes the folded end
                   must be), set?: [setter]

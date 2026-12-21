@@ -69,6 +69,11 @@ export const RULE_FIELDS: Record<RuleKind, FieldSpec[]> = {
     choice("parent", "Parent is the", ENDS),
     choice("mode", "Mode", ["strict", "shared"]),
   ],
+  placement: [
+    entity("relationship_type", "Source relationship type", "source", "relationship_types"),
+    choice("host", "Host is the", ENDS),
+    entity("target_class", "Instance class", "target", "classes"),
+  ],
   fold: [
     entity("predicate", "Source predicate", "source", "predicates"),
     choice("folded", "Folded end", ENDS),

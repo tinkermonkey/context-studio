@@ -1,0 +1,4 @@
+- {"type":"relationship-add","elementId":"ux.view.propose-mapping-change-drawer::realizes::product.feature.placement-rules-in-mappings","layerName":"ux","after":{"source":"ux.view.propose-mapping-change-drawer","target":"product.feature.placement-rules-in-mappings","predicate":"realizes","layer":"ux","targetLayer":"product","category":"structural"},"timestamp":"2026-12-21T18:07:41.712Z","sequenceNumber":0}
+#
+- {"type":"relationship-add","elementId":"testing.testcasesketch.rule-editor-builds-each-kinds-params::tests::product.feature.placement-rules-in-mappings","layerName":"testing","after":{"source":"testing.testcasesketch.rule-editor-builds-each-kinds-params","target":"product.feature.placement-rules-in-mappings","predicate":"tests","layer":"testing","targetLayer":"product","category":"structural"},"timestamp":"2026-12-21T18:07:41.712Z","sequenceNumber":1}
+#

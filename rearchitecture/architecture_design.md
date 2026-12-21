@@ -241,7 +241,7 @@ The system decomposes into the bounded contexts below. Each context owns its dom
 
 **Domain Entities:**
 - `Mapping` — source and target taxonomy, identifier, settings
-- `MappingRule` — one of six kinds (element, identity, containment, fold, relationship, derived), its params, position and SSSOM-style `Curation`
+- `MappingRule` — one of seven kinds (element, identity, containment, placement, fold, relationship, derived), its params, position and SSSOM-style `Curation`
 - `RuleReference` — each entity a rule or a mapping's settings names, with its side and role
 
 **Driving Ports:**

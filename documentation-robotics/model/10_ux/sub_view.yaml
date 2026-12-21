@@ -582,7 +582,7 @@ ux.subview.mapping-rule-editor:
   type: subview
   layer_id: ux
   name: Mapping Rule Editor
-  description: "RuleEditor: one entry point that renders the editor for a rule kind's params (element, identity, containment, fold, relationship, derived) or the mapping's settings, each field an entity picker scoped to the side of the mapping the params name, a choice or text. Reused by the review page's 'Edit rule' (#1865)."
+  description: "RuleEditor: one entry point that renders the editor for a rule kind's params (element, identity, containment, placement, fold, relationship, derived) or the mapping's settings, each field an entity picker scoped to the side of the mapping the params name, a choice or text. Reused by the review page's 'Edit rule' (#1865)."
   source_reference:
     provenance: manual
     locations:
@@ -592,8 +592,8 @@ ux.subview.mapping-rule-editor:
         symbol: RULE_FIELDS
   metadata:
     created_at: 2026-12-03T16:30:02.963Z
-    updated_at: 2026-12-03T16:30:02.963Z
-    version: 1
+    updated_at: 2026-12-21T18:01:27.496Z
+    version: 2
 ux.subview.mapping-rule-line:
   id: 76df078a-64f3-4a92-9f5b-c8f12d8b1005
   path: ux.subview.mapping-rule-line

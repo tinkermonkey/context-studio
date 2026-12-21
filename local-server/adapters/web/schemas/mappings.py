@@ -45,7 +45,8 @@ class MappingRuleResponse(BaseModel):
 
     id: str
     kind: str = Field(
-        ..., description="element, identity, containment, fold, relationship or derived"
+        ...,
+        description="element, identity, containment, placement, fold, relationship or derived",
     )
     position: int = Field(..., description="Its order among the rules of its kind (0 first)")
     identifier: Optional[str] = None

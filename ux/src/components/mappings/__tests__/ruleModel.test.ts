@@ -51,6 +51,17 @@ describe("ruleLine", () => {
           .target,
       ),
     ).toEqual(["parent is the source end", "(strict)"]);
+    const placement = ruleLine("placement", {
+      relationship_type: "r",
+      host: "source",
+      target_class: "c",
+    });
+    expect(texts(placement.source)).toEqual(["property:r"]);
+    expect(texts(placement.target)).toEqual(["class:c", "one per host (the source end hosts)"]);
+    expect(lineEntities(placement)).toEqual([
+      { entity: "property", id: "r" },
+      { entity: "class", id: "c" },
+    ]);
     const fold = ruleLine("fold", { predicate: "p", folded: "target", classes: ["c1", "c2"] });
     expect(texts(fold.notes[0])).toEqual(["only for", "class:c1", "class:c2"]);
     const relationship = ruleLine("relationship", {
@@ -105,6 +116,10 @@ describe("inferRuleKind", () => {
     expect(inferRuleKind({ source_class: "a", target_class: "b" })).toBe("element");
     expect(inferRuleKind({ predicate: "p", target_class: "c" })).toBe("identity");
     expect(inferRuleKind({ relationship_type: "r" })).toBe("containment");
+    expect(inferRuleKind({ relationship_type: "r", host: "source", target_class: "c" })).toBe(
+      "placement",
+    );
+    expect(inferRuleKind({ host: "target" })).toBe("placement");
     expect(inferRuleKind({ predicate: "p", folded: "source" })).toBe("fold");
     expect(inferRuleKind({ predicate: "p", target_relation: "q" })).toBe("relationship");
     expect(inferRuleKind({ via_classes: ["a"], target_relation: "q" })).toBe("derived");

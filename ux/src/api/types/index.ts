@@ -10172,7 +10172,7 @@ export interface components {
       id: string;
       /**
        * Kind
-       * @description element, identity, containment, fold, relationship or derived
+       * @description element, identity, containment, placement, fold, relationship or derived
        */
       kind: string;
       /**
@@ -13070,19 +13070,23 @@ export interface components {
     };
     /**
      * RuleKind
-     * @description The six kinds of mapping rule.
+     * @description The seven kinds of mapping rule.
      *
      *     - element: a source class (with an optional guard on one of its attributes)
      *       becomes a target class; first match wins within a mapping
      *     - identity: two source elements joined by a predicate are one target element
      *     - containment: a source relationship type means parent and child in the target
+     *     - placement: a source relationship type puts one element on each host, so
+     *       one element on three hosts is three instances, each of that element with
+     *       its host as parent
      *     - fold: a source element with no target class attaches to the element at the
      *       other end of a predicate
      *     - relationship: a source predicate becomes a target relation, kept or flipped
      *     - derived: a target relation stands for a two-link path through a source element
      * @enum {string}
      */
-    RuleKind: "element" | "identity" | "containment" | "fold" | "relationship" | "derived";
+    RuleKind:
+      "element" | "identity" | "containment" | "placement" | "fold" | "relationship" | "derived";
     /**
      * RuleReferenceResponse
      * @description One entity a rule, or the mapping's settings, names.

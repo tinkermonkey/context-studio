@@ -154,7 +154,13 @@ function serve({ open = [existing], proposal = existing } = {}) {
   return sent;
 }
 
-function Editor({ kind, start = {} }: { kind: "element" | "settings"; start?: object }) {
+function Editor({
+  kind,
+  start = {},
+}: {
+  kind: "element" | "placement" | "settings";
+  start?: object;
+}) {
   const [value, setValue] = useState<Record<string, unknown>>(start as Record<string, unknown>);
   return (
     <>
@@ -173,6 +179,24 @@ describe("RuleEditor", () => {
     expect(within(editor).getByText("Target class")).toBeInTheDocument();
     expect(within(editor).getByText("Only when")).toBeInTheDocument();
     expect(screen.getByTestId("rule-editor-source_class-picked")).toHaveTextContent("Actor");
+  });
+
+  it("asks a placement rule for its relationship type, host end and instance class", async () => {
+    const user = userEvent.setup();
+    render(<Editor kind="placement" start={{ relationship_type: "r-gone", host: "source" }} />);
+    const editor = screen.getByTestId("rule-editor");
+    expect(editor).toHaveAttribute("data-kind", "placement");
+    expect(within(editor).getByText("Source relationship type")).toBeInTheDocument();
+    expect(within(editor).getByText("Host is the")).toBeInTheDocument();
+    expect(within(editor).getByText("Instance class")).toBeInTheDocument();
+    // The instance class is a class of the target taxonomy.
+    const instance = screen.getByTestId("rule-editor-target_class");
+    await user.type(within(instance).getByRole("combobox"), "Pers");
+    expect(screen.queryByText("Persona")).not.toBeInTheDocument();
+    await user.click(await screen.findByText("Person"));
+    expect(screen.getByRole("status", { name: "Edited value" })).toHaveTextContent(
+      '"target_class":"c-person"',
+    );
   });
 
   it("picks an entity from the right side of the mapping", async () => {

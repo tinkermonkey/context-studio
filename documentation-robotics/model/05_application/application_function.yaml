@@ -394,7 +394,7 @@ application.applicationfunction.mapping-rule-effect:
   type: applicationfunction
   layer_id: application
   name: Mapping Rule Effect
-  description: "rule_scope (domain/mapping/effect.py, pure) reads what a rule's params match in its source taxonomy's data: an element rule the individuals of its source class that pass its guard, a derived rule the individuals of its via classes, a containment rule the relationships of its relationship type, an identity, fold or relationship rule the relationships whose type uses its predicate. ProposalService counts them and takes a sample (up to 5) for each rule update a suggested fix makes, as RuleEffect; an entity the proposal creates matches nothing yet (names_new)."
+  description: "rule_scope (domain/mapping/effect.py, pure) reads what a rule's params match in its source taxonomy's data: an element rule the individuals of its source class that pass its guard, a derived rule the individuals of its via classes, a containment or placement rule the relationships of its relationship type, an identity, fold or relationship rule the relationships whose type uses its predicate. ProposalService counts them and takes a sample (up to 5) for each rule update a suggested fix makes, as RuleEffect; an entity the proposal creates matches nothing yet (names_new)."
   source_reference:
     provenance: manual
     locations:
@@ -404,8 +404,8 @@ application.applicationfunction.mapping-rule-effect:
         symbol: rule_scope
   metadata:
     created_at: 2026-12-03T16:29:48.668Z
-    updated_at: 2026-12-03T16:29:48.668Z
-    version: 1
+    updated_at: 2026-12-21T18:01:27.496Z
+    version: 2
 application.applicationfunction.mapping-rule-fix-suggestions:
   id: ed9b8482-c67f-4bde-a722-d96d9c75eb5e
   path: application.applicationfunction.mapping-rule-fix-suggestions

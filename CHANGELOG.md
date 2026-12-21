@@ -32,6 +32,10 @@ What changed in each version of Context Studio, for the person using the app or 
 
 - `advocate_review` gives each advocate 16,000 output tokens by default (was 8,000). On a 40-operation schema proposal, four of the five starter advocates ran out at 8,000 and recorded no opinions; at 16,000 they used 4,400 to 12,200. Only the tokens used are paid for (#2205)
 
+### Mappings
+
+- A mapping has a `placement` rule kind: a relationship type that says which element hosts which (`relationship_type`, `host` as the `source` or `target` end, and the `target_class` of each instance) makes one instance element per host, so an element on three hosts is three instances, each with its host as parent. It is checked like the other kinds (the relationship type and class must exist on their sides, `host` is one of the two ends), proposed and reviewed like them (a rule line on the mapping page and the Review page, and the rule editor), and carried unchanged in a bundle's `mappings` on import and export. The database's rule kind check gains `placement` in a migration (#2018)
+
 ## 0.3.0 — 2026-12-14
 
 Extraction you can trust on real documents: the default extraction implementation confirmed on the ten-document benchmark, its gate margins measured, and the proposal tools consistent. No DMG is attached to this version.

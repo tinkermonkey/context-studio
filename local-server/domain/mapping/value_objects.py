@@ -17,12 +17,15 @@ from typing import Any
 
 class RuleKind(str, Enum):
     """
-    The six kinds of mapping rule.
+    The seven kinds of mapping rule.
 
     - element: a source class (with an optional guard on one of its attributes)
       becomes a target class; first match wins within a mapping
     - identity: two source elements joined by a predicate are one target element
     - containment: a source relationship type means parent and child in the target
+    - placement: a source relationship type puts one element on each host, so
+      one element on three hosts is three instances, each of that element with
+      its host as parent
     - fold: a source element with no target class attaches to the element at the
       other end of a predicate
     - relationship: a source predicate becomes a target relation, kept or flipped
@@ -32,6 +35,7 @@ class RuleKind(str, Enum):
     ELEMENT = "element"
     IDENTITY = "identity"
     CONTAINMENT = "containment"
+    PLACEMENT = "placement"
     FOLD = "fold"
     RELATIONSHIP = "relationship"
     DERIVED = "derived"

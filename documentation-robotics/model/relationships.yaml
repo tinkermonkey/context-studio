@@ -14272,6 +14272,21 @@
   predicate: serves
   layer: product
   category: structural
+- source: product.feature.placement-rules-in-mappings
+  target: product.softwarecapability.proposal-review-and-apply
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.placement-rules-in-mappings
+  target: product.milestone.n-0-4-0-leaner-extraction-easier-review
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: product.feature.placement-rules-in-mappings
+  target: product.persona.ontology-curator
+  predicate: serves
+  layer: product
+  category: structural
 - source: product.feature.proposal-document
   target: product.softwarecapability.client-interchange
   predicate: realizes
@@ -17763,6 +17778,12 @@
   predicate: tests
   layer: testing
   targetLayer: navigation
+  category: structural
+- source: testing.testcasesketch.rule-editor-builds-each-kinds-params
+  target: product.feature.placement-rules-in-mappings
+  predicate: tests
+  layer: testing
+  targetLayer: product
   category: structural
 - source: testing.testcasesketch.rule-editor-builds-each-kinds-params
   target: product.feature.propose-mapping-rule-changes
@@ -23265,6 +23286,12 @@
   category: structural
 - source: ux.view.propose-mapping-change-drawer
   target: product.feature.fix-blocked-rules-from-review
+  predicate: realizes
+  layer: ux
+  targetLayer: product
+  category: structural
+- source: ux.view.propose-mapping-change-drawer
+  target: product.feature.placement-rules-in-mappings
   predicate: realizes
   layer: ux
   targetLayer: product
