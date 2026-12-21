@@ -262,6 +262,26 @@ describe("correcting an individual's values before accepting (#2228)", () => {
     expect(screen.queryByText(/allows only \['open'\]/)).not.toBeInTheDocument();
   });
 
+  it("shows the refusal on the row when the server fails the operation for its edit", async () => {
+    // #2194 fails only that operation, with the attribute in its reason.
+    server.use(
+      http.post("*/api/proposals/:id/apply", async ({ request }) => {
+        applied.push((await request.json()) as Apply);
+        Object.assign(proposal.operations[1], {
+          status: "failed",
+          reason: "invalid_edit: data_properties 'component_status' allows only ['open']",
+        });
+        return HttpResponse.json(proposal);
+      }),
+    );
+    const user = await correctStatus("op-create", "done");
+    await user.click(screen.getByTestId("review-correct"));
+    const error = await screen.findByTestId("review-attribute-component_status-error");
+    expect(error).toHaveTextContent("allows only ['open']");
+    // The correction is kept, to fix and accept again.
+    expect(screen.getByTestId("review-attribute-component_status-changed")).toBeInTheDocument();
+  });
+
   it("accepts as proposed, with no values edit, once a correction is undone", async () => {
     const user = await correctStatus("op-create", "done");
     await user.click(screen.getByTestId("review-attribute-component_status-undo"));

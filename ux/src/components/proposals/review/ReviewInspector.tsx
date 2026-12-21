@@ -48,7 +48,7 @@ import {
 import { ReviewClassPicker } from "./ReviewClassPicker";
 import { isIndividualValues, type IndividualAttributes } from "./individualAttributes";
 import { SplitElement } from "./SplitElement";
-import { refusedIdentifier, type ValueEdits } from "./attributeEdit";
+import { editorKind, refusedIdentifier, type ValueEdits } from "./attributeEdit";
 import type { ValueEditing } from "./AttributeValueEditor";
 import { CaptureWhy } from "./CaptureWhy";
 import { TierControl } from "./TierControl";
@@ -673,8 +673,13 @@ export function ReviewInspector({
   // while an existing individual is used instead: it keeps its own values.
   const valuesEdited = Object.keys(valueEdits ?? {}).length > 0;
   const proposedValues = dataValues(operation.fields?.data_properties);
+  // A refusal shows on the row it names, when that row has an editor; else in Decide.
+  const editableIdentifiers = Object.keys(proposedValues).filter((identifier) => {
+    const attribute = attributeOf(identifier);
+    return typeof attribute === "object" && editorKind(attribute) !== undefined;
+  });
   const refusedRow = valueRefusal
-    ? refusedIdentifier(valueRefusal, Object.keys(proposedValues))
+    ? refusedIdentifier(valueRefusal, editableIdentifiers)
     : undefined;
   const valueEditing =
     canDecide && individualValues && !usingExisting && onEditValue
