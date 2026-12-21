@@ -92,6 +92,7 @@ import {
   seqList,
   shownClassId,
   titleChanged,
+  correctedValues,
   shownFields,
   verdictLabel,
   verdictOf,
@@ -342,6 +343,7 @@ function Decided({
   const reason = reasonLabel(operation.reason_code);
   const shown = shownClassId(operation);
   const retitled = element && titleChanged(operation);
+  const correctedCount = Object.keys(correctedValues(operation)).length;
   let body;
   if (verdict === "withdrawn") {
     body = operation.split_from ? (
@@ -447,6 +449,13 @@ function Decided({
             <span className="review-muted">proposed</span>
             <ClassPill classId={proposedClassId(operation)} />
           </>
+        )}
+        {correctedCount > 0 && (
+          <span className="review-muted" data-testid="review-decided-values">
+            {correctedCount === 1
+              ? "with 1 value corrected"
+              : `with ${correctedCount} values corrected`}
+          </span>
         )}
       </span>
     );
@@ -681,6 +690,8 @@ export function ReviewInspector({
   const refusedRow = valueRefusal
     ? refusedIdentifier(valueRefusal, editableIdentifiers)
     : undefined;
+  // A decided one shows the values it was corrected to, each with what was proposed.
+  const corrected = correctedValues(operation);
   const valueEditing =
     canDecide && individualValues && !usingExisting && onEditValue
       ? (identifier: string): ValueEditing => ({
@@ -692,6 +703,19 @@ export function ReviewInspector({
           onUndo: () => onEditValue(identifier, undefined),
         })
       : undefined;
+  const valueRows =
+    valueEditing ??
+    ((identifier: string): ValueEditing | undefined =>
+      identifier in corrected
+        ? {
+            proposed: proposedValues[identifier],
+            edited: corrected[identifier],
+            disabled: true,
+            readOnly: true,
+            onEdit: () => undefined,
+            onUndo: () => undefined,
+          }
+        : undefined);
   // Already correct as proposed: nothing for Correct to change.
   const alreadyCorrect = verdict === "correct" && !operation.matched && !valuesEdited;
   // The ends no longer fit its type (an end's class changed): it can't apply as it is.
@@ -1395,7 +1419,7 @@ export function ReviewInspector({
                 onWide={onWide}
                 omit={MAPPING_FIELDS_SHOWN_AS_CHIPS[operation.kind]}
                 attributeOf={individualValues ? attributeOf : undefined}
-                valueEditing={valueEditing}
+                valueEditing={valueRows}
               />
             )}
           </Block>
@@ -1447,7 +1471,7 @@ export function ReviewInspector({
               schema={schema}
               only={(field) => field.startsWith(DATA_FIELD_PREFIX)}
               attributeOf={attributeOf}
-              valueEditing={valueEditing}
+              valueEditing={valueRows}
             />
           </Block>
         )}

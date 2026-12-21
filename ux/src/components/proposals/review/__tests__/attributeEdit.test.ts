@@ -10,6 +10,8 @@ import {
   unparsedIdentifiers,
   valuesPayload,
 } from "../attributeEdit";
+import { correctedValues } from "../reviewModel";
+import { createProposedOperation } from "@/api/services/__tests__/fixtures/proposals.fixtures";
 
 const attribute = (datatype: string, allowed: string[] | null = null) => ({
   ...statusAttribute,
@@ -98,5 +100,32 @@ describe("refusedIdentifier", () => {
     const message = "seq 2: data_properties 'component_status' allows only ['open', 'done']";
     expect(refusedIdentifier(message, ["status", "component_status"])).toBe("component_status");
     expect(refusedIdentifier("Something else went wrong", ["status"])).toBeUndefined();
+  });
+});
+
+describe("correctedValues", () => {
+  const operation = (fields: Record<string, unknown>) =>
+    createProposedOperation({
+      op: "update",
+      kind: "individual",
+      status: "applied",
+      base: { data_properties: { size: 1, colour: "red" } },
+      fields: { data_properties: { size: 2 } },
+      ...fields,
+    });
+
+  it("lists the values applied other than proposed", () => {
+    const applied = operation({
+      applied_fields: { data_properties: { size: 3, colour: "red" } },
+    });
+    // colour was carried over from the individual unchanged: not a correction.
+    expect(correctedValues(applied)).toEqual({ size: 3 });
+  });
+
+  it("is empty for an operation applied as proposed, or not applied", () => {
+    expect(
+      correctedValues(operation({ applied_fields: { data_properties: { size: 2 } } })),
+    ).toEqual({});
+    expect(correctedValues(operation({ status: "pending", applied_fields: null }))).toEqual({});
   });
 });

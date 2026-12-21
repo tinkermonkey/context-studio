@@ -12,6 +12,8 @@ export interface ValueEditing {
   /** The server refused the edit for this attribute: why. */
   refusal?: string;
   disabled: boolean;
+  /** A decided operation's corrected value: what was proposed, and no controls. */
+  readOnly?: boolean;
   onEdit: (value: unknown) => void;
   onUndo: () => void;
 }
@@ -39,8 +41,8 @@ export function AttributeValueEditor({
 }: AttributeValueEditorProps) {
   const [open, setOpen] = useState(false);
   const kind = editorKind(attribute);
-  if (!kind) return <>{children}</>;
-  const { proposed, edited, refusal, disabled, onEdit, onUndo } = editing;
+  if (!kind && !editing.readOnly) return <>{children}</>;
+  const { proposed, edited, refusal, disabled, readOnly, onEdit, onUndo } = editing;
   const isEdited = edited !== undefined;
   const text = editorText(isEdited ? edited : proposed);
   const problem = isUnparsed(edited) ? edited.problem : refusal;
@@ -152,7 +154,7 @@ export function AttributeValueEditor({
             Changed from <code>{editorText(proposed) || "nothing"}</code>
           </span>
         )}
-        {!open && (
+        {!open && !readOnly && (
           <button
             type="button"
             className="review-link review-link--accent"
@@ -164,7 +166,7 @@ export function AttributeValueEditor({
             Edit
           </button>
         )}
-        {isEdited && (
+        {isEdited && !readOnly && (
           <button
             type="button"
             className="review-link"

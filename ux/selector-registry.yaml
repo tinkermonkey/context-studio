@@ -3430,7 +3430,7 @@ selectors:
     description: "The class an element was accepted or added as, a class pill with its overlay"
   - selector: review-decided-*
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "An edited relationship's decision: review-decided-predicate, -source_id, -target_id, each as it is now beside what was proposed"
+    description: 'An edited relationship''s decision: review-decided-predicate, -source_id, -target_id, each as it is now beside what was proposed; an individual applied with corrected attribute values (#2228): review-decided-values, "with N values corrected"'
   - selector: review-change-*
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "review-change-decision: Change the decision / Keep this decision (secondary, aria-expanded, aria-controls review-change) on a decided operation, review-change-note its hint; review-change-{predicate,source,target}: a correction row's Change / Cancel (aria-expanded)"

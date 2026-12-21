@@ -291,3 +291,43 @@ describe("correcting an individual's values before accepting (#2228)", () => {
     expect(applied[0].edits).toEqual({});
   });
 });
+
+describe("a decided individual's corrected values (#2228)", () => {
+  it("reads as changed, each corrected value beside what was proposed, with no controls", async () => {
+    Object.assign(proposal.operations[1], {
+      status: "applied",
+      applied_fields: {
+        title: "Job Runner",
+        class_ids: [component.id],
+        data_properties: { component_status: "done" },
+      },
+    });
+    renderPage("op-create");
+    const decided = await screen.findByTestId("review-decided-values", {}, { timeout: 10000 });
+    expect(decided).toHaveTextContent("with 1 value corrected");
+    const values = screen.getByTestId("review-values");
+    await waitFor(() =>
+      expect(
+        within(values).getByTestId("review-attribute-component_status-changed"),
+      ).toHaveTextContent("Changed from open"),
+    );
+    expect(
+      within(values).getByTestId("review-diff-row-data_properties.component_status"),
+    ).toHaveTextContent("done");
+    expect(screen.queryByTestId("review-attribute-component_status-edit")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("review-attribute-component_status-undo")).not.toBeInTheDocument();
+  });
+
+  it("says nothing was corrected when it applied with the proposed values", async () => {
+    Object.assign(proposal.operations[1], {
+      status: "applied",
+      applied_fields: { data_properties: { component_status: "open" } },
+    });
+    renderPage("op-create");
+    await screen.findByTestId("review-decided", {}, { timeout: 10000 });
+    expect(screen.queryByTestId("review-decided-values")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("review-attribute-component_status-changed"),
+    ).not.toBeInTheDocument();
+  });
+});
