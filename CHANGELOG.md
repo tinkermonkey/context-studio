@@ -47,6 +47,10 @@ What changed in each version of Context Studio, for the person using the app or 
 
 - `./dev.sh --worktree --setup` gives the worktree's gitignored `local-server/config.json` the main checkout's Anthropic key (created with just that key when absent, a blank key filled, a key already set kept; never printed), so the paid benchmark scripts run in a worktree. With no key to carry it says so and carries on. The scripts' "No Anthropic API key" error now names `CONFIG_PATH` as the way to use another config (#2237)
 
+### Dependencies
+
+- The UX moves from Heimdall 0.24.1 to 0.25.0, which changes only the orthogonal graph layout: edge ends take their side, order and spacing from one port rule, so the Orthogonal drawings on the data graph and schema graph look different. The graph views use no `sidePorts` (now deprecated and without effect). Checked on both graph views in both canvas modes. The field guide's Pages build takes the same version (#2231)
+
 ## 0.3.0 — 2026-12-14
 
 Extraction you can trust on real documents: the default extraction implementation confirmed on the ten-document benchmark, its gate margins measured, and the proposal tools consistent. No DMG is attached to this version.

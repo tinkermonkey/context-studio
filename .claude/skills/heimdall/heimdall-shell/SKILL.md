@@ -127,9 +127,9 @@ import { Statusbar, type StatusbarItem } from '@tinkermonkey/heimdall-ui'
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `left` | `ReactNode \| StatusbarItem[]` | — | Natural-width left slot |
+| `left` | `ReactNode \| StatusbarItem[]` | — | Natural-width left slot; shrinks first in mobile mode |
 | `center` | `ReactNode \| StatusbarItem[]` | — | Flexible, centered slot |
-| `right` | `ReactNode \| StatusbarItem[]` | — | Natural-width right slot |
+| `right` | `ReactNode \| StatusbarItem[]` | — | Natural-width right slot; shrinks in mobile mode |
 | `mobileBreakpoint` | `number \| false` | `768` | Max-width in px for mobile mode; `false` disables |
 | `role` | `AriaRole` | `'status'` | Root role; `status` is a polite live region |
 | `...divProps` | | | Remaining props spread onto the root `<div>` (ref forwarded) |
@@ -196,7 +196,7 @@ const right: StatusbarItem[] = [
 
 - Slot type detection checks only the first array element: if it has a `kind` property the whole array renders as items, otherwise the array renders as React nodes. Do not mix items and elements in one array. An empty array still renders an empty slot.
 - The root is `role="status"`, so screen readers announce every content change. For content that updates constantly (cursor position, clocks), pass a different `role`.
-- Mobile mode applies when the viewport is at or below `mobileBreakpoint`: the center slot clips its overflow and item labels become single-line with ellipsis. Slots are not hidden or stacked, and `left`/`right` never shrink, so keep them short.
+- Mobile mode applies when the viewport is at or below `mobileBreakpoint`: the center slot clips its overflow, item labels become single-line with ellipsis, and `left` and `right` shrink to keep the bar within the screen, `left` first (plain text in a slot ends in an ellipsis). Slots are not hidden or stacked, so keep them short. On desktop `left` and `right` keep their content's width.
 - `mobileBreakpoint={false}` keeps desktop styling at every width; the root's `data-mobile` attribute overrides the built-in 768px media query. `data-mobile` is absent in server-rendered HTML and until hydration, so the built-in 768px media query applies until then.
 - Inside `ShellLayout` the statusbar inherits ShellLayout's `mobileBreakpoint` unless the `statusbar` config sets its own.
 
