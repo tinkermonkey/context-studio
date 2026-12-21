@@ -84,7 +84,6 @@ from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
 from adapters.persistence.sqlite.litmus_repo import SQLiteLitmusRepository
 from adapters.persistence.sqlite.connection import DatabaseManager
 from adapters.persistence.sqlite.entity_source_repo import SQLiteEntitySourceRepository
-from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
 from adapters.persistence.sqlite.individual_vector_index import SqliteIndividualVectorIndex
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
@@ -369,7 +368,6 @@ def build_app_state(
     """
     shared = SharedSessionFactory(local_session_factory)
     ontology_repo = cast(OntologyRepository, SQLiteOntologyRepository(shared))
-    extraction_repo = SQLiteExtractionRepository(local_session_factory)
     event_publisher = InProcessEventPublisher()
     change_repo = SQLiteChangeRepository(shared)
     ChangeEventRecorder(change_repo).subscribe_ontology_events(event_publisher)
@@ -446,7 +444,6 @@ def build_app_state(
         litmus_measurement=build_litmus_measurement(settings, litmus_service, decision_models),
         proposal_service=proposal_service,
         claim_service=ClaimService(SQLiteClaimRepository(shared), ontology_repo),
-        extraction_repo=extraction_repo,
         grounding_adapter=GroundingAdapter(
             dbpedia=dbpedia_source,
             conceptnet=conceptnet_source,

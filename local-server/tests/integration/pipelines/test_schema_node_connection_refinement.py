@@ -3,7 +3,7 @@ Integration tests for the schema_node_connection_refinement pipeline.
 
 The pipeline reads a class node (the "scope"), traverses its neighborhood,
 asks an LLM to propose connection deltas (add/modify/remove relationships)
-backed by groundings and extraction usages, and returns them on state.result.
+backed by groundings, and returns them on state.result.
 
 Focused tests:
   - Bootstrap registration produces orchestrator + config

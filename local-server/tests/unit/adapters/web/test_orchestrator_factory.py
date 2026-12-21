@@ -63,12 +63,6 @@ def mock_ontology_repo() -> Mock:
 
 
 @pytest.fixture
-def mock_extraction_repo() -> Mock:
-    """Create a mock extraction repository."""
-    return Mock()
-
-
-@pytest.fixture
 def mock_grounding_adapter() -> Mock:
     """Create a mock grounding adapter."""
     return Mock()
@@ -455,30 +449,7 @@ class TestCreateOrchestratorDefinitionRefinement:
         assert isinstance(orchestrator, DefinitionRefinementOrchestrator)
         assert orchestrator._llm_provider is mock_llm_provider
         assert orchestrator._traversal._ontology is mock_ontology_repo
-        assert orchestrator._traversal._extraction is None
         assert orchestrator._config == {}
-
-    def test_creates_with_optional_extraction_repo(
-        self,
-        mock_llm_provider,
-        mock_ontology_repo,
-        mock_extraction_repo,
-    ):
-        """Test that DefinitionRefinementOrchestrator accepts optional extraction_repo."""
-        services = {
-            "ontology_repo": mock_ontology_repo,
-            "extraction_repo": mock_extraction_repo,
-        }
-
-        orchestrator = create_orchestrator(
-            DefinitionRefinementOrchestrator,
-            llm_provider=mock_llm_provider,
-            services=services,
-        )
-
-        assert isinstance(orchestrator, DefinitionRefinementOrchestrator)
-        assert orchestrator._traversal._ontology is mock_ontology_repo
-        assert orchestrator._traversal._extraction is mock_extraction_repo
 
     def test_creates_with_optional_refinement_config(
         self,
@@ -583,30 +554,7 @@ class TestCreateOrchestratorConnectionRefinement:
         assert isinstance(orchestrator, ConnectionRefinementOrchestrator)
         assert orchestrator._llm_provider is mock_llm_provider
         assert orchestrator._traversal._ontology is mock_ontology_repo
-        assert orchestrator._traversal._extraction is None
         assert orchestrator._config == {}
-
-    def test_creates_with_optional_extraction_repo(
-        self,
-        mock_llm_provider,
-        mock_ontology_repo,
-        mock_extraction_repo,
-    ):
-        """Test that ConnectionRefinementOrchestrator accepts optional extraction_repo."""
-        services = {
-            "ontology_repo": mock_ontology_repo,
-            "extraction_repo": mock_extraction_repo,
-        }
-
-        orchestrator = create_orchestrator(
-            ConnectionRefinementOrchestrator,
-            llm_provider=mock_llm_provider,
-            services=services,
-        )
-
-        assert isinstance(orchestrator, ConnectionRefinementOrchestrator)
-        assert orchestrator._traversal._ontology is mock_ontology_repo
-        assert orchestrator._traversal._extraction is mock_extraction_repo
 
     def test_creates_with_optional_refinement_config(
         self,

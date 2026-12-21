@@ -11,7 +11,6 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Literal, Protocol, Sequence
 
 if TYPE_CHECKING:
-    from domain.extraction.entities import ExtractionResult
     from domain.extraction.sources import (
         FetchedPage,
         Source,
@@ -363,56 +362,6 @@ class IndividualRecognizer(Protocol):
         Returns:
             A RecognitionMatch on resolution, or None when no existing
             individual is confidently identified as the same entity.
-        """
-        ...
-
-
-class ExtractionRepository(Protocol):
-    """
-    Port for persistence of extraction results.
-
-    Implementations store and retrieve extraction results, processing metrics,
-    and related extraction pipeline artifacts.
-    """
-
-    def save_extraction_result(self, result: ExtractionResult) -> ExtractionResult:
-        """
-        Save an extraction result to persistent storage.
-
-        Args:
-            result: The ExtractionResult to save
-
-        Returns:
-            The saved ExtractionResult (may have updated metadata like id or timestamp)
-        """
-        ...
-
-    def get_extraction_result(self, result_id: str) -> ExtractionResult | None:
-        """
-        Retrieve an extraction result by ID.
-
-        Args:
-            result_id: The ID of the extraction result
-
-        Returns:
-            The ExtractionResult or None if not found
-        """
-        ...
-
-    def list_extraction_results(
-        self,
-        limit: int = 100,
-        offset: int = 0,
-    ) -> Sequence[ExtractionResult]:
-        """
-        List extraction results with pagination.
-
-        Args:
-            limit: Maximum number of results to return
-            offset: Number of results to skip
-
-        Returns:
-            Sequence of ExtractionResult objects
         """
         ...
 

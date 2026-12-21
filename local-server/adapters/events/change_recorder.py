@@ -13,7 +13,6 @@ without modifying domain code.
 from enum import Enum
 from typing import Any, Optional
 
-from domain.extraction.events import ExtractionCompleted
 from domain.interchange.services import get_current_batch_run_id
 from domain.litmus.events import LitmusEntityCreated, LitmusEntityDeleted, LitmusEntityUpdated
 from domain.mapping.events import (
@@ -132,42 +131,6 @@ class ChangeEventRecorder:
             (LitmusEntityUpdated, self.on_litmus_updated),
             (LitmusEntityDeleted, self.on_litmus_deleted),
         ]
-
-    def on_extraction_completed(self, event: ExtractionCompleted) -> None:
-        """
-        Handle ExtractionCompleted events.
-
-        Records extraction completion to the audit trail, capturing the
-        result ID, entity count, and duration.
-
-        Exceptions are allowed to propagate to the event publisher so they
-        can be reported to the caller for visibility and recovery.
-
-        Args:
-            event: The ExtractionCompleted event to record
-
-        Raises:
-            Any exception from the change repository is propagated to allow
-            the event publisher to include it in the failures list.
-        """
-        batch_run_id = event.batch_run_id or get_current_batch_run_id()
-        change_id = self.change_repo.record_change(
-            entity_id=event.result_id,
-            entity_type="extraction_result",
-            operation=ChangeOperation.CREATE,
-            new_state={
-                "result_id": event.result_id,
-                "entity_count": event.entity_count,
-                "duration_ms": event.duration_ms,
-            },
-            change_reason="Extraction processing completed",
-            batch_run_id=batch_run_id,
-        )
-        logger.debug(
-            f"Recorded extraction completion: result_id={event.result_id}, "
-            f"change_event_id={change_id}"
-            + (f", batch_run_id={batch_run_id}" if batch_run_id else "")
-        )
 
     # ==================== Ontology Event Handlers ====================
 

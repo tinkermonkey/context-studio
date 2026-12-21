@@ -1146,25 +1146,6 @@ application.applicationcomponent.sqlite-entity-source-repository:
     created_at: 2026-11-19T14:51:53.022Z
     updated_at: 2026-11-19T14:51:53.022Z
     version: 1
-application.applicationcomponent.sqlite-extraction-repository:
-  id: 1bfd1b27-4994-4c19-9e98-a64f527f28b5
-  path: application.applicationcomponent.sqlite-extraction-repository
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: SQLite Extraction Repository
-  description: SQLAlchemy-based implementation of the ExtractionRepository port — manages persistence of extraction results using SQLAlchemy ORM with full entity and layer execution metadata
-  attributes:
-    type: internal
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/persistence/sqlite/extraction_repo.py
-        symbol: SQLiteExtractionRepository
-  metadata:
-    created_at: 2026-05-08T12:19:42.929Z
-    updated_at: 2026-05-08T12:19:42.929Z
-    version: 1
 application.applicationcomponent.sqlite-individual-vector-index:
   id: 626d2dbb-7051-4900-b5b8-dfeb762e2a83
   path: application.applicationcomponent.sqlite-individual-vector-index

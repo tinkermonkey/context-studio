@@ -2,9 +2,9 @@
 Integration test: an extraction run can be reverted.
 
 An extraction run, an individual-extraction pipeline run saved to SQLite,
-whose ExtractionCompleted event goes through the real ChangeEventRecorder
-records one change event, an ``extraction_result`` CREATE tagged with the run
-id. Reverting the run must succeed, leave that event and the run's record in
+has one change event, an ``extraction_result`` CREATE tagged with the run id
+(the event the removed extraction completion recorded; databases from before
+its removal still hold them). Reverting the run must succeed, leave that event and the run's record in
 place, and not touch the graph caches.
 """
 
@@ -20,14 +20,11 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from adapters.events.change_recorder import ChangeEventRecorder
-from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.pipeline_run_repo import PipelineRepository
 from adapters.persistence.sqlite.transaction import SharedSessionFactory, SqliteTransactionScope
-from domain.extraction.events import ExtractionCompleted
 from domain.ontology.entities import Class, ConceptScheme, Taxonomy
 from domain.ontology.events import GraphInvalidated
 from domain.pipelines.entities import PipelineType
@@ -81,7 +78,7 @@ def pipeline_run_repo(session_factory):
 
 @pytest.fixture()
 def completed_run(change_repo, pipeline_run_repo, session_factory):
-    """An individual-extraction run whose completion event the recorder logged."""
+    """An individual-extraction run with its recorded extraction_result event."""
     run = pipeline_run_repo.create(
         batch_run_id=create_batch_row(session_factory),
         pipeline_type=PipelineType.INDIVIDUAL_EXTRACTION,
@@ -91,13 +88,14 @@ def completed_run(change_repo, pipeline_run_repo, session_factory):
         configuration_version=1,
         specific_data={"source_text_hash": "0" * 64, "source_document_uri": None},
     )
-    publisher = InProcessEventPublisher()
-    recorder = ChangeEventRecorder(change_repo)
-    publisher.subscribe(ExtractionCompleted, recorder.on_extraction_completed)
-    failures = publisher.publish(
-        ExtractionCompleted(result_id=run.id, entity_count=0, duration_ms=0, batch_run_id=run.id)
+    change_repo.record_change(
+        entity_id=run.id,
+        entity_type="extraction_result",
+        operation=ChangeOperation.CREATE,
+        new_state={"result_id": run.id, "entity_count": 0, "duration_ms": 0},
+        change_reason="Extraction processing completed",
+        batch_run_id=run.id,
     )
-    assert failures == []
     return run.id
 
 

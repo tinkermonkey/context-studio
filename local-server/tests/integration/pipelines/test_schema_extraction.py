@@ -123,7 +123,6 @@ def schema_client(pipeline_run_repo, batch_repo):
     # Create mocks for required services to satisfy service wiring validation
     mock_ontology_repo = MagicMock()
     mock_extraction_service = MagicMock()
-    mock_extraction_repo = MagicMock()
     mock_grounding_adapter = MagicMock()
     mock_grounding_scorer = MagicMock()
 
@@ -136,7 +135,6 @@ def schema_client(pipeline_run_repo, batch_repo):
     app.state.llm_router = _SchemaExtractionMockLLM()
     app.state.ontology_repo = mock_ontology_repo
     app.state.extraction_service = mock_extraction_service
-    app.state.extraction_repo = mock_extraction_repo
     app.state.grounding_adapter = mock_grounding_adapter
     app.state.grounding_scorer = mock_grounding_scorer
 

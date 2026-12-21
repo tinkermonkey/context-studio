@@ -352,45 +352,6 @@ class PathResult:
 
 ### 3.1 Entities
 
-#### ExtractionResult
-
-The output of the RAG pipeline.
-
-```python
-@dataclass
-class ExtractionResult:
-    input_text: str
-    extracted_entities: list[ExtractedEntity]
-    layers_executed: list[ExtractionLayerResult]
-    total_duration_ms: float
-    timestamp: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
-```
-
-#### ExtractedEntity
-
-```python
-@dataclass
-class ExtractedEntity:
-    label: str
-    entity_type: str                        # "class", "individual", "property", etc.
-    confidence: float
-    source_layer: int                       # which extraction layer found this
-    matched_class_id: Optional[str] = None  # linked to existing Class, if resolved
-    context: Optional[str] = None           # surrounding text context
-```
-
-#### ExtractionLayerResult
-
-```python
-@dataclass
-class ExtractionLayerResult:
-    layer_number: int
-    layer_name: str                         # "kg_context", "llm_extraction", "nlp_gap", "reference_resolution"
-    entities_found: int
-    duration_ms: float
-    metadata: Optional[dict] = None
-```
-
 #### Individual recognition (resolution)
 
 Every individual-extraction implementation (`single_call`, `find_then_type`) includes a **recognition** step that resolves an extracted mention to an *existing* graph individual before apply, so a re-mention reuses the existing node instead of creating a duplicate. `ExtractionService._recognize_individuals` first attempts an exact-label match, then a conservative vector match (via the `IndividualVectorIndex` port — see `port_and_adapter_specs.md` §2.5) scoped to the mention's grounded class, gated by a high threshold, an ambiguity margin, and an acronym guard so it never fuses two distinct existing nodes. On a hit it rewrites the triple's label to the resolved node's canonical title and stamps its id. Recognition resolves surface variants (casing/pluralization) but not abbreviation-aliases (`K8s`↔`Kubernetes`); alias resolution is deferred to a future alias registry (issue #1142).
@@ -587,7 +548,6 @@ Domain events are emitted by domain services and consumed by infrastructure to t
 | `SchemeCreated` | OntologyService | scheme_id, title, taxonomy_id |
 | `TaxonomyCreated` | OntologyService | taxonomy_id, title |
 | `GraphInvalidated` | OntologyService | reason |
-| `ExtractionCompleted` | ExtractionService | result_id, entity_count, duration_ms |
 | `PipelineExecuted` | PipelineService | execution_id, pipeline_id, status |
 
 ### Event Handling Pattern
@@ -806,4 +766,4 @@ Each bounded context is a package under `local-server/domain/`. The arrows are t
 
 `scripts/check_domain_imports.py` enforces what an import can show: inside `domain/`, no import of infrastructure (adapters, so no repository implementation), no import of another context's private names or modules, nothing but the service class from another context's application service module (`services.py` or `*_service.py`; value objects, constants and pure functions come from their own module, as `OperationDraft` comes from `versioning/proposals.py` and `is_typing_triple` from `extraction/triples.py`), and no call that constructs another context's `*Service`, by name, through an aliased module or by its dotted path. The known exception below is the check's one allowed service-module import (`KNOWN_EXCEPTIONS`). The script also fails on any import below the top of a module in `domain/`, `adapters/`, `utils/`, `app.py` or `config.py` that `DEFERRED_IMPORTS` does not name: adapters defer heavy third-party packages to first use to keep them off the start-up path (#1721), and `domain/` never does.
 
-**Known exception.** The change-event correlation context (`domain/interchange/services.py`: `set_batch_run_context` / `get_current_batch_run_id`) is still an ambient `ContextVar`. Proposal apply (versioning), the interchange import and the pipelines run route set it around their writes, and only the change event recorder adapter reads it, to tag change events with their run. Extraction no longer uses it: `ExtractionCompleted` carries its `batch_run_id` (#1633). Making the rest explicit means every ontology write and event carries the run id.
+**Known exception.** The change-event correlation context (`domain/interchange/services.py`: `set_batch_run_context` / `get_current_batch_run_id`) is still an ambient `ContextVar`. Proposal apply (versioning), the interchange import and the pipelines run route set it around their writes, and only the change event recorder adapter reads it, to tag change events with their run. Extraction no longer uses it: the `ExtractionCompleted` event that carried a `batch_run_id` (#1633) is removed (#2239). Making the rest explicit means every ontology write and event carries the run id.

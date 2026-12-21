@@ -1,0 +1,17 @@
+id: changeset-1797883623519-lf16dtxzj
+name: remove-dead-extraction-repository
+description: |-
+  Remove the extraction repository, the `extraction_results` table and the `ExtractionCompleted` event, which nothing calls or publishes since the four-layer extraction API went (#2201). Issue #2239, milestone 0.4.0.
+
+  **In scope:** `application.applicationservice.extraction-repository`, `application.applicationcomponent.sqlite-extraction-repository`, `application.applicationevent.extraction-completed-event`, `application.applicationservice.extraction-usage-repository` (the `get_usages` hook no one implements or calls), `data-model.objectschema.extraction-result`, `data-model.objectschema.extracted-entity`, `data-store.collection.extraction-results-table` (dropped by an Alembic migration), and the descriptions of `application.applicationfunction.schema-neighborhood-traversal` and `data-store.database.localdb` that name them. `ChangeEventRecorder` loses its `on_extraction_completed` handler; its element description doesn't name it.
+
+  **Not in scope:** the `IndividualRecognizer` port and `CascadeIndividualRecognizer` adapter (`adapters/recognition/`). No production code wires them, but the apply service and its result fields still depend on the port; a follow-up issue covers them.
+
+  **Done when:** none of the removed elements are in the model, the code has none of them, and the new migration is the single Alembic head.
+created: 2026-12-21T20:07:03.531Z
+modified: 2026-12-21T20:17:41.658Z
+status: committed
+baseSnapshot: v2:sha256:2a170b10d062a8abb61cc4f5ef94e81b67b7fe7f39fd1924da6c38c50904b180
+origin:
+  kind: plan
+purpose: plan

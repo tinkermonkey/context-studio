@@ -5,7 +5,6 @@ from unittest.mock import Mock
 import pytest
 
 from adapters.events.change_recorder import ChangeEventRecorder
-from domain.extraction.events import ExtractionCompleted
 from domain.interchange.services import set_batch_run_context
 from domain.ontology.value_objects import DataType
 from domain.ontology.events import (
@@ -43,82 +42,6 @@ def mock_change_repo():
 def recorder(mock_change_repo):
     """Create a ChangeEventRecorder with mock repo."""
     return ChangeEventRecorder(mock_change_repo)
-
-
-class TestChangeEventRecorder:
-    """Tests for ChangeEventRecorder."""
-
-    def test_on_extraction_completed_records_change(self, recorder, mock_change_repo):
-        """Test that ExtractionCompleted event is recorded."""
-        # Reset context to ensure no batch_run_id is set
-        set_batch_run_context(None)
-        mock_change_repo.record_change.return_value = "change-123"
-        event = ExtractionCompleted(
-            result_id="result-456",
-            entity_count=42,
-            duration_ms=1250.5,
-        )
-
-        recorder.on_extraction_completed(event)
-
-        mock_change_repo.record_change.assert_called_once()
-        call_args = mock_change_repo.record_change.call_args
-        assert call_args.kwargs["entity_id"] == "result-456"
-        assert call_args.kwargs["entity_type"] == "extraction_result"
-        assert call_args.kwargs["operation"] == "create"
-        assert call_args.kwargs["new_state"]["entity_count"] == 42
-        assert call_args.kwargs["new_state"]["duration_ms"] == 1250.5
-        assert call_args.kwargs["batch_run_id"] is None
-
-    def test_on_extraction_completed_propagates_batch_run_id(self, recorder, mock_change_repo):
-        """Test that batch_run_id is propagated from context to record_change."""
-        batch_run_id = "batch-789"
-        set_batch_run_context(batch_run_id)
-        try:
-            mock_change_repo.record_change.return_value = "change-123"
-            event = ExtractionCompleted(
-                result_id="result-456",
-                entity_count=42,
-                duration_ms=1250.5,
-            )
-
-            recorder.on_extraction_completed(event)
-
-            mock_change_repo.record_change.assert_called_once()
-            call_args = mock_change_repo.record_change.call_args
-            assert call_args.kwargs["batch_run_id"] == batch_run_id
-        finally:
-            set_batch_run_context(None)
-
-    def test_on_extraction_completed_records_the_events_own_run(self, recorder, mock_change_repo):
-        """An event's own batch_run_id wins over the ambient context (#1633)."""
-        set_batch_run_context("outer-run")
-        try:
-            event = ExtractionCompleted(
-                result_id="result-456", entity_count=1, duration_ms=10, batch_run_id="run-1"
-            )
-
-            recorder.on_extraction_completed(event)
-
-            call_args = mock_change_repo.record_change.call_args
-            assert call_args.kwargs["batch_run_id"] == "run-1"
-        finally:
-            set_batch_run_context(None)
-
-    def test_on_extraction_completed_propagates_exception(self, recorder, mock_change_repo):
-        """Test that repo exceptions propagate to the event publisher."""
-        set_batch_run_context(None)
-        mock_change_repo.record_change.side_effect = RuntimeError("DB error")
-        event = ExtractionCompleted(
-            result_id="result-456",
-            entity_count=42,
-            duration_ms=1250.5,
-        )
-
-        with pytest.raises(RuntimeError, match="DB error"):
-            recorder.on_extraction_completed(event)
-
-        mock_change_repo.record_change.assert_called_once()
 
 
 class TestOntologyHandlers:

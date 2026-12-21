@@ -18,7 +18,6 @@ from sqlalchemy.orm import sessionmaker
 from adapters.events.change_recorder import ChangeEventRecorder
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
-from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from domain.interchange.services import set_batch_run_context
@@ -80,12 +79,6 @@ def change_recorder(change_repo, event_publisher):
 def embedding_service():
     """Create a lightweight fake embedding service."""
     return FakeEmbeddingService()
-
-
-@pytest.fixture
-def extraction_repo(session_factory):
-    """Create an extraction repository instance."""
-    return SQLiteExtractionRepository(session_factory)
 
 
 @pytest.fixture
