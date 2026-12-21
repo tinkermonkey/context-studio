@@ -446,6 +446,30 @@ def ledger_cost() -> dict[str, Any]:
     return {"by_take": rows, "total": total}
 
 
+def mistyped_report(take: int) -> dict[str, Any]:
+    """
+    The individuals found with a class gold does not accept, per document, in the
+    control's take and the arm's, and how many of them are of a class the examples
+    show (gold's class is one the reviewer chose in an example): the same take
+    paired, nothing decided from it.
+    """
+    shown = {
+        next(i for i in load_gold(d.document).individuals if i.key == d.key).class_ref
+        for d in DECISIONS
+    }
+    report: dict[str, Any] = {"classes_shown": sorted(shown), "documents": {}}
+    for examples, name in ((False, "control"), (True, "arm")):
+        result = replay_take(take, examples)
+        for document_id, item in result["scores"].items():
+            rows = item.mistyped
+            entry = report["documents"].setdefault(document_id, {})
+            entry[name] = [
+                f"{r['title']}: {','.join(r['predicted'])} (gold {r['gold']})" for r in rows
+            ]
+            entry[f"{name}_of_shown_classes"] = sum(r["gold"] in shown for r in rows)
+    return report
+
+
 def brief(take: dict[str, Any]) -> str:
     return (
         ", ".join(
@@ -478,6 +502,8 @@ def main() -> int:
     rec.add_argument("--budget", type=float, default=BUDGET_USD)
     score_cmd = commands.add_parser("score", help="Replay both arms and pair them (free)")
     score_cmd.add_argument("--json", action="store_true")
+    mis = commands.add_parser("mistyped", help="Which individuals each arm mistyped (free)")
+    mis.add_argument("--take", type=int, required=True)
     commands.add_parser("cost", help="The ledger's calls, tokens and dollars")
     args = parser.parse_args()
     if args.command == "examples":
@@ -497,6 +523,9 @@ def main() -> int:
         if not args.spend:
             raise SystemExit("record calls the live LLM, which costs money; pass --spend")
         record(args.take, args.document or list(SCORED), args.budget)
+        return 0
+    if args.command == "mistyped":
+        print(json.dumps(mistyped_report(args.take), indent=1))
         return 0
     if args.command == "cost":
         print(json.dumps(ledger_cost(), indent=1))

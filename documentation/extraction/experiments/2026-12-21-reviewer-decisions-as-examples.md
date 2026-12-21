@@ -3,9 +3,9 @@ date: 2026-12-21
 kind: experiment
 implementations: [single_call]
 models: [claude-opus-5-5]
-takes: 2
-cost_usd: null
-verdict: running
+takes: 1
+cost_usd: 2.10
+verdict: rejected
 reproducible: yes
 ---
 
@@ -13,7 +13,9 @@ reproducible: yes
 
 Paths below are under `local-server/`. Harness: `scripts/benchmark_decision_examples.py`.
 
-**Status: pre-registered, no paid call yet.** This section and the rule were written on 2026-12-21 before the first paid call; the results sections are filled in as the runs finish.
+**In short:** with the reviewer's four retype decisions in its find prompt, `single_call` mistyped 12 individuals of the five scored dev documents in take 1, against 14 for the control: a fall of 2, short of the 3 the rule set in advance asks of each take (the control's own four takes range over 3). By the rule's early stop that take fails the first condition on its own, so the arm is **rejected** and take 2 was not recorded. The other conditions held in take 1 (typed F1 +0.021 dev, +0.055 holdout, found F1 +0.024 and +0.044, find output −2%), and none of those differences is outside the control's noise. Only 2 of the control's 14 dev mistypes were of a class the examples show, so there was little for the examples to fix; and two new dev mistypes (`software_design_pattern`) read specific problems as drivers, the direction the examples teach. The paid run cost **$2.10** of the $10 cap.
+
+The rule and the decision were written on 2026-12-21; the rule before the first paid call (commit `549baa75`).
 
 ## Question
 
@@ -74,15 +76,51 @@ Four examples. A pair decided once (principle to goal, system software to applic
 
 ## Results
 
-_Filled in as the runs finish._
+One paired take (take 1: the control is the default's committed recording). Single take; the second was not recorded, by the rule's early stop.
+
+Split means over the scored documents (five dev, two holdout), and the individuals found with a class gold does not accept ("mistyped", summed over the split):
+
+| | typed F1 dev | found F1 dev | type accuracy dev | mistyped dev | typed F1 holdout | found F1 holdout | mistyped holdout |
+|---|---|---|---|---|---|---|---|
+| control | 0.566 | 0.592 | 0.965 | 14 | 0.581 | 0.652 | 13 |
+| arm | 0.587 | 0.615 | 0.930 | 12 | 0.636 | 0.696 | 11 |
+| arm − control | +0.021 | +0.024 | −0.035 | **−2** | +0.055 | +0.044 | −2 |
+
+Mistyped by document, control then arm: `gitlab_architecture` 6, 4; `mastodon_scaling` 0, 0; `software_architecture` 1, 2; `software_design_pattern` 0, 2; `wikimedia_enterprise` 7, 4; `activitypub` 7, 6; `microservices` 6, 5. The find calls wrote 66,872 tokens against the control's 68,442 (−2.3%).
+
+### The rule
+
+| condition | bar | take 1 | holds |
+|---|---|---|---|
+| 1. dev mistyped lower in each take | by at least 3 | −2 | **no** |
+| 2. dev typed F1 and found F1 | not below −0.04 | +0.021, +0.024 | yes |
+| 3. holdout typed F1, found F1, mistyped | not below −0.06, −0.04; mistyped not up by more than 4 | +0.055, +0.044, −2 | yes |
+| 4. find output tokens | not more than 10% above | −2.3% | yes |
+
+Condition 1 fails in take 1, so by the rule's early stop the arm is rejected and take 2 (about $2.3) was not recorded.
+
+### What the examples touched (reported, not decided on)
+
+`python scripts/benchmark_decision_examples.py mistyped --take 1` lists the mistyped individuals of both arms. The examples show three classes the reviewer chose: `motivation.driver`, `technology.systemsoftware` and `technology.node`.
+
+- Of the control's 14 dev mistypes, 2 have one of those classes in gold: Logrotate in `gitlab_architecture` (typed with a stray goal beside system software) and "Make decisions at the last responsible moment" in `software_architecture` (a principle for gold's driver). The arm fixed the first and still mistyped the second. On the dev documents the examples had almost nothing to correct.
+- The arm made new mistypes the control did not: `software_design_pattern`, which the control typed without a mistake, now has "Inappropriate pattern use increases complexity" and "Indirection may decrease runtime performance" typed as drivers where gold has assessments. That is the reviewer's rule about risks turned the wrong way round: gold types a risk stated in general as a driver and a specific problem as an assessment ([benchmark README](../../../local-server/tests/integration/fixtures/pipelines/extraction_benchmark/README.md), rule 7), and the examples show only the first half. `wikimedia_enterprise` moved the other way ("Content hard for machines to segment and understand", an assessment for gold's driver). One take cannot say whether this is the examples or the model's variation.
+- The holdout's mistypes are mostly classes no example shows (the `activitypub` collections and endpoints; `microservices` antipatterns that gold has as meanings, which the person retyped in a decision the experiment may not use).
 
 ## Limits
 
-_Filled in with the results._
+- **One take.** The rule stops after a take that fails its first condition, so this is one arm take against the control's committed recording. A difference of 2 in a count of 14 is inside the control's own spread (13-16 over four takes), so the result is not "the examples do not help" but "they did not clear the bar set in advance, and in the one take there was little to fix". A second take would have cost about $2.3.
+- **Little room.** The control types 94-97% of the dev individuals it finds with a class gold accepts, and only 2 of its 14 dev mistypes are of a class the four examples show. Examples drawn from the held-out documents cover the reviewer's decisions on those documents, which are the ones where the person changed the most (`edit_check` 7, `aosa_llvm` 5); the scored documents hold few such cases. The documents the examples came from could not be scored without scoring the arm on its own answers.
+- **Four examples**, one per class pair and document, the first in gold order: a different choice (a better passage than a table cell for "Edit quality decreases", a decision with its reason) is another arm and was not tried.
+- **Only individuals are scored.** The relate stage answers with no triples and the attribute fill is off, in both arms: relationships and attribute values are not measured. Typed F1 on these documents moves mostly with how many individuals a run finds (found F1 +0.024 here), which is noise of the same size as the control's.
+- **The examples name DR classes.** They would fit a DR-spec extraction only; another taxonomy would need its own decisions. A feature that offers a workspace's own decisions to the extractor is a different thing from this block, and was not measured.
+- **Gold.** The decisions are the person's checks of model-drafted gold, `drafted` read from the gold files before each check; the reviewer's reasons are not recorded, so the examples show the change and not why.
 
 ## Verdict
 
-_Open._
+**Rejected, by the rule set in advance.** Condition 1 failed in take 1: dev mistyped fell by 2, the bar was 3. The find prompt is unchanged, no recordings were re-made, and nothing in the current-state page moves. The experiment's code stays as the harness (`scripts/benchmark_decision_examples.py`) with take 1 of the arm's find answers, so the result replays.
+
+What the evidence points to, as the [pre-review stage](2026-11-22-pre-review-stage.md) said: the lever is the class definitions themselves (#1681), for example where Assessment and Driver draw their line on risks. The one place the examples visibly changed typing was this line, and they changed it in the wrong direction on `software_design_pattern` because the reviewer's rule is two-sided and an example shows one side.
 
 ## Reproduce
 
@@ -91,8 +129,13 @@ From `local-server/`, offline and free:
 ```bash
 python scripts/benchmark_decision_examples.py examples   # the block the arm adds to the prompt
 python scripts/benchmark_decision_examples.py control    # the control's four takes on the scored documents
-python scripts/benchmark_decision_examples.py estimate --take 1
+python scripts/benchmark_decision_examples.py estimate --take 1   # what a take of the arm would cost
+python scripts/benchmark_decision_examples.py score              # both arms, paired, take 1
+python scripts/benchmark_decision_examples.py mistyped --take 1  # which individuals each arm mistyped
+python scripts/benchmark_decision_examples.py cost               # the ledger of the paid call
 ```
+
+The arm's find answers are under `tests/integration/fixtures/cassettes/extraction_benchmark_decision_examples/take1/<document>.json`, the control's are the default's recorded takes, and the ledger of the paid calls is `tests/integration/fixtures/pipelines/extraction_benchmark_decision_examples/ledger.jsonl`. A second take of the arm is `record --take 2 --spend` (about $2.3), which needs a working Anthropic key (a worktree names the main checkout's `config.json` with `CONFIG_PATH`).
 
 ## Links
 
