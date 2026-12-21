@@ -24,6 +24,7 @@ What changed in each version of Context Studio, for the person using the app or 
 ### Review
 
 - Selecting an individual operation on the Review page shows the individual's class and its definition, and each attribute value it sets with that attribute's definition and allowed values, the chosen value marked (#2193)
+- The apply API takes a reviewer's corrected attribute values: an individual create's edit may set `data_properties` beside `title` and `class_ids`, and an individual update's edit may set `data_properties` only. The edited values replace the proposed ones and are checked as proposed values are (attributes of the individual's classes, own or inherited, datatype, allowed values); a misfit fails only that operation as `invalid_edit`, naming the attribute. The decision records the corrected values (#2194)
 - On an update operation, the source pane highlights the passages it cites, and "Show in source" and clicking a quote scroll to them. Before, they did nothing on updates (#2084)
 
 ### Advocates

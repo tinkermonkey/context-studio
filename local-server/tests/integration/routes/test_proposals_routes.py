@@ -780,6 +780,139 @@ class TestWithdrawErrors:
         assert client.get(f"/api/proposals/{proposal['id']}").json()["status"] == "open"
 
 
+class TestEditedAttributeValues:
+    """#2194: a reviewer corrects an individual's attribute values before applying it."""
+
+    @pytest.fixture()
+    def classes(self, graph, ontology):
+        """Room has floor (integer) and style (modern or classic); its subclass Hall
+        inherits them; Porch, outside Room, has seats."""
+        ontology.create_attribute_definition(graph["room"], "floor", "Floor", "integer")
+        ontology.create_attribute_definition(
+            graph["room"], "style", "Style", "string", allowed_values=["modern", "classic"]
+        )
+        hall = ontology.create_class(graph["vocab"], "Hall", parent_class_id=graph["room"]).id
+        porch = ontology.create_class(graph["vocab"], "Porch").id
+        ontology.create_attribute_definition(porch, "seats", "Seats", "integer")
+        return {"hall": hall, "porch": porch}
+
+    def _apply(self, client, graph, operation, edit):
+        proposal = _propose(client, graph, operation)
+        [op_id] = _op_ids(proposal, 1)
+        response = client.post(
+            f"/api/proposals/{proposal['id']}/apply",
+            json={"operation_ids": [op_id], "edits": {op_id: edit}},
+        )
+        return response
+
+    def _create(self, class_id, **values):
+        return {
+            "seq": 1,
+            "op": "create",
+            "kind": "individual",
+            "fields": {"class_ids": [class_id], "title": "Study", "data_properties": values},
+        }
+
+    def _update(self, graph, **values):
+        return {
+            "seq": 1,
+            "op": "update",
+            "kind": "individual",
+            "target_id": graph["den"],
+            "fields": {"data_properties": values},
+        }
+
+    @pytest.fixture()
+    def values(self, ontology):
+        """An individual's stored attribute values, by identifier."""
+
+        def read(individual_id):
+            individual = ontology.get_individual(individual_id)
+            return {v.property_identifier: v.value for v in individual.data_properties}
+
+        return read
+
+    def test_a_create_applies_the_edited_values(self, client, graph, classes, values):
+        response = self._apply(
+            client,
+            graph,
+            self._create(graph["room"], floor=2),
+            {"data_properties": {"floor": 3, "style": "classic"}},
+        )
+
+        assert response.status_code == 200, response.text
+        [op] = response.json()["operations"]
+        assert op["status"] == "applied"
+        assert op["applied_fields"]["data_properties"] == {"floor": 3, "style": "classic"}
+        assert values(op["result_entity_id"]) == {"floor": 3, "style": "classic"}
+        [decision] = client.get(f"/api/taxonomies/{graph['taxonomy']}/gold").json()["items"]
+        assert decision["decision"] == "applied_with_edits"
+        assert decision["proposed"]["fields"]["data_properties"] == {"floor": 2}
+        assert decision["applied_fields"]["data_properties"] == {"floor": 3, "style": "classic"}
+
+    def test_an_update_applies_the_edited_values(self, client, graph, classes, values):
+        response = self._apply(
+            client, graph, self._update(graph, floor=2), {"data_properties": {"floor": 4}}
+        )
+
+        assert response.status_code == 200, response.text
+        [op] = response.json()["operations"]
+        assert op["status"] == "applied"
+        assert op["applied_fields"] == {"data_properties": {"floor": 4}}
+        assert values(graph["den"]) == {"floor": 4}
+        [decision] = client.get(f"/api/taxonomies/{graph['taxonomy']}/gold").json()["items"]
+        assert decision["decision"] == "applied_with_edits"
+        assert decision["applied_fields"] == {"data_properties": {"floor": 4}}
+
+    def test_an_inherited_attribute(self, client, graph, classes, values):
+        response = self._apply(
+            client,
+            graph,
+            self._create(classes["hall"], floor=1),
+            {"data_properties": {"style": "modern"}},
+        )
+
+        [op] = response.json()["operations"]
+        assert op["status"] == "applied", op["reason"]
+        assert values(op["result_entity_id"]) == {"style": "modern"}
+
+    def test_edited_classes_change_which_attributes_apply(self, client, graph, classes, values):
+        edit = {"class_ids": [classes["porch"]], "data_properties": {"seats": 6}}
+        response = self._apply(client, graph, self._create(graph["room"], floor=1), edit)
+
+        [op] = response.json()["operations"]
+        assert op["status"] == "applied", op["reason"]
+        assert values(op["result_entity_id"]) == {"seats": 6}
+
+    @pytest.mark.parametrize(
+        ("edited", "attribute", "why"),
+        [
+            ({"seats": 6}, "seats", "not an attribute of the individual's classes"),
+            ({"floor": "two"}, "floor", "integer"),
+            ({"style": "baroque"}, "style", "modern"),
+        ],
+    )
+    def test_a_value_that_doesnt_fit_fails_only_that_operation(
+        self, client, graph, classes, values, edited, attribute, why
+    ):
+        for operation in (self._create(graph["room"], floor=1), self._update(graph, floor=1)):
+            response = self._apply(client, graph, operation, {"data_properties": edited})
+
+            assert response.status_code == 200, response.text
+            [op] = response.json()["operations"]
+            assert op["status"] == "failed"
+            assert op["reason"].startswith("invalid_edit:")
+            assert attribute in op["reason"] and why in op["reason"]
+            assert op["applied_fields"] is None
+        assert values(graph["den"]) == {}
+
+    def test_an_update_edit_of_another_field_is_422(self, client, graph, classes):
+        response = self._apply(client, graph, self._update(graph, floor=1), {"title": "Snug"})
+
+        assert response.status_code == 422
+        assert "sets only data_properties" in response.text
+
+
 class TestReviewDecisions:
     """#1609: an edited individual create, a rejection reason code and review time."""
 
@@ -828,7 +961,7 @@ class TestReviewDecisions:
         )
 
         assert response.status_code == 422
-        assert "title and class_ids" in response.text
+        assert "title, class_ids and data_properties" in response.text
 
     def test_reject_with_a_reason_code_and_review_time(self, client, graph):
         proposal = _propose(client, graph, self._study(graph), _describe_room(graph))

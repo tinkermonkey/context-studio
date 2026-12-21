@@ -376,9 +376,16 @@ class ChangeProposalApplyRequest(BaseModel):
         "A property update/delete's edit is the complete Context Studio fields to apply as a "
         "property-definition update instead of the proposed ones (an edited delete applies as "
         "an update). An individual "
-        "create's edit sets only title (non-empty) and/or class_ids (a non-empty list of class "
-        "ids of the proposal's taxonomy), overriding the proposed values; the individual is "
-        "created with the merged fields, recorded as applied_fields. An individual create "
+        "create's edit sets only title (non-empty), class_ids (a non-empty list of class "
+        "ids of the proposal's taxonomy) and/or data_properties, overriding the proposed values; "
+        "the individual is created with the merged fields, recorded as applied_fields. An "
+        "individual update's edit sets only data_properties. Edited data_properties (an object "
+        "of attribute identifier to value) replace the proposed ones and are checked as "
+        "proposed values are (attributes of the individual's classes, own or inherited, with "
+        "the edited class_ids on a create; datatype; allowed values; no null on a create): a "
+        "misfit fails only that operation as invalid_edit, naming the attribute. A "
+        "relationship create's edit sets property_definition_id, source_id and/or target_id. "
+        "An individual create "
         'applied as an existing near match (chosen_alternatives {"kind": "existing"}) takes '
         "no edit",
     )
@@ -1037,7 +1044,8 @@ class ProposedOperationResponse(BaseModel):
         default=None,
         description="Set when a reviewer edited the operation: the fields actually applied, "
         "as an update for a property operation (an edited delete applies as an update), or an "
-        "individual create's fields merged with the edit. Null = applied as proposed, or not "
+        "individual or relationship create's, or an individual update's, fields merged with "
+        "the edit. Null = applied as proposed, or not "
         "applied",
     )
     resolution: Optional[InUseResolutionResponse] = Field(

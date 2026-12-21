@@ -220,7 +220,9 @@ UNSPLIT_REASON = "split undone"
 # The largest review time a decision stores (a 32-bit signed integer, ~24 days)
 MAX_REVIEW_MS = 2**31 - 1
 # What a reviewer's edit of an individual create may set
-_INDIVIDUAL_EDIT_FIELDS = frozenset({"title", "class_ids"})
+_INDIVIDUAL_EDIT_FIELDS = frozenset({"title", "class_ids", "data_properties"})
+# What a reviewer's edit of an individual update may set (#2194)
+_INDIVIDUAL_UPDATE_EDIT_FIELDS = frozenset({"data_properties"})
 # What a reviewer's edit of a relationship create may set: its type and its ends
 _RELATIONSHIP_EDIT_FIELDS = frozenset({"property_definition_id", "source_id", "target_id"})
 
@@ -2844,12 +2846,16 @@ class ProposalService:
         operation again without an edit applies it as proposed.
 
         A reviewer can also correct an individual create before applying it:
-        its edit sets only title (non-empty text) and/or class_ids (a non-empty
-        list of class ids), each replacing the proposed value. The individual
-        is created with the proposed fields overridden by the edit, which are
-        checked as a proposed individual create is (the classes exist and are
-        in the proposal's taxonomy, the proposed data_properties fit them); a
-        problem fails only that operation (invalid_edit). Its applied_fields
+        its edit sets only title (non-empty text), class_ids (a non-empty list
+        of class ids) and/or data_properties, each replacing the proposed value.
+        The individual is created with the proposed fields overridden by the
+        edit, which are checked as a proposed individual create is (the classes
+        exist and are in the proposal's taxonomy, the data_properties fit them);
+        a problem fails only that operation (invalid_edit). An individual
+        update's edit sets only data_properties, which replace the proposed
+        ones and are checked against the individual's classes the same way
+        (#2194); it is recorded like a property edit (applied_fields, base and
+        scope from the applied values). Its applied_fields
         are the merged fields, so its decision reads the proposed class and
         title before and the applied ones after. Its evidence passages are
         recorded as for an unedited create, and later operations' "$ref" to it
@@ -3020,6 +3026,14 @@ class ProposalService:
                     # Gold keeps the near match as proposed, similarity and all.
                     alternatives[operation.id] = dict(match)
                     self._apply_match(operation, alternative["entity_id"], proposal)
+                elif (
+                    operation.id in edits
+                    and operation.kind is K.INDIVIDUAL
+                    and operation.op is OperationType.UPDATE
+                ):
+                    self._apply_edited_individual_update(
+                        proposal, operation, edits[operation.id], refs, forced
+                    )
                 elif operation.id in edits and operation.kind is K.INDIVIDUAL:
                     self._apply_edited_create(proposal, operation, edits[operation.id], refs)
                 elif operation.id in edits and operation.kind is K.RELATIONSHIP:
@@ -3713,9 +3727,11 @@ class ProposalService:
         chosen: list[ProposedOperation], edits: dict[str, dict[str, Any]]
     ) -> None:
         """
-        Each edit is a non-empty object for a property update or delete, or an
-        individual or relationship create, being applied. An individual create's
-        sets only a non-empty title and/or a non-empty list of class ids. Only a
+        Each edit is a non-empty object for a property update or delete, an
+        individual create or update, or a relationship create, being applied. An
+        individual create's sets only a non-empty title, a non-empty list of
+        class ids and/or data_properties; an individual update's sets only
+        data_properties (an object of attribute identifier to value). Only a
         relationship create's edit may name another create of the proposal by
         "$ref" (one of its ends).
         """
@@ -3734,11 +3750,15 @@ class ProposalService:
             individual_create = (
                 operation.kind is K.INDIVIDUAL and operation.op is OperationType.CREATE
             )
+            individual_update = (
+                operation.kind is K.INDIVIDUAL and operation.op is OperationType.UPDATE
+            )
             relationship_create = (
                 operation.kind is K.RELATIONSHIP and operation.op is OperationType.CREATE
             )
             if (
                 not individual_create
+                and not individual_update
                 and not relationship_create
                 and (
                     operation.kind is not K.PROPERTY
@@ -3747,13 +3767,15 @@ class ProposalService:
             ):
                 raise ValueError(
                     f"{label} is a {operation.kind.value} {operation.op.value}; only a "
-                    "property update or delete, or an individual or relationship create, "
-                    "can be edited"
+                    "property update or delete, an individual create or update, or a "
+                    "relationship create can be edited"
                 )
             if not isinstance(fields, dict) or not fields:
                 raise ValueError(f"{label}: an edit needs at least one field")
             if individual_create:
                 _check_individual_edit(label, fields)
+            if individual_update:
+                _check_individual_update_edit(label, fields)
             if relationship_create:
                 _check_relationship_edit(label, fields)
             refs = sorted(
@@ -3952,6 +3974,90 @@ class ProposalService:
 
         self._record_outcome(operation, proposal.id, run)
 
+    def _apply_edited_individual_update(
+        self,
+        proposal: ChangeProposal,
+        operation: ProposedOperation,
+        edit: dict[str, Any],
+        refs: dict[str, ProposedOperation],
+        forced: bool,
+    ) -> None:
+        """
+        Apply a reviewer's edit of an individual update (#2194): its
+        data_properties replace the proposed ones, checked as proposed values
+        are against the classes the individual will have (a misfit fails it as
+        invalid_edit, naming the attribute), then it applies as the proposed
+        update does. Staleness still compares the proposed base, so values only
+        the edit touches are not checked for it. Applied, the merged fields are
+        recorded as applied_fields, its base holds what the edited values
+        replaced and its scope is recomputed from them; failed, the operation
+        is left as proposed.
+        """
+        proposed_fields, proposed_base = operation.fields, dict(operation.base)
+        fields = {**proposed_fields, DATA_FIELD: dict(edit[DATA_FIELD])}
+        try:
+            before, attributes = self._check_edited_update_values(operation, fields, refs)
+        except _ApplyFailed as exc:
+            self._record_outcome(operation, proposal.id, _raising(exc))
+            return
+        operation.fields = fields
+        try:
+            self._apply_one(operation, refs, proposal, forced)
+        finally:
+            operation.fields = proposed_fields
+        if operation.status is not OperationStatus.APPLIED:
+            operation.base = proposed_base
+            return
+        touched = proposed_base.get(DATA_FIELD) or {}
+        base = {
+            **operation.base,
+            DATA_FIELD: {
+                key: touched[key] if key in touched else before.get(key)
+                for key in fields[DATA_FIELD]
+            },
+        }
+        operation.applied_fields = fields
+        operation.base = base
+        edited = replace(operation, fields=fields, base=base)
+        others = {name: value for name, value in fields.items() if name != DATA_FIELD}
+        scope = classify_scope(OperationType.UPDATE, others, base)
+        data_scope = self._data_scope(edited, attributes)
+        operation.scope = data_scope if data_scope.rank > scope.rank else scope
+
+    def _check_edited_update_values(
+        self,
+        operation: ProposedOperation,
+        fields: dict[str, Any],
+        refs: dict[str, ProposedOperation],
+    ) -> tuple[dict[str, Any], dict[str, AttributeDefinition]]:
+        """
+        An edited individual update's data_properties fit the attributes of the
+        classes its individual will have (the update's class_ids, else its own),
+        own or inherited; a value may be removed (None) only where the
+        individual has one or an attribute defines it. Returns the individual's
+        values before the update and those attributes. An individual that isn't
+        there is left for the apply to fail (target missing).
+
+        Raises:
+            _ApplyFailed: invalid_edit, naming the attribute and why
+        """
+        target_id = self._survivor(self._resolved(operation.target_id, refs))
+        target = self._repo.get_individual(target_id)
+        if target is None:
+            return {}, {}
+        as_update = ProposedOperation(
+            seq=operation.seq,
+            op=OperationType.UPDATE,
+            kind=K.INDIVIDUAL,
+            target_id=target_id,
+            fields=fields,
+        )
+        try:
+            attributes = self._check_data_proposed(as_update, target)
+        except _Invalid as exc:
+            raise _ApplyFailed(INVALID_EDIT, exc.message) from exc
+        return _data_values(entity_snapshot(target).get(DATA_FIELD)), attributes
+
     def _check_individual_create_edit(
         self,
         operation: ProposedOperation,
@@ -3963,7 +4069,8 @@ class ProposalService:
         """
         An edited individual create, checked as a proposed one is: its fields
         and values, its classes exist (and, edited, are in the proposal's
-        taxonomy), and its data_properties fit the edited classes.
+        taxonomy), and its data_properties (edited or proposed) fit its classes
+        (edited or proposed), none null.
 
         Raises:
             _ApplyFailed: invalid_edit, naming the first problem
@@ -3986,9 +4093,9 @@ class ProposalService:
                         "endpoint_not_found",
                         f"class_ids {outside} are not classes of the proposal's taxonomy",
                     )
-                if DATA_FIELD in fields:
-                    attributes = self._attributes_of(fields["class_ids"])
-                    self._check_data(fields[DATA_FIELD], attributes, {})
+            if DATA_FIELD in fields and edited & {"class_ids", DATA_FIELD}:
+                # The values (edited or proposed) fit the classes (edited or proposed).
+                self._check_data_proposed(as_create, None)
         except _Invalid as exc:
             raise _ApplyFailed(INVALID_EDIT, exc.message) from exc
         except (TypeError, ValueError) as exc:
@@ -4819,7 +4926,8 @@ class ProposalService:
         if DATA_FIELD in operation.fields and operation.op is OperationType.UPDATE:
             # An update's base holds only the values it touches (see _validated).
             current = _data_values(snapshot.get(DATA_FIELD))
-            touched = operation.base[DATA_FIELD] or {}
+            # An edit may set values an update proposed none of (#2194).
+            touched = operation.base.get(DATA_FIELD) or {}
             snapshot[DATA_FIELD] = {key: current.get(key) for key in touched}
         changed = sorted(
             name
@@ -7449,12 +7557,17 @@ def _check_ref_target(operation: ProposedOperation, refs: Mapping[str, Operation
 
 
 def _check_individual_edit(label: str, fields: Mapping[str, Any]) -> None:
-    """An individual create's edit sets only a non-empty title and/or class_ids."""
+    """
+    An individual create's edit sets only a non-empty title, class_ids and/or
+    data_properties (checked against the classes when it applies).
+    """
     unknown = sorted(set(fields) - _INDIVIDUAL_EDIT_FIELDS)
     if unknown:
         raise ValueError(
-            f"{label}: an individual create's edit sets only title and class_ids, not {unknown}"
+            f"{label}: an individual create's edit sets only title, class_ids and "
+            f"data_properties, not {unknown}"
         )
+    _check_data_edit_shape(label, fields)
     title = fields.get("title", "-")
     if not isinstance(title, str) or not title.strip():
         raise ValueError(f"{label}: an edited title must be non-empty text")
@@ -7468,6 +7581,30 @@ def _check_individual_edit(label: str, fields: Mapping[str, Any]) -> None:
     refs = sorted(c for c in fields.get("class_ids", []) if _is_ref(c))
     if refs:
         raise ValueError(f"{label}: an edit can't point at a $ref ({refs})")
+
+
+def _check_individual_update_edit(label: str, fields: Mapping[str, Any]) -> None:
+    """
+    An individual update's edit sets only data_properties (checked against the
+    individual's classes when it applies).
+    """
+    unknown = sorted(set(fields) - _INDIVIDUAL_UPDATE_EDIT_FIELDS)
+    if unknown:
+        raise ValueError(
+            f"{label}: an individual update's edit sets only data_properties, not {unknown}"
+        )
+    _check_data_edit_shape(label, fields)
+
+
+def _check_data_edit_shape(label: str, fields: Mapping[str, Any]) -> None:
+    """An edit's data_properties, if it has them, is an object of attribute identifier to value."""
+    if DATA_FIELD not in fields:
+        return
+    values = fields[DATA_FIELD]
+    if not isinstance(values, dict) or not all(isinstance(k, str) and k for k in values):
+        raise ValueError(
+            f"{label}: edited data_properties must be an object of attribute identifier to value"
+        )
 
 
 def _split_titles(parts: Sequence[str]) -> list[str]:

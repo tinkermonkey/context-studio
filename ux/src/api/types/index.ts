@@ -4112,12 +4112,17 @@ export interface paths {
      *     the ends of every relationship using it in place (each keeps its id), and
      *     a rename keeps them, in one transaction with the update; Revert undoes both.
      *
-     *     edits also corrects an individual create's title and/or class_ids: the
-     *     individual is created with the proposed fields overridden by the edit
-     *     (recorded as applied_fields, decided applied_with_edits). A class that
-     *     doesn't exist or isn't in the proposal's taxonomy, or proposed
-     *     data_properties the edited classes don't define, fails only that operation
-     *     with "invalid_edit: ...".
+     *     edits also corrects an individual create's title, class_ids and/or
+     *     data_properties: the individual is created with the proposed fields
+     *     overridden by the edit (recorded as applied_fields, decided
+     *     applied_with_edits). An individual update's edit corrects its
+     *     data_properties only. Edited data_properties (attribute identifier to
+     *     value) replace the proposed ones and are checked as proposed values are:
+     *     each an attribute of the individual's classes, own or inherited (the edited
+     *     class_ids on a create), each fitting its datatype and allowed values, none
+     *     null on a create. A class that doesn't exist or isn't in the proposal's
+     *     taxonomy, or a value that doesn't fit, fails only that operation with
+     *     "invalid_edit: ..." naming the attribute.
      *
      *     edits also corrects a relationship create's type and ends: any of
      *     property_definition_id, source_id and target_id (ids of existing entities,
@@ -6295,7 +6300,7 @@ export interface components {
       force_stale?: string[];
       /**
        * Edits
-       * @description Operation id -> the reviewer's corrections, for ops in operation_ids. A property update/delete's edit is the complete Context Studio fields to apply as a property-definition update instead of the proposed ones (an edited delete applies as an update). An individual create's edit sets only title (non-empty) and/or class_ids (a non-empty list of class ids of the proposal's taxonomy), overriding the proposed values; the individual is created with the merged fields, recorded as applied_fields. An individual create applied as an existing near match (chosen_alternatives {"kind": "existing"}) takes no edit
+       * @description Operation id -> the reviewer's corrections, for ops in operation_ids. A property update/delete's edit is the complete Context Studio fields to apply as a property-definition update instead of the proposed ones (an edited delete applies as an update). An individual create's edit sets only title (non-empty), class_ids (a non-empty list of class ids of the proposal's taxonomy) and/or data_properties, overriding the proposed values; the individual is created with the merged fields, recorded as applied_fields. An individual update's edit sets only data_properties. Edited data_properties (an object of attribute identifier to value) replace the proposed ones and are checked as proposed values are (attributes of the individual's classes, own or inherited, with the edited class_ids on a create; datatype; allowed values; no null on a create): a misfit fails only that operation as invalid_edit, naming the attribute. A relationship create's edit sets property_definition_id, source_id and/or target_id. An individual create applied as an existing near match (chosen_alternatives {"kind": "existing"}) takes no edit
        */
       edits?: {
         [key: string]: {
@@ -11974,7 +11979,7 @@ export interface components {
       reason_code?: components["schemas"]["RejectionReason"] | null;
       /**
        * Applied Fields
-       * @description Set when a reviewer edited the operation: the fields actually applied, as an update for a property operation (an edited delete applies as an update), or an individual create's fields merged with the edit. Null = applied as proposed, or not applied
+       * @description Set when a reviewer edited the operation: the fields actually applied, as an update for a property operation (an edited delete applies as an update), or an individual or relationship create's, or an individual update's, fields merged with the edit. Null = applied as proposed, or not applied
        */
       applied_fields?: {
         [key: string]: unknown;
@@ -19637,7 +19642,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description An operation id is not in the proposal, or an edit is misplaced (not in operation_ids, not a property update/delete or individual create, empty, uses a $ref, or an individual create's sets more than a non-empty title and class_ids), or review_ms names an operation not in operation_ids, or a resolution is (not in operation_ids, not a property delete or update, an edited delete, a move without replacement_property_id, or a move to a type the proposal deletes); nothing was applied */
+      /** @description An operation id is not in the proposal, or an edit is misplaced (not in operation_ids, not a property update/delete, individual create or update, or relationship create, empty, uses a $ref, an individual create's sets more than a non-empty title, class_ids and data_properties, an individual update's sets more than data_properties, or data_properties is not an object), or review_ms names an operation not in operation_ids, or a resolution is (not in operation_ids, not a property delete or update, an edited delete, a move without replacement_property_id, or a move to a type the proposal deletes); nothing was applied */
       422: {
         headers: {
           [name: string]: unknown;
