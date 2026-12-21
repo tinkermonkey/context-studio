@@ -1,0 +1,17 @@
+# Extraction rules for this project, applied by codebase_extract before it makes cards.
+# Each rule: name, where (files, file, label, visibility, nested, name, symbol, declaration, ownerType) or
+# relationship (source, predicate, target), as (a layer.type, or none) and reason; attributes for a
+# typed rule. These are your own recorded decisions: Tier 0 and the node mapping only suggest, so a rule always decides.
+# The first rule that matches a symbol wins. Written by codebase_extract (decide with keep: true);
+# edit by hand as you like.
+version: 1
+rules:
+  - name: not-route-in-local-server-tests
+    where:
+      files: local-server/tests/**
+      label: Route
+    as: none
+    reason: Routes in test files are fixtures for route tests, not product API
+    decided:
+      at: 2026-12-21T16:07:46.192Z
+      changeset: extract-2287f83..49ef49b

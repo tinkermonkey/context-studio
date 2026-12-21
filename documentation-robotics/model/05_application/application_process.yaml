@@ -5,7 +5,7 @@ application.applicationprocess.advocate-review-pipeline:
   type: applicationprocess
   layer_id: application
   name: Advocate Review Pipeline
-  description: "The advocate_review pipeline type (domain/pipelines/advocate_review/): input {proposal_id, advocate_ids?, seqs?, taxonomy_id?, claims?}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Its persona is the system prompt (system_prompt(): name, constituent, perspective, and its stated bar for oppose and concern only when it has one, so a persona with no bar is prompted exactly as before) and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata. When asked (#2024: claims split, or triage) it ends by taking the opinions into claims through the ClaimStep port (the orchestrator factory runs notes_to_claims on the proposal, then for triage claim_triage on its untriaged claims, each with its pipeline's default configuration under the run's id, as steps of the run): a step that fails is a warning and the recorded opinions stand; each step's result is in the run's output under claims; without the port, or for another value, the run is refused."
+  description: "The advocate_review pipeline type (domain/pipelines/advocate_review/): input {proposal_id, advocate_ids?, seqs?, taxonomy_id?, claims?}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Each advocate's answer may run to 16,000 output tokens (MAX_OUTPUT_TOKENS, raised from 8,000 in #2205). Its persona is the system prompt (system_prompt(): name, constituent, perspective, and its stated bar for oppose and concern only when it has one, so a persona with no bar is prompted exactly as before) and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata. When asked (#2024: claims split, or triage) it ends by taking the opinions into claims through the ClaimStep port (the orchestrator factory runs notes_to_claims on the proposal, then for triage claim_triage on its untriaged claims, each with its pipeline's default configuration under the run's id, as steps of the run): a step that fails is a warning and the recorded opinions stand; each step's result is in the run's output under claims; without the port, or for another value, the run is refused."
   source_reference:
     provenance: extracted
     locations:
@@ -13,8 +13,8 @@ application.applicationprocess.advocate-review-pipeline:
         symbol: AdvocateReviewOrchestrator
   metadata:
     created_at: 2026-11-29T10:54:17.694Z
-    updated_at: 2026-11-29T10:54:17.694Z
-    version: 1
+    updated_at: 2026-12-21T16:23:20.258Z
+    version: 2
 application.applicationprocess.alembic-migration-runner:
   id: 3ca6cc17-8220-470b-b5e2-f5aeecc93a10
   path: application.applicationprocess.alembic-migration-runner
@@ -99,6 +99,31 @@ application.applicationprocess.claim-triage-pipeline:
   metadata:
     created_at: 2026-11-19T14:52:22.373Z
     updated_at: 2026-11-19T14:52:22.373Z
+    version: 1
+application.applicationprocess.dr-spec-reflection-run:
+  id: 13c11622-1cc8-4dd7-8193-aa0bbd26cced
+  path: application.applicationprocess.dr-spec-reflection-run
+  spec_node_id: application.applicationprocess
+  type: applicationprocess
+  layer_id: application
+  name: DR Spec Reflection Run
+  description: "scripts/reflect_dr_spec.py (#2213): runs the schema relationship reflection pipeline, or definition refinement in its scoped mode, on the dr-spec demo taxonomy, to make the proposal a person reviews blind before the advocates are measured on it (#2214, #2198). It works on fresh databases in an empty folder: migrate brings them to the schema head; estimate loads the demo dataset and counts every sorting prompt the run would send, with no model call; run asks the decision model (the configured default, else Claude Sonnet 5.5 priced from the price card) and proposes the change plan; refine uses the pipeline's own configuration and records its tokens, costed at the model's prices. Both refuse to spend without --spend."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/reflect_dr_spec.py
+        symbol: main
+  accepted_gaps:
+    - direction: outgoing
+      predicate: satisfies
+      other_spec_node_id: motivation.requirement
+      reason: A measurement script for the advocates-measured-on-schema-proposals milestone (#2213), run by hand to produce a proposal for a blind review. No requirement in the model states it; the 0.4.0 work will say whether advocates need a stated bar from that evidence.
+      decided_by: agent
+      decided_at: 2026-12-21T16:22:13.880Z
+      changeset: changeset-1797869074924-qxqjhaihz
+  metadata:
+    created_at: 2026-12-21T16:10:46.061Z
+    updated_at: 2026-12-21T16:10:46.061Z
     version: 1
 application.applicationprocess.find-then-type-individual-extraction:
   id: 0982339b-1409-41fc-8625-1b52d743c780

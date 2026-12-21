@@ -6373,6 +6373,24 @@
   targetLayer: data-store
   category: structural
 - source: application.applicationcomponent.sqlite-advocate-repository
+  target: data-store.collection.advocate-versions
+  predicate: accesses
+  layer: application
+  targetLayer: data-store
+  category: structural
+- source: application.applicationcomponent.sqlite-advocate-repository
+  target: data-store.collection.advocates
+  predicate: accesses
+  layer: application
+  targetLayer: data-store
+  category: structural
+- source: application.applicationcomponent.sqlite-advocate-repository
+  target: data-store.collection.taxonomy-advocates
+  predicate: accesses
+  layer: application
+  targetLayer: data-store
+  category: structural
+- source: application.applicationcomponent.sqlite-advocate-repository
   target: application.applicationfunction.advocate-hit-rate
   predicate: assigned-to
   layer: application
@@ -6961,6 +6979,12 @@
   targetLayer: data-model
   category: structural
 - source: application.applicationcomponent.sqlite-pipeline-repository
+  target: data-store.collection.advocate-review-runs
+  predicate: accesses
+  layer: application
+  targetLayer: data-store
+  category: structural
+- source: application.applicationcomponent.sqlite-pipeline-repository
   target: data-store.collection.batch-runs
   predicate: accesses
   layer: application
@@ -7250,6 +7274,11 @@
   layer: application
   targetLayer: motivation
   category: structural
+- source: application.applicationfunction.claim-ref-resolution
+  target: application.applicationservice.proposal-service
+  predicate: realizes
+  layer: application
+  category: structural
 - source: application.applicationfunction.definition-enrichment
   target: data-model.objectschema.operation-draft
   predicate: accesses
@@ -7269,6 +7298,17 @@
   category: structural
 - source: application.applicationfunction.domain-import-check
   target: motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.dr-spec-bundle-drift-check
+  target: application.dataobject.dr-spec-demo-bundles
+  predicate: accesses
+  layer: application
+  category: structural
+- source: application.applicationfunction.dr-spec-bundle-drift-check
+  target: motivation.requirement.first-run-offers-user-demo-datasets
   predicate: satisfies
   layer: application
   targetLayer: motivation
@@ -7298,6 +7338,18 @@
   predicate: realizes
   layer: application
   targetLayer: business
+  category: structural
+- source: application.applicationfunction.fix-on-the-owning-taxonomy
+  target: data-model.objectschema.proposal-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.fix-on-the-owning-taxonomy
+  target: data-model.objectschema.proposal-filter
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
   category: structural
 - source: application.applicationfunction.fix-on-the-owning-taxonomy
   target: application.applicationfunction.mapping-in-use-check
@@ -7529,6 +7581,18 @@
   predicate: satisfies
   layer: application
   targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.proposal-withdrawal
+  target: data-model.objectschema.proposal-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.proposal-withdrawal
+  target: data-model.objectschema.proposal-link
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
   category: structural
 - source: application.applicationfunction.proposal-withdrawal
   target: application.applicationfunction.proposal-linking
@@ -7834,6 +7898,21 @@
   predicate: realizes
   layer: application
   targetLayer: business
+  category: structural
+- source: application.applicationprocess.dr-spec-reflection-run
+  target: application.dataobject.dr-spec-demo-bundles
+  predicate: accesses
+  layer: application
+  category: structural
+- source: application.applicationprocess.dr-spec-reflection-run
+  target: application.applicationprocess.schema-definition-refinement-pipeline
+  predicate: flows-to
+  layer: application
+  category: structural
+- source: application.applicationprocess.dr-spec-reflection-run
+  target: application.applicationprocess.schema-relationship-reflection-pipeline
+  predicate: flows-to
+  layer: application
   category: structural
 - source: application.applicationprocess.find-then-type-individual-extraction
   target: application.applicationfunction.attribute-value-filling
@@ -8270,6 +8349,11 @@
   layer: application
   category: structural
 - source: application.applicationservice.bundle-import-service
+  target: application.applicationservice.proposal-service
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.bundle-import-service
   target: application.applicationservice.transaction-scope
   predicate: depends-on
   layer: application
@@ -8358,7 +8442,27 @@
   targetLayer: motivation
   category: structural
 - source: application.applicationservice.change-proposal-repository
+  target: application.applicationfunction.fix-on-the-owning-taxonomy
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.change-proposal-repository
   target: application.applicationfunction.proposal-amendment
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.change-proposal-repository
+  target: application.applicationfunction.proposal-linking
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.change-proposal-repository
+  target: application.applicationfunction.proposal-withdrawal
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.change-proposal-repository
+  target: application.applicationfunction.schema-change-flag
   predicate: serves
   layer: application
   category: structural
@@ -8709,6 +8813,11 @@
   category: structural
 - source: application.applicationservice.entity-source-repository
   target: application.applicationfunction.proposal-amendment
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.entity-source-repository
+  target: application.applicationfunction.proposal-withdrawal
   predicate: serves
   layer: application
   category: structural
@@ -9152,6 +9261,11 @@
   category: structural
 - source: application.applicationservice.llmprovider
   target: application.applicationcomponent.cascade-individual-recognizer
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.llmprovider
+  target: application.applicationcomponent.decision-model-registry
   predicate: serves
   layer: application
   category: structural
@@ -9728,6 +9842,16 @@
   layer: application
   category: structural
 - source: application.applicationservice.proposal-service
+  target: application.applicationservice.change-repository
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: application.applicationservice.claim-repository
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.proposal-service
   target: application.applicationservice.claim-service
   predicate: depends-on
   layer: application
@@ -10094,6 +10218,11 @@
   predicate: satisfies
   layer: application
   targetLayer: motivation
+  category: structural
+- source: application.applicationservice.revert-service
+  target: application.applicationfunction.proposal-withdrawal
+  predicate: serves
+  layer: application
   category: structural
 - source: application.applicationservice.review-value-service
   target: application.applicationservice.from-scratch-review-service
@@ -13635,7 +13764,7 @@
   layer: product
   category: structural
 - source: product.feature.capture-the-why-in-review
-  target: product.milestone.extraction-you-can-trust-on-real-documents
+  target: product.milestone.n-0-3-0-extraction-you-can-trust-on-real-documents
   predicate: scheduled-for
   layer: product
   category: structural
@@ -13932,7 +14061,7 @@
   layer: product
   category: structural
 - source: product.feature.from-scratch-baseline-review
-  target: product.milestone.extraction-you-can-trust-on-real-documents
+  target: product.milestone.n-0-3-0-extraction-you-can-trust-on-real-documents
   predicate: scheduled-for
   layer: product
   category: structural
@@ -14020,7 +14149,7 @@
   layer: product
   category: structural
 - source: product.feature.litmus-test-library
-  target: product.milestone.extraction-you-can-trust-on-real-documents
+  target: product.milestone.n-0-3-0-extraction-you-can-trust-on-real-documents
   predicate: scheduled-for
   layer: product
   category: structural
@@ -14394,7 +14523,7 @@
   layer: product
   category: structural
 - source: product.feature.review-value
-  target: product.milestone.extraction-you-can-trust-on-real-documents
+  target: product.milestone.n-0-3-0-extraction-you-can-trust-on-real-documents
   predicate: scheduled-for
   layer: product
   category: structural
@@ -14473,7 +14602,7 @@
   targetLayer: motivation
   category: structural
 - source: product.feature.schema-change-as-a-review-outcome
-  target: product.milestone.extraction-you-can-trust-on-real-documents
+  target: product.milestone.n-0-3-0-extraction-you-can-trust-on-real-documents
   predicate: scheduled-for
   layer: product
   category: structural
@@ -14531,7 +14660,7 @@
   targetLayer: motivation
   category: structural
 - source: product.feature.sources-page-and-extract-flow
-  target: product.milestone.extraction-you-can-trust-on-real-documents
+  target: product.milestone.n-0-3-0-extraction-you-can-trust-on-real-documents
   predicate: scheduled-for
   layer: product
   category: structural
@@ -14596,12 +14725,12 @@
   layer: product
   category: structural
 - source: product.milestone.advocates-review-proposals
-  target: product.milestone.extraction-you-can-trust-on-real-documents
+  target: product.milestone.n-0-2-0-desktop-app-ready-to-distribute
   predicate: precedes
   layer: product
   category: structural
 - source: product.milestone.advocates-review-proposals
-  target: product.milestone.n-0-2-0-desktop-app-ready-to-distribute
+  target: product.milestone.n-0-3-0-extraction-you-can-trust-on-real-documents
   predicate: precedes
   layer: product
   category: structural
@@ -14703,7 +14832,7 @@
   targetLayer: motivation
   category: structural
 - source: product.milestone.client-round-trip
-  target: product.milestone.extraction-you-can-trust-on-real-documents
+  target: product.milestone.n-0-3-0-extraction-you-can-trust-on-real-documents
   predicate: precedes
   layer: product
   category: structural
@@ -14737,32 +14866,10 @@
   predicate: precedes
   layer: product
   category: structural
-- source: product.milestone.extraction-you-can-trust-on-real-documents
-  target: product.milestone.dr-model-reconciled-after-0-3-0
+- source: product.milestone.extractions-attribute-fill-measured
+  target: product.milestone.n-0-4-0-leaner-extraction-easier-review
   predicate: precedes
   layer: product
-  category: structural
-- source: product.milestone.extraction-you-can-trust-on-real-documents
-  target: product.milestone.extractions-attribute-fill-measured
-  predicate: precedes
-  layer: product
-  category: structural
-- source: product.milestone.extraction-you-can-trust-on-real-documents
-  target: product.milestone.notarized-public-release
-  predicate: precedes
-  layer: product
-  category: structural
-- source: product.milestone.extraction-you-can-trust-on-real-documents
-  target: motivation.requirement.a-decided-element-can-still-be-split
-  predicate: satisfies
-  layer: product
-  targetLayer: motivation
-  category: structural
-- source: product.milestone.extraction-you-can-trust-on-real-documents
-  target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
-  predicate: satisfies
-  layer: product
-  targetLayer: motivation
   category: structural
 - source: product.milestone.mapping-fixes-are-guided-not-just-blocked
   target: product.milestone.n-0-2-0-desktop-app-ready-to-distribute
@@ -14778,6 +14885,33 @@
   target: product.milestone.notarized-public-release
   predicate: precedes
   layer: product
+  category: structural
+- source: product.milestone.n-0-3-0-extraction-you-can-trust-on-real-documents
+  target: product.milestone.dr-model-reconciled-after-0-3-0
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.n-0-3-0-extraction-you-can-trust-on-real-documents
+  target: product.milestone.extractions-attribute-fill-measured
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.n-0-3-0-extraction-you-can-trust-on-real-documents
+  target: product.milestone.notarized-public-release
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.n-0-3-0-extraction-you-can-trust-on-real-documents
+  target: motivation.requirement.a-decided-element-can-still-be-split
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.milestone.n-0-3-0-extraction-you-can-trust-on-real-documents
+  target: motivation.requirement.a-review-can-conclude-the-schema-needs-to-change
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
   category: structural
 - source: product.milestone.ontology-mappings
   target: product.milestone.mapping-fixes-are-guided-not-just-blocked
@@ -17854,6 +17988,18 @@
   category: structural
 - source: testing.testcasesketch.the-attribute-check-proposes-values-and-writes-the-verdicts-back
   target: application.applicationprocess.benchmark-gold-write-back
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.the-dr-spec-bundle-record-names-the-spec-version-the-bundle-holds
+  target: application.applicationfunction.dr-spec-bundle-drift-check
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.the-dr-spec-reflection-script-estimates-from-prompts-and-refuses-to-spend-without-the-flag
+  target: application.applicationprocess.dr-spec-reflection-run
   predicate: tests
   layer: testing
   targetLayer: application
