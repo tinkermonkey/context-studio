@@ -43,6 +43,10 @@ What changed in each version of Context Studio, for the person using the app or 
 
 - `desktop_entry.py` warns in the log at start when `--ui-dir` holds a UI built for another API origin than the address it serves on, naming both and the fix (`npm run build:desktop`). A plain `npm run build` bakes `VITE_API_BASE_URL` (`http://localhost:8100` from `.env`) into the UI, which then loaded on port 8765 and failed every page with a bare Network Error. The UI build now records its API origin in `api-origin.json`, which the entry reads; a build without it is left alone (#2220)
 
+### Developer setup
+
+- `./dev.sh --worktree --setup` gives the worktree's gitignored `local-server/config.json` the main checkout's Anthropic key (created with just that key when absent, a blank key filled, a key already set kept; never printed), so the paid benchmark scripts run in a worktree. With no key to carry it says so and carries on. The scripts' "No Anthropic API key" error now names `CONFIG_PATH` as the way to use another config (#2237)
+
 ## 0.3.0 — 2026-12-14
 
 Extraction you can trust on real documents: the default extraction implementation confirmed on the ten-document benchmark, its gate margins measured, and the proposal tools consistent. No DMG is attached to this version.

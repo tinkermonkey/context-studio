@@ -28,7 +28,10 @@
 #                                           Python, the version in local-server/.python-version,
 #                                           then requirements.txt and requirements-dev.txt under
 #                                           constraints.txt), a link to the main checkout's
-#                                           local-server/.env, and ux/node_modules (linked per
+#                                           local-server/.env, the main checkout's Anthropic key in
+#                                           this worktree's gitignored local-server/config.json (so
+#                                           paid scripts run; never printed, a key already set here
+#                                           is kept), and ux/node_modules (linked per
 #                                           package from the main checkout when it holds this
 #                                           package-lock.json, else npm ci). Enough for tests and
 #                                           the E2E harness. Says what each one is and checks it:
@@ -45,7 +48,8 @@
 #                                           config and logs; keep the venv, .env and
 #                                           node_modules, so tests still run without --setup
 #   ./dev.sh --worktree --teardown          --stop, then remove what --setup made (the venv,
-#                                           the .env link and node_modules): for a worktree
+#                                           the .env link, a config.json it created and
+#                                           node_modules): for a worktree
 #                                           that is done with
 #
 # The main checkout keeps its own venv for plain ./dev.sh (README: Install and start).
@@ -349,6 +353,74 @@ setup_node_modules() {
   fi
 }
 
+# Give this worktree's gitignored local-server/config.json the Anthropic key the
+# main checkout's config.json holds, so the paid benchmark scripts run here. The
+# file is created with just that key when absent (the app fills in the rest),
+# and only a blank key is filled when it exists. A key already set here is kept.
+# The key is never printed, and nothing is written unless git ignores the file.
+carry_llm_key() {
+  local rel=local-server/config.json status
+  if ! git -C "$ROOT" check-ignore -q "$rel"; then
+    echo "    $rel: git does not ignore it here, so no key is copied into it (add it to .gitignore)"
+    return 0
+  fi
+  status="$("$SERVER_DIR/.venv/bin/python" - "$MAIN/local-server/config.json" "$SERVER_DIR/config.json" <<'PY'
+import json, os, sys
+
+def read_key(path):
+    """The file's llm.anthropic_api_key when it is a non-blank string, else ''."""
+    if not os.path.isfile(path) or os.path.getsize(path) == 0:
+        return ""
+    try:
+        with open(path) as f:
+            llm = json.load(f).get("llm")
+    except (OSError, ValueError, AttributeError):
+        return ""
+    key = llm.get("anthropic_api_key") if isinstance(llm, dict) else None
+    return key if isinstance(key, str) else ""
+
+main_path, here_path = sys.argv[1:]
+if read_key(here_path):
+    print("kept")
+    sys.exit()
+key = read_key(main_path)
+if not key:
+    print("main-has-no-key" if os.path.isfile(main_path) else "main-has-no-config")
+    sys.exit()
+config, existed = {}, os.path.isfile(here_path) and os.path.getsize(here_path) > 0
+if existed:
+    try:
+        with open(here_path) as f:
+            config = json.load(f)
+    except (OSError, ValueError):
+        print("unreadable")
+        sys.exit()
+    if not isinstance(config, dict) or not isinstance(config.get("llm", {}), dict):
+        print("unreadable")
+        sys.exit()
+config.setdefault("llm", {})["anthropic_api_key"] = key
+fd = os.open(here_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+with os.fdopen(fd, "w") as f:
+    json.dump(config, f, indent=2)
+print("filled" if existed else "created")
+PY
+)" || fail "could not read or write $rel while carrying the Anthropic key over"
+  case "$status" in
+    kept) echo "    $rel: already has an Anthropic key, kept" ;;
+    created)
+      record_link "$rel"
+      echo "    $rel: created with the main checkout's Anthropic key (git ignores it)" ;;
+    filled) echo "    $rel: blank Anthropic key filled from the main checkout's (git ignores the file)" ;;
+    unreadable) echo "    $rel: not valid JSON here, so the Anthropic key was not copied; fix or remove it and run --setup again" ;;
+    main-has-no-config)
+      echo "    $rel: the main checkout has no config.json, so there is no Anthropic key to copy."
+      echo "      Paid scripts (--spend) stop until llm.anthropic_api_key is set here, or CONFIG_PATH names another config" ;;
+    *)
+      echo "    $rel: the main checkout's config.json has no Anthropic key, so none was copied."
+      echo "      Paid scripts (--spend) stop until llm.anthropic_api_key is set here, or CONFIG_PATH names another config" ;;
+  esac
+}
+
 setup_worktree() {
   echo "==> Setting up this worktree (main checkout: $MAIN)"
   mkdir -p "$STATE_DIR"
@@ -356,6 +428,8 @@ setup_worktree() {
   setup_venv
 
   link_from_main local-server/.env || echo "    local-server/.env: none in the main checkout, skipped"
+
+  carry_llm_key
 
   if $backend_only; then
     echo "    ux/node_modules: skipped (--backend-only)"
@@ -371,13 +445,15 @@ remove_links() {
     [[ -n "$rel" ]] || continue
     dst="$ROOT/$rel"
     case "$rel" in
-      local-server/.venv|local-server/.env|ux/node_modules) ;;
+      local-server/.venv|local-server/.env|local-server/config.json|ux/node_modules) ;;
       *) echo "    skipped unexpected entry: $rel"; continue ;;
     esac
     if [[ -L "$dst" ]]; then
       rm "$dst"
     elif [[ -d "$dst" ]]; then
       rm -rf "$dst"  # a venv we built, our per-package link folder or an npm ci install
+    elif [[ -f "$dst" ]]; then
+      rm "$dst"  # the config.json setup made to carry the Anthropic key
     fi
     echo "    removed $rel"
   done <"$LINKS_FILE"
