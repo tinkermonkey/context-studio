@@ -1,11 +1,11 @@
 """
 Integration test: an extraction run can be reverted.
 
-An extraction run saved to SQLite whose ExtractionCompleted event goes
-through the real ChangeEventRecorder records one change event, an
-``extraction_result`` CREATE tagged with the run id. Reverting the run must
-succeed, leave that event and the extraction run record in place, and not
-touch the graph caches.
+An extraction run, an individual-extraction pipeline run saved to SQLite,
+whose ExtractionCompleted event goes through the real ChangeEventRecorder
+records one change event, an ``extraction_result`` CREATE tagged with the run
+id. Reverting the run must succeed, leave that event and the run's record in
+place, and not touch the graph caches.
 """
 
 import os
@@ -23,20 +23,20 @@ from sqlalchemy.orm import sessionmaker
 from adapters.events.change_recorder import ChangeEventRecorder
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
-from adapters.persistence.sqlite.extraction_run_repo import SQLiteExtractionRunRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
+from adapters.persistence.sqlite.pipeline_run_repo import PipelineRepository
 from adapters.persistence.sqlite.transaction import SharedSessionFactory, SqliteTransactionScope
-from domain.extraction.entities import ExtractionRun, ExtractionRunStatus
 from domain.extraction.events import ExtractionCompleted
 from domain.ontology.entities import Class, ConceptScheme, Taxonomy
 from domain.ontology.events import GraphInvalidated
+from domain.pipelines.entities import PipelineType
 from domain.versioning.revert_service import RevertService
 from domain.versioning.value_objects import ChangeOperation
 from tests.fakes.fake_event_publisher import FakeEventPublisher
+from tests.utils.parent_rows import create_batch_row
 
 TAXONOMY_ID = "tx-extract"
-RUN_ID = "run-extract"
 
 
 @pytest.fixture(params=["plain", "atomic"])
@@ -75,40 +75,34 @@ def change_repo(session_factory):
 
 
 @pytest.fixture()
-def extraction_run_repo(session_factory):
-    return SQLiteExtractionRunRepository(session_factory)
+def pipeline_run_repo(session_factory):
+    return PipelineRepository(session_factory)
 
 
 @pytest.fixture()
-def completed_run(change_repo, extraction_run_repo):
-    """A completed extraction run whose completion event the recorder logged."""
-    extraction_run_repo.save_extraction_run(
-        ExtractionRun(
-            id=RUN_ID,
-            source_document_uri=None,
-            source_text_hash="0" * 64,
-            pipeline_config_ref="extraction-single-call",
-            model="test-model",
-            temperature=0.0,
-            tokens_used=0,
-            duration_ms=0,
-            triples_extracted=0,
-            triples_committed=0,
-            status=ExtractionRunStatus.COMPLETED,
-        )
+def completed_run(change_repo, pipeline_run_repo, session_factory):
+    """An individual-extraction run whose completion event the recorder logged."""
+    run = pipeline_run_repo.create(
+        batch_run_id=create_batch_row(session_factory),
+        pipeline_type=PipelineType.INDIVIDUAL_EXTRACTION,
+        implementation_id="single_call",
+        configuration_ref="extraction-single-call:1",
+        configuration_slug="extraction-single-call",
+        configuration_version=1,
+        specific_data={"source_text_hash": "0" * 64, "source_document_uri": None},
     )
     publisher = InProcessEventPublisher()
     recorder = ChangeEventRecorder(change_repo)
     publisher.subscribe(ExtractionCompleted, recorder.on_extraction_completed)
     failures = publisher.publish(
-        ExtractionCompleted(result_id=RUN_ID, entity_count=0, duration_ms=0, batch_run_id=RUN_ID)
+        ExtractionCompleted(result_id=run.id, entity_count=0, duration_ms=0, batch_run_id=run.id)
     )
     assert failures == []
-    return RUN_ID
+    return run.id
 
 
 def test_revert_extraction_run(
-    completed_run, change_repo, ontology_repo, extraction_run_repo, session_factory
+    completed_run, change_repo, ontology_repo, pipeline_run_repo, session_factory
 ):
     """Reverting a completed extraction run succeeds and changes nothing."""
     events = change_repo.get_changes(limit=None).events
@@ -132,6 +126,6 @@ def test_revert_extraction_run(
     assert result.events_reverted == 0
     run_events = change_repo.get_changes(batch_run_id=run_id, limit=None).events
     assert [e.id for e in run_events] == [events[0].id]
-    assert extraction_run_repo.get_extraction_run(run_id) is not None
+    assert pipeline_run_repo.get(run_id) is not None
     assert ontology_repo.get_class("cls-person") is not None
     assert publisher.get_events_of_type(GraphInvalidated) == []

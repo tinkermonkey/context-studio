@@ -3,7 +3,7 @@ Integration tests for BatchRun ORM inheritance and migration.
 
 Tests verify:
 - Existing ImportRun records survive the joined-table inheritance migration
-- ExtractionRun records work correctly through polymorphic queries
+- IndividualExtractionRun records work correctly through polymorphic queries
 - ChangeEvent FK references to batch_run_id migrate correctly
 - Both run types are queryable from the base BatchRun table
 """
@@ -24,9 +24,19 @@ from adapters.persistence.sqlite.models import (
     Base,
     BatchRun,
     ChangeEvent,
-    ExtractionRun,
     ImportRun,
+    IndividualExtractionRun,
 )
+
+
+def _extraction_run(**fields) -> IndividualExtractionRun:
+    """An individual-extraction run: the pipeline fields given defaults, `fields` override."""
+    fields.setdefault("pipeline_type", "individual_extraction")
+    fields.setdefault("implementation_id", "single_call")
+    fields.setdefault("configuration_ref", "extraction-single-call:1")
+    fields.setdefault("configuration_slug", "extraction-single-call")
+    fields.setdefault("configuration_version", 1)
+    return IndividualExtractionRun(**fields)
 
 
 @pytest.fixture
@@ -74,14 +84,23 @@ class TestBatchRunBaseTable:
         assert len(batch_run_fks) > 0
         assert batch_run_fks[0]["referred_columns"] == ["id"]
 
-    def test_extraction_runs_table_joined_to_batch_runs(self, db_engine):
-        """The extraction_runs table is joined to batch_runs via FK."""
+    def test_individual_extraction_runs_table_joined_to_pipeline_runs(self, db_engine):
+        """The individual_extraction_runs table is joined to pipeline_runs, itself joined to batch_runs."""
         inspector = inspect(db_engine)
-        fks = inspector.get_foreign_keys("extraction_runs")
 
-        batch_run_fks = [fk for fk in fks if fk["referred_table"] == "batch_runs"]
-        assert len(batch_run_fks) > 0
-        assert batch_run_fks[0]["referred_columns"] == ["id"]
+        for table, parent in (
+            ("individual_extraction_runs", "pipeline_runs"),
+            ("pipeline_runs", "batch_runs"),
+        ):
+            parent_fks = [
+                fk for fk in inspector.get_foreign_keys(table) if fk["referred_table"] == parent
+            ]
+            assert len(parent_fks) > 0
+            assert parent_fks[0]["referred_columns"] == ["id"]
+
+    def test_extraction_runs_table_is_gone(self, db_engine):
+        """The ExtractionRun record was removed (#2200): extraction runs are pipeline runs."""
+        assert "extraction_runs" not in inspect(db_engine).get_table_names()
 
     def test_change_events_has_batch_run_id_fk(self, db_engine):
         """The change_events table has batch_run_id FK to batch_runs."""
@@ -182,63 +201,48 @@ class TestImportRunPersistence:
 
 
 class TestExtractionRunPersistence:
-    """Tests for ExtractionRun persistence in the joined-table hierarchy."""
+    """Tests for IndividualExtractionRun persistence in the joined-table hierarchy."""
 
     def test_insert_extraction_run(self, session):
-        """Can insert and retrieve an ExtractionRun via SQLAlchemy ORM."""
+        """Can insert and retrieve an IndividualExtractionRun via SQLAlchemy ORM."""
         run_id = str(uuid4())
         now = datetime.now(timezone.utc)
 
-        extraction_run = ExtractionRun(
+        extraction_run = _extraction_run(
             id=run_id,
             created_at=now,
             created_by="test-user",
             status="completed",
             affected_entity_ids=["class1", "class2"],
-            run_type="extraction",
+            run_type="individual_extraction",
             source_document_uri="https://example.com/doc.txt",
             source_text_hash="hash123",
-            pipeline_config_ref="extraction-default",
-            model="claude-opus-4-7",
-            temperature=0.7,
-            tokens_used=1500,
-            duration_ms=5000,
-            triples_extracted=25,
-            triples_committed=20,
         )
 
         session.add(extraction_run)
         session.commit()
 
-        retrieved = session.query(ExtractionRun).filter_by(id=run_id).first()
+        retrieved = session.query(IndividualExtractionRun).filter_by(id=run_id).first()
         assert retrieved is not None
         assert retrieved.id == run_id
-        assert retrieved.model == "claude-opus-4-7"
-        assert retrieved.temperature == 0.7
-        assert retrieved.triples_extracted == 25
-        assert retrieved.triples_committed == 20
+        assert retrieved.source_document_uri == "https://example.com/doc.txt"
+        assert retrieved.source_text_hash == "hash123"
+        assert retrieved.configuration_ref == "extraction-single-call:1"
 
     def test_extraction_run_visible_from_batch_run_query(self, session):
-        """An ExtractionRun is visible when queried from the base BatchRun table."""
+        """An IndividualExtractionRun is visible when queried from the base BatchRun table."""
         run_id = str(uuid4())
         now = datetime.now(timezone.utc)
 
-        extraction_run = ExtractionRun(
+        extraction_run = _extraction_run(
             id=run_id,
             created_at=now,
             created_by="extractor",
             status="pending",
             affected_entity_ids=["entity1"],
-            run_type="extraction",
+            run_type="individual_extraction",
             source_document_uri=None,
             source_text_hash="texthash",
-            pipeline_config_ref="default",
-            model="gpt-4",
-            temperature=0.5,
-            tokens_used=0,
-            duration_ms=0,
-            triples_extracted=0,
-            triples_committed=0,
         )
 
         session.add(extraction_run)
@@ -248,43 +252,36 @@ class TestExtractionRunPersistence:
         batch_run = session.query(BatchRun).filter_by(id=run_id).first()
         assert batch_run is not None
         assert batch_run.id == run_id
-        assert batch_run.run_type == "extraction"
+        assert batch_run.run_type == "individual_extraction"
 
-        # Verify it's actually an ExtractionRun
-        assert isinstance(batch_run, ExtractionRun)
-        assert batch_run.model == "gpt-4"
+        # Verify it's actually an IndividualExtractionRun
+        assert isinstance(batch_run, IndividualExtractionRun)
+        assert batch_run.source_text_hash == "texthash"
 
-    def test_extraction_run_with_zero_metrics(self, session):
-        """ExtractionRun with all metrics at zero (PENDING state)."""
+    def test_extraction_run_pending(self, session):
+        """An IndividualExtractionRun that has not started (PENDING state)."""
         run_id = str(uuid4())
         now = datetime.now(timezone.utc)
 
-        extraction_run = ExtractionRun(
+        extraction_run = _extraction_run(
             id=run_id,
             created_at=now,
             created_by=None,
             status="pending",
             affected_entity_ids=[],
-            run_type="extraction",
+            run_type="individual_extraction",
             source_document_uri="pending.txt",
             source_text_hash="pendinghash",
-            pipeline_config_ref="default",
-            model="gpt-4-turbo",
-            temperature=1.0,
-            tokens_used=0,
-            duration_ms=0,
-            triples_extracted=0,
-            triples_committed=0,
         )
 
         session.add(extraction_run)
         session.commit()
 
-        retrieved = session.query(ExtractionRun).filter_by(id=run_id).first()
+        retrieved = session.query(IndividualExtractionRun).filter_by(id=run_id).first()
         assert retrieved is not None
         assert retrieved.status == "pending"
-        assert retrieved.tokens_used == 0
-        assert retrieved.duration_ms == 0
+        assert retrieved.started_at is None
+        assert retrieved.llm_metadata == {}
 
 
 class TestPolymorphicQueries:
@@ -309,22 +306,15 @@ class TestPolymorphicQueries:
             scope_type="whole_graph",
         )
 
-        extraction_run = ExtractionRun(
+        extraction_run = _extraction_run(
             id=extraction_id,
             created_at=now,
             created_by="user2",
             status="completed",
             affected_entity_ids=[],
-            run_type="extraction",
+            run_type="individual_extraction",
             source_document_uri=None,
             source_text_hash="hash2",
-            pipeline_config_ref="default",
-            model="gpt-4",
-            temperature=0.5,
-            tokens_used=100,
-            duration_ms=1000,
-            triples_extracted=5,
-            triples_committed=5,
         )
 
         session.add(import_run)
@@ -358,22 +348,15 @@ class TestPolymorphicQueries:
             scope_type="whole_graph",
         )
 
-        extraction_run = ExtractionRun(
+        extraction_run = _extraction_run(
             id=extraction_id,
             created_at=now,
             created_by=None,
             status="pending",
             affected_entity_ids=[],
-            run_type="extraction",
+            run_type="individual_extraction",
             source_document_uri=None,
             source_text_hash="h2",
-            pipeline_config_ref="default",
-            model="gpt-4",
-            temperature=0.0,
-            tokens_used=0,
-            duration_ms=0,
-            triples_extracted=0,
-            triples_committed=0,
         )
 
         session.add(import_run)
@@ -387,10 +370,10 @@ class TestPolymorphicQueries:
         assert isinstance(import_runs[0], ImportRun)
 
         # Query only extractions
-        extraction_runs = session.query(BatchRun).filter_by(run_type="extraction").all()
+        extraction_runs = session.query(BatchRun).filter_by(run_type="individual_extraction").all()
         assert len(extraction_runs) == 1
         assert extraction_runs[0].id == extraction_id
-        assert isinstance(extraction_runs[0], ExtractionRun)
+        assert isinstance(extraction_runs[0], IndividualExtractionRun)
 
     def test_filter_batch_runs_by_status(self, session):
         """Filter batch runs by status across types."""
@@ -409,40 +392,26 @@ class TestPolymorphicQueries:
             scope_type="whole_graph",
         )
 
-        completed_extraction = ExtractionRun(
+        completed_extraction = _extraction_run(
             id=str(uuid4()),
             created_at=now,
             created_by=None,
             status="completed",
             affected_entity_ids=[],
-            run_type="extraction",
+            run_type="individual_extraction",
             source_document_uri=None,
             source_text_hash="h2",
-            pipeline_config_ref="default",
-            model="gpt-4",
-            temperature=0.0,
-            tokens_used=0,
-            duration_ms=0,
-            triples_extracted=0,
-            triples_committed=0,
         )
 
-        pending_extraction = ExtractionRun(
+        pending_extraction = _extraction_run(
             id=str(uuid4()),
             created_at=now,
             created_by=None,
             status="pending",
             affected_entity_ids=[],
-            run_type="extraction",
+            run_type="individual_extraction",
             source_document_uri=None,
             source_text_hash="h3",
-            pipeline_config_ref="default",
-            model="gpt-4",
-            temperature=0.0,
-            tokens_used=0,
-            duration_ms=0,
-            triples_extracted=0,
-            triples_committed=0,
         )
 
         session.add_all([completed_import, completed_extraction, pending_extraction])
@@ -499,27 +468,20 @@ class TestChangeEventBatchRunForeignKey:
         assert retrieved_event.batch_run_id == import_id
 
     def test_change_event_linked_to_extraction_run(self, session):
-        """ChangeEvent can reference an ExtractionRun via batch_run_id."""
+        """ChangeEvent can reference an IndividualExtractionRun via batch_run_id."""
         extraction_id = str(uuid4())
         event_id = str(uuid4())
         now = datetime.now(timezone.utc)
 
-        extraction_run = ExtractionRun(
+        extraction_run = _extraction_run(
             id=extraction_id,
             created_at=now,
             created_by=None,
             status="pending",
             affected_entity_ids=[],
-            run_type="extraction",
+            run_type="individual_extraction",
             source_document_uri=None,
             source_text_hash="hash",
-            pipeline_config_ref="default",
-            model="gpt-4",
-            temperature=0.0,
-            tokens_used=0,
-            duration_ms=0,
-            triples_extracted=0,
-            triples_committed=0,
         )
 
         change_event = ChangeEvent(
@@ -568,22 +530,15 @@ class TestChangeEventBatchRunForeignKey:
         run_id = str(uuid4())
         now = datetime.now(timezone.utc)
 
-        extraction_run = ExtractionRun(
+        extraction_run = _extraction_run(
             id=run_id,
             created_at=now,
             created_by=None,
             status="pending",
             affected_entity_ids=[],
-            run_type="extraction",
+            run_type="individual_extraction",
             source_document_uri=None,
             source_text_hash="hash",
-            pipeline_config_ref="default",
-            model="gpt-4",
-            temperature=0.0,
-            tokens_used=0,
-            duration_ms=0,
-            triples_extracted=0,
-            triples_committed=0,
         )
 
         # Create multiple change events linked to the run
@@ -632,40 +587,26 @@ class TestMixedBatchRunScenarios:
             scope_type="whole_graph",
         )
 
-        extraction_run1 = ExtractionRun(
+        extraction_run1 = _extraction_run(
             id=str(uuid4()),
             created_at=now,
             created_by="bob",
             status="completed",
             affected_entity_ids=["e3", "e4"],
-            run_type="extraction",
+            run_type="individual_extraction",
             source_document_uri="doc1.txt",
             source_text_hash="doc1_hash",
-            pipeline_config_ref="default",
-            model="gpt-4",
-            temperature=0.7,
-            tokens_used=1000,
-            duration_ms=3000,
-            triples_extracted=10,
-            triples_committed=10,
         )
 
-        extraction_run2 = ExtractionRun(
+        extraction_run2 = _extraction_run(
             id=str(uuid4()),
             created_at=now,
             created_by="bob",
             status="failed",
             affected_entity_ids=[],
-            run_type="extraction",
+            run_type="individual_extraction",
             source_document_uri="doc2.txt",
             source_text_hash="doc2_hash",
-            pipeline_config_ref="default",
-            model="claude-opus",
-            temperature=0.5,
-            tokens_used=500,
-            duration_ms=2000,
-            triples_extracted=5,
-            triples_committed=0,
         )
 
         session.add_all([import_run, extraction_run1, extraction_run2])
@@ -677,7 +618,7 @@ class TestMixedBatchRunScenarios:
 
         # Verify counts by type
         imports = session.query(BatchRun).filter_by(run_type="import").all()
-        extractions = session.query(BatchRun).filter_by(run_type="extraction").all()
+        extractions = session.query(BatchRun).filter_by(run_type="individual_extraction").all()
         assert len(imports) == 1
         assert len(extractions) == 2
 
