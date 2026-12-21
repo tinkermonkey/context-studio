@@ -1,0 +1,15 @@
+id: changeset-1797885619705-4ldmtq6x9
+name: 2227-openapi-document-states-version-0-4-0
+description: |-
+  The OpenAPI document element's `info` text said v0.1.0 since March; the generated document now says 0.4.0. Found reviewing PR #2257 (#2227).
+
+  **In scope:** `api.openapidocument.context-studio-open-api-spec` (`info` attribute).
+
+  **Done when:** the element's `info` reads "Context Studio API v0.4.0", matching `local-server/documentation/openapi.json`.
+created: 2026-12-21T20:40:19.719Z
+modified: 2026-12-21T20:40:57.893Z
+status: committed
+baseSnapshot: v2:sha256:dbe907a99d68b345d396821621d51fb5b3e2cb6fab3b7f8c059e6762304b6cb4
+origin:
+  kind: plan
+purpose: plan

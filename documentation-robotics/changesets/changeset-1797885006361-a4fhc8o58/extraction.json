@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1797885006361-a4fhc8o58",
+  "changesetName": "extract-49ef49b..6542780",
+  "gitHead": "6542780197a9b2d64c0a9d546909f8dac39cf3d6",
+  "since": "49ef49b",
+  "base": "49ef49b616c27593722de02ad6a48bba3a334426",
+  "layers": null,
+  "writtenAt": "2026-12-21T20:35:41.810Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule::tests::ux.subview.mapping-rule-editor"
+  ],
+  "suggestedDeletes": []
+}
