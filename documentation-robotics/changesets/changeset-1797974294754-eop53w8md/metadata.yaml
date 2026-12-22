@@ -1,0 +1,15 @@
+id: changeset-1797974294754-eop53w8md
+name: 2265-model-states-version-0-4-2
+description: |-
+  Release 0.4.2 (#2265): the model's API info, OpenAPI document and SPA elements state version 0.4.2, as 0.4.1 did (#2253).
+
+  **In scope:** `api.info.context-studio-api`, `api.openapidocument.context-studio-open-api-spec` (naming "Context Studio API v0.4.1"), `ux.uxapplication.context-studio-spa`: version only.
+
+  **Done when:** the three elements say 0.4.2 and nothing else in the model moves. The traces fix (#2264) landed its own changeset; a release adds no element.
+created: 2026-12-22T21:18:14.768Z
+modified: 2026-12-22T21:21:07.649Z
+status: committed
+baseSnapshot: v2:sha256:2ec97519604252f991ffd5a18f8d454cc2d4f3c444ffff108675dcf76f0aeb7a
+origin:
+  kind: plan
+purpose: plan
