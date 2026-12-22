@@ -113,6 +113,7 @@ from adapters.sync.noop_sync import NoOpSyncTarget
 # Import sync adapters
 from adapters.sync.s3_sync import S3SyncAdapter
 from adapters.telemetry import setup_telemetry
+from adapters.telemetry.instrumentors import instrument_fastapi
 from adapters.telemetry.log_bridge import OTLPLogHandler
 from adapters.web.admin_routes import router as admin_router
 from adapters.web.advocate_routes import router as advocates_router
@@ -978,8 +979,9 @@ async def lifespan(app: FastAPI):
 
         logger.info("Services registered in app.state for dependency injection")
 
-        # Instrument app after FastAPI and database are initialized
-        telemetry.instrument_app(app, db_engine=db_manager.get_local_engine())
+        # The database and httpx instrumentors need the engine, so they start here; the
+        # FastAPI one cannot (see "Request spans" below)
+        telemetry.instrument_libraries(db_engine=db_manager.get_local_engine())
 
         async with AsyncExitStack() as mcp_stack:
             # MCP server for Claude Code and other MCP clients, loopback hosts only
@@ -1106,6 +1108,16 @@ for mcp_path in MCP_PATHS:
 # The built UI, when one is configured: answers only what no route above did
 if settings.server.ui_dir:
     add_ui_fallback(app, Path(settings.server.ui_dir).expanduser())
+
+
+# ==================== Request spans ====================
+# Starlette builds its middleware stack when the app starts, before the lifespan runs, and the
+# FastAPI instrumentor wraps that stack: instrumented from the lifespan it never applied, and
+# no request made a span (#2264). It runs here, after every route and middleware is added so
+# it wraps the whole stack. The tracer is the API's proxy until the lifespan sets the
+# provider (setup_telemetry), and spans start flowing then.
+if settings.telemetry.enabled:
+    instrument_fastapi(app)
 
 
 # ==================== Exception Handlers ====================

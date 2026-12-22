@@ -15,8 +15,8 @@ from opentelemetry.sdk.trace.sampling import TraceIdRatioBased
 from opentelemetry.trace import set_tracer_provider
 
 try:
-    from opentelemetry.sdk._logs import LoggerProvider
-    from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
+    from opentelemetry.sdk.logs import LoggerProvider
+    from opentelemetry.sdk.logs.export import BatchLogRecordProcessor
 
     LOGGING_SDK_AVAILABLE = True
 except ImportError:
@@ -25,7 +25,7 @@ except ImportError:
 from adapters.telemetry.exporters import create_log_exporter, create_span_exporter
 
 if TYPE_CHECKING:
-    from opentelemetry.sdk._logs import LoggerProvider as LoggerProviderType
+    from opentelemetry.sdk.logs import LoggerProvider as LoggerProviderType
 
 _logger = logging.getLogger(__name__)
 
