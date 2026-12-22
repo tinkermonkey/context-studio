@@ -2,11 +2,20 @@
 
 What changed in each version of Context Studio, for the person using the app or building it. Each line ends with its GitHub issue.
 
-## Unreleased
+## 0.4.1 — 2026-12-21
+
+The first release that publishes the server image: Context Studio runs on a shared host from `ghcr.io/tinkermonkey/context-studio`, and agents reach its MCP endpoint through a gateway.
+
+### Server
+
+- The MCP endpoint answers at `/mcp/` and `/mcp/<path>` as well as `/mcp`, with the same bearer-token rule and no redirect. A gateway that forwards to `<origin>/mcp/` and does not follow redirects reaches it (#2248)
+- `desktop_entry.py --port N` holds exactly that port (1 to 65535) over `server.port` in config.json, and exits 1 with a message naming the port when it cannot be bound. Without it nothing changes: the desktop shell passes none, and a taken port still falls back to a free one (#2249)
 
 ### Server image
 
-- A release tag (`vX.Y.Z`) builds the server image, runs `local-server/scripts/check_server_image.py` against it with the tag's version, and only then publishes `ghcr.io/tinkermonkey/context-studio:X.Y.Z` and `:latest` (linux/amd64) from `.github/workflows/server-image.yml`. The check now also fails when `/openapi.json` reports a version other than the tag's, so a tag that does not match the code publishes nothing. A pull request that changes the `Dockerfile` or its `.dockerignore`, its pinned packages, the check script or the workflow builds and checks the image the same way and pushes nothing. The package must be public for a host to pull it without a token; the run fails after the push if it is not (#2251)
+- `Dockerfile` builds the server as a container image: `desktop_entry.py` on port 8765 as user 10001, the same-origin UI and the offline embedding model inside, `/data` and `/logs` the only volumes, and a health check on `/api/v1/admin/health`. `local-server/scripts/check_server_image.py` is its smoke check (#2250)
+- The README's "Run the server on a shared host" gives the run command, the `Host` header a proxy must send (the server still binds loopback only and refuses any other host), `server.ui_base_url`, where the MCP token is, and what the REST API exposes without a login, so the UI's hostname needs an access policy (#2252)
+- A release tag (`vX.Y.Z`) builds the server image, runs `local-server/scripts/check_server_image.py` against it with the tag's version, and only then publishes `ghcr.io/tinkermonkey/context-studio:X.Y.Z` and `:latest` (linux/amd64) from `.github/workflows/server-image.yml`. The check now also fails when `/openapi.json` reports a version other than the tag's, so a tag that does not match the code publishes nothing. A pull request that changes the `Dockerfile` or its `Dockerfile.dockerignore`, its pinned packages, the check script or the workflow builds and checks the image the same way and pushes nothing. The package must be public for a host to pull it without a token; the run fails after the push if it is not (#2251)
 
 ## 0.4.0 — 2026-12-21
 
