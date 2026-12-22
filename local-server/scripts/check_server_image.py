@@ -2,14 +2,16 @@
 """
 Check that a built server image (the repository's Dockerfile) runs the way a shared host runs it.
 
-Usage: python3 local-server/scripts/check_server_image.py IMAGE
+Usage: python3 local-server/scripts/check_server_image.py IMAGE [VERSION]
 
 Starts IMAGE with host networking and two new, empty named volumes for /data and /logs (the run
 command of README.md, with named volumes in place of the host folders), then checks, from inside the container (the server listens on its
 loopback, which a Mac's Docker VM does not share with the Mac):
 - the ready line, and that the process is not root;
 - local.db and operations.db were migrated, and config.json holds an MCP token;
-- the UI is served, health answers and the embedding model loads offline;
+- the UI is served, health answers, the API reports VERSION (when one is given: the release workflow
+  passes the tag's version, so a tag that does not match the code publishes nothing) and the
+  embedding model loads offline;
 - MCP `tools/list` answers with the token at /mcp and /mcp/, and refuses a missing token;
 - a request with a foreign Host header is refused (what a proxy that forwards the public name hits);
 - /data and /logs are the image's only volumes;
@@ -148,7 +150,18 @@ def wait_for_embedding_model(container: Container) -> None:
     fail(f"the embedding model did not load; last answer: {answer['body']}")
 
 
-def check_running_container(container: Container) -> str:
+def check_api_version(container: Container, expected: str) -> None:
+    """/openapi.json reports the version the image is expected to carry."""
+    answer = container.request("/openapi.json")
+    if answer["status"] != 200:
+        fail(f"/openapi.json answered {answer['status']}: {answer['body'][:200]}")
+    reported = json.loads(answer["body"])["info"]["version"]
+    if reported != expected:
+        fail(f"the API reports version {reported}, not {expected}")
+    print(f"API version {reported}")
+
+
+def check_running_container(container: Container, version: Optional[str]) -> str:
     """The checks of a started server; returns the MCP token."""
     user = docker("exec", container.name, "stat", "-c", "%u", "/proc/1").strip()
     if user == "0":
@@ -183,6 +196,8 @@ def check_running_container(container: Container) -> str:
         if answer["status"] != 200:
             fail(f"{path} answered {answer['status']}: {answer['body']}")
         print(f"{path}: {answer['body'][:160]}")
+    if version:
+        check_api_version(container, version)
     wait_for_embedding_model(container)
 
     for path in ("/mcp", "/mcp/"):
@@ -233,14 +248,15 @@ def check_restart_and_stop(container: Container, token: str) -> None:
 
 
 def main() -> None:
-    if len(sys.argv) != 2:
-        fail("usage: check_server_image.py IMAGE")
+    if len(sys.argv) not in (2, 3):
+        fail("usage: check_server_image.py IMAGE [VERSION]")
+    version = sys.argv[2] if len(sys.argv) == 3 else None
     container = Container(sys.argv[1])
     try:
         container.start()
         container.wait_for_ready_line()
         print("ready")
-        token = check_running_container(container)
+        token = check_running_container(container, version)
         check_volumes(container)
         check_restart_and_stop(container, token)
     finally:

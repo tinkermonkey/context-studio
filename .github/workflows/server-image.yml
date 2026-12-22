@@ -1,0 +1,80 @@
+name: Server Image
+
+# A release tag (vX.Y.Z) builds the server image from the Dockerfile, runs
+# local-server/scripts/check_server_image.py against it with the tag's version, and only then
+# pushes ghcr.io/tinkermonkey/context-studio:X.Y.Z and :latest. A pull request that changes the
+# image's inputs builds and checks it the same way and pushes nothing.
+#
+# The push uses the workflow's GITHUB_TOKEN; no secret is added. GitHub may create the package
+# private on its first push, and its visibility is the owner's setting (the package's settings
+# page on GitHub): the last step fails the run, after the push, when the package is not public.
+
+"on":
+  push:
+    tags: [ 'v[0-9]+.[0-9]+.[0-9]+' ]
+  pull_request:
+    branches: [ main ]
+    paths:
+      - Dockerfile
+      - Dockerfile.dockerignore
+      - local-server/constraints.txt
+      - local-server/requirements-runtime.txt
+      - local-server/scripts/check_server_image.py
+      - .github/workflows/server-image.yml
+
+env:
+  IMAGE: ghcr.io/tinkermonkey/context-studio
+  CANDIDATE: context-studio-server:candidate
+  # The tag's version on a release, empty on a pull request
+  RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+
+jobs:
+  server-image:
+    name: Build, smoke-test and publish the server image
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Build the image (linux/amd64)
+      run: |
+        docker build --tag "$CANDIDATE" \
+          --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+          --label "org.opencontainers.image.version=${RELEASE_TAG#v}" .
+
+    - name: Smoke-test the image
+      run: python3 local-server/scripts/check_server_image.py "$CANDIDATE" ${RELEASE_TAG:+"${RELEASE_TAG#v}"}
+
+    - name: Log in to GHCR
+      if: env.RELEASE_TAG != ''
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+
+    - name: Push the version tag and latest
+      if: env.RELEASE_TAG != ''
+      run: |
+        version="${RELEASE_TAG#v}"
+        for tag in "$version" latest; do
+          docker tag "$CANDIDATE" "$IMAGE:$tag"
+          docker push "$IMAGE:$tag"
+        done
+
+    # A host pulls the image without a token, so an anonymous client must be able to read it
+    - name: Check that the package is public
+      if: env.RELEASE_TAG != ''
+      run: |
+        version="${RELEASE_TAG#v}"
+        repository="${IMAGE#ghcr.io/}"
+        token=$(curl -fsS "https://ghcr.io/token?service=ghcr.io&scope=repository:$repository:pull" | jq -r .token)
+        if ! curl -fsS -o /dev/null -H "Authorization: Bearer $token" \
+            -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json" \
+            "https://ghcr.io/v2/$repository/manifests/$version"; then
+          echo "::error::$IMAGE:$version was pushed but an anonymous client cannot read it. Set the package public: https://github.com/users/${GITHUB_REPOSITORY_OWNER}/packages/container/context-studio/settings (Danger Zone, Change visibility), then re-run this job."
+          exit 1
+        fi
+        echo "$IMAGE:$version and :latest are public"
