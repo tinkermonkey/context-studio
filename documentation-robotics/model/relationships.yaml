@@ -14631,6 +14631,12 @@
   layer: product
   targetLayer: motivation
   category: structural
+- source: product.milestone.shared-context-studio-on-the-latest-release
+  target: motivation.requirement.each-release-publishes-a-tested-server-image
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
 - source: product.persona.client-maintainer
   target: business.businessrole.client-lander
   predicate: references
@@ -14880,6 +14886,12 @@
 - source: product.softwarecapability.schema-and-data-curation
   target: motivation.goal.ontology-workbench-for-client-projects
   predicate: supports
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.softwarecapability.server-container-image
+  target: motivation.requirement.each-release-publishes-a-tested-server-image
+  predicate: satisfies
   layer: product
   targetLayer: motivation
   category: structural
@@ -15957,6 +15969,12 @@
   layer: technology
   category: structural
 - source: technology.artifact.server-image-smoke-check
+  target: motivation.requirement.each-release-publishes-a-tested-server-image
+  predicate: satisfies
+  layer: technology
+  targetLayer: motivation
+  category: structural
+- source: technology.artifact.server-image-smoke-check
   target: motivation.requirement.server-image-runs-unprivileged-and-offline
   predicate: satisfies
   layer: technology
@@ -16595,6 +16613,27 @@
   category: structural
 - source: technology.technologyprocess.build-server-image
   target: motivation.requirement.server-image-runs-unprivileged-and-offline
+  predicate: satisfies
+  layer: technology
+  targetLayer: motivation
+  category: structural
+- source: technology.technologyprocess.publish-server-image
+  target: technology.artifact.server-container-image
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.publish-server-image
+  target: technology.artifact.server-image-smoke-check
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.publish-server-image
+  target: technology.technologyprocess.build-server-image
+  predicate: composes
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.publish-server-image
+  target: motivation.requirement.each-release-publishes-a-tested-server-image
   predicate: satisfies
   layer: technology
   targetLayer: motivation

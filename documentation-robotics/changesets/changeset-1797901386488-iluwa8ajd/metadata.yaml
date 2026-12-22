@@ -1,0 +1,17 @@
+id: changeset-1797901386488-iluwa8ajd
+name: 2251-image-workflow-review-fixes
+description: |-
+  Review fixes to the landed plan `2251-publish-server-image-on-release` (#2251): the descriptions of `technology.technologyprocess.publish-server-image` and `technology.artifact.server-container-image` say what the code does.
+
+  **In scope**
+  - `technology.technologyprocess.publish-server-image`: the pull request paths include `Dockerfile.dockerignore`; the workflow sets VERSION once.
+  - `technology.artifact.server-container-image`: the build labels the image with the git revision and the version.
+
+  **Done when** both descriptions match `.github/workflows/server-image.yml`.
+created: 2026-12-22T01:03:06.524Z
+modified: 2026-12-22T01:03:34.965Z
+status: committed
+baseSnapshot: v2:sha256:2e0f93c66c5f4f4fafc4fc7c0bcaee91d11f2152aab70a93b6fbad3e1ae4ec4f
+origin:
+  kind: plan
+purpose: plan

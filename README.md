@@ -65,6 +65,8 @@ docker run -d --name context-studio --restart unless-stopped --network host \
   context-studio-server
 ```
 
+Each release publishes the image, after its smoke test passes, to `ghcr.io/tinkermonkey/context-studio` (linux/amd64) as `X.Y.Z` and `latest`, so a host can `docker pull ghcr.io/tinkermonkey/context-studio:X.Y.Z` instead of building it, and run it with that name in place of `context-studio-server`.
+
 Both folders must be writable by user 10001 (`chown 10001 /srv/context-studio/*`), or start the container with `--user` and a user that owns them. A new data folder gets a `config.json` with a generated MCP token on the first start. To update, run a new container from the new image on the same folders: it migrates the databases to the new schema after copying each one to a `.bak` file beside it. `python3 local-server/scripts/check_server_image.py context-studio-server` runs the checks a release repeats: start-up migrations, the UI, health, the offline embedding model, MCP `tools/list` with the token, the Host guard, the volumes, a restart and a clean stop.
 
 ### Behind a proxy or tunnel
