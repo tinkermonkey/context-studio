@@ -53,7 +53,7 @@ technology.technologyprocess.publish-server-image:
   type: technologyprocess
   layer_id: technology
   name: Publish Server Image
-  description: "The GitHub Actions workflow .github/workflows/server-image.yml, job server-image. On a stable version tag (vX.Y.Z) it builds the Dockerfile for linux/amd64 (the Build Server Image process), runs local-server/scripts/check_server_image.py against the built image with the tag's version, and only then logs in to ghcr.io with the workflow's GITHUB_TOKEN (packages: write; no secret is added), pushes the :X.Y.Z and :latest tags and checks that an anonymous client can read the manifest, which fails the run when the package is private. On a pull request that changes the Dockerfile, its pinned packages (constraints.txt, requirements-runtime.txt), the check script or the workflow, it builds and smoke-tests the same way and pushes nothing."
+  description: "The GitHub Actions workflow .github/workflows/server-image.yml, job server-image. On a stable version tag (vX.Y.Z) it works out the version (the tag without its v), builds the Dockerfile for linux/amd64 (the Build Server Image process) with the git revision and the version as OCI labels, runs local-server/scripts/check_server_image.py against the built image with that version, and only then logs in to ghcr.io with the workflow's GITHUB_TOKEN (packages: write; no secret is added), pushes the :X.Y.Z and :latest tags and checks that an anonymous client can read the manifest, which fails the run when the package is private. On a pull request that changes the Dockerfile, Dockerfile.dockerignore, its pinned packages (constraints.txt, requirements-runtime.txt), the check script or the workflow, it builds and smoke-tests the same way and pushes nothing."
   attributes:
     documentation: "Trigger: push of a tag vX.Y.Z, or a pull request touching the image's inputs. Steps: build, smoke check, push both tags, anonymous pull check. End result: ghcr.io/tinkermonkey/context-studio:X.Y.Z and :latest, public."
   source_reference:
@@ -71,8 +71,8 @@ technology.technologyprocess.publish-server-image:
       changeset: changeset-1797900963506-pelgikdfa
   metadata:
     created_at: 2026-12-22T00:56:15.240Z
-    updated_at: 2026-12-22T00:56:15.240Z
-    version: 1
+    updated_at: 2026-12-22T01:03:34.919Z
+    version: 2
 technology.technologyprocess.refresh-dependency-constraints:
   id: 66ef70a9-3cab-45cc-b459-a53bcfd82c99
   path: technology.technologyprocess.refresh-dependency-constraints

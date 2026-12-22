@@ -199,7 +199,7 @@ technology.artifact.server-container-image:
   type: artifact
   layer_id: technology
   name: Server Container Image
-  description: "The image built by the repository's Dockerfile: python:3.14-slim with the packages of requirements-runtime.txt at the versions of constraints.txt in /opt/venv, local-server's code and migrations in /app/server, the same-origin UI build in /app/ui, and the embedding model's ONNX files in /app/model. ENTRYPOINT runs desktop_entry.py as user 10001 with --data-dir /data --log-dir /logs --port 8765 and no --exit-on-stdin-eof; /data and /logs are its only volumes; a HEALTHCHECK polls /api/v1/admin/health (it proves the process answers; the endpoint reports degraded in its body, not its status). Dockerfile.dockerignore is the build context's allow-list. A release publishes it for linux/amd64 as ghcr.io/tinkermonkey/context-studio:X.Y.Z and :latest (Publish Server Image)."
+  description: "The image built by the repository's Dockerfile: python:3.14-slim with the packages of requirements-runtime.txt at the versions of constraints.txt in /opt/venv, local-server's code and migrations in /app/server, the same-origin UI build in /app/ui, and the embedding model's ONNX files in /app/model. ENTRYPOINT runs desktop_entry.py as user 10001 with --data-dir /data --log-dir /logs --port 8765 and no --exit-on-stdin-eof; /data and /logs are its only volumes; a HEALTHCHECK polls /api/v1/admin/health (it proves the process answers; the endpoint reports degraded in its body, not its status). Dockerfile.dockerignore is the build context's allow-list. A release publishes it for linux/amd64 as ghcr.io/tinkermonkey/context-studio:X.Y.Z and :latest (Publish Server Image), labelled with the git revision and the version."
   attributes:
     artifactType: container-image
   source_reference:
@@ -208,8 +208,8 @@ technology.artifact.server-container-image:
       - file: Dockerfile
   metadata:
     created_at: 2026-12-21T23:12:33.148Z
-    updated_at: 2026-12-22T00:59:20.467Z
-    version: 3
+    updated_at: 2026-12-22T01:03:34.919Z
+    version: 4
 technology.artifact.server-image-smoke-check:
   id: 751f3e1d-ee08-424d-a065-d23aeb174f81
   path: technology.artifact.server-image-smoke-check
