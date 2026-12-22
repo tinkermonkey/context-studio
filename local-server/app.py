@@ -1061,7 +1061,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     lifespan=lifespan,
     title="Context Studio",
-    version="0.4.0",
+    version="0.4.1",
     dependencies=[Depends(refuse_unknown_query_params)],
 )
 

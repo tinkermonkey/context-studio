@@ -1,7 +1,7 @@
 {
   "name": "context-studio-app",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Context Studio desktop shell (Tauri). The window UI is served by the local server; see src-tauri/src/lib.rs.",
   "scripts": {
     "tauri": "tauri"
