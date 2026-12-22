@@ -2,7 +2,9 @@
 
 What changed in each version of Context Studio, for the person using the app or building it. Each line ends with its GitHub issue.
 
-## Unreleased
+## 0.4.2 — 2026-12-22
+
+The server exports spans: a deployed server with `telemetry.enabled` now sends request and database spans as well as logs.
 
 ### Server
 
