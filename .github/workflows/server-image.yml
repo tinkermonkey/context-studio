@@ -25,8 +25,6 @@ name: Server Image
 env:
   IMAGE: ghcr.io/tinkermonkey/context-studio
   CANDIDATE: context-studio-server:candidate
-  # The tag's version on a release, empty on a pull request
-  RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
 
 jobs:
   server-image:
@@ -40,41 +38,44 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    # VERSION is the release's version (the tag without its v); it stays unset on a pull request
+    - name: Work out the version
+      if: github.ref_type == 'tag'
+      run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
     - name: Build the image (linux/amd64)
       run: |
         docker build --tag "$CANDIDATE" \
           --label "org.opencontainers.image.revision=$GITHUB_SHA" \
-          --label "org.opencontainers.image.version=${RELEASE_TAG#v}" .
+          --label "org.opencontainers.image.version=$VERSION" .
 
     - name: Smoke-test the image
-      run: python3 local-server/scripts/check_server_image.py "$CANDIDATE" ${RELEASE_TAG:+"${RELEASE_TAG#v}"}
+      run: python3 local-server/scripts/check_server_image.py "$CANDIDATE" ${VERSION:+"$VERSION"}
 
     - name: Log in to GHCR
-      if: env.RELEASE_TAG != ''
+      if: env.VERSION != ''
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
 
     - name: Push the version tag and latest
-      if: env.RELEASE_TAG != ''
+      if: env.VERSION != ''
       run: |
-        version="${RELEASE_TAG#v}"
-        for tag in "$version" latest; do
+        for tag in "$VERSION" latest; do
           docker tag "$CANDIDATE" "$IMAGE:$tag"
           docker push "$IMAGE:$tag"
         done
 
     # A host pulls the image without a token, so an anonymous client must be able to read it
     - name: Check that the package is public
-      if: env.RELEASE_TAG != ''
+      if: env.VERSION != ''
       run: |
-        version="${RELEASE_TAG#v}"
         repository="${IMAGE#ghcr.io/}"
         token=$(curl -fsS "https://ghcr.io/token?service=ghcr.io&scope=repository:$repository:pull" | jq -r .token)
         if ! curl -fsS -o /dev/null -H "Authorization: Bearer $token" \
             -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json" \
-            "https://ghcr.io/v2/$repository/manifests/$version"; then
-          echo "::error::$IMAGE:$version was pushed but an anonymous client cannot read it. Set the package public: https://github.com/users/${GITHUB_REPOSITORY_OWNER}/packages/container/context-studio/settings (Danger Zone, Change visibility), then re-run this job."
+            "https://ghcr.io/v2/$repository/manifests/$VERSION"; then
+          echo "::error::$IMAGE:$VERSION was pushed but an anonymous client cannot read it. Set the package public: https://github.com/users/${GITHUB_REPOSITORY_OWNER}/packages/container/context-studio/settings (Danger Zone, Change visibility), then re-run this job."
           exit 1
         fi
-        echo "$IMAGE:$version and :latest are public"
+        echo "$IMAGE:$VERSION and :latest are public"
