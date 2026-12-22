@@ -17,16 +17,16 @@ from opentelemetry.exporter.otlp.proto.http.trace_exporter import (
 from opentelemetry.sdk.trace.export import SpanExporter
 
 if TYPE_CHECKING:
-    from opentelemetry.sdk._logs.export import LogExporter
+    from opentelemetry.sdk.logs.export import LogRecordExporter
 
 try:
-    from opentelemetry.exporter.otlp.proto.grpc._log_exporter import (
+    from opentelemetry.exporter.otlp.proto.grpc.log_exporter import (
         OTLPLogExporter as GRPCLogExporter,
     )
-    from opentelemetry.exporter.otlp.proto.http._log_exporter import (
+    from opentelemetry.exporter.otlp.proto.http.log_exporter import (
         OTLPLogExporter as HTTPLogExporter,
     )
-    from opentelemetry.sdk._logs.export import LogExporter
+    from opentelemetry.sdk.logs.export import LogRecordExporter
 
     OTLP_LOG_EXPORT_AVAILABLE = True
 except ImportError:
@@ -68,7 +68,7 @@ def create_span_exporter(
 
 def create_log_exporter(
     protocol: str, grpc_endpoint: str, http_endpoint: str
-) -> Optional["LogExporter"]:
+) -> Optional["LogRecordExporter"]:
     """
     Create an OTLP log exporter based on protocol.
 
@@ -78,7 +78,7 @@ def create_log_exporter(
         http_endpoint: HTTP collector endpoint URL
 
     Returns:
-        LogExporter instance, or None if creation fails or OTLP log export is unavailable
+        LogRecordExporter instance, or None if creation fails or OTLP log export is unavailable
     """
     if not OTLP_LOG_EXPORT_AVAILABLE:
         _logger.warning(
@@ -89,16 +89,16 @@ def create_log_exporter(
         return None
 
     try:
-        exporter: Optional["LogExporter"] = None
+        exporter: Optional["LogRecordExporter"] = None
         if protocol.lower() == "grpc":
-            exporter = cast("LogExporter", GRPCLogExporter(endpoint=grpc_endpoint, timeout=5))
+            exporter = cast("LogRecordExporter", GRPCLogExporter(endpoint=grpc_endpoint, timeout=5))
             _logger.debug(f"Created gRPC log exporter for {grpc_endpoint}")
         elif protocol.lower() == "http":
-            exporter = cast("LogExporter", HTTPLogExporter(endpoint=http_endpoint, timeout=5))
+            exporter = cast("LogRecordExporter", HTTPLogExporter(endpoint=http_endpoint, timeout=5))
             _logger.debug(f"Created HTTP log exporter for {http_endpoint}")
         else:
             _logger.warning(f"Unknown protocol: {protocol}, defaulting to gRPC")
-            exporter = cast("LogExporter", GRPCLogExporter(endpoint=grpc_endpoint, timeout=5))
+            exporter = cast("LogRecordExporter", GRPCLogExporter(endpoint=grpc_endpoint, timeout=5))
         return exporter
     except Exception as e:
         _logger.warning(f"Failed to create log exporter: {e}. Logs will not be exported to OTLP.")

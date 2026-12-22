@@ -2,6 +2,13 @@
 
 What changed in each version of Context Studio, for the person using the app or building it. Each line ends with its GitHub issue.
 
+## Unreleased
+
+### Server
+
+- The server exports request spans over OTLP. The FastAPI instrumentor ran in the app's lifespan, after Starlette had built its middleware stack, so it never applied and a server with `telemetry.enabled` sent logs but no spans. `app.py` now instruments the app when it creates it (only when telemetry is enabled) (#2264)
+- The SQLAlchemy instrumentor loads again and database spans are exported. `opentelemetry-instrumentation-sqlalchemy` 0.62b1 accepted SQLAlchemy below 2.1 only, and the server pins 2.1, so it refused to load with a `DependencyConflict` at start. The OpenTelemetry packages move together to SDK 1.46.2 and instrumentation 0.67b2 (0.67 is the first to accept SQLAlchemy 2.1); the log bridge uses the logging handler from `opentelemetry-instrumentation-logging`, since 1.46 removed the SDK's own, and `greenlet` is now a requirement, because the instrumentor imports `sqlalchemy.ext.asyncio`, which SQLAlchemy 2.1 no longer installs it for. An instrumentor that does not load is now logged as a failure instead of "activated" (#2264)
+
 ## 0.4.1 — 2026-12-21
 
 The first release that publishes the server image: Context Studio runs on a shared host from `ghcr.io/tinkermonkey/context-studio`, and agents reach its MCP endpoint through a gateway.

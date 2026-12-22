@@ -1,0 +1,20 @@
+id: changeset-1797972465778-hy2b3blr0
+name: 2264-server-exports-spans
+description: |-
+  Fix #2264: the deployed server exports logs over OTLP but no spans.
+
+  Cause 1: `app.py` called the FastAPI instrumentor inside `lifespan`, after Starlette built its middleware stack, so no request span was ever made. The app is now instrumented once, when it is created, when `telemetry.enabled` is true; the SQLAlchemy and httpx instrumentors stay in the lifespan (they need the engine, and patch globally).
+  Cause 2: the pinned `opentelemetry-instrumentation-sqlalchemy` 0.62b1 accepts sqlalchemy < 2.1, the server pins 2.1.10, so it refused to load (DependencyConflict). The OpenTelemetry packages move together to the release set whose SQLAlchemy instrumentor accepts 2.1 (SDK 1.46.2, instrumentation 0.67b2); that needs the log handler from `opentelemetry-instrumentation-logging` and `greenlet`.
+
+  **In scope:** `apm.span.api-request-span`, `apm.span.database-query-span`, `apm.instrumentationconfig.fast-api-sqlalchemy-httpx-instrumentation`, `apm.logprocessor.otlp-log-bridge`, `application.applicationcomponent.telemetry-lifecycle`, `technology.systemsoftware.open-telemetry-python-sdk`, and six test case sketches for `test_telemetry_spans.py`.
+
+  **Done when:** a test sends a request through the real app wiring and finds a server span in an in-memory exporter; the SQLAlchemy instrumentor loads without a DependencyConflict; changelog entry.
+
+  **Pressure test:** `changeset_brief` shows no gaps and no unwired links; `changeset_impact` reaches only the hexagonal wiring hub and its UX neighbours, none of which the change touches.
+created: 2026-12-22T20:47:45.850Z
+modified: 2026-12-22T21:09:58.027Z
+status: committed
+baseSnapshot: v2:sha256:17ca5bc0409ec0672446cae45ecf46303d0505940ca623cb64faa726b69f1ebc
+origin:
+  kind: plan
+purpose: plan

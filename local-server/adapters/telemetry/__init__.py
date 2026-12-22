@@ -2,17 +2,16 @@
 Telemetry adapter for OTLP trace and log export.
 
 Provides setup_telemetry() to initialize tracing and logging with auto-instrumentation
-for FastAPI, SQLAlchemy, and httpx. Integrates into the app lifespan.
+for SQLAlchemy and httpx, which the app lifespan activates. The FastAPI request instrumentation
+is applied by app.py when it creates the app (see instrumentors.instrument_fastapi).
 """
 
 import logging
 from typing import Optional
 
-from fastapi import FastAPI
 from sqlalchemy.engine import Engine
 
 from adapters.telemetry.instrumentors import (
-    instrument_fastapi,
     instrument_httpx,
     instrument_sqlalchemy,
 )
@@ -46,12 +45,14 @@ class TelemetryLifecycle:
             return self.provider.logger_provider
         return None
 
-    def instrument_app(self, app: FastAPI, db_engine: Optional[Engine] = None) -> bool:
+    def instrument_libraries(self, db_engine: Optional[Engine] = None) -> bool:
         """
-        Activate auto-instrumentation for FastAPI, SQLAlchemy, and httpx.
+        Activate auto-instrumentation for SQLAlchemy and httpx.
+
+        FastAPI is not here: its instrumentor must run before the app starts
+        (instrumentors.instrument_fastapi, called from app.py).
 
         Args:
-            app: FastAPI application instance
             db_engine: Optional SQLAlchemy engine for database instrumentation
 
         Returns:
@@ -62,13 +63,10 @@ class TelemetryLifecycle:
             return True
 
         try:
-            instrument_fastapi(app)
-            if db_engine:
-                instrument_sqlalchemy(db_engine)
-            instrument_httpx()
-            self._instrumented = True
-            _logger.info("All instrumentors activated")
-            return True
+            database_ok = instrument_sqlalchemy(db_engine) if db_engine else True
+            httpx_ok = instrument_httpx()
+            self._instrumented = database_ok and httpx_ok
+            return self._instrumented
         except Exception as e:
             _logger.error(f"Failed to activate instrumentors: {e}")
             return False

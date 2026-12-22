@@ -1,0 +1,14 @@
+id: changeset-1797973433552-ijh390apw
+name: extract-b8524c9..ac0a147
+description: "As-built record of #2264 (verification of 2264-server-exports-spans)."
+created: 2026-12-22T21:03:53.568Z
+modified: 2026-12-22T21:09:58.049Z
+status: recorded
+baseSnapshot: v2:sha256:17ca5bc0409ec0672446cae45ecf46303d0505940ca623cb64faa726b69f1ebc
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1797972465778-hy2b3blr0
+scope:
+  since: b8524c92
+  codeCommit: ac0a147e85311985db33a3a4727f9aa36f7f0bc3

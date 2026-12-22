@@ -5,7 +5,7 @@ apm.logprocessor.otlp-log-bridge:
   type: logprocessor
   layer_id: apm
   name: OTLP Log Bridge
-  description: Logging handler bridging Python log records to the OTLP log exporter.
+  description: Logging handler bridging Python log records to the OTLP log exporter; it extends the LoggingHandler from opentelemetry-instrumentation-logging (the SDK's own was removed in 1.46).
   attributes:
     type: batch
   source_reference:
@@ -15,8 +15,8 @@ apm.logprocessor.otlp-log-bridge:
         symbol: OTLPLogHandler
   metadata:
     created_at: 2026-11-19T15:03:42.144Z
-    updated_at: 2026-11-19T15:03:42.144Z
-    version: 1
+    updated_at: 2026-12-22T21:09:57.724Z
+    version: 2
 apm.logprocessor.rotating-file-log-processor:
   id: d6cbca7d-f1b3-4e75-b02d-4badcf3f6a2a
   path: apm.logprocessor.rotating-file-log-processor

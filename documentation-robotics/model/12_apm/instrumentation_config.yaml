@@ -5,7 +5,7 @@ apm.instrumentationconfig.fast-api-sqlalchemy-httpx-instrumentation:
   type: instrumentationconfig
   layer_id: apm
   name: FastAPI SQLAlchemy httpx Instrumentation
-  description: Auto-instrumentation of FastAPI requests, SQLAlchemy queries and httpx client calls.
+  description: Auto-instrumentation of FastAPI requests, SQLAlchemy queries and httpx client calls. FastAPI is instrumented by app.py when it creates the app (before Starlette builds its middleware stack), only when telemetry is enabled; SQLAlchemy and httpx are activated by the Telemetry Lifecycle in the lifespan. An instrumentor that does not load (a DependencyConflict) is reported as a failure.
   attributes:
     type: auto
   source_reference:
@@ -15,5 +15,5 @@ apm.instrumentationconfig.fast-api-sqlalchemy-httpx-instrumentation:
         symbol: instrument_fastapi
   metadata:
     created_at: 2026-11-19T15:03:42.143Z
-    updated_at: 2026-11-19T15:03:42.143Z
-    version: 1
+    updated_at: 2026-12-22T21:09:57.723Z
+    version: 2

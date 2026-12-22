@@ -16850,6 +16850,30 @@
   layer: testing
   targetLayer: product
   category: structural
+- source: testing.testcasesketch.a-request-makes-no-span-when-telemetry-is-disabled
+  target: apm.span.api-request-span
+  predicate: tests
+  layer: testing
+  targetLayer: apm
+  category: structural
+- source: testing.testcasesketch.a-request-makes-no-span-when-telemetry-is-disabled
+  target: application.applicationcomponent.telemetry-lifecycle
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.a-request-to-the-app-makes-a-server-span-that-reaches-the-exporter
+  target: apm.span.api-request-span
+  predicate: tests
+  layer: testing
+  targetLayer: apm
+  category: structural
+- source: testing.testcasesketch.a-request-to-the-app-makes-a-server-span-that-reaches-the-exporter
+  target: application.applicationcomponent.telemetry-lifecycle
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
 - source: testing.testcasesketch.a-second-open-reversal-is-refused
   target: motivation.requirement.proposals-are-undone-by-a-reversal-proposal
   predicate: satisfies
@@ -17966,11 +17990,35 @@
   layer: testing
   targetLayer: application
   category: structural
+- source: testing.testcasesketch.the-fast-api-instrumentor-refuses-an-app-that-has-already-started
+  target: apm.span.api-request-span
+  predicate: tests
+  layer: testing
+  targetLayer: apm
+  category: structural
+- source: testing.testcasesketch.the-fast-api-instrumentor-wraps-an-app-that-has-not-started
+  target: apm.span.api-request-span
+  predicate: tests
+  layer: testing
+  targetLayer: apm
+  category: structural
 - source: testing.testcasesketch.the-header-shows-the-package-version
   target: ux.view.app-shell-view
   predicate: tests
   layer: testing
   targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.the-sql-alchemy-instrumentor-accepts-the-pinned-sql-alchemy
+  target: apm.span.database-query-span
+  predicate: tests
+  layer: testing
+  targetLayer: apm
+  category: structural
+- source: testing.testcasesketch.the-sql-alchemy-instrumentor-loads-and-traces-queries
+  target: apm.span.database-query-span
+  predicate: tests
+  layer: testing
+  targetLayer: apm
   category: structural
 - source: testing.testcasesketch.unblock-a-delete-from-review
   target: product.feature.fix-blocked-rules-from-review

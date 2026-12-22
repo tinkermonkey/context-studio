@@ -15,13 +15,17 @@ from typing import TYPE_CHECKING, Any, Optional
 from opentelemetry import trace
 
 if TYPE_CHECKING:
-    from opentelemetry.sdk._logs import LoggerProvider as LoggerProviderType
-    from opentelemetry.sdk._logs import LoggingHandler as BaseOTLPLogHandler
+    from opentelemetry.sdk.logs import LoggerProvider as LoggerProviderType
+    from opentelemetry.instrumentation.logging.handler import (
+        LoggingHandler as BaseOTLPLogHandler,
+    )
 else:
     BaseOTLPLogHandler: Any = None
 
     try:
-        from opentelemetry.sdk._logs import LoggingHandler as BaseOTLPLogHandler
+        from opentelemetry.instrumentation.logging.handler import (
+            LoggingHandler as BaseOTLPLogHandler,
+        )
     except ImportError:
         pass
 
