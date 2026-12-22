@@ -1343,7 +1343,7 @@ application.applicationcomponent.telemetry-lifecycle:
   type: applicationcomponent
   layer_id: application
   name: Telemetry Lifecycle
-  description: Initializes and shuts down OpenTelemetry tracing and log export for the server.
+  description: Initializes and shuts down OpenTelemetry tracing and log export for the server, and activates the SQLAlchemy and httpx instrumentors in the lifespan. The FastAPI instrumentor is applied by app.py when it creates the app.
   attributes:
     type: internal
   source_reference:
@@ -1353,8 +1353,8 @@ application.applicationcomponent.telemetry-lifecycle:
         symbol: TelemetryLifecycle
   metadata:
     created_at: 2026-11-19T14:51:53.023Z
-    updated_at: 2026-11-19T14:51:53.023Z
-    version: 1
+    updated_at: 2026-12-22T21:09:57.723Z
+    version: 2
 application.applicationcomponent.ui-static-route:
   id: d7ee2e5c-a1fb-476d-befb-e7b604ca262b
   path: application.applicationcomponent.ui-static-route
