@@ -672,6 +672,27 @@ motivation.requirement.dev-server-not-reachable-from-the-lan:
     created_at: 2026-11-19T16:14:23.186Z
     updated_at: 2026-11-19T16:14:23.186Z
     version: 1
+motivation.requirement.each-release-publishes-a-tested-server-image:
+  id: 164c34c5-f6fe-4dce-a2e8-7ba3e3fcc86c
+  path: motivation.requirement.each-release-publishes-a-tested-server-image
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Each Release Publishes A Tested Server Image
+  description: "A release tag vX.Y.Z publishes the server image as ghcr.io/tinkermonkey/context-studio:X.Y.Z and :latest, and only an image that passed the smoke check is published: the image reports the tag's version, and nothing is pushed when any check fails. The package is public, so a homelab host pulls it without a token (the package's visibility is the owner's setting in GitHub, which the workflow checks with an anonymous pull and cannot change). Milestone criterion: each Context Studio release publishes a tested server image (#2251)."
+  attributes:
+    requirementType: functional
+    priority: high
+    obligation: must
+  source_reference:
+    provenance: manual
+    locations:
+      - file: .github/workflows/server-image.yml
+        symbol: server-image
+  metadata:
+    created_at: 2026-12-22T00:56:15.240Z
+    updated_at: 2026-12-22T00:56:15.240Z
+    version: 1
 motivation.requirement.every-applied-proposal-is-revertible:
   id: e8b053a1-07e6-4ab5-865e-5ec866e2267d
   path: motivation.requirement.every-applied-proposal-is-revertible

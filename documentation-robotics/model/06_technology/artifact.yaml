@@ -199,7 +199,7 @@ technology.artifact.server-container-image:
   type: artifact
   layer_id: technology
   name: Server Container Image
-  description: "The image built by the repository's Dockerfile: python:3.14-slim with the packages of requirements-runtime.txt at the versions of constraints.txt in /opt/venv, local-server's code and migrations in /app/server, the same-origin UI build in /app/ui, and the embedding model's ONNX files in /app/model. ENTRYPOINT runs desktop_entry.py as user 10001 with --data-dir /data --log-dir /logs --port 8765 and no --exit-on-stdin-eof; /data and /logs are its only volumes; a HEALTHCHECK polls /api/v1/admin/health (it proves the process answers; the endpoint reports degraded in its body, not its status). Dockerfile.dockerignore is the build context's allow-list."
+  description: "The image built by the repository's Dockerfile: python:3.14-slim with the packages of requirements-runtime.txt at the versions of constraints.txt in /opt/venv, local-server's code and migrations in /app/server, the same-origin UI build in /app/ui, and the embedding model's ONNX files in /app/model. ENTRYPOINT runs desktop_entry.py as user 10001 with --data-dir /data --log-dir /logs --port 8765 and no --exit-on-stdin-eof; /data and /logs are its only volumes; a HEALTHCHECK polls /api/v1/admin/health (it proves the process answers; the endpoint reports degraded in its body, not its status). Dockerfile.dockerignore is the build context's allow-list. A release publishes it for linux/amd64 as ghcr.io/tinkermonkey/context-studio:X.Y.Z and :latest (Publish Server Image)."
   attributes:
     artifactType: container-image
   source_reference:
@@ -208,8 +208,8 @@ technology.artifact.server-container-image:
       - file: Dockerfile
   metadata:
     created_at: 2026-12-21T23:12:33.148Z
-    updated_at: 2026-12-21T23:29:36.984Z
-    version: 2
+    updated_at: 2026-12-22T00:59:20.467Z
+    version: 3
 technology.artifact.server-image-smoke-check:
   id: 751f3e1d-ee08-424d-a065-d23aeb174f81
   path: technology.artifact.server-image-smoke-check
@@ -217,7 +217,7 @@ technology.artifact.server-image-smoke-check:
   type: artifact
   layer_id: technology
   name: Server Image Smoke Check
-  description: "local-server/scripts/check_server_image.py: runs the image with host networking and two new named volumes, and checks from inside the container: the ready line, the server's non-root uid, local.db and operations.db migrated, config.json's MCP token, the UI and a client-side route, health, the offline embedding model, MCP tools/list at /mcp and /mcp/ with the token and 401 without it, a foreign Host header refused, /data and /logs the only volumes, and a restart and a clean stop. Meant to be repeated by the release workflow (#2251) before it publishes the image."
+  description: "local-server/scripts/check_server_image.py IMAGE [VERSION]: runs the image with host networking and two new named volumes, and checks from inside the container: the ready line, the server's non-root uid, local.db and operations.db migrated, config.json's MCP token, the UI and a client-side route, health, that /openapi.json reports VERSION when one is given (the release workflow passes the tag's version, so a tag that does not match the code's version publishes nothing), the offline embedding model, MCP tools/list at /mcp and /mcp/ with the token and 401 without it, a foreign Host header refused, /data and /logs the only volumes, and a restart and a clean stop. Run by the Publish Server Image workflow before it pushes the image (#2251)."
   attributes:
     artifactType: script
   source_reference:
@@ -226,8 +226,8 @@ technology.artifact.server-image-smoke-check:
       - file: local-server/scripts/check_server_image.py
   metadata:
     created_at: 2026-12-21T23:12:33.148Z
-    updated_at: 2026-12-21T23:29:36.984Z
-    version: 2
+    updated_at: 2026-12-22T00:59:20.467Z
+    version: 3
 technology.artifact.ui-api-origin-marker:
   id: 706f14b1-ed77-44a9-807d-127cfe7e7489
   path: technology.artifact.ui-api-origin-marker

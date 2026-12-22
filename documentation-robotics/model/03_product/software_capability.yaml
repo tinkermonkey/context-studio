@@ -177,7 +177,7 @@ product.softwarecapability.server-container-image:
   type: softwarecapability
   layer_id: product
   name: Server Container Image
-  description: "Context Studio's server as a container image for a shared host (#2250): the UI, the embedding model and the pinned packages in one image that a homelab runs with host networking and a data folder, reached through a proxy or tunnel that sends a loopback Host header (README: Running the server behind a proxy or tunnel, #2252). Publishing belongs to the release workflow (#2251)."
+  description: "Context Studio's server as a container image for a shared host (#2250): the UI, the embedding model and the pinned packages in one image that a homelab runs with host networking and a data folder, reached through a proxy or tunnel that sends a loopback Host header (README: Running the server behind a proxy or tunnel, #2252). Each release publishes a smoke-tested image to ghcr.io/tinkermonkey/context-studio as X.Y.Z and latest (the release workflow, #2251)."
   attributes:
     status: developing
   source_reference:
@@ -186,8 +186,8 @@ product.softwarecapability.server-container-image:
       - file: README.md
   metadata:
     created_at: 2026-12-21T23:12:36.038Z
-    updated_at: 2026-12-21T23:12:36.038Z
-    version: 1
+    updated_at: 2026-12-22T00:59:20.467Z
+    version: 2
 product.softwarecapability.source-extraction:
   id: 786701ae-142e-480f-a40e-f5bfd9bdb3b3
   path: product.softwarecapability.source-extraction
