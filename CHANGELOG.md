@@ -2,6 +2,12 @@
 
 What changed in each version of Context Studio, for the person using the app or building it. Each line ends with its GitHub issue.
 
+## Unreleased
+
+### Server
+
+- The background run executor's idle poll makes no spans. A worker looking for a pending run no longer exports a SQLite `connect` and `SELECT` span every 2 seconds (about 40,000 spans a day on an idle instance): the claim runs with OpenTelemetry instrumentation suppressed. The run it claims still exports its spans, as does every request (#2275)
+
 ## 0.4.3 — 2026-12-23
 
 The UI moves to Heimdall 0.27.0's document-flow `ShellLayout`, and the health check stops filling the traces with spans.

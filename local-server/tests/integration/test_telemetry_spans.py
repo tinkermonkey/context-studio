@@ -103,6 +103,80 @@ print(json.dumps(statuses))
 """
 
 
+# The run executor with a fake run repository whose claim queries the instrumented engine, as the
+# real one does, and a run that queries it too. QUEUED holds, per poll, how many runs are waiting;
+# the statements of the spans exported after each poll are reported.
+EXECUTOR_CHILD_SCRIPT = """
+import asyncio
+import json
+from types import SimpleNamespace
+from unittest import mock
+
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+from sqlalchemy import create_engine, text
+
+import app as server
+from adapters.pipelines.run_executor import BackgroundRunExecutor
+from adapters.telemetry import setup_telemetry
+from adapters.telemetry.instrumentors import instrument_sqlalchemy
+
+exporter = InMemorySpanExporter()
+with mock.patch("adapters.telemetry.provider_setup.create_span_exporter", return_value=exporter):
+    telemetry = setup_telemetry(server.settings.telemetry)
+
+engine = create_engine("sqlite:///" + TMP_DB)
+assert instrument_sqlalchemy(engine)
+queue = []
+
+
+class FakeRuns:
+    def claim_next_pending(self):
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 'claim'"))
+        return (queue.pop(), {}) if queue else None
+
+
+executor = BackgroundRunExecutor(
+    FakeRuns(), mock.MagicMock(), mock.MagicMock(), mock.MagicMock(), mock.MagicMock(), None
+)
+
+
+async def run_pipeline(run, input_data):
+    with engine.connect() as connection:
+        connection.execute(text("SELECT 'run work'"))
+
+
+executor._run_pipeline = run_pipeline
+
+
+def exported():
+    telemetry.provider.tracer_provider.force_flush()
+    found = [span.name for span in exporter.get_finished_spans()]
+    statements = [
+        str(value)
+        for span in exporter.get_finished_spans()
+        for key, value in span.attributes.items()
+        if "statement" in key or "query" in key
+    ]
+    exporter.clear()
+    return {"names": found, "statements": statements}
+
+
+async def poll():
+    claimed = executor._claim(asyncio.get_running_loop())
+    if claimed is not None:
+        await executor._execute(*claimed)
+
+
+outcome = {}
+for index, queued in enumerate(QUEUED):
+    queue[:] = [SimpleNamespace(id="run", pipeline_type="x", batch_run_id="batch")] * queued
+    asyncio.run(poll())
+    outcome[index] = exported()
+print(json.dumps(outcome))
+"""
+
+
 def run_child(tmp_path: Path, telemetry: dict, script: str = CHILD_SCRIPT) -> dict:
     config_path = tmp_path / "config.json"
     config_path.write_text(json.dumps({"telemetry": telemetry}))
@@ -199,3 +273,33 @@ def test_another_request_still_exports_server_and_database_spans(tmp_path: Path)
     spans = outcome["/other-request spans"]
     assert [span["name"] for span in spans if span["kind"] == "SERVER"] == ["GET /other-request"]
     assert any(span["kind"] == "CLIENT" and "SELECT" in span["name"] for span in spans)
+
+
+def run_executor_child(tmp_path: Path, queued: list[int]) -> dict:
+    script = EXECUTOR_CHILD_SCRIPT.replace("TMP_DB", repr(str(tmp_path / "executor.db"))).replace(
+        "QUEUED", repr(queued)
+    )
+    return run_child(
+        tmp_path,
+        {"enabled": True, "export_logs": False, "service_name": "context-studio-test"},
+        script,
+    )
+
+
+NOTHING = {"names": [], "statements": []}
+
+
+def test_an_idle_executor_poll_exports_no_span(tmp_path: Path) -> None:
+    """The claim's connect and SELECT, every poll_seconds for as long as the server is up (#2275)."""
+    outcome = run_executor_child(tmp_path, [0, 0, 0])
+
+    assert outcome == {"0": NOTHING, "1": NOTHING, "2": NOTHING}
+
+
+def test_a_claimed_run_still_exports_its_spans(tmp_path: Path) -> None:
+    outcome = run_executor_child(tmp_path, [0, 1, 0])
+
+    assert outcome["0"] == NOTHING
+    assert any("run work" in statement for statement in outcome["1"]["statements"])
+    assert not any("claim" in statement for statement in outcome["1"]["statements"])
+    assert outcome["2"] == NOTHING
