@@ -119,6 +119,25 @@ testing.testcasesketch.a-forced-re-split-supersedes-judged-claims:
     created_at: 2026-12-05T13:11:08.313Z
     updated_at: 2026-12-05T13:11:08.313Z
     version: 1
+testing.testcasesketch.a-health-request-exports-no-span-of-any-kind:
+  id: 2f2849e8-f347-4f45-bbb4-263734e0cafb
+  path: testing.testcasesketch.a-health-request-exports-no-span-of-any-kind
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: A health request exports no span of any kind
+  description: Through the real app, GET /api/v1/admin/health, /health/database and /health/nlp export no span, server or database.
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/test_telemetry_spans.py
+        symbol: test_a_health_request_exports_no_span
+  metadata:
+    created_at: 2026-12-23T11:32:00.069Z
+    updated_at: 2026-12-23T11:32:00.069Z
+    version: 1
 testing.testcasesketch.a-non-english-source-is-reported-not-skipped:
   id: b4c58b5e-aa33-40c9-b66b-6828d2f0d31f
   path: testing.testcasesketch.a-non-english-source-is-reported-not-skipped
@@ -356,6 +375,25 @@ testing.testcasesketch.an-edited-end-names-an-element-by-its-ref:
   metadata:
     created_at: 2026-11-24T13:18:56.353Z
     updated_at: 2026-11-24T13:18:56.353Z
+    version: 1
+testing.testcasesketch.another-request-still-exports-its-server-span-and-database-spans:
+  id: c520136c-a750-471d-8285-25d86eee16b5
+  path: testing.testcasesketch.another-request-still-exports-its-server-span-and-database-spans
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Another request still exports its server span and database spans
+  description: With the local engine instrumented, a request that queries the database exports its SERVER span and the SQLAlchemy client spans, beside a health request that exports none.
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/test_telemetry_spans.py
+        symbol: test_another_request_still_exports_server_and_database_spans
+  metadata:
+    created_at: 2026-12-23T11:32:00.070Z
+    updated_at: 2026-12-23T11:32:00.070Z
     version: 1
 testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names:
   id: 7e8cca0a-5463-477b-9ea0-a0d16c369196
