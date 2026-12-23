@@ -610,6 +610,26 @@ product.milestone.n-0-4-0-leaner-extraction-easier-review:
     created_at: 2026-12-21T16:10:23.414Z
     updated_at: 2026-12-21T20:54:17.669Z
     version: 2
+product.milestone.n-0-4-3-heimdalls-shell-layout-quieter-traces:
+  id: e2419ab2-c7a4-48a1-9491-2fc551b9f48f
+  path: product.milestone.n-0-4-3-heimdalls-shell-layout-quieter-traces
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: 0.4.3 — Heimdall's ShellLayout, quieter traces
+  description: "A patch release: the UI is on Heimdall's document-flow ShellLayout, and the shared instance's traces show real work rather than health-check noise."
+  attributes:
+    status: active
+    documentation: |-
+      A patch release: the UI is on Heimdall's document-flow ShellLayout, and the shared instance's traces show real work rather than health-check noise. Follows Shared Context Studio on the latest release. GitHub milestone 36.
+
+      - [ ] The UI runs on Heimdall's document-flow ShellLayout
+      - [ ] Health checks make no spans; other requests still do
+      - [ ] 0.4.3 is published and runs on the shared instance
+  metadata:
+    created_at: 2026-12-23T11:29:18.551Z
+    updated_at: 2026-12-23T11:29:18.551Z
+    version: 1
 product.milestone.navigation-and-entity-pages:
   id: 56dd6ec0-60f8-48fb-ad06-fce97ea12554
   path: product.milestone.navigation-and-entity-pages
@@ -909,18 +929,17 @@ product.milestone.shared-context-studio-on-the-latest-release:
   name: Shared Context Studio on the latest release
   description: One shared Context Studio, on the latest release, runs on t5610 and agents reach it from any session through connectors.austinsand.com, so Context Studio work no longer depends on one MacBook.
   attributes:
-    status: active
+    status: completed
     documentation: |-
-      One shared Context Studio, on the latest release, runs on t5610 and agents reach it from any session through connectors.austinsand.com, so Context Studio work no longer depends on one MacBook. GitHub milestone 35.
+      One shared Context Studio, on the latest release, runs on t5610 and agents reach it from any session through connectors.austinsand.com, so Context Studio work no longer depends on one MacBook. GitHub milestone 35, closed. Reached 2026-12-22.
 
-      Criteria:
-      - Each Context Studio release publishes a tested server image
-      - The homelab runs the latest release on t5610, updates it after each release and rolls back on a failed health check
-      - The shared workspace is backed up nightly, and its health, logs and traces are in Elasticsearch
-      - Agents reach it through connectors.austinsand.com, and only the owner reaches its UI, through Cloudflare Access
-      - The shared workspace holds the DR spec and House taxonomies
-      - The practice uses the shared instance for Context Studio work
+      - [x] Each Context Studio release publishes a tested server image
+      - [x] The homelab runs the latest release on t5610, updates it after each release and rolls back on a failed health check
+      - [x] The shared workspace is backed up nightly, and its health, logs and traces are in Elasticsearch
+      - [x] Agents reach it through connectors.austinsand.com, and only the owner reaches its UI, through Cloudflare Access
+      - [x] The shared workspace holds the DR spec and House taxonomies
+      - [x] The practice uses the shared instance for Context Studio work
   metadata:
     created_at: 2026-12-21T20:53:57.695Z
-    updated_at: 2026-12-21T20:53:57.695Z
-    version: 1
+    updated_at: 2026-12-23T11:14:10.451Z
+    version: 2

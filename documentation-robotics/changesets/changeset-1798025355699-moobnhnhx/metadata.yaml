@@ -1,0 +1,10 @@
+id: changeset-1798025355699-moobnhnhx
+name: house-milestones-2026-12-22-0-4-3-added
+description: 'Mirror House''s new milestone "0.4.3 — Heimdall''s ShellLayout, quieter traces" (active, GitHub milestone 36): added as active, with `precedes` from product.milestone.shared-context-studio-on-the-latest-release (House: it follows that milestone).'
+created: 2026-12-23T11:29:15.717Z
+modified: 2026-12-23T11:29:28.820Z
+status: committed
+baseSnapshot: v2:sha256:965280753e7d1e3012da60b0297286e9fbc77918acf47108e1cf11112e982b1e
+origin:
+  kind: plan
+purpose: plan

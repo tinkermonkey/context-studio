@@ -14632,6 +14632,11 @@
   targetLayer: motivation
   category: structural
 - source: product.milestone.shared-context-studio-on-the-latest-release
+  target: product.milestone.n-0-4-3-heimdalls-shell-layout-quieter-traces
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.shared-context-studio-on-the-latest-release
   target: motivation.requirement.each-release-publishes-a-tested-server-image
   predicate: satisfies
   layer: product
