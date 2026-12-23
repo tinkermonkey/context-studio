@@ -32,7 +32,7 @@ This directory contains comprehensive technical documentation for Context Studio
 
 ## Feature Inventory Summary
 
-**Version:** 0.4.2
+**Version:** 0.4.3
 **Last Updated:** 2026-12-21
 **Status:** Beta (Backend), Alpha (Frontend), macOS desktop app (not yet notarized)
 

@@ -1,6 +1,6 @@
 [package]
 name = "context-studio-app"
-version = "0.4.2"
+version = "0.4.3"
 description = "Context Studio desktop shell"
 authors = ["tinkermonkey"]
 edition = "2021"
