@@ -2,6 +2,12 @@
 
 What changed in each version of Context Studio, for the person using the app or building it. Each line ends with its GitHub issue.
 
+## Unreleased
+
+### Server
+
+- The health check makes no spans. `GET /api/v1/admin/health` and the routes under it are excluded from request tracing, and the database probe behind them runs with OpenTelemetry instrumentation suppressed, so the container health check and monitoring no longer fill the traces with SQLite `connect` and `SELECT` spans (about 52,000 of 62,700 spans a day on the shared instance). Every other request still exports its server span and database spans (#2269)
+
 ## 0.4.2 — 2026-12-22
 
 The server exports spans: a deployed server with `telemetry.enabled` now sends request and database spans as well as logs.
