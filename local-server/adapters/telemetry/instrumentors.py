@@ -19,6 +19,12 @@ from sqlalchemy.engine import Engine
 
 _logger = logging.getLogger(__name__)
 
+# The health routes (/api/v1/admin/health and every route under it) make no spans: the container
+# health check and monitoring call them every few seconds, and their database probe was most of
+# a day's spans (#2269). A regular expression, as FastAPIInstrumentor's excluded_urls takes it;
+# it matches the path, with or without a query string, and not a path that merely starts with it.
+HEALTH_URL_PATTERN = r"/api/v1/admin/health(/|$|\?)"
+
 
 def _activate(instrumentor: BaseInstrumentor, name: str, **kwargs) -> bool:
     """
@@ -39,6 +45,10 @@ def instrument_fastapi(app: FastAPI) -> bool:
     """
     Instrument a FastAPI application for tracing.
 
+    Requests to the health routes (HEALTH_URL_PATTERN) make no server span. Their database probe
+    is silenced where it runs (adapters/metrics/system_collector.py), since a database span with
+    no server span above it would be exported as a trace of its own.
+
     Must run before the app serves its first request or starts its lifespan: the
     instrumentor wraps the middleware stack Starlette builds then, and a stack that is
     already built is never wrapped, so no request span would be made.
@@ -53,7 +63,7 @@ def instrument_fastapi(app: FastAPI) -> bool:
         _logger.error("FastAPI app already started; its requests will not make spans")
         return False
     try:
-        FastAPIInstrumentor.instrument_app(app)
+        FastAPIInstrumentor.instrument_app(app, excluded_urls=HEALTH_URL_PATTERN)
         _logger.info("FastAPI instrumentation activated")
         return True
     except Exception as e:

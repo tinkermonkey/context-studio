@@ -51,11 +51,63 @@ print(json.dumps({
 """
 
 
-def run_child(tmp_path: Path, telemetry: dict) -> dict:
+# The same, with the local engine instrumented and the admin service built on it, as the lifespan
+# wires them, so a health request runs its real database probe. /other-request is a route added
+# for the test that queries the same engine: the request whose spans must still be exported.
+HEALTH_CHILD_SCRIPT = """
+import json
+from unittest import mock
+
+from fastapi.testclient import TestClient
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+from sqlalchemy import create_engine, text
+
+import app as server
+from adapters.metrics.system_collector import SystemMetricsCollector
+from adapters.telemetry import setup_telemetry
+from adapters.telemetry.instrumentors import instrument_sqlalchemy
+from adapters.web.dependencies import get_admin_service
+from domain.admin.services import AdminService
+
+exporter = InMemorySpanExporter()
+with mock.patch("adapters.telemetry.provider_setup.create_span_exporter", return_value=exporter):
+    telemetry = setup_telemetry(server.settings.telemetry)
+
+engine = create_engine("sqlite:///" + TMP_DB)
+assert instrument_sqlalchemy(engine)
+admin_service = AdminService(
+    SystemMetricsCollector(mock.MagicMock(), mock.MagicMock(), mock.MagicMock(), engine, 0.0),
+    mock.MagicMock(),
+)
+server.app.dependency_overrides[get_admin_service] = lambda: admin_service
+
+
+@server.app.get("/other-request")
+def other_request():
+    with engine.connect() as connection:
+        connection.execute(text("SELECT 2"))
+    return {}
+
+
+client = TestClient(server.app, base_url="http://127.0.0.1:8000")
+statuses = {}
+for path in REQUEST_PATHS:
+    statuses[path] = client.get(path).status_code
+    telemetry.provider.tracer_provider.force_flush()
+    statuses[path + " spans"] = [
+        {"name": span.name, "kind": span.kind.name}
+        for span in exporter.get_finished_spans()
+    ]
+    exporter.clear()
+print(json.dumps(statuses))
+"""
+
+
+def run_child(tmp_path: Path, telemetry: dict, script: str = CHILD_SCRIPT) -> dict:
     config_path = tmp_path / "config.json"
     config_path.write_text(json.dumps({"telemetry": telemetry}))
     result = subprocess.run(
-        [sys.executable, "-c", CHILD_SCRIPT],
+        [sys.executable, "-c", script],
         cwd=SERVER_ROOT,
         env={"CONFIG_PATH": str(config_path), "PATH": ""},
         capture_output=True,
@@ -114,3 +166,36 @@ def test_the_sqlalchemy_instrumentor_loads_and_traces_queries() -> None:
     finally:
         SQLAlchemyInstrumentor().uninstrument()
         engine.dispose()
+
+
+HEALTH_PATHS = ["/api/v1/admin/health", "/api/v1/admin/health/database", "/api/v1/admin/health/nlp"]
+
+
+def run_health_child(tmp_path: Path, paths: list[str]) -> dict:
+    script = HEALTH_CHILD_SCRIPT.replace("TMP_DB", repr(str(tmp_path / "probe.db"))).replace(
+        "REQUEST_PATHS", repr(paths)
+    )
+    return run_child(
+        tmp_path,
+        {"enabled": True, "export_logs": False, "service_name": "context-studio-test"},
+        script,
+    )
+
+
+def test_a_health_request_exports_no_span(tmp_path: Path) -> None:
+    """Neither the server span nor the probe's connect and SELECT spans (#2269)."""
+    outcome = run_health_child(tmp_path, HEALTH_PATHS)
+
+    for path in HEALTH_PATHS:
+        assert outcome[path] == 200, path
+        assert outcome[path + " spans"] == [], path
+
+
+def test_another_request_still_exports_server_and_database_spans(tmp_path: Path) -> None:
+    outcome = run_health_child(tmp_path, ["/api/v1/admin/health", "/other-request"])
+
+    assert outcome["/api/v1/admin/health spans"] == []
+    assert outcome["/other-request"] == 200
+    spans = outcome["/other-request spans"]
+    assert [span["name"] for span in spans if span["kind"] == "SERVER"] == ["GET /other-request"]
+    assert any(span["kind"] == "CLIENT" and "SELECT" in span["name"] for span in spans)

@@ -1,0 +1,10 @@
+id: changeset-1798025504159-xmombcwo2
+name: 2269-health-check-makes-no-spans
+description: The health routes (/api/v1/admin/health and below) make no server span, and the database probe behind them makes no database span; every other request still does (#2269).
+created: 2026-12-23T11:31:44.188Z
+modified: 2026-12-23T11:51:22.420Z
+status: committed
+baseSnapshot: v2:sha256:56e655afafd17e9007ebc5b370d10351ca22d226983d124285f6020f776072e9
+origin:
+  kind: plan
+purpose: plan

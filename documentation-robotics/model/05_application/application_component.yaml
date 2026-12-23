@@ -1324,7 +1324,7 @@ application.applicationcomponent.system-metrics-collector-adapter:
   type: applicationcomponent
   layer_id: application
   name: System Metrics Collector Adapter
-  description: Infrastructure adapter implementing the MetricsCollector port — aggregates health status from LLM providers, NLP pipeline, embedding model, and SQLite database connectivity; tracks service uptime
+  description: Infrastructure adapter implementing the MetricsCollector port — aggregates health status from LLM providers, NLP pipeline, embedding model, and SQLite database connectivity; tracks service uptime. Its database probe runs with OpenTelemetry instrumentation suppressed, so the health check makes no database spans (#2269).
   attributes:
     type: service-component
   source_reference:
@@ -1334,8 +1334,8 @@ application.applicationcomponent.system-metrics-collector-adapter:
         symbol: SystemMetricsCollector
   metadata:
     created_at: 2026-05-07T22:15:29.257Z
-    updated_at: 2026-05-07T22:15:29.257Z
-    version: 1
+    updated_at: 2026-12-23T11:51:22.160Z
+    version: 2
 application.applicationcomponent.telemetry-lifecycle:
   id: 21d6ab74-dceb-4a94-b888-791d47a96c16
   path: application.applicationcomponent.telemetry-lifecycle

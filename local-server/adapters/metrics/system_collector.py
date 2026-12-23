@@ -9,6 +9,7 @@ handled by AdminService.check_health().
 from datetime import datetime, timezone
 from types import MappingProxyType
 
+from opentelemetry.instrumentation.utils import suppress_instrumentation
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
@@ -72,11 +73,15 @@ class SystemMetricsCollector:
         """
         Check database connectivity by executing a simple query.
 
+        The probe runs on every health check, every few seconds, so it is not traced: its
+        connect and SELECT 1 would be most of the server's spans (#2269). Suppression is
+        scoped to this block and to the thread that runs it.
+
         Returns:
             True if database is accessible, False otherwise
         """
         try:
-            with self._db_engine.connect() as connection:
+            with suppress_instrumentation(), self._db_engine.connect() as connection:
                 connection.execute(text("SELECT 1"))
             return True
         except SQLAlchemyError as e:
