@@ -286,7 +286,7 @@ def run_executor_child(tmp_path: Path, queued: list[int]) -> dict:
     )
 
 
-NOTHING = {"names": [], "statements": []}
+NOTHING: dict[str, list[str]] = {"names": [], "statements": []}
 
 
 def test_an_idle_executor_poll_exports_no_span(tmp_path: Path) -> None:
