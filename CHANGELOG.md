@@ -2,7 +2,9 @@
 
 What changed in each version of Context Studio, for the person using the app or building it. Each line ends with its GitHub issue.
 
-## Unreleased
+## 0.4.3 — 2026-12-23
+
+The UI moves to Heimdall 0.27.0's document-flow `ShellLayout`, and the health check stops filling the traces with spans.
 
 ### Server
 

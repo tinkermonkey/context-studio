@@ -1,0 +1,9 @@
+id: changeset-1798032032605-2145fhkgn
+name: 2270-model-states-version-0-4-3
+description: "The model states version 0.4.3: API info, OpenAPI document and SPA elements."
+created: 2026-12-23T13:20:32.624Z
+status: committed
+baseSnapshot: v2:sha256:55bd52ab5723f46b9f98694b44fe080dc98b364bd65d2f93cc62c3d78ce98349
+origin:
+  kind: plan
+purpose: plan
