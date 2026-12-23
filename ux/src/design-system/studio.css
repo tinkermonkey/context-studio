@@ -537,7 +537,7 @@ select.input {
    stacking context. */
 .split-2__inspector {
   position: sticky;
-  top: calc(var(--shell-sticky-top, 0px) + var(--inspector-gutter));
+  top: calc(var(--page-sticky-top, var(--shell-sticky-top, 0px)) + var(--inspector-gutter));
   z-index: 3;
   display: flex;
   flex-direction: column;
@@ -2080,11 +2080,20 @@ body.dark-canvas .hierarchy-row--has-individuals .hierarchy-row__meta {
   grid-template-columns: minmax(0, 1fr) 400px;
 }
 
+/* The pane is the scroller here and already starts below the topbar, so sticky
+   offsets measured from the shell chrome would leave a gap above them. The
+   top spacing is a ::before, not padding, so a sticky top of 0 is the pane's edge. */
 .app-chat-layout--fill > .app-chat-layout__page {
+  --page-sticky-top: 0px;
   min-width: 0;
   min-height: 0;
   overflow: auto;
-  padding: 22px 26px 32px;
+  padding: 0 26px 32px;
+}
+.app-chat-layout--fill > .app-chat-layout__page::before {
+  content: "";
+  display: block;
+  height: 22px;
 }
 
 .chat-panel {

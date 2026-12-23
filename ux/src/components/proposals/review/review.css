@@ -1318,7 +1318,7 @@
     .proposal-review > .review-pane--inspector,
     .proposal-review__empty {
       position: sticky;
-      top: calc(var(--shell-sticky-top, 0px) + var(--inspector-gutter, 16px));
+      top: calc(var(--page-sticky-top, var(--shell-sticky-top, 0px)) + var(--inspector-gutter, 16px));
       max-height: var(--split-pane-max-height);
       overflow-y: auto;
     }
@@ -2077,7 +2077,7 @@
 
   .wide-diff__panel {
     position: sticky;
-    top: var(--shell-sticky-top, 0px);
+    top: var(--page-sticky-top, var(--shell-sticky-top, 0px));
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -2269,6 +2269,7 @@
   /* ---- Focus mode (#1978): the source, list and inspector cover the window ---- */
   /* Over the shell, under dialogs (200), drawers and toasts; overlays portaled to the body stay above. */
   .proposal-review.proposal-review--focus {
+    --page-sticky-top: 0px;
     position: fixed;
     inset: 0;
     z-index: 150;

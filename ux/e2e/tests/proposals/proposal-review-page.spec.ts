@@ -806,7 +806,19 @@ test.describe("Proposal review against the source", () => {
     // window between the topbar and statusbar, so they fit on screen once scrolled to.
     await expect(page.getByTestId("review-inspector")).toBeVisible();
     const panes = await page.getByTestId("proposal-review").boundingBox();
-    expect(panes!.height).toBeLessThanOrEqual(800);
+    // Resolve the shell's own chrome heights (calc() custom properties) with a probe.
+    const visible = await page.evaluate(() => {
+      const shell = document.querySelector(".shell-layout")!;
+      const probe = document.createElement("div");
+      probe.style.cssText =
+        "position:absolute;visibility:hidden;height:calc(var(--shell-sticky-top, 0px) + var(--shell-statusbar-h, 0px))";
+      shell.appendChild(probe);
+      const chrome = probe.getBoundingClientRect().height;
+      probe.remove();
+      return window.innerHeight - chrome;
+    });
+    expect(visible).toBeLessThan(780);
+    expect(panes!.height).toBeLessThanOrEqual(visible);
 
     // Focus mode: the three columns cover the window and Correct is on screen.
     const review = page.getByTestId("proposal-review");
