@@ -1,0 +1,10 @@
+id: changeset-1798024440608-h1tygnzoo
+name: house-milestones-2026-12-22-shared-context-studio-reached
+description: "Mirror House's reached milestone: product.milestone.shared-context-studio-on-the-latest-release: active → completed, reached 2026-12-22, all six criteria met, GitHub milestone 35 closed. House records no waits_for on it (it follows 0.4.0, already reached), so no precedes link."
+created: 2026-12-23T11:14:00.622Z
+modified: 2026-12-23T11:14:10.490Z
+status: committed
+baseSnapshot: v2:sha256:56e655afafd17e9007ebc5b370d10351ca22d226983d124285f6020f776072e9
+origin:
+  kind: plan
+purpose: plan
