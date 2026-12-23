@@ -38,6 +38,25 @@ testing.testcasesketch.a-bulk-filter-is-refused-when-it-matches-nothing-or-overl
     created_at: 2026-12-14T12:33:12.982Z
     updated_at: 2026-12-14T12:33:12.982Z
     version: 1
+testing.testcasesketch.a-claimed-run-still-exports-its-spans:
+  id: 1a5767c1-6cfd-468a-910c-41226c94f29a
+  path: testing.testcasesketch.a-claimed-run-still-exports-its-spans
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: A claimed run still exports its spans
+  description: A run the executor claims exports the spans its work makes, beside polls that export none.
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/test_telemetry_spans.py
+        symbol: test_a_claimed_run_still_exports_its_spans
+  metadata:
+    created_at: 2026-12-23T15:14:06.148Z
+    updated_at: 2026-12-23T15:14:06.148Z
+    version: 1
 testing.testcasesketch.a-decided-element-is-reopened-then-split:
   id: 118c6335-56f1-4a2a-9420-c76e44eecc3c
   path: testing.testcasesketch.a-decided-element-is-reopened-then-split
@@ -375,6 +394,25 @@ testing.testcasesketch.an-edited-end-names-an-element-by-its-ref:
   metadata:
     created_at: 2026-11-24T13:18:56.353Z
     updated_at: 2026-11-24T13:18:56.353Z
+    version: 1
+testing.testcasesketch.an-idle-executor-poll-exports-no-span:
+  id: 8c8ce61f-6959-41d3-a09b-60f2f7d9fa54
+  path: testing.testcasesketch.an-idle-executor-poll-exports-no-span
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: An idle executor poll exports no span
+  description: A worker polling an empty queue exports no span, connect or SELECT.
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/test_telemetry_spans.py
+        symbol: test_an_idle_executor_poll_exports_no_span
+  metadata:
+    created_at: 2026-12-23T15:14:06.148Z
+    updated_at: 2026-12-23T15:14:06.148Z
     version: 1
 testing.testcasesketch.another-request-still-exports-its-server-span-and-database-spans:
   id: c520136c-a750-471d-8285-25d86eee16b5
