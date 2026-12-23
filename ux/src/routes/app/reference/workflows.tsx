@@ -300,7 +300,7 @@ export function WorkflowsPageWrapper() {
       />
 
       <Modal
-        isOpen={showCreateModal}
+        open={showCreateModal}
         onClose={() => setShowCreateModal(false)}
         title={COPY.createWorkflowModalTitle}
         data-testid="workflow-create-modal"

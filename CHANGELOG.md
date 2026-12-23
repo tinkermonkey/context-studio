@@ -8,6 +8,12 @@ What changed in each version of Context Studio, for the person using the app or 
 
 - The health check makes no spans. `GET /api/v1/admin/health` and the routes under it are excluded from request tracing, and the database probe behind them runs with OpenTelemetry instrumentation suppressed, so the container health check and monitoring no longer fill the traces with SQLite `connect` and `SELECT` spans (about 52,000 of 62,700 spans a day on the shared instance). Every other request still exports its server span and database spans (#2269)
 
+### Interface
+
+- The UI runs on Heimdall 0.27.0's `ShellLayout`, which is an ordinary web page: the window scrolls, not the canvas, and the titlebar, topbar, statusbar and sidebar stay in view. Table headers and the schema inspector stick under the topbar, find in page and the keyboard scroll the whole page, and the router restores scroll position. The graph pages and any page with the chat panel docked fill the window and scroll their own regions (#2240)
+- The proposal review's source and list panes fill the window between the topbar and statusbar in CSS, without measuring the page (#2240)
+- The command palette takes its text from the app through Heimdall's own `query` prop, since 0.26.0 draws the palette in a portal (#2240)
+
 ## 0.4.2 — 2026-12-22
 
 The server exports spans: a deployed server with `telemetry.enabled` now sends request and database spans as well as logs.

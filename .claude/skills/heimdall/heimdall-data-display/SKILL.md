@@ -1,6 +1,6 @@
 ---
 name: heimdall-data-display
-description: Heimdall component guide for Data Display: StatTile, StatGrid, Table, KVGrid, InspectorPanel, ResultCard, AssetCard, AssetGrid, MapCanvas
+description: Heimdall component guide for Data Display: StatTile, StatGrid, Table, Pagination, KVGrid, InspectorPanel, ResultCard, AssetCard, AssetGrid, MapCanvas, EmptyState
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -102,10 +102,10 @@ import { StatGrid } from '@tinkermonkey/heimdall-ui'
 
 ## Table
 
-Generic data table with sortable headers, checkbox selection, clickable rows and custom cell rendering.
+Generic data table with sortable headers, checkbox selection, clickable rows, a loading state and custom cell rendering.
 
 ```tsx
-import { Table, type Column } from '@tinkermonkey/heimdall-ui'
+import { Table, type Column, type TableSort } from '@tinkermonkey/heimdall-ui'
 ```
 
 ### Props
@@ -118,10 +118,22 @@ import { Table, type Column } from '@tinkermonkey/heimdall-ui'
 | `selectable` | `boolean` | `false` | Adds a checkbox column and select-all header |
 | `selectedRows` | `(string \| number)[]` | `[]` | Selected row keys (controlled) |
 | `onSelectRows` | `(rowKeys: (string \| number)[]) => void` | — | Called with the next selected keys |
-| `onRowClick` | `(row: T, rowKey: string \| number) => void` | — | Makes rows clickable and focusable |
-| `onSort` | `(key: string, direction: 'asc' \| 'desc' \| null) => void` | — | Called when a sortable header is activated |
-| `emptyState` | `ReactNode` | — | Single full-width row shown when `data` is empty |
+| `onRowClick` | `(row: T, rowKey: string \| number, event?: MouseEvent) => void` | — | Makes rows clickable and focusable. For a row with `rowHref`, called for plain clicks only, with the event |
+| `rowHref` | `(row: T, index: number) => string \| undefined` | — | Makes a row a real link: an anchor in the first data cell covers the row and is its tab stop. Return `undefined` for a row with no link |
+| `sort` | `TableSort \| null` | — | The sorted column and direction (controlled); `null` is no sort. Without it the table holds the sort itself |
+| `defaultSort` | `TableSort \| null` | `null` | The sort the table starts with when `sort` is not given |
+| `onSortChange` | `(sort: TableSort \| null) => void` | — | Called with the next sort when a sortable header is activated; `null` when it clears |
+| `onSort` | `(key: string, direction: 'asc' \| 'desc' \| null) => void` | — | **Deprecated**, use `onSortChange`. Still called when a sortable header is activated |
+| `rowProps` | `(row: T, index: number) => TableRowAttributes \| undefined` | — | Per-row attributes: `className` (added to the row's classes), `data-*`, `aria-*`, `style`, `id`. `onClick`, `onKeyDown` and `tabIndex` stay the table's (use `onRowClick`) |
+| `loading` | `boolean` | `false` | Draws `loadingRows` skeleton rows in place of the rows and sets `aria-busy`; `emptyState` is not shown |
+| `loadingRows` | `number` | `5` | Skeleton rows drawn while `loading` |
+| `emptyState` | `ReactNode` | — | Single full-width row shown when `data` is empty (and not `loading`) |
+| `footer` | `ReactNode` | — | Drawn below the rows in a `<tfoot>` row that spans every column, e.g. a `Pagination`. The table draws the border between the rows and the footer. Nothing is drawn for `null`, `false` or a component that renders nothing |
 | `className` | `string` | `''` | Extra class on the `<table>` |
+
+`TableProps` also takes the `<table>`'s own attributes (`data-testid`, `aria-label`, `id`, `style`, ...), put on the `<table>`.
+
+`TableSort` (exported) is `{ key: string; direction: 'asc' | 'desc' }`.
 
 ### Data types
 
@@ -179,12 +191,13 @@ const columns: Column<Host>[] = [
 
 function HostTable() {
   const [selected, setSelected] = useState<(string | number)[]>([])
-  const [sort, setSort] = useState<{ key: keyof Host; dir: 'asc' | 'desc' } | null>(null)
+  const [sort, setSort] = useState<TableSort | null>(null)
 
   const rows = sort
     ? [...hosts].sort((a, b) => {
-        const cmp = String(a[sort.key]).localeCompare(String(b[sort.key]))
-        return sort.dir === 'asc' ? cmp : -cmp
+        const key = sort.key as keyof Host
+        const cmp = String(a[key]).localeCompare(String(b[key]))
+        return sort.direction === 'asc' ? cmp : -cmp
       })
     : hosts
 
@@ -197,21 +210,131 @@ function HostTable() {
       selectedRows={selected}
       onSelectRows={setSelected}
       onRowClick={(row) => console.log(row.id)}
-      onSort={(key, dir) => setSort(dir ? { key: key as keyof Host, dir } : null)}
+      sort={sort}
+      onSortChange={setSort}
       emptyState="No hosts match these filters."
     />
   )
 }
 ```
 
+```tsx
+// Loading, attributes, and a server-sorted, paged list that keeps its selection across pages
+<Table
+  columns={columns}
+  data={pageRows}
+  rowKey="id"
+  loading={isFetching}
+  aria-label="Hosts"
+  data-testid="hosts"
+  rowProps={(host) => ({ className: host.status === 'stopped' ? 'is-stopped' : undefined, 'data-host': host.id })}
+  sort={sort}                    // from the URL; set it to null to reset
+  onSortChange={setSortInUrl}
+  selectable
+  selectedRows={selected}        // may hold keys of rows on other pages
+  onSelectRows={setSelected}     // select-all adds or removes only the rows on this page
+/>
+```
+
+```tsx
+// Rows that are links: cmd/ctrl-click opens a new tab; a plain click calls onRowClick, then follows the link
+<Table
+  columns={columns}
+  data={hosts}
+  rowKey="id"
+  rowHref={(host) => `/hosts/${host.id}`}
+  onRowClick={(host, _key, event) => {
+    event?.preventDefault() // route client-side instead of following the link
+    navigate(`/hosts/${host.id}`)
+  }}
+/>
+```
+
 ### Gotchas
 
-- **The table never sorts `data`.** It only tracks which header is active and draws the arrow; sort the array yourself in `onSort`. Clicking the same header cycles asc → desc → none (`direction: null`).
-- Selection is fully controlled: without `onSelectRows`, checkboxes do not change. Select-all goes indeterminate when some rows are selected, and selects every row in `data` (keys from `rowKey`).
+- **The table never sorts `data`.** It only tracks which header is active and draws the arrow; sort the array yourself in `onSortChange`. Clicking the same header cycles asc → desc → none (`null`).
+- Sort is controllable: pass `sort` (`null` for none) and the table shows it and only reports clicks, so a list can start sorted from the URL and be reset by its owner; without `sort` the table holds it, from `defaultSort`. `onSort(key, direction)` still works but is deprecated.
+- Selection is fully controlled: without `onSelectRows`, checkboxes do not change. Select-all is about the rows in `data`: it adds their keys to `selectedRows` (or removes only those) and leaves other keys alone, so a paged table keeps the selection from other pages. The header checkbox is checked when every rendered row is selected and indeterminate when only some are; keys not in `data` are not counted.
+- `loading` replaces the rows with skeleton rows (hidden from assistive technology; the table carries `aria-busy`), keeps the header, disables select-all, and hides `emptyState`. A screen reader is told "Loading" by a visually hidden `role="status"` element the table renders after the `<table>` while `loading` is set (outside the table, because `aria-busy` holds back announcements from inside it); nothing more is drawn, so the table is the same size and look, though the container holds one extra child element after the `<table>` while `loading` (a `:last-child` or `> * + *` rule on the container sees it). Skeleton rows are as tall as a one-line row. The rows are hidden while `loading`, whatever `data` holds.
 - With `onRowClick`, rows get `tabIndex={0}` and Enter/Space trigger the click. Clicking a checkbox does not fire `onRowClick`.
+- With `rowHref`, a linked row is not a tab stop itself: its anchor is (Enter follows the link). Other buttons and links in the row stay clickable above the covering anchor. A row `rowHref` returns `undefined` for keeps the `onRowClick` behaviour.
+- The `rowHref` anchor wraps the first data cell's content and gives the link its name, so that column's `render` must return text or non-interactive content (no links or buttons: they would nest inside the anchor), and a first cell with no text is a link with no name. Put actions in another column.
 - When `data` is empty and `emptyState` is unset, the body renders nothing — no placeholder row.
-- `className` is the only DOM prop accepted; `TableProps` does not extend table attributes. A `ref` is forwarded to the `<table>`.
+- `TableProps` extends the `<table>`'s attributes and they go on the `<table>`; `rowProps` does the same for a row. A `ref` is forwarded to the `<table>`.
+- `footer` takes the whole footer content, not a row: pass `<Pagination />` (or any node) and the table wraps it in the `<tfoot>` row and draws the divider, so the content needs no border or background of its own. A footer stays while `loading` and under an `emptyState`.
 - The table has `overflow: hidden` and `width: 100%`; wrap it in a scroll container for wide data.
+
+---
+
+## Pagination
+
+Pager for a list shown a page at a time: "51–100 of 208", "Page 2 of 5", previous and next buttons and an optional "Rows" size picker. Page-based (`page` counts from 1). It keeps no state: the owner holds `page` and `pageSize`.
+
+```tsx
+import { Pagination } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `page` | `number` | — | Current page, from 1. A page past the last is shown as the last |
+| `pageSize` | `number` | — | Rows on a page |
+| `total` | `number` | — | Rows in all. With `0` nothing is rendered |
+| `onPageChange` | `(page: number) => void` | — | Called with the page previous or next asks for (from 1) |
+| `pageSizes` | `number[]` | — | Sizes for the "Rows" picker. It shows only together with `onPageSizeChange`, and not with `compact`. The current `pageSize` is offered even when it is not listed |
+| `onPageSizeChange` | `(pageSize: number) => void` | — | Called with the size the picker chose (a number) |
+| `compact` | `boolean` | `false` | For a narrow card: drops "Page X of Y" and the size picker |
+| `aria-label` | `string` | `'Pagination'` | Name of the `<nav>`; give each pager its own name when a page holds more than one |
+| `className` | `string` | `''` | Extra class on the `<nav>` |
+
+`PaginationProps` also takes the `<nav>`'s own attributes (`id`, `data-testid`, `style`, ...). A `ref` is forwarded to the `<nav>`.
+
+### Example
+
+```tsx
+function HostList() {
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(50)
+  const { rows, total, isFetching } = useHosts({ page, pageSize })
+
+  return (
+    <Table
+      columns={columns}
+      data={rows}
+      rowKey="id"
+      loading={isFetching}
+      footer={
+        <Pagination
+          page={page}
+          pageSize={pageSize}
+          total={total}
+          onPageChange={setPage}
+          pageSizes={[25, 50, 100]}
+          onPageSizeChange={(size) => {
+            setPageSize(size)
+            setPage(1)
+          }}
+        />
+      }
+    />
+  )
+}
+
+// In a narrow card, outside a table
+<Pagination compact page={page} pageSize={20} total={total} onPageChange={setPage} />
+```
+
+### Gotchas
+
+- **It is page-based, not offset-based.** For a server that takes an offset, send `(page - 1) * pageSize`.
+- **Reset the page when the size changes.** A new `pageSize` changes the page count; the component does not call `onPageChange` for you, so set `page` back to 1 in `onPageSizeChange` (or wherever the new size lands).
+- The range ("51–100 of 208") is a polite live region, read whole, so a screen reader announces it when the page changes. "Page 2 of 5" is not announced.
+- Previous and next are native buttons with `aria-label`s "Previous page" and "Next page", disabled at the ends. When the one just used becomes disabled, focus moves to the other, so a keyboard user is not dropped on the page. There are no first or last buttons.
+- The `<nav>` is labelled "Pagination" by default. With two pagers on one page, pass `aria-label` ("Hosts pages", "Events pages") so the landmarks differ.
+- It draws no border and no padding of its own: `Table`'s `footer` slot supplies both, and in a card the card does.
+- Render the pager only with data you have a `total` for. While the first page loads, `total` is unknown: pass `0` (nothing renders) or keep the last known total, rather than a guess.
+- The size picker is a `Select`; its panel renders in a portal, opening upward, so the table's clipping does not cut it off.
 
 ---
 
@@ -402,12 +525,22 @@ import { ResultCard, type ResultCardProvenance } from '@tinkermonkey/heimdall-ui
 | `version` | `string` | — | Shown in a `VersionPill` after the source |
 | `score` | `number` | — | Relevance 0–1; shows value and bar |
 | `provenance` | `ResultCardProvenance` | — | Collection / document / section footer |
-| `actions` | `Array<{ label: string; icon?: IconName; onClick: () => void }>` | — | Ghost buttons in the footer |
+| `actions` | `ResultCardAction[]` | — | Ghost buttons in the footer; an action with `href` is a link (see Data types) |
 | `onOpen` | `() => void` | — | Makes the card clickable and focusable |
 | `selected` | `boolean` | `false` | Amber border and raised background |
 | `...divProps` | | | Remaining props spread onto the root `<div>` |
 
 ### Data types
+
+`ResultCardAction` (exported) is a button action or a link action:
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `label` | `string` | Button text |
+| `icon` | `IconName` | Leading icon |
+| `onClick` | `() => void` | Button action: required, called with no arguments |
+| `href` | `string` | Link action: renders a link-form Button. `onClick` is then optional, gets the event and runs for plain clicks only |
+| `target`, `rel` | `string` | Link action only; `rel` defaults to `noopener noreferrer` for `target="_blank"` |
 
 `ResultCardProvenance` (exported):
 
@@ -700,8 +833,54 @@ function SiteMap({ pins, track, density }: { pins: MapPin[]; track: MapTrackPoin
 - The initial view is fitted once, from `bounds` or else from the data extent, after the container is first measured: the data is framed with 60px padding (less in small containers) and centred. A single point opens at zoom level 12, and the fit never zooms in past level 16; with no data and no `bounds` the whole world is shown. Later changes to `bounds` or data do not re-fit.
 - `minZoom`, `maxZoom` and the `zoom` passed to `onViewportChange` are the pan/zoom scale factor (1 = the fitted initial view), not slippy-map zoom levels. `center` is the map point under the middle of the view. The tile `z` sent to `tileUrl` is the integer slippy-map level nearest the zoom on screen, clamped to 0–28.
 - A string `tileUrl` substitutes the first `{x}`, `{y}` and `{z}`. There is no default tile server; without `tileUrl` a grid pattern renders.
-- Pin popovers open only from a click on a pin. Setting `selectedPinId` from outside highlights the pin but shows no popover. Escape closes the popover and calls `onSelectPin(null)`; clicking the map background does not deselect.
+- Pin popovers open only from a click on a pin. Setting `selectedPinId` from outside highlights the pin but shows no popover. Escape closes the popover and calls `onSelectPin(null)` (it is on the overlay Escape stack, so inside a Modal the first Escape closes only the popover); clicking the map background does not deselect.
 - The popover shows `label`, `timestamp` and `detail`, and traps focus while open.
 - The map is focusable (`role="application"`): `+`/`-` zoom in or out by a factor of 1.2 about the view centre, arrow keys pan 20px. Wheel and pinch zoom anchor on the pointer. Passing `onKeyDown` or `onPointerDown` through the spread replaces the built-in keyboard and drag handling.
 - `children` are not rendered; overlay your own controls from a positioned parent instead.
 - The track line is always cyan. The heatmap draws 8–12px circles, alpha 0.12–1 by value, with a "Density" legend; the track mode shows a "Track" legend.
+
+---
+
+## EmptyState
+
+The empty slot of a list, table, panel or page: an optional icon, a title, a line of text and one action, centred in the box that holds it.
+
+```tsx
+import { EmptyState } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `icon` | `IconName \| React.ReactElement` | — | An icon name, or an element, drawn above the title in a bordered square |
+| `title` | `React.ReactNode` | — | What is empty, in a few words |
+| `description` | `React.ReactNode` | — | One line on why, or what to do next; nodes allowed |
+| `action` | `React.ReactNode` | — | A `Button`, or an `<a href>` |
+| `compact` | `boolean` | `false` | Smaller padding and type, for a table cell or a panel |
+| `...divProps` | | | Remaining props spread onto the root `<div>`; `role` defaults to `"status"` |
+
+### Usage
+
+```tsx
+<Table columns={columns} data={[]} emptyState={<EmptyState compact title="No individuals match these filters." />} />
+```
+
+```tsx
+<Panel title="Pipelines">
+  <EmptyState
+    icon="pipeline"
+    title="No pipelines yet."
+    description="A pipeline runs its steps in order on every push."
+    action={<Button size="sm" onClick={openCreate}>New pipeline</Button>}
+  />
+</Panel>
+```
+
+### Gotchas
+
+- It fills the width of its container and centres in it; give a full-page one a parent with a height.
+- Write the title as a statement, not a greeting: "No individuals match these filters." Terse, no exclamation marks.
+- It has `role="status"`, which a screen reader may announce when it appears; support for announcing a live region that is inserted already holding its text varies. If the announcement matters, keep a persistent `role="status"` container around the slot and render the `EmptyState` inside it. Pass `role` to change the default.
+
+- `icon` is `aria-hidden`; the title carries the meaning. The title is a `<div>`, not a heading, so it adds nothing to the page outline.

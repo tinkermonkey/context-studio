@@ -85,7 +85,7 @@ export function RunApplyControls({
       </Button>
 
       <ConfirmDialog
-        isOpen={showDialog}
+        open={showDialog}
         onClose={() => setShowDialog(false)}
         onConfirm={handleApply}
         title="Apply run results"

@@ -29,7 +29,7 @@ export function ProposeReversalDialog({
       : `up to ${applied} changes it applied (any already undone are left out)`;
   return (
     <ConfirmDialog
-      isOpen={isOpen}
+      open={isOpen}
       onClose={onClose}
       onConfirm={onConfirm}
       title="Revert this proposal?"

@@ -27,7 +27,7 @@ export function DeleteDatasetDialog({
 }: DeleteDatasetDialogProps) {
   return (
     <ConfirmDialog
-      isOpen={dataset !== null}
+      open={dataset !== null}
       onClose={onClose}
       onConfirm={() => dataset && onConfirm(dataset)}
       title={datasetsCopy.delete.title}

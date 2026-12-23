@@ -401,7 +401,7 @@ function EntitySurfaceBase<T extends { id: string }>(
       {/* Non-delete bulk op value-selection modal */}
       {activeBulkAction && (
         <Modal
-          isOpen={!!activeBulkAction}
+          open={!!activeBulkAction}
           onClose={() => setActiveBulkAction(null)}
           title={`Apply: ${activeBulkAction.label}`}
           size="sm"

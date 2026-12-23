@@ -73,7 +73,7 @@ test.describe("Data navigation", () => {
 
     await node(page, seed.individuals[11].id).click();
     await expect(heading(page, "Component 12")).toBeVisible();
-    await expect(node(page, seed.individuals[11].id)).toHaveAttribute("aria-pressed", "true");
+    await expect(node(page, seed.individuals[11].id)).toHaveAttribute("aria-selected", "true");
   });
 
   test("an individual past the first page is shown and highlighted on its page", async ({
@@ -84,7 +84,7 @@ test.describe("Data navigation", () => {
     await page.goto(`/app/data/individuals/${last.id}`);
     await expect(heading(page, "Component 12")).toBeVisible();
 
-    await expect(node(page, last.id)).toHaveAttribute("aria-pressed", "true");
+    await expect(node(page, last.id)).toHaveAttribute("aria-selected", "true");
     await expect(node(page, seed.component.id)).toHaveAttribute("aria-expanded", "true");
     await expect(page.getByTestId(`hierarchy-more-${seed.component.id}`)).toBeVisible();
   });

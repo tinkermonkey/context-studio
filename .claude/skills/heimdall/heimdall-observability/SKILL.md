@@ -563,7 +563,10 @@ import { LineageRail, type LineageNode } from '@tinkermonkey/heimdall-ui'
 interface LineageNode {
   icon?: IconName       // any key of ICONS
   label: string
-  onClick?: () => void  // makes the chip focusable and clickable
+  onClick?: (event?: React.MouseEvent<HTMLElement>) => void  // makes the chip focusable and clickable
+  href?: string         // renders a real link inside the chip; onClick then runs for plain clicks only
+  variant?: ChipVariant // tone: 'cyan' | 'amber' | 'emerald' | 'rose' | 'violet' | 'neutral' (default)
+  attributes?: LineageNodeAttributes // data-* / aria-* on the node's link (or chip without href)
 }
 ```
 
@@ -584,9 +587,20 @@ interface LineageNode {
 />
 ```
 
+```tsx
+// Linked, toned nodes with test ids
+<LineageRail
+  nodes={[
+    { label: 'prop_3', href: '/proposals/prop_3', attributes: { 'data-testid': 'node-prop_3' } },
+    { label: 'prop_2', href: '/proposals/prop_2', variant: 'amber' },
+  ]}
+/>
+```
+
 ### Gotchas
 
 - An empty `nodes` array renders nothing (no element, so a forwarded ref stays `null`).
 - The first node gets head styling and `aria-current="step"`; order the array so the node to emphasize comes first.
 - Without `wrap`, long chains scroll horizontally inside the rail.
-- Only nodes with `onClick` are focusable; Enter and Space activate them.
+- Only nodes with `onClick` or `href` are focusable; a node with `href` is a link (Enter), one with only `onClick` activates on Enter and Space. For client-side routing call `event.preventDefault()` in `onClick`; modifier and middle clicks skip `onClick` so the browser opens a new tab.
+- `variant` other than `neutral` replaces the rail's neutral colors and the head tint on that node.

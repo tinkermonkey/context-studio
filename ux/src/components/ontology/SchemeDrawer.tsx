@@ -231,7 +231,7 @@ export function SchemeDrawer({ scheme, taxonomyName }: SchemeDrawerProps) {
       </InlineInspector>
 
       <ConfirmDialog
-        isOpen={showDeleteConfirm}
+        open={showDeleteConfirm}
         onClose={() => setShowDeleteConfirm(false)}
         title={schemesCopy.delete.confirmTitle}
         message={<span data-testid="scheme-delete-confirm">{deleteMessage}</span>}

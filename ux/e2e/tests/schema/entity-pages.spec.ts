@@ -82,7 +82,7 @@ test.describe("Entity pages", () => {
     );
     // The navigator opens to the class and highlights it.
     await expect(page.getByTestId(`hierarchy-node-${seed.component.id}`)).toHaveAttribute(
-      "aria-pressed",
+      "aria-selected",
       "true",
     );
   });

@@ -9,7 +9,7 @@ import { setupRouterTelemetry } from "./telemetry/router";
 // Initialize telemetry before creating the app
 initializeTracing();
 
-const router = createRouter({ routeTree });
+const router = createRouter({ routeTree, scrollRestoration: true });
 
 // Set up router telemetry after router creation
 setupRouterTelemetry(router);

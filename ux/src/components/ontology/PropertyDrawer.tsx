@@ -340,7 +340,7 @@ export function PropertyDrawer({ property }: PropertyDrawerProps) {
       </InlineInspector>
 
       <ConfirmDialog
-        isOpen={showDeleteConfirm}
+        open={showDeleteConfirm}
         onClose={() => setShowDeleteConfirm(false)}
         title={propertiesCopy.delete.confirmTitle}
         message={

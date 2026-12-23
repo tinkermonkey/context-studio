@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Markdown from "react-markdown";
 import {
   Button,
@@ -100,7 +100,6 @@ import {
 import { usePaneFold, type PaneFold } from "./review/paneFold";
 import { useFocusMode } from "./review/focusMode";
 import { ReviewElapsed } from "./review/ReviewElapsed";
-import { usePanesHeight } from "./review/usePanesHeight";
 import { useReviewClock } from "./review/useReviewClock";
 import { useReviewKeys, ignoresKeys } from "./review/useReviewKeys";
 import { railMarkTarget, useSourcePane } from "./review/useSourcePane";
@@ -599,7 +598,6 @@ export function ProposalDetailPage({
     [shownOrder, operationById, reverted, inspector.names, context],
   );
   const selectedIndex = selectedId ? shownOrder.indexOf(selectedId) : -1;
-  const panes = usePanesHeight(!!proposal && sourcePane.shown, focused);
   // While the add form is open, keys are its own; Escape closes it wherever focus went.
   const onAddingKey = useRef<(event: KeyboardEvent) => void>(() => {});
   onAddingKey.current = (event) => {
@@ -999,7 +997,6 @@ export function ProposalDetailPage({
 
       <ReviewPillsProvider value={inspector.pills}>
         <div
-          ref={panes.ref}
           className={[
             "proposal-review",
             sourcePane.shown && "proposal-review--source",
@@ -1010,12 +1007,6 @@ export function ProposalDetailPage({
           role={focused ? "region" : undefined}
           aria-label={focused ? "Review, full window" : undefined}
           data-focused={focused || undefined}
-          // With a source, the panes fill the window below them (measured at run time).
-          style={
-            !focused && sourcePane.shown && panes.height
-              ? ({ "--review-panes-height": `${panes.height}px` } as CSSProperties)
-              : undefined
-          }
           data-testid="proposal-review"
         >
           <div
@@ -1315,7 +1306,7 @@ export function ProposalDetailPage({
       </ReviewPillsProvider>
 
       <ConfirmDialog
-        isOpen={!!force}
+        open={!!force}
         onClose={actions.cancelForce}
         onConfirm={actions.confirmForce}
         title="Apply anyway?"
@@ -1347,7 +1338,7 @@ export function ProposalDetailPage({
       />
 
       <ConfirmDialog
-        isOpen={rejecting !== null}
+        open={rejecting !== null}
         onClose={() => setRejecting(null)}
         onConfirm={async () => {
           if (!rejecting) return;

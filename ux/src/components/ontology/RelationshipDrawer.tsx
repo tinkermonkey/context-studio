@@ -261,7 +261,7 @@ export function RelationshipDrawer({
       </InlineInspector>
 
       <ConfirmDialog
-        isOpen={showDeleteConfirm}
+        open={showDeleteConfirm}
         onClose={() => setShowDeleteConfirm(false)}
         title={relationshipsCopy.delete.confirmTitle}
         message={

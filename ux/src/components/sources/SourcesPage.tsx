@@ -276,7 +276,7 @@ export function SourcesPage({ taxonomyId: taxonomyParam, onTaxonomyChange }: Sou
       <p className="sources-footnote">{copy.page.footnote}</p>
 
       <ConfirmDialog
-        isOpen={!!removing}
+        open={!!removing}
         onClose={() => setRemoving(null)}
         onConfirm={() => removing && handleRemove(removing)}
         title={copy.remove.title}

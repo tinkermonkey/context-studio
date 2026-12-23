@@ -65,12 +65,17 @@ describe("CommandPalette", () => {
     } as any);
   });
 
-  it("renders command palette container", () => {
+  it("renders Heimdall's palette with the store's query", () => {
     render(<CommandPalette />);
-    expect(screen.getByTestId("command-palette")).toBeInTheDocument();
+    expect(screen.getByTestId("heimdall-command-palette")).toBeInTheDocument();
+    const calls = vi.mocked(heimdallModule.CommandPalette).mock.calls;
+    expect(calls[calls.length - 1][0]).toMatchObject({
+      query: "",
+      onQueryChange: expect.any(Function),
+    });
   });
 
-  it("passes isOpen=false to Heimdall CommandPalette when palette is closed", () => {
+  it("passes open=false to Heimdall CommandPalette when palette is closed", () => {
     vi.mocked(commandPaletteStore.useCommandPaletteStore).mockReturnValue({
       open: false,
       query: "",
@@ -84,10 +89,10 @@ describe("CommandPalette", () => {
 
     render(<CommandPalette />);
     const calls = vi.mocked(heimdallModule.CommandPalette).mock.calls;
-    expect(calls[calls.length - 1][0]).toMatchObject({ isOpen: false });
+    expect(calls[calls.length - 1][0]).toMatchObject({ open: false });
   });
 
-  it("passes isOpen=true to Heimdall CommandPalette when palette is open", () => {
+  it("passes open=true to Heimdall CommandPalette when palette is open", () => {
     vi.mocked(commandPaletteStore.useCommandPaletteStore).mockReturnValue({
       open: true,
       query: "",
@@ -101,7 +106,7 @@ describe("CommandPalette", () => {
 
     render(<CommandPalette />);
     const calls = vi.mocked(heimdallModule.CommandPalette).mock.calls;
-    expect(calls[calls.length - 1][0]).toMatchObject({ isOpen: true });
+    expect(calls[calls.length - 1][0]).toMatchObject({ open: true });
   });
 
   describe("filtering", () => {

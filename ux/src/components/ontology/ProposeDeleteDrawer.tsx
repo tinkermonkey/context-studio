@@ -301,7 +301,7 @@ export function ProposeDeleteDrawer({ target, onClose }: ProposeDeleteDrawerProp
   return (
     <Drawer
       ref={ref}
-      isOpen={!!target}
+      open={!!target}
       onClose={close}
       title={target ? removalWords(target).heading : ""}
       position="right"

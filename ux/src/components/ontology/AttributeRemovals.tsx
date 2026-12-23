@@ -185,7 +185,7 @@ export function AttributeRemovals({
         );
       })}
       <ConfirmDialog
-        isOpen={!!confirming}
+        open={!!confirming}
         onClose={() => setConfirming(null)}
         onConfirm={() => void removeDirectly()}
         title={confirming?.value === undefined ? "Remove attribute" : "Remove allowed value"}

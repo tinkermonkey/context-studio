@@ -153,15 +153,15 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
         ),
       ),
     ),
-  Toast: ({ isOpen, onClose, title, subtitle, variant = "info", duration = 4000, ...props }: any) => {
+  Toast: ({ open, onClose, title, subtitle, variant = "info", duration = 4000, ...props }: any) => {
     React.useEffect(() => {
-      if (isOpen && duration) {
+      if (open && duration) {
         const timer = setTimeout(onClose, duration);
         return () => clearTimeout(timer);
       }
-    }, [isOpen, duration, onClose]);
+    }, [open, duration, onClose]);
 
-    if (!isOpen) return null;
+    if (!open) return null;
 
     const urgent = variant === "error" || variant === "warning";
     return React.createElement(
@@ -184,20 +184,20 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
   },
   Modal: React.forwardRef(
     (
-      { isOpen, onClose, title, subtitle, children, footer, className = "", ...props }: any,
+      { open, onClose, title, subtitle, children, footer, className = "", ...props }: any,
       ref: any,
     ) => {
       React.useEffect(() => {
-        if (isOpen) {
+        if (open) {
           document.body.style.overflow = "hidden";
         }
         return () => {
           document.body.style.overflow = "";
         };
-      }, [isOpen]);
+      }, [open]);
 
       React.useEffect(() => {
-        if (!isOpen) return;
+        if (!open) return;
         const handleEscape = (e: KeyboardEvent) => {
           if (e.key === "Escape") {
             onClose();
@@ -207,9 +207,9 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
         return () => {
           document.removeEventListener("keydown", handleEscape);
         };
-      }, [isOpen, onClose]);
+      }, [open, onClose]);
 
-      if (!isOpen) return null;
+      if (!open) return null;
       const handleBackdropClick = (e: React.MouseEvent) => {
         if (e.target === e.currentTarget) {
           onClose();
@@ -485,7 +485,7 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
   ConfirmDialog: React.forwardRef(
     (
       {
-        isOpen,
+        open,
         onClose,
         onConfirm,
         title,
@@ -497,7 +497,7 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
       }: any,
       ref: any,
     ) => {
-      if (!isOpen) return null;
+      if (!open) return null;
       // Like the real Modal, only a click on the backdrop itself closes it.
       const handleBackdropClick = (e: React.MouseEvent) => {
         if (e.target === e.currentTarget) onClose();
@@ -537,15 +537,15 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
       );
     },
   ),
-  Drawer: React.forwardRef(({ isOpen, onClose, title, children, ...props }: any, ref: any) => {
+  Drawer: React.forwardRef(({ open, onClose, title, children, ...props }: any, ref: any) => {
     // As Heimdall's: every open drawer closes on Escape, from a document listener
     React.useEffect(() => {
-      if (!isOpen) return;
+      if (!open) return;
       const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
       document.addEventListener("keydown", onKey);
       return () => document.removeEventListener("keydown", onKey);
-    }, [isOpen, onClose]);
-    if (!isOpen) return null;
+    }, [open, onClose]);
+    if (!open) return null;
     const handleBackdropClick = (e: React.MouseEvent) => {
       if (e.target === e.currentTarget) {
         onClose();
@@ -1479,7 +1479,7 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
   WorkspaceSwitcherDialog: React.forwardRef(
     (
       {
-        isOpen,
+        open,
         _onClose,
         current,
         recent = [],
@@ -1491,7 +1491,7 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
       }: any,
       ref: any,
     ) => {
-      if (!isOpen) return null;
+      if (!open) return null;
       return React.createElement(
         "div",
         { ref, "data-testid": "workspace-switcher-dialog", role: "dialog", ...props },

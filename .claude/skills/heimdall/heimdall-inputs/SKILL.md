@@ -1,6 +1,6 @@
 ---
 name: heimdall-inputs
-description: Heimdall component guide for Inputs: TextInput, TextArea, NumberInput, Select, TriState, Field, FilterDropdown, EntityPicker, KeyValueEditor, OrderedList, RelationshipBuilder
+description: Heimdall component guide for Inputs: TextInput, TextArea, NumberInput, Select, TriState, Checkbox, RadioGroup, Radio, Field, FilterDropdown, EntityPicker, KeyValueEditor, OrderedList, RelationshipBuilder
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -155,16 +155,25 @@ Single mode is the default. `value` / `defaultValue` / `onChange` apply only to 
 | `placeholder` | `string` | `'Select…'` | Trigger text when nothing is selected |
 | `error` | `boolean` | `false` | Rose border; sets `aria-invalid` on the trigger |
 | `disabled` | `boolean` | `false` | Disable the trigger; panel cannot open |
-| `id` | `string` | — | id on the trigger button (pair with `Field htmlFor`) |
+| `id` | `string` | — | id on the trigger (pair with `Field htmlFor`, which names it) |
 | `name` | `string` | — | Emits hidden inputs for native form submission |
 | `className` | `string` | `''` | Extra class on the root `<div>` |
-| `ariaLabel` | `string` | — | `aria-label` on the trigger button |
+| `ariaLabel` | `string` | — | `aria-label` on the trigger (or pass `aria-label`) |
+| `aria-describedby` | `string` | — | Set on the trigger, like `aria-labelledby`, `aria-errormessage` and the rest of `aria-*`. `role`, `aria-haspopup`, `aria-expanded` and `aria-controls` stay Select's own |
+| `required` | `boolean` | `false` | Sets `aria-required` on the trigger (no native validation) |
+| `onBlur` | `(event: FocusEvent) => void` | — | Focus leaving the Select (trigger and open panel); moving between trigger and panel does not call it |
+| `onFocus` | `(event: FocusEvent) => void` | — | Focus entering the trigger from outside the Select |
 | `children` | `ReactNode` | required | `Select.Item`, `Select.CheckboxItem`, etc. |
-| `data-testid` | `string` | — | Test id on the root `<div>` |
+| `data-testid` | `string` | — | Test id on the root `<div>`; the trigger gets `<id>-trigger`, the panel `<id>-panel`, each item `<id>-item-<value>` |
 | `placement` | `DropdownPlacement` | `'bottom-start'` | Panel side and edge alignment |
 | `portal` | `boolean` | `true` | Render the panel in a portal on `document.body` (`position: fixed`); `false` renders it in place |
+| `open` | `boolean` | — | Controlled open state: the caller decides whether the panel is open (a shortcut or a long-press can open it). A disabled Select stays closed |
+| `defaultOpen` | `boolean` | `false` | Starting state when `open` is not given |
+| `onOpenChange` | `(open: boolean) => void` | — | Called with the next state when the trigger, Escape, an outside click or a single-mode pick asks to open or close the panel, once per change; controlled, the panel waits for the new `open`. Not called for a change the caller made through `open` |
 
 `DropdownPlacement` is `'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'`: `top`/`bottom` is the side the panel opens to, `start`/`end` is the trigger edge it aligns with.
+
+The trigger is a `<button role="combobox">` (the WAI-ARIA select-only combobox pattern) with `aria-haspopup="listbox"`, `aria-expanded` and `aria-controls` pointing at the listbox, which is what makes `aria-required`, `aria-invalid` and `aria-errormessage` valid on it. A combobox takes its name from `aria-label`, `aria-labelledby` or a `<label>` (`Field`'s `htmlFor` does it), never from the value it shows: always give a Select one. Find it with `getByRole('combobox')`, not `getByRole('button')`; `.select__trigger` and `<id>-trigger` are unchanged.
 
 ### Usage
 
@@ -201,6 +210,16 @@ Single mode is the default. `value` / `defaultValue` / `onChange` apply only to 
 ```
 
 ```tsx
+// Opened from outside: a keyboard shortcut, not just the trigger
+const [open, setOpen] = useState(false)
+useHotkey('g', () => setOpen(true))
+<Select open={open} onOpenChange={setOpen} placeholder="Go to…" onChange={navigate}>
+  <Select.Item value="graph">Graph</Select.Item>
+  <Select.Item value="logs">Logs</Select.Item>
+</Select>
+```
+
+```tsx
 // Controlled multi select
 <Select
   multiple
@@ -231,6 +250,7 @@ Option row. Shows a trailing check when selected in single mode. Use in single m
 | `icon` | `IconName` | — | Leading icon (any key of `ICONS`) |
 | `description` | `ReactNode` | — | Secondary line under the label |
 | `disabled` | `boolean` | `false` | Not selectable; skipped by arrow keys |
+| `className` | `string` | — | Extra class on the item row |
 | `children` | `ReactNode` | required | Label; also shown in the trigger when selected |
 
 #### Select.CheckboxItem
@@ -242,6 +262,7 @@ Option row with a leading checkbox. Use with `multiple`.
 | `value` | `string` | required | Value toggled on click |
 | `description` | `ReactNode` | — | Secondary line under the label |
 | `disabled` | `boolean` | `false` | Not selectable; skipped by arrow keys |
+| `className` | `string` | — | Extra class on the item row |
 | `children` | `ReactNode` | required | Label; also shown in the trigger when selected |
 
 #### Select.Separator
@@ -260,8 +281,8 @@ Monospace uppercase eyebrow heading inside the panel.
 
 - Not a native `<select>`: `onChange` receives the value string, not an event. Do not write `e.target.value`.
 - Native `<option>` children do nothing. Use `Select.Item` / `Select.CheckboxItem`.
-- Remaining HTML attributes are not spread anywhere; only the props listed above are accepted. Use `ariaLabel` (camelCase), not `aria-label`.
-- Single mode closes the panel on pick and cannot be cleared from the UI; re-picking the selected item fires `onChange` again with the same value. Provide an explicit "none" item if clearing is needed.
+- Other HTML attributes are not spread; only the props listed above and `aria-*` are accepted, set on the trigger button. Items also accept `data-*` attributes, set on the item row (a `data-testid` there replaces the derived `<id>-item-<value>`).
+- Single mode closes the panel on pick and cannot be cleared from the UI; re-picking the selected item fires `onChange` again with the same value. Provide an explicit "none" item if clearing is needed: `<Select.Item value="">None</Select.Item>` is a real choice, selected while the value is `''`, and its label shows in the trigger instead of the placeholder. Without such an item `''` still means nothing is selected and the placeholder shows.
 - Multi mode keeps the panel open and toggles values. The trigger shows the first selected label plus `+N`.
 - The trigger shows the selected item's `children`; a value with no matching item shows the raw value string.
 - Controlled mode (`value` / `values` defined) ignores internal state; update it in the change handler or the selection will not move.
@@ -312,13 +333,147 @@ import { TriState } from '@tinkermonkey/heimdall-ui'
 - Clicking clears the native indeterminate flag, but the effect only re-applies it when the prop changes. Derive `indeterminate` from data (as above) or reset it in `onChange`, otherwise the dash and the prop disagree.
 - `aria-checked` is computed (`mixed` when indeterminate, otherwise from `checked`); pass `aria-checked` to override.
 - `type` cannot be changed. Forwards `ref` to the `<input>`.
-- Renders no label text; wrap it in a `<label>` or pass `aria-label`.
+- Renders no label text; wrap it in a `<label>` or pass `aria-label`. For a box with its label text, use `Checkbox`.
+
+---
+
+## Checkbox
+
+A labelled checkbox. Draws TriState's box inside a `<label>`, so a click on the text toggles it. `checked` / `defaultChecked` / `onChange` are the native input's.
+
+```tsx
+import { Checkbox } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `label` | `React.ReactNode` | — | Text beside the box; clicking it toggles the checkbox. Without one, pass `aria-label` |
+| `checked` | `boolean` | — | Controlled state; pair it with `onChange` |
+| `defaultChecked` | `boolean` | — | Initial state when uncontrolled |
+| `onChange` | `React.ChangeEventHandler<HTMLInputElement>` | — | Called with the native change event; read `event.target.checked` |
+| `disabled` | `boolean` | `false` | Dims the box and the label and blocks clicks |
+| `indeterminate` | `boolean` | `false` | Shows the dash; sets `aria-checked="mixed"` |
+| `className` | `string` | — | Class names for the wrapping `<label>` |
+| `...inputProps` | | | Remaining props spread onto the `<input type="checkbox">` (`name`, `value`, `id`, `aria-*`; `type` is omitted) |
+
+### Usage
+
+```tsx
+<Checkbox label="Notify on failure" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
+```
+
+```tsx
+// Uncontrolled, in a form
+<Checkbox name="archive" label="Archive after export" defaultChecked />
+```
+
+```tsx
+// Select-all over a list of rows
+<Checkbox
+  label="Select all"
+  checked={selectedIds.length === rowIds.length}
+  indeterminate={selectedIds.length > 0 && selectedIds.length < rowIds.length}
+  onChange={(e) => setSelectedIds(e.target.checked ? rowIds : [])}
+/>
+```
+
+### Gotchas
+
+- `onChange` takes the change event, as `TriState`, `TextInput` and the native input do, not the boolean; this keeps `name`, `value` and `form` working in a plain form.
+- Derive `indeterminate` from data (as above). A click clears the native flag, and the prop is only re-applied when it changes.
+- `className` styles the label; the input takes the rest of the props and the `ref`.
+- `disabled` also stops the label's click.
+
+---
+
+## RadioGroup
+
+A choose-one group of native `<input type="radio">` options in a `<fieldset>` with a `<legend>` (`role="radiogroup"`), each option drawn as a 14px round version of `TriState`'s box. The options share one `name`, so the browser does the keyboard work: Tab enters at the selected option (with none selected, at the first option, and Shift+Tab at the last), and the arrow keys move to the next enabled option and select it. Pill pickers stay `SegmentedControl`.
+
+```tsx
+import { RadioGroup, Radio } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `legend` | `React.ReactNode` | — | The group's visible name, drawn as the `<legend>`. Without one, pass `aria-label` |
+| `value` | `string \| null` | — | The selected option's `value` (controlled); pair it with `onValueChange`. `null` is controlled with nothing selected; `undefined` is uncontrolled |
+| `defaultValue` | `string` | — | Initial selection when uncontrolled |
+| `onValueChange` | `(value: string) => void` | — | Called with the new value when the selection changes, by click or arrow key |
+| `name` | `string` | generated | The inputs' shared `name`, so a plain form submits the choice |
+| `error` | `React.ReactNode` | — | `true` draws the error state (rose borders, `aria-invalid`); any other content is shown under the options and linked with `aria-describedby` |
+| `disabled` | `boolean` | `false` | Disables every option, through the `<fieldset>` |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Which way the options run |
+| `variant` | `'default' \| 'card'` | `'default'` | `card` draws each option as a bordered card that selects on a click anywhere in it, with an amber border when selected |
+| `children` | `React.ReactNode` | — | The `<Radio>` options |
+| `...fieldsetProps` | | | Remaining props spread onto the `<fieldset>` (`className`, `aria-*`, `data-testid`) |
+
+### Usage
+
+```tsx
+<RadioGroup legend="When a change conflicts" value={policy} onValueChange={setPolicy}>
+  <Radio value="model" label="Keep the model's version" description="The plan's change is dropped." />
+  <Radio value="plan" label="Take the plan's version" description="The model is overwritten on landing." />
+  <Radio value="ask" label="Ask each time" disabled />
+</RadioGroup>
+```
+
+```tsx
+// Cards, with badges in the label; replaces a hand-made role="radio" list
+<RadioGroup legend="Definition" variant="card" defaultValue="c1" onValueChange={pick}>
+  <Radio value="c1" label={<>Candidate 1 <Chip>0.91</Chip></>} description="Any individual living thing." data-testid="def-c1" />
+  <Radio value="c2" label={<>Candidate 2 <Chip>0.74</Chip></>} description="A form of life considered as an entity." data-testid="def-c2" />
+</RadioGroup>
+```
+
+```tsx
+// In a plain form, with an error
+<RadioGroup legend="Density" name="density" orientation="horizontal" error={missing && 'Choose one.'}>
+  <Radio value="compact" label="Compact" />
+  <Radio value="roomy" label="Roomy" />
+</RadioGroup>
+```
+
+### Gotchas
+
+- `onValueChange` takes the option's `value`, not the event. Values are strings; a number needs converting at both ends.
+- To clear a controlled group, set `value` to `null`, not `undefined`: `undefined` makes the group uncontrolled, and it then shows its own last state (or `defaultValue`) rather than an empty selection. Keep the state as `string | null`.
+- There is no key handler: do not add arrow-key handling or a `tabIndex`, which would fight the browser's own group behaviour. The options must stay in one group for it to apply.
+- `Radio` throws outside a `RadioGroup`; `type`, `name`, `checked`, `defaultChecked` and `onChange` are not Radio props, since the group owns them.
+- `className` on a `Radio` styles its label; `data-testid` goes on the input, so `getByTestId(...).check()` and `toBeChecked()` work.
+- `error` with a message links it to the group, not to a single option. A `Field` wrapper is not needed, and its `error` would not reach the radios.
+- Disabling the group also blocks the label's click; one disabled option is skipped by Tab and the arrows. An ancestor `<fieldset disabled>` disables the options too, and the legend, the label and the card dim the same way as for the `disabled` prop (the CSS reads the input's and the group's `:disabled`).
+
+---
+
+## Radio
+
+One option of a `RadioGroup`; it throws outside one. The group owns `type`, `name`, `checked`, `defaultChecked` and `onChange`. See `RadioGroup` above for usage and gotchas.
+
+```tsx
+import { Radio } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `value` | `string` | required | What the group's `value` becomes when this option is selected |
+| `label` | `React.ReactNode` | — | The option's text; any content (badges, code). Clicking it selects. Without one, pass `aria-label` |
+| `description` | `React.ReactNode` | — | A second line under the label; any content. Linked with `aria-describedby` |
+| `disabled` | `boolean` | `false` | Disables this option; the arrow keys skip it |
+| `className` | `string` | — | Class names for the wrapping `<label>` |
+| `...inputProps` | | | Remaining props and the `ref` go onto the `<input type="radio">`: `data-testid`, `id`, `aria-*`, `onClick` (`type`, `name`, `checked` and `onChange` are the group's) |
 
 ---
 
 ## Field
 
-Layout wrapper that adds a label, required marker, inline hint and error message around any input.
+Layout wrapper that adds a label, required marker, inline hint and error message around any input, and links them to it.
 
 ```tsx
 import { Field } from '@tinkermonkey/heimdall-ui'
@@ -329,50 +484,38 @@ import { Field } from '@tinkermonkey/heimdall-ui'
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `label` | `ReactNode` | — | Label above the input; omitted when empty |
-| `htmlFor` | `string` | — | `for` on the label; match the input `id` |
-| `required` | `boolean` | `false` | Rose asterisk after the label |
+| `htmlFor` | `string` | the child's `id`, else generated | The control's `id`, which the label points at |
+| `required` | `boolean` | `false` | Rose asterisk after the label (hidden from assistive technology); sets `aria-required` on the control |
 | `disabled` | `boolean` | `false` | Dims label, hint and error to 45% |
-| `error` | `ReactNode` | — | Rose message below the input |
-| `errorId` | `string` | — | `id` on the error element |
-| `hint` | `ReactNode` | — | Secondary text right-aligned in the label row |
-| `children` | `ReactNode` | required | The input element(s) |
+| `error` | `ReactNode` | — | Rose message below the input, announced politely; sets `aria-invalid` on the control |
+| `errorId` | `string` | generated | `id` of the error element, which the control's `aria-describedby` names |
+| `hint` | `ReactNode` | — | Secondary text right-aligned in the label row, outside the label; named by `aria-describedby` |
+| `children` | `ReactNode` | required | The control. A single element child is linked; any other children are drawn as they are |
 | `...divProps` | | | Remaining props spread onto the root `<div>` |
 
 ### Usage
 
 ```tsx
-<Field label="Display name">
-  <TextInput placeholder="Enter name…" />
+// Labelled, described by the error and aria-invalid, with no other props
+<Field label="Name" error="Required">
+  <TextInput />
 </Field>
 ```
 
 ```tsx
-<Field
-  label="Identifier"
-  htmlFor="class-id"
-  hint="Cannot be changed after creation"
-  required
-  error={idError}
-  errorId="class-id-error"
->
-  <TextInput
-    id="class-id"
-    placeholder="cls_organism"
-    mono
-    error={Boolean(idError)}
-    aria-invalid={Boolean(idError)}
-    aria-describedby={idError ? 'class-id-error' : undefined}
-  />
+<Field label="Identifier" hint="Cannot be changed after creation" required error={idError}>
+  <TextInput placeholder="cls_organism" mono error={Boolean(idError)} />
 </Field>
 ```
 
 ### Gotchas
 
-- `Field` does not generate ids or wire ARIA. Pass matching `htmlFor` / `id`, and set `aria-describedby={errorId}` on the input yourself.
+- Field gives its single element child `id`, `aria-describedby` (the hint, then the error), `aria-invalid` (with `error`) and `aria-required` (with `required`). It needs one element as `children`; the control (or a component that passes these props on to it) must take them. `TextInput`, `TextArea`, `NumberInput` and `Select` do.
+- A prop the control sets itself wins (its own `id`, `aria-invalid={false}`), and its own `aria-describedby` is kept ahead of Field's. `htmlFor` and `errorId` override the generated ids.
+- With several children, or a wrapper that hides the control, nothing is linked: pass `htmlFor` and `errorId` and wire `id` and `aria-describedby` on the control yourself.
 - `disabled` only dims the text. Set `disabled` on the child input too.
-- `hint` renders only when `label` is set, because it lives inside the label row.
 - `error` on `Field` does not style the child; also pass `error` to the input.
-- With `Select`, pass `id` to the `Select` so `htmlFor` targets its trigger button.
+- `hint` renders without a `label` too, in a row of its own.
 
 ---
 
@@ -400,6 +543,9 @@ import type { DropdownPlacement } from '@tinkermonkey/heimdall-ui'
 | `searchPlaceholder` | `string` | `'Search...'` | Placeholder of the search input |
 | `searchAriaLabel` | `string` | `'Search options'` | Accessible name of the search input |
 | `emptyMessage` | `string` | `'No options match.'` | Shown in the panel when no option matches |
+| `open` | `boolean` | — | Controlled open state: the caller decides whether the panel is open |
+| `defaultOpen` | `boolean` | `false` | Starting state when `open` is not given |
+| `onOpenChange` | `(open: boolean) => void` | — | Called with the next state when the trigger, Escape, an outside click or a radio pick asks to open or close the panel, once per change; controlled, the panel waits for the new `open` |
 | `children` | `ReactNode` | required | `FilterDropdown.Trigger` and `FilterDropdown.Panel` |
 
 ### Usage

@@ -740,7 +740,8 @@ import { ProgressBar, type ProgressBarColor } from '@tinkermonkey/heimdall-ui'
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `percent` | `number` | required | Fill amount, clamped to 0–100 |
+| `percent` | `number` | required unless `indeterminate` | Fill amount, clamped to 0–100 |
+| `indeterminate` | `boolean` | `false` | For work of unknown length: the fill slides, with no `aria-valuenow`, `aria-valuemin` or `aria-valuemax` and `aria-busy` set. `percent` is not allowed with it |
 | `color` | `ProgressBarColor` | `'emerald'` | `StatusColor` name for the fill |
 | `height` | `number` | `6` | Bar height in px |
 | `label` | `string` | — | `aria-label` |
@@ -764,12 +765,18 @@ const percent = 94
 />
 ```
 
+```tsx
+// Work of unknown length
+<ProgressBar indeterminate color="cyan" label="Applying" />
+```
+
 ### Gotchas
 
 - `percent` is clamped to `[0, 100]`; `NaN` becomes 0. `aria-valuenow` reports the clamped value.
+- `indeterminate` takes no `percent` (a type error if both are given). Name the bar with `label`: it is the only text a screen reader gets. Under `prefers-reduced-motion` the fill stops sliding and shows as a still, dimmed bar across the track.
 - Fills 100% of its parent's width; constrain the parent to size it.
 - `color` takes a `StatusColor` name only; hex values are not supported.
-- The track uses the `shell-surface` navy on both light and dark canvas.
+- The track is a canvas token (`canvas-border-strong`), so it follows the light and dark canvas.
 - A `style` prop replaces the inline `height`; include `height` in your `style` if you pass one.
 - Width changes animate over 0.3 s.
 

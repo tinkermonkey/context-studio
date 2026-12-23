@@ -79,7 +79,7 @@ function Toast({ item, onDismiss }: ToastProps) {
   return (
     <div data-testid={`toast-${item.id}`} className="toast-wrapper">
       <HeimdallToast
-        isOpen={true}
+        open={true}
         onClose={() => onDismiss(item.id)}
         title={item.title}
         subtitle={item.sub}
