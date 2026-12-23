@@ -1,12 +1,12 @@
 import { test, expect } from "../../fixtures/app-test";
 import { createClass, createConceptScheme, createTaxonomy } from "../../fixtures/factories";
 
-// The app wraps Heimdall's CommandPalette. When open it renders inside the
-// `command-palette` wrapper as `.command-palette` (role=dialog) with a
+// Heimdall's CommandPalette renders in a portal on document.body. When open it is
+// `.command-palette` (role=dialog, data-testid `command-palette`) with a
 // `.command-palette__input` (role=combobox) and `.command-palette__item`
 // (role=option) rows; the selected row carries `.command-palette__item--selected`.
-// There are no per-element data-testids beyond the `command-palette` wrapper.
-const PALETTE = '[data-testid="command-palette"] .command-palette';
+// There are no per-element data-testids beyond `command-palette`.
+const PALETTE = '[data-testid="command-palette"]';
 const INPUT = ".command-palette__input";
 const ITEM = ".command-palette__item";
 const EMPTY = ".command-palette__empty";

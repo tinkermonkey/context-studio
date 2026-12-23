@@ -51,7 +51,7 @@ test.describe("Schema navigation", () => {
     await node(page, seed.component.id).click();
     await expect(page).toHaveURL(new RegExp(`/app/schema/classes/${seed.component.id}$`));
     await expect(heading(page, "Application Component")).toBeVisible();
-    await expect(node(page, seed.component.id)).toHaveAttribute("aria-pressed", "true");
+    await expect(node(page, seed.component.id)).toHaveAttribute("aria-selected", "true");
   });
 
   test("open rows stay open when moving to another schema page", async ({ page }) => {

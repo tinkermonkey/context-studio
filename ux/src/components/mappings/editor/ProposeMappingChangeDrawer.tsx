@@ -530,7 +530,7 @@ export function ProposeMappingChangeDrawer({
     : "the settings";
   return (
     <Drawer
-      isOpen={!!draft}
+      open={!!draft}
       onClose={onClose}
       title={
         draft ? `${draft.op === "delete" ? "Propose deleting" : "Propose a change to"} ${what}` : ""

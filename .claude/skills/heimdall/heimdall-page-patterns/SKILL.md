@@ -60,7 +60,7 @@ import { PageHeader } from '@tinkermonkey/heimdall-ui'
 - The root has `role="banner"`. A page that also renders `Titlebar` (also `role="banner"` by default) gets two banner landmarks; pass `role="region"` and an `aria-label` to override.
 - A plain-string `eyebrow` is uppercased and letter-spaced by CSS. Element children (chips, spans) keep their own casing, so mixed eyebrows can be passed as a fragment; items are laid out in a row with a 10px gap.
 - `idChip` renders inside the `<h1>`, so its text is part of the heading's accessible name.
-- No responsive stacking: title and actions stay side by side; the text block shrinks (`min-width: 0`) while actions never shrink.
+- On a narrow canvas the actions wrap under the title block, right-aligned, instead of squeezing it: the text block keeps about 240px (or its content's width, if that is less) and the actions never shrink. No prop is needed. Title and actions stay side by side whenever the text block would keep that width.
 
 ---
 
@@ -642,6 +642,9 @@ import { RowMenu } from '@tinkermonkey/heimdall-ui'
 | `triggerLabel` | `string` | `'Menu'` | `aria-label` for trigger and menu |
 | `placement` | `DropdownPlacement` | `'bottom-start'` | Panel side and edge alignment |
 | `portal` | `boolean` | `true` | Render the panel in a portal on `document.body` (`position: fixed`); `false` renders it in place |
+| `open` | `boolean` | — | Controlled open state: the caller decides whether the menu is open, so a long-press, right-click or shortcut can open it without clicking the trigger through the DOM |
+| `defaultOpen` | `boolean` | `false` | Starting state when `open` is not given |
+| `onOpenChange` | `(open: boolean) => void` | — | Called with the next state when the trigger, Escape, an outside click or an action asks to open or close the menu, once per change; controlled, the menu waits for the new `open`. An action calls `onAction` first, then `onOpenChange(false)` |
 | `...divProps` | | | Remaining props (except `onChange`) spread onto the root `<div>` |
 
 ### Data types
@@ -683,6 +686,14 @@ type DropdownPlacement = 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'
 />
 ```
 
+```tsx
+// Opened by a right-click on its tile: controlled open, no reaching into the DOM
+const [open, setOpen] = useState(false)
+<div onContextMenu={e => { e.preventDefault(); setOpen(true) }}>
+  <RowMenu open={open} onOpenChange={setOpen} actions={actions} onAction={run} />
+</div>
+```
+
 ### Gotchas
 
 - By default the panel renders in a portal on `document.body` with `position: fixed` (`z-index: 1000`, max height 320px, scrolls beyond), so a scrolling table frame or `overflow: hidden` ancestor doesn't clip it. It flips above the trigger, or to the other edge, when `placement` doesn't fit the viewport, and follows the trigger when any ancestor scrolls.
@@ -690,6 +701,6 @@ type DropdownPlacement = 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'
 - Use `placement="bottom-end"` for a kebab in the last table column so the panel opens leftward into the table.
 - React events from the panel still bubble through the portal to React ancestors. Your own document-level outside-click handlers see the panel as outside: test with `containsAcrossPortals(container, target)` instead of `container.contains(target)`.
 - `trigger` is rendered inside the component's own `<button>`; pass an icon or text, never a `Button` (nested buttons are invalid). `triggerLabel` stays the accessible name even with a custom trigger.
-- The menu closes after any selection, on outside mousedown, and on Escape; focus returns to the trigger on close.
+- The menu closes after any selection, on outside mousedown, and on Escape; focus returns to the trigger on close. Opening, by the trigger or by `open`, focuses the first enabled item. With `open` set, each of those asks through `onOpenChange(false)` and the menu closes when your `open` does.
 - Opening focuses the first enabled item. ArrowUp/ArrowDown wrap, Tab/Shift+Tab cycle items, Home/End jump; Enter/Space activates the focused item. Disabled items are skipped by keys and hover, and cannot be clicked.
 - Inside a clickable table row, the trigger click bubbles to the row; wrap the menu in an element with `onClick={e => e.stopPropagation()}` if the row handler must not fire.

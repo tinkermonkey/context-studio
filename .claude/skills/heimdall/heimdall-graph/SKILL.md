@@ -1,6 +1,6 @@
 ---
 name: heimdall-graph
-description: Heimdall component guide for Graph: GraphCanvas (layout modes, popovers, tooltips, custom node and edge renderers), GraphNode, GraphNodeCard, GraphEdge, GraphEdgeShape, GraphToolbar, GraphCollapseControl, GraphInspector, GraphEdgeInspector, DetailDrawer, TopologyNode, HierarchyRow, HierarchyTree, LayeredGraphContext, LayerStack, AdjacencyMatrix, HivePlot, BranchMap, FollowControl, PredicateLabelControl, PlaneLayoutControl, LinkCategoryFilter, LayerList, LayerPairList, BridgeNodeList, ReachInspector, LayeredGraphExplorer, ViewSwitcher, CameraControls, OrthogonalLayout (the class behind orthogonalLayout(), for subclassing, and GraphCanvas layoutEngine), pageRouteReveal (the page-route revealEdges rule), plus useGraphCanvas, usePanZoom, useLayeredGraph, the headless layout engines, the edge geometry utilities and the layered graph framework
+description: Heimdall component guide for Graph: GraphCanvas (layout modes, popovers, tooltips, custom node and edge renderers), GraphNode, GraphNodeCard, GraphEdge, GraphEdgeShape, GraphToolbar, GraphCollapseControl, GraphInspector, GraphEdgeInspector, DetailDrawer, TopologyNode, HierarchyRow, HierarchyTree, LayeredGraphContext, LayerStack, AdjacencyMatrix, HivePlot, BranchMap, FollowControl, PredicateLabelControl, PlaneLayoutControl, LinkCategoryFilter, LayerList, LayerPairList, BridgeNodeList, ReachInspector, LayeredGraphExplorer, ViewSwitcher, CameraControls, OrthogonalLayout (the class behind orthogonalLayout(), for subclassing, and GraphCanvas layoutEngine), GalaxyLayoutSession (the layout state of one galaxy canvas), pageRouteReveal (the page-route revealEdges rule), plus useGraphCanvas, usePanZoom, useLayeredGraph, the headless layout engines, the edge geometry utilities and the layered graph framework
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -208,7 +208,7 @@ Cell-grid placement with axis-parallel edge routes that never cross a node or sh
   - The dropped node snaps to the nearest free cell.
   - Every other node keeps its cell. It moves only to give the routes room: away from one pin held in place (the first node by id that is not dragged and does not share a cell), and only by what a widened gap needs. A channel first packs its extra tracks closer (down to half the lane spacing, at least 8 px) before it widens a gap. `stats.anchorRetry` says when a re-run read the pins twice and which read it kept.
   - A re-run with nothing dragged moves no node, after any number of drags.
-- Limits (proof of concept): best on sparse, mostly-tree graphs of 15-60 nodes. No incremental routing. A node too full to give each edge end its own port, or whose ends the router cannot reach from their own ports, draws a side's ends of one direction as one bus of side-by-side leads, one bus per edge class (a tree edge, a page's view fan edge, a relational edge and a navigation route never share a port); `orthogonalLayout()` reports the shared edges in `groups`, and `hubBuses: false` turns it off (a full node's ends then share its lines, counted in `stats.stackedEnds`; `stats.portClashes`, from the channel router, counts pairs of facing stubs on one port line that no order of their turns could separate, and 0 is the goal). An edge no capacity holds is still routed around the nodes, never through them, and counted in `stats.fallbackRoutes`. On every graph, whichever router draws it (the lattice up to 150 edges, the channel router above, and below when a cold lattice drawing bends more than 4 times on an edge, or leaves its ports to stay under that, and the channel drawing has a less-bent worst edge and no more bends in all; #621), every edge end's side, order and spacing comes from one port rule, applied before routing. The lattice router never moves an end; the channel router keeps every end on its planned side and that side's planned lines, and deals which end holds which line by where the drawn routes turn. An edge takes the simplest shape its cells allow: straight when nothing stands between; else an L that leaves its source by the top or bottom and enters its target from the side facing it, or the other L where a node blocks that one or where the other crosses fewer legs; else a U or Z that runs along the row or column gap whose legs cross fewest. A side that cannot hold its ends turns some round the corner. A side's ends are ordered by where their leads turn and spaced 16 px apart (8 px when 16 does not fit) around its middle; a bus band keeps its own packing. `sidePorts` is deprecated and has no effect. A shared edge's label sits on its own branch, never on the trunk; a branch too short for it hides the label until the edge or an end is hovered or selected. Other edge bundling, and parent-to-children trunk sharing (`busTreeEdges`), are available from `orthogonalLayout()` only.
+- Limits (proof of concept): best on sparse, mostly-tree graphs of 15-60 nodes. No incremental routing. A node too full to give each edge end its own port, or whose ends the router cannot reach from their own ports, draws a side's ends of one direction as one bus of side-by-side leads, one bus per edge class (a tree edge, a page's view fan edge, a relational edge and a navigation route never share a port); `orthogonalLayout()` reports the shared edges in `groups`, and `hubBuses: false` turns it off (a full node's ends then share its lines, counted in `stats.stackedEnds`; `stats.portClashes`, from the channel router, counts pairs of facing stubs on one port line that no order of their turns could separate, and 0 is the goal). An edge no capacity holds is still routed around the nodes, never through them, and counted in `stats.fallbackRoutes`. On every graph, whichever router draws it (the lattice up to 150 edges, the channel router above, and below when a cold lattice drawing bends more than 4 times on an edge, or leaves its ports to stay under that, and the channel drawing has a less-bent worst edge and no more bends in all; #621), every edge end's side, order and spacing comes from one port rule, applied before routing. The lattice router never moves an end; the channel router keeps every end on its planned side and that side's planned lines, and deals which end holds which line by where the drawn routes turn. An edge takes the simplest shape its cells allow: straight when nothing stands between; else an L that leaves its source by the top or bottom and enters its target from the side facing it, or the other L where a node blocks that one or where the other crosses fewer legs; else a U or Z that runs along the row or column gap whose legs cross fewest. A side that cannot hold its ends turns some round the corner. A side's ends are ordered by where their leads turn and spaced 16 px apart (8 px when 16 does not fit) around its middle; a bus band keeps its own packing. `sidePorts` is deprecated and has no effect. A shared edge's label sits on its own branch, never on the trunk; a branch too short for it hides the label until the edge or an end is hovered or selected.
 
 #### `compound`
 
@@ -280,7 +280,7 @@ const graph = useLayeredGraph({ nodes, edges, layering })
 ```
 ### Hierarchy and collapse
 
-`collapsedNodeIds` + `onToggleCollapse` work under every layout. The hierarchy comes from `isStructuralEdge` (every edge counts as structural when it is omitted). Hovering a node with children shows a `GraphCollapseControl` at its right edge; the default `GraphNode` also draws its own toggle and accepts Shift+Enter.
+`collapsedNodeIds` + `onToggleCollapse` work under every layout. The hierarchy comes from `isStructuralEdge` (every edge counts as structural when it is omitted). Hovering a node with children shows a `GraphCollapseControl` at its right edge, and it stays while the pointer moves onto it (and goes when the pointer leaves it and the node); the default `GraphNode` also draws its own toggle and accepts Shift+Enter.
 
 ```tsx
 const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set())
@@ -309,7 +309,7 @@ On a flat graph, leave `isStructuralEdge`, `collapsedNodeIds` and `onToggleColla
 - `nodeTooltip` / `edgeTooltip` with the default `'hover'` trigger: a non-interactive `role="tooltip"` overlay after a hover delay (`tooltipDelay`, default 200 ms), linked to its target with `aria-describedby`. Lengthen `tooltipDelay` when nodes or edges are also click targets, so the card doesn't appear over what the user is aiming at.
 - Hover tooltip placement: the card sits 6 px beside its anchor and never covers it. The anchor is the node's box; for an edge, the edge's drawn label (wherever label placement put it), or the path midpoint when the edge has no visible label. It tries above, then below, then right, then left, takes the first side with room inside the visible canvas, and is clamped into it. It follows pan, zoom and drag. Don't measure the edge label yourself to position your own card; pass `edgeTooltip`.
 - `nodeTooltipTrigger="click"` / `edgeTooltipTrigger="click"`: the same content opens in a `Popover` on click, so it can hold buttons and links.
-- `nodePopover` / `edgePopover`: a `role="dialog"` popover that opens on click, or on Enter/Space when focused, and moves focus to its first focusable element. It tracks pan and zoom, and closes on Escape, background click, or click outside the canvas. Only one popover is open at a time.
+- `nodePopover` / `edgePopover`: a `role="dialog"` popover that opens on click, or on Enter/Space when focused, and moves focus to its first focusable element. It tracks pan and zoom, and closes on Escape (not an Escape that cancels an IME composition in a field inside it), background click, or click outside the canvas. Only one popover is open at a time. A key pressed in a popover field, or anywhere inside the popover (or a click-triggered `nodeTooltip` / `edgeTooltip`, which draws in the same layer, and anything either portals out, such as a `Select`'s panel), is the field's, not the canvas's: the arrows move the caret, `+`, `-`, `=` and `_` are typed, and an IME composition's keys (a composing ArrowDown included) reach the IME, so a popover can hold a text field. The same holds for an `<input>`, `<textarea>`, `<select>` or `contenteditable` element inside a custom `renderNode`. Keys on the canvas itself still pan and zoom.
 - A popover and a hover tooltip can be set on the same node. A content callback that returns `null` or `undefined` opens nothing.
 - An edge becomes focusable and clickable when `onEdgeSelect`, `edgePopover`, or `edgeTooltip` with `edgeTooltipTrigger="click"` is set. A hover `edgeTooltip` alone is pointer-only.
 - Accessible names use node labels, never ids: a focusable edge is "<edge label>: <source label> to <target label>" (or "<source label> to <target label>" without an edge label), and a popover dialog is "Details for <node label>" or "Details for <edge name>". An endpoint falls back to its id only when its label is empty.
@@ -582,7 +582,7 @@ useEffect(() => {
 - `...divProps` spread after the canvas's own `onPointerDown`, `onPointerUp`, `onKeyDown`, `tabIndex` and `role`. Passing any of these replaces the canvas handler and breaks panning, background clicks or keyboard zoom.
 - An edge whose `sourceId` or `targetId` is not in `nodes` logs a warning and is not drawn. Edges touching a collapsed-away node are hidden silently.
 - Errors thrown by `renderNode` and `renderEdge` are logged and that node or edge renders nothing. A throwing classifier is logged and falls back to its omitted-prop default.
-- Input: drag empty canvas to pan (with inertia, disabled under `prefers-reduced-motion`; a drag held still for about 100ms before the release doesn't glide), wheel or pinch to zoom under the cursor. With the canvas focused (`role="region"`, `aria-label="Graph canvas"`), `+`/`-` zoom in or out by a factor of 1.2 about the view centre and the arrow keys pan 20px. The toolbar's lock button freezes all three.
+- Input: drag empty canvas to pan (with inertia, disabled under `prefers-reduced-motion`; a drag held still for about 100ms before the release doesn't glide), wheel or pinch to zoom under the cursor. With the canvas focused (`role="region"`, `aria-label="Graph canvas"`), `+`/`-` zoom in or out by a factor of 1.2 about the view centre and the arrow keys pan 20px; a key typed in an editable element or a popover inside the canvas does neither. The toolbar's lock button freezes all three.
 
 ---
 
@@ -904,6 +904,7 @@ import { GraphCollapseControl } from '@tinkermonkey/heimdall-ui'
 | `x` | `number` | required | Node center x, world space |
 | `y` | `number` | required | Node center y, world space |
 | `nodeWidth` | `number` | required | Node width; the control sits 4 px past the right edge |
+| `bridgeGap` | `boolean` | `false` | Draws an invisible hit area over the 4 px gap between node and control; GraphCanvas sets it so its hover logic can keep the control while the pointer crosses |
 
 ### Usage
 
@@ -1224,7 +1225,7 @@ interface TopologyNodeMetric {
 
 ## HierarchyRow
 
-A single row in a taxonomy/hierarchy list with depth indentation, connector, domain color swatch, kind badge and right-hand description.
+A single row in a taxonomy/hierarchy list with depth indentation, connector, swatch, kind badge and right-hand description. It can open and close (a chevron), take a status tone, and be the dashed "+ N more" row. Inside a `HierarchyTree` it is a tree item.
 
 ```tsx
 import { HierarchyRow } from '@tinkermonkey/heimdall-ui'
@@ -1234,57 +1235,64 @@ import { HierarchyRow } from '@tinkermonkey/heimdall-ui'
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `domain` | `'life' \| 'climate' \| 'software' \| 'default' \| string` | required | Swatch color |
-| `kind` | `'taxonomy' \| 'scheme' \| 'class'` | required | Kind badge text |
 | `label` | `string` | required | Display text |
-| `depth` | `number` | `0` | Indentation level (20 px per level) |
+| `kind` | `string` | — | Kind badge text. `taxonomy`, `scheme`, `class` and `individual` have a look of their own (`individual` is a heavier label); any other string is drawn neutral. No badge when omitted |
+| `domain` | `'life' \| 'climate' \| 'software' \| 'default' \| string` | `'default'` | Swatch color |
+| `tone` | `'amber' \| 'cyan' \| 'emerald' \| 'rose' \| 'violet' \| 'neutral'` | — | Status color for the swatch and the kind badge; wins over `domain` |
+| `depth` | `number` | `0` | Indentation level (20 px per level); `aria-level` is `depth + 1` in a tree |
 | `meta` | `string` | — | Metadata (e.g. item count) after the label |
 | `description` | `string` | — | Secondary text in the right column |
 | `selected` | `boolean` | `false` | Selected state |
-| `onSelect` | `() => void` | — | Makes the row a focusable button |
+| `onSelect` | `() => void` | — | Called on click, Enter and Space |
 | `showKind` | `boolean` | `true` | Show the kind badge |
+| `expanded` | `boolean` | — | Draws a chevron; the row is open when `true` (controlled) |
+| `defaultExpanded` | `boolean` | — | Draws a chevron and keeps the open state itself, starting as given |
+| `onExpandedChange` | `(expanded: boolean) => void` | — | Called when the chevron (or Right/Left in a tree) opens or closes the row |
+| `variant` | `'default' \| 'more'` | `'default'` | `'more'`: dashed action row with no swatch, kind or chevron; put "+ 44 more in cls_organism" in `label` and the load in `onSelect` |
 | `...divProps` | | | Remaining props spread onto the root `<div>` |
 
 ### Usage
 
 ```tsx
+<HierarchyRow depth={0} kind="taxonomy" label="root_taxonomy" domain="life" description="Root taxonomy for life sciences" />
+```
+
+```tsx
+// A row that opens: the app owns the open state and draws the children
 <HierarchyRow
-  depth={0}
-  kind="taxonomy"
-  label="root_taxonomy"
-  domain="life"
-  description="Root taxonomy for life sciences"
+  depth={2}
+  kind="class"
+  tone="violet"
+  label="cls_organism"
+  meta="47"
+  expanded={open}
+  onExpandedChange={setOpen}
+  selected={selected === 'cls_organism'}
+  onSelect={() => setSelected('cls_organism')}
 />
 ```
 
 ```tsx
-// Interactive with selection
-<HierarchyRow
-  depth={1}
-  kind="scheme"
-  label="public_scheme"
-  domain="life"
-  meta="8 classes"
-  description="Public classification scheme"
-  selected={selected === 'public_scheme'}
-  onSelect={() => setSelected('public_scheme')}
-/>
+// Leaves and the "+ N more" row
+<HierarchyRow depth={3} kind="individual" tone="emerald" label="ind_e_coli_k12" onSelect={pick} />
+<HierarchyRow depth={3} variant="more" label="+ 44 more in cls_organism" onSelect={loadMore} />
 ```
 
 ### Gotchas
 
+- A click on the row only selects; a click on the chevron only opens or closes. Neither calls the other's handler.
+- No `expanded` and no `defaultExpanded`: no chevron (a leaf). The row never draws or hides its children; render them (or not) from `expanded`.
+- Inside a `HierarchyTree` the row is `role="treeitem"` with `aria-level`, `aria-expanded` and `aria-selected` (a `variant="more"` row has no `aria-selected`: it is an action), and the tree owns the tab stop. On its own it is a `role="button"` with `aria-pressed` and a tab stop when `onSelect` is set, and the chevron is mouse-only (`aria-hidden`, no tab stop), so a standalone row with `expanded` has no keyboard way to open or close it: use a tree, whose Right and Left keys do it, or toggle `expanded` from a control of your own.
 - A connector line renders at `depth > 0` only.
 - Unknown `domain` strings fall back to `--dom-default`.
-- Without `onSelect` the row has no role or tab stop. With it: `role="button"`, `aria-pressed={selected}`, Enter/Space call `onSelect`.
-- `kind` is required even with `showKind={false}`.
 - A `style` prop replaces the row's depth and domain CSS variables, losing indentation and swatch color. Use `className`.
-- The left column is a fixed 220 px grid track; long labels with deep indentation wrap or overflow.
+- The left column is a fixed 220 px grid track; long labels with deep indentation wrap or overflow. Override `grid-template-columns` on `.hierarchy-row` for a narrow navigator.
 
 ---
 
 ## HierarchyTree
 
-Plain container for `HierarchyRow` items.
+The container for `HierarchyRow` items, an ARIA tree (`role="tree"`).
 
 ```tsx
 import { HierarchyTree } from '@tinkermonkey/heimdall-ui'
@@ -1294,37 +1302,39 @@ import { HierarchyTree } from '@tinkermonkey/heimdall-ui'
 
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| `children` | `ReactNode` | required | `HierarchyRow` components |
-| `...divProps` | | | Remaining props spread onto the root `<div>` |
+| `children` | `ReactNode` | required | `HierarchyRow` components, flat and in order |
+| `...divProps` | | | Remaining props spread onto the root `<div>`; give it `aria-label` |
+
+### Keys
+
+Focus is a roving tabindex: one row is the tab stop (the one that last had focus, else the selected row, else the first).
+
+| Key | Does |
+| --- | ---- |
+| Down, Up | Next, previous visible row |
+| Right | Opens a closed row; on an open row steps to its first child |
+| Left | Closes an open row; otherwise goes to the parent row |
+| Home, End | First, last row |
+| Enter, Space | Select (the row's `onSelect`) |
 
 ### Usage
 
 ```tsx
-<HierarchyTree>
-  <HierarchyRow depth={0} kind="taxonomy" label="root_taxonomy" domain="life" />
-  <HierarchyRow depth={1} kind="scheme" label="public_scheme" domain="life" meta="8 classes" selected={selected === 1} onSelect={() => setSelected(1)} />
-  <HierarchyRow depth={2} kind="class" label="cls_organism" domain="life" description="Individual organisms" />
-</HierarchyTree>
-```
-
-```tsx
-// Dynamic with selection
-<HierarchyTree>
-  {rows.map((row, idx) => (
-    <HierarchyRow
-      key={row.label}
-      {...row}
-      selected={selected === idx}
-      onSelect={() => setSelected(selected === idx ? null : idx)}
-    />
-  ))}
+<HierarchyTree aria-label="Navigator">
+  <HierarchyRow depth={0} kind="taxonomy" label="life" expanded={open.life} onExpandedChange={(v) => setOpen({ ...open, life: v })} />
+  {open.life && (
+    <HierarchyRow depth={1} kind="scheme" label="life.linnaean" meta="8 classes" selected={selected === 1} onSelect={() => setSelected(1)} />
+  )}
 </HierarchyTree>
 ```
 
 ### Gotchas
 
-- No built-in selection, expand/collapse, keyboard tree navigation or virtualization. Rows are a flat list ordered and indented by you; manage hierarchy and collapse in the parent.
-- No `role="tree"`; add ARIA yourself if the list needs tree semantics.
+- The app keeps the data, the open state and any lazy loading: render only the rows that are visible, in order, with `depth` giving the level. The tree reads the rows from the DOM, so a closed row's children must not be rendered.
+- When the row that has focus leaves the tree (Enter on a "+ N more" row swaps it for the loaded rows, or its parent closes) and the tree re-renders for it (keep the open and loaded state in a parent of the tree, not in a component between the tree and its rows), the tab stop and focus move to the row that took its place (the first loaded row), else the row above it, else the selected row, else the first. Focus that was outside the tree is not taken, and the tab stop then goes to the selected row, else the first.
+- Space on a row with no `onSelect` is kept from scrolling the page; it does nothing else.
+- Right on an open row with no child rendered yet (still loading) does nothing.
+- No virtualization.
 
 ---
 
@@ -1374,7 +1384,7 @@ function FitButton() {
 usePanZoom(options: UsePanZoomOptions): UsePanZoomReturn
 ```
 
-The pan/zoom engine behind GraphCanvas, for custom SVG or HTML surfaces. Drag to pan with inertia (none after a drag held still for about 100ms; a glide ends once under half a pixel of travel is left), wheel/pinch zoom anchored at the cursor, and when focused `+`/`-` (×1.2 or ÷1.2 about the container centre) and arrow keys (20px). Any zoom, `zoomTo`, `panTo` or `reset` stops a running inertia glide.
+The pan/zoom engine behind GraphCanvas, for custom SVG or HTML surfaces. Drag to pan with inertia (none after a drag held still for about 100ms; a glide ends once under half a pixel of travel is left), wheel/pinch zoom anchored at the cursor, and when focused `+`/`-` (×1.2 or ÷1.2 about the container centre) and arrow keys (20px). Any zoom, `zoomTo`, `panTo` or `reset` stops a running inertia glide. `bind.onKeyDown` acts on every key it is given and calls `preventDefault` for the ones it uses: a surface that hosts a text field (or a popover with one) must not pass it a key typed there, as GraphCanvas does, or the field loses its arrows, `+` and `-`.
 
 Options: `containerRef` (required; element that receives wheel events), `minZoom` (`0.25`), `maxZoom` (`4`), `bounds?: { minX, maxX, minY, maxY }` (clamps pan), `onViewportChange?: ({ x, y, zoom }) => void`, `locked` (`false`), `onUserGesture?: (phase: 'start' | 'change' | 'end') => void` (user input only, never `zoomTo`/`panTo`/`reset`: `'start'` on a pan press, `'change'` per drag frame, inertia frame, wheel event or key step, `'end'` once that input is at rest, i.e. after a release without inertia, after inertia runs out, or after each wheel/key step).
 
@@ -1429,30 +1439,32 @@ import {
 } from '@tinkermonkey/heimdall-ui'
 ```
 
-Nodes are `LayoutNode`: `{ id, x, y, width, height, pinned? }`. `width`/`height` are the rendered box size. Pass `x: NaN, y: NaN` for a node with no position yet (except `forceLayout`, below). `organicLayout`, `orthogonalLayout`, `galaxyLayout`, `forceLayout` and `clusteredForceLayout` hold a node with `pinned: true` and finite `x`/`y`; `radialTreeLayout` ignores input positions.
+Nodes are `LayoutNode`: `{ id, x, y, width, height, pinned? }`. `width`/`height` are the rendered box size. Pass `x: NaN, y: NaN` for a node with no position yet (`forceLayout` seeds one on a circle). `organicLayout`, `orthogonalLayout`, `galaxyLayout`, `forceLayout` and `clusteredForceLayout` hold a node with `pinned: true` and finite `x`/`y`; `radialTreeLayout` ignores input positions.
 
 | Function | Signature | Returns |
 | -------- | --------- | ------- |
 | `organicLayout` | `(nodes, edges: { source, target, length?, label? }[], options?: OrganicLayoutOptions)` | `{ positions, stressHistory, stats }` |
 | `orthogonalLayout` | `(nodes, edges: { source, target, structural?, navigationRoute? }[], options?: OrthogonalLayoutOptions)` | `{ positions, routes, groups, grid, cell, origin, stats }` |
 | `compoundLayout` | `(nodes: { id, parentId?, width, height }[], edges: { source, target }[], options?: CompoundLayoutOptions)` | `{ positions, groups, routes }` |
-| `radialTreeLayout` | `(nodes, edges: HierarchyEdge[], dims, forest: StructuralForest, options?: RadialTreeLayoutOptions)` | `{ positions, trunkBoundaries, ringGeometry }` |
-| `galaxyLayout` | `(nodes: GalaxyLayoutNode[], edges: GalaxyLayoutEdge[], options?: GalaxyLayoutOptions)` | `Map<id, { x, y }>` |
+| `radialTreeLayout` | `(nodes, dims, forest: StructuralForest, options?: RadialTreeLayoutOptions)` | `{ positions, trunkBoundaries, ringGeometry }` |
+| `galaxyLayout` | `(nodes: GalaxyLayoutNode[], edges: GalaxyLayoutEdge[], options?: GalaxyLayoutOptions, session?: GalaxyLayoutSession)` | `Map<id, { x, y }>` |
 | `forceLayout` | `(nodes, edges: { source, target }[], options?: ForceLayoutOptions)` | `Map<id, { x, y }>` |
 | `clusteredForceLayout` | `(nodes, edges: { source, target }[], options?: ClusteredLayoutOptions)` | `{ positions, clusterBoundaries }` |
 
 `HierarchyEdge` and `GalaxyLayoutEdge` are `{ source, target, structural: boolean }` (source = parent). `dims` is a `Map<id, { width, height }>`. `GalaxyLayoutNode` is `{ id, width, height, x?, y?, pinned?, weight?, radius? }`, where `radius` is the true radius of a round body; a `LayoutNode` also fits.
 
+Every engine cleans its input the same way first (`cleanLayoutGraph`, `src/utils/layoutInput.ts`): a duplicate node id keeps its first copy, self-loops and edges with an unknown end are dropped (a routing engine returns `[]` for them), a repeated `source -> target` edge is merged into the first (a reverse edge is kept; `orthogonalLayout` and `compoundLayout` keep parallel edges and route each), and a node whose `x` or `y` is not finite is unplaced, never pinned. So pass `NaN` (or leave `x`/`y` out for galaxy) for a node the engine should place. Each engine returns a finite position for every node id and the same result for the same input.
+
 Options:
 
 - **`OrganicLayoutOptions`**: `preferredEdgeLength` (160), `minimumNodeDistance` (24), `compactness` 0-1 (0.5), `componentSpacing` (40), `maxIterations` (300), `tolerance` (1e-4), `scope` (`'auto' | 'all' | 'affected'`), `affectedIds`. An edge `label` is the label box `{ width, height, offset? }`, reserved between its endpoints. Re-running on its own output is a no-op; after changing the graph, name the nodes to re-settle in `affectedIds` or pass `scope: 'all'`.
 
-- **`OrthogonalLayoutOptions`**: `clearance` (10), `laneSpacing` (16), `lanes` (4), `bendPenalty`, `crossingPenalty`, `componentGap` (1 cell), `orderingSweeps` (6), `isPageNode: (id) => boolean`, `busTreeEdges` (false), `scope` (`'auto' | 'cold' | 'sketch'`), `viewWrap` (0: a page's view fan wraps after this many cells onto extra lines of the page's row band; 0 keeps one line; on maps of up to 150 edges the refinement may then move views below their page), `drawnGrid` (`{ x, y }`: the `grid` of the run whose output you pass back as pins, with the same nodes at the same sizes; a re-run with every node pinned on it (or positioned on it in a sketch), and a pin off the base lattice's lines, keeps every node in its cell, even beside a line a drag emptied; one run's input, passed to `orthogonalLayout()` or as `layout()`'s third argument, and ignored by the `OrthogonalLayout` constructor). `routes[i]` is the polyline for `edges[i]`, from source box boundary to target box boundary. `grid` is `{ x, y }`, the column and row lines node centres sit on: uniform at `cell` pitch for graphs the lattice router lays out, and sized per row and column, each to its own nodes and busiest channel, for graphs the channel router draws.
+- **`OrthogonalLayoutOptions`**: `clearance` (10), `laneSpacing` (16), `lanes` (4), `bendPenalty`, `crossingPenalty`, `componentGap` (1 cell), `orderingSweeps` (6), `isPageNode: (id) => boolean`, `scope` (`'auto' | 'cold' | 'sketch'`), `viewWrap` (0: a page's view fan wraps after this many cells onto extra lines of the page's row band; 0 keeps one line; on maps of up to 150 edges the refinement may then move views below their page), `drawnGrid` (`{ x, y }`: the `grid` of the run whose output you pass back as pins, with the same nodes at the same sizes; a re-run with every node pinned on it (or positioned on it in a sketch), and a pin off the base lattice's lines, keeps every node in its cell, even beside a line a drag emptied; one run's input, passed to `orthogonalLayout()` or as `layout()`'s third argument, and ignored by the `OrthogonalLayout` constructor). `routes[i]` is the polyline for `edges[i]`, from source box boundary to target box boundary. `grid` is `{ x, y }`, the column and row lines node centres sit on: uniform at `cell` pitch for graphs the lattice router lays out, and sized per row and column, each to its own nodes and busiest channel, for graphs the channel router draws.
 - **`CompoundLayoutOptions`**: `collapsed` (`Set` of group ids drawn as one node), `direction` (`'down' | 'right'`), `padding` (20), `headerHeight` (28), `nodeGap` (32), `layerGap` (64), `maxPerLayer` (6). `width`/`height` is a leaf's box, and the smallest an open group may be. `positions` holds leaf and collapsed-group centres; `groups` is each open group's `{ id, x, y, width, height, depth }` (centre); `routes[i]` is the polyline for `edges[i]`, empty when it has none.
 - **`RadialTreeLayoutOptions`**: `ringSpacing` (80), `nodeSeparationGap` (12), `trunkPadding` (6). Build `forest` with `buildStructuralForest(allNodeIds, edges)` over the full node list, so collapsed nodes keep their slots.
 - **`UxNavLayoutOptions`**: `rowSpacing` (80), `columnSpacing` (60), `viewFanGap` (40), `viewSpacing` (20), `trunkSpacing` (120), `maxRowWidth` (1024). A view with several parent pages appears once per parent, keyed `viewId:parentId`.
 - **`GalaxyLayoutOptions`**: `nodeSpread` (0.6, a multiple of the median body radius, at least 12 px), `nodeMargin` (px; replaces that gap), `startAngle` (π, 9 o'clock), `aspectRatio`, `homeStrength`. `settleCycles`, `separateGroups` and `resolvedAspectScale` are deprecated and ignored.
-- **`ForceLayoutOptions`**: `iterations` (300), `springLength` (160), `springStrength` (0.04), `repulsion` (8000), `damping` (0.85), `centerStrength` (0.005), `collisionStrength` (0.3), `nodeMargin` (each node's width). `forceLayout` starts from the given `x`/`y`, which must be finite: seed unpositioned nodes yourself (GraphCanvas uses a circle). `NaN` propagates to the output.
+- **`ForceLayoutOptions`**: `iterations` (300), `springLength` (160), `springStrength` (0.04), `repulsion` (8000), `damping` (0.85), `centerStrength` (0.005), `collisionStrength` (0.3), `nodeMargin` (each node's width). `forceLayout` starts from the given `x`/`y`; a node without finite ones is seeded on a circle and is free, even if pinned. Springs scale with degree (`springStrength` divided by the lesser degree of an edge's two ends), so a hub of any degree is stable, and no pair of nodes overlaps in the result unless both are pinned. `clusteredForceLayout` lays out a cluster that holds pinned nodes around them, in the drawing's own frame, without rotating it.
 - **`ClusteredLayoutOptions`**: every `ForceLayoutOptions` field, plus `clusterPadding` (number or `(depth) => number`) and `macro` (force options for the cluster-to-cluster pass). Seeds its own positions from a Louvain clustering; `clusterBoundaries` is one `{ x, y, r }` per top-level cluster.
 
 ```ts
@@ -1515,6 +1527,21 @@ const reveal = useMemo(() => pageRouteReveal({ isPageNode: id => pageIds.has(id)
   fitView
 />
 ```
+
+## GalaxyLayoutSession
+
+The reuse state of one galaxy canvas: the pin-free construction, the pinned target with its unfinished overlap separation, and whether the last live tick left separation pending. `galaxyLayout(nodes, edges, options, session)`, `galaxySimulationStep(nodes, edges, prev, options, session)` and `useGalaxySimulation({ session })` read and write it. The layout is the same with any session; only the reuse between calls differs.
+
+```tsx
+const session = new GalaxyLayoutSession()
+const start = galaxyLayout(nodes, edges, {}, session)
+const next = galaxySimulationStep(nodes, edges, start, {}, session)
+session.settling // true while a pinned drag's separation is unfinished
+```
+
+- Give each canvas its own. `GraphCanvas` creates one per instance. Calls that pass none share one default session, so two canvases driven that way evict each other's cache and read each other's `settling`.
+- `session.settling` and `session.lastSeparationWork()` (`{ passes, pairChecks }`) are for the simulation loop, tests and benchmarks; `galaxySimulationSettling(session?)` and `galaxyLastSeparationWork(session?)` read the same values.
+- `useGalaxySimulation` keeps a session of its own when given none.
 
 ## Hierarchy and clustering utilities
 
@@ -1912,7 +1939,7 @@ The model is vocabulary-free: groups, stations (`stop` or `decision`), lines and
 - **Centered fold (headless):** `foldCenteredHistory(data, { group?, id? })` returns `data` with `fold` set: the trunk starts at the last landed station, and one plate labelled with the date range and counts of what it hides (`summary`: stops, decisions, lines, tasks) stands for everything before it. `chooseCenteredFold(data)` returns the fold alone, or `undefined` when fewer than two stations have landed. A `fold` the caller set is left alone. Showing all history is leaving the pass out.
 - **Dropped work (headless):** `countDroppedWork(data, { group? })` is the number of dropped lines plus dropped stations in the group (stations a dropped line carries included); `withoutDroppedWork(data, { group? })` returns `data` without them (data with none comes back as it is); `droppedWorkIds(data, { group? })` names what is hidden. A wait on hidden work is removed, a line that forked from it forks from Now (a closed line from the trunk's start), one that ended at it is left open, and a chosen `fold` that stays has its summary recounted. The map runs it before the fold pass, so hidden work is in no layout, summary or line weight.
 - **Station order:** `BranchMapStation.rank` (a number, lower first) orders stations nothing else orders: open stations below Now, and landed ones above it with the same date, before the id. Stations without a rank come after ranked ones; `after` still wins.
-- **Centered layout (the view):** `<BranchMap layout="centered" data={data} />` runs the layout, the router and the fold pass and draws the result: plates on the trunk (marker, name, status and date, criteria met, a progress bar on the bottom edge; a decided decision has a faint fill, an active station a coloured border), lanes with a white casing (a head square with `done/total`, tasks as dots: done filled, open hollow, next amber, a task that waits has an amber ring), stations on lanes with their date, dashed amber waits with arrowheads, and Now as an amber tag with a faint rule across the page, LANDED above it and IN PLAY below. The map fits the container's width (never magnified past 1:1) and its height follows the content, so the page scrolls: `autoHeight` is on by default here and the map opens locked. History is folded by default; when there is any to fold a control at the top reads SHOW ALL HISTORY or FOLD HISTORY; when the data has dropped lines or stations a second control beside it reads HIDE DROPPED (N) or SHOW DROPPED (N). Props (`BranchMapCenteredProps`): `layout: 'centered'`, `data`, `selectedId`, `onSelect(id, item)`, `hoveredId`, `onHoverChange`, `renderTooltip(item)`, `foldHistory` (controlled), `defaultFoldHistory` (default `true`), `onFoldHistoryChange(folded)`, `showDropped` (controlled), `defaultShowDropped` (default `true`), `onShowDroppedChange(show)`, `layoutOptions` (`CenteredBranchMapOptions`: `group`, `width` 1440 by default, `margin`, `plateWidth`, `measureText`, ...; memoize it), `autoHeight` (default `true`), `initialView` (`'top'` or `'fit'`, for `autoHeight` off), `showToolbar`, `toolbarPosition`, `fullscreenContainerRef`, `locked`, `defaultLocked`, `onLockedChange`. The callbacks get a `BranchMapCenteredItem`: `{ kind: 'node', id, node }` for a station or a task (`node.station` or `node.item` is the input) or `{ kind: 'lane', id, lane, route }` (`lane.line` is the input); a workstream's head selects its lane. Ids are the input ids. Tab reaches the first item; arrow keys move between items (up and down in reading order, left and right to the nearest across); Enter or Space selects; Escape clears. Selecting dims what is not related to it. Line width comes from the route (`route.width`); colours come from the group's `--graph-layer-<n>`. Header stats and the legend are the page's to compose from `StatTile` and the like.
+- **Centered layout (the view):** `<BranchMap layout="centered" data={data} />` runs the layout, the router and the fold pass and draws the result: plates on the trunk (marker, name, status and date, criteria met, a progress bar on the bottom edge; a decided decision has a faint fill, an active station a coloured border), lanes with a white casing (a head square with `done/total`, tasks as dots: done filled, open hollow, next amber, a task that waits has an amber ring), stations on lanes with their date, dashed amber waits with arrowheads, and Now as an amber tag with a faint rule across the page, LANDED above it and IN PLAY below. The map fits the container's width (never magnified past 1:1) and its height follows the content, so the page scrolls: `autoHeight` is on by default here and the map opens locked. History is folded by default; when there is any to fold a control at the top reads SHOW ALL HISTORY or FOLD HISTORY; when the data has dropped lines or stations a second control beside it reads HIDE DROPPED (N) or SHOW DROPPED (N). Props (`BranchMapCenteredProps`): `layout: 'centered'`, `data`, `selectedId`, `onSelect(id, item)`, `hoveredId`, `onHoverChange`, `renderTooltip(item)`, `foldHistory` (controlled), `defaultFoldHistory` (default `true`), `onFoldHistoryChange(folded)`, `showDropped` (controlled), `defaultShowDropped` (default `true`), `onShowDroppedChange(show)`, `layoutOptions` (`CenteredBranchMapOptions`: `group`, `width` 1440 by default, `margin`, `plateWidth`, `measureText`, ...; memoize it), `autoHeight` (default `true`), `initialView` (`'top'` or `'fit'`, for `autoHeight` off), `showToolbar`, `toolbarPosition`, `fullscreenContainerRef`, `locked`, `defaultLocked`, `onLockedChange`. The callbacks get a `BranchMapCenteredItem`: `{ kind: 'node', id, node }` for a station or a task (`node.station` or `node.item` is the input) or `{ kind: 'lane', id, lane, route }` (`lane.line` is the input); a workstream's head selects its lane, and its whole box (mark, the gap, label) takes the click and the hover. Ids are the input ids. Tab reaches the first item; arrow keys move between items (up and down in reading order, left and right to the nearest across); Enter or Space selects; Escape clears. Selecting dims what is not related to it. Line width comes from the route (`route.width`); colours come from the group's `--graph-layer-<n>`. Header stats and the legend are the page's to compose from `StatTile` and the like.
 - **Sizing:** the map fills its container; give the container a height.
 
 ```tsx

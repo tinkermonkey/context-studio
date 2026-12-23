@@ -95,7 +95,7 @@ export function CreateDatasetModal({
 
   return (
     <Modal
-      isOpen={isOpen}
+      open={isOpen}
       onClose={onClose}
       title={copy.title}
       subtitle={copy.subtitle}

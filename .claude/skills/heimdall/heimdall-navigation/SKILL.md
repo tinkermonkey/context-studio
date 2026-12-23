@@ -244,7 +244,12 @@ import { Topbar } from '@tinkermonkey/heimdall-ui'
 | ---- | ---- | ------- | ----------- |
 | `breadcrumbs` | `BreadcrumbItem[]` | — | Trail separated by `/`; last item is current |
 | `searchPlaceholder` | `string` | `'Search…'` | Search placeholder and its `aria-label` |
-| `onSearch` | `(query: string) => void` | — | Renders the search box; fires per keystroke |
+| `onSearch` | `(query: string) => void` | — | Fires per change of the search input. The box is drawn when this, `onSearchSubmit`, `searchValue` or `defaultSearchValue` is given |
+| `searchValue` | `string` | — | Controls the search text; clear it with `searchValue=""` |
+| `defaultSearchValue` | `string` | — | Starting text when uncontrolled |
+| `onSearchSubmit` | `(query: string) => void` | — | Enter in the search input (not while an IME is composing) |
+| `searchRef` | `Ref<HTMLInputElement>` | — | The search `<input>`, to focus it from a shortcut; null while the box is not drawn |
+| `searchInputProps` | `InputHTMLAttributes & data-*` | — | Other attributes for the search input (`data-testid`, `name`, `aria-*`, `className`, `onKeyDown`); not `type`, `value`, `defaultValue` or `onChange` |
 | `leadingContent` | `ReactNode` | — | Content before the breadcrumbs, e.g. workspace switcher |
 | `searchHint` | `ReactNode` | — | Shortcut glyph inside the search box, e.g. `⌘K` |
 | `mobileBreakpoint` | `number \| false` | `768` | Max-width in px for mobile mode; `false` disables |
@@ -298,10 +303,26 @@ An item with neither `href` nor `onClick` renders as a static `<span>`.
 </Topbar>
 ```
 
+```tsx
+// Controlled search: clear it, submit it with Enter, focus it from a shortcut
+const [search, setSearch] = useState('')
+const searchRef = useRef<HTMLInputElement>(null)
+
+<Topbar
+  searchValue={search}
+  onSearch={setSearch}
+  onSearchSubmit={(q) => { openPalette(q); setSearch('') }}
+  searchRef={searchRef}
+  searchInputProps={{ 'data-testid': 'topbar-search' }}
+/>
+// searchRef.current?.focus()
+```
+
 ### Gotchas
 
-- The search input is uncontrolled: there is no `value` prop, so it cannot be cleared or prefilled from outside. Debounce `onSearch` in the parent if filtering is expensive.
-- Mobile mode applies when the viewport is at or below `mobileBreakpoint` (`max-width` media query). The search box unmounts (typed text is lost, `onSearch` is not called with `''`), the gap shrinks to 8px, and breadcrumbs truncate with ellipsis. Provide another search entry point, such as a `CommandPalette`, on small screens.
+- The search input is uncontrolled unless `searchValue` is given. Controlled, it shows what you pass and `onSearch` reports each change (the field does not change until you set `searchValue`); `defaultSearchValue` only seeds an uncontrolled input. Debounce `onSearch` in the parent if filtering is expensive.
+- The input carries `data-testid="topbar-search"` unless `searchInputProps` sets another. `searchInputProps.onKeyDown` runs before the Enter handling; `event.preventDefault()` there cancels `onSearchSubmit`.
+- Mobile mode applies when the viewport is at or below `mobileBreakpoint` (`max-width` media query). The search box unmounts (an uncontrolled input's text is lost and `onSearch` is not called with `''`; a controlled `searchValue` stays in your state, and `searchRef.current` is null), the gap shrinks to 8px, and breadcrumbs truncate with ellipsis. Provide another search entry point, such as a `CommandPalette`, on small screens.
 - `mobileBreakpoint={false}` keeps desktop layout at every width; a `data-mobile` attribute on the root overrides the built-in 768px media query, so custom breakpoints work too.
 - `searchHint` is visual only (`pointer-events: none`). Register the keyboard shortcut yourself.
 - The last breadcrumb gets `aria-current="page"` regardless of whether it is a link.
@@ -323,7 +344,7 @@ import { TabBar } from '@tinkermonkey/heimdall-ui'
 | ---- | ---- | ------- | ----------- |
 | `tabs` | `Tab[]` | `[]` | Tab definitions, in display order |
 | `activeTabId` | `string` | `''` | Id of the selected tab |
-| `onSelectTab` | `(tabId: string) => void` | — | Click or arrow/Home/End key selection |
+| `onSelectTab` | `(tabId: string, event?: MouseEvent) => void` | — | Click or arrow/Home/End key selection. For a tab with `href`, a click passes the event and plain clicks only; keys pass none |
 | `...divProps` | | | Remaining props spread onto the root `<div role="tablist">` (ref forwarded) |
 
 ### Data types
@@ -336,6 +357,7 @@ import { TabBar } from '@tinkermonkey/heimdall-ui'
 | `label` | `string` | Display text; does not wrap |
 | `count` | `number` | Renders an `id-tag` Chip; `0` still renders |
 | `disabled` | `boolean` | Not clickable; skipped by keyboard navigation |
+| `href` | `string` | Renders the tab as `<a role="tab" href>`: cmd/ctrl-click opens a new tab without calling `onSelectTab`; a plain click calls it, then follows the link unless it calls `event.preventDefault()` |
 
 ### Usage
 
@@ -366,6 +388,21 @@ import { TabBar } from '@tinkermonkey/heimdall-ui'
   />
   <div role="tabpanel">{activeTabId === 'running' ? <RunningServices /> : <AllServices />}</div>
 </>
+```
+
+```tsx
+// Tabs that are links; route client-side on a plain click
+<TabBar
+  tabs={[
+    { id: 'overview', label: 'Overview', href: '/classes/cls_organism' },
+    { id: 'history', label: 'History', href: '/classes/cls_organism/history' },
+  ]}
+  activeTabId={activeTabId}
+  onSelectTab={(id, event) => {
+    event?.preventDefault()
+    navigate(tabHref(id))
+  }}
+/>
 ```
 
 ### Gotchas

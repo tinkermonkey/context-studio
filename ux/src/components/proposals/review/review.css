@@ -1318,24 +1318,24 @@
     .proposal-review > .review-pane--inspector,
     .proposal-review__empty {
       position: sticky;
-      top: var(--inspector-gutter);
+      top: calc(var(--page-sticky-top, var(--shell-sticky-top, 0px)) + var(--inspector-gutter, 16px));
       max-height: var(--split-pane-max-height);
       overflow-y: auto;
     }
 
     .proposal-review .review-scroll {
-      max-height: calc(100vh - 240px);
+      max-height: var(--split-pane-max-height);
     }
   }
 
   /* With a source (#1664): the source and the list share the main column (so the
      wide diff covers both), the inspector beside them; from 1280px the panes fill
-     the window below the strip (--review-panes-height) and scroll on their own. */
+     the window between the shell's chrome (--split-pane-max-height, at least 480px) and scroll on their own. */
   @media (min-width: 1280px) {
     .proposal-review--source {
       grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
       align-items: stretch;
-      height: var(--review-panes-height, calc(100vh - 280px));
+      height: max(480px, var(--split-pane-max-height));
     }
 
     .proposal-review--source > .proposal-main {
@@ -1348,6 +1348,7 @@
     .proposal-review--source > .review-pane--inspector,
     .proposal-review--source > .proposal-review__empty {
       position: relative;
+      top: auto;
       max-height: none;
       height: 100%;
     }
@@ -2076,7 +2077,7 @@
 
   .wide-diff__panel {
     position: sticky;
-    top: 0;
+    top: var(--page-sticky-top, var(--shell-sticky-top, 0px));
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -2268,6 +2269,7 @@
   /* ---- Focus mode (#1978): the source, list and inspector cover the window ---- */
   /* Over the shell, under dialogs (200), drawers and toasts; overlays portaled to the body stay above. */
   .proposal-review.proposal-review--focus {
+    --page-sticky-top: 0px;
     position: fixed;
     inset: 0;
     z-index: 150;

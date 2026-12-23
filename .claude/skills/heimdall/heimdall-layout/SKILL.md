@@ -1,6 +1,6 @@
 ---
 name: heimdall-layout
-description: Heimdall component guide for Layout: Panel, SplitPane, PaneRail, and the useMediaQuery hook
+description: Heimdall component guide for Layout: Panel, Disclosure, ShowMore, SplitPane, PaneRail, and the useMediaQuery hook
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -85,6 +85,90 @@ import { Panel } from '@tinkermonkey/heimdall-ui'
 - The body background (`canvas-bg-2`) differs from the header/footer (`canvas-card`).
 - The root has `overflow: hidden`, which clips any Tooltip or Popover inside the panel near its edges.
 - `title` replaces the native HTML `title` attribute, so it never shows a browser tooltip.
+
+---
+
+## Disclosure
+
+A section that opens and closes, built on the native `<details>` / `<summary>`: the keyboard (Enter, Space), the expanded state for assistive technology and find-in-page opening all come from the browser. A chevron turns when it opens. Sections open independently; for a collapsible card or an accordion, there is no component (a `Panel` does not collapse).
+
+```tsx
+import { Disclosure } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `summary` | `ReactNode` | required | The always-visible row: any content |
+| `count` | `ReactNode` | — | A tally in mono type beside the summary (`12`, `3 pairs`) |
+| `open` | `boolean` | — | Controlled open state; pair with `onOpenChange` |
+| `defaultOpen` | `boolean` | `false` | Initial open state when uncontrolled |
+| `onOpenChange` | `(open: boolean) => void` | — | Called on every change: a click or key on the summary, or the browser opening it for a find-in-page match |
+| `lazy` | `boolean` | `false` | Render the children only while open |
+| `variant` | `'quiet'` | — | No border or fill, a small muted summary (for a field such as "Identifier") |
+| `children` | `ReactNode` | — | The body |
+| `...detailsProps` | | | Remaining props (including `className`, `onToggle`) go on the root `<details>`; `ref` is the `<details>` |
+
+### Usage
+
+```tsx
+<Disclosure summary="Unchanged since your review" count="12">
+  <ChangeList items={unchanged} />
+</Disclosure>
+
+// Quiet, open from the start
+<Disclosure summary="Identifier" variant="quiet" defaultOpen>
+  <code>application.service.changeset-api</code>
+</Disclosure>
+
+// Controlled, and the body mounts only when opened (a reply form, a fetch)
+<Disclosure summary="Reply" open={replying} onOpenChange={setReplying} lazy>
+  <ReplyForm />
+</Disclosure>
+```
+
+### Gotchas
+
+- Without `lazy` the closed body is in the document, so find-in-page can find text in it and open the section. With `lazy` it cannot: the text is not there until the section is open.
+- `onOpenChange` is not called when your own `open` prop changes the state, only when the browser does. A controlled `Disclosure` whose parent ignores the call stays at the prop's value.
+- The browser fires the underlying `toggle` event a moment after it changes the state, and merges two changes made before it fires.
+
+---
+
+## ShowMore
+
+Text cut to `lines` lines, with a "Show more" / "Show less" button that appears only when the text is actually cut off. The cut-off is measured with a `ResizeObserver`, so the button follows the container width and the content.
+
+```tsx
+import { ShowMore } from '@tinkermonkey/heimdall-ui'
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `lines` | `number` | `3` | Lines shown while collapsed |
+| `expanded` | `boolean` | — | Controlled expanded state; pair with `onExpandedChange` |
+| `defaultExpanded` | `boolean` | `false` | Initial expanded state when uncontrolled |
+| `onExpandedChange` | `(expanded: boolean) => void` | — | Called when the button is pressed |
+| `children` | `ReactNode` | — | The content to clamp |
+| `...divProps` | | | Remaining props spread onto the root `<div>` |
+
+### Usage
+
+```tsx
+<ShowMore lines={4}>
+  <ChatMarkdownContent content={review.body} />
+</ShowMore>
+```
+
+### Gotchas
+
+- The button has `aria-expanded` and `aria-controls` (the id of the clamped body).
+- Server rendered, or before it is measured, there is no button; it appears on the first client layout.
+- The button follows the content, expanded or not: while expanded it is "Show less" as long as the content is taller than `lines` lines, and it goes when the content fits (a wider container, shorter text).
+- The clamp is CSS `line-clamp`, so it cuts by lines of text. It will not clamp a block that is not made of text lines (an image, a table) predictably.
 
 ---
 

@@ -51,7 +51,7 @@ export function CascadeDeleteDialog({
 
   return (
     <Modal
-      isOpen={isOpen}
+      open={isOpen}
       onClose={onClose}
       title={title}
       size="md"

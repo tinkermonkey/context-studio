@@ -14,7 +14,7 @@ interface RetireAdvocateDialogProps {
 export function RetireAdvocateDialog({ advocate, onClose, onConfirm }: RetireAdvocateDialogProps) {
   return (
     <ConfirmDialog
-      isOpen={advocate !== null}
+      open={advocate !== null}
       onClose={onClose}
       onConfirm={() => advocate && onConfirm(advocate)}
       title={copy.title}

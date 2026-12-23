@@ -11,7 +11,6 @@
 html,
 body,
 #root {
-  height: 100%;
   margin: 0;
 }
 body {
@@ -63,7 +62,6 @@ a {
 /* ------------ Statusbar ------------ */
 .statusbar {
   flex: none;
-  height: 26px;
   background: rgb(var(--shell-bg-2));
   border-top: 1px solid rgb(var(--shell-border));
   display: flex;
@@ -435,13 +433,17 @@ select.input {
 }
 
 /* ------------ Two-pane layouts ------------ */
-.split-2 {
-  /* 74px is the shell chrome around the canvas (topbar above, statusbar
-     below); 22px is the canvas's top padding. Both panes are capped at the
-     visible canvas height. */
+.split-2,
+.proposal-review {
+  /* Both panes are capped at the window's height between the sticky chrome
+     (the shell's own variables), less a gutter above and below. */
   --inspector-gutter: 16px;
-  --shell-chrome: 74px;
-  --split-pane-max-height: calc(100vh - var(--shell-chrome) - 22px - 2 * var(--inspector-gutter));
+  --split-pane-max-height: calc(
+    100dvh - var(--shell-sticky-top, 0px) - var(--shell-statusbar-h, 0px) - 2 * var(--inspector-gutter)
+  );
+}
+
+.split-2 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--inspector-width, 380px);
   gap: 16px;
@@ -460,6 +462,11 @@ select.input {
 .split-2 > :first-child .schema-table-wrap {
   overflow: auto;
   max-height: var(--split-pane-max-height);
+}
+/* The frame is the header's scroll container, so the header sticks to the
+   frame's top, not under the shell's topbar. */
+.split-2 > :first-child .schema-table-wrap .table__header {
+  top: 0;
 }
 /* When the table frame is the list column's own child, the column stretches
    to the row's height (the inspector's, when that is taller) and the frame
@@ -520,17 +527,17 @@ select.input {
   color: rgb(var(--canvas-fg-3));
   font-size: 12px;
 }
-/* The inspector stays in view while the list beside it scrolls: it sticks to
-   the top of the shell canvas (the scroll container) and is never taller than
-   the visible canvas. An InspectorPanel inside scrolls its own body; any other
-   content scrolls the column. The sticky offset starts below the canvas's
-   top padding; the height cap (--split-pane-max-height) is set on .split-2.
+/* The inspector stays in view while the list beside it scrolls: it sticks
+   under the shell's titlebar and topbar and is never taller than the window
+   between them and the statusbar. An InspectorPanel inside scrolls its own
+   body; any other content scrolls the column. The height cap
+   (--split-pane-max-height) is set on .split-2.
    The z-index keeps a fixed drawer rendered inside the inspector above the
    sticky table headers (z-index 2): sticky makes this column its own
    stacking context. */
 .split-2__inspector {
   position: sticky;
-  top: var(--inspector-gutter);
+  top: calc(var(--page-sticky-top, var(--shell-sticky-top, 0px)) + var(--inspector-gutter));
   z-index: 3;
   display: flex;
   flex-direction: column;
@@ -545,7 +552,6 @@ select.input {
   display: grid;
   grid-template-columns: 220px 1fr 320px;
   gap: 0;
-  height: 100%;
 }
 
 /* ------------ Pipeline cards ------------ */
@@ -1660,7 +1666,7 @@ body.dark-canvas .diff-added {
 }
 
 .entity-navigator__tree {
-  max-height: calc(100vh - 220px);
+  max-height: calc(100dvh - var(--shell-sticky-top, 0px) - var(--shell-statusbar-h, 0px) - 48px);
   overflow: auto;
   padding: 6px 4px;
 }
@@ -2047,32 +2053,47 @@ body.dark-canvas .hierarchy-row--has-individuals .hierarchy-row__meta {
   font-weight: 600;
 }
 
-/* ------------ Chat panel (docked right column) ------------ */
-/* Open: the canvas stops scrolling and padding itself; the page pane and the
-   chat column each fill the canvas height (page scrolls, chat thread scrolls).
-   Heimdall's 1100px canvas min-width is dropped for every page in
-   app-overrides.css, so the chat column stays on-screen. */
-.shell-layout__canvas:has(> .app-chat-layout--open) {
-  padding: 0;
-  overflow: hidden;
+/* ------------ App layout (page and docked chat column) ------------ */
+/* ShellLayout is an ordinary page: the window scrolls and the chrome sticks.
+   The wrapper is a ShellPage. In scroll mode its boxes disappear, so pages lay
+   out exactly as without it. When the page fills the window (the graph, or any
+   page with the chat panel docked) the shell's canvas drops its padding and the
+   page pane and the chat column each fill what is left: the page scrolls, the
+   chat thread scrolls. Heimdall's 1100px canvas min-width is dropped for every
+   page in app-overrides.css, so the chat column stays on-screen. */
+:root {
+  /* Heimdall's statusbar height: it builds --shell-statusbar-h from this. */
+  --shell-statusbar-height: 26px;
 }
 
-/* Closed: the wrappers add no boxes, so pages lay out exactly as without chat. */
-.app-chat-layout:not(.app-chat-layout--open),
-.app-chat-layout:not(.app-chat-layout--open) > .app-chat-layout__page {
+.app-chat-layout:not(.app-chat-layout--fill),
+.app-chat-layout:not(.app-chat-layout--fill) > .app-chat-layout__page {
   display: contents;
 }
 
-.app-chat-layout--open {
+.app-chat-layout--fill {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 400px;
-  height: 100%;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.app-chat-layout--open > .app-chat-layout__page {
+.app-chat-layout--open {
+  grid-template-columns: minmax(0, 1fr) 400px;
+}
+
+/* The pane is the scroller here and already starts below the topbar, so sticky
+   offsets measured from the shell chrome would leave a gap above them. The
+   top spacing is a ::before, not padding, so a sticky top of 0 is the pane's edge. */
+.app-chat-layout--fill > .app-chat-layout__page {
+  --page-sticky-top: 0px;
   min-width: 0;
+  min-height: 0;
   overflow: auto;
-  padding: 22px 26px 32px;
+  padding: 0 26px 32px;
+}
+.app-chat-layout--fill > .app-chat-layout__page::before {
+  content: "";
+  display: block;
+  height: 22px;
 }
 
 .chat-panel {

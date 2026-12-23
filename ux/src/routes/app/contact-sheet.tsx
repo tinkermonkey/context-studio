@@ -454,7 +454,7 @@ export default function ContactSheet() {
           </Button>
         </Row>
         <Modal
-          isOpen={modalOpen}
+          open={modalOpen}
           onClose={() => setModalOpen(false)}
           title="Create Class"
           subtitle="Define a new ontology class"

@@ -80,7 +80,7 @@ export function Drawer({
 
   return (
     <HeimdallDrawer
-      isOpen={open}
+      open={open}
       onClose={onClose}
       position="right"
       className="drawer--context-studio"

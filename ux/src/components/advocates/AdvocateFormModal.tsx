@@ -123,7 +123,7 @@ export function AdvocateFormModal({ isOpen, onClose, advocate, onSaved }: Advoca
 
   return (
     <Modal
-      isOpen={isOpen}
+      open={isOpen}
       onClose={onClose}
       title={editing ? copy.editTitle : copy.createTitle}
       subtitle={editing ? copy.editSubtitle : copy.createSubtitle}

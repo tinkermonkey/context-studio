@@ -1,0 +1,10 @@
+id: changeset-1798025515792-ka4nf9t3x
+name: 2240-heimdall-shell-layout
+description: 'Move the UI to Heimdall 0.27.0''s document-flow ShellLayout (#2240): the window scrolls, the chrome sticks, and pages that fill the window (chat open, graph, proposal review, split views) declare it through ShellPage mode="fill". Also takes Heimdall''s 0.27.0 removal of isOpen (use open).'
+created: 2026-12-23T11:31:55.807Z
+modified: 2026-12-23T12:31:27.957Z
+status: committed
+baseSnapshot: v2:sha256:56e655afafd17e9007ebc5b370d10351ca22d226983d124285f6020f776072e9
+origin:
+  kind: plan
+purpose: plan

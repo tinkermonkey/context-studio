@@ -244,7 +244,7 @@ export function TaxonomyDrawer({ taxonomy }: TaxonomyDrawerProps) {
       />
 
       <ConfirmDialog
-        isOpen={showDeleteConfirm}
+        open={showDeleteConfirm}
         onClose={() => setShowDeleteConfirm(false)}
         title={taxonomiesCopy.delete.confirmTitle}
         message={

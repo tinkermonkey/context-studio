@@ -660,7 +660,7 @@ export function IndividualDrawer({ individualId, onSelectIndividual }: Individua
       </InlineInspector>
 
       <ConfirmDialog
-        isOpen={showDeleteConfirm}
+        open={showDeleteConfirm}
         onClose={() => setShowDeleteConfirm(false)}
         title="Delete Individual"
         message="This individual will be permanently deleted."

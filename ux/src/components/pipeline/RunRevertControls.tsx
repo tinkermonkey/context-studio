@@ -96,7 +96,7 @@ export function RunRevertControls({
       </Button>
 
       <ConfirmDialog
-        isOpen={showDialog}
+        open={showDialog}
         onClose={() => setShowDialog(false)}
         onConfirm={handleRevert}
         title="Revert run results"

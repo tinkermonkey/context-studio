@@ -163,7 +163,7 @@ describe("ClaimVerdictForm", () => {
 
     await user.click(screen.getByTestId("claim-verdict-submit"));
     expect(screen.getByText("Choose a validity.")).toBeInTheDocument();
-    const trigger = screen.getByRole("button", { name: "Validity" });
+    const trigger = screen.getByRole("combobox", { name: "Validity" });
     expect(trigger).toHaveAttribute("aria-invalid", "true");
     expect(trigger).toHaveAttribute("aria-haspopup", "listbox");
     expect(requests.verdicts).toHaveLength(0);
@@ -179,17 +179,17 @@ describe("ClaimVerdictForm", () => {
     const user = userEvent.setup();
     render(<ClaimInspector claim={claimOne} taxonomy={taxonomy} onClose={vi.fn()} />);
 
-    await user.click(screen.getByRole("button", { name: "Validity" }));
+    await user.click(screen.getByRole("combobox", { name: "Validity" }));
     await user.click(screen.getByRole("option", { name: "real defect" }));
     // Every category the triage run was configured with is offered, not only
     // those the triage returned probabilities for.
-    await user.click(screen.getByRole("button", { name: "Category" }));
+    await user.click(screen.getByRole("combobox", { name: "Category" }));
     expect(
       await screen.findByRole("option", { name: /relationship_redundant/ }),
     ).toBeInTheDocument();
     expect(screen.getByText("An attribute is absent")).toBeInTheDocument();
     await user.click(screen.getByRole("option", { name: /attribute_typing/ }));
-    await user.click(screen.getByRole("button", { name: "Severity" }));
+    await user.click(screen.getByRole("combobox", { name: "Severity" }));
     await user.click(screen.getByRole("option", { name: "3 · blocking" }));
     await user.type(screen.getByTestId("claim-verdict-rationale"), "  Names are required.  ");
     await user.click(screen.getByTestId("claim-verdict-submit"));
@@ -361,8 +361,8 @@ describe("ClaimVerdictForm", () => {
     const recorded = screen.getByTestId("claim-verdict-recorded");
     expect(recorded).toHaveTextContent("by dr-bench-gold");
     expect(within(recorded).getByText("works as designed")).toHaveClass("chip--emerald");
-    expect(screen.getByRole("button", { name: "Validity" })).toHaveTextContent("works as designed");
-    expect(screen.getByRole("button", { name: "Category" })).toHaveTextContent(
+    expect(screen.getByRole("combobox", { name: "Validity" })).toHaveTextContent("works as designed");
+    expect(screen.getByRole("combobox", { name: "Category" })).toHaveTextContent(
       "relationship_redundant",
     );
     expect(screen.getByTestId("claim-verdict-rationale")).toHaveValue("They differ by direction.");

@@ -281,7 +281,7 @@ export function GroundingWorkflowDrawer({ workflowId, onClose }: GroundingWorkfl
       </div>
 
       <ConfirmDialog
-        isOpen={showDeleteConfirm}
+        open={showDeleteConfirm}
         onClose={() => setShowDeleteConfirm(false)}
         title="Delete Workflow"
         message="Are you sure you want to delete this workflow? This action cannot be undone."

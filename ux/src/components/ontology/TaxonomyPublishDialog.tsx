@@ -44,7 +44,7 @@ export function TaxonomyPublishDialog({
 
   return (
     <Modal
-      isOpen={open}
+      open={open}
       onClose={onClose}
       title="Publish Taxonomy"
       data-testid="taxonomy-publish-dialog"

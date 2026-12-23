@@ -57,7 +57,7 @@ export function TypeToConfirmDialog({
   };
 
   return (
-    <Modal isOpen={open} onClose={isProcessing || isLoading ? () => {} : handleClose} title={title}>
+    <Modal open={open} onClose={isProcessing || isLoading ? () => {} : handleClose} title={title}>
       <div className="stack-lg" data-testid="type-confirm-dialog">
         <div className="type-confirm-message">{message}</div>
         <div className="type-confirm-text">{confirmText}</div>

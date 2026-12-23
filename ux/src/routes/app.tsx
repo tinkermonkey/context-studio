@@ -7,7 +7,7 @@ import {
   retainSearchParams,
   useRouterState,
 } from "@tanstack/react-router";
-import { ShellLayout, Icon, Badge } from "@tinkermonkey/heimdall-ui";
+import { ShellLayout, ShellPage, Icon, Badge } from "@tinkermonkey/heimdall-ui";
 import { APP_VERSION_LABEL } from "@/appVersion";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { useCommandPaletteActions } from "@/hooks/useCommandPaletteActions";
@@ -37,6 +37,7 @@ import {
   SIDEBAR_PATH_MAP,
   getActiveItemId,
   getBreadcrumbLabels,
+  isFillPage,
   isSharedEntityPage,
 } from "./-app-navigation";
 
@@ -163,6 +164,16 @@ function AppShell() {
   }, [registerActions, unregisterActions]);
 
   const pathname = location.pathname;
+  // The window scrolls; a page that fills the window (the graph, or any page
+  // while the chat panel is docked) says so, and scrolls its own regions.
+  const fillsWindow = chatOpen || isFillPage(pathname);
+  const appLayoutClass = [
+    "app-chat-layout",
+    fillsWindow && "app-chat-layout--fill",
+    chatOpen && "app-chat-layout--open",
+  ]
+    .filter(Boolean)
+    .join(" ");
   const navigatorMode = useNavigatorStore((s) => s.mode);
   const activeItemId = getActiveItemId(pathname, navigatorMode);
   const pageCrumbs = useBreadcrumbStore((s) => (s.pathname === pathname ? s.crumbs : null));
@@ -303,8 +314,9 @@ function AppShell() {
         right: <StatusBarSync />,
       }}
     >
-      <div
-        className={chatOpen ? "app-chat-layout app-chat-layout--open" : "app-chat-layout"}
+      <ShellPage
+        mode={fillsWindow ? "fill" : "scroll"}
+        className={appLayoutClass}
         data-testid="app-chat-layout"
       >
         <div className="app-chat-layout__page">
@@ -314,7 +326,7 @@ function AppShell() {
           </ErrorBoundary>
         </div>
         {chatMounted && <ChatPanel />}
-      </div>
+      </ShellPage>
     </ShellLayout>
   );
 }

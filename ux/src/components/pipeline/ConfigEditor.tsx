@@ -640,7 +640,7 @@ export function ConfigEditor({
 
       {showDeleteConfirm && config && (
         <ConfirmDialog
-          isOpen
+          open
           onClose={() => setShowDeleteConfirm(false)}
           onConfirm={() => {
             void handleDelete();

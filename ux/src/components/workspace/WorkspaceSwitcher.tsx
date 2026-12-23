@@ -55,7 +55,7 @@ export function WorkspaceSwitcher({ onSelect, isLoading = false }: WorkspaceSwit
   return (
     <>
       <WorkspaceSwitcherDialog
-        isOpen={true}
+        open={true}
         onClose={() => {}}
         current={currentWorkspace}
         recent={currentWorkspace ? [currentWorkspace] : []}
@@ -68,7 +68,7 @@ export function WorkspaceSwitcher({ onSelect, isLoading = false }: WorkspaceSwit
       />
 
       <Modal
-        isOpen={showOpenModal}
+        open={showOpenModal}
         onClose={() => {
           setShowOpenModal(false);
           setOpenPath("");
@@ -112,7 +112,7 @@ export function WorkspaceSwitcher({ onSelect, isLoading = false }: WorkspaceSwit
       </Modal>
 
       <Modal
-        isOpen={showNewWorkspaceModal}
+        open={showNewWorkspaceModal}
         onClose={() => {
           setShowNewWorkspaceModal(false);
           setNewWorkspaceName("");
@@ -157,7 +157,7 @@ export function WorkspaceSwitcher({ onSelect, isLoading = false }: WorkspaceSwit
       </Modal>
 
       <Modal
-        isOpen={showCloneModal}
+        open={showCloneModal}
         onClose={() => {
           setShowCloneModal(false);
           setGitUrl("");

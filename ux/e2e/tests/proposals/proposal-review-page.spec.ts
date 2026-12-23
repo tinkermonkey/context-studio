@@ -684,7 +684,7 @@ test.describe("Proposal review against the source", () => {
     await form.getByLabel("Part 2").fill("SMTP Relay");
 
     // 2. Its relationship (Mail Gateway serves Customers) goes to the first part only.
-    await form.getByRole("button", { name: /^Parts for / }).click();
+    await form.getByRole("combobox", { name: /^Parts for / }).click();
     await page.locator(".dropdown-item").filter({ hasText: "Mail Gateway" }).click();
     await form.getByRole("button", { name: "Split into 2" }).click();
 
@@ -794,7 +794,7 @@ test.describe("Proposal review against the source", () => {
     await expect(page.getByTestId("review-gold-split")).toHaveText("dev");
   });
 
-  test("gold check on a laptop: focus mode, no app scroll, and marking writes one decision per row (#1978)", async ({
+  test("gold check on a laptop: panes fit the window, focus mode, and marking writes one decision per row (#1978)", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -802,11 +802,23 @@ test.describe("Proposal review against the source", () => {
     const { proposal, ops, taxonomy, scheme } = seed;
     await openProposal(page, proposal.id, scheme.id);
 
-    // The document never scrolls under the shell: only the canvas does.
-    const documentScrolls = () =>
-      page.evaluate(() => document.documentElement.scrollHeight > window.innerHeight);
+    // The window scrolls under the sticky chrome; the panes are never taller than the
+    // window between the topbar and statusbar, so they fit on screen once scrolled to.
     await expect(page.getByTestId("review-inspector")).toBeVisible();
-    expect(await documentScrolls()).toBe(false);
+    const panes = await page.getByTestId("proposal-review").boundingBox();
+    // Resolve the shell's own chrome heights (calc() custom properties) with a probe.
+    const visible = await page.evaluate(() => {
+      const shell = document.querySelector(".shell-layout")!;
+      const probe = document.createElement("div");
+      probe.style.cssText =
+        "position:absolute;visibility:hidden;height:calc(var(--shell-sticky-top, 0px) + var(--shell-statusbar-h, 0px))";
+      shell.appendChild(probe);
+      const chrome = probe.getBoundingClientRect().height;
+      probe.remove();
+      return window.innerHeight - chrome;
+    });
+    expect(visible).toBeLessThan(780);
+    expect(panes!.height).toBeLessThanOrEqual(visible);
 
     // Focus mode: the three columns cover the window and Correct is on screen.
     const review = page.getByTestId("proposal-review");
@@ -816,7 +828,6 @@ test.describe("Proposal review against the source", () => {
     await expect(toggle).toHaveAttribute("aria-pressed", "true");
     await expect(review).toHaveJSProperty("offsetTop", 0);
     await expect(page.getByTestId("review-correct")).toBeInViewport();
-    expect(await documentScrolls()).toBe(false);
     await page.keyboard.press("Escape");
     await expect(review).not.toHaveClass(/\bproposal-review--focus\b/);
     await page.keyboard.press("f");

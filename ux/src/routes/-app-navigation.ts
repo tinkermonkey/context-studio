@@ -214,6 +214,12 @@ export function isSharedEntityPage(pathname: string): boolean {
   return SHARED_ENTITY_PAGE.test(pathname);
 }
 
+/** Pages that fill the window and scroll their own regions (the graph pages). */
+const FILL_PAGE = /^\/app\/graph(\/|$)/;
+export function isFillPage(pathname: string): boolean {
+  return FILL_PAGE.test(pathname);
+}
+
 /**
  * The sidebar item to highlight. Taxonomy, scheme and class pages follow the
  * Navigator's mode, so browsing them in Data mode keeps Data selected.

@@ -306,7 +306,6 @@ describe("Heimdall Select", () => {
   describe("HTML attributes", () => {
     it("forwards required attribute", () => {
       render(
-        // @ts-expect-error - Select component from Heimdall doesn't support all HTML attributes
         <Select required>
           <option>Option</option>
         </Select>,

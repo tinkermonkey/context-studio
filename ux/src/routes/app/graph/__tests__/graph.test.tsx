@@ -231,7 +231,7 @@ describe("Graph Page", () => {
 
       const select = screen.getByTestId("graph-dataset-select");
       expect(select).toHaveClass("dataset-select");
-      expect(within(select).getByRole("button", { name: "Dataset" })).toHaveAttribute(
+      expect(within(select).getByRole("combobox", { name: "Dataset" })).toHaveAttribute(
         "aria-haspopup",
         "listbox",
       );
