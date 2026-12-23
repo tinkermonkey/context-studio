@@ -2,7 +2,9 @@
 
 What changed in each version of Context Studio, for the person using the app or building it. Each line ends with its GitHub issue.
 
-## Unreleased
+## 0.4.4 — 2026-12-23
+
+The background run executor stops filling the traces with spans while it is idle.
 
 ### Server
 

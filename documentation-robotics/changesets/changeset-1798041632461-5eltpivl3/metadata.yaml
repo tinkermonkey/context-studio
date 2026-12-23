@@ -1,0 +1,10 @@
+id: changeset-1798041632461-5eltpivl3
+name: 2276-model-states-version-0-4-4
+description: "Release 0.4.4: the API info, OpenAPI document and SPA elements state version 0.4.4. Nothing else changes."
+created: 2026-12-23T16:00:32.484Z
+modified: 2026-12-23T16:00:53.472Z
+status: committed
+baseSnapshot: v2:sha256:77d9ecd9200345a23bb7f053d21543b28f0b2ea51c757c8507f4e15cb35ff1e9
+origin:
+  kind: plan
+purpose: plan
