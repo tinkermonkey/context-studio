@@ -19,6 +19,8 @@ import threading
 import time
 from typing import Any, Callable
 
+from opentelemetry.instrumentation.utils import suppress_instrumentation
+
 from adapters.factories.orchestrator_factory import (
     build_orchestrator_services,
     build_run_specific_data,
@@ -265,10 +267,19 @@ class BackgroundRunExecutor:
             await self._execute(*claimed)
 
     def _claim(self, loop: asyncio.AbstractEventLoop) -> tuple[PipelineRun, asyncio.Task] | None:
-        """Claim the next pending run and register its (not yet started) task."""
+        """
+        Claim the next pending run and register its (not yet started) task.
+
+        The claim is the idle poll: it runs every poll_seconds for as long as the server is
+        up, and its connect and SELECT would be about 40,000 spans a day on an idle
+        instance (#2275), so it runs with OpenTelemetry instrumentation suppressed. The run's
+        task is created after that scope has ended: a task copies the context it is created
+        in, so created inside it, the run's own spans would be suppressed too.
+        """
         with self._lock:
             try:
-                claimed = self._runs.claim_next_pending()
+                with suppress_instrumentation():
+                    claimed = self._runs.claim_next_pending()
             except Exception:
                 _logger.exception("Could not claim a pending pipeline run")
                 return None

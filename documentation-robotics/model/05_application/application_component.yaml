@@ -62,7 +62,7 @@ application.applicationcomponent.background-run-executor:
   type: applicationcomponent
   layer_id: application
   name: Background Run Executor
-  description: Runs pending pipeline runs on background worker threads and records their outcome.
+  description: Runs pending pipeline runs on background worker threads and records their outcome. An idle worker's poll for a run to claim runs with OpenTelemetry instrumentation suppressed, so waiting for work makes no spans; the run it claims executes outside that scope and is traced as before (#2275).
   attributes:
     type: service-component
   source_reference:
@@ -72,8 +72,8 @@ application.applicationcomponent.background-run-executor:
         symbol: BackgroundRunExecutor
   metadata:
     created_at: 2026-11-19T14:51:53.022Z
-    updated_at: 2026-11-19T14:51:53.022Z
-    version: 1
+    updated_at: 2026-12-23T15:30:47.810Z
+    version: 2
 application.applicationcomponent.cached-reference-source:
   id: 0cd5b507-1e3d-449c-b734-4ae383985b02
   path: application.applicationcomponent.cached-reference-source

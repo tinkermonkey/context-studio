@@ -1,0 +1,15 @@
+id: changeset-1798038821675-p6eyy7wgv
+name: 2275-executor-poll-makes-no-spans
+description: |-
+  The background run executor's idle poll of `batch_runs` exports no span; the work a claimed run does is still traced (#2275, after #2269).
+
+  **In scope:** `application.applicationcomponent.background-run-executor` (its claim runs with OpenTelemetry instrumentation suppressed, the run's task is created outside that scope), `apm.span.database-query-span` (the poll makes none), two test case sketches in `test_telemetry_spans.py`.
+
+  **Done when:** an idle poll exports no span; a run it claims exports its spans as before.
+created: 2026-12-23T15:13:41.738Z
+modified: 2026-12-23T15:30:48.094Z
+status: committed
+baseSnapshot: v2:sha256:08cf59d2f7193c7621e616b0ec791c6aa820e8f3fbbf97ee633f6485f776edaf
+origin:
+  kind: plan
+purpose: plan
