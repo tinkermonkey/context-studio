@@ -95,7 +95,7 @@ jobs:
 
   desktop-shell:
     name: Desktop shell (fmt, clippy, tests, dev identity)
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
       run:
@@ -103,6 +103,12 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+
+    # Tauri v2's Linux build dependencies (https://v2.tauri.app/start/prerequisites/#linux)
+    - name: Install Tauri Linux dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
 
     - name: Cache cargo
       uses: actions/cache@v4
