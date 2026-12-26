@@ -619,16 +619,35 @@ product.milestone.n-0-4-3-heimdalls-shell-layout-quieter-traces:
   name: 0.4.3 — Heimdall's ShellLayout, quieter traces
   description: "A patch release: the UI is on Heimdall's document-flow ShellLayout, and the shared instance's traces show real work rather than health-check noise."
   attributes:
-    status: active
+    status: completed
     documentation: |-
-      A patch release: the UI is on Heimdall's document-flow ShellLayout, and the shared instance's traces show real work rather than health-check noise. Follows Shared Context Studio on the latest release. GitHub milestone 36.
+      A patch release: the UI is on Heimdall's document-flow ShellLayout, and the shared instance's traces show real work rather than health-check noise. Follows Shared Context Studio on the latest release. GitHub milestone 36, closed. Reached 2026-12-23.
 
-      - [ ] The UI runs on Heimdall's document-flow ShellLayout
-      - [ ] Health checks make no spans; other requests still do
-      - [ ] 0.4.3 is published and runs on the shared instance
+      - [x] The UI runs on Heimdall's document-flow ShellLayout
+      - [x] Health checks make no spans; other requests still do
+      - [x] 0.4.3 is published and runs on the shared instance
   metadata:
     created_at: 2026-12-23T11:29:18.551Z
-    updated_at: 2026-12-23T11:29:18.551Z
+    updated_at: 2026-12-26T14:20:07.670Z
+    version: 2
+product.milestone.n-0-4-4-quieter-executor-traces:
+  id: ae8e9c88-5b49-44c6-9387-181533c9470a
+  path: product.milestone.n-0-4-4-quieter-executor-traces
+  spec_node_id: product.milestone
+  type: milestone
+  layer_id: product
+  name: 0.4.4 — Quieter executor traces
+  description: "A patch release: the run executor's idle poll stops making spans, so the shared instance's traces show real work."
+  attributes:
+    status: completed
+    documentation: |-
+      A patch release: the run executor's idle poll stops making spans, so the shared instance's traces show real work. Follows 0.4.3 — Heimdall's ShellLayout, quieter traces. GitHub milestone 37, closed. Reached 2026-12-23.
+
+      - [x] The executor's idle poll makes no spans; claimed runs are still traced
+      - [x] 0.4.4 is published and runs on the shared instance
+  metadata:
+    created_at: 2026-12-26T14:20:00.818Z
+    updated_at: 2026-12-26T14:20:00.818Z
     version: 1
 product.milestone.navigation-and-entity-pages:
   id: 56dd6ec0-60f8-48fb-ad06-fce97ea12554

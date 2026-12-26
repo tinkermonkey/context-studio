@@ -14603,6 +14603,11 @@
   layer: product
   targetLayer: motivation
   category: structural
+- source: product.milestone.n-0-4-3-heimdalls-shell-layout-quieter-traces
+  target: product.milestone.n-0-4-4-quieter-executor-traces
+  predicate: precedes
+  layer: product
+  category: structural
 - source: product.milestone.ontology-mappings
   target: product.milestone.mapping-fixes-are-guided-not-just-blocked
   predicate: precedes
