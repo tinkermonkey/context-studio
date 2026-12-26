@@ -1,0 +1,10 @@
+id: changeset-1798294792878-ycyoi9aym
+name: house-milestones-0-4-3-0-4-4
+description: "Bring milestones in step with House. Status changes: 0.4.3 — Heimdall's ShellLayout, quieter traces: active → completed. Adds 0.4.4 — Quieter executor traces as completed, preceded by 0.4.3."
+created: 2026-12-26T14:19:52.894Z
+modified: 2026-12-26T14:20:07.784Z
+status: committed
+baseSnapshot: v2:sha256:ac9e0c2e5cd30b7bb32c8752ca11a95b597ddce9f47cbb7fb8ea780d8c303b9a
+origin:
+  kind: plan
+purpose: plan
